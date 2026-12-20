@@ -24,7 +24,7 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 - **Frühes „End the Run“ (Nutzer 20.12.):** Beenden nach einem Biom-Boss vor Raum 40 gibt volle XP, aber ohne Sieg-Bonus im Score. So lohnt tiefer gehen weiter (Tod am nächsten Boss gibt mehr als frühes Beenden). Voller Sieg ab Raum 40 mit Bonus.
 
 ## 2. Designregeln des Baums (vom Nutzer festgelegt)
-- **Fünf Bereiche:** Vitality (oben, geteilt in Leben links und Block rechts, je ein Keystone), Might, Fortune, Craft, Support. Der Bereich „Craft“ heißt im Spiel **Artifice** (Nutzer 20.12.); intern bleiben die Knoten-IDs (C…).
+- **Fünf Bereiche:** Vitality (oben, geteilt in Leben links und Block rechts, je ein Keystone), Strength, Fortune, Craft, Support. Der Bereich „Craft“ heißt im Spiel **Artifice** (Nutzer 20.12.); intern bleiben die Knoten-IDs (C…).
 - **Knotenarten:** klein = 1 Punkt, Notable/Klasse/Junction = 2, Keystone = 3.
 - **Kleine Knoten geben minimale Boni** (z. B. +1 max HP) und führen zu den größeren hin.
 - **Zwischen zwei mittleren oder großen Knoten liegt immer ein kleiner.**
@@ -54,16 +54,16 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 | `VBN2` | Vitality (Block) | Bulwark | Notable | 2 | Block-Karten geben +1 Block je Ziel. Block auf einen einzelnen Helden: +2 (wie bei Gems). |
 | `VB3` | Vitality (Block) | Brace | klein | 1 | Runde 1 jedes Kampfes: +1 Block. |
 | `VBK` | Vitality (Block) | Steadfast | Keystone | 3 | Am Ende des Zuges bleiben bis zu 5 Block erhalten. |
-| `M1` | Might | Bloodletting | klein | 1 | Tötet der Held einen Gegner, heilt er 1 HP. |
-| `M2L` | Might | +1 Max HP | klein | 1 | +1 max HP. |
-| `M2R` | Might | +1 Max HP | klein | 1 | +1 max HP. |
-| `MNL` | Might | Sharpen | Notable | 2 | Angriffe machen +1 Schaden pro Treffer. Einzeltreffer-Angriffe: +2 (wie bei Gems). |
-| `MM3` | Might | Battle-Tested | Notable | 2 | Beim Run-Start wird 1 zufällige Attack im Startdeck aufgewertet. |
-| `MCR` | Might | Class | Klasse | 2 | Subklassen-Bonus (Tabelle unten) |
-| `M4` | Might | +1 Max HP | klein | 1 | +1 max HP. |
-| `MN2` | Might | Executioner | Notable | 2 | Gegner unter 25 % HP bekommen von Angriffen +1 Schaden pro Treffer, bei Einzeltreffern +2. |
-| `M5` | Might | +1 Max HP | klein | 1 | +1 max HP. |
-| `MK` | Might | Ambush | Keystone | 3 | Runde 1 jedes Kampfes: +1 Energie. |
+| `M1` | Strength | Bloodletting | klein | 1 | Tötet der Held einen Gegner, heilt er 1 HP. |
+| `M2L` | Strength | +1 Max HP | klein | 1 | +1 max HP. |
+| `M2R` | Strength | +1 Max HP | klein | 1 | +1 max HP. |
+| `MNL` | Strength | Sharpen | Notable | 2 | Angriffe machen +1 Schaden pro Treffer. Einzeltreffer-Angriffe: +2 (wie bei Gems). |
+| `MM3` | Strength | Battle-Tested | Notable | 2 | Beim Run-Start wird 1 zufällige Attack im Startdeck aufgewertet. |
+| `MCR` | Strength | Class | Klasse | 2 | Subklassen-Bonus (Tabelle unten) |
+| `M4` | Strength | +1 Max HP | klein | 1 | +1 max HP. |
+| `MN2` | Strength | Executioner | Notable | 2 | Gegner unter 25 % HP bekommen von Angriffen +1 Schaden pro Treffer, bei Einzeltreffern +2. |
+| `M5` | Strength | +1 Max HP | klein | 1 | +1 max HP. |
+| `MK` | Strength | Ambush | Keystone | 3 | Runde 1 jedes Kampfes: +1 Energie. |
 | `F1` | Fortune | +10 Gold | klein | 1 | +10 Startgold. |
 | `F2L` | Fortune | +10 Gold | klein | 1 | +10 Startgold. |
 | `F2R` | Fortune | Bounty | klein | 1 | +5 Gold nach jedem Elite-Kampf. |
@@ -116,7 +116,7 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 ## 4. Klassenknoten je Subklasse
 - **Craft/Support** (`CCR`): für alle gleich, 1 Startkarte bekommt beim Run-Start einen passenden Uncommon-Gem. „Passend“ heißt: ein Gem, der auf der Karte wirkt (Regel 13), bevorzugt aus `SPEC_GEMS` der Subklasse.
 - **Vitality** (`VC`): defensiv für den eigenen Helden.
-- **Might/Fortune** (`MCR`): offensiv.
+- **Strength/Fortune** (`MCR`): offensiv.
 - **Support/Vitality** (`SCR`): schützt bzw. stärkt andere Helden.
 
 | Klasse | Subklasse | Vitality (VC) | Offensiv (MCR) | Support/Vitality (SCR) |
@@ -136,13 +136,13 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 | Brawler | Knockout Champion | Counter Punch heilt 15 % statt 10 % des Schadens. | Counter Punch +3 Schaden. | Feuert der Counter Punch, bekommen alle anderen Helden 3 Block. |
 | Brawler | Drunk Kung Fu Master | Jeder 5. Treffer pro Zug gibt ihr 2 Block. | Angriffe +1 Schaden gegen Gegner, die in diesem Zug schon getroffen wurden. | Jeder 5. Treffer pro Zug gibt dem Helden mit den wenigsten HP 2 Block. |
 | Brawler | Street Fighter at Night | Bekommt er Payback-Stacks, bekommt er auch 1 Block pro Stack (höchstens 5). | Finisher +4 Schaden. | Beim Einlösen von Deserves a Beating bekommen alle Helden 60 % statt 50 % als Block. |
-| Soulbinder | Chainweaver | Schließt ein Soulbind ab: +2 Block. | Schließt ein Soulbind ab: +1 Might. | Soul Mend heilt 3 statt 2. |
+| Soulbinder | Chainweaver | Schließt ein Soulbind ab: +2 Block. | Schließt ein Soulbind ab: +1 Strength. | Soul Mend heilt 3 statt 2. |
 | Soulbinder | Runebinder | Imprints, die Block verbessern, verbessern ihn um 1 mehr. | Edge gibt +1 Schaden mehr. | Imprints, die Heilung verbessern, verbessern sie um 1 mehr. |
 | Soulbinder | Soulforger | Ist der Soulforger selbst das Ziel seines Passivs: +2 Block. | Karten mit Prepare: +2 Schaden. | In Danger: +4 statt +3 Block. |
 | Eldritch | Cthulhu's Acolyte | Bekommt er Corrupted Mind, erhält er 5 Block. | Ab 50 Corruption: +1 Schaden pro Treffer, ab 100 Corruption +2. | Bei jeder Transformation heilt er sich um 5. |
 | Eldritch | Cthulhu's Dreamweaver | Löst ein Gegner Nightmare aus, bekommt der Dreamweaver 4 Block. | Nightmare macht 3 Schaden mehr. | Gegner mit 4+ Dream machen 1 Schaden weniger pro Treffer. |
 | Eldritch | Cthulhu's Tidecaller | Guardian-Servants geben dem Tidecaller 2 Block mehr. | Startet jeden Kampf mit 4 statt 3 Depth. | Healer-Servants heilen +1. |
-| Singer | Melody | Lament gibt allen Helden 5 statt 4 Block. | Cue gibt zusätzlich 1 Might. | Melancholy entfernt 2 statt 1 Debuff-Stack. |
+| Singer | Melody | Lament gibt allen Helden 5 statt 4 Block. | Cue gibt zusätzlich 1 Strength. | Melancholy entfernt 2 statt 1 Debuff-Stack. |
 | Singer | Diss Rapper | Löst Shutdown aus: Der Diss Rapper bekommt 5 Block. | Tumult: Jeder Treffer macht 5 statt 4 Schaden. | Ovation: Block in Höhe von 35 % statt 30 % des fehlenden HP. |
 | Singer | Pop Idol | Ungeblockte Treffer kosten nur 3 statt 4 Cheer. | Jeder Kampf startet mit 2 Cheer. | Runde 1: Der Verbündete im Spotlight bekommt 3 Block. |
 

@@ -299,7 +299,7 @@ function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.prevent
 
 /* ---------- Talentbaum ---------- */
 const MU_R = {s:9, n:13, j:13, c:15, k:19, start:14};
-const MU_AREA_COL = {Vitality:'#4fc46a', Might:'#e0503a', Fortune:'#e8b83a', Artifice:'#5a8ae8', Support:'#3fc9c0'};
+const MU_AREA_COL = {Vitality:'#4fc46a', Strength:'#e0503a', Fortune:'#e8b83a', Artifice:'#5a8ae8', Support:'#3fc9c0'};
 const MU_ST_W = 960, MU_ST_H = 616;
 const MU_KIND = {s:'Minor talent', n:'Notable talent', j:'Junction', c:'Class talent', k:'Keystone', start:'Start'};
 /* Baumkoordinaten -> Buehne: Hoehe begrenzt, Breite leicht gestreckt (mehr Luft zwischen den Knoten) */
@@ -334,10 +334,10 @@ function muSvgTree(){
   const cols = [...new Set(Object.values(META_TREE).map(muNodeCol))];
   let h = `<defs>${cols.map(c => [c.slice(1), c]).map(([a, c]) => `<radialGradient id="muF${a}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".28" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".78"/></radialGradient>`).join('')}</defs>`;
   h += `<g>${E.map(([a, b]) => ln('mu-eg', a, b, '#d8c0ff', 9)).join('')}${E.map(([a, b]) => ln('mu-e', a, b, '#3a3054', 4)).join('')}</g>`;
-  /* Bereichsnamen: Vitality oben, Might rechts und Support links ueber den Keystones, Fortune/Artifice unten aussen neben den Keystones */
+  /* Bereichsnamen: Vitality oben, Strength rechts und Support links ueber den Keystones, Fortune/Artifice unten aussen neben den Keystones */
   const lc = {}; try { for(const [t, , , c] of META_LABELS) lc[t] = c; } catch(e){}
   const A = (t, x, y, anc = 'middle') => `<text class="mu-alab" x="${x}" y="${y}" text-anchor="${anc}" fill="${lc[t] || muAreaCol(t)}">${t.toUpperCase()}</text>`;
-  h += A('Vitality', P.V1[0], 22) + A('Might', P.MK[0], P.MK[1] - 44) + A('Support', P.SK[0], P.SK[1] - 44) + A('Fortune', P.FK[0] + 34, P.FK[1] + 6, 'start') + A('Artifice', P.CK[0] - 34, P.CK[1] + 6, 'end');
+  h += A('Vitality', P.V1[0], 22) + A('Strength', P.MK[0], P.MK[1] - 44) + A('Support', P.SK[0], P.SK[1] - 44) + A('Fortune', P.FK[0] + 34, P.FK[1] + 6, 'start') + A('Artifice', P.CK[0] - 34, P.CK[1] + 6, 'end');
   h += '<g>';
   for(const id of META_ORDER){
     const n = META_TREE[id], r = MU_R[n.kind] || 9, [x, y] = P[id], col = muNodeCol(n), isz = Math.round(r * (n.kind === 's' ? 1.5 : 1.3));
