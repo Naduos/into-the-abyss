@@ -1,6 +1,6 @@
 // ===== 16.12.: Gegnerpass – neue Gegnerkoerper (EA2-System), freigegeben vom Nutzer =====
 // Quelle: /tmp/gegnerpass2/art.js (Runde 1 + 2). Eingebaut: 25 (inkl. Wolf-/Falken-Geist, die ueber thornstalker/reedarcher erben).
-// Behalten (alte Modelle, hier NICHT registriert): Thistle Sorcerer, Oasis Bloom, Moaning Wraith, Banshee, Phantom Shade.
+// Behalten (alte Modelle, hier NICHT registriert): Thistle Sorcerer, Oasis Bloom. Geister seit 20.12. eigene Koerper in eart/ghosts_1220.js.
 // ===== Gegnerpass 16.12.: neue Körper für schwach bewertete Gegner (EA2-System) =====
 // Einbau: als Modul nach den bestehenden EA2-Reworks laden. Jeder Gegner bekommt einen eigenen Körper 'gp_<key>';
 // Waffen, Hände, ewf/ewb-Gruppen (Angriffs-Animation) und edp (Todes-Teile) bleiben im EA2-System.
@@ -16,7 +16,7 @@ const ring = (k, f) => [...Array(k)].map((_, i) => f(i * 360 / k, i)).join('');
 const mouthO = (x, y, w, h) => `${E(x, y, w, h, '#2a0a10', 1.6)}${E(x, y + h * .45, w * .55, h * .35, '#8a2a3a', 0)}`;
 // gemeinsame Gesichter: wütende Augen mit Brauen
 const eyes2 = (x1, x2, y, r, c) => `${eye(x1, y, r, c, -1)}${eye(x2, y, r, c, 1)}`;
-const GP_FLY = {moaningwraith:1, banshee:1, shade:1}, GP_SCALE = {};
+const GP_FLY = {}, GP_SCALE = {};
 
 // ---------- Wald/Wüste: Blumen – jede mit eigener Blütenform ----------
 const flowerStem = (id, T, d0 = 'M60 140 Q52 112 60 76') => limb(d0, 8, U(id, 'st')) + `<path d="${d0}" stroke="#fff" stroke-width="1.2" fill="none" opacity=".22" transform="translate(-2 0)"/>`

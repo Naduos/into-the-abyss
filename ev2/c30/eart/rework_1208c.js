@@ -1,15 +1,14 @@
-/* === 08.12. Gegnerbilder-Rework Teil 2 (Geister, Fledermäuse, Beschwörungen): Moaning Wraith, Banshee, Phantom Shade,
+/* === 08.12. Gegnerbilder-Rework Teil 2 (Fledermäuse, Beschwörungen; Geister seit 20.12. in ghosts_1220.js):
    Bat Matriarch, Blood Bat, Raised Bones (Necromancer), Shadow Imp (Malgrath).
    Jeder Gegner einzeln abschaltbar: Eintrag in REWORK_1208C auf 0 -> altes Bild. Stil wie Pebble Golem / Vampire Bat / Poacher
    (Regel 17b): dunkle Kontur, Schattenseite, weiche Verläufe, sehr dezenter Glanz (Regel 1b), Nase mittig zwischen den Augen.
-   Geister: halbtransparent nach unten, feine helle Kante. Fledermäuse: Flughäute mit Fingerknochen, Fell, Ohren.
+   Fledermäuse: Flughäute mit Fingerknochen, Fell, Ohren.
    Gruppen ewf/ewb/edp für enemyfx.js. Eingehängt in ev2/c30.py direkt nach rework_1208.js. */
-const REWORK_1208C = {moaningwraith:0, banshee:0, shade:0, batmother:1, bloodbat:1, bones:1, imp:1};
+const REWORK_1208C = {batmother:1, bloodbat:1, bones:1, imp:1};
 (() => {
 const {OL, n, mix, lt, dk, lg, rg, defs, P, C, E, line, grp, limb} = EA2;
 /* Verlauf mit Deckkraft je Stopp: st = [[offset, farbe, deckkraft], ...] */
 const lgo = (id, st, vert = true) => `<linearGradient id="${id}" x1="0" y1="0" x2="${vert ? 0 : 1}" y2="${vert ? 1 : 0}">${st.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
-const rgo = (id, st, cx = .5, cy = .5, r = .5) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${st.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
 /* Glanz sehr dezent (Regel 1b) */
 const hl = (d, op = .3, w = 1) => `<path d="${d}" stroke="#fff" stroke-width="${w}" fill="none" opacity="${n(op * .5)}" stroke-linecap="round"/>`;
 const PF = (d, fill, op = 1) => `<path d="${d}" fill="${fill}" opacity="${op}"/>`;
@@ -19,90 +18,6 @@ const shadowF = (cx = 60, rx = 22) => `<ellipse cx="${cx}" cy="146" rx="${rx}" r
 const geye = (x, y, rot, col, s = 1, pupil = '#1a0e24') => `<g transform="translate(${n(x)} ${n(y)}) rotate(${rot}) scale(${s})"><ellipse rx="7.4" ry="5.4" fill="${col}" opacity=".26"/>`
   + `<path d="M-5 .6 Q0 -4.2 5 .6 Q0 3.8 -5 .6Z" fill="${col}" stroke="${OL}" stroke-width="1.1"/><ellipse cx=".2" cy=".5" rx="1.5" ry="1.9" fill="${pupil}" opacity=".75"/>`
   + `<circle cx="-1.6" cy="-.6" r=".8" fill="#fff" opacity=".9"/></g>`;
-
-/* ============================== Geister ==============================
-   Grundform des alten Tuchgeists (runder Kopf, Arme seitlich, zerrissener Saum) bleibt; neu: weicher Verlauf, der nach unten
-   durchscheinend wird, feine helle Kante, Schattenseite, ausgearbeitetes Gesicht mit Nase, ausfransende Saumspitzen. */
-const GBODY = 'M30 50 Q28 8 60 7 Q92 8 90 50 Q91 72 96 92 Q99 104 106 114 Q98 115 92 110 Q92 121 97 130 Q87 129 81 119 Q80 130 82 140 Q71 135 66 122 Q62 131 57 137 Q52 128 52 118 Q46 126 38 128 Q42 118 41 108 Q35 114 27 113 Q32 100 31 84 Q29 66 30 50Z';
-const GSHADE = 'M74 11 Q90 20 90 50 Q91 72 96 92 Q99 104 106 114 Q98 115 92 110 Q92 121 97 130 Q87 129 81 119 Q86 66 74 11Z';
-const ghostBase = (Pl, o) => { const id = Pl.id, m = Pl.m, dd = Pl.d, rim = o.rim || lt(Pl.a, .3), body = o.body || GBODY;
-  const top = o.top || lt(m, .3), mid = m, low = mix(m, dd, .4);
-  const d = defs(lgo(id + 'b', [[0, top], [.42, mid, .97], [.74, low, .78], [1, mix(m, dd, .6), .25]])
-    + rgo(id + 'so', [[0, o.sock || '#0c0a16', .7], [.6, o.sock || '#0c0a16', .35], [1, o.sock || '#0c0a16', 0]])
-    + lgo(id + 's', [[0, OL], [.62, OL, .95], [1, OL, .3]])
-    + lgo(id + 'sd', [[0, dd, .42], [.7, dd, .3], [1, dd, 0]])
-    + rgo(id + 'co', [[0, o.core || lt(Pl.a, .2), .5], [1, o.core || Pl.a, 0]], .5, .5, .5)
-    + rgo(id + 'mo', [[0, o.mouthIn || '#2a2440'], [.7, '#0a0812'], [1, '#05040a']], .5, .75, .7)
-    + lgo(id + 'ar', [[0, lt(m, .14)], [1, mix(m, dd, .3), .85]], false)
-    + lgo(id + 'ab', [[0, mix(m, dd, .35)], [1, mix(m, dd, .55), .85]], false) + (o.defs || ''));
-  /* Arme: weite Ärmel, die in schmale Geisterhände mit drei langen Fingern auslaufen */
-  const hand = (x, y, rot, col) => `<g transform="translate(${x} ${y}) rotate(${rot})">`
-    + P('M-3.4 -3 Q2 -5 4.6 -1.6 Q5 2.4 1 4 Q-3 4 -4.2 .6Z', col, 1.3)
-    + P('M3.6 -2.4 Q9 -5 13 -3.6 Q9 -2.6 4.6 .2Z', col, 1.1) + P('M4.4 .2 Q10 -.4 14 2 Q9.6 2.2 4.2 2.6Z', col, 1.1) + P('M2.6 3.2 Q7.6 4.4 10.6 8 Q6.4 6.6 1.6 4.4Z', col, 1.1) + `</g>`;
-  const fArm = P('M46 56 Q28 56 19 67 Q14 74 16 79 Q22 79 27 76 Q36 71 46 74Z', `url(#${id}ar)`, 1.9)
-    + line('M30 60 Q23 64 19 70', rim, 1, .45) + hand(14, 78, 160, lt(m, .14)) + (o.fArmX || '');
-  const bArm = P('M74 56 Q92 56 101 67 Q106 74 104 79 Q98 79 93 76 Q84 71 74 74Z', `url(#${id}ab)`, 1.9) + hand(106, 78, 20, mix(m, dd, .35)) + (o.bArmX || '');
-  /* Körper: Tuch mit Verlauf, Schattenseite, Faltenzüge, helle Innenkante, Kern-Schimmer */
-  const folds = line('M44 80 Q47 98 43 114 M58 86 Q61 104 58 124 M73 82 Q77 100 80 116 M86 78 Q90 94 92 106', dd, 1.3, .35);
-  const bodyS = `<path d="${body}" fill="url(#${id}b)" stroke="url(#${id}s)" stroke-width="2.4" stroke-linejoin="round"/>`
-    + `<path d="${o.shadeD || GSHADE}" fill="url(#${id}sd)"/>` + `<ellipse cx="58" cy="70" rx="26" ry="30" fill="url(#${id}co)"/>` + folds
-    + line(o.rimD || 'M35 96 Q33 70 34 50 Q33 17 58 12.4', rim, 1.3, .6) + hl('M40 30 Q44 18 54 15', .5, 1.1) + (o.bodyX || '');
-  /* Gesicht (edp): Augenhöhlen, Leuchtaugen, Brauen, Nase mittig (Wurzel auf Augenhöhe), Mund */
-  const sock = o.sock || '#0c0a16', ey = o.ey ?? 41;
-  const face = (o.faceUnder || '')
-    + PF(`M40 ${ey + 9} Q44 ${ey + 15} 52 ${ey + 14} M68 ${ey + 14} Q76 ${ey + 15} 80 ${ey + 9}`, 'none')
-    + `<ellipse cx="48" cy="${ey + 1.4}" rx="10" ry="7.6" fill="url(#${id}so)"/><ellipse cx="72" cy="${ey + 1.4}" rx="10" ry="7.6" fill="url(#${id}so)"/>`
-    + PF(`M41 ${ey} Q43 ${ey - 5} 50 ${ey - 4.4} Q55.4 ${ey - 3} 55.6 ${ey + 1} Q54.6 ${ey + 6.4} 48 ${ey + 6.4} Q41.6 ${ey + 5.6} 41 ${ey}Z M79 ${ey} Q77 ${ey - 5} 70 ${ey - 4.4} Q64.6 ${ey - 3} 64.4 ${ey + 1} Q65.4 ${ey + 6.4} 72 ${ey + 6.4} Q78.4 ${ey + 5.6} 79 ${ey}Z`, sock, .9)
-    + geye(48, ey + 1, 8, Pl.e, o.es || 1, o.pupil) + geye(72, ey + 1, -8, Pl.e, o.es || 1, o.pupil)
-    + (o.brows ?? (P(`M37 ${ey - 8} Q46 ${ey - 9} 56 ${ey - 3.6} L55 ${ey - 1.4} Q46 ${ey - 5} 38 ${ey - 5}Z`, OL, 1) + P(`M83 ${ey - 8} Q74 ${ey - 9} 64 ${ey - 3.6} L65 ${ey - 1.4} Q74 ${ey - 5} 82 ${ey - 5}Z`, OL, 1)))
-    + PF(`M60 ${ey} Q61.4 ${ey + 5} 62.4 ${ey + 8.6} Q60 ${ey + 10} 57.6 ${ey + 8.6} Q58.6 ${ey + 5} 60 ${ey}Z`, o.nose || mix(m, dd, .3), .55)
-    + line(`M60.6 ${ey + .6} Q61.8 ${ey + 5} 62.4 ${ey + 8.6} Q60 ${ey + 10} 57.8 ${ey + 8.8}`, OL, 1.1, .75)
-    + line(`M42 ${ey + 11} Q46 ${ey + 15} 52 ${ey + 15} M78 ${ey + 11} Q74 ${ey + 15} 68 ${ey + 15}`, dd, 1.2, .4)
-    + (o.mouth ?? (P(`M52.4 ${ey + 22} Q52 ${ey + 15} 60 ${ey + 14.6} Q68 ${ey + 15} 67.6 ${ey + 22} Q67 ${ey + 33} 60 ${ey + 33.4} Q53 ${ey + 33} 52.4 ${ey + 22}Z`, `url(#${id}mo)`, 1.7)
-      + PF(`M55 ${ey + 29} Q60 ${ey + 25} 65 ${ey + 29} Q62 ${ey + 32} 60 ${ey + 32} Q57 ${ey + 32} 55 ${ey + 29}Z`, o.mouthGlow || lt(Pl.a, .2), .35)))
-    + (o.faceX || '');
-  const wisps = (o.wisps || [[22, 122, 2], [110, 102, 1.8], [104, 134, 1.5]]).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${n(r * 2.4)}" fill="${o.wispC || Pl.a}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${n(r * .7)}" fill="${o.wispC || lt(Pl.a, .3)}" opacity=".5"/>`).join('');
-  return {svg:`${d}${shadowF(62, 22)}${o.under || ''}${grp('ewb', bArm, [83, 60])}${grp('ewf', fArm, [37, 60])}${bodyS}${grp('edp', face, [60, ey + 8])}${o.over || ''}${wisps}${o.top2 || ''}`,
-    f:[12, 78], b:[108, 78], h:[60, 6], fly:1, pf:[37, 60], pb:[83, 60], noHands:1}; };
-
-/* Moaning Wraith (Warlock, Soul Touch): eisblauer Tuchgeist, klagender O-Mund, Fessel mit gerissener Kette am Handgelenk */
-EA2_BODY.rw_wraith = Pl => { const id = Pl.id, IR = '#5a6a7a', IRl = '#9aa8b8';
-  const link = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="3.2" ry="1.9" fill="none" stroke="${OL}" stroke-width="2.8"/><ellipse rx="3.2" ry="1.9" fill="none" stroke="${IRl}" stroke-width="1.2"/></g>`;
-  const chain = P('M19 69.6 Q22 67 25.6 69 L27 75 Q23 77.6 20 75.6Z', `url(#${id}ir)`, 1.4) + line('M21 70.4 L22.4 75.6', '#2a3440', .9, .7)
-    + link(21, 80, 70) + link(19, 86, 100) + link(21.6, 91.4, 70) + P('M22 95 l2 2.6 l-3 1Z', IR, 1);
-  return ghostBase(Pl, {fArmX:chain, es:1.12, defs:lg(id + 'ir', IRl, IR, false),
-    mouth:P('M53 61 Q52.4 55 60 54.6 Q67.6 55 67 61 Q66.6 75 60 76 Q53.4 75 53 61Z', `url(#${id}mo)`, 1.7)
-      + PF('M55.4 71 Q60 66.4 64.6 71 Q62.6 74.6 60 74.8 Q57.4 74.6 55.4 71Z', '#bfe8ff', .3) + line('M54 56.6 Q60 54.6 66 56.6', '#d8f0ff', .9, .35),
-    under:`<ellipse cx="60" cy="74" rx="44" ry="50" fill="${Pl.a}" opacity=".07"/>`}); };
-
-/* Banshee (Mage, Spectral Lance): bleiche Frauengestalt, langes wehendes Haar, Wehklage mit weit offenem Mund, sorgenvoll
-   hochgezogene Brauen; schmaleres Gesicht, Lider über den dunkelblauen Augen */
-EA2_BODY.rw_banshee = Pl => { const id = Pl.id, HA = '#c8d4f2', HD = '#8a9ac8';
-  const strand = (d, w, c, op = 1) => `<path d="${d}" stroke="${OL}" stroke-width="${n(w + 2.6)}" fill="none" stroke-linecap="round" opacity="${op}"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${op}"/>`;
-  /* Haar hinten: weht nach hinten-rechts und unten aus, Enden durchscheinend */
-  const hairBack = `<g opacity=".95">${P('M32 34 Q30 6 60 5 Q90 6 90 32 Q96 52 104 70 Q112 86 116 104 Q106 98 100 88 Q102 104 108 118 Q96 110 92 96 Q90 110 92 122 Q82 108 86 86 Q60 60 34 86 Q30 108 24 118 Q26 102 28 90 Q20 100 12 104 Q20 88 24 72 Q30 52 32 34Z', `url(#${id}hb)`, 2.2)}</g>`
-    + line('M88 40 Q96 64 108 92 M84 50 Q90 76 94 106 M34 44 Q28 70 18 96 M38 56 Q34 80 30 106', HD, 1.3, .6);
-  const hairFront = P('M60 9 Q44 9 37 22 Q32 34 33 50 Q33 62 29 74 Q37 64 38 50 Q38 34 44 24 Q50 15 60 13Z', `url(#${id}hf)`, 1.5)
-    + P('M60 9 Q76 9 83 22 Q88 34 87 50 Q87 62 91 74 Q83 64 82 50 Q82 34 76 24 Q70 15 60 13Z', `url(#${id}hd)`, 1.5)
-    + line('M54 11 Q42 16 38 32 M66 11 Q78 16 82 32', HD, .9, .7) + line('M50 12.4 Q55 10.6 59 10.6', '#fff', .9, .35);
-  const brows = line('M41 35.4 Q46 31.6 55 35', OL, 2) + line('M79 35.4 Q74 31.6 65 35', OL, 2);
-  const lids = P('M39.6 40 Q46 34.4 56.2 41 Q48 38.4 39.6 40Z', OL, .8) + P('M80.4 40 Q74 34.4 63.8 41 Q72 38.4 80.4 40Z', OL, .8);
-  return ghostBase(Pl, {rim:'#ffffff', top:'#f6f9ff', core:'#ffffff', es:.95, sock:'#1a1c34', pupil:'#0a0a1a',
-    defs:lgo(id + 'hb', [[0, HA], [.6, HD, .9], [1, HD, .25]]) + lg(id + 'hf', '#eef2ff', HA) + lg(id + 'hd', mix(HA, HD, .2), mix(HA, HD, .6)),
-    under:hairBack, brows:brows + lids, top2:'', faceX:'', nose:mix(Pl.m, Pl.d, .2),
-    mouth:P('M54 58 Q53.4 54.6 60 54.4 Q66.6 54.6 66 58 Q66.4 72 60 78 Q53.6 72 54 58Z', `url(#${id}mo)`, 1.7)
-      + PF('M56 72 Q60 68 64 72 Q62.4 76 60 77 Q57.6 76 56 72Z', '#dce8ff', .3),
-    over:hairFront, wispC:'#ffffff'}); };
-
-/* Phantom Shade (Assassin, Phase): Silhouette/Identität des alten Bilds (dunkler Tuchgeist, runder Kopf, violette Augen,
-   O-Mund, Arme seitlich, zerrissener Saum). Neu: Rauch-Saum, der nach unten in violetten Dunst übergeht, violette Innenkante,
-   ganz leichtes Phasen-Nachbild der Kontur (Phase). */
-EA2_BODY.rw_shade = Pl => { const id = Pl.id, VI = Pl.a2, VL = '#d8c8ff';
-  const ghostEcho = `<path d="${GBODY}" fill="none" stroke="${VI}" stroke-width="1.4" opacity=".22" transform="translate(5 -2)"/>`;
-  const smoke = [[38, 128, 5], [56, 138, 4.4], [82, 140, 4], [97, 130, 3.6], [106, 114, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${n(r * 2.2)}" fill="url(#${id}sm)"/>`).join('');
-  return ghostBase(Pl, {rim:VI, top:'#5e5a78', nose:'#4a4664', es:1.3, defs:rgo(id + 'sm', [[0, '#4a4468', .55], [.6, VI, .12], [1, VI, 0]]), core:VI, mouthIn:'#2a1a4a', sock:'#06050c', wispC:VL,
-    under:ghostEcho + smoke, mouthGlow:VI,
-    bodyX:line('M90 50 Q91 72 96 92 Q99 104 106 114', VI, 1, .35)}); };
 
 /* ============================== Fledermäuse ==============================
    Flughaut zwischen Fingerknochen (Daumenkralle am Handgelenk, gezackter Hautrand), Fellkörper mit Brustfell, große Ohren
@@ -284,7 +199,7 @@ const rwImp = (st = {}) => { const id = uid('si2', st), VI = '#b45cff', VL = '#e
     + grp('ewb', wing(1), [66, 56]) + wing(0) + tail + legs + grp('ewb', backArm, [72, 62]) + body + grp('edp', head, [60, 46]) + grp('ewf', frontArm, [49, 62])); };
 
 /* ---------- Einschalten ---------- */
-const BODY = {moaningwraith:'rw_wraith', banshee:'rw_banshee', shade:'rw_shade', batmother:'rw_batmother', bloodbat:'rw_bloodbat'};
+const BODY = {batmother:'rw_batmother', bloodbat:'rw_bloodbat'};
 for(const [k, b] of Object.entries(BODY)) if(REWORK_1208C[k]){ EA2_BODY_FLY[b] = 1; EA2_ART_FIX[k] = {...(EA2_ART_FIX[k] || {}), body:b}; }
 if(REWORK_1208C.bones) EBA_ART.bones = rwBones;
 if(REWORK_1208C.imp) EBA_ART.imp = rwImp;

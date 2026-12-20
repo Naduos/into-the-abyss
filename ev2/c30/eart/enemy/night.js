@@ -2,7 +2,7 @@
    Normale Gegner: Bone Bulwark, Grave Warden, Blood Acolyte, Plague Nurse, Grave Hexer, Moaning Wraith, Bone Mage, Banshee,
    Skeleton Archer, Rotting Crossbowman, Necrophyte, Bat Matriarch, Ghoul Ravager, Blood Bat, Phantom Shade, Crypt Stalker (+ Diener Vampire Bat).
    Design wie bisher: Skelette mit Robe in Palettenfarbe (außer Paletten-Akzent #7a6a52 = ohne Robe), Zombies mit zerrissenem Hemd,
-   Geister als Tuch mit hohlen Augen, Fledermäuse. Kleine Eigenheiten: nurse = Haube mit rotem Kreuz, banshee = wehendes Haar. */
+   Geister als Tuch mit hohlen Augen, Fledermäuse. Kleine Eigenheiten: nurse = Haube mit rotem Kreuz. Geister Wraith/Banshee/Shade: eart/ghosts_1220.js. */
 (() => {
 const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, tones, grp} = EA2;
 const has = (Pl, k) => Pl.id.startsWith('ea2' + k + '_');
@@ -63,10 +63,9 @@ EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurs
   return {svg:`${d}${shadow(60, 32)}${legs}${shirt}${arms}${head}`, f:[22, 88], b:[96, 88], h:[60, 8], two, pf:two ? two.at : [39, 64], pb:[81, 64]}; };
 EA2_ART_FIX.ghoulravager = {weapon:'cleaver'};   // Ghoul Ravager: grobes Knochen-Hackbeil statt Klauen
 
-/* ---------- Geist (Blood Acolyte, Moaning Wraith, Banshee, Phantom Shade) ---------- */
-EA2_BODY.ghost = Pl => { const T = tones(Pl), id = Pl.id, banshee = has(Pl, 'banshee'), dark = lum(Pl.m) < .25;
+/* ---------- Geist (Grundkörper von Blood Acolyte; Wraith/Banshee/Shade seit 20.12. eigene Körper in ghosts_1220.js) ---------- */
+EA2_BODY.ghost = Pl => { const T = tones(Pl), id = Pl.id, dark = lum(Pl.m) < .25;
   const d = defs(lg(id + 'gh', lt(Pl.m, .25), mix(Pl.m, Pl.d, .25), true, mix(Pl.m, Pl.d, .65)) + rg(id + 'gl', lt(Pl.a, .2), Pl.m, .5, .4, .7));
-  const hair = banshee ? [['M34 30 Q20 46 18 76 Q16 92 10 104', 3.6], ['M40 20 Q26 36 26 64 Q24 86 18 98', 3], ['M84 26 Q100 44 100 72 Q102 90 108 100', 3.6], ['M80 18 Q94 34 94 58', 3]].map(([p, w]) => limb(p, w, lt(Pl.a, .3))).join('') : '';
   const body = `${P('M28 46 Q28 7 60 7 Q92 7 92 46 L94 104 Q87 95 80 110 Q72 98 64 121 Q56 104 48 125 Q42 104 34 113 Q30 96 26 104Z', `url(#${id}gh)`, 2.4, ' fill-opacity=".95"')}
     ${shade('M76 12 Q92 22 92 46 L94 104 Q87 95 80 110 Q86 60 76 12Z', Pl.d, .3)}
     ${line('M44 84 Q46 100 42 114 M60 90 Q62 104 60 116 M74 86 Q76 98 76 106', Pl.d, 1.2, .45)}${hl('M36 40 Q36 18 58 15', .3, 1.2)}`;
@@ -76,7 +75,7 @@ EA2_BODY.ghost = Pl => { const T = tones(Pl), id = Pl.id, banshee = has(Pl, 'ban
   const face = `${E(60, 44, 24, 18, `url(#${id}gl)`, 0, ' opacity=".45"')}${P('M41 44 Q41 33 48 33 Q55 34 55 44 Q55 55 48 55 Q41 54 41 44Z', sock, 1.2)}${P('M65 44 Q65 34 72 33 Q79 33 79 44 Q79 54 72 55 Q65 55 65 44Z', sock, 1.2)}
     ${glowEye(47, 44, 2.8, 3.2, Pl.e)}${glowEye(71, 44, 2.8, 3.2, Pl.e)}${P('M50 66 Q50 56 58 56 Q66 57 66 67 Q65 80 58 80 Q50 79 50 66Z', sock, 1.2)}
     ${line('M42 30 L54 36 M78 30 L66 36', OL, 2)}`;
-  return {svg:`${d}${shadow(60, 22)}${hair}${body}${arms}${face}`, f:[14, 80], b:[106, 76], h:[60, 6], fly:1, pf:[31, 60], pb:[89, 60]}; };
+  return {svg:`${d}${shadow(60, 22)}${body}${arms}${face}`, f:[14, 80], b:[106, 76], h:[60, 6], fly:1, pf:[31, 60], pb:[89, 60]}; };
 
 /* ---------- Fledermaus (Bat Matriarch, Blood Bat, Vampire Bat) ---------- */
 EA2_BODY.bat = Pl => { const T = tones(Pl), id = Pl.id;
