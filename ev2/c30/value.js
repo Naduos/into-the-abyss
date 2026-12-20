@@ -26,11 +26,15 @@ function c3ValueParts(s){                                                   // w
       { const x = s.ax; if(x){ const o = {}; for(const k of C3_VAL_HOT_AX) if(bx[k] > 0 && x[k] > 0) o[k] = x[k] + v; if(Object.keys(o).length) s.ax = {...x, ...o}; } }   // Heilung über Zeit: jeder Tick +v
     } catch(e){}
     return s; }; }
+function c3ValTableOk(c){ const d = CARDS[c.key]; if(!d || d.curse) return false;
+  const rs = [d.cw && d.cw.r, d.sf && d.sf.r, d.sb && d.sb.r].filter(Boolean), tc = {...c, gems:[{type:'damage', tier:1}]};
+  return rs.some(r => r.slots && c3ValSlotAdd(r, tc, 0, null).some(a => a > 0)); }
 { const _csV = canSocket; canSocket = function(c, g){
     let r = _csV.apply(this, arguments);
     try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
         const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:[]}); const P = c3ValueParts(s); if(P.B || P.H || P.P) r = ''; } } }
     catch(e){}
+    try { if(r && g && g.type === 'damage' && !g.rune && c && c3ValTableOk(c)) r = ''; } catch(e){}   // Tabellen-Karten (Chainweaver/Soulforger/Runebinder) mit flachem Block-/Heilwert im Text, z. B. Steady Weave
     if(r && /damage/i.test(r) && g && g.type === 'damage') r = 'No Damage, Block or Heal on this card';
     return r; }; }
 /* Edelsteine ohne Wirkung (Audit 01.12.): Flüche nehmen keine Edelsteine; Lightning wirkt nicht auf Elemental Fusion */
