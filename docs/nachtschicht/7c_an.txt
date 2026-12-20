@@ -1,0 +1,33 @@
+runs 150 won 1 stuck 0 timelimit 2 errs 150
+avg room 14.5
+fail room hist [(9, 1), (10, 97), (11, 1), (13, 3), (14, 1), (15, 6), (17, 3), (20, 18), (23, 1), (24, 1), (26, 2), (28, 2), (29, 2), (30, 3), (31, 1), (32, 1), (34, 2), (40, 4), (99, 1)]
+reach>10 % 35 >20 13 >30 6 >40 0
+spec n nResolved avgRoom win reach>10 reach>20 | per-room: dmg heal healOth block blockOth debuff taken | falls dead% topKillers
+drunkmaster 26 26 17.8 0% 54% 27% | 175.1 12.6 2.3 53.3 2.4 33.9 22.6 | 1.08 100% [('Morrgan the Shapeshifter', 6), ('Malgrath, the Hollow King', 5)]
+druid 40 39 16.5 2% 49% 21% | 81.1 20.3 14.6 28.4 20.6 16.9 13.7 | 1.23 95% [('Morrgan the Shapeshifter', 12), ('Vaelor, the Aegis Colossus', 7)]
+knockout 27 27 16.8 0% 48% 15% | 172.1 16.0 0.2 2.4 0.4 6.1 32.0 | 1.04 100% [('Morrgan the Shapeshifter', 8), ('Khepri, the Sun Devourer', 6)]
+deathbringer 23 23 16.2 4% 48% 22% | 166.2 1.3 0.5 11.0 4.1 67.9 12.8 | 1.3 96% [('Vaelor, the Aegis Colossus', 4), ('Malgrath, the Hollow King', 4)]
+popidol 20 20 17.1 0% 45% 25% | 116.5 4.7 2.8 33.2 20.3 5.3 12.2 | 1.4 100% [('Vaelor, the Aegis Colossus', 5), ('Malgrath, the Hollow King', 4)]
+thief 23 22 16.6 0% 41% 14% | 132.3 1.6 0.8 28.6 20.0 3.4 12.1 | 1.13 96% [('Morrgan the Shapeshifter', 11), ('Vaelor, the Aegis Colossus', 5)]
+dreamweaver 21 20 17.4 0% 40% 20% | 160.9 7.0 4.9 19.4 12.9 25.5 11.7 | 1.24 95% [('Malgrath, the Hollow King', 5), ('Morrgan the Shapeshifter', 5)]
+templar 26 25 15.2 4% 40% 12% | 119.9 7.7 4.8 90.8 23.9 1.9 15.8 | 0.96 92% [('Morrgan the Shapeshifter', 8), ('Vaelor, the Aegis Colossus', 3)]
+barbarian 18 18 14.8 0% 39% 11% | 140.0 9.1 0.3 16.5 2.6 14.7 21.4 | 1.11 100% [('Khepri, the Sun Devourer', 6), ('Morrgan the Shapeshifter', 5)]
+runebinder 26 26 13.6 0% 38% 8% | 61.2 5.4 3.6 24.0 18.4 2.8 12.9 | 1.12 100% [('Vaelor, the Aegis Colossus', 7), ('Morrgan the Shapeshifter', 5)]
+chainweaver 34 34 15.2 0% 38% 15% | 44.0 15.7 10.9 37.5 26.7 1.9 12.7 | 1.24 100% [('Malgrath, the Hollow King', 8), ('Morrgan the Shapeshifter', 8)]
+tidecaller 23 23 14.0 0% 35% 13% | 120.0 2.1 1.1 37.1 25.8 5.2 14.1 | 1.22 100% [('Morrgan the Shapeshifter', 5), ('Malgrath, the Hollow King', 4)]
+deadeye 24 24 14.0 0% 33% 8% | 106.2 1.7 0.9 30.3 21.7 44.0 11.2 | 1.25 100% [('Morrgan the Shapeshifter', 9), ('Malgrath, the Hollow King', 6)]
+nightfighter 23 22 14.1 0% 32% 9% | 136.4 2.4 1.3 34.2 16.3 20.8 16.1 | 1.13 96% [('Morrgan the Shapeshifter', 7), ('Malgrath, the Hollow King', 5)]
+stormweaver 25 24 13.4 0% 29% 4% | 136.7 0.5 0.0 38.9 22.0 2.1 11.4 | 1.0 96% [('Archimedes Gearheart, the Clockwork King', 6), ('Morrgan the Shapeshifter', 5)]
+rift 18 18 14.2 6% 28% 11% | 107.3 8.5 6.0 46.4 32.5 10.3 13.9 | 1.17 94% [('Morrgan the Shapeshifter', 7), ('Malgrath, the Hollow King', 4)]
+dissrapper 20 19 12.7 0% 26% 5% | 66.3 0.4 0.0 45.8 33.4 13.2 12.6 | 1.15 100% [('Malgrath, the Hollow King', 5), ('Morrgan the Shapeshifter', 4)]
+melody 36 35 14.0 0% 26% 11% | 15.3 16.8 12.0 31.1 22.0 1.2 11.7 | 1.11 97% [('Morrgan the Shapeshifter', 12), ('Archimedes Gearheart, the Clockwork King', 5)]
+celestial 36 36 12.7 0% 25% 3% | 63.5 27.6 18.7 11.2 7.4 1.8 18.1 | 1.0 100% [('Archimedes Gearheart, the Clockwork King', 9), ('Morrgan the Shapeshifter', 9)]
+elemental 17 17 14.6 0% 24% 18% | 127.7 1.6 0.9 32.4 22.0 27.6 11.9 | 1.24 100% [('Morrgan the Shapeshifter', 5), ('Malgrath, the Hollow King', 4)]
+acolyte 22 22 12.7 0% 23% 9% | 122.0 2.9 0.7 41.1 22.6 2.8 12.7 | 1.09 100% [('Morrgan the Shapeshifter', 9), ('Vaelor, the Aegis Colossus', 6)]
+assassin 20 20 12.2 0% 20% 5% | 140.3 1.0 0.5 19.4 7.5 5.4 9.7 | 1.05 100% [('Morrgan the Shapeshifter', 6), ('Archimedes Gearheart, the Clockwork King', 5)]
+gladiator 26 26 11.8 0% 19% 4% | 140.1 1.8 0.5 54.4 0.0 2.0 14.1 | 1.0 100% [('Vaelor, the Aegis Colossus', 8), ('Morrgan the Shapeshifter', 6)]
+soulforger 19 19 10.8 0% 5% 5% | 35.9 0.3 0.0 109.5 88.3 2.4 12.2 | 1.0 100% [('Morrgan the Shapeshifter', 5), ('Vaelor, the Aegis Colossus', 5)]
+--- killers
+[('Morrgan the Shapeshifter', 41), ('Vaelor, the Aegis Colossus', 25), ('Malgrath, the Hollow King', 25), ('Archimedes Gearheart, the Clockwork King', 17), ('Khepri, the Sun Devourer', 13), ('Venus Snapjaw', 2), ('Ghoul Ravager', 2), ('Bramble Golem & Elder Thornwood', 1), ('Hexroot', 1), ('Brass Golem', 1), ('Granite Titan & Storm Rune-Shaman', 1), ('Vampire Lord & Necromancer', 1), ('Granite Titan', 1), ('The Grand Marionettist', 1), ('Skeleton Archer', 1)]
+--- death room
+[(10, 97), (20, 18), (15, 6), (40, 4), (13, 3), (17, 3), (30, 3), (26, 2), (28, 2), (29, 2), (32, 1), (11, 1)]
