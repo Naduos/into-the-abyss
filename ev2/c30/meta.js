@@ -10,7 +10,7 @@ const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Might",1439,560,"#e0503a"],
 const META_KEY = 'abyssMeta', META_VER = 1, META_MAX_PTS = 25;   // Leveln ist endlos; Talentpunkte nur bis Level 25 (META_MAX_PTS)
 const META_COSMETIC_LVL = {};   // Platzhalter: Level -> kosmetische Belohnung (spaeter, nichts gebaut)
 const META_XP_DIV = 75;        // PLATZHALTER (per Sim festlegen): Run-XP = Score / Teiler (Niederlage halbiert)
-const META_XP_BASE = 70, META_XP_STEP = 13;   // Nutzer 20.12.: +~35 % ggü. 50/10. XP von Level n auf n+1 = BASE + STEP*n (Summe bis Level 25 = 5650)
+const META_XP_BASE = 75, META_XP_STEP = 14;   // Nutzer 20.12.: Vorschlag angenommen. XP von Level n auf n+1 = BASE + STEP*n (Summe bis Level 25 = 6075)
 const META_ACH_XP = [0, 10, 25, 50];   // Nutzer 20.12.: XP je Achievement leicht / mittel / schwer
 const META_TREE = {}; const META_TXT = {}; const META_ORDER = [];
 for(const [id, kind, cost, area, name, desc, x, y, col, ci] of META_NODES){
@@ -113,7 +113,10 @@ function metaResendClaim(){   // fuer die UI: nach Aenderung des Baums im Koop (
 function metaRunXp(won, score){ if(!(score > 0)) return 0; return Math.max(1, Math.round(score / META_XP_DIV * (won ? 1 : 0.5))); }
 function metaRunEnd(won){
   try { if(achOff() || !S.rs || META.ended === S.rs || (typeof C3SV !== 'undefined' && C3SV.resuming)) return null; META.ended = S.rs;
-    const score = (typeof rcScore === 'function' ? rcScore(won) : null) || 0, d = metaLoad();
+    // Nutzer 20.12.: "End the Run" nach einem Biom-Boss vor Raum 40 = volle XP (nicht halbiert), aber ohne Sieg-Bonus im Score;
+    // so lohnt tiefer gehen weiter (Tod am naechsten Boss gibt mehr als frueh beenden). Voller Sieg (ab Raum 40) mit Bonus.
+    const early = !!won && !((S.room | 0) >= (typeof LB_ROOMS_MAX !== 'undefined' ? LB_ROOMS_MAX : 40));
+    const score = (typeof rcScore === 'function' ? rcScore(won && !early) : null) || 0, d = metaLoad();
     const run = META.run && META.run.rs === S.rs ? META.run : {xp0:d.xp, lvl0:d.lvl, ach:0, other:0};
     const full = Math.max(0, Math.round(score / META_XP_DIV)), got = metaRunXp(won, score);
     metaAddXp(got, 'run'); d.runs = (d.runs | 0) + 1; metaSave();

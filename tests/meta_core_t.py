@@ -27,7 +27,7 @@ async def main():
         await E("localStorage.setItem('abyssMeta','{kaputt'); META.d=null; metaLoad()")
         check(await E("metaLoad().xp") == 0, 'kaputter Speicher -> leer')
         # Kurve
-        check(await E("metaXpForLevel(25)") == 5650 and await E("metaLvlOf(5649)") == 24 and await E("metaLvlOf(5650)") == 25, "Kurve: Level 25 bei 5650 XP")
+        check(await E("metaXpForLevel(25)") == 6075 and await E("metaLvlOf(6074)") == 24 and await E("metaLvlOf(6075)") == 25, "Kurve: Level 25 bei 6075 XP")
         late = await E("[metaXpForLevel(26)-metaXpForLevel(25), metaXpForLevel(27)-metaXpForLevel(26), metaXpStep(24)]")
         check(late[0] > 3 * late[2] and late[1] > late[0], 'Kurve nach 25 deutlich steiler ' + str(late))
         # Level 30: 25 Punkte
@@ -50,7 +50,7 @@ async def main():
         await E("META.d.xp=0; META.d.lvl=0; META.d.alloc={}; META.d.ach={}; META.d.retro=true; ACH.d.got={}")
         await E("dispatch({t:'start', seed:5, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo', meta:{knight:['V1','VH1']}})"); await A.wait_for_timeout(500)
         check(await E("JSON.stringify(S.meta)") == '{"knight":["V1","VH1"]}' and await E("metaHas(S.heroes.knight,'V1')"), 'Start-Aktion setzt S.meta')
-        await E("S.rs.fl=[[1,'n',3],[2,'n',3],[3,'n',3],[4,'n',3]]; S.rs.ol=[]; META.ended=null")
+        await E("S.rs.fl=[[1,'n',3],[2,'n',3],[3,'n',3],[4,'n',3]]; S.rs.ol=[]; META.ended=null; S.room=40")
         sc = await E("rcScore(true)")
         g = await E("metaRunEnd(true)")
         check(g and g['gained'] == round(sc / 75) and g['xpBefore'] == 0 and g['xpAfter'] == g['gained'] and g['parts'][0]['why'] == 'run', f"XP Sieg {g and g['gained']} aus Score {sc}")
@@ -61,6 +61,11 @@ async def main():
         # Run-Ende-Pfad (End the Run = runWon): voller Wert
         await E("META.ended=null; META.d.xp=0; META.d.lvl=0; try{ runWon(); }catch(e){}"); await A.wait_for_timeout(800)
         check(await E("META.lastGain && META.lastGain.won && META.lastGain.gained") > 0 and await E("metaXp()") == await E("META.lastGain.gained"), 'runWon() (auch End the Run) vergibt volle XP')
+        # Nutzer 20.12.: frueh beenden (vor Raum 40) = volle XP ohne Sieg-Bonus, voller Sieg mit Bonus
+        for room, early in ((10, True), (40, False)):
+            await E(f"META.ended=null; META.d.xp=0; META.d.lvl=0; S.room={room}; try{{ metaRunEnd(true); }}catch(e){{}}")
+            want = await E(f"Math.round(rcScore({'false' if early else 'true'}) / META_XP_DIV)")
+            check(await E('metaXp()') == want, f'Raum {room}: {"frueh beendet ohne" if early else "voller Sieg mit"} Sieg-Bonus ({want} XP)')
         # Achievement-XP
         await E("META.d.xp=0; META.d.lvl=0; META.d.ach={}; ACH.d.got={}; achUnlock('gen_runwin')")
         x1 = await E("metaXp()"); await E("achUnlock('gen_runwin')")
