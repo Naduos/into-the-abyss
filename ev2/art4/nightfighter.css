@@ -1,6 +1,5 @@
 /* Street Fighter at Night (Modell 17.12., Fassung v3): Dauer-Idle (nur Huellen), Tod a5night */
 .sf-all,.sf-breath,.sf-legs,.sf-headW,.sf-head,.sf-caseW,.sf-case,.sf-tie,.sf-strand,.sf-kn{transform-box:view-box}
-.sf-all,.sf-breath,.sf-legs,.sf-headW,.sf-head,.sf-caseW,.sf-case,.sf-tie,.sf-strand,.sf-kn,
 .sf-breath{transform-origin:62px 118px;animation:sfBr 4s ease-in-out infinite}
 .sf-headW{transform-origin:62px 58px;animation:sfHd 4s ease-in-out -.6s infinite}
 .sf-caseW{transform-origin:32px 104px;animation:sfCase 4s ease-in-out -.9s infinite}
