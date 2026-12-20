@@ -31,7 +31,7 @@ const TRP_FX = {
    Der echte Ablauf (Fallen-Feuer, deCoverShot) laeuft auf einer Kopie des Zustands in PREVIEW durch: Block, Aegis, Vulnerable (auch von der Falle gesetzt),
    Weak/Might, Mark/Crit, Eternal Vigil (mehrere Schuesse), Edelstein-Zusatz der Falle. Nur Anzeige, nur lesend, Zufall (_seed) bleibt unberuehrt.
    Das Ergebnis wird je Zustand gemerkt (Signatur), damit das Neuzeichnen der Leiste nichts neu rechnet. Einzige Unschaerfe: Edelstein-Zufallsschaden "light" der Falle (0 bis X). */
-const CVS = {sig:'', map:new Map()};
+const CVS = {sig:'', map:new Map(), raw:new Map()};
 function cvSig(){
   const J = JSON.stringify, P = [S.round, heroList().map(h => h.id).join()];
   for(const e of alive()){ const i = e.intent || {}; P.push([e.id, e.hp, e.block || 0, e.frozen ? 1 : 0, e.mindStun ? 1 : 0, e.intentDone ? 1 : 0, i.dmg, i.atk, i.tgt, i.hits, i.name, i.needsAegis ? 1 : 0, J(e.status), J(e.c3traps), J(e.m2dot), e.c3atkMul, J(e.passive), e.mult].join('~')); }
@@ -120,11 +120,16 @@ function cvRunAll(){
 function cvSim(){
   if(PREVIEW || S.phase !== 'hero' || !S.enemies || !alive().length) return new Map();
   if(CVS.freeze) return CVS.map;                                       // waehrend der Safeguard-Vorschau (archer.js): gemerktes Ergebnis, keine Neuberechnung
-  const sig = cvSig(); if(sig === CVS.sig) return CVS.map;
-  const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
-  const out = new Map();
-  if(anyCover || anyTrap){ const r = cvRunAll(); for(const e of alive()) if(r.has(e.id)) out.set(e, r.get(e.id)); }
-  CVS.sig = sig; CVS.map = out; return out;
+  /* 20.12.: Ergebnis nach Gegner-id merken, nicht nach Objekt. Nach einem Koop-Resync/Spielstand (c3SnapApply) sind die Gegner neue Objekte mit gleichen Werten:
+     die Signatur blieb gleich, die alte Map (alte Objekte als Schluessel) fand nichts mehr -> Cover-/Fallen-Vorschau verschwand, obwohl der Schuss trotzdem kam. */
+  const sig = cvSig();
+  if(sig !== CVS.sig){
+    const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
+    CVS.raw = anyCover || anyTrap ? cvRunAll() : new Map(); CVS.sig = sig;
+  }
+  const out = new Map(), R = CVS.raw || new Map();
+  for(const e of alive()) if(R.has(e.id)) out.set(e, R.get(e.id));
+  CVS.map = out; return out;
 }
 function trPlan(){
   const P = new Map(); if(PREVIEW || S.phase !== 'hero') return P;
