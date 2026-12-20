@@ -20,7 +20,7 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 - **Level-Achievements (General, ohne XP, fest Level 5/15/25):** Novice Delver (5), Seasoned Delver (15), Abyss-Touched (25). Der Name „First Steps“ ist schon vergeben (Win your first fight), daher „Novice Delver“.
 - **Später, gemerkt:** Kosmetik als Belohnung bei bestimmten Leveln (Kartenrücken, Avatar-Rahmen).
 
-- **XP-Kurve (Nutzer 20.12.):** Stufe n→n+1 kostet 75 + 14·n XP, Level 25 bei 6075 XP; danach deutlich steiler, endlos, keine Punkte über 25. Run-XP = Score / 75, Tod halbiert. Achievements 10 / 25 / 50 XP (Level-Achievements ohne XP).
+- **XP-Kurve (Nutzer 20.12.):** Stufe n→n+1 kostet 51 + 16·n XP, aufgerundet auf glatte Zehner (60, 70, 90 … 440), Level 25 bei 6200 XP (frühe Level leichter); danach deutlich steiler, endlos, keine Punkte über 25. Run-XP = Score / 75, Tod halbiert. Achievements 10 / 25 / 50 XP (Level-Achievements ohne XP).
 - **Frühes „End the Run“ (Nutzer 20.12.):** Beenden nach einem Biom-Boss vor Raum 40 gibt volle XP, aber ohne Sieg-Bonus im Score. So lohnt tiefer gehen weiter (Tod am nächsten Boss gibt mehr als frühes Beenden). Voller Sieg ab Raum 40 mit Bonus.
 
 ## 2. Designregeln des Baums (vom Nutzer festgelegt)

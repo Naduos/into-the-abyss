@@ -10,7 +10,7 @@ const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Might",1439,560,"#e0503a"],
 const META_KEY = 'abyssMeta', META_VER = 1, META_MAX_PTS = 25;   // Leveln ist endlos; Talentpunkte nur bis Level 25 (META_MAX_PTS)
 const META_COSMETIC_LVL = {};   // Platzhalter: Level -> kosmetische Belohnung (spaeter, nichts gebaut)
 const META_XP_DIV = 75;        // PLATZHALTER (per Sim festlegen): Run-XP = Score / Teiler (Niederlage halbiert)
-const META_XP_BASE = 75, META_XP_STEP = 14;   // Nutzer 20.12.: Vorschlag angenommen. XP von Level n auf n+1 = BASE + STEP*n (Summe bis Level 25 = 6075)
+const META_XP_BASE = 51, META_XP_STEP = 16;   // Nutzer 20.12.: frueh flacher, spaet steiler, Summe gleich. XP von Level n auf n+1 = BASE + STEP*n (Summe bis Level 25 = 6075)
 const META_ACH_XP = [0, 10, 25, 50];   // Nutzer 20.12.: XP je Achievement leicht / mittel / schwer
 const META_TREE = {}; const META_TXT = {}; const META_ORDER = [];
 for(const [id, kind, cost, area, name, desc, x, y, col, ci] of META_NODES){
@@ -44,10 +44,9 @@ function metaSave(){ clearTimeout(META.saveT); META.saveT = setTimeout(metaFlush
 addEventListener('pagehide', () => { if(META.saveT) metaFlush(); }); addEventListener('visibilitychange', () => { if(document.hidden && META.saveT) metaFlush(); });
 
 /* ---------- Level und XP ---------- */
-const META_XP_LATE = 150;      // PLATZHALTER: ab Level 25 deutlich steilere Kurve (zusaetzlich +150 XP je Level ueber 24, Grundstufe x3)
-const metaXpStep = l => l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : 3 * (META_XP_BASE + META_XP_STEP * l) + META_XP_LATE * (l - META_MAX_PTS + 1);   // XP von Level l auf l+1
-function metaXpForLevel(l){ l = Math.max(0, l | 0); const a = Math.min(l, META_MAX_PTS); let t = META_XP_BASE * a + META_XP_STEP * a * (a - 1) / 2;   // Gesamt-XP, ab der Level l erreicht ist
-  for(let n = META_MAX_PTS; n < l; n++) t += metaXpStep(n); return t; }
+const META_XP_LATE = 150;   /* ab 25 unveraendert (Nutzer 20.12.): 3*(75+14*l) + 150*(l-24) */      // PLATZHALTER: ab Level 25 deutlich steilere Kurve (zusaetzlich +150 XP je Level ueber 24, Grundstufe x3)
+const metaXpStep = l => Math.ceil((l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : 3 * (75 + 14 * l) + META_XP_LATE * (l - META_MAX_PTS + 1)) / 10) * 10;   // Nutzer 20.12.: glatte 10er-Schritte   // XP von Level l auf l+1
+function metaXpForLevel(l){ l = Math.max(0, l | 0); let t = 0; for(let n = 0; n < l; n++) t += metaXpStep(n); return t; }   // Gesamt-XP, ab der Level l erreicht ist
 function metaLvlOf(xp){ let l = 0; while(l < 1000 && xp >= metaXpForLevel(l + 1)) l++; return l; }
 const metaLevel = () => metaLoad().lvl;
 const metaXp = () => metaLoad().xp;

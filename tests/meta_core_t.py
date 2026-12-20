@@ -27,7 +27,7 @@ async def main():
         await E("localStorage.setItem('abyssMeta','{kaputt'); META.d=null; metaLoad()")
         check(await E("metaLoad().xp") == 0, 'kaputter Speicher -> leer')
         # Kurve
-        check(await E("metaXpForLevel(25)") == 6075 and await E("metaLvlOf(6074)") == 24 and await E("metaLvlOf(6075)") == 25, "Kurve: Level 25 bei 6075 XP")
+        check(await E("metaXpForLevel(25)") == 6200 and await E("metaLvlOf(6199)") == 24 and await E("metaLvlOf(6200)") == 25, "Kurve: Level 25 bei 6200 XP")
         late = await E("[metaXpForLevel(26)-metaXpForLevel(25), metaXpForLevel(27)-metaXpForLevel(26), metaXpStep(24)]")
         check(late[0] > 3 * late[2] and late[1] > late[0], 'Kurve nach 25 deutlich steiler ' + str(late))
         # Level 30: 25 Punkte
