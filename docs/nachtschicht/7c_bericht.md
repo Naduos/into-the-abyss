@@ -64,3 +64,36 @@ Gleiche Schemata, aber 7b war stark zensiert: die meisten 7b-Quoten sind daher n
 
 ## Wiederholen
 `cd /home/claude/dev; ./shard.sh` aus /tmp/sim7c: `for i in 0..9: nohup /tmp/sim7c/shard.sh $i &` (Jobs /tmp/sim7c/jobs$i.txt, SIM_BOT=2 FAST=1 SIM_MAX_SEC=900 node tools/sim.js g.html jobs <chunk> x x out.json). Max. 6 bis 8 Prozesse parallel (RAM).
+
+### Zwischenstand 200 Läufe (neuer Build 0.9.14-dev, /tmp/sim7d, getrennt von den 150 Läufen oben)
+```
+runs 200 dec 200 won 5 boss1 34 %
+{'night': (33, 15), 'desert': (28, 46), 'mountain': (53, 43), 'citadel': (39, 59), 'forest': (47, 9)}
+[('Morrgan the Shapeshifter', 51), ('Malgrath, the Hollow King', 34), ('Vaelor, the Aegis Colossus', 33), ('Khepri, the Sun Devourer', 22), ('Archimedes Gearheart, the Clockwork King', 20), ('Mirage Djinn', 2)]
+```
+| Subklasse | n | Boss 1 | Sieg | Schaden | Heilung | Block | Eingesteckt | Ø Raum |
+|---|---|---|---|---|---|---|---|---|
+| dreamweaver | 26 | 50% | 12% | 185 | 5.9 | 19 | 12 | 19.0 |
+| drunkmaster | 35 | 49% | 3% | 150 | 11.2 | 60 | 21 | 17.1 |
+| deadeye | 31 | 48% | 3% | 99 | 1.5 | 29 | 12 | 16.6 |
+| popidol | 27 | 48% | 4% | 126 | 2.8 | 34 | 11 | 16.7 |
+| runebinder | 31 | 45% | 3% | 54 | 4.8 | 25 | 14 | 14.6 |
+| knockout | 36 | 44% | 3% | 165 | 15.1 | 4 | 31 | 17.1 |
+| templar | 32 | 41% | 6% | 128 | 9.9 | 99 | 17 | 15.4 |
+| druid | 54 | 39% | 9% | 81 | 19.4 | 32 | 14 | 15.8 |
+| deathbringer | 31 | 39% | 3% | 157 | 1.3 | 11 | 12 | 15.0 |
+| tidecaller | 31 | 39% | 0% | 118 | 1.6 | 33 | 13 | 13.6 |
+| chainweaver | 43 | 37% | 0% | 46 | 14.8 | 35 | 12 | 14.4 |
+| melody | 50 | 34% | 0% | 10 | 19.5 | 29 | 12 | 14.8 |
+| barbarian | 28 | 32% | 0% | 134 | 8.7 | 13 | 21 | 13.9 |
+| rift | 22 | 32% | 5% | 108 | 9.6 | 48 | 14 | 14.9 |
+| celestial | 48 | 29% | 0% | 64 | 27.8 | 10 | 17 | 13.1 |
+| dissrapper | 28 | 29% | 0% | 78 | 0.8 | 36 | 12 | 12.7 |
+| nightfighter | 32 | 28% | 3% | 131 | 1.5 | 32 | 18 | 13.1 |
+| stormweaver | 33 | 27% | 0% | 135 | 0.3 | 38 | 11 | 12.9 |
+| gladiator | 34 | 26% | 0% | 134 | 1.6 | 56 | 14 | 12.4 |
+| elemental | 29 | 24% | 0% | 132 | 1.6 | 30 | 12 | 14.1 |
+| thief | 29 | 24% | 3% | 116 | 0.9 | 31 | 11 | 13.6 |
+| assassin | 27 | 22% | 4% | 145 | 1.7 | 18 | 10 | 12.9 |
+| soulforger | 27 | 15% | 0% | 37 | 0.4 | 99 | 12 | 11.2 |
+| acolyte | 27 | 15% | 0% | 116 | 2.8 | 42 | 12 | 12.3 |
