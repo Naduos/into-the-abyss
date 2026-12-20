@@ -36,7 +36,13 @@ setTimeout(() => {
     if(!SM || arguments.length > 1 || !c || typeof c !== 'object') return _st.apply(this, arguments);
     if(pfCtx()) return _st.apply(this, arguments);                                   // 20.12.: Kontext-Flags (Wrath-Text, Wrath-Vergleich, Vorschau, Runen-Basis) aendern stats() -> nie aus dem Zwischenspeicher
     if(PREVIEW){ SM.clear(); return _st.apply(this, arguments); }
-    let v = SM.get(c); if(v === undefined){ v = _st.apply(this, arguments); SM.set(c, v); } else window.PF_ST_HIT++; return v; };
+    let v = SM.get(c); if(v === undefined){ v = _st.apply(this, arguments); SM.set(c, v); } else { window.PF_ST_HIT++; if(window.PF_CHECK) pfCheck(c, v, _st.apply(this, arguments)); } return v; };
+  /* Prüfmodus (Test tests/memo_ctx_t.py): bei jedem Treffer frisch rechnen und Abweichungen mit Aufrufer sammeln (window.PF_BAD) */
+  const pfSig = s => { try { return JSON.stringify(s, (k, x) => typeof x === 'function' ? 'fn' : x); } catch(e){ return '?'; } };
+  function pfCheck(c, a, b){ const x = pfSig(a), y = pfSig(b); if(x === y) return;
+    const L = window.PF_BAD = window.PF_BAD || []; if(L.length > 200) return;
+    let d = ''; try { const A = JSON.parse(x), B = JSON.parse(y); const ks = new Set([...Object.keys(A || {}), ...Object.keys(B || {})]); d = [...ks].filter(k => JSON.stringify(A[k]) !== JSON.stringify(B[k])).map(k => k + ':' + JSON.stringify(A[k]) + '>' + JSON.stringify(B[k])).join(' ').slice(0, 300); } catch(e){}
+    L.push({key:c.key, d, at:String(new Error().stack).split('\n').slice(3, 8).map(s => s.trim().replace(/\(.*?:(\d+):\d+\)/, '@$1')).join(' < ')}); }
   const _rh = renderHand;
   renderHand = function(){
     if(PREVIEW) return _rh.apply(this, arguments);

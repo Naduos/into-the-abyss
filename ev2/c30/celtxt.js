@@ -41,3 +41,16 @@ setTimeout(() => { const _st = stats; stats = function(c){ const s = _st.apply(t
       out = out.replace(/in Wrath: <b>(\d+)<\/b> damage instead/, (m, v) => `in Wrath: <b class="up">${celR(+v)}</b> damage instead`); }   // Halo-Edelstein
     finally { CEL_TXT--; CEL_MUL = pm; }
     return out; }; }
+/* ---------- Wrath-Bonus in Glossar-/Passiv-Texten: echter Wert des Helden statt fest +50 % (21.12., MCR +60 %) ---------- */
+function celPctOf(h){
+  if(!h || !h.hero || h.spec !== 'celestial' || !h.m2) return Math.round((CEL_WRATH_MUL - 1) * 100);
+  const w = h.m2.wrath; h.m2.wrath = 1; let m; try { m = celMulOf(h); } finally { h.m2.wrath = w; }
+  return Math.round((m - 1) * 100);
+}
+const celPctTxt = (h, t) => { const p = celPctOf(h); return p === 50 || typeof t !== 'string' ? t : t.replace(/\+50% damage/g, `+${p}% damage`); };
+function celPassiveLive(h, t){ try { return celPctTxt(h, t); } catch(e){ return t; } }
+{ const _ck = cardKeywords; cardKeywords = function(c, txt){
+    const r = _ck.apply(this, arguments);
+    try { if(!Array.isArray(r) || !c || !S || !S.heroes) return r; const i = r.findIndex(g => g && g[1] === 'Wrath (Celestial Mage)'); if(i < 0) return r;
+      const h = celHeroOf(c), t = celPctTxt(h, r[i][2]); if(t !== r[i][2]){ const o = r.slice(); o[i] = [r[i][0], r[i][1], t, ...r[i].slice(3)]; return o; } } catch(e){}
+    return r; }; }
