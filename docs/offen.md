@@ -1,6 +1,16 @@
-# Offene Punkte (Stand 19.12.2026, Umzug nach Claude Code)
+# Offene Punkte (Stand 20.12.2026)
 
 Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Neues ergänzen.
+
+## Entscheidungen des Nutzers 20.12.
+- Exe Fenstermodus: Titelleiste klappt (bestätigt), erledigt.
+- Drunk-Master-Gifts mit zufälligen Zielen: gewollt, das Passiv sagt, dass alle Treffer zufällig treffen. Kein Text nötig.
+- Übergänge v3: freigegeben, Einbau läuft.
+- Alte Gegner-SVGs, die nicht mehr vorkommen: löschen (läuft). Alte Soulbinder-Gifts (giftsteel … giftfame): löschen (läuft). Spirit-Karten sp_* bleiben (generiert, Upgrade gleich normal ist ok).
+- Balance-Sim neu: immer 4er-Teams mit 1 Tank + 1 Healer, Support (z. B. Melody) nach Heilung/Überleben bewerten (läuft).
+- Ruckeln, Schadensvorschau-Rest, Koop live: testen und beheben (läuft).
+- Tutorial Kampf 2: schwerer (3 Runden, Blocken nötig), HP-Untergrenze 1 statt HP-Sprung, Blasen ohne Überdeckung (läuft).
+- Noch offen beim Nutzer: Geister neu zeichnen?; Soul Aegis + Radius-Gem (Soulforger, gesperrt); db2_endless Foil 150 %.
 
 ## Wartet auf Freigabe/Entscheidung des Nutzers
 - **Gegner-Grafiken (Punkt 6):** eingebaut und mit 0.9.11 veröffentlicht (19.12.). Offen: Geister (Moaning Wraith, Banshee, Phantom Shade) bewusst behalten? ~28 alte unerreichbare Gegner-SVGs löschen?
