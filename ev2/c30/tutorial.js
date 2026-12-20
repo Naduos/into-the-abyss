@@ -3,7 +3,7 @@
    "How to play"-Knopf, keine Tipps. Der Zustand liegt in eigenem Objekt TUTG (nicht in S), Speicher nur localStorage['dc-tips'].
    Im Tutorial sind alle anderen localStorage-Schreibzugriffe, abyssLog, Achievements, Run-Speicher und dc-seen gesperrt/zurückgesetzt. */
 (() => {
-const TUT_ENABLED = false;   /* Schalter: erst nach Freigabe durch den Nutzer auf true */
+const TUT_ENABLED = true;   /* Schalter: vom Nutzer am 20.12. fuer 0.9.13 freigegeben */
 const avail = () => TUT_ENABLED || window.TUT_FORCE === true;
 const TIPS_KEY = 'dc-tips';
 const LS = window.localStorage;
