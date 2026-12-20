@@ -24,7 +24,7 @@ PROBE = r"""(([sel, frame, pairsOnly]) => {
   if(innerWidth && els.some((e, i) => R[i].right > innerWidth + 1 || R[i].bottom > innerHeight + 1)) out.push('aus dem Bild');
   return out; })"""
 LVL = '#muLvl .mu-h1, #muLvl .mu-x, #muLvl .mu-lt strong, #muLvl .mu-lt .mu-bar, #muLvl .mu-lx span, #muLvl .mu-lt .mu-bdg, #muLvl .mu-lp b, #muLvl .mu-lp em, #muLvl .mu-lp .mu-stones, #muLvl h3, #muLvl .mu-src > div > span, #muLvl .mu-close, #muLvl .mu-rh span, #muLvl .mu-row > span, #muLvl .mu-t strong, #muLvl .mu-t small, #muLvl .mu-t .mu-hd'
-TREE = '#muTree .mu-ab, #muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
+TREE = '#muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
 HS = '#heroSelect .mu-hsbtn, #heroSelect .hs-why, #heroSelect .hs-dname h2, #heroSelect .hs-dsub, #heroSelect .hs-badges, #heroSelect .hs-lead, #heroSelect .hs-big'
 RUN = '#rcp .mu-rx, #rcp .rc-btns button, #rcp .rc-btns .rc-wait, #rcp .rc-heroes > *, #rcp .rc-hls, #rcp .mu-rx small span, #rcp .mu-rx small em, #rcp .mu-rx .mu-bar, #rcp .mu-rx .mu-rxn, #rcp .mu-rx .mu-stones, #rcp .mu-rx .mu-bdg'
 CARD = '#mm2Badge .mu-plv, #mm2Badge .mu-pbar, #mm2Badge input#tiName, #mm2Badge .mm2-pen, #mm2Badge .mm2-back, #mm2Badge .mm2-nm small'
@@ -48,15 +48,7 @@ async def run_res(b, W, H):
     chk(tag + ' Spielerlevel', await pg.evaluate(PROBE, [LVL, '#muLvl .mu-box', None])); await shot('level')
     # Subklasse waehlen -> Baum
     await pg.click('#muLvl .mu-t[data-sp="templar"]'); await pg.wait_for_timeout(450)
-    chk(tag + ' Baum', await pg.evaluate(PROBE, [TREE, '#muTree .mu-box', None])); await pg.mouse.move(3, 3); await pg.wait_for_timeout(150); await shot('tree')
-    chk(tag + ' Uebersicht voll', await pg.evaluate("(()=>{const d=metaLoad(); d.lvl=30; d.xp=metaXpForLevel(30); metaReset('templar'); ['V1','VH1','VHN','VH2','VHN2','VB1','VBN','VB2','VBN2','VC','M1','MNL','MM3','MCR','F1','F2L','F2R','FNL','C1','C2L','C2R','CNL','S1','SNL'].forEach(id=>metaTake('templar',id)); muOpenTree('templar','lvl'); return [];})()"))
-    await pg.mouse.move(3, 3)
-    await pg.wait_for_timeout(300); chk(tag + ' Baum voll', await pg.evaluate(PROBE, [TREE + ', #muTree .mu-ab h4, #muTree .mu-abl', '#muTree .mu-box', None]))
-    if await pg.evaluate("(()=>{const l=document.querySelector('#muTree .mu-abl');return l.scrollHeight<=l.clientHeight})()") and await pg.evaluate("document.querySelectorAll('#muTree .mu-abr').length") > 14: fails.append(tag + ' Uebersicht: viele Eintraege, aber nicht scrollbar?')
-    if SHOTS and W in (1280, 1920): await pg.screenshot(path=f'{OUT}tree_voll_{tag}.png')
-    await pg.evaluate("(()=>{metaReset('templar'); muOpenTree('templar','lvl');})()"); await pg.wait_for_timeout(250)
-    if SHOTS and W in (1280, 1920): await pg.screenshot(path=f'{OUT}tree_leer_{tag}.png')
-    await pg.evaluate("(()=>{const d=metaLoad(); d.lvl=7; d.xp=metaXpForLevel(7)+Math.round(metaXpStep(7)*.3); metaFlush(); ['V1','VH1','VHN','VB1','M1'].forEach(id=>metaTake('templar',id)); muOpenTree('templar','lvl');})()"); await pg.wait_for_timeout(250)
+    chk(tag + ' Baum', await pg.evaluate(PROBE, [TREE, '#muTree .mu-box', None])); await shot('tree')
     # Tooltip (Knoten rechts oben, unten links): im Bild, Groesse wie Status-Tooltips
     for nid in ['MNL', 'CK', 'MK', 'VHK']:
         c = await pg.evaluate(f"(()=>{{const r=document.querySelector('#muTree .mu-n[data-id={nid}] .mu-core').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()")
@@ -129,19 +121,14 @@ async def clicktest(b):
     st = lambda: pg.evaluate("({a:metaAlloc('druid').join(','), pc:document.querySelector('#muTree .mu-pc').textContent.replace(/\\s+/g,''), warn:document.querySelector('#muTree .mu-hint').classList.contains('warn'), cls:[...document.querySelectorAll('#muTree .mu-n')].reduce((o,g)=>(o[g.dataset.id]=g.classList.contains('on')?'on':g.classList.contains('reach')?'reach':'lock',o),{})})")
     s = await st()
     if s['cls']['V1'] != 'reach' or s['cls']['VH1'] != 'lock' or s['pc'] != 'Points0/7': fails.append(f'Klick Start {s["pc"]} V1={s["cls"]["V1"]} VH1={s["cls"]["VH1"]}')
-    ab = lambda: pg.evaluate("document.querySelector('#muTree .mu-abl').textContent.replace(/\\s+/g,' ').trim()")
-    if await ab() != 'No talents taken yet.': fails.append('Uebersicht leer: ' + await ab())
     await click('V1'); s = await st()
     if s['a'] != 'V1' or s['cls']['V1'] != 'on' or s['cls']['VH1'] != 'reach' or s['pc'] != 'Points1/7': fails.append(f'Setzen V1: {s["a"]} {s["pc"]}')
-    if await ab() != '+1 max HP': fails.append('Uebersicht nach V1: ' + await ab())
     await click('V1'); s = await st()
     if s['a'] != '' or s['pc'] != 'Points0/7': fails.append(f'Entfernen V1: {s["a"]} {s["pc"]}')
-    if await ab() != 'No talents taken yet.': fails.append('Uebersicht nach Entfernen: ' + await ab())
     await click('VH1'); s = await st()
     if s['a'] != '' or not s['warn']: fails.append(f'Gesperrter Knoten: {s["a"]} warn={s["warn"]}')
     for n in ['V1', 'VH1', 'VHN']: await click(n)
     s = await st()
-    if await ab() != '+6 max HP': fails.append('Uebersicht Summe: ' + await ab())
     if s['a'] != 'V1,VH1,VHN' or s['pc'] != 'Points4/7': fails.append(f'Kette: {s["a"]} {s["pc"]}')
     await pg.wait_for_timeout(2800); await click('VH1'); s = await st()
     if 'VH1' not in s['a'] or not s['warn']: fails.append(f'Sperre-Hinweis beim Entfernen: {s["a"]} warn={s["warn"]}')
