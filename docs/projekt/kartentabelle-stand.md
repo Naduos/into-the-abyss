@@ -1,0 +1,15 @@
+# Kartentabelle: Stand des Abgleichs
+
+Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
+
+## Abgleich 20.12.2026
+- Quelle: Export aus der gebauten HTML (1257 Karten, 48 Gifts, 31 Karten-Blätter, alle Subklassen inkl. Chainweaver und Runebinder; `SB_LOCKED` in cardxl.py entfernt).
+- Karten (Kosten, Werte, Texte, Seltenheit, Ziel, alle 4 Varianten): in allen Blättern deckungsgleich, bis auf 2 Karten in Diss Rapper (Treffer 1 ergänzt: Rap Sheet, Exposed).
+- Passiv/Startdeck: 7 Textzellen angeglichen (Knockout Champion Passiv, Thornwarden/Thief/Nightblade/Chainweaver Startdeck-Kurztexte, Dreamweaver Passiv, Diss Rapper Passiv und Punchline).
+- Soulforger-Gifts: alle 48 Gifts inkl. Tempered-Spalte deckungsgleich.
+- Übersicht: Zeile Runebinder ergänzt, Summe auf 1257, Kopfzeile ohne „gesperrt“, Hinweis 6 aktualisiert.
+- Offen: Reihenfolge der Karten in Melody und Diss Rapper weicht vom Spiel ab (nur Sortierung). Bild-Links (IMAGE) für Karten auf GitHub-Zweig `kartenbilder`; es gab keine neuen Karten, daher keine neuen Bilder nötig.
+- Nicht übernommen (Export-Artefakte): Zusatz „(40)“ bei Belt It Out, Zustandstext bei Remember This.
+
+## Kartenchanges (Seite 1, unverändert)
+Alle Zeilen bis 17.12. haben einen Status: Pop Idol 14.12. (3 umgesetzt, Earworm abgelehnt), Melody 14.12. (8 Karten umgesetzt, Grand Fermata abgelehnt), Soulforger Rework V2 und Prepare-Block 14.12., Chainweaver Rework 15.12., Diss Rapper 17.12. (Prüfungen erledigt, alle Vorschläge umgesetzt). Keine offenen Wünsche.

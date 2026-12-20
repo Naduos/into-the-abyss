@@ -22,8 +22,7 @@ Auf dem Soulforger-Blatt steht zwischen Kartentabelle und Passiv-/Startdeck-Bloc
 "Tailored Gifts" (Tailored Gifts aller freigeschalteten Subklassen aus SF_GIFTS, gleiche Spalten, Spalte C = "Fuer Subklasse"
 statt Seltenheit, am Ende Spalte "Tempered (+50 %)" mit dem Text der getemperten Normal-Fassung).
 
-Ausgeschlossen: Fluch, Token/temporaere Karten, gesperrte Subklassen (SB_LOCKED: Chainweaver, Runebinder; ihre Blaetter fehlen
-ganz), Karten ohne Pool (noPool), vom Soulforger erzeugte Karten (ausser den Gifts im eigenen Abschnitt). Blattname = Subklassenname wie im Spiel; je Ueberklasse ein Blatt
+Ausgeschlossen: Fluch, Token/temporaere Karten, gesperrte Subklassen (s.locked), Karten ohne Pool (noPool), vom Soulforger erzeugte Karten (ausser den Gifts im eigenen Abschnitt). Blattname = Subklassenname wie im Spiel; je Ueberklasse ein Blatt
 "<Ueberklasse> - Allgemein" (mit Gedankenstrich) fuer die allgemeinen Klassenkarten.
 Bilder: nur Fassung 2, JPEG q82, 110 px breit (PNG waere >100 MB). Zwischenstand der Bilder liegt in
 <out>/img (PNG, fortsetzbar) und <out>/img_jpg."""
@@ -76,7 +75,7 @@ EXTRACT_JS = r"""
 GIFT_JS = r"""
 ([hid]) => {
   const h = S.heroes[hid]; const out = []; const _cxR = _cxN();
-  const locked = id => typeof SB_LOCKED !== 'undefined' && SB_LOCKED.includes(id);
+  const locked = id => false;
   for(const cls of CLASS_ORDER) for(const sp of SPECS[cls]){
     if(sp.locked || locked(sp.id) || !SF_GIFTS[sp.id]) continue;
     for(const kind of ['off', 'def']){
@@ -185,7 +184,7 @@ async def read_game(game, out, want_images):
             bak.push([hh, hh.servants, hh.status && hh.status.depth]);
             if(hh.servants) hh.servants = []; if(hh.status && hh.status.depth) hh.status.depth = 0; }
           return () => { for(const [hh, sv, dp] of bak){ if(sv) hh.servants = sv; if(dp) hh.status.depth = dp; } }; }""")  # Diener/Depth neutral
-        specs = await pg.evaluate("CLASS_ORDER.flatMap(h=>SPECS[h].filter(s=>!s.locked && !(typeof SB_LOCKED !== 'undefined' && SB_LOCKED.includes(s.id))).map(s=>[h,s.id,s.name]))")
+        specs = await pg.evaluate("CLASS_ORDER.flatMap(h=>SPECS[h].filter(s=>!s.locked).map(s=>[h,s.id,s.name]))")
         done = set()
         for hid, sid, name in specs:
             await start_run(pg, 9, {hid: sid}, [hid])
