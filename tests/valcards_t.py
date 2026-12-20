@@ -46,6 +46,19 @@ async def head_test(p):
         rec(f'{k}: Gem-Bonus im Angriffsmodus farbig (nicht weiss)', r['col'] and all(c in ('rgb(255, 224, 138)', 'rgb(125, 255, 138)') for c in r['col']), r['col'])
         rec(f'{k}: Angriffsmodus-Text mit Gem (Deal/Hit, kein Heiltext, Wert hoeher)', ok1, r)
 
+async def lock_test(p):
+    """Sperren: kein Gem ohne sichtbare Wirkung (Stage Presence = Verhaeltnis/Schwelle, Anzahl, Pro-Stapel)."""
+    b, pg, errs = await boot(p, ('knight', 'mage'), 21); await pg.evaluate(HELP)
+    r = await pg.evaluate("""() => { const o = {}, G = t => ({type:t, tier:2, id:1}); for(const k of ['sgstagepres', 'aegisseraph', 'reclaimblood', 'atonement']) o[k] = canSocket(newCard(k), G('damage')); o.protGuard = canSocket(newCard('cw_guardiannetwork'), G('protection')); o.protLiving = canSocket(newCard('cw_livingweave'), G('protection'));
+      const strip = h => h.replace(/<[^>]*>/g, '').replace(/\\s+/g, ' '); const bad = [];
+      for(const k of Object.keys(CARDS)){ const d = CARDS[k]; if(d.curse) continue; for(const up of [0, 1]){ const c = {...newCard(k), upgraded:!!up, gems:[]}; let r; try { r = canSocket(c, G('damage')); } catch(e){ continue; } if(r) continue;
+        let a, b; try { a = strip(cardDesc(c)); b = strip(cardDesc({...c, gems:[G('damage')]})); } catch(e){ continue; } if(a === b) bad.push(k + (up ? '+' : '')); } }
+      o.noEffect = bad; return o; }""")
+    for k in ['sgstagepres', 'aegisseraph', 'reclaimblood', 'atonement', 'protGuard', 'protLiving']:
+        rec(f'{k}: gesperrt', r[k] != '', r[k])
+    rec('Value: keine Karte nimmt Value an, ohne dass sich der Text aendert', not r['noEffect'], r['noEffect'][:30])
+    await b.close()
+
 async def main():
     async with async_playwright() as p:
         for hid, spec, key, setup, meas in [x for x in CASES if not os.environ.get('ONLY') or x[2] in os.environ['ONLY'].split(',')]:
@@ -64,6 +77,6 @@ async def main():
                 rec(f'{key}: Fehler', False, e)
             await b.close()
     async with async_playwright() as p2:
-        await head_test(p2)
+        await head_test(p2); await lock_test(p2)
     bad = [n for n, ok, d in R if not ok]; print('FAILED' if bad else 'ALL OK', len(bad)); raise SystemExit(1 if bad else 0)
 asyncio.run(main())

@@ -3,6 +3,8 @@
    Neu hier: Sacrifice-Block (Tribute of the Deep, Tidal Offering), Buff-Heilung (White Hart, Dreamcatcher), Sonata (+Wert auf jede der 3 Heilungen),
    Reverberation (Heilung in % max HP: +5 %-Punkte je Stufe, Regel "% bonus" des Value-Gems), Heart of the Network ("heals N more HP").
    Bewusst NICHT: Pro-Stapel-Werte (GMV_PER: Blazing Heart, Crowd Surf, Lucid Gift, Unspool) und Obergrenzen (Cover Up "max 4"), Lament (Token). */
+/* Value bleibt gesperrt: Anzahl statt Wert (Aegis of the Seraph: Zahl verhinderter Debuffs) und Pro-Stapel-Heilung (Reclaim Blood, Atonement; wie GMV_PER) */
+const VC_NO = new Set(['aegisseraph', 'reclaimblood', 'atonement']), VC_NOPROT = new Set(['cw_guardiannetwork', 'cw_livingweave']);   // Protection aendert dort den Text nicht (Audit 21.12.)
 const VC_SACRIFICE = new Set(['deeptribute', 'tidaloffering']), VC_BUFFN = new Set(['c3_whitehart', 'c3_dreamcatcher']);
 try { if(!GMV_VAL_PCT.includes('sgReverb')) GMV_VAL_PCT.push('sgReverb'); } catch(e){}
 { const _st = stats; stats = function(c){
@@ -28,7 +30,9 @@ try { if(!GMV_VAL_PCT.includes('sgReverb')) GMV_VAL_PCT.push('sgReverb'); } catc
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments);
     try { if(r && /^No Damage, Block or Heal/.test(r) && g && g.type === 'damage' && !g.rune && c && c.key){
-      const d = CARDS[c.key]; if(d && !d.curse && !C3_ATKGEM_NONE.has(c.key)){
+      const d = CARDS[c.key]; if(d && !d.curse && !C3_ATKGEM_NONE.has(c.key) && !VC_NO.has(c.key)){
         const strip = s => JSON.stringify(s, (k, v) => k === '_flex' ? undefined : v);
-        if(strip(stats({...c, gems:[{type:'damage', tier:1, id:-1}]})) !== strip(stats({...c, gems:[]}))) return ''; } } } catch(e){}
+        const dt = x => cardDesc(x).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');   // sichtbarer Text muss sich aendern (Regel 13: nie ein Gem ohne Wirkung)
+        if(strip(stats({...c, gems:[{type:'damage', tier:1, id:-1}]})) !== strip(stats({...c, gems:[]})) && dt({...c, gems:[{type:'damage', tier:1, id:-1}]}) !== dt({...c, gems:[]}) ){ (window.VC_OPENED = window.VC_OPENED || {})[c.key] = 'stats'; return ''; } } } } catch(e){}
+    if(!r && g && g.type === 'protection' && !g.rune && c && VC_NOPROT.has(c.key)) return 'No Block on this card';
     return r; }; }

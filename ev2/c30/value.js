@@ -34,7 +34,7 @@ function c3ValTableOk(c){ const d = CARDS[c.key]; if(!d || d.curse) return false
     try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
         const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:[]}); const P = c3ValueParts(s); if(P.B || P.H || P.P) r = ''; } } }
     catch(e){}
-    try { if(r && g && g.type === 'damage' && !g.rune && c && c3ValTableOk(c)) r = ''; } catch(e){}   // Tabellen-Karten (Chainweaver/Soulforger/Runebinder) mit flachem Block-/Heilwert im Text, z. B. Steady Weave
+    try { if(r && g && g.type === 'damage' && !g.rune && c && c3ValTableOk(c)){ r = ''; (window.VC_OPENED = window.VC_OPENED || {})[c.key] = 'table'; } } catch(e){}   // Tabellen-Karten (Chainweaver/Soulforger/Runebinder) mit flachem Block-/Heilwert im Text, z. B. Steady Weave
     if(r && /damage/i.test(r) && g && g.type === 'damage') r = 'No Damage, Block or Heal on this card';
     return r; }; }
 /* Edelsteine ohne Wirkung (Audit 01.12.): Flüche nehmen keine Edelsteine; Lightning wirkt nicht auf Elemental Fusion */
