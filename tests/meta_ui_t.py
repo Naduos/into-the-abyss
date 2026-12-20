@@ -1,0 +1,153 @@
+# Metaprogression-Oberflaeche (meta_ui.js): Ueberlappungsmessung bei mehreren Aufloesungen + Klicktest im Talentbaum + Bilder.
+# Aufruf (private Kopie!): GAME=/tmp/mui/g.html python3 tests/meta_ui_t.py [--shots]
+# Bilder (mit --shots) nach /home/claude/dev/bilder/meta/<name>_<B>x<H>.png
+import asyncio, os, sys, json
+from playwright.async_api import async_playwright
+GAME = os.environ.get('GAME', '/tmp/mui/g.html')
+OUT = '/home/claude/dev/bilder/meta/'
+SHOTS = '--shots' in sys.argv
+RES = [(1280, 720), (1366, 768), (1920, 1080), (2560, 1440)]
+INIT = """localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],tutAsked:true,tutDone:true}));
+if(!localStorage.getItem('abyssMeta')) localStorage.setItem('abyssMeta', JSON.stringify({v:1,xp:%d,lvl:0,alloc:{templar:['V1','VH1','VHN','VB1','M1']},retro:true,ach:{},runs:12,uiSeen:5}));"""
+# Messfunktion: harte Elemente paarweise (nicht ineinander verschachtelt), Ueberlappung in Buehnen-Pixeln^2; Texte, die abgeschnitten werden; Elemente ausserhalb des Rahmens
+PROBE = r"""(([sel, frame, pairsOnly]) => {
+  const sc = Math.min(innerWidth / 1280, innerHeight / 720), vis = e => { const r = e.getBoundingClientRect(); if(r.width < 2 || r.height < 2) return false; const cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > .05; };
+  const els = [...document.querySelectorAll(sel)].filter(vis), R = els.map(e => e.getBoundingClientRect()), out = [];
+  const nm = e => (e.id ? '#' + e.id : '') + '.' + String(e.className && e.className.baseVal !== undefined ? e.className.baseVal : e.className).split(' ')[0] + (e.dataset && e.dataset.id ? '[' + e.dataset.id + ']' : '') + ':' + (e.textContent || '').trim().slice(0, 18);
+  for(let i = 0; i < els.length; i++) for(let j = i + 1; j < els.length; j++){
+    if(els[i].contains(els[j]) || els[j].contains(els[i])) continue;
+    if(pairsOnly && !pairsOnly.some(([a, b]) => (els[i].matches(a) && els[j].matches(b)) || (els[i].matches(b) && els[j].matches(a)))) continue;
+    const a = R[i], b = R[j], ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)) / (sc * sc);
+    if(ov > 1.5) out.push('ueberlappt ' + nm(els[i]) + ' / ' + nm(els[j]) + ' ' + Math.round(ov)); }
+  els.forEach(e => { if(e instanceof HTMLElement && e.clientWidth > 0 && !e.querySelector('svg,input') && e.scrollWidth > e.clientWidth + 1) out.push('abgeschnitten ' + nm(e) + ' ' + e.scrollWidth + '>' + e.clientWidth); });
+  if(frame){ const f = document.querySelector(frame); if(f){ const F = f.getBoundingClientRect(); els.forEach((e, i) => { const r = R[i]; if(r.left < F.left - 1 || r.right > F.right + 1 || r.top < F.top - 1 || r.bottom > F.bottom + 1) out.push('ausserhalb ' + nm(e)); }); } }
+  if(innerWidth && els.some((e, i) => R[i].right > innerWidth + 1 || R[i].bottom > innerHeight + 1)) out.push('aus dem Bild');
+  return out; })"""
+LVL = '#muLvl .mu-h1, #muLvl .mu-x, #muLvl .mu-lt strong, #muLvl .mu-lt .mu-bar, #muLvl .mu-lx span, #muLvl .mu-lt .mu-bdg, #muLvl .mu-lp b, #muLvl .mu-lp em, #muLvl .mu-lp .mu-stones, #muLvl h3, #muLvl .mu-src > div > span, #muLvl .mu-close, #muLvl .mu-rh span, #muLvl .mu-row > span, #muLvl .mu-t strong, #muLvl .mu-t small, #muLvl .mu-t .mu-hd'
+TREE = '#muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-cls h4, #muTree .mu-cls div, #muTree .mu-legend span, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
+HS = '#heroSelect .mu-hsbtn, #heroSelect .hs-why, #heroSelect .hs-dname h2, #heroSelect .hs-dsub, #heroSelect .hs-badges, #heroSelect .hs-lead, #heroSelect .hs-big'
+RUN = '#rcp .mu-rx, #rcp .rc-btns button, #rcp .rc-btns .rc-wait, #rcp .rc-heroes > *, #rcp .rc-hls, #rcp .mu-rx small span, #rcp .mu-rx small em, #rcp .mu-rx .mu-bar, #rcp .mu-rx .mu-rxn, #rcp .mu-rx .mu-stones, #rcp .mu-rx .mu-bdg'
+CARD = '#mm2Badge .mu-plv, #mm2Badge .mu-pbar, #mm2Badge input#tiName, #mm2Badge .mm2-pen, #mm2Badge .mm2-back, #mm2Badge .mm2-nm small'
+fails = []
+# Level 7 (7 Punkte), 2 davon neu (Marker); unabhaengig von der XP-Kurve
+SETLV = "(()=>{const d=metaLoad(); if(d.lvl!==7){ d.xp=metaXpForLevel(7)+Math.round(metaXpStep(7)*.3); d.lvl=7; d.uiSeen=5; metaFlush(); } try{muTitle();}catch(e){} })()"
+def chk(tag, res):
+    if res: fails.append(f'{tag}: ' + '; '.join(res[:6]))
+async def run_res(b, W, H):
+    tag = f'{W}x{H}'
+    pg = await b.new_page(viewport={'width':W, 'height':H}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.add_init_script(INIT % 800)
+    await pg.goto('file://' + GAME); await pg.wait_for_timeout(2200)
+    await pg.evaluate(SETLV)
+    shot = lambda n: pg.screenshot(path=f'{OUT}{n}_{tag}.png') if SHOTS else asyncio.sleep(0)
+    # Player-Karte
+    chk(tag + ' Karte', await pg.evaluate(PROBE, [CARD, '#mm2Badge', None])); await shot('menu')
+    if not await pg.evaluate("!!document.querySelector('#mm2Badge .mu-new')"): fails.append(tag + ' Karte: kein Marker fuer neue Punkte')
+    await pg.click('#mm2Badge .mm2-nm small'); await pg.wait_for_timeout(450)
+    if not await pg.evaluate("!!document.getElementById('muLvl')"): fails.append(tag + ' Klick auf Player-Karte oeffnet kein Spielerlevel-Fenster')
+    chk(tag + ' Spielerlevel', await pg.evaluate(PROBE, [LVL, '#muLvl .mu-box', None])); await shot('level')
+    # Subklasse waehlen -> Baum
+    await pg.click('#muLvl .mu-t[data-sp="templar"]'); await pg.wait_for_timeout(450)
+    chk(tag + ' Baum', await pg.evaluate(PROBE, [TREE, '#muTree .mu-box', None])); await shot('tree')
+    # Tooltip (Knoten rechts oben, unten links): im Bild, Groesse wie Status-Tooltips
+    for nid in ['MNL', 'CK', 'MK', 'VHK']:
+        c = await pg.evaluate(f"(()=>{{const r=document.querySelector('#muTree .mu-n[data-id={nid}] .mu-core').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()")
+        await pg.mouse.move(*c); await pg.wait_for_timeout(250)
+        t = await pg.evaluate("(()=>{const t=document.getElementById('tip'),r=t.getBoundingClientRect();return {show:t.classList.contains('show'),l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,txt:t.textContent.slice(0,40)}})()")
+        if not t['show'] or t['l'] < 0 or t['t'] < 0 or t['r'] > W or t['b'] > H: fails.append(f'{tag} Tooltip {nid}: {t}')
+        sc = min(W / 1280, H / 720)
+        if t['w'] / sc > 300: fails.append(f'{tag} Tooltip {nid} zu breit {t["w"]}')
+        if nid == 'MNL': await shot('tree_tip')
+    await pg.mouse.move(5, 5)
+    # Zurueck -> Spielerlevel, Esc schliesst
+    await pg.click('#muTree #muBack'); await pg.wait_for_timeout(300)
+    if not await pg.evaluate("!!document.getElementById('muLvl') && !document.getElementById('muTree')"): fails.append(tag + ' Zurueck fuehrt nicht ins Spielerlevel')
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+    if await pg.evaluate("!!document.querySelector('.mu-win')"): fails.append(tag + ' Esc schliesst nicht')
+    if await pg.evaluate("!!document.querySelector('#mm2Badge .mu-new')"): fails.append(tag + ' Marker bleibt nach dem Ansehen')
+    # Heldenwahl-Knopf
+    await pg.click('#tiPlay'); await pg.wait_for_timeout(400); await pg.click('#tiSolo'); await pg.wait_for_timeout(700)
+    await pg.wait_for_selector('.tpl-et'); await pg.wait_for_timeout(300); await pg.click('.tpl-et >> nth=0')
+    await pg.wait_for_selector('#heroSelect.show .hs-act', timeout=8000); await pg.wait_for_timeout(500)
+    for spec in ['templar', 'drunkmaster', 'acolyte', 'streetfighter']:
+        await pg.evaluate(f"(()=>{{const L=Object.keys(SPECS).flatMap(c=>SPECS[c].map(s=>[c,s.id])); const f=L.find(x=>x[1]==='{spec}')||L[0]; HSEL.view=f; drawHeroSelect();}})()"); await pg.wait_for_timeout(150)
+        chk(f'{tag} Heldenwahl {spec}', await pg.evaluate(PROBE, [HS, '#heroSelect .hs-detail', None]))
+    await pg.evaluate("(()=>{HSEL.view=['knight','templar'];drawHeroSelect();})()"); await pg.wait_for_timeout(150); await shot('heroselect')
+    team0 = await pg.evaluate("JSON.stringify(HSEL.ctx && HSEL.ctx.team)")
+    await pg.click('#heroSelect .mu-hsbtn'); await pg.wait_for_timeout(350)
+    if not await pg.evaluate("!!document.getElementById('muTree') && MU.spec==='templar'"): fails.append(tag + ' Heldenwahl-Knopf oeffnet den Baum nicht')
+    await pg.click('#muTree #muBack'); await pg.wait_for_timeout(250)
+    if await pg.evaluate("!!document.querySelector('.mu-win')") or not await pg.evaluate("!!document.querySelector('#heroSelect.show')") or team0 != await pg.evaluate("JSON.stringify(HSEL.ctx && HSEL.ctx.team)"):
+        fails.append(tag + ' Zurueck zur Heldenwahl / Auswahl veraendert')
+    # Run-Ende (XP-Animation mit zwei Level-Ups)
+    await pg.evaluate("""async()=>{ try{hideHeroSelect();}catch(e){} const party=Object.keys(SPECS).slice(0,4);const specs=Object.fromEntries(party.map(i=>[i,SPECS[i][0].id]));
+      dispatch({t:'start', seed:11, roles:Object.fromEntries(party.map(i => [i, 'host'])), party, specs, mode:'solo', difficulty:'normal', diffMods:[], dm:1});
+      await sleep(1200); S.room=7; const d=metaLoad(); const x0=metaXpForLevel(6)+Math.round(metaXpStep(6)*.4), x1=metaXpForLevel(8)+Math.round(metaXpStep(8)*.35); d.xp=x1; d.lvl=metaLvlOf(x1); d.uiSeen=6; META.ended=S.rs;
+      META.lastGain={xpBefore:x0,xpAfter:x1,lvlBefore:6,lvlAfter:d.lvl,gained:x1-x0,parts:[{why:'run',n:300},{why:'defeat',n:-150},{why:'achievements',n:140}],ptsBefore:6,ptsAfter:Math.min(25,d.lvl),won:false,score:0};
+      recapShow(false); }""")
+    await pg.wait_for_timeout(1400); await pg.mouse.click(3, 3); await pg.wait_for_timeout(150); await pg.mouse.click(3, 3)
+    frames = [800, 450, 350, 300, 400, 1200]
+    for i, t in enumerate(frames):
+        await pg.wait_for_timeout(t)
+        if SHOTS and W == 1280: await pg.screenshot(path=f'{OUT}runend_{i}_{tag}.png')
+    chk(tag + ' Run-Ende', await pg.evaluate(PROBE, [RUN, '#rcp', None])); await shot('runend')
+    st = await pg.evaluate("(()=>({lv:document.querySelector('.mu-rx.l .mu-bn span').textContent, xp:document.querySelector('.mu-rx.l small em').textContent, pts:document.querySelectorAll('.mu-rx.r .mu-stones i.on').length, glow:document.querySelector('.mu-rx.r').classList.contains('glow')}))()")
+    if st['lv'] != '8' or st['xp'] != '+' + str(await pg.evaluate("META.lastGain.gained.toLocaleString('en-US')")) + ' XP' or st['pts'] != 8 or not st['glow']: fails.append(f'{tag} Run-Ende Endstand falsch {st}')
+    if errs: fails.append(tag + ' Fehler: ' + '; '.join(errs[:3]))
+    await pg.close()
+
+async def clicktest(b):
+    pg = await b.new_page(viewport={'width':1280, 'height':720}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.add_init_script(INIT % 800); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2000)
+    await pg.evaluate(SETLV)
+    await pg.evaluate("metaReset('druid'); muOpenTree('druid','lvl')"); await pg.wait_for_timeout(300)
+    async def click(nid):
+        c = await pg.evaluate(f"(()=>{{const r=document.querySelector('#muTree .mu-n[data-id={nid}] .mu-core').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()")
+        await pg.mouse.click(*c); await pg.wait_for_timeout(120)
+    st = lambda: pg.evaluate("({a:metaAlloc('druid').join(','), pc:document.querySelector('#muTree .mu-pc').textContent.replace(/\\s+/g,''), warn:document.querySelector('#muTree .mu-hint').classList.contains('warn'), cls:[...document.querySelectorAll('#muTree .mu-n')].reduce((o,g)=>(o[g.dataset.id]=g.classList.contains('on')?'on':g.classList.contains('reach')?'reach':'lock',o),{})})")
+    s = await st()
+    if s['cls']['V1'] != 'reach' or s['cls']['VH1'] != 'lock' or s['pc'] != 'Points0/7': fails.append(f'Klick Start {s["pc"]} V1={s["cls"]["V1"]} VH1={s["cls"]["VH1"]}')
+    await click('V1'); s = await st()
+    if s['a'] != 'V1' or s['cls']['V1'] != 'on' or s['cls']['VH1'] != 'reach' or s['pc'] != 'Points1/7': fails.append(f'Setzen V1: {s["a"]} {s["pc"]}')
+    await click('V1'); s = await st()
+    if s['a'] != '' or s['pc'] != 'Points0/7': fails.append(f'Entfernen V1: {s["a"]} {s["pc"]}')
+    await click('VH1'); s = await st()
+    if s['a'] != '' or not s['warn']: fails.append(f'Gesperrter Knoten: {s["a"]} warn={s["warn"]}')
+    for n in ['V1', 'VH1', 'VHN']: await click(n)
+    s = await st()
+    if s['a'] != 'V1,VH1,VHN' or s['pc'] != 'Points4/7': fails.append(f'Kette: {s["a"]} {s["pc"]}')
+    await pg.wait_for_timeout(2800); await click('VH1'); s = await st()
+    if 'VH1' not in s['a'] or not s['warn']: fails.append(f'Sperre-Hinweis beim Entfernen: {s["a"]} warn={s["warn"]}')
+    if not await pg.evaluate("document.querySelector('#muTree .mu-n[data-id=VHN]').classList.contains('blk')"): fails.append('abhaengiger Knoten blinkt nicht')
+    await click('VHN'); await click('VH1'); s = await st()
+    if s['a'] != 'V1': fails.append(f'Aussen zuerst entfernen: {s["a"]}')
+    # zu wenig Punkte: 7 Punkte -> V1 VH1 VHN VH2 VHN2 (1+1+2+1+2 = 7), dann VH3 (1) geht nicht
+    for n in ['VH1', 'VHN', 'VH2', 'VHN2']: await click(n)
+    s = await st()
+    if s['pc'] != 'Points7/7': fails.append(f'Voll: {s["pc"]}')
+    await pg.wait_for_timeout(2800); await click('VH3'); s = await st()
+    if 'VH3' in s['a'] or not s['warn']: fails.append(f'Zu wenig Punkte: {s["a"]} warn={s["warn"]}')
+    # Reset: erster Klick fragt nach, zweiter setzt zurueck
+    await pg.click('#muTree #muReset'); s = await st()
+    if s['a'] == '': fails.append('Reset ohne Nachfrage')
+    await pg.click('#muTree #muReset'); await pg.wait_for_timeout(150); s = await st()
+    if s['a'] != '' or s['pc'] != 'Points0/7': fails.append(f'Reset: {s["a"]} {s["pc"]}')
+    # Speicher: nach Neuladen noch da
+    await click('V1'); s = await st()
+    if s['a'] != 'V1': fails.append(f'Setzen nach Reset: {s["a"]}')
+    await pg.evaluate("metaFlush()"); await pg.reload(); await pg.wait_for_timeout(1500)
+    v = await pg.evaluate("metaAlloc('druid').join(',') + ' | ' + (localStorage.getItem('abyssMeta')||'').slice(0,160)")
+    if not v.startswith('V1 '): fails.append('Speicher nach Neuladen: ' + v)
+    if errs: fails.append('Klicktest Fehler: ' + '; '.join(errs[:3]))
+    await pg.close()
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        await clicktest(b)
+        if '--click' in sys.argv: RES[:] = []
+        for W, H in RES: await run_res(b, W, H)
+        await b.close()
+    print('meta_ui:', 'OK' if not fails else f'{len(fails)} Fehler')
+    for f in fails: print(' -', f)
+asyncio.run(main())
