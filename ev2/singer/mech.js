@@ -392,10 +392,10 @@ krPost = async function(h, c, s, d, K){
     else living().forEach(u => sgHealOut(h, u, Math.round(u.maxHp * x.sgReverb / 100), true));
     if(x.sgReverbDraw) living().filter(u => u !== h).forEach(u => drawCards(u, 1)); }
   if(x.sgSonata){ if(!PREVIEW) h.sgSonataFight = S.fight;
-    const vals = [30, 20, 10]; if(x.sgSonataLast) vals.push(10);
+    const sv = x.sgSonVal | 0, vals = [30 + sv, 20 + sv, 10 + sv]; if(x.sgSonataLast) vals.push(10 + sv);   // sgSonVal = Value-Gem (c30/valcards.js)
     if(sgHeadHeal(h, d) && eT){ const al = alive(); const fromBack = al.indexOf(eT) > (al.length - 1) / 2; const row = fromBack ? al.slice().reverse() : al; row.slice(0, vals.length).forEach((e, i) => sgStrike(h, e, vals[i] || 10)); }
     else { const F = formationLiving(); const fromBack = F.indexOf(rec) > (F.length - 1) / 2; const row = fromBack ? F.slice().reverse() : F;
-      row.forEach((u, i) => { const v = i < vals.length ? vals[i] : (x.sgSonataLast && i === row.length - 1 ? 10 : 0); if(v) sgHealOut(h, u, v, true); }); }
+      row.forEach((u, i) => { const v = i < vals.length ? vals[i] : (x.sgSonataLast && i === row.length - 1 ? 10 + sv : 0); if(v) sgHealOut(h, u, v, true); }); }
   }
   if(x.sgCleanse) sgCleanse(rec, x.sgCleanse);
   if(x.sgCleanseSelf) sgCleanse(h, 1);
