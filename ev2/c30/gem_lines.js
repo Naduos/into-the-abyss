@@ -10,7 +10,7 @@ const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|St
       /* c3fix (Soulforger/Chainweaver/Runebinder) leert L: Zeilen der Deck-/Zug-Gems (m2DescPost-Huellen) wiederherstellen */
       if(pre.length){ const miss = pre.filter(l => !L.includes(l)); if(miss.length){ const i = L.findIndex(l => /vanishkw/.test(l)); L.splice(i < 0 ? L.length : i, 0, ...miss); } }
       /* 20.12.: Karten mit Heldenziel (Any hero): der Block geht an den Zielhelden, nicht an den Spieler -> "The hero gains X Block." */
-      { const BL = /^Gain (<b[^>]*>\d+<\/b> Block\.)$/; if(!GM_PROT_BUSY && L.some(l => typeof l === 'string' && BL.test(l)) && typeof gaMode === 'function' && gaMode(c) === 'ally') for(let i = 0; i < L.length; i++) if(typeof L[i] === 'string' && BL.test(L[i])) L[i] = L[i].replace(BL, 'The hero gains $1'); }
+      { const BL = /^Gain (<b[^>]*>\d+<\/b> Block\.)$/; if(!GM_PROT_BUSY && L.some(l => typeof l === 'string' && BL.test(l)) && typeof gaMode === 'function' && gaMode(c) === 'ally') for(let i = 0; i < L.length; i++) if(typeof L[i] === 'string' && BL.test(L[i]) && s && +(L[i].match(/>(\d+)</) || [])[1] === s.block) L[i] = L[i].replace(BL, 'The hero gains $1'); }   // 21.12.: nur der Karten-Block (s.block) geht ans Ziel; Eigen-Block aus Sonderwirkungen (Showstopper: Idol) bleibt 'Gain'
       const gs = (c && c.gems || []).filter(g => g && !g.rune); if(!gs.length || !s) return r;
       let b0 = null; try { b0 = stats({...c, gems:[]}); } catch(e){} b0 = b0 || {};
       const has = t => gs.some(g => g.type === t), txt = () => L.filter(l => !/^<span class="c(3)?nd/.test(l)).join(' ').replace(/<[^>]+>/g, ' ');
