@@ -205,6 +205,7 @@ _js += '\n' + open(_D + 'tipscale.js').read()   # 20.12.: Status-Tooltips skalie
 _js += '\n' + open(_D + 'spiritbond_gem.js').read()   # 20.12.: Spirit Bond nimmt Edelsteine (Bonus-Werte als Kartenwerte); ganz am Ende, nach gem_status_fx/gem_vals/bal1214_b
 _js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (Talentbaum-Daten, Konto-XP/Level, Speicher, Start-Aktion, Achievement-XP); vor meta_ui.js
 _js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B (Wirkungen der allgemeinen Knoten)
+_js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase C (Klassenknoten VC/MCR/CCR/SCR je Subklasse)
 _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -466,6 +467,7 @@ R("""      if(t % 3 === 1) return {aegis:low ? 24 : 18, atk:'normal', dmg:8, cle
 
 # 30.11. abends: Knockout Champion neu (Counter Punch)
 R("""PUNCH_HEAL = 0.35,""", """PUNCH_HEAL = 0.10,""")   # 01.12.: Champion's Blood heilt 10 % statt 35 %
+R("const PUNCH_HP_PCT = 0.10, PUNCH_HEAL = 0.10, ", "let PUNCH_HEAL = 0.10; const PUNCH_HP_PCT = 0.10, ")   # 20.12.: Metaprogression Phase C: Knockout VC (Counter Punch heilt 15 %)
 R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""")   # 08.12. (Nutzer): Guard max 50 %
 R("""    if(s.fury){ gainFury(h, s.fury); await checkPunch(h); }""", """    if(s.fury){ gainFury(h, s.fury, 'card'); }   // Counter Punch feuert nur zu Beginn/Ende des eigenen Zugs""")
 _n = s.count("gainFury(h, 1);"); assert _n == 2, _n

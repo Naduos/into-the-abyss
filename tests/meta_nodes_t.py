@@ -2,7 +2,10 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 # Metaprogression Phase B (20.12.): Wirkung jedes allgemeinen Knotens (ohne die 4 Klassenknoten) x alle 24 Subklassen, Vorher/Nachher-Messwerte, Koop-Hash.
 # Aufruf: GAME=/pfad/kopie.html python3 tests/meta_nodes_t.py [bilderordner]   (nie auf src/game.html)
-SEC = os.environ.get('SEC', 'ABCDEFG'); GAME = os.environ.get('GAME', '/tmp/metafx/g.html'); OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/dev/bilder/meta'
+SEC = os.environ.get('SEC', 'ABCDEFG')
+if 'cls' in SEC:   # Phase C (20.12.): Klassenknoten je Subklasse -> eigene Datei
+    os.execv(sys.executable, [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'meta_cls_t.py')] + sys.argv[1:])
+GAME = os.environ.get('GAME', '/tmp/metafx/g.html'); OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/dev/bilder/meta'
 os.makedirs(OUT, exist_ok=True); FAIL = []; STAT = {}
 def check(ok, msg):
     print(('OK   ' if ok else 'FAIL ') + msg, flush=True)

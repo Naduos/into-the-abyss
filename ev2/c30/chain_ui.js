@@ -49,8 +49,8 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwFlags .tabs{position:absolute;left:-17px;top:24px;display:flex;flex-direction:column;gap:4px}
 #cwFlags .tw{filter:drop-shadow(1.5px 0 0 #120a1c) drop-shadow(-1.5px 0 0 #120a1c) drop-shadow(0 1.5px 0 #120a1c) drop-shadow(0 -1.5px 0 #120a1c) drop-shadow(0 2px 2px #0008)}
 #cwFlags .t{width:30px;height:34px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 100%,#fff 25%),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:3px}
-#cwFlags .t .pf{width:22px;height:22px;border-radius:50%;background:#1a1426;border:1.5px solid #120a1c;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#cwFlags .t b{font:900 16px Cinzel,serif;color:#1a1020;text-shadow:0 1px 0 #fff8;line-height:20px}
+#cwFlags .t .pf{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#8a7aa8,#3a2e52 72%);border:1.5px solid #120a1c;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#cwFlags .t .pf svg{display:block;width:100%;height:100%}
 #cwFlags .t .st{position:absolute;right:1px;top:-1px;font:900 10px Inter;color:#fff6c0;text-shadow:0 0 2px #000}
 #cwFlags .t .bu{position:absolute;right:2px;bottom:9px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #ff6a7a}
 #cwFlags .t::after{content:'';position:absolute;left:3px;top:2px;width:3px;height:18px;border-radius:2px;background:#fff7}
@@ -178,9 +178,13 @@ const lkMe = () => (typeof viewHero === 'function' ? viewHero() : activeHero());
 const lkHand = () => document.getElementById('hand');
 const lkRel = el => { const r = el.getBoundingClientRect(), s = stage().getBoundingClientRect(), k = stageScale(); return {x:(r.left - s.left) / k, y:(r.top - s.top) / k, w:r.width / k, h:r.height / k}; };
 const lkUnit = h => h && h.el ? (h.el.querySelector('.sprite') || h.el) : null;
-const lkPortrait = (hid, w) => { const s = document.querySelector(`#heroSwitch .hsw[data-id="${hid}"] svg`); if(!s) return ''; const c = s.cloneNode(true); c.setAttribute('width', w); c.setAttribute('height', w); c.setAttribute('viewBox', '24 -4 82 82'); c.setAttribute('preserveAspectRatio', 'xMidYMin slice'); return c.outerHTML; };
-const lkSameHand = (e, id) => { const p = partnerOf(e, id), o = findCard(id); return !!(p && o && p.h === o.h && p.p === 'hand'); };
-const lkLetter = e => { const L = Object.values(S.sb.edges).filter(x => x.state === 'open' && (() => { const p = findCard(x.a), q = findCard(x.b); return p && q && p.h === q.h; })()); return 'ABCDEFGH'[Math.max(0, L.indexOf(e))] || 'A'; };
+/* 20.12.: Partner-Symbol im Faehnchen = Kopf des Helden aus SPEC_ART (wie Hauptmenue-Mini, mm2FaceBox), unabhaengig von #heroSwitch (im Koop fehlen dort fremde Helden). Ausschnitt je Spec gemerkt */
+const lkFaceVB = {};
+const lkPortrait = (hid, w) => { try { const h = S.heroes && S.heroes[hid]; if(!h) return ''; const k = h.spec === 'acolyte' ? 'acolyte_' + corruptStage(h) : h.spec;
+  let svg = (k && ((typeof SPEC_ART_BASE !== 'undefined' && SPEC_ART_BASE[k]) || SPEC_ART[k])) || SVG[clsOf(hid)] || ''; if(typeof svg === 'function') svg = svg(); if(!svg) return '';
+  const tmp = document.createElement('div'); tmp.innerHTML = svgUid(svg); const el = tmp.querySelector('svg'); if(!el) return '';
+  const ck = k || clsOf(hid); let vb = lkFaceVB[ck]; if(!vb && typeof mm2FaceBox === 'function'){ vb = mm2FaceBox(el, h.spec); if(vb) lkFaceVB[ck] = vb; }
+  if(vb) el.setAttribute('viewBox', vb.join(' ')); el.setAttribute('preserveAspectRatio', 'xMidYMid slice'); el.setAttribute('width', w); el.setAttribute('height', w); el.setAttribute('overflow', 'hidden'); return el.outerHTML; } catch(e){ return ''; } };
 const lkHandEdges = () => { const h = lkMe(); if(!h) return []; const ids = new Set(h.hand.map(c => c.id)); return Object.values(S.sb.edges).filter(e => e.state === 'open' && (ids.has(e.a) || ids.has(e.b))); };
 const lkHovered = () => { const c = document.querySelector('#hand .card[data-cwid]:hover, #hand .card.keephov[data-cwid]'); return c ? +c.dataset.cwid : null; };
 const LK_SVG = '<svg class="lk" viewBox="0 0 24 24"><path d="M9 15l6-6M7.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M16.5 12.5l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="#120a1c" stroke-width="4.5" stroke-linecap="round"/><path d="M9 15l6-6M7.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M16.5 12.5l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="#9feee6" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -194,7 +198,7 @@ function lkBuild(){
     const fw = document.createElement('div'); fw.className = 'fw'; const box = document.createElement('div'); box.className = 'tabs';
     E.forEach(e => { const p = partnerOf(e, id), w = document.createElement('div'); w.className = 'tw' + (e.state === 'primed' && e.res.includes(id) ? ' res' : '');
       const t = document.createElement('div'); t.className = 't'; t.style.setProperty('--c', eCol(e));
-      t.innerHTML = lkSameHand(e, id) ? `<b>${lkLetter(e)}</b>` : `<span class="pf">${p ? lkPortrait(p.h.id, 22) : ''}</span>`;
+      t.innerHTML = `<span class="pf">${p ? lkPortrait(p.h.id, 19) : ''}</span>`;   // 20.12. (Nutzer): immer das Symbol des Partner-Helden, auch bei eigenen Paaren
       if(e.src === 'manual') t.insertAdjacentHTML('beforeend', '<span class="st">&#9733;</span>');
       if(e.burst > 0) t.insertAdjacentHTML('beforeend', '<span class="bu"></span>');
       w.appendChild(t); box.appendChild(w); });
@@ -224,7 +228,8 @@ function lkMarks(){   // C: Marken unter den Helden (Farbe = Rahmenfarbe des Paa
   const me = lkMe(), E = lkHandEdges(); let html = '';
   for(const h of heroList()){ if(h === me || h.dead) continue; const u = lkUnit(h); if(!u) continue;
     const M = E.filter(e => { const x = findCard(e.a), y = findCard(e.b); return (x && x.h === h) || (y && y.h === h); }); if(!M.length) continue;
-    const r = lkRel(u), cx = r.x + r.w / 2, by = r.y + r.h + 4;
+    const r = lkRel(u), cx = r.x + r.w / 2; let by = r.y + r.h + 4;
+    { const nm = h.el.querySelector(':scope > .uname') || h.el.querySelector('.uname'); if(nm){ const n = lkRel(nm); if(n.h > 2 && n.w > 2) by = Math.max(by, n.y + n.h + 3); } }   // 20.12. (Nutzer): Marke UNTER dem Namensschild (Koop-Spielername)
     html += `<div class="ch${lkChip === h.id ? ' hot' : ''}" data-h="${h.id}" style="left:${cx}px;top:${by}px;--c0:${eCol(M[0])};--hc:${lkChip === h.id ? '#fff' : eCol(M[0])}" data-tip="Soulbound cards in your hand with ${heroName(h)}">${LK_SVG}${M.map(e => `<i class="${e.state === 'primed' ? 'on' : ''}" style="--c:${eCol(e)}"></i>`).join('')}</div>`; }
   const keepB = [...l.querySelectorAll('.base')].map(x => x.outerHTML).join(''); const sig = html + '|' + keepB;
   if(l._h !== sig){ l._h = sig; l.innerHTML = html + keepB;

@@ -18,7 +18,7 @@ const celMageOf = c => CEL_PREV ? CEL_PREV.h : m2Mage(c);
 const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) && !h.dead);
 /* Bedingter Zusatzschaden (CEL_BON, von m2Pre gesetzt, in m2Post gelöscht) wird getrennt gerundet: Grundwert und Zusatz je round(x * 1,5), wie im Kartentext (celtxt.js). */
 var CEL_BON = 0;
-const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;       // nur feste Werte, nie Prozent-von-Max-HP
+let celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;       // nur feste Werte, nie Prozent-von-Max-HP
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));                                  // X, X, 2X, 2X, 3X, 3X …
 SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
 STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
