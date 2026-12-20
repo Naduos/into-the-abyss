@@ -200,6 +200,7 @@ _js += '\n' + open(_D + 'tutorial.js').read()   # 19.12.: Tutorial Ebene 1 (aus,
 _js += '\n' + open(_D + 'tips.js').read()   # 19.12.: Tutorial Ebene 2+3 (Tipps, Subklassen-Intro; aus, solange tutAvail() false)
 _js += '\n' + open(_D + 'transitions.js').read()   # 20.12.: sanfte Bildschirm-Uebergaenge (Version 3: scrTrans/scrIn/scrPop, rein lokal)
 _js += '\n' + open(_D + 'perf1220.js').read()   # 20.12.: Leistung 4 Helden Teil 2 (AX.box je Bild, soulHud nur bei Aenderung)
+_js += '\n' + open(_D + 'tipscale.js').read()   # 20.12.: Status-Tooltips skalieren mit der Spielflaeche (so gross wie Keyword-Erklaerungen)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]

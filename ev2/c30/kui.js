@@ -24,7 +24,7 @@ st.textContent = `@font-face{font-family:'KLilita';font-weight:400;font-display:
 .unit.player .uname .who{display:inline-block;font:400 14px ${F}!important;letter-spacing:.3px;color:#fff3d8;white-space:nowrap;margin-top:3px!important;
   background:${WOOD};border:2.5px solid ${K};border-radius:5px;padding:0 9px 1px;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K};text-shadow:${OL}!important}
 .unit.player .uname .who:empty{display:none}
-.unit.player.active .uname .who{color:#ffd860;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K},0 0 0 2px #ffcf3a}
+.unit.player.active .uname .who{color:#ffd860;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 0 0 2px #ffcf3a,0 0 7px 2px rgba(255,207,58,.45),0 5px 0 ${K}}   /* 20.12.: Goldrand vor dem Schlagschatten, damit er auch unten leuchtet */
 .unit.player.dead .uname .who{filter:grayscale(1) brightness(.6);opacity:.75}`;
 /* 13.12. (3) Knoepfe "flach im Comic-Stil" (Nutzerwahl Entwurf B): Indigo-Flaeche, dicke Kontur, harter versetzter Schatten, leicht
    ungleiche Ecken, Lilita mit Kontur; Hauptknopf sattgelb, Gefahr rot. Gilt fuer Menues ausserhalb des Kampfs, Kampf-HUD oben,
