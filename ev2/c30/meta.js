@@ -10,8 +10,8 @@ const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Might",1439,560,"#e0503a"],
 const META_KEY = 'abyssMeta', META_VER = 1, META_MAX_PTS = 25;   // Leveln ist endlos; Talentpunkte nur bis Level 25 (META_MAX_PTS)
 const META_COSMETIC_LVL = {};   // Platzhalter: Level -> kosmetische Belohnung (spaeter, nichts gebaut)
 const META_XP_DIV = 75;        // PLATZHALTER (per Sim festlegen): Run-XP = Score / Teiler (Niederlage halbiert)
-const META_XP_BASE = 50, META_XP_STEP = 10;   // PLATZHALTER: XP von Level n auf n+1 = BASE + STEP*n (Summe bis Level 25 = 4250)
-const META_ACH_XP = 4;         // PLATZHALTER: Grundmenge je Achievement, mal 1 (leicht) / 2 (mittel) / 3 (schwer)
+const META_XP_BASE = 70, META_XP_STEP = 13;   // Nutzer 20.12.: +~35 % ggü. 50/10. XP von Level n auf n+1 = BASE + STEP*n (Summe bis Level 25 = 5650)
+const META_ACH_XP = [0, 10, 25, 50];   // Nutzer 20.12.: XP je Achievement leicht / mittel / schwer
 const META_TREE = {}; const META_TXT = {}; const META_ORDER = [];
 for(const [id, kind, cost, area, name, desc, x, y, col, ci] of META_NODES){
   META_TREE[id] = {id, kind, cost, area, name, desc, x, y, col, cls:ci, adj:[]}; META_TXT[id] = {name, desc}; META_ORDER.push(id); }
@@ -134,7 +134,7 @@ function metaAchTier(d){
   if(/hard|nm_|nightmare|abyss/i.test(d.id || '')) t = 3;
   return Math.min(3, t);
 }
-const metaAchXpOf = d => d && !d.noXp ? META_ACH_XP * metaAchTier(d) : 0;
+const metaAchXpOf = d => d && !d.noXp ? (META_ACH_XP[metaAchTier(d)] || 0) : 0;
 function metaAchGrant(id){ const d = achDef(id); if(!d || d.noXp) return 0; const m = metaLoad(); if(m.ach[id]) return 0; m.ach[id] = 1; const n = metaAchXpOf(d); metaAddXp(n, 'ach'); return n; }
 { const _u = achUnlock; achUnlock = function(id){ const was = achGot(id), r = _u.apply(this, arguments); try { if(r && !was && !achOff()) metaAchGrant(id); } catch(e){} return r; }; }
 /* Level-Achievements (Kategorie General, geben keine XP, fest Level 5/15/25) */
