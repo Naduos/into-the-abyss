@@ -1,7 +1,7 @@
 /* ===== Metaprogression Phase C: die 4 Klassenknoten je Subklasse (VC, MCR, CCR, SCR) fuer alle 24 Subklassen (20.12.) =====
    Plan: docs/entwuerfe/metaprogression_einbauplan.md Abschnitt 4. Geladen NACH meta_fx.js. Texte: META_CLASS_TXT (meta.js).
    Regeln wie meta_fx.js: Wirkungen lesen nur S.meta[hero.id] (metaHas), kein Zufall ausser Seed-RNG, Tutorial/Echos (S.meta leer) ohne Wirkung.
-   Nicht gebaut (Text passt nicht zur Mechanik, Vorschlag im Bericht): Melody VC (Lament). */
+   Melody VC (Lament 5 statt 4 Block) liegt in melody.js (sgLamBlk). */
 const mcOn = h => !!(h && h.hero && mfxOn() && metaNodes(h).length);
 const mcHas = (h, id, spec) => mcOn(h) && (!spec || h.spec === spec) && metaHas(h, id);
 const mcFind = (spec, id) => { try { return heroList().find(h => !h.dead && h.spec === spec && mcHas(h, id)) || null; } catch(e){ return null; } };

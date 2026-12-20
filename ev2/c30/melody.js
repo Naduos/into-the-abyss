@@ -5,7 +5,9 @@ const SG_MEL_NAME = {melancholy:'Melancholy', drive:'Drive', lament:'Lament'};
 const SG_MEL_FX = {                                                      // Kurztexte (Leiste, Auswahl, Glossar)
   melancholy:{cost:'Cleanse and debuff cards cost 1 less (min 1).', fx:n => `Every hero loses ${n === 1 ? '1 random debuff stack' : n + ' random debuff stacks'}.`},
   drive:{cost:'Pow\u0065r cards and cards that give buffs cost 1 less (min 1).', fx:n => `ALL heroes gain ${n} Migh\u0074.`},
-  lament:{cost:'Heal and Block cards cost 1 less (min 1).', fx:n => `ALL heroes gain ${4 * n} Block.`}};
+  lament:{cost:'Heal and Block cards cost 1 less (min 1).', fx:(n, h) => `ALL heroes gain ${sgLamBlk(h) * n} Block.`}};
+// Metaprogression (Nutzer 20.12.): Melody-Klassentalent VC hebt den Lament-Block von 4 auf 5
+function sgLamBlk(h){ try { return 4 + (h && h.spec === 'melody' && typeof metaHas === 'function' && metaHas(h, 'VC') ? 1 : 0); } catch(e){ return 4; } }
 const sgMelMult = h => (sgRun(h).fav ? 2 : 1) * (1 + (h.status && h.status.sgForte ? bcp(h, 'sgForte') : 0));
 sgMelLv = function(h, m){                                                // aktive Melodie → Wirkungsfaktor (Favourite ×2, Fortissimo ×(1 + Kopien)), sonst 0
   if(!h || h.spec !== 'melody' || sgRun(h).head) return 0;
@@ -58,7 +60,7 @@ function sgMelFire(h, m){                                               // Wirku
       if(got){ sgFx(() => sgMelPulse(h, 'melancholy', u)); if(!PREVIEW) updateUnit(u); }
     }
     if(m === 'drive') living().forEach(u => { applyStatus(u, 'power', n); sgFx(() => sgMelPulse(h, 'drive', u)); });
-    if(m === 'lament') living().forEach(u => { gainBlock(u, 4 * n, true); sgFx(() => sgMelPulse(h, 'lament', u)); });
+    if(m === 'lament') living().forEach(u => { gainBlock(u, sgLamBlk(h) * n, true); sgFx(() => sgMelPulse(h, 'lament', u)); });
   } finally { histEnd(hi); }
 }
 function sgPickMel(h, m){
@@ -200,7 +202,7 @@ const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'he
     if(a && a.t === 'sgmel'){ const h = S.heroes[a.h]; if(S.phase === 'hero' && h && !h.turnDone && inCombat()) sgPickMel(h, a.m); if(!PREVIEW) refreshUI(); return; }
     return _ex.apply(this, arguments); }; }
 /* ---------- Melodie-Ring über der HP-Leiste (3 Segmente: Hover = Beschreibung, Klick = wählen) ---------- */
-const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n), SG_MEL_FX[m].cost]; };
+const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n, h), SG_MEL_FX[m].cost]; };
 const SG_RING = (() => {                                                 // Segment-Pfade (viewBox 40), Lücke 4°, oben beginnend
   const C = 20, R = 18.8, r = 6, P = (a, d) => [(C + d * Math.cos(a)).toFixed(2), (C + d * Math.sin(a)).toFixed(2)].join(' ');
   return SG_MELS.map((m, k) => { const g = 2 * Math.PI / 180, a0 = -Math.PI / 2 - Math.PI / 3 + k * 2 * Math.PI / 3 + g, a1 = a0 + 2 * Math.PI / 3 - 2 * g, am = (a0 + a1) / 2;

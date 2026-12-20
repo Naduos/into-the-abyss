@@ -193,7 +193,8 @@ T['melody'] = """
  m0(); const a = await cue(); m1(); const b = await cue(); R.push(['MCR Cue gibt 1 Strength', b - a, 1]);
  const me = () => { h.sgMel = ['melancholy']; o.status = {poison:6}; h.status = {}; sgAllyPlayed(o); return 6 - (o.status.poison || 0); };
  m0(); const m0v = me(); m1(); const m1v = me(); R.push(['SCR Melancholy entfernt 1 Stack mehr', m1v - m0v, 1]);
- R.push(['VC (kein Wirkungstext passt: Lament ist Heilmelodie)', 'nicht gebaut', 'nicht gebaut']);
+ const la = () => { h.sgMel = ['lament']; for(const u of heroList()) u.block = 0; sgMelFire(h, 'lament'); return heroList().map(u => u.block); };
+ m0(); const l0 = la(); m1(); const l1 = la(); R.push(['VC Lament 5 statt 4 Block fuer alle', [l0, l1], [l0.map(() => 4), l1.map(() => 5)]]);
 """
 T['dissrapper'] = """
  const h = H(), o = O();
