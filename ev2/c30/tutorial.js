@@ -462,7 +462,7 @@ function firstRun(){
   return true;
 }
 function askFirst(){
-  if(!avail() || G.on || NET.room) return;
+  if(!avail() || G.on || NET.g) return;
   const o = tipsLoad(); if(o.tutAsked) return;
   if(!document.body.classList.contains('ontitle')) return;
   o.tutAsked = true; tipsSave(o);
@@ -471,7 +471,7 @@ function askFirst(){
 }
 const _st = showTutorial;
 showTutorial = function(){
-  if(!avail() || G.on || NET.room || !document.body.classList.contains('ontitle')) return _st.apply(this, arguments);
+  if(!avail() || G.on || NET.g || !document.body.classList.contains('ontitle')) return _st.apply(this, arguments);
   dlg(T.chT, '', [{t:T.chPlay, fn:() => tutStart()}, {t:T.chRead, sec:true, fn:() => { dropLayerIfIdle(); _st(); }}, {t:T.chBack, sec:true, fn:() => setTimeout(dropLayerIfIdle, 0)}]);
 };
 const _sti = showTitle;
