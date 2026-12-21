@@ -319,7 +319,7 @@ const MU_KIND = {s:'Minor talent', n:'Notable talent', j:'Junction', c:'Class ta
 function muMap(){
   const N = Object.values(META_TREE); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   N.forEach(n => { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); });
-  const padT = 66, padB = 62, padX = 128, sy = (MU_ST_H - padT - padB) / (y1 - y0), sx = Math.min(sy * 1.4, (MU_ST_W - 2 * padX) / (x1 - x0)), ox = MU_ST_W / 2 - (x0 + x1) / 2 * sx;
+  const padT = 60, padB = 56, padX = 124, sy = (MU_ST_H - padT - padB) / (y1 - y0), sx = Math.min(sy * 1.4, (MU_ST_W - 2 * padX) / (x1 - x0)), ox = MU_ST_W / 2 - (x0 + x1) / 2 * sx;
   return (x, y) => [Math.round((x * sx + ox) * 10) / 10, Math.round(((y - y0) * sy + padT) * 10) / 10];
 }
 const muHex = r => [0, 1, 2, 3, 4, 5].map(i => `${(r * Math.cos((60 * i - 90) * Math.PI / 180)).toFixed(1)},${(r * Math.sin((60 * i - 90) * Math.PI / 180)).toFixed(1)}`).join(' ');
