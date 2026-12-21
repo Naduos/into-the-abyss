@@ -418,12 +418,20 @@ function czdPole(u, x, top, lean, w = 10){
     + `<path d="M${x - w * .1} 552L${xt - w * .05} ${top + 14}M${x + w * .22} 540L${xt + w * .2} ${top + 40}" stroke="#2a160a" stroke-width="1.2" opacity=".7"/>`
     + czdRim(`M${x + side * (w / 2 - 1.4)} 548L${xt + side * (w / 2 - 2)} ${top + 8}`, 1.6, .4);
 }
+/* Standard-Lage des Feuers (2 Helden); cosmCampDeco misst die echte Lage (Feuer wandert mit der Heldenzahl, 1/3 Helden: Mitte ~715) */
+const CZD_L0 = {fl:555, fr:725, fx:640};
+function czdLayout(svg){
+  try { const fs = (svg.ownerDocument || document).querySelectorAll('#roomScreen .cpx-scene .cpx-fire'), f = fs[fs.length - 1]; if(!f) return CZD_L0;
+    const M = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(), r = f.getBoundingClientRect(); if(!r.width) return CZD_L0;
+    pt.x = r.left; pt.y = r.top; const a = pt.matrixTransform(M); pt.x = r.right; const b = pt.matrixTransform(M);
+    return {fl:Math.round(a.x), fr:Math.round(b.x), fx:Math.round((a.x + b.x) / 2)}; } catch(e){ return CZD_L0; }
+}
 const CAMP_DECO = {
   lanterns:{name:'Hanging Lanterns', lvl:34, desc:'Two poles with a rope of paper lanterns over the camp. They sway in the night wind.', layer:'back',
-    svg:u => {
-      const P0 = [452, 402], P1 = [640, 476], P2 = [828, 402], B = t => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+      const P0 = [A + 4, 410], P1 = [F, 472], P2 = [Z - 4, 410], B = t => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
       const cols = [['#ff6a4a', '#b82a1a'], ['#ffb84a', '#c8661a'], ['#ff6a4a', '#b82a1a'], ['#ffb84a', '#c8661a'], ['#ff6a4a', '#b82a1a']];
-      const lan = [.14, .32, .5, .68, .86].map((t, i) => { const [x, y] = B(t), c = cols[i], L = 12 + (i % 2) * 4, s = i % 2 ? .9 : 1;
+      const lan = [.17, .34, .5, .66, .83].map((t, i) => { const [x, y] = B(t), c = cols[i], L = 12 + (i % 2) * 4, s = i % 2 ? .9 : 1;
         return `<g class="czd-swing" style="transform-origin:${czF(x)}px ${czF(y)}px;animation-delay:-${(i * 1.3).toFixed(1)}s;animation-duration:${(4.6 + i * .37).toFixed(2)}s">`
           + `<path d="M${czF(x)} ${czF(y)}V${czF(y + L)}" stroke="#2a1a10" stroke-width="1.6"/>`
           + `<circle class="czd-flick" style="animation-delay:-${(i * .7).toFixed(1)}s" cx="${czF(x)}" cy="${czF(y + L + 17 * s)}" r="${czF(34 * s)}" fill="url(#${u}lg)"/>`
@@ -438,21 +446,20 @@ const CAMP_DECO = {
       return `<defs>${czLG(u + 'wood', '#6a4426', '#3a2212', 1, 0)}${czdGlow(u, 'lg', '#ffb050', .45)}`
         + `<linearGradient id="${u}pp0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a5a"/><stop offset=".45" stop-color="#e8402a"/><stop offset="1" stop-color="#8a1a10"/></linearGradient>`
         + `<linearGradient id="${u}pp1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#f09a2a"/><stop offset="1" stop-color="#9a4a10"/></linearGradient></defs>`
-        + `<ellipse cx="452" cy="560" rx="16" ry="4" fill="#000" opacity=".45"/><ellipse cx="828" cy="560" rx="16" ry="4" fill="#000" opacity=".45"/>`
-        + czdPole(u, 452, 390, -4) + czdPole(u, 828, 390, 4)
-        + czdP('M440 394H460V400H440Z', '#4a2e18', 1.8) + czdP('M824 394H844V400H824Z', '#4a2e18', 1.8)
-        + `<path d="M448 399Q640 478 832 399" fill="none" stroke="${CZD_O}" stroke-width="4"/><path d="M448 399Q640 478 832 399" fill="none" stroke="#8a6a4a" stroke-width="1.8"/>`
-        + `<path d="M446 404Q440 420 436 428M834 404Q840 420 846 426" stroke="#8a6a4a" stroke-width="1.6" fill="none"/>`
+        + `<ellipse cx="${A}" cy="560" rx="16" ry="4" fill="#000" opacity=".45"/><ellipse cx="${Z}" cy="560" rx="16" ry="4" fill="#000" opacity=".45"/>`
+        + czdPole(u, A, 400, 0) + czdPole(u, Z, 400, 0)
+        + czdP(`M${A - 10} 402H${A + 10}V408H${A - 10}Z`, '#4a2e18', 1.8) + czdP(`M${Z - 10} 402H${Z + 10}V408H${Z - 10}Z`, '#4a2e18', 1.8)
+        + `<path d="M${A + 4} 407Q${F} 476 ${Z - 4} 407" fill="none" stroke="${CZD_O}" stroke-width="4"/><path d="M${A + 4} 407Q${F} 476 ${Z - 4} 407" fill="none" stroke="#8a6a4a" stroke-width="1.8"/>`
         + lan;
     }},
   totems:{name:'Bone Totems', lvl:42, desc:'Two carved totems crowned with horned skulls. Embers glow in the empty eyes.', layer:'back',
-    svg:u => {
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
       const totem = (x, flip, k) => { const s = flip ? -1 : 1, rim = flip ? 1 : -1;   // rim: Seite zum Feuer
         const skull = 'M-22 -6C-22 -24 -12 -32 0 -32C12 -32 22 -24 22 -6C22 2 17 7 13 9V18C13 21 9 23 0 23C-9 23 -13 21 -13 18V9C-17 7 -22 2 -22 -6Z';
         const horn = 'M-18 -24C-30 -30 -40 -24 -42 -10C-43 -2 -38 4 -33 2C-36 -8 -32 -16 -22 -16Z';
         return `<g transform="translate(${x} 0)">`
           + `<ellipse cx="0" cy="560" rx="22" ry="5" fill="#000" opacity=".45"/>`
-          + `<path d="M-8 560L-6.6 418H6.6L8 560Z" fill="url(#${u}wood)" stroke="${CZD_O}" stroke-width="2.4" stroke-linejoin="round"/>`
+          + `<path d="M-8 560L-6.6 430H6.6L8 560Z" fill="url(#${u}wood)" stroke="${CZD_O}" stroke-width="2.4" stroke-linejoin="round"/>`
           + `<path d="M-2 556L-1.4 430M3 540L3 470" stroke="#2a160a" stroke-width="1.2" opacity=".7"/>` + czdRim(`M${rim * 5.6} 552L${rim * 5} 424`, 1.6, .4)
           /* geschnitztes Gesicht im Pfahl */
           + czdP('M-11 466Q0 461 11 466L13 486Q12 504 0 510Q-12 504 -13 486Z', 'url(#' + u + 'carv)', 2.2)
@@ -470,7 +477,7 @@ const CAMP_DECO = {
           + `<g class="czd-sway" style="transform-origin:${10 * s}px 449px;animation-delay:-${k * 1.1 + .6}s">`
           + czdP(`M${10 * s} 449L${14 * s} 470`, 'none', 1.2) + czdP(`M${11 * s} 470H${17 * s}V${474}H${11 * s}Z`, '#e8dcc0', 1.2) + czdP(`M${12.6 * s} 474V${484}`, 'none', 2.6) + `<path d="M${12.6 * s} 474V484" stroke="#e8dcc0" stroke-width="1.4"/>` + `</g>`
           /* gehoernter Schaedel */
-          + `<g transform="translate(0 412)">`
+          + `<g transform="translate(0 424)">`
           + czdP(horn, 'url(#' + u + 'horn)', 2.2) + `<g transform="scale(-1 1)">${czdP(horn, 'url(#' + u + 'horn)', 2.2)}</g>`
           + `<path d="M-26 -22Q-34 -22 -36 -12M26 -22Q34 -22 36 -12" stroke="#5a4a36" stroke-width="1.2" fill="none" opacity=".8"/>`
           + `<path d="${skull}" fill="url(#${u}bone)" stroke="${CZD_O}" stroke-width="2.4"/>`
@@ -482,10 +489,10 @@ const CAMP_DECO = {
           + `<path d="M-6 -24L-2 -16L-5 -10" stroke="#8a7a60" stroke-width="1" fill="none"/>` + czGl(`M${rim > 0 ? 14 : -14} -24Q${rim > 0 ? 8 : -8} -30 0 -30`, .25, 1.2)
           + czdRim(rim > 0 ? 'M20 -14Q22 -2 16 6' : 'M-20 -14Q-22 -2 -16 6', 1.6, .55) + `</g></g>`; };
       return `<defs>${czLG(u + 'wood', '#6a4426', '#3a2212', 1, 0)}${czLG(u + 'carv', '#8a5a34', '#4a2a14', 1, 1)}${czLG(u + 'bone', '#f4ead4', '#a89a7a', .3, 1)}${czLG(u + 'horn', '#c8b08a', '#5a4630', 0, 1)}${czdGlow(u, 'eg', '#ff9a2a', .9)}</defs>`
-        + totem(490, false, 0) + totem(790, true, 1);
+        + totem(A, false, 0) + totem(Z, true, 1);
     }},
   ravens:{name:'Raven Perch', lvl:51, desc:'A dead tree behind the fire. Two ravens keep watch, one tilts its head now and then.', layer:'back',
-    svg:u => {
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
       const tr = (d, w) => czdStick(d, 'url(#' + u + 'bark)', w, 2.2);
       const raven = (x, y, flip, cls) => { const s = flip ? -1 : 1;
         return `<g transform="translate(${x} ${y}) scale(${s * 1.3} 1.3)">`
@@ -500,17 +507,17 @@ const CAMP_DECO = {
           + czGl('M6 -27Q9 -31 13 -31', .25, 1) + `</g>`
           + czdRim('M-14 -8Q-12 -18 -2 -21', 1.4, .35) + `</g>`; };
       return `<defs><linearGradient id="${u}bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3a36"/><stop offset="1" stop-color="#241a1a"/></linearGradient>${czLG(u + 'rv', '#565684', '#1a1830', .3, 1)}</defs>`
-        + `<g transform="translate(-60 0)"><ellipse cx="900" cy="562" rx="40" ry="6" fill="#000" opacity=".45"/>`
+        + `<g transform="translate(${F - 820} 24)"><g transform="translate(-60 0)"><ellipse cx="900" cy="562" rx="40" ry="6" fill="#000" opacity=".45"/>`
         + tr('M880 562C884 530 892 500 888 470C885 448 876 430 878 408', 14)
         + tr('M886 488C900 474 920 470 940 452C952 442 960 428 972 424', 8) + tr('M940 452C946 440 944 430 950 418', 4)
         + tr('M882 446C868 432 850 428 836 414C828 406 826 396 818 390', 7) + tr('M836 414C832 404 836 394 832 384', 3.4)
         + tr('M878 410C882 396 876 384 882 370', 5) + tr('M884 470C870 470 860 476 848 474', 4)
         + tr('M900 562C902 556 910 554 916 560M872 562C868 556 860 556 854 562', 4)
         + `<path d="M889 540L886 500M882 520C880 500 884 480 882 460" stroke="#140c0c" stroke-width="1.4" fill="none" opacity=".7"/>` + czdRim('M874 556C876 530 880 500 879 470', 1.6, .35)
-        + `</g>` + raven(878, 450, false, 'czd-tilt') + raven(782, 418, true, 'czd-tilt2');
+        + `</g>` + raven(878, 450, false, 'czd-tilt') + raven(782, 418, true, 'czd-tilt2') + `</g>`;
     }},
   wisps:{name:'Spirit Wisps', lvl:57, desc:'Three pale wisps drift around the camp and glow softly in the dark.', layer:'back',
-    svg:u => {
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
       const W = (x, y, c0, c1, k, sc) => `<g class="czd-wisp" style="animation-delay:-${k * 2.3}s;animation-duration:${(7 + k * 1.4).toFixed(1)}s"><g transform="translate(${x} ${y}) scale(${sc})">`
         + `<circle class="czd-flick" style="animation-delay:-${k}s" cx="0" cy="4" r="34" fill="url(#${u}g${k})"/>`
         + `<path d="M0 -22C8 -12 13 -4 13 5C13 14 7 20 0 20C-7 20 -13 14 -13 5C-13 -2 -9 -8 -5 -12C-5 -7 -3 -4 -.4 -3.4C-1.6 -10 -1.2 -16 0 -22Z" fill="url(#${u}f${k})" stroke="${CZD_O}" stroke-width="2" stroke-linejoin="round"/>`
@@ -521,15 +528,16 @@ const CAMP_DECO = {
         + czGl('M-9 -2Q-8.4 -8 -5 -11', .3, 1) + `</g></g>`;
       const pal = [['#a8fff0', '#2ab8b0', '#7affd8'], ['#e0c8ff', '#7a4ad8', '#c8a8ff'], ['#c8e4ff', '#3a7ad8', '#9ac8ff']];
       return `<defs>${pal.map((p, k) => czdGlow(u, 'g' + k, p[2], .5) + czLG(u + 'f' + k, '#ffffff', p[2], 0, 1)).join('')}</defs>`
-        + W(498, 446, pal[0][0], pal[0][1], 0, 1.4) + W(800, 420, pal[1][0], pal[1][1], 1, 1.25) + W(604, 398, pal[2][0], pal[2][1], 2, 1.05);
+        + W(A, 432, pal[0][0], pal[0][1], 0, 1.15) + W(Z, 426, pal[1][0], pal[1][1], 1, 1.1) + W(F, 418, pal[2][0], pal[2][1], 2, 1);
     }},
   standard:{name:'Company Standard', lvl:37, desc:'A tall war banner planted beside the fire. The cloth stirs in the night wind.', layer:'back',
-    svg:u => {
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
       const cloth = 'M0 0H64V92L52 82L42 100L32 86L22 100L12 82L0 92Z';
       return `<defs>${czLG(u + 'wood', '#6a4426', '#3a2212', 1, 0)}<linearGradient id="${u}cl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0e1a"/><stop offset=".55" stop-color="#9a1e2a"/><stop offset="1" stop-color="#c83a3a"/></linearGradient>${czLG3(u + 'au', '#fff0a8', '#d8a030', '#7a4a10', 0, 1)}</defs>`
+        + `<g transform="translate(${A - 530} 0)">`
         + `<ellipse cx="530" cy="560" rx="20" ry="4.5" fill="#000" opacity=".45"/>`
-        + czdPole(u, 530, 372, 0, 9)
-        + czdP('M524 556L530 540L536 556Z', '#4a2e18', 1.6) + `<g transform="translate(0 24)">`
+        + czdPole(u, 530, 420, 0, 9)
+        + czdP('M524 556L530 540L536 556Z', '#4a2e18', 1.6) + `<g transform="translate(0 72)">`
         + czdP('M530 318L538 340L534 344H526L522 340Z', 'url(#' + u + 'au)', 2) + czdP('M524 344H536V350H524Z', '#8a5a1a', 1.6)
         + czdStick('M496 358H600', '#5a3a20', 5, 2) + czdP('M490 354H498V362H490ZM598 354H606V362H598Z', 'url(#' + u + 'au)', 1.4)
         + `<g class="czd-flag" style="transform-origin:548px 360px"><g transform="translate(516 360)">`
@@ -538,17 +546,25 @@ const CAMP_DECO = {
         + `<path d="M16 0V92M40 0V96" stroke="#3a0810" stroke-width="2" opacity=".35"/><path d="M28 0V90M52 0V84" stroke="#ff8a7a" stroke-width="1.4" opacity=".18"/>`
         + `<g transform="translate(32 42)">${czdP(czStar(0, 0, 17, 6.4, 5, -90), 'url(#' + u + 'au)', 1.8)}<circle cx="0" cy="0" r="6" fill="#3a0a40" stroke="${CZD_O}" stroke-width="1.6"/><circle cx="0" cy="0" r="2.6" fill="#c88aff"/><circle cx="-1" cy="-1.2" r=".9" fill="#fff" opacity=".7"/></g>`
         + czdRim('M62 6V86', 2, .5) + `</g></g>`
-        + `<path d="M500 362Q498 380 502 396M596 362Q598 376 594 392" stroke="#e8b040" stroke-width="1.6" fill="none"/><circle cx="502" cy="398" r="3" fill="#e8b040" stroke="${CZD_O}" stroke-width="1.2"/><circle cx="594" cy="394" r="3" fill="#e8b040" stroke="${CZD_O}" stroke-width="1.2"/></g>`;
+        + `<path d="M500 362Q498 380 502 396M596 362Q598 376 594 392" stroke="#e8b040" stroke-width="1.6" fill="none"/><circle cx="502" cy="398" r="3" fill="#e8b040" stroke="${CZD_O}" stroke-width="1.2"/><circle cx="594" cy="394" r="3" fill="#e8b040" stroke="${CZD_O}" stroke-width="1.2"/></g></g>`;
     }}
 };
-/* In die Lagerfeuer-SVG einhaengen (vor .cpx-gl = hinter Feuerschein, Tieren, vorderen Tannen; Helden/Knoepfe liegen ohnehin darueber). id leer = entfernen. */
+/* Erst aufrufen, wenn .cpx-scene (Feuer, Helden) steht: Deko richtet sich nach dem Feuer (Pfaehle/Totems/Irrlichter in den Luecken Feuer-Held, Baum hinter dem Feuer).
+   In die Lagerfeuer-SVG einhaengen (vor .cpx-gl = hinter Feuerschein, Tieren, vorderen Tannen; Helden/Knoepfe liegen ohnehin darueber). id leer = entfernen. */
 function cosmCampDeco(svg, id){
   if(!svg) return null; svg.querySelectorAll('g.czd-layer').forEach(g => g.remove());
   const D = CAMP_DECO[id]; if(!D) return null;
   const anchor = svg.querySelector('.cpx-gl'); const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('class', 'czd-layer czd-' + id); g.innerHTML = D.svg(czU());
+  const L = czdLayout(svg); g.setAttribute('class', 'czd-layer czd-' + id); g.dataset.fx = L.fx; g.innerHTML = D.svg(czU(), L);
   if(anchor) anchor.before(g); else svg.appendChild(g);
+  czdRelayout(svg, g, id, 0);
   return g;
+}
+/* Szene wird oft vor Feuer/Helden aufgebaut: kurz nachmessen und die Deko neu setzen, sobald das Feuer steht bzw. sich verschoben hat */
+function czdRelayout(svg, g, id, n){
+  setTimeout(() => { try { if(!g.isConnected) return; const L = czdLayout(svg);
+    if(String(L.fx) !== g.dataset.fx){ g.dataset.fx = L.fx; g.innerHTML = CAMP_DECO[id].svg(czU(), L); }
+    if(n < 12) czdRelayout(svg, g, id, n + 1); } catch(e){} }, n < 4 ? 60 : 400);
 }
 /* Vorschau-Bild einer Deko (Ausschnitt der Szene, z. B. fuer das Kosmetik-Fenster) */
 function cosmCampDecoPreview(id, w = 320){
@@ -575,7 +591,7 @@ function cosmCampDecoPreview(id, w = 320){
 @keyframes czGlow2{0%,100%{opacity:0}50%{opacity:.85}}
 @keyframes czdSwing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 @keyframes czdFlick{0%,100%{opacity:.75}12%{opacity:.95}20%{opacity:.6}38%{opacity:.9}55%{opacity:.7}70%{opacity:1}85%{opacity:.65}}
-@keyframes czdWisp{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-8px)}50%{transform:translate(18px,2px)}75%{transform:translate(6px,8px)}}
+@keyframes czdWisp{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-6px)}50%{transform:translate(0,-9px)}75%{transform:translate(-5px,-4px)}}
 @keyframes czdFlag{from{transform:skewY(-1.4deg) scaleX(.985)}to{transform:skewY(1.4deg) scaleX(1)}}
 @keyframes czdTilt{0%,40%,100%{transform:rotate(0)}46%,62%{transform:rotate(-14deg)}68%{transform:rotate(0)}}
 @keyframes czdBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
