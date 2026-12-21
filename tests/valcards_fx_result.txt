@@ -1,0 +1,7 @@
+NOFX 37: ac2_swallow alphacall arcanecircuit astralinfusion avatarguard bunstoppable c3_crows c3_slowsunrise c3_undefeated celestialbond celestialfort cw_barbedknot cw_soulretribution db2_feverbreak deathsentence dw2_dreamwithin endlessfury eresonance fadeout gcolosseum gking gmaster gravegas guardianoath gunbchamp heartforest hymndawn knockout lastdrop plaguetouch rb_greaterinscription sgafterglow starbound th2_soreloser thornsjudg thousandyears unbreakfaith
+UNPLAYABLE 22: abyssalbinding abyssaldevastation blacktide broodmother c3_sponsor eldritchroar gperfectdef harbinger kingsvault sealdeep sfg_rain shadowinvest spawnbrood summonassassin summonexploder summonguardian summonhealer summonleviathan summonsleeper summonspawn tentaclesorder unbrokenfaith
+FOILDIFF lucidterror n=OK foil=UNPLAYABLE
+FOILDIFF whispersrlyeh n=OK foil=UNPLAYABLE
+--- Nachlauf (Folgeangriff + Rundenende) fuer NOFX ---
+OK 16: ac2_swallow alphacall arcanecircuit astralinfusion c3_crows c3_slowsunrise cw_barbedknot db2_feverbreak deathsentence eresonance fadeout gravegas hymndawn knockout thornsjudg thousandyears
+NOFX 1: cw_soulretribution
