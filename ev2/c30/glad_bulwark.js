@@ -89,4 +89,6 @@ try { KW_TERMS.Bulwark = ['Bulwark']; KW_TERMS['Bulwark (gem)'] = []; KW_SCAN = 
 { const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
     try { for(const u of heroList()) if(u.status && u.status.gBwkPerm) t += 'gb' + u.id + ':' + u.status.gBwkPerm + ':' + ((u.bcopy && u.bcopy.gBwkPerm) || 1) + ';'; } catch(x){}
     return t; }; }
+/* Counterstrike (Passiv, 21.12.): am Ende des eigenen Zuges (vor dem Gegnerzug) werden 33 % (Klassenknoten MCR: 40 %) des Blocks zum Bonusschaden */
+{ const _f = finishHeroTurn; finishHeroTurn = async function(h){ try { if(h && !PREVIEW) plCounterEnd(h); } catch(e){ console.error(e); } return _f.apply(this, arguments); }; }
 try { KW_SCAN = null; } catch(e){}

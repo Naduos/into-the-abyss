@@ -86,7 +86,7 @@ function mcPoisonTick(t, v){ try { if(t && t.hero && v > 0 && mfxOn() && mcAnyCl
   try { if(h && h.spec === 'gladiator' && !h.dead && !PREVIEW && mcHas(h, 'VC')) b0 = h.block || 0; } catch(e){}
   const r = _pl.apply(this, arguments);
   try { if(b0 > 0) h.gmBwkKeep = Math.min(b0, (h.gmBwkKeep || 0) + 2);   // addiert sich mit Steadfast
-    if(h && h.spec === 'gladiator' && !h.dead && mcHas(h, 'MCR') && (h.status.gcounter || 0) > 0) h.status.gcounter += 2; } catch(e){}
+  } catch(e){}
   return r; }; }
 { const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments);
   try { if(h && h.spec === 'popidol' && mcHas(h, 'MCR') && !PREVIEW) sgIdolCheer(h, 2); } catch(e){} return r; }; }

@@ -68,8 +68,8 @@ const B_WATCH = new Set(['ice', 'thorns', 'poison', 'burn', 'dbVir', 'swCloud', 
     const r = _gb.apply(this, arguments);
     try { if(b0 >= 0 && u.block > b0){ const o = bRnd(ACHB.hb, u.id); o.block += u.block - b0; if(o.heal >= 30 && o.block >= 30) achEmit('bTemplar', {}); } } catch(e){}
     return r; }; }
-/* Gladiator: Counterstrike-Bonus (Rundenende, plCounter) */
-{ const _pl = plCounter; plCounter = function(h){ const r = _pl.apply(this, arguments);
+/* Gladiator: Counterstrike-Bonus (Zugende, plCounterEnd) */
+{ const _pl = plCounterEnd; plCounterEnd = function(h){ const r = _pl.apply(this, arguments);
     try { if(h && h.spec === 'gladiator' && !h.dead && (h.status.gcounter || 0) >= 30 && bOn() && mineH(h)) achEmit('bGlad', {}); } catch(e){} return r; }; }
 /* Druid: Geister im Kampf */
 { const _ss = m2SetSpirit; m2SetSpirit = function(h){ let pre = null;

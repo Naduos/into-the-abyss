@@ -117,3 +117,9 @@ C3H.cull = {
     return r; }; }
 /* Verlauf + Run-Statistik */
 { const _hf = histFxText; histFxText = function(f){ if(f && f.kind === 'cull') return `<b class="hdmg">Execute</b> ${f.who}`; return _hf.apply(this, arguments); }; }
+
+/* Nightblade-Passiv (21.12.): jeder Kampf beginnt Invisible (wie durch Shadow Kill, nach dem Entfernen zu Zugbeginn, haelt bis zum eigenen Zug der Runde 2) */
+{ const _dc = drawCards; drawCards = function(h, n){
+  try { if(h && h.spec === 'assassin' && h.openDraw && !h.dead && !PREVIEW && S.round === 1 && !h.status.invis){ applyStatus(h, 'invis', 1); updateUnit(h); } } catch(e){ console.error(e); }
+  return _dc.apply(this, arguments); }; }
+try { const NB = SPECS.assassin.find(x => x.id === 'assassin'); if(NB && !/Starts each fight/.test(NB.passive)) NB.passive += ' Starts each fight Invisible.'; } catch(e){}

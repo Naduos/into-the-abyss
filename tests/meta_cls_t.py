@@ -32,8 +32,8 @@ T['barbarian'] = """
 """
 T['gladiator'] = """
  const h = H(), o = O();
- const keep = () => { h.block = 10; h.gmBwkKeep = 0; h.status = {}; plCounter(h); return [h.gmBwkKeep, h.status.gcounter || 0]; };
- h.gmBwkKeep = 0; m0(); const a = keep(); m1(); const b = keep(); R.push(['VC 2 Block bleiben', b[0] - a[0], 2]); R.push(['MCR Passiv +2 Schaden', b[1] - a[1], 2]);
+ const keep = () => { h.block = 10; h.gmBwkKeep = 0; h.status = {}; plCounter(h); plCounterEnd(h); return [h.gmBwkKeep, h.status.gcounter || 0]; };
+ h.gmBwkKeep = 0; m0(); const a = keep(); m1(); const b = keep(); R.push(['VC 2 Block bleiben', b[0] - a[0], 2]); h.block = 100; m0(); h.status = {}; plCounterEnd(h); const c33 = h.status.gcounter; m1(); h.status = {}; plCounterEnd(h); R.push(['Passiv 33% / MCR 40% von 100 Block', [c33, h.status.gcounter], [33, 40]]);
  const sc = () => { o.block = 0; S.actor = h; gainBlock(o, 5, true); S.actor = null; return o.block; }; m0(); const s0 = sc(); m1(); const s1 = sc(); R.push(['SCR Block auf andere +1', s1 - s0, 1]);
  const self = () => { h.block = 0; S.actor = h; gainBlock(h, 5, true); S.actor = null; return h.block; }; m1(); R.push(['SCR nicht auf sich selbst', self(), 5]);
  const ad = ns => { S.meta = {[CLS]:ns}; h.block = 20; h.gmBwkKeep = 0; h.status = {}; plCounter(h); return h.gmBwkKeep; }; R.push(['VC addiert sich mit Steadfast (5 + 2)', [ad(['VBK']), ad(['VC']), ad(['VBK', 'VC'])], [5, 2, 7]]); h.block = 0;

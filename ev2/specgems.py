@@ -67,8 +67,6 @@ R("  if(x.cataEl === 'ice' && MX.tFrozen && t === MX.target0) p += 400;", "  if(
 R("  MX.first = false; MX.dealt += dealt || 0;", "  MX.first = false; MX.dealt += dealt || 0;\n  if((s.ax || {}).gemPayback && dealt > 0 && !h.dead) applyStatus(h, 'payback', s.ax.gemPayback);   // Payback-Gem")
 # Surge: zu Beginn der Karte
 R("  if(target && !target.hero){ MX.tBurn", "  if(x.gemSurge && (h.status.momentum || 0) >= 5){ h.status.momentum -= 5; s.repeats = Math.max(s.repeats || 1, 2); if(!PREVIEW) floatText(h, 'Surge!', 'crit-f'); updateUnit(h); }\n  if(target && !target.hero){ MX.tBurn")
-# Gladiator Counter
-R("  const v = Math.floor((h.block || 0) * 0.5);\n  if(v > 0){ h.status.gcounter = v;", "  const v = Math.floor((h.block || 0) * 0.5) + (h.gcBonus || 0); h.gcBonus = 0;\n  if(v > 0){ h.status.gcounter = v;")
 # Ward
 R("        floatText(o.h, `Imprint: ${cardName(o.c)}`, 'gold-f');", "        if(s.imprintWard) addImprint(o.c, 'ward', s.imprintWard + bonus, h.id, s.imprintPerm);   // Ward-Gem\n        floatText(o.h, `Imprint: ${cardName(o.c)}`, 'gold-f');")
 # Fold: Rune in diesem Zug gespielt

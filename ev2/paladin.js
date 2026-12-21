@@ -50,7 +50,7 @@ krAdd({
   HEROES.knight.starter = P.starter.slice();
   const G = SPECS.knight.find(x => x.id === 'gladiator');
   G.passiveName = 'Counterstrike';
-  G.passive = 'At the end of each round, 50% of his unused Block turns into bonus damage for his first Attack of the next turn (added once, to its first hit).';
+  G.passive = 'At the end of his turn, 33% of his Block turns into bonus damage for his first Attack of the next turn (added once, to its first hit).';
 }
 /* ---------- Mechanik ---------- */
 const plThornsOf = h => h.status.thorns || 0;
@@ -139,10 +139,13 @@ function plTeamTurnEnd(){ dmTeamTurnEnd(); for(const h of living()) if((h.status
 function plHpCross(h, p0, p1){
   if(h.status.unbreak && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbreak){ h.kxTurn.unbreak = 1; const up = h.status.unbreak >= 2, c = bcp(h, 'unbreak'); if(!PREVIEW) floatText(h, 'Unbreakable Faith!', 'crit-f'); gainBlock(h, (up ? 20 : 15) * c); applyStatus(h, 'thorns', (up ? 15 : 10) * c); }
 }
-/* Gladiator: Counterstrike – zu Rundenende: 50 % des übrigen Blocks → Bonusschaden für den ersten Angriff */
-function plCounter(h){
+/* Gladiator: Counterstrike – am Ende des EIGENEN Zuges (finishHeroTurn, vor dem Gegnerzug): 33 % des Blocks (Klassenknoten MCR: 40 %) → Bonusschaden für den ersten Angriff.
+   plCounter bleibt als Haken zu Rundenbeginn (Block-Erhalt-Wrapper: Bulwark, Steadfast, Klassenknoten), berechnet aber nichts mehr. */
+function plCounter(h){}
+function plCounterPct(h){ try { if(typeof mcHas === 'function' && mcHas(h, 'MCR', 'gladiator')) return 40; } catch(e){} return 33; }
+function plCounterEnd(h){
   if(h.spec !== 'gladiator' || h.dead) return;
-  const v = Math.floor((h.block || 0) * 0.5);
+  const v = Math.floor((h.block || 0) * plCounterPct(h) / 100) + (h.gcBonus || 0); h.gcBonus = 0;
   if(v > 0){ h.status.gcounter = v; if(!PREVIEW){ floatText(h, `Counterstrike +${v}`, 'gold-f'); try { plCounterFx(h); } catch(e){} } } else delete h.status.gcounter;
 }
 /* ---------- Kartentext ---------- */

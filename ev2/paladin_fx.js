@@ -27,7 +27,7 @@ Object.assign(STATUS, {
   gcounter:   {icon:'gcounterIcon',   tip:n => `Counterstrike: your first Attack this turn deals +${n} damage (added once, to its first hit).`},
 });
 Object.assign(STATUS_LABEL, {thornAmp:'Retributive Aura', enduring:'Enduring Thorns', thornHalo:'Thorned Halo', divBastion:'Divine Bastion', unbreak:'Unbreakable Faith', retInc:'Retribution Incarnate', celFort:'Celestial Fortress', guardAvatar:'Avatar of the Guardian', vowHeal:'Sacred Vow', bastionThorns:'Last Bastion', gcounter:'Counterstrike'});
-GLOSS_STATUS.push(['gcounterIcon', 'Counterstrike (Gladiator)', 'Passive: at the end of each round, 50% of the Gladiator\'s unused Block becomes bonus damage for his first Attack of the next turn – added once, to its first hit.'],
+GLOSS_STATUS.push(['gcounterIcon', 'Counterstrike (Gladiator)', 'Passive: at the end of his turn, 33% of the Gladiator\'s Block becomes bonus damage for his first Attack of the next turn – added once, to its first hit.'],
   ['oathIcon', "Guardian's Oath", 'Damage the chosen ally takes is split equally between it and the Paladin.']);
 function plExorciseFx(t){                                               // Exorzismus: Lichtstrahl von oben, Buff-Symbole lösen sich auf
   if(gxOff() || !t.el) return;

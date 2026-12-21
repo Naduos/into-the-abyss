@@ -55,10 +55,14 @@ function mfxCardNodes(){      // gecacht je S.meta
   try { if(S.round === 1 && !PREVIEW && mfxHero(h) && !h.dead){
     let b = 0; for(const id of metaNodes(h)) if(META_BRACE[id]) b += META_BRACE[id];
     if(b > 0) gainBlock(h, b);
-    if(metaHas(h, 'MK')){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 1); floatText(h, '+1 Energy', 'blk'); }
+    if(metaHas(h, 'MK')){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); h.mfxAmbush = 1; floatText(h, '+2 Energy', 'blk'); }   // Ambush: Runde 1 +2 Energie, +1 Karte (Zug im drawCards-Haken unten)
     updateUnit(h); }
     if(!PREVIEW && mfxHero(h)){ if(metaHas(h, 'VBK')) h.status.mfxSteady = 5; if(metaHas(h, 'SK')) h.status.mfxOver = 5; updateUnit(h); } } catch(e){ console.error(e); }
   return r; }; }
+/* Ambush: +1 Karte beim Start-Zug von Runde 1 (openDraw gilt nur fuer die Starthand) */
+{ const _dc = drawCards; drawCards = function(h, n){
+  try { if(h && h.mfxAmbush){ delete h.mfxAmbush; if(h.openDraw && !PREVIEW && mfxHero(h) && metaHas(h, 'MK')) n = n + 1; } } catch(e){}
+  return _dc.call(this, h, n); }; }
 /* Steadfast: 5 Block bleiben zusaetzlich zu allem anderen Erhalt ueber die Runde (vorhandener Mechanismus gmBwkKeep) */
 { const _pl = plCounter; plCounter = function(h){ let b0 = 0;
   try { if(h && !h.dead && !PREVIEW && mfxHero(h) && metaHas(h, 'VBK')) b0 = h.block || 0; } catch(e){}
@@ -72,10 +76,23 @@ function mfxCardNodes(){      // gecacht je S.meta
     if(own){ const ex = amount - (t.maxHp - t.hp); if(ex > 0){ const q = own.mfxOv && own.mfxOv.r === S.round ? own.mfxOv : (own.mfxOv = {r:S.round, n:0});
       const give = Math.min(ex, 5 - q.n); if(give > 0){ q.n += give; r += give; } } } } } catch(e){ console.error(e); }
   return r; }; }
-/* Lifebond: Heilung, die der Held bekommt, +1 */
+/* Lifebond: +2 Heilung, die der Held bekommt; Ueberheilung des Helden heilt den Mitstreiter mit den wenigsten HP (hoechstens 3 pro Zug, je Traeger).
+   Reihenfolge: zuerst Lifebond, der Rest wird (bei Overflow) Block. */
 { const _hl = heal; heal = function(t, amount){
-  try { if(t && t.hero && !t.dead && amount > 0 && mfxOn() && metaHas(t, 'JSV')) amount += 1; } catch(e){}
+  try { if(t && t.hero && !t.dead && amount > 0 && mfxOn() && metaHas(t, 'JSV')) amount += 2; } catch(e){}
   return _hl.call(this, t, amount); }; }
+function mfxLifeLeft(t, ex){          // ex = Ueberheilung auf t; gibt den nicht weitergegebenen Rest zurueck (wird sonst Block bei Overflow)
+  const q = t.mfxLb && t.mfxLb.r === S.round ? t.mfxLb : (t.mfxLb = {r:S.round, n:0});
+  const give = Math.min(ex, 3 - q.n); if(give <= 0) return ex;
+  const o = living().filter(u => u !== t && !u.dead && u.hp < u.maxHp).sort((a, b) => a.hp - b.hp)[0];
+  if(!o) return ex;
+  const heal0 = Math.min(give, o.maxHp - o.hp); q.n += heal0; o.hp += heal0;
+  if(!PREVIEW){ floatText(o, `+${heal0}`, 'heal-f'); updateUnit(o); }
+  return ex - heal0; }
+{ const _ko2 = krOverheal; krOverheal = function(t, amount){
+  try { if(!PREVIEW && mfxOn() && t && t.hero && !t.dead && metaHas(t, 'JSV')){ const ex = amount - (t.maxHp - t.hp);
+    if(ex > 0) amount = amount - (ex - mfxLifeLeft(t, ex)); } } catch(e){ console.error(e); }
+  return _ko2.call(this, t, amount); }; }
 /* Kill: Bloodletting (1 HP), Vanguard (2 Block) */
 { const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
   try { const a = S.actor; if(!PREVIEW && e && e.dead && !was && !e.minionFlee && a && a.hero && !a.dead && mfxOn()){
@@ -91,7 +108,7 @@ function mfxSetMeta(){
 }
 function mfxStartFlat(){     // ohne Zufall
   for(const id of S.party){ const h = S.heroes[id]; if(!h || !metaNodes(h).length) continue;
-    const hp = mfxCount(h, '+1 Max HP') + (metaHas(h, 'VHN') ? 4 : 0) + (metaHas(h, 'JSV') ? 3 : 0);
+    const hp = mfxCount(h, '+1 Max HP') + (metaHas(h, 'VHN') ? 4 : 0) + (metaHas(h, 'JSV') ? 2 : 0);
     if(hp){ h.maxHp += hp; h.hp = h.maxHp; }
     h.gold = (h.gold || 0) + mfxCount(h, '+10 Gold') * 10 + mfxCount(h, '+5 Gold') * 5;
     h.rerolls = (h.rerolls || 0) + mfxCount(h, '+1 Reroll');

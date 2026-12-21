@@ -45,7 +45,7 @@ async def main():
                 # erwartete Summen entlang des Pfades
                 cnt = lambda nm: sum(1 for i in nodes if STAT['names'][i] == nm) if 'names' in STAT else 0
                 if 'names' not in STAT: STAT['names'] = await E("Object.fromEntries(META_ORDER.map(i => [i, META_TREE[i].name]))")
-                exp_hp = sum(1 for i in nodes if STAT['names'][i] == '+1 Max HP') + (4 if 'VHN' in nodes else 0) + (3 if 'JSV' in nodes else 0)
+                exp_hp = sum(1 for i in nodes if STAT['names'][i] == '+1 Max HP') + (4 if 'VHN' in nodes else 0) + (2 if 'JSV' in nodes else 0)
                 exp_gold = sum(10 for i in nodes if STAT['names'][i] == '+10 Gold') + sum(5 for i in nodes if STAT['names'][i] == '+5 Gold')
                 exp_rr = sum(1 for i in nodes if STAT['names'][i] == '+1 Reroll')
                 ok = m['hp'] - base['hp'] == exp_hp and m['cur'] == m['hp'] and m['gold'] - base['gold'] == exp_gold and m['rr'] - base['rr'] == exp_rr
@@ -101,7 +101,7 @@ async def main():
               S.round = 1;
               setup(); S.meta = {{}}; evRoundStart(h); out.b0 = h.block; out.e0 = h.energy;
               for(const [n, w] of [['VB1',2],['VB2',2],['VB3',1]]){{ setup(); S.meta = {{'{cls}':[n]}}; evRoundStart(h); out['b'+n] = [h.block, w]; }}
-              setup(); S.meta = {{'{cls}':['MK']}}; evRoundStart(h); out.mk = [h.energy, 4];
+              setup(); S.meta = {{'{cls}':['MK']}}; evRoundStart(h); out.mk = [h.energy, 5];
               setup(); h.energy = MAX_SAVED_ENERGY; S.meta = {{'{cls}':['MK']}}; evRoundStart(h); out.mkCap = h.energy;
               setup(); S.meta = {{'{cls}':['VBK','SK']}}; evRoundStart(h); out.st = [h.status.mfxSteady, h.status.mfxOver];
               // Steadfast
@@ -124,8 +124,8 @@ async def main():
               out.kill = null;
               if(en.length){{ S.meta = {{'{cls}':['M1','JVM']}}; h.hp = Math.max(1, h.maxHp - 10); h.block = 0; S.actor = h; const hb = h.hp; killEnemy(en[0]); out.kill = [h.hp - hb, h.block]; S.actor = null; }}
               S.meta = {{}}; return out; }})()""")
-            ok = (r['b0'] == r['b0'] and r['bVB1'][0] - r['b0'] == 2 and r['bVB2'][0] - r['b0'] == 2 and r['bVB3'][0] - r['b0'] == 1 and r['mk'][0] - r['e0'] == 1 and r['mkCap'] == 10
-                  and r['st'] == [5, 5] and r['keep0'] == 0 and r['keep'] == 5 and r['keep3'] == 3 and r['bw'] == 6 and r['bwSt'] == 11 and r['all'] == 8 and r['hJSV'] - r['h0'] == 1 and r['ov0'] == 0 and r['ov'] == 5 and r['ov2'] == 5)
+            ok = (r['b0'] == r['b0'] and r['bVB1'][0] - r['b0'] == 2 and r['bVB2'][0] - r['b0'] == 2 and r['bVB3'][0] - r['b0'] == 1 and r['mk'][0] - r['e0'] == 2 and r['mkCap'] == 10
+                  and r['st'] == [5, 5] and r['keep0'] == 0 and r['keep'] == 5 and r['keep3'] == 3 and r['bw'] == 6 and r['bwSt'] == 11 and r['all'] == 8 and r['hJSV'] - r['h0'] == 2 and r['ov0'] == 0 and r['ov'] == 5 and r['ov2'] == 5)
             if r['kill'] is not None: ok = ok and r['kill'][0] in (1,) and r['kill'][1] >= 2
             check(ok, f'C {spec}: Brace/Ambush/Status/Steadfast/Lifebond/Overflow/Kill {json.dumps(r)}')
         # ---------- D: Sieg (Bounty, Plunder, Spoils), Belohnungen, Shop, Camp, Remove, Reforge, Koop (auf 3 Subklassen) ----------
