@@ -11,7 +11,7 @@ const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
 const cullIdx = c => (isFoil(c) ? 2 : 0) + (c.upgraded ? 1 : 0);
 const CULL = {run:'*', pv:{}};
 SVG.cullIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 5 C11 5 6 11 6 18 C6 23 9 26 11 27 V33 H29 V27 C31 26 34 23 34 18 C34 11 29 5 20 5Z" fill="#f2ece0" stroke="#2a0a0a" stroke-width="2"/><circle cx="14" cy="19" r="4" fill="#2a0a0a"/><circle cx="26" cy="19" r="4" fill="#2a0a0a"/><path d="M18 26 L20 23 L22 26Z" fill="#2a0a0a"/><path d="M15 33 V29 M20 33 V29 M25 33 V29" stroke="#2a0a0a" stroke-width="1.6"/><path d="M3 37 L37 3" stroke="#2a0a0a" stroke-width="6" stroke-linecap="round"/><path d="M3 37 L37 3" stroke="#ff2a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M5 35 L35 5" stroke="#fff" stroke-width="1" opacity=".7"/></svg>`;
-GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: also hits the lowest-HP enemy next, as often as listed. Energy: +1 per Execute, at most 2 per card.']);
+GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: after an Execute or kill, also hits the rearmost enemy (Back Attack), as often as listed. Energy: +1 per Execute or kill, at most 2 per card.']);
 try { KW_TERMS['Execute'] = ['Execute', 'Executes']; } catch(e){}
 try { KW_SCAN = null; } catch(e){}
 
@@ -24,8 +24,8 @@ try { KW_SCAN = null; } catch(e){}
 const CULLTXT = (mode) => (s, x, b) => {
   const bs = `(bosses take ${C3V(x, b, 'c3m')})`;   // "damage" weglassen, damit der Text mit Assassinate passt
   const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> all below ${C3V(x, b, 'c3n')}% HP ${bs}.` : mode === 2 ? `Target below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
-  if(mode === 2) L.push(C3K(null, `<b>Execute</b>: chain, max ${x.c3q}.`));
-  if(mode === 3) L.push(C3K(null, `<b>Execute</b>: +1 Energy`));
+  if(mode === 2) L.push(C3K(null, `<b>Execute</b> or kill: chain to the rearmost enemy, max ${x.c3q}.`));
+  if(mode === 3) L.push(C3K(null, `<b>Execute</b> or kill: +1 Energy`));
   return L; };
 c3Add({
   ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, crit:true, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
@@ -89,17 +89,19 @@ C3H.cull = {
     const hit = (K.c3hits || []).filter(e => !e.dead);
     if(k === 1){ await cullTry(h, (K.c3hits || [])[0], o, K); return; }
     if(k === 2){
-      let r = await cullTry(h, (K.c3hits || [])[0], o, K), n = 0;
+      const t0 = (K.c3hits || [])[0];                                     // 21.12.: auch ein normaler Kill durch den Treffer loest die Kette aus
+      let r = t0 && t0.dead ? 'cull' : await cullTry(h, t0, o, K), n = 0;
       while(r === 'cull' && n < x.c3q && !h.dead){
-        const nx = alive().slice().sort((a, b) => a.hp - b.hp)[0]; if(!nx) break; n++;
+        const nx = rearmost(); if(!nx || nx.dead) break; n++;              // 21.12.: Kette trifft immer als Back Attack den hintersten Gegner
         if(!PREVIEW){ try { AX.flash(nx, '#ff2a2a', {b:1}); } catch(e){} await sleep(220); }
         let amt = krHit(h, s, nx, K, Math.round(s.dmg * (K.cullInv ? INVIS_MULT : 1)));
-        if(K.cullA && K.cullA.has(nx)) amt = Math.round(amt * 1.5);          // Assassinate auch auf Kettenglieder
+        if(s.assn || (K.cullA && K.cullA.has(nx))) amt = Math.round(amt * 1.5);   // Assassinate: Kettenglied trifft den hintersten Gegner
+        if(s.assn) (K.cullA = K.cullA || new Set()).add(nx);              // Boss-Festtreffer am Kettenglied ebenfalls x1,5
         const dealt = c3OwnerHit(h, nx, amt); cullStatus(s, nx); krOnHit(h, s, nx, K, dealt); cullKilled(h, null, nx);
-        r = nx.dead ? null : await cullTry(h, nx, o, K); }
+        r = nx.dead ? 'cull' : await cullTry(h, nx, o, K); }
       return; }
     const snap = hit.filter(e => e.hp / e.maxHp * 100 < o.n);            // alle gleichzeitig prüfen
-    let n = 0;
+    let n = (K.c3hits || []).filter((e, i, a) => e.dead && a.indexOf(e) === i).length;   // 21.12.: normale Kills durch den Treffer zaehlen mit
     for(const e of snap){ if(e.dead) continue; if(await cullTry(h, e, o, K, true) === 'cull') n++; }
     if(n) c3Energy(h, Math.min(x.c3e, n));
   }};
