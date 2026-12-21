@@ -80,7 +80,7 @@ async def run_res(b, W, H):
     for spec in ['templar', 'drunkmaster', 'acolyte', 'streetfighter']:
         await pg.evaluate(f"(()=>{{const L=Object.keys(SPECS).flatMap(c=>SPECS[c].map(s=>[c,s.id])); const f=L.find(x=>x[1]==='{spec}')||L[0]; HSEL.view=f; drawHeroSelect();}})()"); await pg.wait_for_timeout(150)
         chk(f'{tag} Heldenwahl {spec}', await pg.evaluate(PROBE, [HS, '#heroSelect .hs-detail', None]))
-    await pg.evaluate("(()=>{HSEL.view=['knight','templar'];drawHeroSelect();})()"); await pg.wait_for_timeout(150); await shot('heroselect')
+    await pg.evaluate("(()=>{HSEL.view=['drunkmaster','templar'];drawHeroSelect();})()"); await pg.wait_for_timeout(150); await shot('heroselect')
     team0 = await pg.evaluate("JSON.stringify(HSEL.ctx && HSEL.ctx.team)")
     await pg.click('#heroSelect .mu-hsbtn'); await pg.wait_for_timeout(350)
     if not await pg.evaluate("!!document.getElementById('muTree') && MU.spec==='templar'"): fails.append(tag + ' Heldenwahl-Knopf oeffnet den Baum nicht')
@@ -200,7 +200,7 @@ async def komforttest(b, W, H):
     n = await pg.evaluate("document.querySelectorAll('.mu-pop .mu-cc[data-sp].on').length")
     tot = await pg.evaluate("muSpecs().length - 1")
     if n != tot: fails.append(f'{tag} All waehlt {n} von {tot}')
-    await pg.click('.mu-pop .mu-cc.all'); await pg.click('.mu-pop .mu-cc[data-sp=druid]'); await pg.click('.mu-pop .mu-cc[data-sp=knight]' if False else '.mu-pop .mu-cc[data-sp=drunkmaster]')
+    await pg.click('.mu-pop .mu-cc.all'); await pg.click('.mu-pop .mu-cc[data-sp=druid]'); await pg.click('.mu-pop .mu-cc[data-sp=drunkmaster]' if False else '.mu-pop .mu-cc[data-sp=drunkmaster]')
     await pg.click('#muPopGo'); await pg.wait_for_timeout(150)
     if await pg.evaluate("JSON.stringify(metaAlloc('druid'))") != '["V1"]': fails.append(tag + ' Copy ueberschreibt ohne Bestaetigung')
     if 'Overwrite' not in await pg.evaluate("document.querySelector('#muPopGo').textContent"): fails.append(tag + ' keine Overwrite-Abfrage')
@@ -232,11 +232,67 @@ async def komforttest(b, W, H):
     if errs: fails.append(tag + ' Komfort Fehler: ' + '; '.join(errs[:3]))
     await pg.close()
 
+async def tpltest(b):
+    async def runMeta(pg, spec):
+        await pg.evaluate(f"runMeta('{spec}')"); await pg.wait_for_timeout(150); 
+        return await pg.evaluate(f"readMeta('{spec}')")
+    """Vorlagen (21.12.): nach Load gelten im Kampf nur die Boni der geladenen Vorlage; Wechsel hin und her; andere Subklassen unberuehrt."""
+    pg = await b.new_page(viewport={'width':1280, 'height':720}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.add_init_script(INIT % 800); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2500)
+    await pg.evaluate("OPT.speed=3; OPT.name='x';")
+    await pg.evaluate("""(()=>{ window.pathTo = id => { const prev = {start:null}, q = ['start']; while(q.length){ const n = q.shift(); if(n === id) break; for(const m of META_TREE[n].adj) if(!(m in prev)){ prev[m] = n; q.push(m); } }
+        const out = []; for(let n = id; n && n !== 'start'; n = prev[n]) out.push(n); return out.reverse(); };
+      window.tplClsOf = sp => Object.entries(SPECS).find(([c, L]) => L.some(x => x.id === sp))[0];
+      window.tplUnion = L => [...new Set(L.flat())];
+      window.runMeta = (spec) => { const cls = tplClsOf(spec); try { dispatch({t:'start', seed:777, roles:{[cls]:'host'}, party:[cls], specs:{[cls]:spec}, mode:'solo', difficulty:'normal', diffMods:[], meta:metaStartData([cls], {[cls]:spec}, () => 'host', metaHostMine)}); } catch(e){ console.log('RMERR ' + e.stack); } };
+      window.readMeta = spec => { const cls = tplClsOf(spec), h = S.heroes[cls]; return {meta:(S.meta[cls] || []).slice().sort(), hp:h.maxHp, gold:h.gold, rr:h.rerolls}; };
+      const d = metaLoad(); d.lvl = 25; d.xp = metaXpForLevel(25); d.alloc = {}; d.tpl = {}; metaFlush(); })()""")
+    # Vorlage A: nur Max-HP-Knoten + Klassenknoten; Vorlage B: Gold/Reroll-Knoten ohne Klassenknoten
+    res = await pg.evaluate("""(()=>{ const byName = n => META_ORDER.filter(i => META_TREE[i].name === n && META_TREE[i].kind !== 'c');
+      const hpN = byName('+1 Max HP'), goldN = byName('+10 Gold').concat(byName('+5 Gold')), rrN = byName('+1 Reroll');
+      const A = tplUnion([...hpN.slice(0, 4).map(pathTo), pathTo('VC')]), B = tplUnion([...goldN.slice(0, 2).map(pathTo), ...rrN.slice(0, 1).map(pathTo)]);
+      return {A, B, ca:metaCost(A), cb:metaCost(B), nA:A.filter(i => META_TREE[i].name === '+1 Max HP').length, nB:B.length}; })()""")
+    A, B = res['A'], res['B']
+    if res['ca'] > 25 or res['cb'] > 25: fails.append(f"tpl Testdaten ueber 25 Punkte {res['ca']}/{res['cb']}")
+    await pg.evaluate("metaLoad().alloc = {}"); base = await runMeta(pg, 'templar')
+    await pg.evaluate(f"(()=>{{ const d = metaLoad(); d.alloc = {{druid:['V1','VH1'], drunkmaster:['M1']}}; d.alloc.templar = {json.dumps(A)}; metaTplSave('templar', 0, 'Alpha'); d.alloc.templar = {json.dumps(B)}; metaTplSave('templar', 1, 'Beta'); d.alloc.templar = ['M1','M2L','MNL']; }})()")
+    ok = lambda r, ids: r['meta'] == sorted(ids)
+    for rnd, (slot, ids) in enumerate([(0, A), (1, B), (0, A), (1, B)]):
+        await pg.evaluate(f"metaTplLoad('templar', {slot})")
+        al = await pg.evaluate("metaAlloc('templar').slice().sort()")
+        if al != sorted(ids): fails.append(f'tpl Runde {rnd}: Alloc nach Load {al} != {sorted(ids)} (Reste alter Knoten?)')
+        sp = await pg.evaluate("metaSpent('templar')")
+        if sp != (res['ca'] if slot == 0 else res['cb']) or await pg.evaluate("metaFree('templar')") != 25 - sp: fails.append(f'tpl Runde {rnd}: Punkte {sp}')
+        r = await runMeta(pg, 'templar')
+        if not ok(r, ids): fails.append(f'tpl Runde {rnd}: Kampf-Meta {r["meta"]} != {sorted(ids)}')
+        nm = await pg.evaluate("Object.fromEntries(META_ORDER.map(i => [i, META_TREE[i].name]))")
+        eh = sum(1 for i in ids if nm[i] == '+1 Max HP') + (4 if 'VHN' in ids else 0) + (2 if 'JSV' in ids else 0); eg = sum(10 for i in ids if nm[i] == '+10 Gold') + sum(5 for i in ids if nm[i] == '+5 Gold'); er = sum(1 for i in ids if nm[i] == '+1 Reroll')
+        if (r['hp'] - base['hp'], r['gold'] - base['gold'], r['rr'] - base['rr']) != (eh, eg, er): fails.append(f"tpl Runde {rnd}: Werte hp+{r['hp']-base['hp']} gold+{r['gold']-base['gold']} rr+{r['rr']-base['rr']} erwartet {eh}/{eg}/{er}")
+        if await pg.evaluate("JSON.stringify([metaAlloc('druid'), metaAlloc('drunkmaster')])") != '[["V1","VH1"],["M1"]]': fails.append(f'tpl Runde {rnd}: andere Subklasse veraendert')
+        if await pg.evaluate("S.meta.druid || S.meta.drunkmaster || null") is not None: fails.append('tpl: fremde Subklasse im Lauf')
+    # Vorlage A ueber Copy zu druid (Klassenknoten VC mit): Lauf hat genau diese Knoten
+    await pg.evaluate("metaTplLoad('templar', 0); metaCopyTree('templar', ['druid'])")
+    r = await runMeta(pg, 'druid')
+    if not ok(r, A): fails.append(f'tpl Copy->druid Kampf-Meta {r["meta"]}')
+    # Vorlage zu teuer (Level gesunken): Load schlaegt fehl, Alloc bleibt
+    await pg.evaluate("(()=>{ const d = metaLoad(); d.lvl = 3; d.xp = metaXpForLevel(3); d.alloc.templar = ['V1']; })()")
+    if await pg.evaluate("metaTplLoad('templar', 0)") is not False or await pg.evaluate("JSON.stringify(metaAlloc('templar'))") != '["V1"]': fails.append('tpl: zu teure Vorlage wurde geladen')
+    # Oberflaeche: Load ueber Knopf
+    await pg.evaluate("(()=>{ const d = metaLoad(); d.lvl = 25; d.xp = metaXpForLevel(25); d.alloc.templar = ['V1']; muOpenTree('templar','lvl'); })()"); await pg.wait_for_timeout(300)
+    await pg.click('#muTpl'); await pg.wait_for_timeout(200); await pg.click('.mu-sl[data-i="1"] [data-a=load]'); await pg.wait_for_timeout(100)
+    if 'Replace' in await pg.evaluate("document.querySelector('.mu-sl[data-i=\"1\"] [data-a=load]').textContent"): await pg.click('.mu-sl[data-i="1"] [data-a=load]')
+    await pg.wait_for_timeout(200)
+    r = await runMeta(pg, 'templar')
+    if not ok(r, B): fails.append(f'tpl UI-Load Kampf-Meta {r["meta"]}')
+    if errs: fails.append('tpl Fehler: ' + '; '.join(errs[:3]))
+    await pg.close()
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         await clicktest(b)
         await zerotest(b)
+        await tpltest(b)
         for W, H in [(1280, 720), (1920, 1080), (2560, 1440)]: await komforttest(b, W, H)
         if '--click' in sys.argv: RES[:] = []
         for W, H in RES: await run_res(b, W, H)

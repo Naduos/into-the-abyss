@@ -305,12 +305,18 @@ body.mu-open #mm2Badge{visibility:hidden}
 .mu-pop .mu-pr{display:flex;gap:8px;justify-content:flex-end;align-items:center}
 .mu-pop .mu-pr span{flex:1;font:600 12px Inter,sans-serif;color:#9fd8a0}
 .mu-pop .mu-pr span.warn{color:#ffb8a8}
-.mu-cg{display:flex;flex-direction:column;gap:5px;overflow-y:auto;padding-right:4px;max-height:330px;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
-.mu-cr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mu-cr>em{flex:none;width:96px;font:700 10px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#b49a7a;font-style:normal}
-.mu-cc{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:3px 8px;border-radius:9px;border:2px solid #3a2c4a;background:#150f1e;color:#cbbfdc;font:600 11.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.mu-cc b{margin-left:auto;font:700 10px Inter,sans-serif;color:#ffd870}
-.mu-cc:hover{border-color:#8a6aa8}.mu-cc.on{border-color:#e8b83a;background:#2a2014;color:#fff}.mu-cc[disabled]{opacity:.4;cursor:default}
-.mu-cc.all{flex:none;width:100%;justify-content:center;font-size:12.5px}
+.mu-cg{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overflow-x:hidden;padding-right:4px;max-height:330px;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
+.mu-cr{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}.mu-cr>em{flex:none;width:96px;font:700 10px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8d7c9e;font-style:normal}
+.mu-cc{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;padding:3px 9px;border-radius:7px;border:1px solid #2e2440;background:#150f1e;color:#b3a6c6;font:500 11.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.mu-cc>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mu-cc b{flex:none;margin-left:2px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.07);font:600 10px Inter,sans-serif;color:#a898c0}
+.mu-cc:hover{border-color:#5c4a78;color:#e6d8f4}
+.mu-cc.on{border-color:#a98a52;background:#2a2230;color:#fff}.mu-cc.on::before{content:"\\2713";flex:none;font-size:10px;color:#e8c878}
+.mu-cc[disabled]{opacity:.4;cursor:default}
+.mu-ca{display:flex;justify-content:flex-end;margin:-2px 0 -2px}
+.mu-cc.all{all:unset;box-sizing:border-box;cursor:pointer;font:600 11px Inter,sans-serif;color:#a898c0;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+.mu-cc.all::before{content:none!important}
+.mu-cc.all:hover{color:#f3cd78}.mu-cc.all.on{color:#e8c878}
 .mu-sl{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1.5px solid #3a2c4a;background:rgba(0,0,0,.25)}
 .mu-sl>i{flex:none;font:400 20px Cinzel,serif;color:#ffd870;font-style:normal;width:20px;text-align:center}
 .mu-sl>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -520,10 +526,10 @@ function muPop(w, mode){
     const L = muSpecs().filter(s => s.id !== spec), by = {}; L.forEach(s => (by[s.cls] = by[s.cls] || []).push(s)); const sel = new Set();
     const src = metaAlloc(spec);
     pop.innerHTML = `<h2>Copy to…</h2><p>Copies the ${src.length} talents of this tree (${metaSpent(spec)} points, class talents too) to the chosen subclasses. Their old setup is replaced.</p>
-      <div class="mu-cg"><button type="button" class="mu-cc all b-no" data-all="1">All subclasses</button>${Object.keys(by).map(c => `<div class="mu-cr"><em>${muEsc(muClsName(c))}</em>${by[c].map(s => { const u = metaSpent(s.id); return `<button type="button" class="mu-cc b-no" data-sp="${s.id}" title="${muEsc(s.name)}"><span>${muEsc(s.name)}</span>${u ? `<b>${u}</b>` : ''}</button>`; }).join('')}</div>`).join('')}</div>
+      <div class="mu-ca"><button type="button" class="mu-cc all b-no" data-all="1">Select all</button></div><div class="mu-cg">${Object.keys(by).map(c => `<div class="mu-cr"><em>${muEsc(muClsName(c))}</em>${by[c].map(s => { const u = metaSpent(s.id); return `<button type="button" class="mu-cc b-no" data-sp="${s.id}" title="${muEsc(s.name)}"><span>${muEsc(s.name)}</span>${u ? `<b>${u}</b>` : ''}</button>`; }).join('')}</div>`).join('')}</div>
       <div class="mu-pr"><span></span><button type="button" class="mu-dark b-no" id="muPopUndo" style="display:none">Undo</button><button type="button" class="mu-dark b-no" id="muPopGo" disabled>Copy</button><button type="button" class="mu-dark b-no" id="muPopX">Close</button></div>`;
     const go = pop.querySelector('#muPopGo'), msg = pop.querySelector('.mu-pr span'), un = pop.querySelector('#muPopUndo');
-    const upd = () => { pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => b.classList.toggle('on', sel.has(b.dataset.sp))); pop.querySelector('.mu-cc.all').classList.toggle('on', sel.size === L.length);
+    const upd = () => { pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => b.classList.toggle('on', sel.has(b.dataset.sp))); { const al = pop.querySelector('.mu-cc.all'); al.classList.toggle('on', sel.size === L.length); al.textContent = sel.size === L.length ? 'Clear all' : 'Select all'; }
       go.disabled = !sel.size || !src.length; go.textContent = 'Copy'; go.classList.remove('warn'); clearTimeout(go._arm); go._arm = 0; msg.className = ''; msg.textContent = !src.length ? 'This tree is empty.' : sel.size ? `${sel.size} selected` : ''; if(!src.length) msg.className = 'warn'; };
     pop.addEventListener('click', e => { const b = e.target.closest('.mu-cc'); if(!b) return; if(b.dataset.all){ if(sel.size === L.length) sel.clear(); else L.forEach(s => sel.add(s.id)); } else if(sel.has(b.dataset.sp)) sel.delete(b.dataset.sp); else sel.add(b.dataset.sp); un.style.display = 'none'; upd(); });
     go.onclick = () => { const t = [...sel], over = t.filter(i => metaAlloc(i).length && !metaSame(metaAlloc(i), src)).length;
