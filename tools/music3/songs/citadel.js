@@ -19,7 +19,7 @@ const once = (bars, beatsPerBar = 4, step = 0.25) => 'X' + '.'.repeat(Math.round
 const THEME = 'g4:2 c5:1 d5:1 | eb5:3 c5:1 | f5:1.5 eb5:.5 d5:1 c5:1 | b4:3 g4:1 | c5:1 eb5:1 g5:1.5 f5:.5 | ab5:2 g5:1 f5:1 | ab5:1 f5:1 d5:1.5 b4:.5 | c5:4 |';
 const A_CH = 'Cm | Ab | Fm | G | Cm/Eb | Fm | Dm7b5:2 G7:2 | Cm';
 M3.defSong('citadel_explore', {
-  bpm: 74, meter: 4, room: 'hall', wet: 0.36, gain: 1,
+  bpm: 74, meter: 4, room: 'hall', wet: 0.36, gain: 0.84,
   tracks: {
     organS: {inst: 'organ_soft', vol: 1.1, pan: -0.12, rev: 0.5, legato: 1},
     organP: {inst: 'organ_soft', vol: 0.65, pan: 0.12, rev: 0.5, attack: 0.08, release: 0.6},
@@ -124,10 +124,10 @@ M3.defSong('citadel_explore', {
 const FT1 = 'c4:.75 g4:.75 ab4:1 f4:.5 g4:1 | ab4:.75 eb4:.75 c4:1 eb4:1.5 | f4:.75 c5:.75 ab4:1 g4:.5 f4:1 | g4:2 d4:1 b3:1 |';
 const FT2 = 'c4:.75 g4:.75 ab4:1 f4:.5 g4:1 | c5:.75 ab4:.75 eb5:1 c5:1.5 | d5:.75 bb4:.75 f5:1 d5:.5 eb5:1 | d5:2 b4:1 g4:1 |';
 const F_A = 'Cm | Ab | Fm | G | Cm | Ab | Bb | G';
-const OST = {arp: {pat: '0> 0 1 0 2 0 1 0', step: 0.5, n: 3, range: [48, 62], vel: 0.6}};
+const OST = {arp: {pat: '0> 0 1 0 2 0 1 0', step: 0.5, n: 3, range: [43, 62], vel: 0.6, rootLow: true}};
 const B8 = {bass: {pat: '1:.5', lo: 36, vel: 0.55}};
 M3.defSong('citadel_fight', {
-  bpm: 132, meter: 4, room: 'hall', wet: 0.26, gain: 1,
+  bpm: 132, meter: 4, room: 'hall', wet: 0.26, gain: 0.5,
   tracks: {
     spic:    {inst: 'spic', vol: 0.56, pan: 0.15, rev: 0.3},
     spicB:   {inst: 'spic', vol: 0.5, pan: -0.1, rev: 0.22},
@@ -164,7 +164,7 @@ M3.defSong('citadel_fight', {
         choirMA: 'mf f3:1.5 f3:.5 ab3:1 g3:1 | f3:4 | eb3:1.5 eb3:.5 g3:1 f3:1 | eb3:4 | f3:1.5 f3:.5 ab3:1 bb3:1 | ab3:4 | g3:1.5 g3:.5 b3:1 d4:1 | d4:2 b3:2 |',
         choirM:  {pad: {n: 2, range: [43, 55], vel: 0.45}},
         reed:    {pad: {n: 3, range: [53, 67], rhythm: '1.5 .5 2', art: 's', vel: 0.6}},
-        spic:    {arp: {pat: '0> 1 2 1 0> 1 2 1', step: 0.5, n: 3, range: [48, 63], vel: 0.6}}, spicB: B8,
+        spic:    {arp: {pat: '0> 1 2 1 0> 1 2 1', step: 0.5, n: 3, range: [43, 63], vel: 0.6, rootLow: true}}, spicB: B8,
         brass:   {bass: {pat: '1:4', lo: 36, vel: 0.5}},
         drums:   {grid: {k: 'X..x....X..x....', s: '....o.......X..o'}, step: 0.25},
         timp:    'f f2:4 | r:4 | c3:4 | r:4 | db3:4 | r:4 | g2:2 g2:2 | g2:4% |',
@@ -224,10 +224,10 @@ M3.defSong('citadel_fight', {
 /* ---------------- Boss (Archimedes) – 7/8 ---------------- */
 const BM = 'c4:1 g4:1 ab4:1.5 | f4:1 g4:2.5 | eb4:1 db4:1 c4:1.5 | bb3:1 c4:2.5 | c5:1 g4:1 ab4:1.5 | g4:1 eb5:2.5 | db5:1 c5:1 bb4:1.5 | b4:1 g4:2.5 |';
 const BA = 'Cm | Cm | Ab:2 Fm:1.5 | Bbm:1 Cm:2.5 | Cm | Cm | Db | G';
-const BOST = {arp: {pat: '0> 1 0> 1 0> 1 2', step: 0.5, n: 3, range: [48, 63], vel: 0.6}};
+const BOST = {arp: {pat: '0> 1 0> 1 0> 1 2', step: 0.5, n: 3, range: [43, 63], vel: 0.6, rootLow: true}};
 const BB8 = {bass: {pat: '1:.5', lo: 36, vel: 0.55}};
 M3.defSong('citadel_boss', {
-  bpm: 144, meter: 3.5, room: 'hall', wet: 0.28, gain: 1,
+  bpm: 144, meter: 3.5, room: 'hall', wet: 0.28, gain: 0.47,
   tracks: {
     organ:   {inst: 'organ', vol: 0.55, rev: 0.45, attack: 0.03},
     pedal:   {inst: 'organ', vol: 0.5, rev: 0.4},
@@ -271,7 +271,7 @@ M3.defSong('citadel_boss', {
         choirM:  {pad: {n: 2, range: [41, 53], vel: 0.45}},
         organ:   {pad: {n: 3, range: [55, 70], rhythm: '1 1 1.5', art: 's', vel: 0.55}},
         brass:   {bass: {pat: '1:3.5', lo: 36, vel: 0.55}},
-        spic:    {arp: {pat: '0> 1 2 0> 1 0> 1', step: 0.5, n: 3, range: [48, 63], vel: 0.6}}, spicB: BB8,
+        spic:    {arp: {pat: '0> 1 2 0> 1 0> 1', step: 0.5, n: 3, range: [43, 63], vel: 0.6, rootLow: true}}, spicB: BB8,
         drums:   {grid: {k: 'X..X.X.', s: '..o.X..'}, step: 0.5},
         anvil:   {grid: {anvil: 'X.............'}, step: 0.5, vel: 0.6},
         timp:    'f f2:3.5 | r:3.5 | c3:3.5 | r:3.5 | db3:3.5 | r:3.5 | g2:3.5 | g2:3.5% |',
@@ -293,7 +293,7 @@ M3.defSong('citadel_boss', {
         choirM: {pad: {n: 2, range: [43, 55], vel: 0.45}},
         organ:  {pad: {n: 4, range: [55, 72], vel: 0.45}},
         pedal:  {bass: {pat: '1:3.5', lo: 36, vel: 0.5}},
-        spic:   {arp: {pat: '0> 2 1 2 0> 2 1', step: 0.5, n: 3, range: [48, 63], vel: 0.6}}, spicB: BB8,
+        spic:   {arp: {pat: '0> 2 1 2 0> 2 1', step: 0.5, n: 3, range: [43, 63], vel: 0.6, rootLow: true}}, spicB: BB8,
         timp:   {bass: {pat: '1:1 1:1 1:1.5', lo: 43, vel: 0.55}},
         drums:  {grid: {k: 'X..X.X.', s: '..o.X.o'}, step: 0.5},
       }},
@@ -346,6 +346,7 @@ M3.defSong('citadel_boss', {
 });
 /* Phase 3: gleiche Takte, mehr Schichten (Wechsel taktgleich über song.link) */
 M3.layer('citadel_boss', 'citadel_boss3', {
+  song: {gain: 0.48},
   tracks: {
     trem:   {inst: 'strings_trem', vol: 0.36, rev: 0.45, attack: 0.15},
     choirA: {inst: 'choir_ah', vol: 0.45, rev: 0.55, attack: 0.25},
@@ -364,7 +365,7 @@ M3.layer('citadel_boss', 'citadel_boss3', {
 const CAMP = 'c3:1 g3:1 a3:1.5 f3:.5 | g3:4 | e3:1 d3:1 c3:1.5 b2:.5 | c3:4 | e3:1 g3:1 c4:1.5 b3:.5 | a3:2 c4:1 a3:1 | f3:2 d3:1 b2:1 | c3:4 |';
 const C_A = 'C:2 F/A:2 | G | Am:2 G:2 | C | C/E | F | Dm7:2 G:2 | C';
 M3.defSong('citadel_camp', {
-  bpm: 56, meter: 4, room: 'hall', wet: 0.4, gain: 1,
+  bpm: 56, meter: 4, room: 'hall', wet: 0.4, gain: 1.25,
   tracks: {
     organS: {inst: 'organ_soft', vol: 0.5, rev: 0.5, attack: 0.25, release: 1.2},
     cello:  {inst: 'cello', vol: 0.85, pan: -0.2, rev: 0.4, legato: 1, attack: 0.08},

@@ -387,9 +387,11 @@ function voiceChord(ch, n, lo, hi, prev, opt = {}){
     if(pick.length === n){
       const pcs = pick.map(p => p % 12); let c = 0;
       need.forEach(x => { if(!pcs.includes(x)) c += x === ch.root ? 9 : 14; });
+      if(n >= 3 && ch.iv.includes(7) && !pcs.includes((ch.root + 7) % 12)) c += 3;   // Quinte erwünscht, aber verzichtbar
       if(third != null){ const tp = (ch.root + third) % 12; if(pcs.filter(x => x === tp).length > 1) c += 5; }
       for(let i = 1; i < n; i++){ const gap = pick[i] - pick[i - 1]; if(gap < 3 && pick[i - 1] < 55) c += 6; if(gap === 0) c += 50; if(gap > 12 && i > 1) c += 4; if(gap < 2) c += 2; }
       if(opt.top != null) c += Math.abs(pick[n - 1] - opt.top) * 1.5;
+      if(opt.rootLow && pick[0] % 12 !== ch.bass) c += 40;          // tiefste Stimme = Basston (Ostinati)
       if(prev && prev.length === n){ for(let i = 0; i < n; i++) c += Math.abs(pick[i] - prev[i]) * 0.9; }
       else c += Math.abs(pick.reduce((a, b) => a + b, 0) / n - center) * 0.6;
       if(c < bc){ bc = c; best = pick.slice(); }

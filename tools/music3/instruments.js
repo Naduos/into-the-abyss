@@ -37,7 +37,7 @@ M3.defInst('strings', {type: 'sus', roots: span(36, 96, 6), sr: 24000, L: 2.5, A
     harm: strHarm(4300, 1.0), onset: strHarm(6500, 0.85), onsetT: 0.14}); },
   noise: (m, l) => ({amp: 0.018, filt: [['hp', 1200, 0.7], ['bp', 2800, 0.8], ['lp', 6000, 0.7]]}),
   chiff: (m, l) => ({amp: 0.05, t: 0.04, filt: [['bp', 2200, 0.8]]})});
-M3.defInst('strings_trem', {type: 'sus', roots: span(36, 96, 6), sr: 24000, L: 2.5, A: 0.3, attack: 0.04, release: 0.4, gain: 1, range: [36, 96],
+M3.defInst('strings_trem', {type: 'sus', roots: span(36, 96, 6), sr: 22050, L: 2.5, A: 0.3, attack: 0.04, release: 0.4, gain: 1, range: [36, 96],
   voices: (m, l, r) => ensemble(7, mtof(m), r, {spread: 10, width: 0.8, vib: [4.6, 6], vdep: [3, 7], drift: 3, atk: 0.04, trem: [11, 14.5, 0.75], harm: strHarm(5000, 0.95)}),
   noise: () => ({amp: 0.03, filt: [['hp', 1300, 0.7], ['bp', 3000, 0.8], ['lp', 6000, 0.7]], am: [12.8, 0.7]})});
 M3.defInst('spic', {poly: 3, type: 'sus', roots: span(36, 96, 6), oneShot: {len: 0.5, env: t => (t < 0.006 ? t / 0.006 : 1) * (0.8 * Math.exp(-t / 0.075) + 0.2 * Math.exp(-t / 0.22))},
@@ -64,15 +64,15 @@ M3.defInst('violin', soloStr(5000, [5.8, 15]));
 M3.defInst('fiddle', Object.assign(soloStr(6500, [6.3, 11]), {attack: 0.02}));       // keltische Fiedel: heller, weniger Vibrato
 
 /* ---------- Pizzicato / Harfe / Zupfinstrumente ---------- */
-M3.defInst('pizz', {poly: 6, type: 'modal', roots: span(36, 90, 6), stereo: true, gain: 0.9, range: [36, 90], rr: 2,
+M3.defInst('pizz', {poly: 6, type: 'modal', roots: span(36, 90, 6), stereo: true, sr: 24000, gain: 0.9, range: [36, 90], rr: 2,
   len: m => clamp(1.4 * Math.pow(130 / mtof(m), 0.5), 0.4, 1.6),
   modes: (f, l, r) => { const out = []; for(let c = 0; c < 3; c++){ const fc = f * Math.pow(2, (r() - 0.5) * 12 / 1200), dl = r() * 0.014, pan = c - 1 + (r() - 0.5) * 0.2;
       const tc = clamp(0.32 * Math.pow(130 / f, 0.5), 0.08, 0.4);
       for(let k = 1; k <= 24; k++) out.push([fc * k, Math.abs(Math.sin(k * Math.PI * 0.21)) / Math.pow(k, 1.3) * formantGain(fc * k, STR_BODY, 0.2), tc / (1 + 0.45 * (k - 1)), {delay: dl, pan: pan * 0.6}]); }
     return out; },
   exc: () => ({amp: 0.05, t: 0.004, filt: [['bp', 1200, 1]]})});
-M3.defInst('harp', {poly: 8, type: 'modal', roots: span(31, 91, 6), gain: 0.85, range: [31, 96],
-  len: m => clamp(6 * 1.6 * Math.pow(130 / mtof(m), 0.6), 1.5, 7),
+M3.defInst('harp', {poly: 8, type: 'modal', roots: span(31, 91, 6), sr: 24000, gain: 0.85, range: [31, 96],
+  len: m => clamp(6 * 1.6 * Math.pow(130 / mtof(m), 0.6), 1.5, 5.5),
   modes: (f, l, r) => { const out = [], tc = clamp(1.6 * Math.pow(130 / f, 0.6), 0.28, 1.15), B = 1.2e-5 * f / 100;
     for(let k = 1; k <= 40; k++){ const fk = f * k * Math.sqrt(1 + B * k * k), a = Math.abs(Math.sin(k * Math.PI * 0.27)) / Math.pow(k, 1.35) * lpw(fk, 4500, 2);
       out.push([fk, a, tc / (1 + 0.22 * (k - 1))]); if(k <= 2) out.push([fk + 0.18 + r() * 0.1, a * 0.3, tc * 0.9]); }
@@ -89,7 +89,7 @@ M3.defInst('bouzouki', {poly: 6, type: 'ks', roots: span(48, 84, 6), gain: 1.3, 
     body: [['peak', 180, 1.5, 4], ['peak', 2600, 1, 2], ['lp', 7000, 0.7]]})});
 
 /* ---------- Stabspiele / Glocken ---------- */
-M3.defInst('celesta', {poly: 6, type: 'modal', roots: span(60, 102, 6), gain: 0.75, range: [60, 108],
+M3.defInst('celesta', {poly: 6, type: 'modal', roots: span(60, 102, 6), sr: 24000, gain: 0.75, range: [60, 108],
   len: m => clamp(6 * Math.pow(523 / mtof(m), 0.5), 1.2, 6),
   modes: (f, l, r) => { const tc = clamp(0.95 * Math.pow(523 / f, 0.5), 0.25, 1.1);
     return [[f, 1, tc], [f * 1.0009, 0.18, tc * 0.8], [f * 4.0, 0.16, tc * 0.25], [f * 6.1, 0.04, tc * 0.07], [f * 10.3, 0.025, 0.025]]; },
@@ -101,7 +101,7 @@ M3.defInst('musicbox', {poly: 6, type: 'modal', roots: span(64, 100, 6), gain: 0
   exc: () => ({amp: 0.06, t: 0.0015, filt: [['hp', 3500, 0.7]]})});
 /* Glocke (Kirchenglocke): Schlagton = notierte Tonhöhe; Unterton, Terz (Moll), Quinte, Oktave, Doppel-Moden für Schweben */
 const BELL = [[0.5, 0.45, 3.2], [1, 0.55, 2.2], [1.19, 0.42, 1.8], [1.5, 0.16, 1.2], [2.0, 0.62, 1.4], [2.52, 0.12, 0.8], [2.66, 0.2, 0.75], [3.01, 0.16, 0.6], [4.07, 0.12, 0.42], [5.2, 0.06, 0.25], [6.3, 0.035, 0.15]];
-M3.defInst('bell', {poly: 3, type: 'modal', roots: span(36, 84, 12), stereo: true, gain: 0.8, range: [33, 88], sr: 24000,
+M3.defInst('bell', {poly: 3, type: 'modal', roots: span(36, 84, 12), stereo: false, gain: 0.8, range: [33, 88], sr: 24000,
   len: m => clamp(7 * 3.2 * Math.pow(130 / mtof(m), 0.3) * 0.45, 3, 9),
   modes: (f, l, r) => { const s = Math.pow(130 / f, 0.3), out = []; BELL.forEach(([q, a, tc], i) => { const fq = f * q; out.push([fq, a * 0.6, tc * s, {pan: -0.3}], [fq + 0.25 + r() * 0.35, a * 0.45, tc * s * 0.95, {pan: 0.3}]); }); return out; },
   exc: (f) => ({amp: 0.06, t: 0.008, filt: [['bp', Math.min(4000, f * 3), 0.8]]})});
@@ -117,7 +117,7 @@ const VOW = {      // [Frequenz, Bandbreite, Gewicht] – männlich / weiblich
   e: {m: [[400, 70, 1], [1700, 100, 0.4], [2600, 160, 0.25], [3200, 200, 0.12], [3580, 250, 0.06]], f: [[350, 60, 1], [2000, 100, 0.35], [2800, 160, 0.25], [3600, 200, 0.1], [4950, 300, 0.04]]},
 };
 const fmBlend = (vow, f) => { const w = clamp((f - 160) / 160, 0, 1), M = VOW[vow].m, F = VOW[vow].f; return M.map((x, i) => [x[0] * (1 - w) + F[i][0] * w, x[1] * (1 - w) + F[i][1] * w, x[2] * (1 - w) + F[i][2] * w]); };
-const choir = (vow, o = {}) => ({type: 'sus', roots: span(o.lo || 40, o.hi || 84, 6), sr: 22050, L: 3.2, A: 0.6, attack: 0.18, release: 0.7, gain: o.gain || 1, range: [o.lo || 40, o.hi || 86],
+const choir = (vow, o = {}) => ({type: 'sus', roots: span(o.lo || 40, o.hi || 84, 6), sr: 22050, L: 2.8, A: 0.5, attack: 0.18, release: 0.7, gain: o.gain || 1, range: [o.lo || 40, o.hi || 86],
   voices: (m, l, r) => { const f = mtof(m), fm = o.male ? VOW[vow].m.map(x => x.slice()) : fmBlend(vow, f);
     if(o.dark) fm.forEach(x => { x[0] *= 0.94; });
     const tilt = o.tilt || 1.32;
@@ -150,17 +150,17 @@ M3.defInst('organ_soft', {type: 'sus', roots: span(36, 90, 6), sr: 24000, L: 2.5
   voices: (m, l, r) => organVoices([[1, 1, GEDACKT], [2, 0.38, FLUTE], [1, 0.25, FLUTE]], m, r, {trem: [6.0, 4, 0.16]}),
   noise: () => ({amp: 0.02, filt: [['bp', 900, 0.5]]}),
   chiff: (m) => ({amp: 0.12, t: 0.035, filt: [['bp', Math.min(5000, mtof(m) * 3), 2]]})});
-M3.defInst('organ_reed', {type: 'sus', roots: span(36, 84, 6), L: 2.5, A: 0.35, attack: 0.02, release: 0.3, gain: 0.8, range: [30, 90],
+M3.defInst('organ_reed', {type: 'sus', roots: span(36, 84, 6), sr: 24000, L: 2.0, A: 0.35, attack: 0.02, release: 0.3, gain: 0.8, range: [30, 90],
   voices: (m, l, r) => organVoices([[1, 1, REED], [1, 0.6, PRINC], [2, 0.3, PRINC], [0.5, 0.3, GEDACKT]], m, r),
   chiff: (m) => ({amp: 0.05, t: 0.02, filt: [['bp', 2000, 1]]})});
 
 /* ---------- Blech ---------- */
 const hornHarm = (cut, tilt, bell) => (k, f) => { const fk = k * f; return Math.pow(k, -tilt) * lpw(fk, cut, 3) * (1 + bell * formantGain(fk, [[1100, 700, 1]], 0)); };
-M3.defInst('horns', {type: 'sus', roots: span(36, 84, 6), layers: [0.6, 1], sr: 22050, L: 2.5, A: 0.5, attack: 0.04, release: 0.5, gain: 1, range: [34, 80],
+M3.defInst('horns', {type: 'sus', roots: span(36, 84, 6), layers: [0.6, 1], sr: 22050, L: 2.0, A: 0.4, attack: 0.04, release: 0.5, gain: 1, range: [34, 80],
   voices: (m, l, r) => ensemble(4, mtof(m), r, {spread: 7, width: 0.6, vdep: [0, 3], drift: 3, stagger: 0.025, atk: l ? 0.06 : 0.1,
     harm: l ? hornHarm(1500, 0.9, 0.6) : hornHarm(780, 1.1, 0.2), onset: hornHarm(l ? 650 : 420, 1.2, 0), onsetT: l ? 0.12 : 0.18, scoop: [-22, 0.08]}),
   noise: (m, l) => ({amp: 0.012, filt: [['bp', 1400, 0.8]]})});
-M3.defInst('brass', {type: 'sus', roots: span(36, 84, 6), layers: [0.6, 1], sr: 24000, L: 2.5, A: 0.45, attack: 0.025, release: 0.4, gain: 0.95, range: [34, 82],
+M3.defInst('brass', {type: 'sus', roots: span(36, 84, 6), layers: [0.6, 1], sr: 24000, L: 2.0, A: 0.35, attack: 0.025, release: 0.4, gain: 0.95, range: [34, 82],
   voices: (m, l, r) => ensemble(4, mtof(m), r, {spread: 6, width: 0.6, vdep: [0, 3], drift: 2.5, stagger: 0.02, atk: l ? 0.035 : 0.07,
     harm: l ? (k, f) => Math.pow(k, -0.55) * lpw(k * f, 3400, 2.5) * formantGain(k * f, [[1400, 900, 1], [2700, 1200, 0.4]], 0.35) : hornHarm(1200, 0.95, 0.3),
     onset: hornHarm(l ? 900 : 600, 1.1, 0), onsetT: l ? 0.08 : 0.12, scoop: [-18, 0.06]}),

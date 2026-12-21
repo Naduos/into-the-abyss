@@ -171,6 +171,32 @@ Ausklänge je Spur (CPU). Speicher: `sr` so niedrig wie klanglich möglich (2205
   Schläge mit `poly`, keine unnötigen Wirbel.
 - Keine grellen hohen Töne (Regel "Klänge dezent"): Melodien selten über c6, Becken sparsam, Tick/Shaker leise.
 
-## Messwerte
+## Messwerte (21.12., `render.py all` / `cpu`, Chromium headless, 44,1 kHz)
 
-(siehe unten, Abschnitt wird von Hand nach `render.py all` / `cpu` gepflegt)
+| Lied | Länge (Loop ab) | Spitze | Lautheit (integriert) | Kurzzeit 10/90 % | Loop-Übergang |
+|---|---|---|---|---|---|
+| `title` | 2:40 (0:15) | −2,2 dBFS | −15,9 LUFS | −23 / −13 | kein Klick |
+| `citadel_explore` | 3:08 (0:13) | −1,7 dBFS | −16,2 LUFS | −21 / −12 | kein Klick |
+| `citadel_fight` | 1:42 (0:07) | −1,6 dBFS | −15,6 LUFS | −20 / −14 | kein Klick |
+| `citadel_boss` | 1:33 (0:06) | −1,6 dBFS | −14,9 LUFS | −18 / −13 | kein Klick |
+| `citadel_boss3` | 1:33 (0:06) | −1,5 dBFS | −14,5 LUFS | −17 / −13 | kein Klick |
+| `citadel_camp` | 2:00 (0:00) | −5,2 dBFS | −17,9 LUFS | −19 / −17 | kein Klick |
+
+- **Übersteuerung**: keine (Soft-Clip begrenzt hart auf −1 dBFS, real ≤ −1,5 dBFS).
+- **Lautheit**: −14,5 … −17,9 LUFS (Boss bewusst etwas lauter, Lagerfeuer leiser); Ausgleich über `song.gain`.
+  Zum Vergleich die alten Lieder (gleiche Messung): Titel −11,6, Citadel −12,9, Kampf −10,1, Boss −9,5, Ambient −18,9 LUFS
+  → beim Einbau `Director`-Lautstärke so wählen, dass die neue Musik im Spiel etwa 3–4 dB unter dem alten Pegel liegt
+  oder den Musikregler-Standard anpassen (die alte Musik war deutlich lauter und stärker komprimiert).
+- **Klickfreiheit**: Hochfrequenz-Energie (2. Ableitung, 5-ms-Fenster) am Loop-Punkt nicht höher als im übrigen Stück;
+  Haltetöne sind exakt periodisch (keine Schleifen-Naht), Noten enden immer mit Hüllkurve.
+- **CPU** (Offline-Faktor = Rechenzeit / Audiodauer, entspricht etwa der Last des Audio-Threads; gleiche Maschine, gleiche Zeit):
+  neu: Titel 0,06, Erkundung 0,05, Kampf 0,08, Boss Phase 3 0,13 (bei fremder Last bis 0,29) –
+  alt: Titel 0,12, Citadel 0,12, Kampf 0,18, Boss Phase 3 0,34. Die neue Engine braucht also etwa **halb so viel**
+  wie die alte. Hauptthread (Einplanen, taktweise): 0,07 % im Echtzeit-Test (20 s Boss Phase 3).
+  Während einer Überblendung laufen zwei Lieder (kurzzeitig doppelte Last).
+- **Speicher (Samples)**: Titel 46 MB, Citadel komplett 99 MB, beides zusammen 105 MB (29 Instrumente);
+  die ganze Bibliothek 139 MB (wird nie ganz geladen). Berechnung aller Citadel+Titel-Samples ≈ 2,7 s
+  (Node, ein Kern; im Browser in Häppchen verteilt). Instrumente anderer Biome mit `M3.unload` freigeben.
+- **Hörproben**: `/home/claude/dev/bilder/musik/neu_*.mp3` (volle Länge + 20 s nach dem Loop-Punkt),
+  `neu_wechsel_*.mp3` (Überblendungen Erkundung→Kampf, Boss→Phase 3, Kampf→Lagerfeuer), `neu_demo_instrumente.mp3`
+  (jedes Instrument solo), `alt_*.mp3` (alte Fassungen, je 60 s).

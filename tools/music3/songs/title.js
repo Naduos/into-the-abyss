@@ -8,7 +8,7 @@
          D Coda: Motiv als Erinnerung in der Celesta, Halbschluss A/D -> Loop zu A. */
 (function(M3){
 M3.defSong('title', {
-  bpm: 63, meter: 4, room: 'title', wet: 0.34, gain: 1,
+  bpm: 63, meter: 4, room: 'title', wet: 0.34, gain: 0.69,
   tracks: {
     drone:  {inst: 'drone', vol: 0.42, rev: 0.25},
     bell:   {inst: 'bell', vol: 0.5, rev: 0.55, pan: -0.12},
