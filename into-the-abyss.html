@@ -54347,7 +54347,185 @@ return `<defs>${cbBase(u, '#4a1a44', '#07030a', true)}
 <path d="M30 28.5H42M58 28.5H70M30 124H39M61 124H70" stroke="#8a7a62" stroke-width="1" opacity=".7"/>
 <rect x="11" y="11" width="78" height="131" rx="3" fill="none" stroke="#5aa8a4" stroke-width=".5" opacity=".35"/>
       ${cbCorners('#d8ccb0', '#050307')}${cbGloss()}
-      <rect class="cb-frshim cbo-shim" x="7" y="7" width="86" height="139" rx="4.5" fill="none" stroke="#fff4d8" stroke-width="1.2" stroke-dasharray="20 431" stroke-linecap="round"/>`; }}
+      <rect class="cb-frshim cbo-shim" x="7" y="7" width="86" height="139" rx="4.5" fill="none" stroke="#fff4d8" stroke-width="1.2" stroke-dasharray="20 431" stroke-linecap="round"/>`; }},
+
+sunken:{name:'Sunken Lantern', lvl:28, glow:'#ffc860', edge:'#062a30',
+svg:u => { const bub = [[26, 128, 2.2, 0], [31, 136, 1.4, 1.6], [70, 132, 1.8, .8], [74, 140, 1.2, 2.6], [62, 120, 1.1, 3.4], [36, 112, 1, 2.1]];
+return `<defs>${cbBase(u, '#13707a', '#021418')}
+      <radialGradient id="${u}gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd070" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a3a" stop-opacity=".25"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+<linearGradient id="${u}ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff4ff" stop-opacity=".32"/><stop offset="1" stop-color="#bff4ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#fff6d0"/><stop offset="1" stop-color="#ffb84a"/></linearGradient>
+<linearGradient id="${u}mt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8acaa0"/><stop offset=".45" stop-color="#4a8a6a"/><stop offset="1" stop-color="#1e4a3a"/></linearGradient>
+<linearGradient id="${u}wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9a5a"/><stop offset="1" stop-color="#0e4a2a"/></linearGradient>
+      ${cbFrame(u, '#2a5a48', '#a8e0b8')}
+      <g clip-path="url(#${u}in)">
+<path class="cb-pulse" style="animation-duration:6s" d="M30 8L44 8L26 145L4 145ZM58 8L66 8L80 145L66 145Z" fill="url(#${u}ray)"/>
+<path class="cb-drift" d="M4 36Q22 31 40 36T76 36T112 36" fill="none" stroke="#5ad0d8" stroke-width="1" opacity=".3"/><path class="cb-drift2" d="M-8 48Q12 43 30 48T66 48T102 48" fill="none" stroke="#5ad0d8" stroke-width=".8" opacity=".22"/>
+<circle class="cb-pulse" cx="50" cy="82" r="36" fill="url(#${u}gw)"/>
+<g class="cb-drift" style="animation-duration:18s"><path d="M66 40Q70 37 75 39L78 36.6L77.4 41.4L78 45L75 43Q70 44 66 40Z" fill="#0a3a40" stroke="#04181c" stroke-width=".8"/><circle cx="68.6" cy="39.4" r=".6" fill="#9ae8f0"/></g>
+        ${bub.map(([x, y, r, d]) => `<circle class="cbz-bub" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="${r}" fill="#bff4ff" fill-opacity=".12" stroke="#bff4ff" stroke-width=".7" stroke-opacity=".75"/>`).join('')}
+        <g class="cb-sway2"><path d="M9 146C15 128 10 118 18 102C20 116 23 126 22 146Z" fill="url(#${u}wd)" stroke="#04181c" stroke-width="1.3" stroke-linejoin="round"/><path d="M15 140Q15 124 18 108" stroke="#5ac888" stroke-width=".7" fill="none" opacity=".6"/></g>
+<g class="cb-sway"><path d="M91 146C85 126 90 116 83 98C80 114 77 126 79 146Z" fill="url(#${u}wd)" stroke="#04181c" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g class="cb-sway2" style="animation-delay:-2s"><path d="M25 146C28 134 26 128 31 118C32 128 33 138 32 146Z" fill="#2a9a5a" stroke="#04181c" stroke-width="1.1" stroke-linejoin="round"/></g>
+<path d="M6 146Q20 138 34 142Q50 136 66 142Q80 138 94 146Z" fill="#06262a" stroke="#021012" stroke-width="1"/>
+<g class="cbz-swing">
+<path d="M50 8V54" stroke="#0b0612" stroke-width="3.2"/><path d="M50 8V54" stroke="#8aa49a" stroke-width="1.6" stroke-dasharray="2.6 1.4"/>
+<circle cx="50" cy="52" r="2.6" fill="none" stroke="#0b0612" stroke-width="2.4"/><circle cx="50" cy="52" r="2.6" fill="none" stroke="#a8c8b8" stroke-width="1"/>
+<path d="M39 61Q50 50 61 61Z" fill="url(#${u}mt)" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="37" y="60.5" width="26" height="4.4" rx="1.2" fill="url(#${u}mt)" stroke="#0b0612" stroke-width="1.5"/>
+<path d="M39.5 65H60.5L58.4 99H41.6Z" fill="url(#${u}gl)" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M44.6 68H55.4L54.4 96H45.6Z" fill="#fff8dc" opacity=".55"/>
+<path class="cb-flick" d="M50 72C53.6 77 55 80 55 83A5 5 0 0 1 45 83C45 80 46.4 77 50 72Z" fill="#ff8a2a" stroke="#7a2a06" stroke-width=".8"/>
+<path d="M50 77.6C51.4 79.6 52 80.8 52 82.2A2 2 0 0 1 48 82.2C48 80.8 48.6 79.6 50 77.6Z" fill="#fff2b0"/>
+<path d="M39.5 65L41.6 99M60.5 65L58.4 99M45 65L46 99M55 65L54 99" stroke="#1e4a3a" stroke-width="1.3"/>
+<rect x="37" y="98.4" width="26" height="4.6" rx="1.2" fill="url(#${u}mt)" stroke="#0b0612" stroke-width="1.5"/>
+<path d="M43 103H57L54 108.4H46Z" fill="#2a5a48" stroke="#0b0612" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M41.4 68Q41.8 80 42.8 94" stroke="#fff" stroke-width=".9" opacity=".22" fill="none"/>
+<circle cx="44" cy="67" r=".9" fill="#2a5a48"/><circle cx="58" cy="100.6" r="1.2" fill="#5a8a5a" opacity=".8"/><circle cx="41" cy="62.6" r="1" fill="#5a8a5a" opacity=".8"/>
+</g>
+</g>${cbCorners('#a8e0b8')}${cbGloss()}`; }},
+moth:{name:'Ashen Moth', lvl:38, glow:'#ff9a4a', edge:'#1a0e0c',
+svg:u => { const wingT = 'M48 72C40 54 26 40 14 40C8 42 6 50 9 60C12 70 22 78 34 80C40 81 45 79 48 76Z', wingB = 'M48 82C40 84 26 92 22 104C21 112 27 116 33 114C40 110 46 100 48 88Z';
+const ash = [[18, 20, 0], [34, 14, 1.8], [64, 18, .9], [82, 30, 2.6], [12, 50, 3.4], [88, 60, 1.2], [26, 34, 4], [74, 40, 2.2]];
+const W = (side) => { const m = side > 0 ? '' : ` transform="translate(100 0) scale(-1 1)"`; return `<g${m}><g class="cbz-wing">
+<path d="${wingT}" fill="url(#${u}wg)" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M14 40C8 42 6 50 9 60C12 70 22 78 34 80" fill="none" stroke="#2a1c1a" stroke-width="4" opacity=".45"/>
+<path d="M11 47Q13 45 15 46M8.6 55Q11 53.6 13 55M11 65Q13 62.6 15.6 64M18 72Q19 69.6 22 70.6" stroke="#d8c8b8" stroke-width="1.1" fill="none" opacity=".75"/>
+<path d="M47 74Q34 62 18 46M46 76Q30 70 12 62M45 74Q38 58 30 44" stroke="#2a1c1a" stroke-width=".8" fill="none" opacity=".7"/>
+<circle cx="28" cy="60" r="8" fill="#2a1410" stroke="#0b0612" stroke-width="1.5"/><circle class="cb-rune" style="animation-duration:3.6s" cx="28" cy="60" r="6" fill="#ff8a2a"/><circle cx="28" cy="60" r="3.2" fill="#ffd27a"/><circle cx="28" cy="60" r="1.6" fill="#2a1008"/>
+<path d="M${wingB.slice(1)}" fill="url(#${u}wb)" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M46 86Q36 92 28 106M44 84Q32 88 24 98" stroke="#2a1c1a" stroke-width=".8" fill="none" opacity=".7"/>
+<circle cx="32" cy="100" r="3.6" fill="#ffc060" stroke="#0b0612" stroke-width="1.1"/><circle cx="32" cy="100" r="1.4" fill="#2a1008"/>
+<path d="M14 44Q22 41 30 46" stroke="#fff" stroke-width=".9" opacity=".2" fill="none"/></g></g>`; };
+return `<defs>${cbBase(u, '#4e3a36', '#0c0606', true)}
+      <radialGradient id="${u}gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<linearGradient id="${u}wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8908a"/><stop offset=".55" stop-color="#7a625c"/><stop offset="1" stop-color="#4a3632"/></linearGradient>
+<linearGradient id="${u}wb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a706a"/><stop offset="1" stop-color="#4a3632"/></linearGradient>
+<linearGradient id="${u}bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a5450"/><stop offset=".5" stop-color="#4a3a36"/><stop offset="1" stop-color="#2a1e1c"/></linearGradient>
+      ${cbFrame(u, '#5a4a48', '#e0c0a8')}
+      <g clip-path="url(#${u}in)">
+<circle class="cb-pulse" cx="50" cy="78" r="44" fill="url(#${u}gw)"/>
+<path d="M8 138Q30 128 50 134Q70 128 92 138V146H8Z" fill="#1a0e0c" opacity=".9"/>
+        ${[[30, 140, 0], [44, 142, 1.2], [58, 140, 2.4], [70, 142, .6], [38, 138, 3]].map(([x, y, d]) => `<circle class="cb-ember" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="${d % 2 ? 1 : 1.4}" fill="#ffb060"/>`).join('')}
+        ${ash.map(([x, y, d], i) => `<path class="cb-snow" style="animation-delay:-${d}s;animation-duration:${(5.2 + i % 3).toFixed(1)}s" d="M${x} ${y}l1.6 -.8l.8 1.4l-1.4 1z" fill="${i % 2 ? '#c8bcb8' : '#9a8c88'}"/>`).join('')}
+        <g class="cbz-float">${W(1)}${W(-1)}
+          <path d="M50 60C54 60 55.4 68 55.4 80C55.4 92 53 100 50 106C47 100 44.6 92 44.6 80C44.6 68 46 60 50 60Z" fill="url(#${u}bd)" stroke="#0b0612" stroke-width="1.8"/>
+<path d="M45.6 72H54.4M45.2 80H54.8M45.8 88H54.2M47 96H53" stroke="#1a100e" stroke-width="1" opacity=".8"/><path d="M47.4 64Q46.6 74 47 92" stroke="#fff" stroke-width=".8" opacity=".18" fill="none"/>
+<circle cx="50" cy="60.4" r="4.4" fill="#5a4642" stroke="#0b0612" stroke-width="1.5"/><circle cx="48.2" cy="59.6" r="1.1" fill="#ffb060"/><circle cx="51.8" cy="59.6" r="1.1" fill="#ffb060"/>
+<path d="M48.4 57Q44 46 36 43M51.6 57Q56 46 64 43" stroke="#0b0612" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M48.4 57Q44 46 36 43M51.6 57Q56 46 64 43" stroke="#c8a890" stroke-width=".9" fill="none" stroke-linecap="round"/>
+<path d="M45.6 51L43.6 51.8M43.4 48L41.2 48.4M41 45.6L39 45.6M54.4 51L56.4 51.8M56.6 48L58.8 48.4M59 45.6L61 45.6" stroke="#c8a890" stroke-width=".7"/>
+</g>
+</g>${cbCorners('#e0c0a8')}${cbGloss()}`; }},
+tome:{name:'Thornbound Tome', lvl:45, glow:'#c070ff', edge:'#140a20',
+svg:u => { const thorn = (x, y, r) => `<path d="M${x} ${y}l${(Math.cos(r) * 3.4).toFixed(2)} ${(Math.sin(r) * 3.4).toFixed(2)}l${(Math.cos(r + 2.1) * 2).toFixed(2)} ${(Math.sin(r + 2.1) * 2).toFixed(2)}z" fill="#5ab86a" stroke="#0b0612" stroke-width=".7" stroke-linejoin="round"/>`;
+const vine = (d, th) => `<path d="${d}" fill="none" stroke="#0b0612" stroke-width="3.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2e7a3e" stroke-width="2" stroke-linecap="round"/>${th.map(t => thorn(...t)).join('')}`;
+return `<defs>${cbBase(u, '#3e2052', '#0a0612')}
+      <radialGradient id="${u}gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b06aff" stop-opacity=".6"/><stop offset="1" stop-color="#b06aff" stop-opacity="0"/></radialGradient>
+<linearGradient id="${u}cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3448"/><stop offset=".6" stop-color="#5a2236"/><stop offset="1" stop-color="#3a1424"/></linearGradient>
+<linearGradient id="${u}pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4ead0"/><stop offset="1" stop-color="#bcae8c"/></linearGradient>
+<linearGradient id="${u}br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset=".5" stop-color="#c8963a"/><stop offset="1" stop-color="#6a4410"/></linearGradient>
+<linearGradient id="${u}ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8d0dc"/><stop offset="1" stop-color="#6a7488"/></linearGradient>
+      ${cbFrame(u, '#4a3a2a', '#d8b878')}
+      <g clip-path="url(#${u}in)">
+<circle class="cb-pulse" cx="50" cy="78" r="40" fill="url(#${u}gw)"/>
+        ${[[30, 120, 0], [70, 118, 1.3], [50, 124, 2.1], [40, 122, .7], [62, 126, 1.8]].map(([x, y, d]) => `<circle class="cb-spark" style="animation-delay:-${d}s;animation-duration:3.4s" cx="${x}" cy="${y}" r="1.2" fill="#e0b8ff"/>`).join('')}
+        <path d="M27 44H73Q77 44 77 48V114Q77 118 73 118H27Z" fill="url(#${u}pg)" stroke="#0b0612" stroke-width="1.8"/>
+<path d="M74 47V115M75.6 48V114" stroke="#9a8c6c" stroke-width=".6"/>
+<path d="M23 41H69Q73 41 73 45V111Q73 115 69 115H23Z" fill="url(#${u}cv)" stroke="#0b0612" stroke-width="2.2"/>
+<path class="cbt-leak" d="M74.6 46.6V115.4M76.4 48V114" stroke="#d8a8ff" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M23 41H30V115H23Z" fill="#2e0e1c" stroke="#0b0612" stroke-width="1.6"/><path d="M23 52H30M23 104H30" stroke="#c8963a" stroke-width="1.6"/>
+<rect x="35" y="50" width="32" height="56" rx="1.4" fill="none" stroke="#0b0612" stroke-width="2.4"/><rect x="35" y="50" width="32" height="56" rx="1.4" fill="none" stroke="#c8963a" stroke-width="1"/>
+        ${[[35, 50], [67, 50], [35, 106], [67, 106]].map(([x, y]) => `<path d="M${x} ${y - 3.4}L${x + 3.4} ${y}L${x} ${y + 3.4}L${x - 3.4} ${y}Z" fill="url(#${u}br)" stroke="#0b0612" stroke-width="1"/>`).join('')}
+        ${['M43 58L47 62M59 58L55 62M43 98L47 94M59 98L55 94'].map(d => `<path class="cb-rune" d="${d}" stroke="#d8a8ff" stroke-width="1.1" stroke-linecap="round"/>`).join('')}
+        <path d="M12 54L88 100" stroke="#0b0612" stroke-width="5.4" stroke-linecap="round"/><path d="M12 54L88 100" stroke="url(#${u}ch)" stroke-width="3" stroke-dasharray="4.2 1.4"/>
+<path d="M88 54L12 100" stroke="#0b0612" stroke-width="5.4" stroke-linecap="round"/><path d="M88 54L12 100" stroke="url(#${u}ch)" stroke-width="3" stroke-dasharray="4.2 1.4"/>
+<path d="M43 72H59V88Q59 90 57 90H45Q43 90 43 88Z" fill="url(#${u}br)" stroke="#0b0612" stroke-width="1.8"/>
+<path d="M45.4 72V67.4A5.6 5.6 0 0 1 56.6 67.4V72" fill="none" stroke="#0b0612" stroke-width="3.4"/><path d="M45.4 72V67.4A5.6 5.6 0 0 1 56.6 67.4V72" fill="none" stroke="#c8d0dc" stroke-width="1.6"/>
+<circle class="cb-pulse" style="animation-duration:3s" cx="51" cy="80" r="9" fill="url(#${u}gw)"/>
+<path d="M51 75.6L54.2 80L51 84.4L47.8 80Z" fill="#9a4aff" stroke="#0b0612" stroke-width="1"/><path class="cb-glim" d="M51 75.6L54.2 80L51 84.4L47.8 80Z" fill="#f0d8ff"/>
+<path d="M45 74Q45 82 45.6 88" stroke="#fff" stroke-width=".8" opacity=".3" fill="none"/>
+        ${['M38 40l2 -3l2 3M39 38.6h2', 'M56 38l0 -4l3 2l-3 2', 'M48 36a2 2 0 1 1 3 1.6l-1 1.4', 'M64 40l1.6 -3.4M63 38h3.4'].map((d, i) => `<path class="cbt-glyph" style="animation-delay:-${(i * 1.15).toFixed(2)}s" d="${d}" fill="none" stroke="#e8c8ff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+        <g class="cbt-vine">${vine('M10 22C22 30 18 42 30 38C38 35 36 26 44 24', [[17, 27, -1.2], [24, 39, 1.6], [36, 33, -1], [41, 25, -2]])}<circle cx="44" cy="24" r="3" fill="#b81a36" stroke="#0b0612" stroke-width="1"/><circle class="cb-glim" style="animation-duration:5s" cx="44" cy="24" r="2.4" fill="#ff5a6a"/><path d="M42.6 23.4Q44 22 45.4 23.6" stroke="#ff8a9a" stroke-width=".7" fill="none"/></g>
+<g class="cbt-vine2">${vine('M90 132C78 124 82 112 70 116C62 119 64 128 56 130', [[83, 127, 1.9], [76, 115, -1.5], [64, 121, 2.1], [59, 129, 1.1]])}<circle cx="56" cy="130" r="3" fill="#b81a36" stroke="#0b0612" stroke-width="1"/><circle class="cb-glim" style="animation-duration:5s" cx="56" cy="130" r="2.4" fill="#ff5a6a"/><path d="M54.6 129.4Q56 128 57.4 129.6" stroke="#ff8a9a" stroke-width=".7" fill="none"/></g>
+        ${vine('M10 130C18 122 26 126 32 118', [[16, 125, -1.6], [26, 123, 1.6]])}
+        ${vine('M90 24C82 30 76 26 68 32', [[84, 27, 1.6], [74, 28, -1.6]])}
+        <path d="M26 46Q25 74 26 104" stroke="#fff" stroke-width=".9" opacity=".14" fill="none"/>
+</g>${cbCorners('#d8b878')}${cbGloss()}`; }},
+wisp:{name:"Will-o'-Wisp", lvl:47, glow:'#7affd8', edge:'#06201c',
+svg:u => { const reed = (x, h, l) => `<path d="M${x} 146Q${x + l * .3} ${146 - h * .6} ${x + l} ${146 - h}" fill="none" stroke="#0b0612" stroke-width="2.8" stroke-linecap="round"/><path d="M${x} 146Q${x + l * .3} ${146 - h * .6} ${x + l} ${146 - h}" fill="none" stroke="#1e3a34" stroke-width="1.4" stroke-linecap="round"/>`;
+const fl = 'M50 46C58 56 63 64 63 73C63 82 57 88 50 88C43 88 37 82 37 73C37 66 41 60 45 56C45 61 47 64 49.6 64.6C48.4 58 48.8 52 50 46Z';
+return `<defs>${cbBase(u, '#0e3a40', '#02080c')}
+      <radialGradient id="${u}gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7affd8" stop-opacity=".7"/><stop offset=".5" stop-color="#3ad0c0" stop-opacity=".2"/><stop offset="1" stop-color="#3ad0c0" stop-opacity="0"/></radialGradient>
+<linearGradient id="${u}fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0fff4"/><stop offset=".5" stop-color="#7affd8"/><stop offset="1" stop-color="#2ab8b0"/></linearGradient>
+<linearGradient id="${u}wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3438"/><stop offset="1" stop-color="#04141a"/></linearGradient>
+<linearGradient id="${u}ms" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8fff0" stop-opacity="0"/><stop offset=".5" stop-color="#a8fff0" stop-opacity=".22"/><stop offset="1" stop-color="#a8fff0" stop-opacity="0"/></linearGradient>
+      ${cbFrame(u, '#2a5a52', '#a8f0d8')}
+      <g clip-path="url(#${u}in)">
+        ${[[16, 20], [28, 14], [72, 18], [86, 30], [60, 26], [20, 40], [82, 46]].map(([x, y], i) => `<circle class="cb-twk" style="animation-delay:-${i * .5}s" cx="${x}" cy="${y}" r="${i % 3 ? .8 : 1.2}" fill="#d8fff4"/>`).join('')}
+        <path d="M8 104L16 92L22 98L30 84L38 96L44 90L50 100L58 88L66 98L74 86L82 96L92 90V114H8Z" fill="#06201e"/>
+<path d="M8 112Q30 106 50 110Q70 106 92 112V146H8Z" fill="url(#${u}wt)"/>
+<ellipse class="cb-pulse" cx="50" cy="118" rx="18" ry="3.6" fill="#7affd8" opacity=".35"/>
+<path class="cb-glim" style="animation-duration:4.4s" d="M40 121H60M44 125H56M46 129H54" stroke="#a8fff0" stroke-width="1" stroke-linecap="round"/>
+<rect class="cb-drift" x="-10" y="100" width="70" height="8" rx="4" fill="url(#${u}ms)"/><rect class="cb-drift2" x="40" y="108" width="70" height="7" rx="3.5" fill="url(#${u}ms)"/>
+        ${reed(12, 40, 3)}${reed(16, 30, -2)}${reed(20, 22, 4)}${reed(86, 44, -3)}${reed(82, 32, 2)}${reed(78, 20, -3)}
+        <path d="M12 106C10 102 13 98 15 100C17 102 15 106 12 106Z" fill="#3a6a4a" stroke="#0b0612" stroke-width=".9"/><path d="M86 102C84 98 87 94 89 96C91 98 89 102 86 102Z" fill="#3a6a4a" stroke="#0b0612" stroke-width=".9"/>
+<g class="cb-fly" style="animation-duration:6s;animation-delay:-2s"><circle cx="22" cy="60" r="6" fill="url(#${u}gw)"/><circle cx="22" cy="60" r="2" fill="#c8fff0" stroke="#0b0612" stroke-width=".8"/></g>
+<g class="cb-fly" style="animation-duration:5s;animation-delay:-3.6s"><circle cx="79" cy="70" r="5" fill="url(#${u}gw)"/><circle cx="79" cy="70" r="1.6" fill="#c8fff0" stroke="#0b0612" stroke-width=".7"/></g>
+<g class="cbz-float" style="animation-duration:4.6s">
+<circle class="cb-pulse2" cx="50" cy="72" r="28" fill="url(#${u}gw)"/>
+<g transform="translate(50 72) scale(1.28) translate(-50 -72)">
+<path d="${fl}" fill="url(#${u}fl)" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M56 56C61 64 63 70 61 78C59 84 55 87 50 88C56 82 58 72 56 56Z" fill="#2ab8b0" opacity=".5"/>
+<path d="M50 66C53.6 70.6 55.4 73.6 55.4 76.8A5.4 5.4 0 0 1 44.6 76.8C44.6 73.6 46.4 70.6 50 66Z" fill="#fff" opacity=".75"/>
+<ellipse class="cb-blink" cx="46.4" cy="74.4" rx="1.3" ry="1.8" fill="#0a2a2a"/><ellipse class="cb-blink" cx="53.6" cy="74.4" rx="1.3" ry="1.8" fill="#0a2a2a"/>
+<path d="M41 66Q41.6 60 45 57" stroke="#fff" stroke-width=".9" opacity=".3" fill="none"/>
+</g>
+          ${[[44, 92, 0], [56, 94, 1.2], [50, 96, 2.2]].map(([x, y, d]) => `<circle class="cb-spark" style="animation-delay:-${d}s;animation-duration:3.2s" cx="${x}" cy="${y}" r="1" fill="#a8fff0"/>`).join('')}
+        </g>
+      </g>${cbCorners('#a8f0d8')}${cbGloss()}`; }},
+gate:{name:'Voidborn Gate', lvl:60, glow:'#c89aff', edge:'#0a0820',
+svg:u => { const st = (cx, cy, r, ri) => { const p = []; for(let i = 0; i < 8; i++){ const a = (-90 + i * 45) * Math.PI / 180, rr = i % 2 ? ri : r; p.push(`${(cx + Math.cos(a) * rr).toFixed(2)} ${(cy + Math.sin(a) * rr).toFixed(2)}`); } return 'M' + p.join('L') + 'Z'; };
+const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7); let sky = '';
+for(let i = 0; i < 26; i++){ const a = R() * Math.PI * 2, r = 3 + R() * 22; sky += `<circle cx="${(50 + Math.cos(a) * r).toFixed(1)}" cy="${(88 + Math.sin(a) * r).toFixed(1)}" r="${(.3 + R() * .8).toFixed(2)}" fill="#e8dcff" opacity="${(.4 + R() * .6).toFixed(2)}"/>`; }
+
+const arms = ['#b06aff', '#ff8ad8', '#6ac8ff'].map((c, k) => { let d = ''; for(let j = 0; j <= 14; j++){ const t = j / 14, a = k * 2.094 + t * 3.4, r = 3 + t * 26; d += (j ? 'L' : 'M') + (50 + Math.cos(a) * r).toFixed(1) + ' ' + (88 + Math.sin(a) * r).toFixed(1); }
+return `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".16"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" opacity=".38"/>`; }).join('');
+return `<defs>${cbBase(u, '#1e1856', '#04020c')}
+      <linearGradient id="${u}pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ae4"/><stop offset=".33" stop-color="#ffd88a"/><stop offset=".66" stop-color="#9affc8"/><stop offset="1" stop-color="#8ad0ff"/></linearGradient>
+<linearGradient id="${u}pr2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ae4"/><stop offset=".33" stop-color="#8ad0ff"/><stop offset=".66" stop-color="#c89aff"/><stop offset="1" stop-color="#9affc8"/></linearGradient>
+<radialGradient id="${u}vd" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#4a28a0"/><stop offset=".6" stop-color="#140a3a"/><stop offset="1" stop-color="#03010a"/></radialGradient>
+<linearGradient id="${u}stn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4070"/><stop offset=".5" stop-color="#2e2650"/><stop offset="1" stop-color="#1a1434"/></linearGradient>
+<linearGradient id="${u}au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#a87a20"/></linearGradient>
+<radialGradient id="${u}cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4e8ff" stop-opacity=".9"/><stop offset=".25" stop-color="#c89aff" stop-opacity=".55"/><stop offset=".6" stop-color="#7a4ad8" stop-opacity=".18"/><stop offset="1" stop-color="#4a28a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="${u}dp" cx=".5" cy=".5" r=".5"><stop offset=".35" stop-color="#03010a" stop-opacity="0"/><stop offset="1" stop-color="#03010a" stop-opacity=".75"/></radialGradient>
+<clipPath id="${u}pc"><path d="M30 128V66A20 20 0 0 1 70 66V128Z"/></clipPath>
+      ${cbFrame(u, '#8a6a20', '#ffe08a')}
+      <g clip-path="url(#${u}in)">
+        ${[[18, 20], [30, 14], [74, 18], [84, 34], [14, 62], [88, 92], [16, 132], [82, 134], [60, 140], [40, 18]].map(([x, y], i) => `<circle class="cb-twk" style="animation-delay:-${(i * .7).toFixed(1)}s" cx="${x}" cy="${y}" r="${i % 3 ? .9 : 1.4}" fill="#e8dcff"/>`).join('')}
+        <path d="M24 130V64A26 26 0 0 1 76 64V130Z" fill="url(#${u}stn)" stroke="#0b0612" stroke-width="2.6"/>
+        ${[[24, 76], [24, 92], [24, 108], [76, 76], [76, 92], [76, 108]].map(([x, y]) => `<path d="M${x} ${y}H${x < 50 ? x + 6 : x - 6}" stroke="#0b0612" stroke-width="1"/>`).join('')}
+        <path d="M30 128V66A20 20 0 0 1 70 66V128Z" fill="url(#${u}vd)"/>
+<g clip-path="url(#${u}pc)"><g class="cb-spin-slow" style="transform-box:view-box;transform-origin:50px 88px">${sky}</g>
+<g class="cbg-neb">${arms}</g>
+<circle cx="50" cy="88" r="34" fill="url(#${u}dp)"/>
+          ${[0, 1, 2, 3].map(i => `<circle class="cbg-tun" style="animation-delay:-${(i * 1.6).toFixed(1)}s" cx="50" cy="88" r="26" fill="none" stroke="${i % 2 ? '#8ad0ff' : '#d8b8ff'}" stroke-width="1.1"/>`).join('')}
+          <circle class="cb-pulse" style="animation-duration:3.2s" cx="50" cy="88" r="17" fill="url(#${u}cg)"/>
+          ${Array.from({length:8}, (_, i) => `<g transform="rotate(${i * 45 + (i % 2) * 17} 50 88)"><circle class="cbg-in" style="animation-delay:-${(i * .55).toFixed(2)}s;animation-duration:${(3.6 + (i % 3) * .5).toFixed(1)}s" cx="50" cy="88" r="${i % 3 ? .7 : 1}" fill="${['#fff', '#e8d0ff', '#c8f0ff'][i % 3]}"/></g>`).join('')}
+          <g class="cb-spin-s" style="transform-box:view-box;transform-origin:50px 88px"><ellipse cx="50" cy="88" rx="17" ry="5" fill="none" stroke="#c8a8ff" stroke-width=".7" opacity=".5" transform="rotate(-20 50 88)"/></g></g>
+<path d="M30 128V66A20 20 0 0 1 70 66V128" fill="none" stroke="#0b0612" stroke-width="2.2"/>
+<path d="M27 128V64.6A23 23 0 0 1 73 64.6V128" fill="none" stroke="url(#${u}pr)" stroke-width="2"/>
+<path class="cb-hue2" d="M27 128V64.6A23 23 0 0 1 73 64.6V128" fill="none" stroke="url(#${u}pr2)" stroke-width="2"/>
+<g class="cbg-rays"><path d="${st(50, 88, 15, 1.2)}" fill="#e8d8ff" opacity=".3"/></g>
+<g class="cbg-core"><path d="${st(50, 88, 11, 3.2)}" fill="#f4ecff" stroke="#0b0612" stroke-width="1.3" stroke-linejoin="round"/><circle cx="50" cy="88" r="2.2" fill="#c89aff"/></g>
+<path d="M20 128H80V136H20Z" fill="url(#${u}au)" stroke="#0b0612" stroke-width="1.8"/><path d="M14 136H86V145H14Z" fill="#8a6a20" stroke="#0b0612" stroke-width="1.8"/>
+<path d="M22 130H78" stroke="#fff4c8" stroke-width=".8" opacity=".5"/>
+<path d="M44 34L50 23L56 34L50 40Z" fill="url(#${u}au)" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/><circle class="cb-rune" cx="50" cy="32" r="2" fill="#c89aff" stroke="#0b0612" stroke-width=".8"/>
+<path d="M18 70H24V128H18ZM76 70H82V128H76Z" fill="#3a3060" stroke="#0b0612" stroke-width="1.4"/>
+        ${[[21, 84, 0], [21, 100, .9], [21, 116, 1.8], [79, 84, 1.35], [79, 100, 2.25], [79, 116, .45]].map(([x, y, d]) => `<path d="M${x} ${y - 2.6}L${x + 1.6} ${y}L${x} ${y + 2.6}L${x - 1.6} ${y}Z" fill="#1a1434"/><path class="cb-rune" style="animation-delay:-${d}s;animation-duration:2.7s" d="M${x} ${y - 2.6}L${x + 1.6} ${y}L${x} ${y + 2.6}L${x - 1.6} ${y}Z" fill="#c89aff"/>`).join('')}
+        <path d="M17 66H25V71H17ZM75 66H83V71H75Z" fill="url(#${u}au)" stroke="#0b0612" stroke-width="1.2"/>
+<path d="M33 70A17 17 0 0 1 44 52" stroke="#fff" stroke-width="1" opacity=".18" fill="none"/>
+</g>${cbCorners('#ffe08a')}${cbGloss()}
+      ${[[10, 10, 0], [90, 10, 1.1], [90, 143, 2.2], [10, 143, 3.3]].map(([x, y, d]) => `<path class="cbg-glint" style="animation-delay:-${d}s" d="M${x} ${y - 6}L${x + .9} ${y - .9}L${x + 6} ${y}L${x + .9} ${y + .9}L${x} ${y + 6}L${x - .9} ${y + .9}L${x - 6} ${y}L${x - .9} ${y - .9}Z" fill="#fff8e0"/>`).join('')}`; }},
 };
 
 let cardBackId = (() => { try { const v = localStorage.getItem('abyssCardBack'); return v && CARD_BACKS[v] ? v : 'abyss'; } catch(e){ return 'abyss'; } })();
@@ -54399,6 +54577,33 @@ return d;
 .cback .cb-drift{animation:cbDrift 14s ease-in-out infinite alternate}
 .cback .cb-sway2{transform-origin:50% 100%;animation:cbSway 6s ease-in-out infinite alternate}
 .cback .cb-sway{transform-origin:50% 100%;animation:cbSway 5s ease-in-out infinite alternate}
+.cback .cbz-bub{animation:cbzBub 5.2s linear infinite;opacity:0}
+.cback .cbz-swing{transform-box:view-box;transform-origin:50px 8px;animation:cbzSwing 5.4s ease-in-out infinite alternate}
+.cback .cbz-wing{transform-origin:100% 50%;animation:cbzWing 2.6s ease-in-out infinite}
+.cback .cbz-float{animation:cbzFloat 5.6s ease-in-out infinite}
+/* 22.12.: Voidborn Gate (Lv 60) mit Tiefe, Thornbound Tome lebendiger; nur transform/opacity, nahtlose Schleifen */
+.cback.cb-gate{container-type:inline-size}
+.cback .cbg-neb{transform-box:view-box;transform-origin:50px 88px;animation:cbSpin 38s linear infinite}
+.cback .cbg-tun{opacity:0;animation:cbgTun 6.4s linear infinite}
+.cback .cbg-in{opacity:0;animation:cbgIn 4s cubic-bezier(.45,0,.85,.55) infinite}
+.cback .cbg-rays{transform-box:view-box;transform-origin:50px 88px;animation:cbSpinR 24s linear infinite}
+.cback .cbg-core{transform-box:view-box;transform-origin:50px 88px;animation:cbgCore 3.2s ease-in-out infinite}
+.cback .cbg-glint{opacity:0;animation:cbgGlint 4.4s ease-in-out infinite}
+.cback .cbt-leak{animation:cbPulse 3s ease-in-out infinite}
+.cback .cbt-glyph{opacity:0;animation:cbtGlyph 4.6s ease-out infinite}
+.cback .cbt-vine{transform-origin:0 0;animation:cbtVine 6.5s ease-in-out infinite alternate}
+.cback .cbt-vine2{transform-origin:100% 100%;animation:cbtVine 7.5s ease-in-out infinite alternate-reverse}
+@container (max-width:44px){.cback .cbg-in,.cback .cbt-glyph{display:none}.cback .cbg-neb{animation:none}}
+@keyframes cbgTun{0%{transform:scale(1);opacity:0}15%{opacity:.55}75%{opacity:.4}100%{transform:scale(.12);opacity:0}}
+@keyframes cbgIn{0%{transform:translateY(-27px) scale(1);opacity:0}18%{opacity:1}80%{opacity:.85}100%{transform:translateY(0) scale(.25);opacity:0}}
+@keyframes cbgCore{0%,100%{transform:scale(.94)}50%{transform:scale(1.07)}}
+@keyframes cbgGlint{0%,60%,100%{opacity:0;transform:scale(0)}72%{opacity:.95;transform:scale(1)}84%{opacity:0;transform:scale(.25)}}
+@keyframes cbtGlyph{0%{transform:translateY(0);opacity:0}20%{opacity:.85}100%{transform:translateY(-15px);opacity:0}}
+@keyframes cbtVine{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes cbzBub{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}85%{opacity:.7}100%{transform:translate(3px,-70px);opacity:0}}
+@keyframes cbzSwing{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+@keyframes cbzWing{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.8)}60%{transform:scaleX(.86)}}
+@keyframes cbzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .cback.cb-omma{container-type:inline-size}
 .cback .cbo-look{animation:cbOmLook 5.6s cubic-bezier(.15,.85,.3,1) infinite}
 .cback .cbo-tw{animation:cbOmTw 2.3s linear infinite}
@@ -54693,6 +54898,633 @@ const go = () => { if(!document.body) return setTimeout(go, 50);
 new MutationObserver(() => { if(!CARDBACK_ON) return; try { if(inCombat()) return; } catch(e){} if(document.querySelector('.vpip:not([data-cb])')) try { cbVotePips(); } catch(e){ console.warn('cardback vote', e); } })
 .observe(document.body, {childList:true, subtree:true}); };
 go(); })();
+
+
+
+
+
+
+
+
+
+let CZ_UID = 0;
+const CZ_O = '#140b1c';
+const czU = () => 'cz' + (++CZ_UID) + '_';
+const czF = n => +n.toFixed(2);
+
+function czCR(P, closed = true, t = .5){
+const n = P.length, g = i => P[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+let d = `M${czF(P[0][0])} ${czF(P[0][1])}`;
+for(let i = 0; i < (closed ? n : n - 1); i++){
+const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+d += `C${czF(p1[0] + (p2[0] - p0[0]) * t / 3)} ${czF(p1[1] + (p2[1] - p0[1]) * t / 3)} ${czF(p2[0] - (p3[0] - p1[0]) * t / 3)} ${czF(p2[1] - (p3[1] - p1[1]) * t / 3)} ${czF(p2[0])} ${czF(p2[1])}`;
+}
+return d + (closed ? 'Z' : '');
+}
+
+const czMir = (L, cx = 32) => L.concat(L.slice(1, -1).reverse().map(([x, y]) => [2 * cx - x, y]));
+const czPoly = P => 'M' + P.map(p => czF(p[0]) + ' ' + czF(p[1])).join('L') + 'Z';
+const czP = (d, f, w = 1.6, x = '') => `<path d="${d}" fill="${f}" stroke="${CZ_O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${x ? ' ' + x : ''}/>`;
+const czL = (d, c, w = 1, o = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+const czC = (cx, cy, r, f, w = 1.4) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${CZ_O}" stroke-width="${w}"/>`;
+const czLG = (id, a, b, x2 = 0, y2 = 1, x1 = 0, y1 = 0) => `<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const czLG3 = (id, a, b, c, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const czRG = (id, a, b, cx = .5, cy = .5, r = .5, oa = 1, ob = 1) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${a}" stop-opacity="${oa}"/><stop offset="1" stop-color="${b}" stop-opacity="${ob}"/></radialGradient>`;
+
+function czSh(u, k, d, fill, shadeD, shade, w = 1.6, so = 1){
+return `<clipPath id="${u}k${k}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/>`
++ (shadeD ? `<path d="${shadeD}" fill="${shade}" clip-path="url(#${u}k${k})"${so < 1 ? ` opacity="${so}"` : ''}/>` : '')
++ `<path d="${d}" fill="none" stroke="${CZ_O}" stroke-width="${w}" stroke-linejoin="round"/>`;
+}
+const czGl = (d, o = .3, w = 1) => czL(d, '#fff', w, o);
+const czStar = (cx, cy, r, ri, n = 5, rot = -90) => { const p = []; for(let i = 0; i < n * 2; i++){ const a = (rot + i * 180 / n) * Math.PI / 180, rr = i % 2 ? ri : r; p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return czPoly(p); };
+const czPol = (cx, cy, r, deg) => [cx + Math.cos(deg * Math.PI / 180) * r, cy + Math.sin(deg * Math.PI / 180) * r];
+
+const czGlint = (cx, cy, r, d = 0, cls = 'czi-glint') => `<path class="${cls}" style="animation-delay:-${d}s" d="${czStar(cx, cy, r, r * .16, 4, -90)}" fill="#fff"/>`;
+const czRnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+
+
+function czDisk(u, c0, c1, bg, art){
+return `<defs>${czRG(u + 'd', c0, c1, .5, .36, .72)}<radialGradient id="${u}v" cx=".5" cy=".45" r=".55"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><clipPath id="${u}c"><circle cx="32" cy="32" r="30"/></clipPath></defs>`
++ `<circle cx="32" cy="32" r="30" fill="url(#${u}d)"/><g clip-path="url(#${u}c)">${bg || ''}<circle cx="32" cy="32" r="30" fill="url(#${u}v)"/>${art}</g>`
++ `<circle cx="32" cy="32" r="28.7" fill="none" stroke="#fff" stroke-width=".7" opacity=".1"/><circle cx="32" cy="32" r="30" fill="none" stroke="${CZ_O}" stroke-width="2.6"/>`;
+}
+
+const czRays = (cx, cy, n, col, o = .12, r = 40, w = 7) => { let s = ''; for(let i = 0; i < n; i++){ const a = i * 360 / n, [x1, y1] = czPol(cx, cy, r, a - w / 2), [x2, y2] = czPol(cx, cy, r, a + w / 2); s += `M${czF(cx)} ${czF(cy)}L${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}Z`; } return `<path d="${s}" fill="${col}" opacity="${o}"/>`; };
+const czDots = (seed, n, col, rmin = .4, rmax = 1.1, o = .6, box = [6, 6, 58, 58]) => { const R = czRnd(seed); let s = ''; for(let i = 0; i < n; i++) s += `<circle cx="${czF(box[0] + R() * (box[2] - box[0]))}" cy="${czF(box[1] + R() * (box[3] - box[1]))}" r="${czF(rmin + R() * (rmax - rmin))}" fill="${col}" opacity="${czF(o * (.4 + R() * .6))}"/>`; return s; };
+const czRing = (r, col, w = .8, o = .3, dash = '') => `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${o}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+const czShadow = (cx, cy, rx, ry, o = .35) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#000" opacity="${o}"/>`;
+
+const COSM_ICONS = {
+abyss_eye:{name:'Abyss Eye', lvl:0, c:['#5a2a8e', '#12061f'],
+bg:u => czRing(25, '#c08aff', 1, .22, '2 3') + czRing(19.5, '#c08aff', .7, .18) + `<path d="M4 46Q18 38 32 44Q46 50 60 40V64H4Z" fill="#0c0416" opacity=".55"/>` + czDots(3, 14, '#d8b8ff', .3, .8, .7),
+art:u => {
+const lid = 'M6.5 32.5Q19 14.5 32 14.5Q45 14.5 57.5 32.5Q45 49.5 32 49.5Q19 49.5 6.5 32.5Z';
+return `<defs>${czRG(u + 'ir', '#ffd2ff', '#7a2ad0', .45, .4, .6)}${czLG(u + 'sc', '#f6eeff', '#b8a2d6')}</defs>`
++ `<path d="M3 32.5Q18 9 32 9Q46 9 61 32.5Q46 56 32 56Q18 56 3 32.5Z" fill="#2a0e46" stroke="${CZ_O}" stroke-width="1.6"/>`
++ czSh(u, 1, lid, `url(#${u}sc)`, 'M0 30Q20 18 32 18Q46 18 64 30V0H0Z', '#8a74ac', 1.8, .75)
++ `<clipPath id="${u}lc"><path d="${lid}"/></clipPath><g clip-path="url(#${u}lc)">`
++ czC(32, 32, 12.6, `url(#${u}ir)`, 1.8)
++ `<path d="M32 21C30 21 29.4 22 29.4 24V40C29.4 42 30 43 32 43C34 43 34.6 42 34.6 40V24C34.6 22 34 21 32 21Z" fill="#12061f"/>`
++ [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => { const [x1, y1] = czPol(32, 32, 6, i * 30 + 15), [x2, y2] = czPol(32, 32, 11.4, i * 30 + 15); return czL(`M${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}`, '#4a1488', .7, .45); }).join('')
++ `<circle cx="27.5" cy="27.2" r="2.4" fill="#fff" opacity=".8"/><circle cx="36.4" cy="37" r="1" fill="#fff" opacity=".45"/>`
++ `<path d="M0 22Q20 14 32 15Q46 15 64 22V0H0Z" fill="#000" opacity=".25"/></g>`
++ czL('M6.5 32.5Q19 14.5 32 14.5Q45 14.5 57.5 32.5', CZ_O, 2.6)
++ czL('M9 26L4.5 22.5M14.5 20.6L11.4 15.6M21.6 16.6L20 11M42.4 16.6L44 11M49.5 20.6L52.6 15.6M55 26L59.5 22.5', CZ_O, 1.8)
++ czGl('M16 22Q22 17.4 28 16.6', .25);
+}},
+ember:{name:'Ember Sigil', lvl:27, c:['#a8401a', '#2a0804'],
+bg:u => czRG(u + 'eg', '#ffb060', '#ff6a1a', .5, .6, .5, .55, 0).replace(/^/, `<defs>`) + `</defs><circle cx="32" cy="36" r="24" fill="url(#${u}eg)"/>` + czRays(32, 36, 16, '#ffcf8a', .08) + czDots(11, 12, '#ffd28a', .4, 1, .9, [8, 8, 56, 40]),
+art:u => {
+const ring = r => `<circle cx="32" cy="35" r="${r}" fill="none"`;
+let runes = ''; for(let i = 0; i < 8; i++){ const a = i * 45 + 22.5, [x, y] = czPol(32, 35, 20.4, a); runes += `<g transform="translate(${czF(x)} ${czF(y)}) rotate(${a + 90})"><path d="M-1.4-1.8V1.8M-1.4 0L1.4-1.8M-1.4 0L1.4 1.8" stroke="#ffe0a0" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".8"/></g>`; }
+let studs = ''; for(let i = 0; i < 4; i++){ const [x, y] = czPol(32, 35, 20.4, i * 90 - 90); studs += `<path d="M${czF(x)} ${czF(y - 3.6)}L${czF(x + 3.6)} ${czF(y)}L${czF(x)} ${czF(y + 3.6)}L${czF(x - 3.6)} ${czF(y)}Z" fill="url(#${u}gs)" stroke="${CZ_O}" stroke-width="1.3"/><path d="M${czF(x)} ${czF(y - 3.6)}L${czF(x + 3.6)} ${czF(y)}L${czF(x)} ${czF(y)}Z" fill="#fff" opacity=".22"/>`; }
+const f1 = 'M32 7.5C38 15 46.5 22 46.5 33.5C46.5 43 40 49.5 32 49.5C24 49.5 17.5 43 17.5 33.5C17.5 27.5 20.5 23 24 20C24 25 26 28.5 29 29.5C27.6 22.6 28.6 14 32 7.5Z';
+const f2 = 'M32.6 20C37 26 41.6 30.5 41.6 37.5C41.6 43.5 37.4 47.5 32 47.5C26.6 47.5 22.4 43.5 22.4 38C22.4 34.6 24 32 26 30.6C26.4 33.6 28 35.4 30 35.6C29.4 30.4 30.4 24.6 32.6 20Z';
+const f3 = 'M32 31.5C35 35.4 37.2 38 37.2 41C37.2 44 35 46 32 46C29 46 26.8 44 26.8 41C26.8 38 29 35.4 32 31.5Z';
+return `<defs>${czLG3(u + 'br', '#ffd890', '#c0702a', '#6a3010', 1, 1)}${czLG(u + 'gs', '#fff2b0', '#e09a30')}${czLG(u + 'f1', '#ff9a3a', '#c8260a')}${czLG(u + 'f2', '#ffd060', '#ff7a1a')}${czLG(u + 'f3', '#fffbe0', '#ffd860')}</defs>`
++ `${ring(20.4)} stroke="${CZ_O}" stroke-width="6.4"/>${ring(20.4)} stroke="url(#${u}br)" stroke-width="4"/>${ring(18.2)} stroke="#4a1c08" stroke-width=".8" opacity=".7"/>${ring(22.6)} stroke="#ffe0a0" stroke-width=".6" opacity=".35"/>`
++ runes + studs
++ czSh(u, 1, f1, `url(#${u}f1)`, 'M34 0C44 18 52 26 50 40C48 50 40 54 32 54H64V0Z', '#9a1a06', 1.8, .7)
++ czSh(u, 2, f2, `url(#${u}f2)`, 'M35 18C42 28 46 34 44 42C42 48 38 50 32 50H64V0Z', '#e8641a', 1.3, .6)
++ czSh(u, 3, f3, `url(#${u}f3)`, '', '', 1)
++ czGl('M21.4 30Q22.2 25.4 25 22.6', .3) + czGl('M30.4 14Q30.6 11.6 31.6 9.6', .25);
+}},
+moonfang:{name:'Moonfang', lvl:31, c:['#2c4682', '#080e22'],
+bg:u => `<path d="M-2 47Q14 40 26 46Q40 52 66 42V66H-2Z" fill="#0a1434" opacity=".8"/><path d="M-2 53Q20 48 34 54Q48 58 66 52V66H-2Z" fill="#060c22"/>` + czDots(31, 18, '#dfe8ff', .3, 1, .9, [6, 4, 58, 40])
++ `<path d="M6 22Q14 19 22 22Q16 24 6 22Z" fill="#7a8ac8" opacity=".25"/><path d="M42 50Q52 46 60 49Q52 52 42 50Z" fill="#7a8ac8" opacity=".2"/>`,
+art:u => {
+const moon = 'M34 6.5A25.5 25.5 0 1 0 57.6 42A20.5 20.5 0 1 1 34 6.5Z';
+const fang = 'M35.6 20.4C39.4 18.4 47.6 18.6 51.6 21.6C52.4 30 49.8 41.6 41.4 55.4C40.6 56.6 39.6 56.2 39.8 54.8C41.4 43 39.8 30 35.6 20.4Z';
+return `<defs>${czRG(u + 'mg', '#ffffff', '#b8c6ec', .3, .3, .8)}${czLG(u + 'fg', '#fffaf0', '#d8c8a8', 1, 1)}${czRG(u + 'mh', '#c8d8ff', '#c8d8ff', .5, .5, .5, .45, 0)}</defs>`
++ `<circle cx="30" cy="32" r="30" fill="url(#${u}mh)"/>`
++ czSh(u, 1, moon, `url(#${u}mg)`, 'M0 30Q16 40 34 58H0Z', '#8a9ac8', 1.8, .7)
++ `<circle cx="19" cy="22" r="3" fill="#a8b6dc" stroke="#8a98c4" stroke-width=".6"/><circle cx="14" cy="34" r="2" fill="#a8b6dc"/><circle cx="22" cy="44" r="2.4" fill="#9aa8d0" stroke="#8a98c4" stroke-width=".5"/><circle cx="25" cy="32" r="1.2" fill="#b8c4e4"/>`
++ czL('M30 3Q38 14 44 22.4Q50 14 60 6', CZ_O, 3.4) + czL('M30 3Q38 14 44 22.4Q50 14 60 6', '#8a5a34', 1.6)
++ czSh(u, 2, fang, `url(#${u}fg)`, 'M47 18C52 32 48 44 41 58H64V0Z', '#b8a47e', 1.8, .65)
++ czP('M35.6 20.4C39.4 18.4 47.6 18.6 51.6 21.6L51.4 25.4C47 23 40.6 23 36.8 24.6Z', '#c8a878', 1.3)
++ czC(43.8, 22.2, 1.5, '#2a1a10', .8) + czL('M41.6 22.6Q43.8 19 46 22.2', '#8a5a34', 1.4)
++ czL('M39.4 30Q42 40 41.6 50', '#fff', .8, .35) + czL('M46.2 28Q46 38 42 50', '#9a8462', .8, .7)
++ czGl('M12 24Q14 14.4 24 9.6', .3);
+}},
+key:{name:'Rusted Key', lvl:33, c:['#1a6a68', '#04181a'],
+bg:u => `<path d="M32 10A9 9 0 0 1 37 26.5L41 50H23L27 26.5A9 9 0 0 1 32 10Z" fill="#031012" opacity=".45"/>` + czRing(25, '#8ae0d0', .7, .15, '1 2.4') + czDots(5, 8, '#a8fff0', .3, .8, .5),
+art:u => {
+const shaft = 'M29.2 25.5H34.8V53.5H29.2Z', bit = 'M34.8 40.5H43V45H38.6V47H43V51.5H34.8Z';
+const bow = 'M32 4.5C34.2 4.5 35.4 6.6 37 7.2C38.6 7.8 41 7 42.4 8.6C43.8 10.2 42.8 12.4 43.2 14.2C43.6 16 45.6 17.4 45 19.6C44.4 21.8 42 22.2 40.8 23.4C39.6 24.6 39.4 27 37 27.6C34.6 28.2 33.6 26.4 32 26.4C30.4 26.4 29.4 28.2 27 27.6C24.6 27 24.4 24.6 23.2 23.4C22 22.2 19.6 21.8 19 19.6C18.4 17.4 20.4 16 20.8 14.2C21.2 12.4 20.2 10.2 21.6 8.6C23 7 25.4 7.8 27 7.2C28.6 6.6 29.8 4.5 32 4.5Z';
+const hole = 'M32 10.5C33.6 12.4 36.6 12.6 37.4 15.6C38 18 35.4 20 32 22C28.6 20 26 18 26.6 15.6C27.4 12.6 30.4 12.4 32 10.5Z';
+return `<defs>${czLG(u + 'ir', '#e8a466', '#8a4a20', 1, 0)}${czLG(u + 'iv', '#f0b070', '#9a5228', 1, 1)}</defs><g transform="rotate(38 32 32)">`
++ czShadow(36, 34, 3, 22, .25)
++ czSh(u, 1, shaft, `url(#${u}ir)`, 'M32.6 20H40V60H32.6Z', '#6a3214', 1.7, .7)
++ `<path d="M29.2 30H34.8M29.2 33H34.8" stroke="${CZ_O}" stroke-width=".9"/><rect x="28.4" y="29.2" width="7.2" height="4.6" rx="1" fill="#c8844a" stroke="${CZ_O}" stroke-width="1.2"/>`
++ czSh(u, 2, bit, `url(#${u}ir)`, 'M38 40H46V54H38Z', '#6a3214', 1.6, .6)
++ czSh(u, 3, bow, `url(#${u}iv)`, 'M32 0H50V30H32Z', '#7a3a18', 1.8, .55)
++ czP(hole, '#062224', 1.4) + `<path d="M32 13.5C33 14.6 34.6 15 35 16.4" stroke="#1a5a58" stroke-width=".8" fill="none"/>`
++ `<path d="M24.6 11.4Q26 9.6 28 10.2" stroke="#ffd0a0" stroke-width=".9" fill="none" opacity=".45"/>`
++ `<path d="M22.4 18.6C23.4 17.6 25 18.4 24.6 19.8C24.2 21 22.4 20.6 22.4 18.6ZM30.4 39C31.8 38.4 33 39.4 32.4 40.6C31.8 41.8 30 41.4 30.4 39ZM36.4 44.2C37.6 43.6 38.6 44.6 38 45.4C37.2 46.2 35.8 45.6 36.4 44.2ZM39.8 23.4C41 22.4 42.4 23.4 41.8 24.6C41.2 25.6 39.6 25 39.8 23.4ZM31 48.6C32 48 33.2 48.8 32.8 50C32.2 51 30.8 50.4 31 48.6Z" fill="#4a7a5a" stroke="#2a4a34" stroke-width=".5" opacity=".9"/>`
++ `<path d="M30.6 27.4L31.4 28.2M33.4 36L32.6 37M31.4 45.4L32.4 46.4" stroke="#5a2410" stroke-width=".9"/>`
++ czGl('M30.4 31V50', .2) + `</g>`;
+}},
+raven:{name:'Raven Skull', lvl:36, c:['#4a4266', '#0c0a16'],
+bg:u => `<path d="M-2 50Q16 44 30 50Q46 56 66 48V66H-2Z" fill="#06050c" opacity=".7"/>` + `<ellipse cx="20" cy="18" rx="18" ry="5" fill="#8a7ab0" opacity=".12"/><ellipse cx="46" cy="52" rx="16" ry="4" fill="#8a7ab0" opacity=".12"/>`,
+art:u => {
+const fe = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${r})">${czP('M0 0C5 -5 7.4 -14 4.6 -26C-.6 -22 -6 -12 0 0Z', c, 1.3)}${czL('M.6 -2Q2.4 -12 4 -23M1.4 -8L4.6 -10.4M.4 -13L-2.6 -14.6M2.6 -15.6L5.4 -17.4', '#6a6490', .6, .8)}</g>`;
+const skull = 'M8 29C8 18.5 16 12.5 25 13C31 13.4 35 16.4 38.5 20.2L59 30.2C59.6 30.6 59.4 31.4 58.6 31.6L38.6 34C36 39.4 30 43.4 22.4 43C13.6 42.6 8 37.4 8 29Z';
+const beakTop = 'M38.5 20.2L59 30.2C59.6 30.6 59.4 31.4 58.6 31.6L38.6 34C37.6 30 37.6 24 38.5 20.2Z';
+return `<defs>${czLG(u + 'bn', '#fffaee', '#cbbfa4', .4, 1)}${czLG(u + 'bk', '#efe4cc', '#9c8e70', 1, 0)}${czRG(u + 'eg', '#d89aff', '#7a2ad0', .5, .5, .5, .9, 0)}</defs>`
++ fe(18, 38, 205, '#2a2640') + fe(23, 40, 180, '#34304e') + fe(28, 40, 158, '#2a2640')
++ czShadow(30, 46, 20, 3.5, .35)
++ czSh(u, 1, skull, `url(#${u}bn)`, 'M0 36Q20 46 38 34V64H0Z', '#a89a7e', 1.8, .65)
++ czSh(u, 2, beakTop, `url(#${u}bk)`, 'M37 31L60 31V40H37Z', '#8a7c5e', 1.4, .8)
++ czL('M39.6 27.4L56.4 30.6', '#8a7c5e', .9) + czL('M40.6 23.2Q42.6 25 42.4 28', '#8a7c5e', .7, .7)
++ `<ellipse cx="44.6" cy="25.4" rx="1.3" ry=".8" fill="#2a2238"/>`
++ czP('M15 27.5C15 22.6 19 19.6 23.4 19.8C28 20 31 23.4 30.6 28C30.2 32.4 26.4 35 22.2 34.8C18 34.6 15 32 15 27.5Z', '#130f1c', 1.6)
++ `<circle cx="23" cy="27.4" r="6.4" fill="url(#${u}eg)"/><circle cx="23.4" cy="27.2" r="2.1" fill="#f0d8ff"/>`
++ czL('M25 36.4Q27.6 38.6 31 38.4M12 24.4Q13.6 18.6 18.6 16', '#8a7c5e', .9, .8) + czL('M32.6 18.4Q34.6 22 34.2 26', '#a89a7e', .8, .8)
++ czGl('M12.4 23Q14.6 16.6 21 15', .35);
+}},
+candle:{name:'Black Candle', lvl:39, c:['#5a2080', '#0c0416'],
+bg:u => `<defs>${czRG(u + 'cg', '#c88aff', '#8a3aff', .5, .5, .5, .5, 0)}</defs><circle cx="32" cy="17" r="20" fill="url(#${u}cg)"/>` + czDots(9, 10, '#e0c4ff', .3, .9, .7, [8, 4, 56, 36])
++ `<path d="M36 6Q40 2 38-2M27 8Q23 4 26-1" stroke="#c8a8e8" stroke-width=".8" fill="none" opacity=".3"/>`,
+art:u => {
+const body = 'M22 27.5H42V51C42 52.4 37.6 53.6 32 53.6C26.4 53.6 22 52.4 22 51Z';
+const drip = 'M21.4 27.2C21.4 24.8 26 23.6 32 23.6C38 23.6 42.6 24.8 42.6 27.2V30.6C42.6 32 41.2 32.2 40.6 31.2C40.2 35.6 39.8 38.4 38.6 38.4C37.4 38.4 37.4 34 36.8 32.4C36 33.4 34.6 33.4 34.2 32.2C33.4 36.8 32.8 42 31.4 42C30 42 30.2 35 29.6 32.6C28.8 33.6 27.4 33.4 27 32.2C26.4 34.6 26 36.4 24.8 36.4C23.6 36.4 23.4 33.2 23.4 31.4C22.4 32 21.4 31.6 21.4 30.4Z';
+const dish = 'M12 52C12 49.4 20 48 32 48C44 48 52 49.4 52 52C52 55.4 44 57.6 32 57.6C20 57.6 12 55.4 12 52Z';
+const fl = 'M32 4C36.6 9.6 39.4 13.6 39.4 17.4C39.4 21.4 36.2 24 32 24C27.8 24 24.6 21.4 24.6 17.4C24.6 13.6 27.4 9.6 32 4Z';
+return `<defs>${czLG(u + 'wx', '#4a4258', '#1e1828', 1, 0)}${czLG(u + 'dr', '#6a6080', '#3a3248')}${czLG3(u + 'br', '#fff0b0', '#d8a040', '#7a4a14', 0, 1)}${czLG(u + 'fl', '#f4e4ff', '#9a4aff')}</defs>`
++ czSh(u, 1, dish, `url(#${u}br)`, 'M0 53Q32 60 64 53V64H0Z', '#6a3c10', 1.8, .6)
++ `<ellipse cx="32" cy="51.4" rx="15" ry="2.4" fill="#4a2a0c" opacity=".7"/>`
++ czSh(u, 2, body, `url(#${u}wx)`, 'M35 20H50V60H35Z', '#0e0a16', 1.8, .55)
++ czSh(u, 3, drip, `url(#${u}dr)`, 'M34 20H50V44H34Z', '#2e2640', 1.5, .6)
++ `<ellipse cx="32" cy="26.6" rx="7.6" ry="1.6" fill="#1a1424" opacity=".8"/>` + czL('M32 26.2V21.4', '#140b1c', 1.4)
++ czSh(u, 4, fl, `url(#${u}fl)`, 'M33 2C38 10 42 14 40 20C38 24 34 26 32 26H64V0Z', '#7a2ae0', 1.6, .45)
++ `<path d="M32 12.4C34 15 35.2 16.6 35.2 18.4C35.2 20.2 33.8 21.4 32 21.4C30.2 21.4 28.8 20.2 28.8 18.4C28.8 16.6 30 15 32 12.4Z" fill="#fff" opacity=".85"/>`
++ czGl('M24.4 36V48', .14, 1.4) + czGl('M15.6 51.2Q20 49.6 25 49.2', .3);
+}},
+blade:{name:'Broken Blade', lvl:43, c:['#7a1a1e', '#160406'],
+bg:u => czRays(32, 26, 12, '#ff8a6a', .07, 44, 9) + `<path d="M32 26L20 6M32 26L49 9M32 26L58 30M32 26L8 32" stroke="#2a0608" stroke-width="1.2" fill="none" opacity=".6"/>` + `<path d="M-2 52Q32 44 66 52V66H-2Z" fill="#0e0204" opacity=".7"/>`,
+art:u => {
+const low = 'M27.6 25.6L30 23.4L31.4 25L33.2 22.6L34.6 24.4L36.4 23.8V43H27.6Z';
+const up = 'M27.6 19.4L30.4 21.6L31.8 19.8L33.6 22L35.2 20.6L36.4 21V5.6L32 0L27.6 5.6Z';
+return `<defs>${czLG(u + 'st', '#f4f8ff', '#8a96ac', 1, 0)}${czLG3(u + 'gd', '#fff0a8', '#d8a030', '#7a4a10', 0, 1)}${czLG(u + 'lt', '#8a3a2a', '#3a1210', 1, 0)}</defs>`
++ czShadow(32, 60, 12, 2.6, .5)
++ czSh(u, 1, low, `url(#${u}st)`, 'M32 20V50H40V20Z', '#7a8498', 1.6, .6) + czL('M32 25V43', '#5a6478', .7, .8)
++ czSh(u, 2, 'M16.5 43.2C16.5 41.8 18 41.4 20 42L44 42C46 41.4 47.5 41.8 47.5 43.2V46.4C47.5 47.8 46 48.2 44 47.6H20C18 48.2 16.5 47.8 16.5 46.4Z', `url(#${u}gd)`, 'M0 45.4H64V64H0Z', '#8a5414', 1.7, .7)
++ czC(32, 44.8, 2.4, '#c02a3a', 1.2) + `<circle cx="31.3" cy="44.1" r=".8" fill="#fff" opacity=".6"/>`
++ czSh(u, 3, 'M29.4 47.6H34.6V56.6H29.4Z', `url(#${u}lt)`, '', '', 1.5) + czL('M29.4 50.2L34.6 49.2M29.4 53L34.6 52', CZ_O, .8)
++ czSh(u, 4, 'M28.6 58.6C28.6 56.6 30 55.8 32 55.8C34 55.8 35.4 56.6 35.4 58.6C35.4 60.6 34 61.4 32 61.4C30 61.4 28.6 60.6 28.6 58.6Z', `url(#${u}gd)`, '', '', 1.4)
++ `<g transform="translate(13 -1) rotate(22 32 13)">` + czSh(u, 5, up, `url(#${u}st)`, 'M32 0V30H40V0Z', '#7a8498', 1.6, .6) + czL('M32 4V20', '#5a6478', .7, .8) + `</g>`
++ `<path d="M26 22.6L22.4 20.6M38.4 22.2L41.6 19.6M24.6 26.4L20.6 26.6M39.6 26.8L43.4 27.6" stroke="#ffcf9a" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>`
++ czDots(17, 6, '#ffd8b0', .4, .9, .9, [20, 14, 46, 30])
++ czGl('M29.6 28V40', .35, .9);
+}},
+rose:{name:'Thorned Rose', lvl:46, c:['#1e5428', '#04120a'],
+bg:u => `<path d="M-2 10Q10 18 6 30Q2 42 14 50M66 14Q54 22 58 34Q62 46 50 56" stroke="#0a2a12" stroke-width="2.4" fill="none" opacity=".8"/><path d="M6 30L2 28M10 44L6 46M58 34L62 32M54 50L58 52" stroke="#0a2a12" stroke-width="1.4" opacity=".8"/>` + czDots(21, 8, '#9affb0', .3, .7, .35),
+art:u => {
+const stem = 'M31 30Q29 44 32.4 59';
+const lf = (d, k) => czSh(u, k, d, `url(#${u}lf)`, 'M0 47H64V64H0Z', '#1e6a2c', 1.5, .6);
+const head = 'M32 32.4C22.4 32.4 16.6 26.4 17.4 19C18 13 22 9 26.4 8.6C28.4 8.4 30.4 9.2 32 10.4C33.6 9.2 35.6 8.4 37.6 8.6C42 9 46 13 46.6 19C47.4 26.4 41.6 32.4 32 32.4Z';
+return `<defs>${czLG(u + 'rs', '#ff6a7a', '#a8102a', .4, 1)}${czLG(u + 'lf', '#6ad87a', '#2a8a3a', 1, 1)}</defs>`
++ czL(stem, CZ_O, 4.4) + czL(stem, '#3aa04a', 2.4) + czL('M31.6 34Q30.6 44 32.6 56', '#1e6a2c', .8, .8)
++ czP('M30.6 39.4L26 37.6L30.4 42.4Z', '#5ac86a', 1.1) + czP('M32.4 47.6L37 46.2L32.8 51Z', '#5ac86a', 1.1) + czP('M31.2 53.4L27 52.8L31.6 56.6Z', '#5ac86a', 1)
++ lf('M31 43.6C26 46.4 20 46 16 41C21.6 38 27 38.6 31 43.6Z', 1) + czL('M30 43.4Q24 42 18.4 41.4', '#1e6a2c', .7)
++ lf('M33 50.6C38 53.6 44 53 48 47.6C42.4 45 37 45.6 33 50.6Z', 2) + czL('M34 50.4Q40 49.4 45.6 48.2', '#1e6a2c', .7)
++ czSh(u, 3, head, `url(#${u}rs)`, 'M34 0H64V40H24C36 34 42 26 38 14Z', '#8a0a22', 1.8, .55)
++ czP('M32 30.4C25 30.4 20.6 26.6 20.4 21.4C24 25 28 26.2 32 25.6C36 26.2 40 25 43.6 21.4C43.4 26.6 39 30.4 32 30.4Z', '#c81a36', 1.2)
++ czP('M32 11.8C27 11.8 24.6 15.4 25.2 19.4C25.8 23.4 29 25.2 32.6 24.8C36 24.4 38.4 21.8 38 18.4C37.6 15.4 35 14 32.6 14.6C30.4 15.2 29.8 17.6 31 19.2C32 20.4 34 20 34.2 18.6', '#e83048', 1.3)
++ czL('M25.6 14.8Q22 17 21.2 21.8M38.4 14.4Q42 16.8 42.8 21.6', '#7a0a1e', .9, .8)
++ czGl('M19.8 17.4Q20.8 12.8 25 11', .35);
+}},
+crowned:{name:'Crowned Skull', lvl:49, c:['#5a3a8a', '#120a20'],
+bg:u => czRays(32, 30, 18, '#ffd88a', .07, 44, 7) + `<path d="M-2 54Q32 48 66 54V66H-2Z" fill="#0a0612" opacity=".7"/>` + czDots(41, 10, '#ffe8a0', .3, .8, .6),
+art:u => {
+const sk = czCR([[32, 19], [40.6, 20.6], [46, 27], [46.6, 34.4], [44, 40.4], [41.6, 43], [41.4, 48.6], [32, 50.6], [22.6, 48.6], [22.4, 43], [20, 40.4], [17.4, 34.4], [18, 27], [23.4, 20.6]]);
+const crown = 'M17 22.4L16 8.6L22.6 14.6L27 5.6L32 12.6L37 5.6L41.4 14.6L48 8.6L47 22.4C42 20.2 37 19.4 32 19.4C27 19.4 22 20.2 17 22.4Z';
+return `<defs>${czLG(u + 'bn', '#fffaf0', '#c8bca0', .5, 1, .5, 0)}${czLG3(u + 'gd', '#fff2a8', '#e8b030', '#8a5410', 0, 1)}</defs>`
++ czShadow(32, 53, 15, 2.6, .45)
++ czSh(u, 1, sk, `url(#${u}bn)`, 'M35 15C44 22 46 36 40 52H64V0Z', '#a89a80', 1.8, .6)
++ czP('M21.6 33.8C21.6 30 24.6 28 27.6 28.4C30.2 28.8 30.6 31.6 30 34.4C29.4 37.4 27 39 24.6 38.6C22.4 38.2 21.6 36.4 21.6 33.8Z', '#160e22', 1.3)
++ czP('M42.4 33.8C42.4 30 39.4 28 36.4 28.4C33.8 28.8 33.4 31.6 34 34.4C34.6 37.4 37 39 39.4 38.6C41.6 38.2 42.4 36.4 42.4 33.8Z', '#160e22', 1.3)
++ `<g class="czi-glow"><circle cx="26" cy="33.6" r="3.4" fill="#b06aff" opacity=".4"/><circle cx="38" cy="33.6" r="3.4" fill="#b06aff" opacity=".4"/></g>`
++ `<circle cx="26" cy="33.6" r="1.4" fill="#c88aff"/><circle cx="38" cy="33.6" r="1.4" fill="#c88aff"/><circle class="czi-pulse" cx="26" cy="33.6" r=".7" fill="#f4e4ff"/><circle class="czi-pulse" cx="38" cy="33.6" r=".7" fill="#f4e4ff"/>`
++ czP('M32 38.6L30.2 42.6H33.8Z', '#160e22', 1)
++ czP('M25.6 44.6H38.4V49.4H25.6Z', '#e8dcc4', 1.2) + czL('M28.8 44.6V49.4M32 44.6V49.4M35.2 44.6V49.4', CZ_O, .9)
++ czL('M19.4 30Q20 24 24.6 21.4', '#fff', .9, .3) + czL('M38 22.4Q41 24.6 42 28', '#8a7c62', .8, .7) + czL('M34.4 23L36.2 26.4L35 28.4', '#8a7c62', .7, .8)
++ czSh(u, 2, crown, `url(#${u}gd)`, 'M32 0H64V30H32Z', '#9a6414', 1.8, .4)
++ czL('M17.6 18.4C22.6 16.4 27.4 15.6 32 15.6C36.6 15.6 41.4 16.4 46.4 18.4', CZ_O, 1)
++ czC(32, 17.6, 1.8, '#b84aff', 1) + czC(24.4, 18.6, 1.4, '#3ad0a0', 1) + czC(39.6, 18.6, 1.4, '#ff4a5a', 1)
++ czC(16, 8.6, 1.4, '#fff0a8', 1) + czC(27, 5.6, 1.4, '#fff0a8', 1) + czC(37, 5.6, 1.4, '#fff0a8', 1) + czC(48, 8.6, 1.4, '#fff0a8', 1)
++ czGl('M20.4 20.6L19.6 13.4', .35, .8) + czGlint(32, 17.6, 4.2, 0);
+}},
+watcher:{name:"Watcher's Eye", lvl:52, c:['#16605e', '#031614'],
+bg:u => czRays(32, 34, 24, '#a8fff0', .09, 44, 4) + czRing(26, '#a8fff0', .6, .18) + `<path d="M-2 56Q32 50 66 56V66H-2Z" fill="#020e0c" opacity=".6"/>`,
+art:u => {
+const tri = 'M32 6.5L58 52H6Z', inn = 'M32 15.4L50.4 47.6H13.6Z';
+return `<defs>${czLG3(u + 'gd', '#fff2b0', '#e8b030', '#8a5410', 1, 1)}${czLG(u + 'in', '#0e3a36', '#062220')}${czRG(u + 'ir', '#d8fff4', '#1ab8a0', .45, .4, .6)}</defs>`
++ czShadow(32, 55, 24, 2.4, .4)
++ czP(tri, `url(#${u}gd)`, 2)
++ `<path d="M32 6.5L58 52H45.6L32 15.4Z" fill="#8a5410" opacity=".45"/><path d="M6 52H58L50.4 47.6H13.6Z" fill="#6a3e0a" opacity=".55"/>`
++ czP(inn, `url(#${u}in)`, 1.4)
++ `<clipPath id="${u}ey"><path d="M17.6 36.4Q32 24.4 46.4 36.4Q32 48.4 17.6 36.4Z"/></clipPath><g class="czi-blink">`
++ czP('M17.6 36.4Q32 24.4 46.4 36.4Q32 48.4 17.6 36.4Z', '#eafff8', 1.5)
++ `<g clip-path="url(#${u}ey)"><g class="czi-look">` + czC(32, 36.4, 6, `url(#${u}ir)`, 1.3) + czC(32, 36.4, 2.4, '#06201e', .8) + `<circle cx="30" cy="34.4" r="1.4" fill="#fff" opacity=".85"/></g></g>`
++ `<path d="M17.6 36.4Q32 24.4 46.4 36.4Q32 48.4 17.6 36.4Z" fill="none" stroke="${CZ_O}" stroke-width="1.5"/>`
++ czL('M17.6 36.4Q32 24.4 46.4 36.4', CZ_O, 2) + '</g>'
++ [-50, -25, 0, 25, 50].map(a => { const [x1, y1] = czPol(32, 30, 5, a - 90), [x2, y2] = czPol(32, 30, 9, a - 90); return czL(`M${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}`, '#7aeedc', .9, .7); }).join('').replace(/./, '<g transform="translate(0 -6)">$&') + '</g>'
++ czGl('M30.4 11L12.6 41.6', .3, .9);
+}},
+kraken:{name:'Kraken Coil', lvl:54, c:['#1e3a8a', '#040a24'],
+bg:u => `<path d="M-2 10Q20 6 40 10Q54 13 66 8V-2H-2Z" fill="#6aa8ff" opacity=".1"/><path d="M14-2L4 40M26-2L22 34M40-2L44 30" stroke="#8ac0ff" stroke-width="3" opacity=".05"/>`
++ [[12, 22, 2, 0], [18, 14, 1.2, 1.6], [50, 20, 1.6, .8], [46, 12, 1, 2.6], [56, 30, 1.2, 3.4]].map(([x, y, r, d]) => `<circle class="czi-bub" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#a8d0ff" stroke-width=".7" opacity=".55"/>`).join('')
++ `<path d="M-2 56Q20 50 36 56Q50 60 66 54V66H-2Z" fill="#020616" opacity=".8"/>`,
+art:u => {
+
+const C = []; for(let i = 0; i <= 48; i++){ const t = i / 48, a = 1.75 + t * 7.9, r = 31 * Math.pow(1 - t * .86, 1.15); C.push([34 + Math.cos(a) * r, 33 + Math.sin(a) * r * .92]); }
+const W = t => 13 * Math.pow(1 - t, 1.2) + 1, L = [], R = [];
+C.forEach((p, i) => { const q = C[Math.min(i + 1, C.length - 1)], o = C[Math.max(i - 1, 0)], dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1, w = W(i / 48) / 2; L.push([p[0] - dy / l * w, p[1] + dx / l * w]); R.push([p[0] + dy / l * w, p[1] - dx / l * w]); });
+const out = czCR(L.concat(R.reverse()), true, .35);
+let suck = ''; for(let i = 4; i < 44; i += 3){ const t = i / 48, p = C[i], q = C[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, w = W(t) * .3, x = p[0] - dy / l * w, y = p[1] + dx / l * w, r = Math.max(.6, W(t) * .16);
+suck += `<ellipse cx="${czF(x)}" cy="${czF(y)}" rx="${czF(r)}" ry="${czF(r * .8)}" fill="#f8c8f0" stroke="#6a1a7a" stroke-width=".55"/><circle cx="${czF(x)}" cy="${czF(y)}" r="${czF(r * .38)}" fill="#8a2a9a"/>`; }
+const mid = czCR(R.slice(0).reverse().map((p, i) => [(p[0] + C[i][0]) / 2, (p[1] + C[i][1]) / 2]), false);
+return `<defs>${czLG(u + 'tn', '#d07aff', '#6a1aa8', 1, 1)}</defs>`
++ czShadow(30, 57, 20, 3, .4)
++ '<g class="czi-coil">' + czSh(u, 1, out, `url(#${u}tn)`, '', '', 1.8)
++ `<clipPath id="${u}tc"><path d="${out}"/></clipPath><path d="${czCR(R.reverse(), false)}" fill="none" stroke="#4a0a7a" stroke-width="3.4" opacity=".5" clip-path="url(#${u}tc)"/>`
++ suck + czGl(mid, .18, .8) + '</g>';
+}},
+hourglass:{name:'Shattered Hourglass', lvl:56, c:['#7a5418', '#1a0e02'],
+bg:u => czRays(32, 32, 14, '#ffe0a0', .06, 44, 10) + czRing(24, '#ffd88a', .6, .2, '3 2') + czDots(61, 10, '#ffe8b0', .3, .8, .6),
+art:u => {
+const glass = 'M21.6 13.4H42.4C42.4 22 37 27.4 34.4 32C37 36.6 42.4 42 42.4 50.6H21.6C21.6 42 27 36.6 29.6 32C27 27.4 21.6 22 21.6 13.4Z';
+return `<defs>${czLG3(u + 'br', '#fff0b0', '#c88a30', '#6a4010', 0, 1)}${czLG(u + 'wd', '#8a5a2a', '#4a2a10', 1, 0)}${czLG(u + 'gl', '#e8f8ff', '#a8d0e8', 1, 1)}${czLG(u + 'sd', '#ffe08a', '#d89a3a')}</defs>`
++ czShadow(32, 58, 17, 2.4, .45)
++ `<path d="${glass}" fill="url(#${u}gl)" opacity=".55"/>`
++ `<clipPath id="${u}gc"><path d="${glass}"/></clipPath><g clip-path="url(#${u}gc)"><path d="M22 18H42C40 24 36 28 32 30C28 28 24 24 22 18Z" fill="url(#${u}sd)" stroke="#8a5a1a" stroke-width=".6"/>`
++ `<path d="M24 50.6C26 44 29 41.4 32 40.6C35 41.4 38 44 40 50.6Z" fill="url(#${u}sd)" stroke="#8a5a1a" stroke-width=".6"/><path d="M31.4 30V41M32.6 30V41" stroke="#ffd06a" stroke-width=".8" opacity=".55"/>${[0, .45, .9].map(d => `<circle class="czi-sand" style="animation-delay:-${d}s" cx="32" cy="30.6" r=".75" fill="#fff0b0"/>`).join('')}</g>`
++ `<path d="${glass}" fill="none" stroke="${CZ_O}" stroke-width="1.6"/>`
++ czL('M24.2 16Q24.8 22 29.2 27', '#fff', 1, .55) + czL('M38 37.6L35.4 41.4L37.6 43.6L35.6 46.6', '#fff', .8, .9) + czL('M38 37.6L35.4 41.4L37.6 43.6L35.6 46.6', '#3a5a6a', .5, .9)
++ czSh(u, 1, 'M17.6 8.6H46.4V13.6H17.6Z', `url(#${u}br)`, 'M0 11.6H64V20H0Z', '#6a4010', 1.6, .6)
++ czSh(u, 2, 'M17.6 50.4H46.4V55.4H17.6Z', `url(#${u}br)`, 'M0 53.4H64V60H0Z', '#6a4010', 1.6, .6)
++ czSh(u, 3, 'M19.4 13.6H22.2V50.4H19.4Z', `url(#${u}wd)`, '', '', 1.3) + czSh(u, 4, 'M41.8 13.6H44.6V50.4H41.8Z', `url(#${u}wd)`, '', '', 1.3)
++ `<circle cx="20.8" cy="11.1" r="1" fill="#fff6d0" opacity=".7"/><circle cx="43.2" cy="11.1" r="1" fill="#fff6d0" opacity=".7"/>`
++ `<g class="czi-bob"><g transform="translate(51 37) rotate(20)">${czP('M0 -3.4L2.4 .8L-.8 3.4L-2.4 -.4Z', '#d8f0ff', .9)}</g><g transform="translate(49.6 45.4) rotate(-30)">${czP('M0 -2L1.6 .6L-1.2 1.8Z', '#c8e4f4', .8)}</g><g transform="translate(54.2 29.6) rotate(50)">${czP('M0 -1.6L1.3 .6L-1 1.2Z', '#c8e4f4', .7)}</g></g>`
++ czGl('M18.6 9.8H30', .35, .8);
+}},
+voidstar:{name:'Void Star', lvl:58, c:['#3a1a6a', '#04020a'],
+bg:u => `<defs>${czRG(u + 'nb', '#c050ff', '#4a10a0', .5, .5, .5, .45, 0)}${czRG(u + 'nc', '#40a0ff', '#2040a0', .5, .5, .5, .3, 0)}</defs><ellipse cx="22" cy="40" rx="22" ry="14" fill="url(#${u}nb)" transform="rotate(-30 22 40)"/><ellipse cx="46" cy="20" rx="18" ry="10" fill="url(#${u}nc)" transform="rotate(-20 46 20)"/>`
++ czDots(71, 26, '#ffffff', .25, .9, .9),
+art:u => {
+const st8 = czStar(32, 32, 26, 8.4, 8, -90), st4 = czStar(32, 32, 16, 5, 4, -45);
+return `<defs>${czLG(u + 'st', '#3a2a5a', '#0a0612', 1, 1)}${czRG(u + 'cr', '#ffffff', '#c890ff', .5, .5, .5)}${czRG(u + 'gw', '#d8a8ff', '#a060ff', .5, .5, .5, .8, 0)}</defs>`
++ `<circle cx="32" cy="32" r="16" fill="url(#${u}gw)"/>`
++ czSh(u, 1, st8, `url(#${u}st)`, 'M32 32L64 0V64H0Z', '#05030a', 1.6, .5)
++ `<path d="${st8}" fill="none" stroke="#b87aff" stroke-width=".8" opacity=".8" transform="translate(32 32) scale(.9) translate(-32 -32)"/>`
++ `<g class="czi-spin">` + czP(st4, '#1e1236', 1.3) + `<path d="${st4}" fill="none" stroke="#e0b8ff" stroke-width=".6" opacity=".7" transform="translate(32 32) scale(.82) translate(-32 -32)"/></g>`
++ `<circle class="czi-glow" cx="32" cy="32" r="8" fill="url(#${u}gw)"/>`
++ `<g class="czi-core">` + czC(32, 32, 4.6, `url(#${u}cr)`, 1.2) + `<circle cx="30.8" cy="30.8" r="1.3" fill="#fff"/></g>`
++ `<path class="czi-twk" d="${czStar(51, 12, 3, .8, 4, 0)}" fill="#fff" opacity=".85"/><path class="czi-twk" style="animation-delay:-1.7s" d="${czStar(12, 50, 2.2, .6, 4, 0)}" fill="#e0c8ff" opacity=".8"/>`;
+}},
+wolf:{name:'Shadow Wolf', lvl:55, c:['#2a3a7a', '#060818'],
+bg:u => `<defs>${czRG(u + 'mh', '#b8c8ff', '#b8c8ff', .5, .5, .5, .35, 0)}</defs><circle class="czi-glow" cx="32" cy="22" r="26" fill="url(#${u}mh)"/><circle cx="32" cy="20" r="15" fill="#c8d4f4" opacity=".16"/>`
++ `<path d="M-2 50L6 40L10 46L16 34L22 44L26 38L32 48L38 38L42 44L48 34L54 46L58 40L66 50V66H-2Z" fill="#05070f" opacity=".85"/>` + czDots(81, 10, '#e0e8ff', .3, .8, .7, [4, 4, 60, 30]),
+art:u => {
+const head = czPoly(czMir([[32, 22.4], [26.6, 19.4], [21.4, 6.4], [17, 22], [13, 24.8], [11.4, 31], [7, 33.4], [12, 37.2], [9.4, 42], [15.6, 42.6], [17.4, 48.2], [22.6, 47], [26.4, 53.8], [32, 55.4]]));
+const ear = czPoly([[20.6, 10.6], [24.6, 19.6], [18.4, 21.6]]);
+const muz = czCR([[32, 34], [36.4, 37], [38, 43.6], [35.4, 50.4], [32, 52], [28.6, 50.4], [26, 43.6], [27.6, 37]]);
+return `<defs>${czLG(u + 'fr', '#5a6a9a', '#1e2440', 1, 1)}${czLG(u + 'mz', '#8a98c4', '#3a4470', 0, 1)}${czRG(u + 'ey', '#ffffff', '#40e0ff', .4, .4, .6)}</defs>`
++ czShadow(32, 57, 15, 2.4, .5)
++ czSh(u, 1, head, `url(#${u}fr)`, 'M32 0H64V64H32Z', '#141a30', 1.8, .55)
++ czP(ear, '#3a2a4a', 1.1) + `<g transform="translate(64 0) scale(-1 1)">${czP(ear, '#2a1e38', 1.1)}</g>`
++ czL('M16 28L12.4 31.4M17 34.6L12.8 37.4M19.6 40.4L16 42.6M48 28L51.6 31.4M47 34.6L51.2 37.4M44.4 40.4L48 42.6', '#141a30', .9, .9)
++ czL('M14.4 30.6L10.6 33.2M16.6 38.4L12.2 41', '#8a9ad0', .7, .6)
++ czSh(u, 2, muz, `url(#${u}mz)`, 'M32 30H50V60H32Z', '#2e3660', 1.4, .5)
++ czP('M20.4 30.4L28.4 31.6L27 34.4C24.4 34.6 21.6 33.2 20.4 30.4Z', '#0a0c18', 1) + czP('M43.6 30.4L35.6 31.6L37 34.4C39.6 34.6 42.4 33.2 43.6 30.4Z', '#0a0c18', 1)
++ `<path d="M21.8 31L27.4 31.9L26.5 33.6C24.6 33.7 22.8 32.8 21.8 31Z" fill="url(#${u}ey)"/><path d="M42.2 31L36.6 31.9L37.5 33.6C39.4 33.7 41.2 32.8 42.2 31Z" fill="url(#${u}ey)"/>`
++ `<g class="czi-glow" style="animation-duration:2.8s"><ellipse cx="24.6" cy="32.4" rx="4.4" ry="2.2" fill="#40e0ff" opacity=".35"/><ellipse cx="39.4" cy="32.4" rx="4.4" ry="2.2" fill="#40e0ff" opacity=".35"/></g>`
++ `<circle cx="24.8" cy="32.3" r=".8" fill="#04101a"/><circle cx="39.2" cy="32.3" r=".8" fill="#04101a"/>`
++ czL('M19.6 28.4L28.6 30.2M44.4 28.4L35.4 30.2', '#0a0c18', 1.4)
++ czP('M28.6 41.4C28.6 40 30.2 39.4 32 39.4C33.8 39.4 35.4 40 35.4 41.4C35.4 43 33.4 44.4 32 44.4C30.6 44.4 28.6 43 28.6 41.4Z', '#0a0c18', 1) + `<ellipse cx="30.8" cy="40.6" rx="1" ry=".5" fill="#fff" opacity=".45"/>`
++ czL('M32 44.4V47.2M28.4 48.6Q32 47 35.6 48.6', '#0a0c18', 1)
++ czP('M29 48.8L29.6 51.2L30.4 48.4Z', '#f0f0ff', .5) + czP('M35 48.8L34.4 51.2L33.6 48.4Z', '#f0f0ff', .5)
++ czGl('M21.6 8.6L18.4 21', .3, .8) + czGl('M12.6 32L15.6 24.8', .25, .8);
+}}
+};
+const cosmIconSvg = (id, size = 64) => { const I = COSM_ICONS[id] || COSM_ICONS.abyss_eye, u = czU();
+return `<svg class="cz-ico" viewBox="0 0 64 64" width="${size}" height="${size}" style="overflow:visible">${czDisk(u, I.c[0], I.c[1], I.bg ? I.bg(u) : '', I.art(u))}</svg>`; };
+
+
+const COSM_FRAMES = {
+none:{name:'No frame', lvl:0},
+bronze:{name:'Ember-Sworn', tier:'Bronze', lvl:30, g:['#ffd09a', '#c0743a', '#5a2a0e'], hi:'#ffe0b8', lo:'#3a1606', acc:'#ff8a2a'},
+silver:{name:'Moon-Sworn', tier:'Silver', lvl:40, g:['#ffffff', '#aeb8cc', '#4a5470'], hi:'#ffffff', lo:'#2a3046', acc:'#9ad0ff'},
+gold:{name:'Abyss-Sworn', tier:'Gold', lvl:50, g:['#fff4b0', '#e8b030', '#7a4a0c'], hi:'#fffadc', lo:'#4a2a04', acc:'#b06aff'},
+prism:{name:'Voidborn', tier:'Prismatic', lvl:60, g:['#ffb8f0', '#8ad8ff', '#a8ffcc'], hi:'#ffffff', lo:'#2a1a4a', acc:'#fff'}
+};
+const czPrismStops = '<stop offset="0" stop-color="#ff9ae4"/><stop offset=".2" stop-color="#ffd88a"/><stop offset=".4" stop-color="#9affc8"/><stop offset=".6" stop-color="#8ad0ff"/><stop offset=".8" stop-color="#c89aff"/><stop offset="1" stop-color="#ff9ae4"/>';
+function czFrameGrad(u, tier){
+const F = COSM_FRAMES[tier];
+if(tier === 'prism') return `<linearGradient id="${u}rg" x1="0" y1="0" x2="1" y2="1">${czPrismStops}</linearGradient><linearGradient id="${u}rg2" x1="1" y1="0" x2="0" y2="1">${czPrismStops}</linearGradient>`;
+return `<linearGradient id="${u}rg" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${F.g[0]}"/><stop offset=".45" stop-color="${F.g[1]}"/><stop offset="1" stop-color="${F.g[2]}"/></linearGradient>`;
+}
+
+function czTopOrn(tier, cx, y){
+const P = (d, f, w = 1.6) => czP(d, f, w), dx = (x, yy) => `${czF(cx - 50 + x)} ${czF(y - 9 + yy)}`;
+if(tier === 'bronze') return P(`M${dx(50, -12)}C${dx(55.6, -5.6)} ${dx(58, -1.6)} ${dx(58, 2)}A8 8 0 0 1 ${dx(42, 2)}C${dx(42, -1.6)} ${dx(44.4, -5.6)} ${dx(50, -12)}Z`, '#ff7a2a', 1.8)
++ P(`M${dx(50, -3)}C${dx(52, -.6)} ${dx(53, 1)} ${dx(53, 2.6)}A3 3 0 0 1 ${dx(47, 2.6)}C${dx(47, 1)} ${dx(48, -.6)} ${dx(50, -3)}Z`, '#ffe08a', 1.1);
+if(tier === 'silver') return P(`M${dx(46, -13)}A10.6 10.6 0 1 0 ${dx(57.6, 2)}A8.4 8.4 0 1 1 ${dx(46, -13)}Z`, '#eef4ff', 1.8) + czC(czF(cx + 7), czF(y - 19), 1.6, '#9ad0ff', 1)
++ czL(`M${dx(44, -4)}Q${dx(45, -9)} ${dx(48.6, -11)}`, '#fff', .8, .5);
+if(tier === 'gold') return P(`M${dx(33, 8.4)}L${dx(30, -5)}L${dx(39.6, 2.4)}L${dx(50, -9)}L${dx(60.4, 2.4)}L${dx(70, -5)}L${dx(67, 8.4)}Q${dx(50, 3)} ${dx(33, 8.4)}Z`, '#f4c440', 2)
++ `<path d="M${dx(50, -9)}L${dx(60.4, 2.4)}L${dx(70, -5)}L${dx(67, 8.4)}Q${dx(58, 5.4)} ${dx(50, 5.4)}Z" fill="#a8700c" opacity=".45"/>`
++ czC(czF(cx), czF(y - 10.6), 2.6, '#b06aff', 1.3) + `<circle class="cz-gem" cx="${czF(cx)}" cy="${czF(y - 10.6)}" r="1.5" fill="#f0e0ff"/>` + czC(czF(cx - 13.4), czF(y - 6.4), 1.6, '#d84a6a', 1) + czC(czF(cx + 13.4), czF(y - 6.4), 1.6, '#d84a6a', 1);
+if(tier === 'prism') return `<circle class="cz-halo" cx="${czF(cx)}" cy="${czF(y - 8)}" r="9" fill="#e8d0ff"/>` + P(czStar(cx, y - 8, 11, 4, 4, -90), '#fff4c8', 1.8)
++ czC(czF(cx), czF(y - 8), 2, '#c89aff', 1) + czGlint(cx, y - 8, 9, 0, 'cz-tip');
+return '';
+}
+function czStars(n, pts){ return pts.slice(0, n).map(([x, y], i) => czP(czStar(x, y, 6.2, 2.7), '#ffd84a', 1.5) + `<circle cx="${czF(x - 1.2)}" cy="${czF(y - 1.6)}" r=".9" fill="#fff" opacity=".6"/>`
++ czGlint(czF(x + 1.4), czF(y - 2.2), 4.6, czF(i * .9 + .3), 'czf-star')).join(''); }
+const CZ_STAR_ANG = [[90], [80, 100], [72, 90, 108], [65, 82, 98, 115], [58, 74, 90, 106, 122]];
+
+function cosmFrame(tier, stars = 0, size = 120, opts = {}){
+const u = czU(), F = COSM_FRAMES[tier] || COSM_FRAMES.none, n = Math.max(0, Math.min(5, stars | 0));
+const clip = `<clipPath id="${u}cp"><circle cx="50" cy="50" r="34"/></clipPath>`, img = opts.inner ? `<g clip-path="url(#${u}cp)">${opts.inner}</g>` : '';
+const vb = 'viewBox="-12 -14 124 124"', sz = `width="${size}" height="${size}"`;
+if(!F.g) return `<svg class="cz-frame" ${vb} ${sz} style="overflow:visible"><defs>${clip}</defs>${img}<circle cx="50" cy="50" r="34.6" fill="none" stroke="${CZ_O}" stroke-width="3"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="#4a3a5e" stroke-width="2"/></svg>`;
+let ring = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${CZ_O}" stroke-width="13"/>`;
+
+const sheen = (cls, col, len, o, d = 0) => `<g class="${cls}" style="animation-delay:-${d}s"><circle cx="50" cy="50" r="39.5" fill="none"/>`
++ `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${col}" stroke-width="6.4" stroke-linecap="round" stroke-dasharray="${len} 260" opacity="${o * .45}"/>`
++ `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${czF(len * .55)} 260" stroke-dashoffset="${czF(-len * .22)}" opacity="${o}"/></g>`;
+if(tier === 'prism') ring += `<g class="cz-spin"><circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/></g>`
++ `<g class="cz-spin2"><circle class="cz-flow" cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg2)" stroke-width="8.6"/></g>`
++ sheen('cz-sheen', '#ffffff', 26, .7) + sheen('cz-sheen', '#ffe8ff', 18, .5, 3.1);
+else ring += `<circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/>` + (tier === 'gold' ? sheen('cz-sheen cz-sheen-g', '#fff6c8', 24, .62) : '');
+ring += `<circle cx="50" cy="50" r="43" fill="none" stroke="${F.hi}" stroke-width=".9" opacity=".45"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="${F.lo}" stroke-width="1.4" opacity=".55"/>`
++ `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.6"/><circle cx="50" cy="50" r="44.2" fill="none" stroke="${CZ_O}" stroke-width="1.6"/>`
++ czGl('M22.6 27.4A35 35 0 0 1 37.6 16.6', .28, 1.3);
+let orn = '';
+if(tier === 'bronze'){
+orn += [45, 135, 225, 315].map(d => { const [x2, y2] = czPol(50, 50, 54, d), [l1, m1] = czPol(50, 50, 44, d - 7), [l2, m2] = czPol(50, 50, 44, d + 7);
+return czP(`M${czF(l1)} ${czF(m1)}L${czF(x2)} ${czF(y2)}L${czF(l2)} ${czF(m2)}Z`, '#c0743a', 1.6) + czL(`M${czF((l1 + l2) / 2)} ${czF((m1 + m2) / 2)}L${czF(x2)} ${czF(y2)}`, '#5a2a0e', .8, .7); }).join('')
++ [0, 90, 180, 270].concat([22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]).map((d, i) => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), i < 4 ? 2.2 : 1, i < 4 ? '#ffd09a' : '#7a3a14', i < 4 ? 1.2 : .6); }).join('');
+} else if(tier === 'silver'){
+orn += [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.7, '#eef2f8', 1) + `<circle cx="${czF(x - .5)}" cy="${czF(y - .5)}" r=".5" fill="#fff"/>`; }).join('')
++ [0, 180].map(d => { const [x, y] = czPol(50, 50, 44.6, d), s = d ? -1 : 1; return czP(`M${czF(x)} ${czF(y - 7)}L${czF(x + s * 6)} ${czF(y)}L${czF(x)} ${czF(y + 7)}L${czF(x - s * 1.6)} ${czF(y)}Z`, '#d8e0ec', 1.4) + czL(`M${czF(x)} ${czF(y - 7)}L${czF(x + s * 6)} ${czF(y)}`, '#fff', .7, .6); }).join('');
+} else if(tier === 'gold'){
+orn += [180, 0].map(d => { const sg = d ? 1 : -1; return czP(`M${50 + sg * 42} 46Q${50 + sg * 55} 40 ${50 + sg * 57} 28Q${50 + sg * 52} 42 ${50 + sg * 44} 56Z`, '#e8b030', 1.6)
++ czP(`M${50 + sg * 43} 52Q${50 + sg * 54} 50 ${50 + sg * 58} 40Q${50 + sg * 53} 54 ${50 + sg * 45} 60Z`, '#c8901c', 1.4); }).join('')
++ Array.from({length:24}, (_, i) => { const [x1, y1] = czPol(50, 50, 37.6, i * 15), [x2, y2] = czPol(50, 50, 39.2, i * 15); return `M${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}`; }).join('').replace(/^(.*)$/, d => czL(d, '#8a5410', .7, .6))
++ (n ? '' : czP('M50 84L56.6 92L50 100L43.4 92Z', '#b06aff', 1.8) + czGl('M48 89L50 86.6', .35) + `<circle class="cz-gem" cx="50" cy="92" r="2" fill="#f0e0ff"/>`);
+} else if(tier === 'prism'){
+orn += `<circle class="cz-glow" cx="50" cy="50" r="47.4" fill="none" stroke="#c89aff" stroke-width="3" opacity=".3"/>`
++ [180, 0].map(d => { const sg = d ? 1 : -1; return czP(`M${50 + sg * 41} 40Q${50 + sg * 58} 30 ${50 + sg * 60} 12Q${50 + sg * 54} 28 ${50 + sg * 52} 34Q${50 + sg * 59} 32 ${50 + sg * 62} 26Q${50 + sg * 56} 44 ${50 + sg * 43} 54Z`, d ? '#8ad0ff' : '#ff9ae4', 1.6)
++ czL(`M${50 + sg * 45} 44Q${50 + sg * 54} 36 ${50 + sg * 58} 20`, '#fff', .8, .45); }).join('')
++ (n ? '' : czP('M50 84L56.6 92L50 100L43.4 92Z', '#8ad8ff', 1.8) + czGlint(50, 92, 5, 1.6))
++ `<g class="cz-orbit"><circle cx="50" cy="50" r="47.4" fill="none"/>${[[0, '#fff'], [120, '#ffd8f4'], [240, '#d8f4ff']].map(([a, c], i) => { const [x, y] = czPol(50, 50, 47.4, a); return `<circle class="cz-mote" style="animation-delay:-${i * .9}s" cx="${czF(x)}" cy="${czF(y)}" r="1.1" fill="${c}"/>`; }).join('')}</g>`;
+}
+orn += czTopOrn(tier, 50, 10);
+if(n) orn += czStars(n, CZ_STAR_ANG[n - 1].map(d => czPol(50, 50, 49, d)));
+return `<svg class="cz-frame" ${vb} ${sz} style="overflow:visible"><defs>${clip}${czFrameGrad(u, tier)}</defs>${img}${ring}${orn}</svg>`;
+}
+
+function cosmIconInFrame(id, tier, stars = 0, size = 120){
+const I = COSM_ICONS[id] || COSM_ICONS.abyss_eye, u = czU();
+const inner = `<g transform="translate(50 50) scale(1.15) translate(-32 -32)">${czDisk(u, I.c[0], I.c[1], I.bg ? I.bg(u) : '', I.art(u)).replace(/<circle cx="32" cy="32" r="30" fill="none" stroke="[^"]+" stroke-width="2.6"\/>$/, '')}</g>`;
+return cosmFrame(tier, stars, size, {inner});
+}
+
+
+
+const CZD_O = '#0a0710';
+const czdP = (d, f, w = 2.4, x = '') => `<path d="${d}" fill="${f}" stroke="${CZD_O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${x ? ' ' + x : ''}/>`;
+const czdStick = (d, col, w, ow = 2.4) => `<path d="${d}" fill="none" stroke="${CZD_O}" stroke-width="${w + ow * 2}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const czdRim = (d, w = 2, o = .45) => `<path d="${d}" fill="none" stroke="#ffb060" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const czdGlow = (u, id, c, o = .6) => czRG(u + id, c, c, .5, .5, .5, o, 0);
+
+function czdPole(u, x, top, lean, w = 10){
+const xt = x + lean, side = x < 640 ? 1 : -1;
+return `<path d="M${x - w / 2} 560L${xt - w / 2 + 1} ${top}H${xt + w / 2 - 1}L${x + w / 2} 560Z" fill="url(#${u}wood)" stroke="${CZD_O}" stroke-width="2.4" stroke-linejoin="round"/>`
++ `<path d="M${x - w * .1} 552L${xt - w * .05} ${top + 14}M${x + w * .22} 540L${xt + w * .2} ${top + 40}" stroke="#2a160a" stroke-width="1.2" opacity=".7"/>`
++ czdRim(`M${x + side * (w / 2 - 1.4)} 548L${xt + side * (w / 2 - 2)} ${top + 8}`, 1.6, .4);
+}
+
+const CZD_L0 = {fl:555, fr:725, fx:640};
+function czdLayout(svg){
+try { const fs = (svg.ownerDocument || document).querySelectorAll('#roomScreen .cpx-scene .cpx-fire'), f = fs[fs.length - 1]; if(!f) return CZD_L0;
+const M = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(), r = f.getBoundingClientRect(); if(!r.width) return CZD_L0;
+pt.x = r.left; pt.y = r.top; const a = pt.matrixTransform(M); pt.x = r.right; const b = pt.matrixTransform(M);
+return {fl:Math.round(a.x), fr:Math.round(b.x), fx:Math.round((a.x + b.x) / 2)}; } catch(e){ return CZD_L0; }
+}
+const CAMP_DECO = {
+lanterns:{name:'Hanging Lanterns', lvl:34, desc:'Two poles with a rope of paper lanterns over the camp. They sway in the night wind.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+const P0 = [A + 4, 410], P1 = [F, 472], P2 = [Z - 4, 410], B = t => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
+const cols = [['#ff6a4a', '#b82a1a'], ['#ffb84a', '#c8661a'], ['#ff6a4a', '#b82a1a'], ['#ffb84a', '#c8661a'], ['#ff6a4a', '#b82a1a']];
+const lan = [.17, .34, .5, .66, .83].map((t, i) => { const [x, y] = B(t), c = cols[i], L = 12 + (i % 2) * 4, s = i % 2 ? .9 : 1;
+return `<g class="czd-swing" style="transform-origin:${czF(x)}px ${czF(y)}px;animation-delay:-${(i * 1.3).toFixed(1)}s;animation-duration:${(4.6 + i * .37).toFixed(2)}s">`
++ `<path d="M${czF(x)} ${czF(y)}V${czF(y + L)}" stroke="#2a1a10" stroke-width="1.6"/>`
++ `<circle class="czd-flick" style="animation-delay:-${(i * .7).toFixed(1)}s" cx="${czF(x)}" cy="${czF(y + L + 17 * s)}" r="${czF(34 * s)}" fill="url(#${u}lg)"/>`
++ `<g transform="translate(${czF(x)} ${czF(y + L)}) scale(${s})">`
++ czdP('M-6 0H6L7.4 3.4H-7.4Z', '#3a2414', 1.6)
++ `<path d="M-7.4 3.4C-14 8-14.6 26-7.4 31.6H7.4C14.6 26 14 8 7.4 3.4Z" fill="url(#${u}pp${i % 2})" stroke="${CZD_O}" stroke-width="2"/>`
++ `<path d="M-3 3.6C-6.4 10-6.4 25-3 31.4M3 3.6C6.4 10 6.4 25 3 31.4M-12 11H12M-12.4 18H12.4M-11.6 25H11.6" stroke="${c[1]}" stroke-width="1" fill="none" opacity=".8"/>`
++ `<ellipse class="czd-flick" style="animation-delay:-${(i * .7).toFixed(1)}s" cx="0" cy="18" rx="6.4" ry="9" fill="#fff4c0" opacity=".6"/>`
++ `<path d="M7.6 6C12 11 12.6 23 8 29.6" stroke="#5a1a0a" stroke-width="3" fill="none" opacity=".35"/>`
++ czdP('M-6.4 31.6H6.4L5 35.4H-5Z', '#3a2414', 1.6) + `<path d="M0 35.4V42" stroke="${c[1]}" stroke-width="2" stroke-linecap="round"/>`
++ czGl('M-8.6 9Q-10.4 16 -8.8 24', .22, 1.2) + `</g></g>`; }).join('');
+return `<defs>${czLG(u + 'wood', '#6a4426', '#3a2212', 1, 0)}${czdGlow(u, 'lg', '#ffb050', .45)}`
++ `<linearGradient id="${u}pp0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a5a"/><stop offset=".45" stop-color="#e8402a"/><stop offset="1" stop-color="#8a1a10"/></linearGradient>`
++ `<linearGradient id="${u}pp1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#f09a2a"/><stop offset="1" stop-color="#9a4a10"/></linearGradient></defs>`
++ `<ellipse cx="${A}" cy="560" rx="16" ry="4" fill="#000" opacity=".45"/><ellipse cx="${Z}" cy="560" rx="16" ry="4" fill="#000" opacity=".45"/>`
++ czdPole(u, A, 400, 0) + czdPole(u, Z, 400, 0)
++ czdP(`M${A - 10} 402H${A + 10}V408H${A - 10}Z`, '#4a2e18', 1.8) + czdP(`M${Z - 10} 402H${Z + 10}V408H${Z - 10}Z`, '#4a2e18', 1.8)
++ `<path d="M${A + 4} 407Q${F} 476 ${Z - 4} 407" fill="none" stroke="${CZD_O}" stroke-width="4"/><path d="M${A + 4} 407Q${F} 476 ${Z - 4} 407" fill="none" stroke="#8a6a4a" stroke-width="1.8"/>`
++ lan;
+}},
+totems:{name:'Bone Totems', lvl:42, desc:'Two carved totems crowned with horned skulls. Embers glow in the empty eyes.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+const totem = (x, flip, k) => { const s = flip ? -1 : 1, rim = flip ? 1 : -1;
+const skull = 'M-22 -6C-22 -24 -12 -32 0 -32C12 -32 22 -24 22 -6C22 2 17 7 13 9V18C13 21 9 23 0 23C-9 23 -13 21 -13 18V9C-17 7 -22 2 -22 -6Z';
+const horn = 'M-18 -24C-30 -30 -40 -24 -42 -10C-43 -2 -38 4 -33 2C-36 -8 -32 -16 -22 -16Z';
+return `<g transform="translate(${x} 0)">`
++ `<ellipse cx="0" cy="560" rx="22" ry="5" fill="#000" opacity=".45"/>`
++ `<path d="M-8 560L-6.6 430H6.6L8 560Z" fill="url(#${u}wood)" stroke="${CZD_O}" stroke-width="2.4" stroke-linejoin="round"/>`
++ `<path d="M-2 556L-1.4 430M3 540L3 470" stroke="#2a160a" stroke-width="1.2" opacity=".7"/>` + czdRim(`M${rim * 5.6} 552L${rim * 5} 424`, 1.6, .4)
+
++ czdP('M-11 466Q0 461 11 466L13 486Q12 504 0 510Q-12 504 -13 486Z', 'url(#' + u + 'carv)', 2.2)
++ czdP('M-11 478Q-6 474 -2 479Q-6 483 -11 478ZM11 478Q6 474 2 479Q6 483 11 478Z', '#1a0c06', 1.2)
++ `<path d="M-12 474Q-6 470-1 475M12 474Q6 470 1 475" stroke="${CZD_O}" stroke-width="1.8" fill="none"/>`
++ czdP('M-2 482L0 492L2 482Z', '#5a3418', 1.1)
++ czdP('M-7 496Q0 500 7 496L6 502Q0 505 -6 502Z', '#1a0c06', 1.4) + `<path d="M-4 497V502M0 498V503M4 497V502" stroke="#e8dcc0" stroke-width="1.2"/>`
++ `<path d="M-9 468Q0 464 9 468" stroke="#c8a078" stroke-width="1" fill="none" opacity=".5"/>`
+
++ czdP('M-10 446H10V452H-10Z', '#6a2a1a', 1.8) + czdP('M-9 524H9V529H-9Z', '#6a2a1a', 1.6)
++ `<g class="czd-sway" style="transform-origin:${-10 * s}px 449px;animation-delay:-${k * 1.7}s">`
++ czdP(`M${-10 * s} 449Q${-14 * s} 462 ${-16 * s} 478`, 'none', 1.4) + czdP(`M${-16 * s} 476C${-22 * s} 482 ${-24 * s} 494 ${-20 * s} 504C${-14 * s} 496 ${-12 * s} 486 ${-16 * s} 476Z`, '#c8302a', 1.6)
++ `<path d="M${-16.6 * s} 480L${-20 * s} 500" stroke="#7a1a14" stroke-width="1"/>`
++ czdP(`M${-10 * s} 449Q${-6 * s} 466 ${-8 * s} 476`, 'none', 1.4) + czdP(`M${-8 * s} 474C${-12 * s} 482 ${-12 * s} 492 ${-8 * s} 500C${-4 * s} 492 ${-4 * s} 482 ${-8 * s} 474Z`, '#2a6ac8', 1.4) + `</g>`
++ `<g class="czd-sway" style="transform-origin:${10 * s}px 449px;animation-delay:-${k * 1.1 + .6}s">`
++ czdP(`M${10 * s} 449L${14 * s} 470`, 'none', 1.2) + czdP(`M${11 * s} 470H${17 * s}V${474}H${11 * s}Z`, '#e8dcc0', 1.2) + czdP(`M${12.6 * s} 474V${484}`, 'none', 2.6) + `<path d="M${12.6 * s} 474V484" stroke="#e8dcc0" stroke-width="1.4"/>` + `</g>`
+
++ `<g transform="translate(0 424)">`
++ czdP(horn, 'url(#' + u + 'horn)', 2.2) + `<g transform="scale(-1 1)">${czdP(horn, 'url(#' + u + 'horn)', 2.2)}</g>`
++ `<path d="M-26-22Q-34-22-36-12M26-22Q34-22 36-12" stroke="#5a4a36" stroke-width="1.2" fill="none" opacity=".8"/>`
++ `<path d="${skull}" fill="url(#${u}bone)" stroke="${CZD_O}" stroke-width="2.4"/>`
++ `<path d="M${rim > 0 ? '-22 -6C-22 -20 -14 -30 -4 -31.6C-12 -24 -14 -10 -12 9C-17 7 -22 2 -22 -6Z' : '22 -6C22 -20 14 -30 4 -31.6C12 -24 14 -10 12 9C17 7 22 2 22 -6Z'}" fill="#7a6a52" opacity=".55"/>`
++ `<path d="M-14-10C-14-16-6-17-4-11C-3-6-7-3-10-3C-13-3-14-6-14-10ZM14-10C14-16 6-17 4-11C3-6 7-3 10-3C13-3 14-6 14-10Z" fill="#140a08" stroke="${CZD_O}" stroke-width="1.4"/>`
++ `<circle class="czd-flick" style="animation-delay:-${k * .9}s" cx="-9" cy="-9" r="5" fill="url(#${u}eg)"/><circle class="czd-flick" style="animation-delay:-${k * .9 + .4}s" cx="9" cy="-9" r="5" fill="url(#${u}eg)"/>`
++ `<circle cx="-9" cy="-9" r="1.8" fill="#ffb040"/><circle cx="9" cy="-9" r="1.8" fill="#ffb040"/>`
++ `<path d="M-3 4L0 0L3 4L0 8Z" fill="#140a08"/><path d="M-8 14V20M-3 15V21M3 15V21M8 14V20" stroke="${CZD_O}" stroke-width="1.3"/>`
++ `<path d="M-6-24L-2-16L-5-10" stroke="#8a7a60" stroke-width="1" fill="none"/>` + czGl(`M${rim > 0 ? 14 : -14} -24Q${rim > 0 ? 8 : -8} -30 0 -30`, .25, 1.2)
++ czdRim(rim > 0 ? 'M20 -14Q22 -2 16 6' : 'M-20 -14Q-22 -2 -16 6', 1.6, .55) + `</g></g>`; };
+return `<defs>${czLG(u + 'wood', '#6a4426', '#3a2212', 1, 0)}${czLG(u + 'carv', '#8a5a34', '#4a2a14', 1, 1)}${czLG(u + 'bone', '#f4ead4', '#a89a7a', .3, 1)}${czLG(u + 'horn', '#c8b08a', '#5a4630', 0, 1)}${czdGlow(u, 'eg', '#ff9a2a', .9)}</defs>`
++ totem(A, false, 0) + totem(Z, true, 1);
+}},
+ravens:{name:'Raven Perch', lvl:51, desc:'A dead tree behind the fire. Two ravens keep watch, one tilts its head now and then.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+const tr = (d, w) => czdStick(d, 'url(#' + u + 'bark)', w, 2.2);
+const raven = (x, y, flip, cls) => { const s = flip ? -1 : 1;
+return `<g transform="translate(${x} ${y}) scale(${s * 1.3} 1.3)">`
++ czdP('M-4 0L-10 10L-6 9L-4 14L-1 8Z', '#141220', 1.6)
++ czdP('M-16 -4C-18 -14 -10 -22 0 -22C8 -22 14 -16 13 -8C12 0 4 2 -4 2C-10 2 -15 0 -16 -4Z', 'url(#' + u + 'rv)', 2)
++ `<path d="M-12-6C-6-14 4-16 10-12" stroke="#3a3a60" stroke-width="1.2" fill="none" opacity=".8"/><path d="M-14-2Q-4-8 6-6" stroke="#0a0812" stroke-width="1" fill="none"/>`
++ czdP('M-16 -4L-30 2L-28 -2L-32 -2L-18 -9Z', '#1a1828', 1.6)
++ `<g class="${cls}" style="transform-origin:6px -18px">`
++ czdP('M2 -20C2 -30 10 -34 16 -31C20 -29 21 -25 20 -22L30 -19L20 -16C18 -13 12 -12 8 -13C4 -14 2 -16 2 -20Z', 'url(#' + u + 'rv)', 2)
++ czdP('M20 -22L30 -19L20 -16Z', '#2a2638', 1.4)
++ `<circle cx="13.6" cy="-24" r="2" fill="#ffd060"/><circle cx="14" cy="-24.2" r=".9" fill="#140a08"/><circle class="czd-blink" style="transform-origin:${13.6}px -24px" cx="13.6" cy="-24" r="2.4" fill="#1a1828"/>`
++ czGl('M6 -27Q9 -31 13 -31', .25, 1) + `</g>`
++ czdRim('M-14 -8Q-12 -18 -2 -21', 1.4, .35) + `</g>`; };
+return `<defs><linearGradient id="${u}bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3a36"/><stop offset="1" stop-color="#241a1a"/></linearGradient>${czLG(u + 'rv', '#565684', '#1a1830', .3, 1)}</defs>`
++ `<g transform="translate(${F - 820} 24)"><g transform="translate(-60 0)"><ellipse cx="900" cy="562" rx="40" ry="6" fill="#000" opacity=".45"/>`
++ tr('M880 562C884 530 892 500 888 470C885 448 876 430 878 408', 14)
++ tr('M886 488C900 474 920 470 940 452C952 442 960 428 972 424', 8) + tr('M940 452C946 440 944 430 950 418', 4)
++ tr('M882 446C868 432 850 428 836 414C828 406 826 396 818 390', 7) + tr('M836 414C832 404 836 394 832 384', 3.4)
++ tr('M878 410C882 396 876 384 882 370', 5) + tr('M884 470C870 470 860 476 848 474', 4)
++ tr('M900 562C902 556 910 554 916 560M872 562C868 556 860 556 854 562', 4)
++ `<path d="M889 540L886 500M882 520C880 500 884 480 882 460" stroke="#140c0c" stroke-width="1.4" fill="none" opacity=".7"/>` + czdRim('M874 556C876 530 880 500 879 470', 1.6, .35)
++ `</g>` + raven(878, 450, false, 'czd-tilt') + raven(782, 418, true, 'czd-tilt2') + `</g>`;
+}},
+wisps:{name:'Spirit Wisps', lvl:57, desc:'Three pale wisps drift around the camp and glow softly in the dark.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+const W = (x, y, c0, c1, k, sc) => `<g class="czd-wisp" style="animation-delay:-${k * 2.3}s;animation-duration:${(7 + k * 1.4).toFixed(1)}s"><g transform="translate(${x} ${y}) scale(${sc})">`
++ `<circle class="czd-flick" style="animation-delay:-${k}s" cx="0" cy="4" r="34" fill="url(#${u}g${k})"/>`
++ `<path d="M0-22C8-12 13-4 13 5C13 14 7 20 0 20C-7 20-13 14-13 5C-13-2-9-8-5-12C-5-7-3-4-.4-3.4C-1.6-10-1.2-16 0-22Z" fill="url(#${u}f${k})" stroke="${CZD_O}" stroke-width="2" stroke-linejoin="round"/>`
++ `<path d="M6-12C11-4 13 2 11 10C9 16 5 19 0 20C6 14 8 4 6-12Z" fill="${c1}" opacity=".5"/>`
++ `<path d="M0-2C3.6 2.6 5.4 5.6 5.4 8.8A5.4 5.4 0 0 1-5.4 8.8C-5.4 5.6-3.6 2.6 0-2Z" fill="#fff" opacity=".7"/>`
++ `<ellipse cx="-3.6" cy="6.6" rx="1.3" ry="1.8" fill="#0a1a2a"/><ellipse cx="3.6" cy="6.6" rx="1.3" ry="1.8" fill="#0a1a2a"/>`
++ `<path d="M-6 22Q-2 30-6 36M4 22Q8 28 6 34" stroke="${c0}" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/>`
++ czGl('M-9 -2Q-8.4 -8 -5 -11', .3, 1) + `</g></g>`;
+const pal = [['#a8fff0', '#2ab8b0', '#7affd8'], ['#e0c8ff', '#7a4ad8', '#c8a8ff'], ['#c8e4ff', '#3a7ad8', '#9ac8ff']];
+return `<defs>${pal.map((p, k) => czdGlow(u, 'g' + k, p[2], .5) + czLG(u + 'f' + k, '#ffffff', p[2], 0, 1)).join('')}</defs>`
++ W(A, 432, pal[0][0], pal[0][1], 0, 1.15) + W(Z, 426, pal[1][0], pal[1][1], 1, 1.1) + W(F, 418, pal[2][0], pal[2][1], 2, 1);
+}},
+standard:{name:'Company Standard', lvl:37, desc:'A tall war banner planted beside the fire. The cloth stirs in the night wind.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+const cloth = 'M0 0H64V92L52 82L42 100L32 86L22 100L12 82L0 92Z';
+return `<defs>${czLG(u + 'wood', '#6a4426', '#3a2212', 1, 0)}<linearGradient id="${u}cl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0e1a"/><stop offset=".55" stop-color="#9a1e2a"/><stop offset="1" stop-color="#c83a3a"/></linearGradient>${czLG3(u + 'au', '#fff0a8', '#d8a030', '#7a4a10', 0, 1)}</defs>`
++ `<g transform="translate(${A - 530} 0)">`
++ `<ellipse cx="530" cy="560" rx="20" ry="4.5" fill="#000" opacity=".45"/>`
++ czdPole(u, 530, 420, 0, 9)
++ czdP('M524 556L530 540L536 556Z', '#4a2e18', 1.6) + `<g transform="translate(0 72)">`
++ czdP('M530 318L538 340L534 344H526L522 340Z', 'url(#' + u + 'au)', 2) + czdP('M524 344H536V350H524Z', '#8a5a1a', 1.6)
++ czdStick('M496 358H600', '#5a3a20', 5, 2) + czdP('M490 354H498V362H490ZM598 354H606V362H598Z', 'url(#' + u + 'au)', 1.4)
++ `<g class="czd-flag" style="transform-origin:548px 360px"><g transform="translate(516 360)">`
++ `<path d="${cloth}" fill="url(#${u}cl)" stroke="${CZD_O}" stroke-width="2.4" stroke-linejoin="round"/>`
++ `<path d="M3 4H61V88L52 79L42 95L32 82L22 95L12 79L3 88Z" fill="none" stroke="#e8b040" stroke-width="1.6" opacity=".85"/>`
++ `<path d="M16 0V92M40 0V96" stroke="#3a0810" stroke-width="2" opacity=".35"/><path d="M28 0V90M52 0V84" stroke="#ff8a7a" stroke-width="1.4" opacity=".18"/>`
++ `<g transform="translate(32 42)">${czdP(czStar(0, 0, 17, 6.4, 5, -90), 'url(#' + u + 'au)', 1.8)}<circle cx="0" cy="0" r="6" fill="#3a0a40" stroke="${CZD_O}" stroke-width="1.6"/><circle cx="0" cy="0" r="2.6" fill="#c88aff"/><circle cx="-1" cy="-1.2" r=".9" fill="#fff" opacity=".7"/></g>`
++ czdRim('M62 6V86', 2, .5) + `</g></g>`
++ `<path d="M500 362Q498 380 502 396M596 362Q598 376 594 392" stroke="#e8b040" stroke-width="1.6" fill="none"/><circle cx="502" cy="398" r="3" fill="#e8b040" stroke="${CZD_O}" stroke-width="1.2"/><circle cx="594" cy="394" r="3" fill="#e8b040" stroke="${CZD_O}" stroke-width="1.2"/></g></g>`;
+}}
+};
+
+
+function cosmCampDeco(svg, id){
+if(!svg) return null; svg.querySelectorAll('g.czd-layer').forEach(g => g.remove());
+const D = CAMP_DECO[id]; if(!D) return null;
+const anchor = svg.querySelector('.cpx-gl'); const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+const L = czdLayout(svg); g.setAttribute('class', 'czd-layer czd-' + id); g.dataset.fx = L.fx; g.innerHTML = D.svg(czU(), L);
+if(anchor) anchor.before(g); else svg.appendChild(g);
+czdRelayout(svg, g, id, 0);
+return g;
+}
+
+function czdRelayout(svg, g, id, n){
+setTimeout(() => { try { if(!g.isConnected) return; const L = czdLayout(svg);
+if(String(L.fx) !== g.dataset.fx){ g.dataset.fx = L.fx; g.innerHTML = CAMP_DECO[id].svg(czU(), L); }
+if(n < 12) czdRelayout(svg, g, id, n + 1); } catch(e){} }, n < 4 ? 60 : 400);
+}
+
+function cosmCampDecoPreview(id, w = 320){
+const D = CAMP_DECO[id]; if(!D) return '';
+return `<svg class="czd-prev" viewBox="380 300 520 300" width="${w}" height="${Math.round(w * 300 / 520)}"><defs>${czLG('czdpvS', '#120f26', '#2a1e36')}${czRG('czdpvG', '#ffb35a', '#ff7a2a', .5, .9, .6, .5, 0)}</defs>`
++ `<rect x="380" y="300" width="520" height="300" fill="url(#czdpvS)"/><path d="M380 470L460 420L560 452L660 404L760 446L900 420V600H380Z" fill="#1c1a32"/>`
++ `<path d="M380 560Q640 546 900 560V600H380Z" fill="#1a1620"/><g class="czd-layer czd-${id}">${D.svg(czU())}</g><ellipse cx="640" cy="590" rx="260" ry="90" fill="url(#czdpvG)"/>`
++ `<path d="M612 590L668 578M616 578L664 592" stroke="#6b4426" stroke-width="7" stroke-linecap="round"/><path d="M640 540C652 556 660 566 656 580C654 588 646 590 640 590C632 590 626 588 624 580C620 566 630 556 640 540Z" fill="#ff8a2a"/></svg>`;
+}
+(() => { if(typeof document === 'undefined' || document.getElementById('cosmArtCss')) return; const st = document.createElement('style'); st.id = 'cosmArtCss'; st.textContent = `
+.cz-frame .cz-spin{transform-box:fill-box;transform-origin:center;animation:czSpin 14s linear infinite}
+.cz-frame .cz-glow{animation:czGlow 3.4s ease-in-out infinite}
+/* 22.12.: Rang-Animationen (nur transform/opacity). Gold 50: Lichtlauf + Juwel; Prismatic 60: Farbfluss, zwei Lichtlaeufe, funkelnde Spitze, Funken; Sterne ab 70 funkeln kurz */
+.cz-frame :is(.cz-spin,.cz-spin2,.cz-sheen,.cz-orbit,.cz-tip,.czi-glint,.czf-star,.cz-halo,.cz-gem,.cz-mote){transform-box:fill-box;transform-origin:center}
+.cz-frame .cz-spin{animation-duration:22s}
+.cz-frame .cz-spin2{animation:czSpinR 31s linear infinite}
+.cz-frame .cz-flow{animation:czFlow 9s ease-in-out infinite}
+.cz-frame .cz-sheen{opacity:0;animation:czSheen 6.2s cubic-bezier(.45,.05,.55,.95) infinite}
+.cz-frame .cz-sheen-g{animation-duration:8.4s}
+.cz-frame .cz-orbit{animation:czSpin 40s linear infinite}
+.cz-frame .cz-mote{animation:czTwk 2.7s ease-in-out infinite}
+.cz-frame .cz-gem{animation:czGem 3.6s ease-in-out infinite}
+.cz-frame .cz-halo{animation:czHalo 3.4s ease-in-out infinite}
+.cz-frame .cz-tip{animation:czGlint 3.4s ease-in-out infinite}
+.cz-frame .czf-star{animation:czGlint 4.6s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-glint{transform-box:fill-box;transform-origin:center;animation:czGlint 5.2s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) :is(.czi-glow,.czi-pulse,.czi-blink,.czi-look,.czi-coil,.czi-bub,.czi-sand,.czi-bob,.czi-spin,.czi-core,.czi-twk){transform-box:fill-box;transform-origin:center}
+:is(.cz-frame,.cz-ico) .czi-glow{animation:cziGlow 3.6s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-pulse{animation:cziGlow 3.6s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-blink{animation:cziBlink 6.4s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-look{animation:cziLook 6.4s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-coil{transform-origin:50% 92%;animation:cziCoil 5.6s ease-in-out infinite alternate}
+:is(.cz-frame,.cz-ico) .czi-bub{animation:cziBub 4.4s linear infinite}
+:is(.cz-frame,.cz-ico) .czi-sand{animation:cziSand 1.35s linear infinite}
+:is(.cz-frame,.cz-ico) .czi-bob{animation:cziBob 4.8s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-spin{animation:czSpin 30s linear infinite}
+:is(.cz-frame,.cz-ico) .czi-core{animation:cziCore 3.2s ease-in-out infinite}
+:is(.cz-frame,.cz-ico) .czi-twk{animation:czTwk 3.4s ease-in-out infinite}
+@keyframes czSpinR{to{transform:rotate(-360deg)}}
+@keyframes czFlow{0%,100%{opacity:0}50%{opacity:.7}}
+@keyframes czSheen{0%{transform:rotate(-70deg);opacity:0}10%{opacity:1}52%{opacity:1}62%{transform:rotate(250deg);opacity:0}100%{transform:rotate(250deg);opacity:0}}
+@keyframes czTwk{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes czGem{0%,100%{opacity:.15}50%{opacity:.75}}
+@keyframes czHalo{0%,100%{opacity:.08;transform:scale(.8)}50%{opacity:.32;transform:scale(1.15)}}
+@keyframes czGlint{0%,62%,100%{opacity:0;transform:scale(0) rotate(0deg)}74%{opacity:.95;transform:scale(1) rotate(25deg)}86%{opacity:0;transform:scale(.2) rotate(45deg)}}
+@keyframes cziGlow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes cziBlink{0%,88%,100%{transform:scaleY(1)}91.5%{transform:scaleY(.08)}95%{transform:scaleY(1)}}
+@keyframes cziLook{0%,12%{transform:translateX(0)}20%,38%{transform:translateX(-2.6px)}46%,64%{transform:translateX(2.4px)}72%,100%{transform:translateX(0)}}
+@keyframes cziCoil{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+@keyframes cziBub{0%{transform:translateY(5px);opacity:0}20%{opacity:.9}80%{opacity:.7}100%{transform:translateY(-9px);opacity:0}}
+@keyframes cziSand{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(9.6px);opacity:0}}
+@keyframes cziBob{0%,100%{transform:translate(0,0)}50%{transform:translate(.6px,-1.6px)}}
+@keyframes cziCore{0%,100%{transform:scale(.92)}50%{transform:scale(1.1)}}
+.czd-layer .czd-swing{transform-box:view-box;animation:czdSwing 5s ease-in-out infinite alternate}
+.czd-layer .czd-sway{transform-box:view-box;animation:czdSwing 3.6s ease-in-out infinite alternate}
+.czd-layer .czd-flick{animation:czdFlick 2.6s linear infinite}
+.czd-layer .czd-wisp{animation:czdWisp 7s ease-in-out infinite}
+.czd-layer .czd-flag{transform-box:view-box;animation:czdFlag 4.2s ease-in-out infinite alternate}
+.czd-layer .czd-tilt{transform-box:view-box;animation:czdTilt 9s ease-in-out infinite}
+.czd-layer .czd-tilt2{transform-box:view-box;animation:czdTilt 13s ease-in-out infinite;animation-delay:-5s}
+.czd-layer .czd-blink{transform-box:view-box;transform:scaleY(0);animation:czdBlink 6s linear infinite}
+@keyframes czSpin{to{transform:rotate(360deg)}}
+@keyframes czGlow{0%,100%{opacity:.18}50%{opacity:.45}}
+@keyframes czdSwing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes czdFlick{0%,100%{opacity:.75}12%{opacity:.95}20%{opacity:.6}38%{opacity:.9}55%{opacity:.7}70%{opacity:1}85%{opacity:.65}}
+@keyframes czdWisp{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-6px)}50%{transform:translate(0,-9px)}75%{transform:translate(-5px,-4px)}}
+@keyframes czdFlag{from{transform:skewY(-1.4deg) scaleX(.985)}to{transform:skewY(1.4deg) scaleX(1)}}
+@keyframes czdTilt{0%,40%,100%{transform:rotate(0)}46%,62%{transform:rotate(-14deg)}68%{transform:rotate(0)}}
+@keyframes czdBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.czd-layer *,.cz-frame *,.cz-ico *{animation:none!important}}
+`; document.head.appendChild(st); })();
 
 
 
@@ -60339,8 +61171,11 @@ const CBU = {};
 const cbuPct = () => { const T = achTotals(); return T.all ? T.got / T.all * 100 : 0; };
 const cbuReq = id => { const u = CARD_BACK_UNLOCK[id]; if(!u || u.pct) return []; if(u.cat) return ACH_DEFS.filter(d => d.cat === u.cat).map(d => d.id); return [].concat(u.ach || []).filter(a => achDef(a)); };
 const cbuAll = () => { try { return localStorage.getItem('abyssCbAll') === '1'; } catch(e){ return false; } };
+
+function cbLvlOwned(id){ const L = CARD_BACKS[id].lvl; try { if(typeof cosmLvlOwned === 'function') return !!cosmLvlOwned(L); return typeof metaLoad === 'function' && (metaLoad().lvl | 0) >= L; } catch(e){ return false; } }
 function cbOwned(id){
 if(id === 'abyss' || cbuAll()) return !!CARD_BACKS[id];
+if(CARD_BACKS[id] && CARD_BACKS[id].lvl) return cbLvlOwned(id);
 if(!CARD_BACKS[id] || !CARD_BACK_UNLOCK[id]) return false;
 try { if((achLoad().cb || {})[id]) return true; } catch(e){}
 const u = CARD_BACK_UNLOCK[id]; if(u.pct) return cbuPct() >= u.pct - 1e-9;
@@ -60395,6 +61230,7 @@ try { if(typeof mm2BadgeBack === 'function') mm2BadgeBack(); } catch(e){}
 
 
 function cbuHint(id){
+if(CARD_BACKS[id] && CARD_BACKS[id].lvl) return `Reach player level ${CARD_BACKS[id].lvl}.`;
 const u = CARD_BACK_UNLOCK[id]; if(!u) return '';
 if(u.hint) return u.hint;
 if(u.pct) return `Unlock ${u.pct}% of all achievements.`;
@@ -60426,7 +61262,7 @@ if(!own) cw.insertAdjacentHTML('beforeend', cbuLock);
 const tx = document.createElement('div'); tx.className = 'cbu-tx';
 const u = CARD_BACK_UNLOCK[id], req = cbuReq(id).map(achDef);
 tx.innerHTML = `<b>${achEsc(cbuName(id))}</b>` + (own
-? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
+? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : CARD_BACKS[id].lvl ? 'Player level ' + CARD_BACKS[id].lvl + ' reward.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
 : `<span class="cbu-sub">${achEsc(cbuHint(id))}</span><em class="cbu-go">${u && u.pct ? 'Show progress ›' : req.length === 1 && !(req[0].hidden && !achGot(req[0].id)) ? achEsc(req[0].name) + ' ›' : req.length ? 'Show achievement ›' : ''}</em>`);
 if(own){ const bt = document.createElement('button'); bt.className = 'cbu-eqb b-no' + (eq ? ' on' : ''); bt.textContent = eq ? 'Equipped' : 'Equip'; bt.disabled = eq; bt.dataset.b = id;
 bt.onclick = ev => { ev.stopPropagation(); if(cbEquip(id)){ cbuRenderBody(); const n = document.querySelector('#achWin .cbu-tile.eq'); if(n){ n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 700); } } };
@@ -61659,7 +62495,7 @@ const row = bd.querySelector('.mm2-nrow'); row.appendChild(nm);
 const pen = document.createElement('i'); pen.className = 'mm2-pen'; pen.innerHTML = MM2_PEN; row.appendChild(pen);
 nm.placeholder = 'Set your name'; nm.setAttribute('data-tip', 'Your name, shown to your friends in co-op');
 if(lab) lab.remove();
-bd.querySelector('.mm2-back').addEventListener('click', ev => { ev.stopPropagation(); try { cbOpenTab(); } catch(e){ try { achOpen(); } catch(e2){} } });
+bd.querySelector('.mm2-back').addEventListener('click', ev => { ev.stopPropagation(); try { if(typeof cosmOpen === 'function') cosmOpen(); else cbOpenTab(); } catch(e){ try { achOpen(); } catch(e2){} } });
 const upd = () => bd.classList.toggle('mm2-empty', !nm.value.trim());
 nm.addEventListener('input', () => { upd(); mm2FitName(nm); }); nm.addEventListener('keydown', ev => { if(ev.key === 'Enter') nm.blur(); }); upd();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => mm2FitName(nm));
@@ -74520,14 +75356,14 @@ return META_TXT[id]; }
 
 
 const META = {d:null, saveT:0, run:null, lastGain:null, ended:null};
-function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0}; }
+function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0, tpl:{}, look:{}}; }
 function metaLoad(){
 if(META.d) return META.d;
 let d = null;
 try { const raw = window.localStorage && localStorage.getItem(META_KEY); if(raw) d = JSON.parse(raw); } catch(e){ d = null; }
 if(!d || typeof d !== 'object') d = metaBlank();
 d = Object.assign(metaBlank(), d, {v:META_VER});
-for(const k of ['alloc', 'ach']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+for(const k of ['alloc', 'ach', 'tpl', 'look']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
 d.xp = Math.max(0, +d.xp || 0); d.lvl = metaLvlOf(d.xp);
 return META.d = d;
 }
@@ -74536,8 +75372,9 @@ function metaSave(){ clearTimeout(META.saveT); META.saveT = setTimeout(metaFlush
 addEventListener('pagehide', () => { if(META.saveT) metaFlush(); }); addEventListener('visibilitychange', () => { if(document.hidden && META.saveT) metaFlush(); });
 
 
-const META_XP_LATE = 150;
-const metaXpStep = l => Math.ceil((l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : 3 * (75 + 14 * l) + META_XP_LATE * (l - META_MAX_PTS + 1)) / 10) * 10;
+
+const META_XP_LATE0 = 500, META_XP_LATE_ADD = 15, META_XP_LATE_MAX = 1200;
+const metaXpStep = l => Math.ceil((l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : Math.min(META_XP_LATE_MAX, META_XP_LATE0 + META_XP_LATE_ADD * (l - META_MAX_PTS))) / 10) * 10;
 function metaXpForLevel(l){ l = Math.max(0, l | 0); let t = 0; for(let n = 0; n < l; n++) t += metaXpStep(n); return t; }
 function metaLvlOf(xp){ let l = 0; while(l < 1000 && xp >= metaXpForLevel(l + 1)) l++; return l; }
 const metaLevel = () => metaLoad().lvl;
@@ -74567,6 +75404,21 @@ function metaCanDrop(spec, id){ const a = metaAlloc(spec); if(!a.includes(id)) r
 function metaTake(spec, id){ if(!metaCanTake(spec, id)) return false; const d = metaLoad(); (d.alloc[spec] = metaAlloc(spec).slice()).push(id); metaSave(); return true; }
 function metaDrop(spec, id){ if(!metaCanDrop(spec, id)) return false; const d = metaLoad(); d.alloc[spec] = metaAlloc(spec).filter(x => x !== id); if(!d.alloc[spec].length) delete d.alloc[spec]; metaSave(); return true; }
 function metaReset(spec){ const d = metaLoad(); if(d.alloc[spec]){ delete d.alloc[spec]; metaSave(); } }
+
+const metaSame = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function metaSetAlloc(spec, ids){ const d = metaLoad(); const u = metaSanitize(ids); if(metaCost(u) > metaPoints()) return false; if(u.length) d.alloc[spec] = u; else delete d.alloc[spec]; metaSave(); return true; }
+function metaCopyTree(from, targets){
+const src = metaAlloc(from).slice(), undo = {}; let n = 0;
+for(const t of targets){ if(t === from) continue; const was = metaAlloc(t).slice(); if(metaSame(was, src)) continue; undo[t] = was; if(metaSetAlloc(t, src)) n++; else delete undo[t]; }
+return {undo, n};
+}
+function metaUndoCopy(undo){ for(const t of Object.keys(undo || {})) metaSetAlloc(t, undo[t]); }
+function metaTpl(spec){ const d = metaLoad(); const a = d.tpl[spec]; return [0, 1, 2].map(i => { const e = Array.isArray(a) ? a[i] : null; return e && Array.isArray(e.ids) && e.ids.length ? {name:String(e.name || '').slice(0, 14), ids:e.ids.slice()} : null; }); }
+function metaTplSave(spec, slot, name){ const d = metaLoad(), a = metaTpl(spec), ids = metaAlloc(spec).slice(); if(!ids.length || !(slot >= 0 && slot < 3)) return false;
+a[slot] = {name:String(name || '').slice(0, 14), ids}; d.tpl[spec] = a; metaSave(); return true; }
+function metaTplClear(spec, slot){ const d = metaLoad(), a = metaTpl(spec); a[slot] = null; d.tpl[spec] = a; metaSave(); }
+function metaTplLoad(spec, slot){ const e = metaTpl(spec)[slot]; return !!e && metaSetAlloc(spec, e.ids); }
+function metaAreaPts(ids){ const o = {}; ids.forEach(i => { const n = META_TREE[i]; if(n) o[n.area] = (o[n.area] || 0) + n.cost; }); return o; }
 
 function metaSanitize(ids){
 if(!Array.isArray(ids)) return [];
@@ -75492,13 +76344,14 @@ ACH_ICONS.meta_lvl25 = frame('mla25', hex('mla25', 16.5, '#ffd24a') + num(25, 15
 #heroSelect .mu-hsbtn b{font:700 11px Inter,sans-serif;color:#ffd870;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.4)}
 #heroSelect .mu-hsbtn .mu-new{top:-6px;right:-6px}
 /* Run-Ende */
-.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:58px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .mu-rx.on{opacity:1;transform:none}
 .mu-rx.l{left:30px}.mu-rx.r{right:30px;cursor:pointer}
 .mu-rx > div:not(.mu-bdg){flex:1;min-width:0}
 .mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
 .mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}
 .mu-rx .mu-bar{--h:9px;margin:5px 0 3px}
+.mu-rx .mu-rxx{display:block;margin-top:2px;font:600 10px Inter,sans-serif;color:#d8c8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu-rx .mu-rxx b{color:#ffd870}
 .mu-rx .mu-rxn{display:block;font:700 10.5px Inter,sans-serif;color:#a898c0;white-space:nowrap}
 .mu-rx.r .mu-stones{margin-top:9px;gap:0;justify-content:space-between}
 .mu-rx small span{display:inline-flex;align-items:center;gap:4px}
@@ -75509,6 +76362,32 @@ ACH_ICONS.meta_lvl25 = frame('mla25', hex('mla25', 16.5, '#ffd24a') + num(25, 15
 .mu-rx.r.glow .mu-rg{animation:muGlow 2.4s ease-in-out infinite}
 @keyframes muGlow{0%,100%{opacity:.2}50%{opacity:.8}}
 body.mu-open #mm2Badge{visibility:hidden}
+#muTree .mu-pts .mu-dark{padding:5px 12px;font-size:13px}
+.mu-pop{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:6;width:600px;max-height:560px;box-sizing:border-box;padding:14px 18px 14px;border-radius:14px;border:2px solid #5a4470;background:linear-gradient(#241a30,#140e1c);box-shadow:0 10px 36px rgba(0,0,0,.7),0 0 0 2px #0a0614;display:flex;flex-direction:column;gap:9px}
+.mu-pop h2{margin:0;font:400 19px Cinzel,serif;letter-spacing:1.5px;color:#f3cd78}
+.mu-pop p{margin:0;font:500 12px/1.4 Inter,sans-serif;color:#a898c0}
+.mu-pop .mu-pr{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.mu-pop .mu-pr span{flex:1;font:600 12px Inter,sans-serif;color:#9fd8a0}
+.mu-pop .mu-pr span.warn{color:#ffb8a8}
+.mu-cg{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overflow-x:hidden;padding-right:4px;max-height:330px;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
+.mu-cr{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}.mu-cr>em{flex:none;width:96px;font:700 10px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8d7c9e;font-style:normal}
+.mu-cc{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;padding:3px 9px;border-radius:7px;border:1px solid #2e2440;background:#150f1e;color:#b3a6c6;font:500 11.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.mu-cc>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mu-cc b{flex:none;margin-left:2px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.07);font:600 10px Inter,sans-serif;color:#a898c0}
+.mu-cc:hover{border-color:#5c4a78;color:#e6d8f4}
+.mu-cc.on{border-color:#a98a52;background:#2a2230;color:#fff}.mu-cc.on::before{content:"\\2713";flex:none;font-size:10px;color:#e8c878}
+.mu-cc[disabled]{opacity:.4;cursor:default}
+.mu-ca{display:flex;justify-content:flex-end;margin:-2px 0 -2px}
+.mu-cc.all{all:unset;box-sizing:border-box;cursor:pointer;font:600 11px Inter,sans-serif;color:#a898c0;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+.mu-cc.all::before{content:none!important}
+.mu-cc.all:hover{color:#f3cd78}.mu-cc.all.on{color:#e8c878}
+.mu-sl{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1.5px solid #3a2c4a;background:rgba(0,0,0,.25)}
+.mu-sl>i{flex:none;font:400 20px Cinzel,serif;color:#ffd870;font-style:normal;width:20px;text-align:center}
+.mu-sl>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mu-sl input{box-sizing:border-box;width:100%;padding:3px 7px;border-radius:7px;border:1.5px solid #3a2c4a;background:#120c1a;color:#e6d8f4;font:600 12.5px Inter,sans-serif}
+.mu-sl small{font:600 11px Inter,sans-serif;color:#a898c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-sl small b{font-weight:700}
+.mu-sl .mu-dark{padding:4px 10px;font-size:12.5px;flex:none}
 `; document.head.appendChild(st); } catch(e){} })();
 
 
@@ -75525,7 +76404,7 @@ function muClose(quiet){ ['muTree', 'muLvl'].forEach(i => { const e = document.g
 if(quiet) return; document.body.classList.remove('mu-open'); removeEventListener('keydown', muKey, true); MU.back = null;
 try { if(typeof hideTip === 'function') hideTip(); } catch(e){} muRefreshAll(); }
 
-function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.preventDefault(); if(document.getElementById('muTree') && MU.back === 'lvl') muOpenLevel(); else muClose(); }
+function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.preventDefault(); { const pp = document.querySelector('.mu-pop'); if(pp){ pp.remove(); return; } } if(document.getElementById('muTree') && MU.back === 'lvl') muOpenLevel(); else muClose(); }
 
 
 const MU_R = {s:9, n:13, j:13, c:15, k:19, start:14};
@@ -75665,7 +76544,7 @@ const sp = muSpecOf(MU.spec), lvl = muLvl(), xp = metaXp(), pr = muProg(xp, lvl)
 const w = muFrame('muTree', `
     ${back === 'lvl' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Player Level</span></button>` : back === 'hs' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Hero selection</span></button>` : ''}
     <h1 class="mu-h1">${muIco('tp', 26)}<span>Talents</span></h1>
-    <div class="mu-pts"><div class="mu-pc" data-tip="Points: talent points spent in this subclass / points earned. Every subclass can use all of them."><em>Points</em><b>0</b><span>/ 0</span></div><button type="button" class="mu-dark b-no" id="muReset">Reset</button></div>
+    <div class="mu-pts"><button type="button" class="mu-dark b-no" id="muCopy">Copy to…</button><button type="button" class="mu-dark b-no" id="muTpl">Templates</button><div class="mu-pc" data-tip="Points: talent points spent in this subclass / points earned. Every subclass can use all of them."><em>Points</em><b>0</b><span>/ 0</span></div><button type="button" class="mu-dark b-no" id="muReset">Reset</button></div>
     <div class="mu-side">
       <div class="mu-cur">${muHead(sp, 48)}<div><strong>${muEsc(sp.name)}</strong><small>${muEsc(muClsName(sp.cls))}</small></div></div>
       <div class="mu-acc">${muBadge(lvl, 34)}<div><small>Player level</small><div class="mu-bar"><i style="--f:${pr.f}"></i></div><span>${muFmt(pr.cur)} / ${muFmt(pr.need)} XP</span></div></div>
@@ -75675,6 +76554,7 @@ const w = muFrame('muTree', `
     <div class="mu-stage"><svg viewBox="0 0 ${MU_ST_W} ${MU_ST_H}">${muSvgTree()}</svg><div class="mu-hint"></div></div>`);
 { const b = w.querySelector('#muBack'); if(b) b.onclick = () => back === 'lvl' ? muOpenLevel() : muClose(); }
 muPaint(w);
+w.querySelector('#muCopy').onclick = () => muPop(w, 'copy'); w.querySelector('#muTpl').onclick = () => muPop(w, 'tpl');
 const rs = w.querySelector('#muReset'); let armed = 0;
 rs.onclick = () => { if(!metaAlloc(MU.spec).length) return;
 if(!armed){ armed = setTimeout(() => { armed = 0; rs.textContent = 'Reset'; rs.classList.remove('warn'); }, 2500); rs.textContent = 'Sure?'; rs.classList.add('warn'); return; }
@@ -75697,6 +76577,45 @@ else muHint(w, `Not enough points: this talent costs <b>${META_TREE[id].cost}</b
 });
 }
 
+
+
+function muAreaTxt(ids){ const P = metaAreaPts(ids), AB = {Vitality:'Vit', Strength:'Str', Fortune:'For', Artifice:'Art', Support:'Sup'}, L = Object.keys(P).filter(k => P[k]).map(k => `<b style="color:${MU_AREA_COL[k] || '#cbbfdc'}">${AB[k] || k} ${P[k]}</b>`); return L.length ? L.join(' ') : '<b>empty</b>'; }
+function muPop(w, mode){
+const old = w.querySelector('.mu-pop'); if(old){ const same = old.dataset.mode === mode; old.remove(); if(same) return; }
+const spec = MU.spec, pop = document.createElement('div'); pop.className = 'mu-pop'; pop.dataset.mode = mode; w.querySelector('.mu-box').appendChild(pop);
+pop.addEventListener('pointerdown', e => e.stopPropagation());
+let armed = 0, undo = null; const arm = (btn, txt, fn) => { if(btn._arm){ clearTimeout(btn._arm); btn._arm = 0; fn(); return; } const o = btn.textContent; btn.textContent = txt; btn.classList.add('warn'); btn._arm = setTimeout(() => { btn._arm = 0; btn.textContent = o; btn.classList.remove('warn'); }, 2600); };
+const repaint = () => { muPaint(w); try { metaResendClaim(); } catch(e){} };
+if(mode === 'copy'){
+const L = muSpecs().filter(s => s.id !== spec), by = {}; L.forEach(s => (by[s.cls] = by[s.cls] || []).push(s)); const sel = new Set();
+const src = metaAlloc(spec);
+pop.innerHTML = `<h2>Copy to…</h2><p>Copies the ${src.length} talents of this tree (${metaSpent(spec)} points, class talents too) to the chosen subclasses. Their old setup is replaced.</p>
+      <div class="mu-ca"><button type="button" class="mu-cc all b-no" data-all="1">Select all</button></div><div class="mu-cg">${Object.keys(by).map(c => `<div class="mu-cr"><em>${muEsc(muClsName(c))}</em>${by[c].map(s => { const u = metaSpent(s.id); return `<button type="button" class="mu-cc b-no" data-sp="${s.id}" title="${muEsc(s.name)}"><span>${muEsc(s.name)}</span>${u ? `<b>${u}</b>` : ''}</button>`; }).join('')}</div>`).join('')}</div>
+      <div class="mu-pr"><span></span><button type="button" class="mu-dark b-no" id="muPopUndo" style="display:none">Undo</button><button type="button" class="mu-dark b-no" id="muPopGo" disabled>Copy</button><button type="button" class="mu-dark b-no" id="muPopX">Close</button></div>`;
+const go = pop.querySelector('#muPopGo'), msg = pop.querySelector('.mu-pr span'), un = pop.querySelector('#muPopUndo');
+const upd = () => { pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => b.classList.toggle('on', sel.has(b.dataset.sp))); { const al = pop.querySelector('.mu-cc.all'); al.classList.toggle('on', sel.size === L.length); al.textContent = sel.size === L.length ? 'Clear all' : 'Select all'; }
+go.disabled = !sel.size || !src.length; go.textContent = 'Copy'; go.classList.remove('warn'); clearTimeout(go._arm); go._arm = 0; msg.className = ''; msg.textContent = !src.length ? 'This tree is empty.' : sel.size ? `${sel.size} selected` : ''; if(!src.length) msg.className = 'warn'; };
+pop.addEventListener('click', e => { const b = e.target.closest('.mu-cc'); if(!b) return; if(b.dataset.all){ if(sel.size === L.length) sel.clear(); else L.forEach(s => sel.add(s.id)); } else if(sel.has(b.dataset.sp)) sel.delete(b.dataset.sp); else sel.add(b.dataset.sp); un.style.display = 'none'; upd(); });
+go.onclick = () => { const t = [...sel], over = t.filter(i => metaAlloc(i).length && !metaSame(metaAlloc(i), src)).length;
+const run = () => { const r = metaCopyTree(spec, t); undo = r.undo; muSnd('take'); repaint(); pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => { const u = metaSpent(b.dataset.sp), x = b.querySelector('b'); if(x) x.remove(); if(u) b.insertAdjacentHTML('beforeend', `<b>${u}</b>`); });
+sel.clear(); upd(); msg.textContent = `Copied to ${r.n} subclass${r.n === 1 ? '' : 'es'}.`; un.style.display = r.n ? '' : 'none'; };
+if(over) arm(go, `Overwrite ${over}?`, run); else run(); };
+un.onclick = () => { metaUndoCopy(undo); undo = null; muSnd('reset'); repaint(); un.style.display = 'none'; pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => { const u = metaSpent(b.dataset.sp), x = b.querySelector('b'); if(x) x.remove(); if(u) b.insertAdjacentHTML('beforeend', `<b>${u}</b>`); }); msg.className = ''; msg.textContent = 'Copy undone.'; };
+upd();
+} else {
+const draw = () => { const T = metaTpl(spec), cur = metaAlloc(spec);
+pop.innerHTML = `<h2>Templates</h2><p>Three saved setups for this subclass. Load replaces the current talents.</p>${T.map((e, i) => `<div class="mu-sl" data-i="${i}"><i>${i + 1}</i><div><input type="text" maxlength="14" placeholder="Name (optional)" value="${muEsc(e ? e.name : '')}"><small>${e ? `${metaCost(e.ids)} points: ${muAreaTxt(e.ids)}` : 'Empty'}</small></div><button type="button" class="mu-dark b-no" data-a="save"${cur.length ? '' : ' disabled'}>Save</button><button type="button" class="mu-dark b-no" data-a="load"${e ? '' : ' disabled'}>Load</button></div>`).join('')}
+        <div class="mu-pr"><span></span><button type="button" class="mu-dark b-no" id="muPopX">Close</button></div>`; };
+draw(); const msg = () => pop.querySelector('.mu-pr span');
+pop.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if(!b) return; const row = b.closest('.mu-sl'), i = +row.dataset.i, T = metaTpl(spec), cur = metaAlloc(spec);
+if(b.dataset.a === 'save'){ const run = () => { metaTplSave(spec, i, row.querySelector('input').value.trim()); muSnd('take'); draw(); msg().textContent = `Saved to slot ${i + 1}.`; };
+if(T[i] && !metaSame(T[i].ids, cur)) arm(b, 'Replace?', run); else run(); }
+else { const run = () => { if(metaTplLoad(spec, i)){ muSnd('take'); repaint(); draw(); msg().textContent = `Loaded slot ${i + 1}.`; } else { draw(); msg().className = 'warn'; msg().textContent = 'Not enough points for this setup.'; } };
+if(cur.length && !metaSame(T[i].ids, cur)) arm(b, 'Replace?', run); else run(); } });
+pop.addEventListener('keydown', e => e.stopPropagation());
+}
+pop.addEventListener('click', e => { if(e.target.id === 'muPopX') pop.remove(); });
+}
 
 const MU_MEDAL = `<svg viewBox="0 0 20 20" width="22" height="22">${muS('M6 1.6H9.4L10 6.4L7.8 7.6Z', '#c84a5a', 1)}${muS('M14 1.6H10.6L10 6.4L12.2 7.6Z', '#4a6ac8', 1)}${muS('M10 6.2A5.6 5.6 0 1 1 9.99 6.2Z', '#e8b83a')}<circle cx="10" cy="11.8" r="3.2" fill="none" stroke="#a87a1a" stroke-width="1.1"/></svg>`;
 function muOpenLevel(){
@@ -75809,16 +76728,17 @@ const host = document.getElementById('rcp'); if(!host || host.querySelector('.mu
 const lvlNow = muLvl(), xpNow = metaXp(), max = META_MAX_PTS;
 let G = META.lastGain; if(!G || G.xpAfter !== xpNow) G = {xpBefore:xpNow, xpAfter:xpNow, lvlBefore:lvlNow, lvlAfter:lvlNow, gained:0, parts:[], ptsBefore:Math.min(max, lvlNow), ptsAfter:Math.min(max, lvlNow)};
 const WHY = {run:'Run score', defeat:'Defeat, halved', achievements:'Achievements'};
-const tip = G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.';
+const nxL = G.lvlAfter + 1, nxR = typeof cosmNextTxt === 'function' ? cosmNextTxt(nxL) : nxL <= max ? '+1 talent point' : 'no more points, level only';
+const tip = (G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.') + `<br><span style="color:#ffd870">Next:</span> level ${nxL}, ${muEsc(nxR)}` + (typeof cosmGained === 'function' ? cosmGained(G.lvlBefore, G.lvlAfter) : '');
 const L = document.createElement('div'); L.className = 'mu-rx l'; L.dataset.tip = 'XP'; L.dataset.tiph = encodeURIComponent(`<b>Player XP</b><div>${tip}</div>`);
-L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span></div>`;
+L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span><span class="mu-rxx"></span></div>`;
 const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
 R.innerHTML = `<i class="mu-rg"></i><div><small><span>${muIco('tp', 12)}Talent points</span><em>${G.ptsBefore} / ${max}</em></small>${muStones(G.ptsBefore)}</div>`;
 R.onclick = ev => { ev.stopPropagation(); let sp = null; try { const H = heroList(), me = S.mode === 'guest' ? H.find(h => h.owner === NET.me) : H[0]; sp = (me || H[0]).spec; } catch(e){} muOpenTree(sp); };
 host.appendChild(L); host.appendChild(R);
-const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), bdg = L.querySelector('.mu-bdg');
+const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), nxx = L.querySelector('.mu-rxx'), bdg = L.querySelector('.mu-bdg');
 const ptsEm = R.querySelector('small em'), stones = R.querySelectorAll('.mu-stones i');
-const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; return p; };
+const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; nxx.innerHTML = `Next: <b>Level ${lvl + 1}</b>, ${typeof cosmNextTxt === 'function' ? muEsc(cosmNextTxt(lvl + 1)) : lvl + 1 <= max ? '+1 talent point' : '+1 level'}`; return p; };
 setNx(G.xpBefore, G.lvlBefore);
 const final = () => { bar.style.setProperty('--f', muProg(G.xpAfter, G.lvlAfter).f); muBn(bdg, G.lvlAfter); em.textContent = `+${muFmt(G.gained)} XP`; setNx(G.xpAfter, G.lvlAfter);
 ptsEm.textContent = `${G.ptsAfter} / ${max}`; stones.forEach((s, i) => s.classList.toggle('on', i < G.ptsAfter)); R.classList.toggle('glow', muNewPts() > 0); L.dataset.done = '1'; };
@@ -75856,6 +76776,320 @@ show(); setTimeout(() => { if(!host.isConnected || done) return; raf = requestAn
 clearTimeout(MU.rsT); MU.rsT = setTimeout(wait, 600);
 }
 { const _rs = recapShow; recapShow = function(won, instant){ const r = _rs.apply(this, arguments); try { muRunEnd(won, instant); } catch(e){ console.warn('meta_ui recap', e); } return r; }; }
+
+
+
+
+
+const COSM_TITLES = [
+[25, 'Abyss-Touched', 'Reached player level 25.'], [26, 'Deepwalker', 'Has gone further down than most.'], [29, 'Lanternbearer', 'Carries light where others stop.'],
+[30, 'Ember-Sworn', 'Bound to the embers of the deep.'], [32, 'Gravewarden', 'Keeps the dead where they belong.'], [35, 'Tidebreaker', 'Has stood against the drowned tide.'],
+[40, 'Moon-Sworn', 'Sworn to the cold moon.'], [41, 'Oathless', 'Bound to no crown and no god.'], [44, 'Hollow-Eyed', 'Has looked into the abyss too long.'],
+[48, 'Ashborn', 'Rose again from the embers.'], [50, 'Abyss-Sworn', 'Sworn to the abyss itself.'], [53, 'Bane of Crowns', 'Kings and queens of the deep fear this name.'],
+[59, 'Starless', 'Walks where no star shines.'], [60, 'Voidborn', 'Born of the void between worlds.'],
+[65, 'the Unending', 'The descent never stops.'], [75, 'Deathless', 'Death has stopped counting.'], [85, 'Keeper of the Deep', 'The deep answers to this name.'],
+[95, 'Pale Sovereign', 'Rules where nothing lives.'], [105, 'Eater of Stars', 'Even the stars go dark.']];
+const COSM_ROMAN = n => { const R = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; for(const [v, t] of R) while(n >= v){ s += t; n -= v; } return s; };
+const COSM_KIND = {icon:'Profile icon', title:'Title', frame:'Frame', camp:'Campfire', back:'Card back', star:'Frame star'};
+const COSM_KIND_ORDER = ['frame', 'title', 'icon', 'back', 'camp', 'star'];
+
+function cosmTitleDef(id){
+if(typeof id !== 'string') return null; const m = /^([te])(\d+)$/.exec(id); if(!m) return null; const l = +m[2];
+if(m[1] === 't'){ const t = COSM_TITLES.find(x => x[0] === l); return t ? {id, lvl:l, name:t[1], desc:t[2]} : null; }
+if(l >= 115 && (l - 115) % 10 === 0 && l <= 2000){ const k = (l - 115) / 10; return {id, lvl:l, name:k ? 'the Eternal ' + COSM_ROMAN(k + 1) : 'the Eternal', desc:'Past the end of the descent.'}; }
+return null;
+}
+const cosmLvl = () => { try { return metaLoad().lvl | 0; } catch(e){ return 0; } };
+const cosmHas = o => typeof o !== 'undefined' && o;
+const cosmStars = lv => lv >= 70 ? Math.min(5, Math.floor((lv - 60) / 10)) : 0;
+
+function cosmRewards(maxLvl = 125){
+const L = [];
+for(const t of COSM_TITLES) if(t[0] > 25 && t[0] <= maxLvl) L.push({lvl:t[0], kind:'title', id:'t' + t[0], name:t[1], desc:t[2]});
+for(let l = 115; l <= maxLvl; l += 10) L.push({lvl:l, kind:'title', id:'e' + l, name:cosmTitleDef('e' + l).name, desc:'Past the end of the descent.'});
+try { if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) if(COSM_ICONS[k].lvl > 0) L.push({lvl:COSM_ICONS[k].lvl, kind:'icon', id:k, name:COSM_ICONS[k].name, desc:'Profile icon'}); } catch(e){}
+try { if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({lvl:COSM_FRAMES[k].lvl, kind:'frame', id:k, name:COSM_FRAMES[k].name, desc:(COSM_FRAMES[k].tier || '') + ' frame'}); } catch(e){}
+try { if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) if(CAMP_DECO[k].lvl > 0) L.push({lvl:CAMP_DECO[k].lvl, kind:'camp', id:k, name:CAMP_DECO[k].name, desc:CAMP_DECO[k].desc || 'Campfire decoration'}); } catch(e){}
+try { for(const k in CARD_BACKS) if(CARD_BACKS[k] && CARD_BACKS[k].lvl > 0) L.push({lvl:CARD_BACKS[k].lvl, kind:'back', id:k, name:CARD_BACKS[k].name, desc:'Card back'}); } catch(e){}
+for(let n = 1; n <= 5; n++) if(60 + n * 10 <= maxLvl) L.push({lvl:60 + n * 10, kind:'star', id:'s' + n, name:n + (n === 1 ? ' star' : ' stars'), desc:'Gold stars on your frame'});
+return L.sort((a, b) => a.lvl - b.lvl || COSM_KIND_ORDER.indexOf(a.kind) - COSM_KIND_ORDER.indexOf(b.kind));
+}
+const COSM_REWARDS = { get all(){ return cosmRewards(); } };
+function cosmNext(lv){ const L = cosmRewards(Math.max(125, lv + 60)).filter(r => r.lvl > lv); if(!L.length) return null; return L.filter(r => r.lvl === L[0].lvl); }
+function cosmNextTxt(l){
+if(l <= META_MAX_PTS) return '+1 talent point';
+const R = cosmRewards(Math.max(125, l)).filter(r => r.lvl === l); if(!R.length) return 'level only';
+return R.map(r => (COSM_KIND[r.kind] || '').toLowerCase() + ' ' + r.name).join(', ');
+}
+function cosmGained(l0, l1){
+if(!(l1 > l0)) return '';
+const R = cosmRewards(Math.max(125, l1)).filter(r => r.lvl > l0 && r.lvl <= l1); if(!R.length) return '';
+return '<br><span style="color:#9fd8a0">Unlocked:</span> ' + R.slice(0, 6).map(r => `L${r.lvl} ${muEsc(r.name)}`).join(', ') + (R.length > 6 ? ` and ${R.length - 6} more` : '');
+}
+
+function cosmAvail(kind, id, lv = cosmLvl()){
+if(kind === 'icon') return id === 'abyss_eye' || (typeof COSM_ICONS !== 'undefined' && !!COSM_ICONS[id] && COSM_ICONS[id].lvl <= lv);
+if(kind === 'frame') return id === 'none' || (typeof COSM_FRAMES !== 'undefined' && !!COSM_FRAMES[id] && COSM_FRAMES[id].lvl <= lv);
+if(kind === 'title'){ const t = cosmTitleDef(id); return !!t && t.lvl <= lv; }
+if(kind === 'camp'){ return typeof CAMP_DECO !== 'undefined' && !!CAMP_DECO[id] && CAMP_DECO[id].lvl <= lv; }
+return false;
+}
+const COSM_DEF = {icon:'abyss_eye', frame:'none', title:'', camp:''};
+function cosmLook(){
+let L = {}; try { L = metaLoad().look || {}; } catch(e){} const lv = cosmLvl(), o = {};
+for(const k in COSM_DEF) o[k] = L[k] && cosmAvail(k, L[k], lv) ? L[k] : COSM_DEF[k];
+o.stars = o.frame !== 'none' ? cosmStars(lv) : 0; o.lvl = lv; return o;
+}
+function cosmSet(kind, id){
+if(!(kind in COSM_DEF) || !(id === COSM_DEF[kind] || cosmAvail(kind, id))) return false;
+const d = metaLoad(); d.look = d.look || {}; if(d.look[kind] === id) return true; d.look[kind] = id; metaSave(); cosmChanged(); return true;
+}
+
+function cosmAvatar(look, size){
+try { if(typeof cosmIconInFrame === 'function') return cosmIconInFrame(look.icon, look.frame, look.stars, size); } catch(e){ console.warn('cosm avatar', e); }
+return `<svg viewBox="0 0 64 64" width="${size}" height="${size}"><circle cx="32" cy="32" r="30" fill="#2a1a3e" stroke="#140b1c" stroke-width="2.6"/><circle cx="32" cy="32" r="9" fill="#c08aff"/></svg>`;
+}
+const cosmTitleHtml = id => { const t = cosmTitleDef(id); return t ? `<em class="cz-ti">${muEsc(t.name)}</em>` : ''; };
+function cosmPrev(kind, id, size){
+try {
+if(kind === 'icon') return cosmIconSvg(id, size);
+if(kind === 'frame') return cosmFrame(id, 0, size);
+if(kind === 'back' && typeof cardBackEl === 'function'){ const w = document.createElement('div'); w.appendChild(cardBackEl(Math.round(size * .6), {id, still:true})); return w.innerHTML; }
+} catch(e){}
+const S = size;
+if(kind === 'title') return `<svg viewBox="0 0 40 40" width="${S}" height="${S}"><path d="M5 12H35L31 20L35 28H5L9 20Z" fill="#7a5a1a" stroke="#140b1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 15H31M9 25H31" stroke="#f3cd78" stroke-width="1.2" opacity=".6"/></svg>`;
+if(kind === 'star') return `<svg viewBox="0 0 40 40" width="${S}" height="${S}"><path d="M20 4L24.4 14.6L35.6 15.4L27 22.6L29.8 33.6L20 27.6L10.2 33.6L13 22.6L4.4 15.4L15.6 14.6Z" fill="#ffd84a" stroke="#140b1c" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+if(kind === 'camp') return `<svg viewBox="0 0 40 40" width="${S}" height="${S}"><path d="M20 5Q27 14 26 22Q25 30 20 33Q15 30 14 22Q13 14 20 5Z" fill="#ff8a2a" stroke="#140b1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 17Q23.5 22 22 28Q20 30 18 28Q16.5 22 20 17Z" fill="#ffe08a"/><path d="M8 35L32 35" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/></svg>`;
+return '';
+}
+function cosmCampPrev(id, w){
+try { if(typeof cosmCampDecoPreview === 'function' && id) return cosmCampDecoPreview(id, w); } catch(e){}
+return `<svg viewBox="0 0 520 300" width="${w}" height="${Math.round(w * 300 / 520)}"><rect width="520" height="300" fill="#16101f"/><path d="M260 190Q276 214 273 232Q270 248 260 252Q250 248 247 232Q244 214 260 190Z" fill="#ff8a2a" stroke="#140b1c" stroke-width="4"/></svg>`;
+}
+
+(function(){ try { const st = document.createElement('style'); st.textContent = `
+.cz-ti{font:italic 600 12px Georgia,serif;color:#e8b860;font-style:italic;letter-spacing:.2px}
+.cz-tabs{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:0;margin:0 0 10px;padding:0;border-radius:11px;background:#150f20;border:1.5px solid #3a2c4e;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.cz-tabs .cz-tb{all:unset;position:relative;z-index:1;flex:1;text-align:center;padding:8px 0;font:700 13px Cinzel,serif;letter-spacing:.6px;color:#a898c0;cursor:pointer;transition:color .2s}
+.cz-tabs .cz-tb:hover{color:#e6d8f4}.cz-tabs .cz-tb.on{color:#ffe7a8}
+.cz-tabs .cz-tb small{margin-left:6px;font:600 11px Georgia,serif;color:#8a7ea0}
+.cz-tabs i{position:absolute;left:2px;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:9px;background:linear-gradient(#4a3866,#2c2040);box-shadow:0 0 0 1px #6a4a86,inset 0 -2px 0 #e2b23a;transition:transform .28s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+.cz-pane{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes czIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cz-wrap{display:flex;gap:14px;align-items:flex-start}
+.cz-prev{flex:none;width:210px;box-sizing:border-box;padding:14px 12px 14px;border-radius:14px;border:2px solid #4a3a62;background:radial-gradient(ellipse at 50% 18%,#3a2a54,#16101f 72%);display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:52px;box-shadow:0 3px 0 #0a0614}
+.cz-prev .cz-pav{width:132px;height:132px;display:flex;align-items:center;justify-content:center}
+.cz-prev .cz-pav svg{display:block}
+.cz-prev b{font:700 15px Cinzel,serif;color:#f0e4d0;letter-spacing:.4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-prev .cz-pn{font:700 12px Inter,sans-serif;color:#cbbfdc;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-prev small{font:600 11px Georgia,serif;color:#a898c0;text-align:center;min-height:15px}
+.cz-prev .cz-pcamp{width:100%;border-radius:8px;overflow:hidden;border:1.5px solid #3a2c4e;line-height:0}
+.cz-prev .cz-pcamp svg{width:100%;height:auto;display:block}
+.cz-main{flex:1;min-width:0}
+.cz-sub{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.cz-sub button{all:unset;box-sizing:border-box;padding:5px 12px;border-radius:999px;border:1.5px solid #3a2c4e;background:#150f20;color:#b3a6c6;font:700 11.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.cz-sub button:hover{border-color:#6a4a86;color:#fff}
+.cz-sub button.on{border-color:#c89a46;background:#2c2234;color:#ffe7a8}
+.cz-sub button span{margin-left:5px;font:600 10.5px Georgia,serif;color:#8a7ea0}
+.cz-grid{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cz-grid.rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cz-it{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 5px 7px;border-radius:12px;border:2px solid #3a2f4c;background:linear-gradient(#211a2c,#130e1b);cursor:pointer;min-width:0;transition:border-color .16s,background .16s,transform .16s;box-shadow:0 2px 0 #0a0614}
+.cz-it:hover{border-color:#7a5aa0;transform:translateY(-1px)}
+.cz-it.eq{border-color:#c8902e;background:linear-gradient(#46301a,#1c1210);box-shadow:0 2px 0 #0a0614,0 0 12px rgba(255,190,80,.2)}
+.cz-it .cz-iv{height:64px;display:flex;align-items:center;justify-content:center}
+.cz-it .cz-iv svg{display:block;max-width:100%}
+.cz-it b{font:700 11.5px Cinzel,serif;color:#e2d6f2;letter-spacing:.2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-it small{font:600 10.5px Inter,sans-serif;color:#9a8cb0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-it.eq small{color:#9fd8a0}
+.cz-it.lock .cz-iv{filter:grayscale(.85) brightness(.5)}.cz-it.lock b{color:#8a7ea0}.cz-it.lock small{color:#b49a7a}
+.cz-it.lock::after{content:"";position:absolute;right:7px;top:7px;width:13px;height:13px;border-radius:50%;background:#0b0612 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V8a4.5 4.5 0 0 1 9 0v3' fill='none' stroke='%23c8bcd8' stroke-width='3'/%3E%3Crect x='4.5' y='10.5' width='15' height='11' rx='2.4' fill='%238a7aa4'/%3E%3C/svg%3E") center/9px no-repeat}
+.cz-it.row{flex-direction:row;align-items:center;text-align:left;gap:9px;padding:8px 10px;min-height:46px}
+.cz-it.row>div{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.cz-it.row b{font:italic 700 13px Georgia,serif;color:#e8b860;letter-spacing:0}
+.cz-it.row.lock b{color:#8a7ea0}
+.cz-it.row .cz-d{font:500 10.5px Inter,sans-serif;color:#a898c0;white-space:normal;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cz-it.row .cz-lv{flex:none;font:700 10.5px Inter,sans-serif;color:#b49a7a}
+.cz-it.row.eq .cz-lv{color:#9fd8a0}
+.cz-it.camp .cz-iv{width:100%;height:auto}
+.cz-note{margin:10px 2px 0;font:500 11.5px Inter,sans-serif;color:#9a8cb0}
+/* Level-Fenster: Umschalter, Belohnungsansicht, Aussehen-Kasten */
+#muLvl .cz-sw{display:inline-flex;position:relative;border-radius:999px;background:#150f20;border:1.5px solid #3a2c4e;padding:2px}
+#muLvl .cz-sw button{all:unset;position:relative;z-index:1;padding:4px 14px;font:700 11.5px Inter,sans-serif;color:#a898c0;cursor:pointer;transition:color .2s;white-space:nowrap}
+#muLvl .cz-sw button.on{color:#ffe7a8}
+#muLvl .cz-sw i{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:#3a2c52;box-shadow:0 0 0 1px #6a4a86;transition:transform .26s cubic-bezier(.3,.8,.3,1)}
+#muLvl .mu-rh{align-items:center;margin-bottom:4px}
+#muLvl .cz-rv{display:none;flex-direction:column;gap:8px;margin-top:6px;min-height:0;flex:1}
+#muLvl.cz-rw .cz-rv{display:flex;animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
+#muLvl.cz-rw .mu-grid{display:none}
+#muLvl:not(.cz-rw) .mu-grid{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
+#muLvl .cz-nx{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;border:1.5px solid #6a4a30;background:linear-gradient(#2a2030,#171020)}
+#muLvl .cz-nx .cz-nv{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+#muLvl .cz-nx div{min-width:0;flex:1;font:600 12px Inter,sans-serif;color:#a898c0}
+#muLvl .cz-nx b{display:block;font:400 15px Cinzel,serif;color:#ffd870;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#muLvl .cz-pp{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid #2a2038;font:600 11.5px Inter,sans-serif;color:#a898c0}
+#muLvl .cz-pp .cz-dots{display:flex;gap:2px;flex:1;min-width:0}
+#muLvl .cz-pp .cz-dots i{flex:1;height:7px;border-radius:2px;background:#2a2038}
+#muLvl .cz-pp .cz-dots i.on{background:linear-gradient(#a98aff,#6a3ad0)}
+#muLvl .cz-rg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;overflow-y:auto;min-height:0;padding:2px 4px 4px 0;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
+#muLvl .cz-rt{position:relative;box-sizing:border-box;height:78px;padding:4px 3px 4px;border-radius:10px;border:1.5px solid #2e2440;background:rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;overflow:hidden;cursor:default}
+#muLvl .cz-rt .cz-rl{position:absolute;left:5px;top:3px;font:700 10px Inter,sans-serif;color:#8a7ea0}
+#muLvl .cz-rt .cz-rv2{height:42px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+#muLvl .cz-rt .cz-rv2 svg{display:block;max-height:42px;max-width:100%}
+#muLvl .cz-rt .cz-rn{max-width:100%;font:600 10px Inter,sans-serif;color:#b3a6c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#muLvl .cz-rt.got{border-color:#3a6a46;background:rgba(40,90,50,.12)}
+#muLvl .cz-rt.got .cz-rl{color:#8fd49a}
+#muLvl .cz-rt.got::after{content:"\\2713";position:absolute;right:5px;top:2px;font:700 11px Inter,sans-serif;color:#8fd49a}
+#muLvl .cz-rt:not(.got) .cz-rv2{filter:grayscale(.7) brightness(.62)}
+#muLvl .cz-rt.nxt{border-color:#e0b04a;background:rgba(224,176,74,.1);animation:czPulse 2.4s ease-in-out infinite}
+#muLvl .cz-rt.nxt .cz-rl{color:#ffd870}
+@keyframes czPulse{0%,100%{box-shadow:0 0 0 rgba(255,200,100,0)}50%{box-shadow:0 0 12px rgba(255,200,100,.4)}}
+#muLvl .cz-lk{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid #3a2c4a}
+#muLvl .cz-lk .cz-lav{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+#muLvl .cz-lk div{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+#muLvl .cz-lk small{font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b48ae0}
+#muLvl .cz-lk strong{font:400 14px Cinzel,serif;color:#f0e4d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#muLvl .cz-lk button{all:unset;flex:none;padding:5px 11px;border-radius:8px;border:1.5px solid #4a3a62;background:linear-gradient(#2a1f3e,#150f20);color:#d8cfe6;font:700 11.5px Inter,sans-serif;cursor:pointer}
+#muLvl .cz-lk button:hover{border-color:#c8a860;color:#ffe7a8}
+/* Hauptmenue-Spielerkarte */
+#mm2Badge .mm2-back.cz-av{width:52px;height:52px;border-radius:50%}
+#mm2Badge .mm2-back.cz-av::after{display:none}
+#mm2Badge .mm2-back.cz-av .cz-in{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform .2s ease}
+#mm2Badge .mm2-back.cz-av .cz-in svg{position:absolute;left:-36px;top:-36px;display:block}
+#mm2Badge .mm2-back.cz-av:hover{transform:none}
+#mm2Badge .mm2-back.cz-av:hover .cz-in{transform:scale(1.07)}
+#mm2Badge .mm2-title{display:block;max-width:196px;margin-top:1px;font:italic 600 12px Georgia,serif;color:#e8b860;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px #000}
+#mm2Badge .mm2-title:empty{display:none}
+#mm2Badge .mm2-nrow{align-self:flex-start}
+@media (prefers-reduced-motion:reduce){.cz-pane,#muLvl .cz-rt.nxt{animation:none!important}}
+`; document.head.appendChild(st); } catch(e){} })();
+
+
+const CZ = {sub:'icon', hov:null, lastTab:'back'};
+const CZ_SUBS = [['icon', 'Profile icon'], ['title', 'Title'], ['frame', 'Frame'], ['camp', 'Campfire']];
+function czItems(kind){
+const lv = cosmLvl(), L = [];
+if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0}); }
+else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier}); }
+else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); L.splice(1, 0, {id:'t25', name:'Abyss-Touched', lvl:25, desc:COSM_TITLES[0][2]}); }
+else if(kind === 'camp'){ L.push({id:'', name:'No decoration', lvl:0}); if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) L.push({id:k, name:CAMP_DECO[k].name, lvl:CAMP_DECO[k].lvl | 0, desc:CAMP_DECO[k].desc}); }
+return L.sort((a, b) => a.lvl - b.lvl);
+}
+function czTabsEl(tab, nOwn, nAll){
+const bar = document.createElement('div'); bar.className = 'cz-tabs';
+const i = document.createElement('i'); i.style.transform = `translateX(${(CZ.lastTab === 'cosm' ? 1 : 0) * 100}%)`; bar.appendChild(i);
+bar.insertAdjacentHTML('beforeend', `<button type="button" class="cz-tb b-no${tab === 'back' ? ' on' : ''}" data-t="back">Card backs${nOwn != null ? `<small>${nOwn[0]}/${nOwn[1]}</small>` : ''}</button><button type="button" class="cz-tb b-no${tab === 'cosm' ? ' on' : ''}" data-t="cosm">Cosmetics${nAll != null ? `<small>${nAll[0]}/${nAll[1]}</small>` : ''}</button>`);
+requestAnimationFrame(() => requestAnimationFrame(() => { i.style.transform = `translateX(${(tab === 'cosm' ? 1 : 0) * 100}%)`; CZ.lastTab = tab; }));
+bar.addEventListener('click', e => { const b = e.target.closest('.cz-tb'); if(!b || b.dataset.t === tab) return; ACHW.cbTab = b.dataset.t; ACHW.detail = null; try { achSnd('open'); } catch(er){} achRender(); });
+return bar;
+}
+const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k of ['icon', 'frame', 'title', 'camp']) czItems(k).forEach(x => { if(!x.id) return; all++; if(x.lvl <= lv) own++; });
+const ids = typeof cbuIds === 'function' ? cbuIds() : []; return {cz:[own, all], cb:[ids.filter(cbOwned).length, ids.length]}; };
+{ const _r = cbuRenderBody; cbuRenderBody = function(){
+const w = document.getElementById('achWin'); if(!w || ACHW.cat !== 'backs' || ACHW.detail) return;
+const tab = ACHW.cbTab === 'cosm' ? 'cosm' : 'back', C = czCounts(), body = w.querySelector('.ach-body'); if(!body) return;
+if(tab === 'back'){ _r.apply(this, arguments); const g = body.querySelector('.cbu-grid'); if(g){ g.classList.add('cz-pane'); body.insertBefore(czTabsEl('back', C.cb, C.cz), body.firstChild); } return; }
+const st = body.scrollTop, look = cosmLook(), lv = look.lvl;
+w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${C.cz[0]} / ${C.cz[1]}</b> cosmetics unlocked</div><div class="ach-bar"><i style="width:${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%"></i></div><div class="ach-pct">${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%</div>`;
+body.innerHTML = ''; body.appendChild(czTabsEl('cosm', C.cb, C.cz));
+const pane = document.createElement('div'); pane.className = 'cz-pane cz-wrap';
+const sub = CZ.sub, items = czItems(sub), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
+pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main"><div class="cz-sub">${CZ_SUBS.map(([k, n]) => `<button type="button" class="b-no${k === sub ? ' on' : ''}" data-k="${k}">${n}<span>${czItems(k).filter(x => x.id && x.lvl <= lv).length}/${czItems(k).filter(x => x.id).length}</span></button>`).join('')}</div><div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
+const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' : sub];
+items.forEach(x => { const own = x.lvl <= lv, eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
+const sm = eq ? 'Equipped' : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
+if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
+else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : (x.id ? cosmCampPrev(x.id, 128) : cosmPrev('camp', x.id, 52));
+b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
+b.dataset.tip = own ? (x.desc || x.name) : `${x.name}: reach player level ${x.lvl}`;
+b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
+b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; }
+if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scrollTop; ACHW._czKeep = sc; CZ.hov = null; cbuRenderBodyKeep(); } });
+grid.appendChild(b); });
+pane.querySelector('.cz-sub').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(!b || b.dataset.k === CZ.sub) return; CZ.sub = b.dataset.k; CZ.hov = null; cbuRenderBodyKeep(true); });
+body.appendChild(pane); czPrevPaint(pane, look); body.scrollTop = st; } }
+function cbuRenderBodyKeep(anim){ const w = document.getElementById('achWin'), b = w && w.querySelector('.ach-body'), st = b ? b.scrollTop : 0; cbuRenderBody(); const b2 = w && w.querySelector('.ach-body'); if(b2){ b2.scrollTop = st; if(!anim){ const p = b2.querySelector('.cz-pane'); if(p) p.style.animation = 'none'; } } try { cbuBtn(); } catch(e){} }
+function czPrevPaint(pane, look){
+const p = pane.querySelector('.cz-prev'); if(!p) return; const L = Object.assign({}, look);
+if(CZ.hov){ const [k, id] = CZ.hov; if(k === 'icon') L.icon = id || 'abyss_eye'; else if(k === 'frame'){ L.frame = id || 'none'; L.stars = id !== 'none' ? cosmStars(look.lvl) : 0; } else if(k === 'title') L.title = id; else if(k === 'camp') L.camp = id; }
+const nm = (() => { try { return (document.getElementById('tiName') || {}).value || 'Player'; } catch(e){ return 'Player'; } })(), ic = typeof COSM_ICONS !== 'undefined' && COSM_ICONS[L.icon];
+const nmk = CZ.hov ? CZ.hov[0] : CZ.sub, item = nmk === 'icon' ? (ic && ic.name) : nmk === 'frame' ? (COSM_FRAMES[L.frame] || {}).name : nmk === 'title' ? (cosmTitleDef(L.title) || {}).name : nmk === 'camp' ? (L.camp && typeof CAMP_DECO !== 'undefined' && CAMP_DECO[L.camp] ? CAMP_DECO[L.camp].name : 'No decoration') : '';
+p.innerHTML = nmk === 'camp' ? `<div class="cz-pcamp">${cosmCampPrev(L.camp, 186)||''}</div><b>${muEsc(item || '')}</b><small>Your campfire</small>`
+: `<div class="cz-pav">${cosmAvatar(L, 132)}</div><span class="cz-pn">${muEsc(nm)}</span>${L.title ? cosmTitleHtml(L.title) : '<em class="cz-ti" style="opacity:.45">No title</em>'}<small>${muEsc(item || '')}</small>`;
+}
+
+function czRewardTile(r, lv, nxtL){
+const got = r.lvl <= lv; return `<div class="cz-rt${got ? ' got' : ''}${r.lvl === nxtL ? ' nxt' : ''}" data-tip="${muEsc(`Level ${r.lvl}: ${COSM_KIND[r.kind]}, ${r.name}`)}"><span class="cz-rl">${r.lvl}</span><div class="cz-rv2">${cosmPrev(r.kind, r.id, 40)}</div><span class="cz-rn">${muEsc(r.name)}</span></div>`;
+}
+function czRewardView(lv){
+const R = cosmRewards(60).filter(r => r.lvl <= 60), nx = cosmNext(lv), nxL = nx ? nx[0].lvl : 0, pts = Math.min(META_MAX_PTS, lv), byL = {};
+R.forEach(r => (byL[r.lvl] = byL[r.lvl] || []).push(r));
+const tiles = []; for(const l of Object.keys(byL).map(Number).sort((a, b) => a - b)) byL[l].forEach(r => tiles.push(czRewardTile(r, lv, nxL)));
+const nxHtml = lv < 25 ? `<div class="cz-nv">${muIco('tp', 30)}</div><div>Next reward at level ${lv + 1}<b>+1 talent point</b></div>`
+: nx ? `<div class="cz-nv">${cosmPrev(nx[0].kind, nx[0].id, 40)}</div><div>Next reward at level ${nxL}${nxL > lv + 1 ? ` (${nxL - lv} more)` : ''}<b>${nx.map(r => `${muEsc(r.name)} (${(COSM_KIND[r.kind] || '').toLowerCase()})`).join(', ')}</b></div>` : `<div>All rewards unlocked.</div>`;
+const big = cosmRewards(125).find(r => r.lvl > lv && (r.kind === 'frame' || r.kind === 'back') && r.lvl >= 30);
+return `<div class="cz-nx">${nxHtml}</div>
+    <div class="cz-pp"><span>Levels 1 to 25: one talent point each</span><div class="cz-dots">${Array.from({length:25}, (_, i) => `<i class="${i < pts ? 'on' : ''}"></i>`).join('')}</div><span>${pts} / 25</span></div>
+    <div class="cz-rg">${tiles.join('')}</div>
+    <div class="cz-pp"><span>After level 60: a gold star on your frame every 10 levels (max 5, from level 70), a new title every 10 levels (from level 65).</span></div>`;
+}
+{ const _ol = muOpenLevel; muOpenLevel = function(){
+const r = _ol.apply(this, arguments); try { czLevelExtras(); } catch(e){ console.warn('cosm level', e); } return r; }; }
+function czLevelExtras(){
+const w = document.getElementById('muLvl'); if(!w) return; const lv = cosmLvl(), look = cosmLook();
+const rh = w.querySelector('.mu-rh'); if(rh && !rh.querySelector('.cz-sw')){
+const sw = document.createElement('div'); sw.className = 'cz-sw'; sw.innerHTML = '<i></i><button type="button" class="b-no on" data-v="t">Talent trees</button><button type="button" class="b-no" data-v="r">Level rewards</button>';
+const h3 = rh.querySelector('h3'); if(h3) h3.replaceWith(sw); else rh.insertBefore(sw, rh.firstChild); const hint = rh.querySelector('span'); const rv = document.createElement('div'); rv.className = 'cz-rv'; w.querySelector('.mu-r').appendChild(rv);
+const set = v => { if(hint) hint.textContent = v === 'r' ? 'Every level unlocks something new.' : 'Choose a subclass to set up its talents.'; w.classList.toggle('cz-rw', v === 'r'); sw.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); sw.querySelector('i').style.transform = `translateX(${v === 'r' ? 100 : 0}%)`; if(v === 'r'){ rv.innerHTML = czRewardView(cosmLvl()); const rg = rv.querySelector('.cz-rg'), n = rv.querySelector('.cz-rt.nxt'); if(rg && n) rg.scrollTop = Math.max(0, n.offsetTop - rg.offsetTop - rg.clientHeight / 2 + n.offsetHeight / 2); } };
+sw.addEventListener('click', e => { const b = e.target.closest('button'); if(b){ try { muSnd('open'); } catch(er){} set(b.dataset.v); } });
+if(lv >= 25) { } }
+const lp = w.querySelector('.mu-lp em'); if(lp && lv >= META_MAX_PTS) lp.innerHTML = 'All talent points earned. Levels now unlock cosmetic rewards.';
+
+if(!w.querySelector('.cz-lk')){ const close = w.querySelector('#muLvlClose'), box = document.createElement('div'); box.className = 'cz-lk'; close.parentNode.insertBefore(box, close);
+const paint = () => { const L = cosmLook(), t = cosmTitleDef(L.title); box.innerHTML = `<div class="cz-lav">${cosmAvatar(L, 52)}</div><div><small>Appearance</small><strong>${muEsc((document.getElementById('tiName') || {}).value || 'Player')}</strong>${t ? cosmTitleHtml(L.title) : '<em class="cz-ti" style="opacity:.5">No title</em>'}</div><button type="button" class="b-no">Change</button>`;
+box.querySelector('button').onclick = () => { try { cosmOpen(); } catch(e){} }; }; paint(); close.style.marginTop = 'auto'; box.style.marginTop = '14px'; }
+}
+
+function cosmOpen(){ if(typeof muClose === 'function') try { muClose(); } catch(e){} achOpen(); ACHW.cat = 'backs'; ACHW.cbTab = 'cosm'; ACHW.detail = null; achRender(); }
+{ const _ot = cbOpenTab; cbOpenTab = function(){ ACHW.cbTab = 'back'; return _ot.apply(this, arguments); }; }
+
+function cosmBadge(){
+try { const bd = document.getElementById('mm2Badge'); if(!bd) return; const b = bd.querySelector('.mm2-back'); if(!b) return; const L = cosmLook(), key = [L.icon, L.frame, L.stars, L.title].join('|');
+b.classList.add('cz-av'); b.setAttribute('aria-label', 'Cosmetics'); b.dataset.tip = 'Your profile: click to change icon, frame, title and card back';
+if(b.dataset.cz !== key || !b.firstChild){ b.dataset.cz = key; b.innerHTML = `<span class="cz-in">${cosmAvatar(L, 72)}</span>`; }
+let t = bd.querySelector('.mm2-title'); if(!t){ t = document.createElement('em'); t.className = 'mm2-title'; const nm = bd.querySelector('.mm2-nm'); if(nm) nm.appendChild(t); }
+const td = cosmTitleDef(L.title); t.textContent = td ? td.name : ''; cosmFitName(); } catch(e){ console.warn('cosm badge', e); }
+}
+
+function cosmFitName(){
+try { const i = document.getElementById('tiName'); if(!i || !i.closest('#mm2Badge')) return;
+if(!i._cz){ i._cz = 1; i.addEventListener('input', cosmFitName); try { document.fonts.ready.then(cosmFitName); } catch(e){} }
+const ph = !i.value, cs = getComputedStyle(i, ph ? '::placeholder' : null), m = document.createElement('span');
+m.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:pre;visibility:hidden;font:' + (cs.fontStyle + ' ' + cs.fontWeight + " 16px " + getComputedStyle(i).fontFamily) + ';letter-spacing:' + cs.letterSpacing;
+m.textContent = i.value || i.placeholder || ''; document.body.appendChild(m); const tw = m.getBoundingClientRect().width / ((document.getElementById('titleScreen') || {}).offsetWidth ? 1 : 1); m.remove();
+const sc = i.offsetWidth ? i.getBoundingClientRect().width / i.offsetWidth : 1;
+const w = Math.max(60, Math.min(192, Math.ceil(tw / (sc || 1)) + 8));
+i.style.setProperty('width', w + 'px', 'important');
+const nm = i.closest('.mm2-nm'); if(nm && typeof mm2FitName === 'function') mm2FitName(i);
+const t = document.querySelector('#mm2Badge .mm2-title'); if(t) t.style.maxWidth = '192px';
+} catch(e){}
+}
+{ const _b = mm2BadgeBack; mm2BadgeBack = function(){ const r = _b.apply(this, arguments); cosmBadge(); return r; }; }
+function cosmChanged(){ try { cosmBadge(); cosmCamp(); } catch(e){} }
+addEventListener('load', () => setTimeout(() => { try { cosmBadge(); } catch(e){} }, 400));
+
+function cosmCamp(){
+try { const svg = document.querySelector('.shx-bg[data-k="camp"] svg'); if(!svg || typeof cosmCampDeco !== 'function') return; const L = cosmLook(), g = svg.querySelector('g.czd-layer');
+if(g ? g.classList.contains('czd-' + L.camp) : !L.camp) return; cosmCampDeco(svg, L.camp);
+} catch(e){ console.warn('cosm camp', e); }
+}
+try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; cosmCamp(); }); }).observe(document.getElementById('stage') || document.body, {childList:true, subtree:true}); } catch(e){}
+
+function cosmBackSetup(){
+try { for(const k in CARD_BACKS) if(CARD_BACKS[k] && CARD_BACKS[k].lvl > 0 && !CARD_BACK_UNLOCK[k]) CARD_BACK_UNLOCK[k] = {lvl:CARD_BACKS[k].lvl, hint:`Reach player level ${CARD_BACKS[k].lvl}.`}; } catch(e){}
+}
+{ const _o = cbOwned; cbOwned = function(id){ try { const B = CARD_BACKS[id]; if(B && B.lvl > 0 && !cbuAll()) return cosmLvl() >= B.lvl; } catch(e){} return _o.apply(this, arguments); }; }
+{ const _h = cbuHint; cbuHint = function(id){ try { const B = CARD_BACKS[id]; if(B && B.lvl > 0) return `Reach player level ${B.lvl}.`; } catch(e){} return _h.apply(this, arguments); }; }
+cosmBackSetup(); addEventListener('load', () => setTimeout(cosmBackSetup, 60));
 
 
 
