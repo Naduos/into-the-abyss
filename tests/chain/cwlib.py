@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import r40
 from startrun import DEFSPEC, start_run
 from playwright.async_api import async_playwright
-GAME = os.environ.get('GAME_URL', 'file:///tmp/cwx/g.html')
+GAME = os.environ.get('GAME_URL') or ('file://' + os.environ['GAME'] if os.environ.get('GAME') else 'file:///tmp/cwx/g.html')   # 21.12.: GAME (Pfad) wie die uebrigen Tests
 os.environ['GAME_URL'] = GAME
 async def boot(p, party=('knight', 'mage', 'soulbinder', 'ranger'), seed=21, vw=1280, vh=720, extra=None):
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
