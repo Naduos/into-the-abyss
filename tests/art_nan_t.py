@@ -21,6 +21,8 @@ async def main():
               for(const h of heroList()){ const html=h.el?h.el.outerHTML.replace(/class="float undefined"/g,''):''; const m=html.match(/.{0,40}(NaN|undefined).{0,30}/g); o[h.spec] = m?m.slice(0,2):'ok'; } return o; })()""")
             for k, v in out.items():
                 if v != 'ok': fail.append('death ' + k + ' ' + str(v))
+            bp = await pg.evaluate(r"""(()=>{ const r=[]; for(const h of heroList()) if(h.el) for(const e of h.el.querySelectorAll('[d]')){ const d=e.getAttribute('d'); if(/(^|[\s,])0\d+\.\d/.test(d)) r.push(h.spec+': '+d.slice(0,80)); } return r; })()""")
+            fail += ['pfad ' + x for x in bp]
     print('Tod aller 24 Subklassen:', 'OK' if len(fail) == len(bad) else fail[len(bad):]); print('JS-Fehler:', e[:3])
     await b.close(); await p.stop(); sys.exit(1 if fail or e else 0)
 asyncio.run(main())

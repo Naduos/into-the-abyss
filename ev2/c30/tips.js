@@ -116,6 +116,7 @@ function introHtml(o){
 
 /* ---------- Darstellung ---------- */
 const CSS = `
+body:has(#viewer.show, #rcp.on) #tipLayer{visibility:hidden}   /* Tipp-Blasen nicht ueber Stats/Inventar/Glossar */
 #tipLayer{position:absolute;inset:0;z-index:70;pointer-events:none;font-family:Inter,system-ui,sans-serif}
 #tipLayer .tipBub{position:absolute;box-sizing:border-box;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:24px 16px 14px;pointer-events:auto;font-size:15px;line-height:1.35;will-change:transform,opacity}
 #tipLayer .tipBub.in{animation:tipPop .18s ease-out}

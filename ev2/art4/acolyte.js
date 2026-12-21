@@ -259,7 +259,7 @@ H5A.hook('acolyte', ac5Pose); H5HURT.acolyte = ac5Hurt; h5Rest('acolyte', [ac5Re
     const bub = [...Array(3 + T)].map((_, i) => { const x = gx - 26 + rnd(i, 7) * 52; return `<circle cx="${f1(x)}" cy="156" r="0" fill="none" stroke="#9a6aaa" stroke-width=".9"><animate attributeName="r" values="0;2.2;2.2;0" keyTimes="0;.35;.4;.41" dur="${2.4 + rnd(i, 8) * 1.4}s" begin="${1.6 + i * .5}s" repeatCount="indefinite"/></circle>`; }).join('');
     let hem = ''; for(let i = 0; i <= 8; i++) hem += ` L${f1(-30 + i * 7.5)} ${i % 2 ? 4 : 6}`;
     const pile = `<g opacity="0">${SM('opacity', '0;1', .3, .95)}<g transform="translate(${gx + 4} 152)"><g transform="scale(1 .3)">${ST('scale', '1 .3;1.04 1.1;1 1', .5, .95, ' keyTimes="0;.7;1"')}
-      ${P(`M-32 4 Q-34 -6 -24 -10 Q-16 -18 -2 -15 Q10 -20 20 -13 Q32 -10 32 0${hem.split(' L').reverse().join(' L')}Z`.replace('Z', ' Z'), 'url(#a5dR)', 2.2)}
+      ${P(`M-32 4 Q-34 -6 -24 -10 Q-16 -18 -2 -15 Q10 -20 20 -13 Q32 -10 32 0${hem.split(' L').filter(Boolean).reverse().map(q => ' L' + q).join('')}Z`.replace('Z', ' Z'), 'url(#a5dR)', 2.2)}
       ${P('M-8 -14 Q-4 -24 4 -22 Q10 -18 8 -12 Q2 -10 -8 -14Z', '#5a3454', 1.6)}${S('M-30 1 Q-10 -4 10 -2 Q22 -4 30 0', '#e8b84a', 1.2, .9)}${S('M-20 -8 Q-16 -2 -18 3 M14 -10 Q18 -4 16 3', '#1e0f1c', 1.1, .6)}${gl('M-24 -10 Q-16 -15 -6 -15', .3, 1.2)}</g></g></g>`;
     /* Buch: fällt, landet aufgeschlagen, Seiten blättern, das Auge auf der Seite schließt sich */
     /* Ritualdolch fällt aus der Hand und bleibt schräg liegen, die Klinge glimmt kurz nach */
