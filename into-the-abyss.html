@@ -29732,6 +29732,8 @@ set('umbralcloak', {block:8, up:{block:3}, upText:'11 Block'});
 set('markweak', {cost:0});
 set('throatslit', {dmg:9, kx:{bleed:2}, up:{dmg:2, ax:{invisDmg:2}, kx:{bleed:1}}, upText:'11 damage, bonus 8, 3 Bleed'});
 set('corruptstrike', {dmg:7});
+set('fanblades', {hits:4});
+set('shadowclone', {hits:4});
 set('isolation', {cost:2});
 set('openwound', {kx:{bleed:2}, up:{kx:{bleed:1}}, upText:'3 Bleed, Expose upgraded'});
 if(C.serrated) C.serrated.kx = {...(C.serrated.kx || {}), bleed:1};
@@ -29780,6 +29782,14 @@ if(C.regaincontrol) Object.assign(C.regaincontrol, {buff:{...C.regaincontrol.buf
 (() => { const C = CARDS; if(C.harbinger) Object.assign(C.harbinger, {dmg:25, up:{...C.harbinger.up, dmg:6}}); })();
 
 (() => { if(CARDS.bottomless) CARDS.bottomless.buffText = 'Gain 2 Strength.'; })();
+
+
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+try { if(c && c.key === 'evilthoughts' && s && isFoil(c) && corruptionOf() >= 100) s.draw = (s.draw || 0) + 1; } catch(e){}
+return s; }; }
+{ const _cd = cardDesc; cardDesc = function(c){ const r = _cd.apply(this, arguments);
+try { if(c && c.key === 'evilthoughts' && isFoil(c) && typeof r === 'string') return r.replace(/(→|&rarr;)(\s*draw )2\b/, '$1$23'); } catch(e){}
+return r; }; }
 
 
 
@@ -64438,12 +64448,19 @@ window.EVLK = {LK, free, tryRelease, state:() => LK.st};
 
 
 
+
+
+const BUDDY_ART = '<defs><radialGradient id="bdyBg" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#3a6a78"/><stop offset="1" stop-color="#16222e"/></radialGradient><linearGradient id="bdyBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#c07a2e"/></linearGradient><linearGradient id="bdyCu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e08a48"/><stop offset="1" stop-color="#8a4418"/></linearGradient></defs><circle cx="27" cy="27" r="24" fill="url(#bdyBg)"/><g transform="translate(27 1) scale(.84) translate(-27 -2)"><path d="M19 42L18.5 48M35 42L35.5 48" stroke="#1a0e04" stroke-width="4.6" stroke-linecap="round"/><path d="M19 42L18.5 48M35 42L35.5 48" stroke="#9a5a24" stroke-width="2.4" stroke-linecap="round"/><path d="M17.5 31Q11 34 11.5 40" stroke="#1a0e04" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M17.5 31Q11 34 11.5 40" stroke="#c8803a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="41" r="2.6" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.3"/><path d="M36.5 31Q43 29 44.5 20" stroke="#1a0e04" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M36.5 31Q43 29 44.5 20" stroke="#c8803a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M41.3 18.5L41 14.6M43.6 17.6L43.8 13.4M46 18L47 14.4" stroke="#1a0e04" stroke-width="3.2" stroke-linecap="round"/><path d="M41.3 18.5L41 14.6M43.6 17.6L43.8 13.4M46 18L47 14.4" stroke="#e08a48" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="44" cy="19.4" rx="3.6" ry="2.8" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.3"/><path d="M48.6 12.6Q50.6 15.6 49.6 19" stroke="#bfefff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".6"/><path d="M50.8 10.6Q53.4 15.2 52 20.4" stroke="#bfefff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".4"/><rect x="17" y="28" width="20" height="15.5" rx="5" fill="url(#bdyBr)" stroke="#1a0e04" stroke-width="1.6"/><circle cx="27" cy="34.6" r="4.4" fill="#2a1626" stroke="#1a0e04" stroke-width="1.3"/><path d="M27 37.6C23.6 35.4 24.3 32.4 25.9 32.4C26.6 32.4 27 32.9 27 33.5C27 32.9 27.4 32.4 28.1 32.4C29.7 32.4 30.4 35.4 27 37.6Z" fill="#ff6a8a" stroke="#1a0e04" stroke-width=".8" stroke-linejoin="round"/><circle cx="19.8" cy="30.6" r=".9" fill="#7a4418"/><circle cx="34.2" cy="30.6" r=".9" fill="#7a4418"/><rect x="23.6" y="5.6" width="6.8" height="2.6" rx="1.2" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.1"/><path d="M27 8.2V11.5" stroke="#1a0e04" stroke-width="3" stroke-linecap="round"/><path d="M27 8.2V11.5" stroke="#b86a30" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="23" cy="4.3" rx="3.3" ry="2.4" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.2"/><ellipse cx="31" cy="4.3" rx="3.3" ry="2.4" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.2"/><circle cx="23" cy="4.3" r=".9" fill="#4a2410"/><circle cx="31" cy="4.3" r=".9" fill="#4a2410"/><circle cx="13.6" cy="20" r="2.6" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.2"/><circle cx="40.4" cy="20" r="2.6" fill="url(#bdyCu)" stroke="#1a0e04" stroke-width="1.2"/><rect x="14.5" y="10.5" width="25" height="18.5" rx="7" fill="url(#bdyBr)" stroke="#1a0e04" stroke-width="1.6"/><rect x="18" y="13.6" width="18" height="12.2" rx="4.6" fill="#1c1a2c" stroke="#1a0e04" stroke-width="1.1"/><circle cx="22.8" cy="18.8" r="3.4" fill="#5af0d0" opacity=".25"/><circle cx="31.2" cy="18.8" r="3.4" fill="#5af0d0" opacity=".25"/><circle cx="22.8" cy="18.8" r="2.2" fill="#6af5d8"/><circle cx="31.2" cy="18.8" r="2.2" fill="#6af5d8"/><circle cx="22.1" cy="18.1" r=".6" fill="#fff" opacity=".8"/><circle cx="30.5" cy="18.1" r=".6" fill="#fff" opacity=".8"/><path d="M24 22.4Q27 24.6 30 22.4" stroke="#6af5d8" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="19.6" cy="23.2" r="1.2" fill="#ff8ab0" opacity=".45"/><circle cx="34.4" cy="23.2" r="1.2" fill="#ff8ab0" opacity=".45"/><path d="M17 15.5Q17.6 12.6 20.4 12" stroke="#fff" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".35"/></g>';
+CARD_ART.__buddy = BUDDY_ART; SVG.card___buddy = `<svg width="54" height="54" viewBox="0 0 54 54">${BUDDY_ART}</svg>`;
+const buddyArt = () => SVG.card___buddy;
+if(CARDS.__buddy) CARDS.__buddy.art = buddyArt;
+{ const _bd = buddyDef; buddyDef = function(){ const d = _bd.apply(this, arguments); if(d) d.art = buddyArt; return d; }; }
 const DYN_LOST = {name:'Lost Card', rarity:'common', cost:1, type:'skill', custom:true, exhaust:true, dynLost:true, art:() => SVG.laurel};
 let dynLostLogged = null;
 function dynCardBuild(key, b){
 if(!key || !b || CARDS[key]) return !!CARDS[key];
 try {
-if(b.kind === 'buddy'){ CARDS[key] = Object.assign({}, b.def, {art:() => SVG.laurel}); return true; }
+if(b.kind === 'buddy'){ CARDS[key] = Object.assign({}, b.def, {art:buddyArt}); return true; }
 } catch(e){ console.error('dynCardBuild', key, e); }
 return false;
 }
@@ -81051,7 +81068,6 @@ ART_V2['sgfortissimo'] = '<g stroke-linejoin="round"><circle cx="27" cy="27" r="
 
 ART_V2['hex'] = '<circle cx="27" cy="27" r="23" fill="#1c2a12"/><circle cx="27" cy="27" r="19" fill="none" stroke="#0a0614" stroke-width="4"/><circle cx="27" cy="27" r="19" fill="#b4ff6a" fill-opacity=".15" stroke="#b4ff6a" stroke-width="2"/><path d="M27 11.4L36.2 39.6L12.2 22.2L41.8 22.2L17.8 39.6Z" fill="none" stroke="#b4ff6a" stroke-width="1.3" stroke-linejoin="round"/><g transform="translate(27 27) scale(1.1)"><path d="M-10 0Q0-9 10 0Q0 9-10 0Z" fill="#f0e8ff" stroke="#0a0614" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="4.2" fill="#7a2ad8" stroke="#0a0614" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="1.8" fill="#0a0614"/><circle cx="-1.4" cy="-1.4" r=".9" fill="#fff"/></g><circle cx="10" cy="14" r="1.4" fill="#b4ff6a"/><circle cx="44" cy="40" r="1.4" fill="#b4ff6a"/><circle cx="42" cy="12" r="1.4" fill="#b4ff6a"/><path d="M12 20Q14 12 22 9" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>';
 ART_V2['soulspark'] = '<circle cx="27" cy="27" r="23" fill="#14283a"/><circle cx="27" cy="27" r="16" fill="none" stroke="#9af0ff" stroke-width="1.2" opacity=".5"/><path d="M27 12Q29.7 24.3 42 27Q29.7 29.7 27 42Q24.3 29.7 12 27Q24.3 24.3 27 12Z" fill="#9af0ff" stroke="#0a0614" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="27" r="3.3" fill="#fff"/><path d="M42 11Q42.5 13.5 45 14Q42.5 14.5 42 17Q41.5 14.5 39 14Q41.5 13.5 42 11Z" fill="#ffcf4a" stroke="#0a0614" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="42" cy="14" r=".7" fill="#fff"/><path d="M12 39.4Q12.5 41.5 14.6 42Q12.5 42.5 12 44.6Q11.5 42.5 9.4 42Q11.5 41.5 12 39.4Z" fill="#ffcf4a" stroke="#0a0614" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="42" r=".6" fill="#fff"/>';
-ART_V2['__buddy'] = '<circle cx="27" cy="27" r="23" fill="#1a2a3a"/><g transform="translate(27 28) scale(1.6)"><path d="M-7 2Q-8-9 0-9Q8-9 7 2Q6 8 2 10Q4 6 0 6Q-2 10-6 11Q-4 7-7 2Z" fill="#bfefff" stroke="#0a0614" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-2.5" cy="-2" r="1.5" fill="#0a0614"/><circle cx="2.5" cy="-2" r="1.5" fill="#0a0614"/><path d="M-4.5-5Q-4-7-1.5-7.5" stroke="#fff" stroke-width=".7" fill="none" stroke-linecap="round"/></g><path d="M22 31Q27 35 32 31" stroke="#0a0614" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="18.5" cy="30" r="2" fill="#ff9ad8" opacity=".6"/><circle cx="35.5" cy="30" r="2" fill="#ff9ad8" opacity=".6"/><g transform="translate(44 12) scale(.3)"><path d="M0 8C-12 0-10-9-4-9C-1.5-9 0-7 0-5C0-7 1.5-9 4-9C10-9 12 0 0 8Z" fill="#ff6a8a" stroke="#0a0614" stroke-width="5.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-6-5Q-6-7-4-7.2" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>';
 
 
 ART_V2['shot'] = "<circle cx='27' cy='27' r='23' fill='#12301e'/><path d='M4 30H11' stroke='#bfffcf' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/><path d='M6 36H13' stroke='#bfffcf' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/><path d='M4 42H11' stroke='#bfffcf' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/><g transform='translate(29 25) rotate(-18)'><path d='M-16 0H13' stroke='#0a0614' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M-16 0H13' stroke='#c88a4a' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M18 0L10.5-3.8L12.5 0L10.5 3.8Z' fill='#d8e0ec' stroke='#0a0614' stroke-width='1.3'/><path d='M-11 0L-16-4H-19L-15 0L-19 4H-16Z' fill='#e03a3a' stroke='#0a0614' stroke-width='1.2'/></g><path d='M46 9.6L46.7 11.3L48.4 12L46.7 12.7L46 14.4L45.3 12.7L43.6 12L45.3 11.3Z' fill='#ffe07a'/>";
