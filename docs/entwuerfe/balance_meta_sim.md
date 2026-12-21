@@ -39,3 +39,45 @@ Das binäre Maß (Boss geschlagen) ist bei 3 Läufen reines Rauschen. Als Proxy 
 1. Voller Baum liegt klar über dem Ziel (+67 gegen +10 bis 15 pp). Auch 12 Punkte (+33 pp) liegen darüber. Mögliche Hebel: Vitality-Knoten (Bulwark, Toughness, Hardy, VC) und die Klassenknoten abschwächen; Spielbarkeit des Bosses 10 ohne Baum bleibt bei 19 %.
 2. Ob der volle Baum zu stark ist, hängt am Sieg bis Raum 40: diese Läufe fehlen (Deckel 20/40 nachholen).
 3. Schwäche des Messverfahrens: Bot spielt keinen Talentbaum-Einsatz (Reforge, Lagerfeuer, Shop-Knoten) gezielt.
+
+# Nachmessung (21.12., auf Anforderung)
+Skripte: `tools/metasim/meta_jobs2.py`, `meta_an2.py`. Rohdaten: `meta_sim_data/runs_nachmessung.json`, Tabellen `meta_sim_data/auswertung_nachmessung.md`. Diagramm (alle Teile): `bilder/balance/meta_sim.png`.
+
+## A. Regressionscheck: ist die Raum-10-Mauer neu?
+Gleiche 24 Teams/Seeds, Bot v2, Deckel 11, ohne Talente (Dateien aus `git show 5f3e4c3d:into-the-abyss.html` = 0.9.16 und `bcc44563:` = 0.9.15, Stand dev 21.12. zum Vergleich):
+| Build | Boss 10 geschlagen (24 Teams) | Ø Raum |
+|--|--|--|
+| 0.9.15 | 10 (42 %) | 10.42 |
+| 0.9.16 | 8 (33 %) | 10.33 |
+| dev 21.12. | 5 (21 %) | 10.21 |
+- **Die Mauer ist nicht neu:** schon in 0.9.15 sterben 58 % der Teams am Boss von Raum 10 (gleiche Sterbeorte Morrgan, Khepri, Vaelor, Malgrath, Archimedes; Messung 08.12.: 34 von 165 schlagen den Boss, also 21 %). Der Bot spielt in allen Builds ca. 800 bis 900 Schritte bis Raum 10, bedient also Popups, Reforge und Co. ohne Hänger.
+- **Leichter Abwärtstrend 0.9.15 → 0.9.16 → dev (−5 Boss-Siege auf 24 Teams, in keinem Seed besser):** Vorzeichentest p ca. 0.03, mit n=24 nur ein Hinweis. Ursache nicht eingegrenzt (Spielstand dev enthält seit 0.9.16 weitere Änderungen, z. B. Gem-Rückgabe, Golem, Absorb-Grenze). Empfehlung: gleiche 24 Teams nach Bedarf mit Zwischenständen laufen lassen (Bisect), falls das jemand verfolgen will.
+- Keine Anzeichen, dass der Bot Karten nicht spielen kann (keine Hänger, Schritte normal).
+
+## B. Ranking mit Deckel 20 (36 Teams, 24 gepaart: Basis und voller Baum, Seeds 12000+, jede Subklasse in 3 bis 6 Teams)
+- Basis: Ø Raum 13.8, Boss 10 geschlagen 42 % (andere Teams als in Teil 1, daher höher), voller Baum: Ø Raum 18.1, Boss 10 83 %, 79 % erreichen Raum 15+, **0 Siege** (Deckel 20). Gepaart **+4.3 Räume ±1.2**.
+- Partnerbereinigt (Ridge, Schätzung, ±ca. 1 Raum, nur Tendenz):
+  - ohne Baum Top 3: Runebinder +2.3, Drunkmaster +1.6, Celestial +1.2 (Knockout +1.0). Flop 3: Thornwarden −2.2, Dreamweaver −1.6, Acolyte −1.3 (davor Chainweaver −1.0, Gladiator −1.0).
+  - voller Baum Top 3: Drunkmaster +1.3, Stormweaver +1.2, Soulforger +1.1. Flop 3: Gladiator −2.9, Acolyte −1.4, Nightblade −1.1 (Melody/Nightfighter −0.6/−0.8).
+  - Gewinnt am meisten durch den Baum: Thornwarden (Δ Ø Raum +9.4, Basis schwächste Subklasse), Soulforger +7.5, Stormweaver/Elemental/Thief/Dreamweaver +6.7. Gewinnt am wenigsten: Gladiator +0.0, Runebinder −3.3 (Basis schon 20 bei 3 Teams, Deckel), Druid +2.
+  - Der Baum gleicht die Rangfolge teilweise aus (Thornwarden, Soulforger steigen), Gladiator und Acolyte fallen weiter zurück.
+- Volle Tabelle: `meta_sim_data/auswertung_nachmessung.md`.
+
+## C. Klassenknoten je Subklasse (3 Läufe je Zelle, Deckel 11, nur der Held der Subklasse bekommt den Knoten)
+- Ø über alle 24 Subklassen (je 72 Läufe): VC (Vitality) Δ Raum +0.01, Boss 10 +1 pp; MCR (Strength) −0.04, −3 pp; SCR (Support) +0.03, +3 pp. **Kein einzelner Klassenknoten verschiebt in dieser Messung die Raumtiefe messbar.**
+- Beste Zellen (Δ Raum, n=3, Rauschen möglich): Rift SCR +0.67, Dreamweaver MCR +0.67; Summe der drei Knoten: Dreamweaver +1.33, Rift +1.33, Soulforger +0.67. Schlechteste: Drunkmaster alle drei (Summe −1.33, MCR −0.67), Assassin SCR −0.67, Runebinder MCR −0.67, Thornwarden alle −0.33. Negative Werte sind bei 3 Läufen Zufall (Knoten können kaum schaden, Hauptursache sind Seed-Verschiebungen).
+- Messgrenze: Der Deckel 11 und das binäre Maß verdecken kleine Effekte. Für eine echte Rangfolge der Klassenknoten braucht es Deckel 20 und mindestens 10 Läufe je Zelle (ca. 720 Läufe).
+- Schaden je Raum ist für diese Zellen nicht auswertbar (Basis lief mit Deckel 20).
+
+## D. Einzelknoten mit 8 Läufen (alle 4 Helden, Deckel 11, gepaart; ersetzt die Angaben aus Abschnitt 3 oben)
+| Knoten | n | Δ Raum | Δ Boss 10 | Δ Schaden/Raum |
+|--|--|--|--|--|
+| Ambush (MK) | 8 | −0.12 ±0.12 | −12 pp ±12 | +9.2 ±3.1 (schlechter) |
+| Lifebond (JSV) | 8 | 0.00 | 0 | +14.4 ±4.9 (schlechter) |
+| Campfire Tales (SNL) | 8 | 0.00 | 0 | −0.5 ±4.6 (neutral) |
+| Bulwark (VBN2) | 8 | +0.12 ±0.30 | +12 pp ±30 | −8.8 ±7.2 (besser) |
+- Ambush und Lifebond sind **messbar schlechter als nichts**: mehr erlittener Schaden je Raum (+9 bzw. +14, 2 bis 3 Standardfehler). Plausible Ursache: Ambush (+1 Energie in Runde 1) und Lifebond (+3 max HP, +1 Heilung) wirken beim Bot kaum, die Konkurrenz der Läufe (Seed-Verschiebung) bleibt; Wert kleiner als Bulwark. Campfire Tales: neutral, wirkt nicht im Kampf.
+- Bulwark: Der Vorsprung aus 3 Läufen (+1.0 Raum) war Zufall, mit 8 Läufen nur noch +0.12 ±0.30 (Schaden −9 ±7, ca. 1.2 SE). Bester Knoten bleibt daher unbelegt. Rangfolge der Einzelknoten aus Abschnitt 3 nicht belastbar.
+
+## Gesamtfazit
+Der Baum wirkt insgesamt stark (Deckel 20: +4.3 Räume, Boss 10 von 42 auf 83 %), aber einzelne Knoten und einzelne Klassenknoten sind einzeln nicht messbar (Effekte < 0.3 Räume). Die Stärke entsteht aus der Summe vieler kleiner Boni (HP, Block, Startkarten-Upgrades). Hebel zur Abschwächung daher eher beim Gesamtumfang (Punktezahl, Anzahl +HP-Knoten, Start-Upgrades) als bei einem Einzelknoten. Siege (Raum 40) bleiben unmessbar, weil der Bot sie nicht erreicht.

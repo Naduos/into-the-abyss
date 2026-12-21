@@ -16,6 +16,7 @@ c1=[(k,cfg[k]['d'],cfg[k]['dse']) for k in ['mid12','full25','general25','class'
 c1=[({'mid12':'12 Punkte','full25':'25 Punkte (voll)','general25':'nur allgemein','class':'nur Klassenknoten'}[k],v,e) for k,v,e in c1]
 sp=[(r[0],r[3][0],r[3][1] if r[3][1]==r[3][1] else 0) for r in rows if r[3][2]>=3][:24]
 nd=[(f"{n} (n={k})",-st,0) for dm,n,k,ds,bm,st,fl in sorted(nodes,key=lambda x:x[5])]
-html=f'<body style="background:#14101e;color:#eee;margin:16px;display:flex;gap:30px">'+f'<div>{bars("Baum-Effekt: Δ Ø Raum (Deckel 11), gepaart",c1,"")}<br>{bars("Δ Ø Raum je Subklasse, voller Baum (n Teams >= 3)",sp,"",color="#4fc46a")}</div><div>{bars("Einzelknoten: weniger Schaden je Raum, positiv = besser (Proxy, n=2-3)",nd,"",color="#e8b83a")}</div></body>'
+rk=json.load(open('/tmp/ms/rank20.json')); rk=sorted(rk,key=lambda r:-r[4]); rb=[(r[0],r[4],0) for r in rk]; rf=sorted([(r[0],r[5],0) for r in rk],key=lambda x:-x[1])
+html=f'<body style="background:#14101e;color:#eee;margin:16px;display:flex;gap:30px">'+f'<div>{bars("Baum-Effekt: Δ Ø Raum (Deckel 11), gepaart",c1,"")}<br>{bars("Δ Ø Raum je Subklasse, voller Baum (n Teams >= 3)",sp,"",color="#4fc46a")}</div><div>{bars("Einzelknoten: weniger Schaden je Raum, positiv = besser (Proxy, n=2-3)",nd,"",color="#e8b83a")}<br>{bars("Ranking Deckel 20, ohne Baum (Ridge, partnerbereinigt, Ø Raum)",rb,"",color="#b08ae8")}<br>{bars("Ranking Deckel 20, voller Baum (Ridge)",rf,"",color="#3fc9c0")}</div></body>'
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={'width':1250,'height':720}); pg.set_content(html); pg.screenshot(path=sys.argv[1],full_page=True); b.close()
+    b=p.chromium.launch(); pg=b.new_page(viewport={'width':1250,'height':1500}); pg.set_content(html); pg.screenshot(path=sys.argv[1],full_page=True); b.close()
