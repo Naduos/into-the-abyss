@@ -10,7 +10,7 @@ const KWP = ['Primal Card', 'Fading'];
 FOIL_FIELDS.ax.push('venomOthers');
 c3Add({
   c3_primalcall:  {name:'Primal Calling', rarity:'legendary', cost:0, type:'skill', ax:{c3:'primalcall'}, up:{}, upText:'Upgraded Primal Card', c3kw:['Primal Card'],
-    c3txt:(s, x, b, c) => { const u = !!(s && s.upgraded), f = !!(c && isFoil(c));
+    c3txt:(s, x, b, c) => { const u = !!(s && s.upgraded) || !!(c && c.upgraded), f = !!(c && isFoil(c));
       return [`Choose ${u ? 'an <b class="up">upgraded</b>' : 'a'}${f ? ' <b class="up">Foil</b>' : ''} Primal Card and add it to your hand.`]; }},
   c3_spw_frenzy:  {name:'Pack Frenzy', rarity:'legendary', token:true, noPool:true, cost:3, type:'attack', dmg:7, hits:4, weak:1, ax:{c3:'primreq', spReq:'wolf'}, up:{hits:1}, upText:'7 damage 5 times', c3kw:KWP,
     c3txt:() => [REQ('wolf')]},

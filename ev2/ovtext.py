@@ -40,7 +40,7 @@ PAIRS = [
     ("""buffTextUp:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Your Attacks gain Lifesteal <b class="up">15%</b>.'""",
      """buffTextUp:'Once per turn, when you fall below 25% HP: remove all Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Attacks gain Lifesteal <b class="up">15%</b>.'"""),
     ("""protect an ally. You take half the damage it takes, and enemies that hit it take your Thorns.");""",
-     """protect an ally. Take half its damage; enemies hitting it take your Thorns.");"""),
+     """protect an ally. Take half of the ally's damage; enemies hitting the ally take your Thorns.");"""),
     ("""buffText:'Taunts last 1 turn longer. You gain 50% more Block. Whenever an ally takes damage, gain 5 Thorns. Whenever you are hit, heal 5 HP.'""",
      """buffText:'Taunts last 1 turn longer. Gain 50% more Block. Whenever an ally takes damage, gain 5 Thorns. When hit, heal 5 HP.'"""),
     ("""You gain <b class="up">75%</b> more Block. Whenever an ally takes damage, gain <b class="up">8</b> Thorns. Whenever you are hit, heal <b class="up">8</b> HP.'""",

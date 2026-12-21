@@ -47,6 +47,7 @@ _files += ['wolfcards.js']   # 07.12.: Druid Wolf-Angriffe (Snapping Jaws, Wild 
 _files += ['spiritcards.js']   # 07.12.: Druid Spirit-Karten (Bear/Deer/Raven/Spider, 15 Karten) + Crippling Bite (Thorn Whip), Front-Hero-Ziel, White Hart
 _files += ['primal_art.js', 'primal.js']   # 06.12.: Primal Calling + 5 Primal Cards (Druid), Auswahl-Dialog, Fading
 _files += ['spiritfade.js']   # 07.12.: Spirit-Karten zeigen Fading (verschwinden am Zugende, wie bisher)
+_files += ['kwspace.js']   # 21.12.: Hover-Keyword nach Zeilenende (VulnerableSingle enemy), Fading-Tooltip auf Spirit-Karten
 _files += ['roles.js']   # 07.12.: Rollen-Tags Rift/Druide
 _files += ['sb_lock.js']   # 07.12.: Soulbinder-Klasse ausgegraut (Rework in progress), Heldenwahl + Glossar
 _files += ['recap.js']   # 07.12.: Run-Recap-Bildschirm (Sieg/Niederlage), Tracking S.rs.rm; alter Statschirm ueber Full stats
@@ -322,7 +323,7 @@ for k, lbl, dk in [('poison','Poison','d.poison||0'),('burn','Burn','d.burn||0')
 R("""  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable.`);""", """  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);""")
-R("""  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed.`);""", """  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
+# Bleed: einmal pro Ziel und Karte (Engine K.bled), Text bleibt ohne 'per hit'
 # 2b) 08.12.: Night Hag (dreamFirst): erst Dream aufs Ziel (ggf. normaler Nightmare), dann Reality Distortion mit dem dann aktuellen Dream, dann der Treffer
 R("""dreamDouble:!!d.dreamDouble,""", """dreamDouble:!!d.dreamDouble, dreamFirst:!!d.dreamFirst,""")
 R("""bleed:true, dream:2, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream'},""", """bleed:true, dreamFirst:true, dream:2, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream'},""")
