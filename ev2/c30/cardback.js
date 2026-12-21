@@ -406,6 +406,7 @@ const CARD_BACKS = {
         <path d="M27 44H73Q77 44 77 48V114Q77 118 73 118H27Z" fill="url(#${u}pg)" stroke="#0b0612" stroke-width="1.8"/>
         <path d="M74 47V115M75.6 48V114" stroke="#9a8c6c" stroke-width=".6"/>
         <path d="M23 41H69Q73 41 73 45V111Q73 115 69 115H23Z" fill="url(#${u}cv)" stroke="#0b0612" stroke-width="2.2"/>
+        <path class="cbt-leak" d="M74.6 46.6V115.4M76.4 48V114" stroke="#d8a8ff" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M23 41H30V115H23Z" fill="#2e0e1c" stroke="#0b0612" stroke-width="1.6"/><path d="M23 52H30M23 104H30" stroke="#c8963a" stroke-width="1.6"/>
         <rect x="35" y="50" width="32" height="56" rx="1.4" fill="none" stroke="#0b0612" stroke-width="2.4"/><rect x="35" y="50" width="32" height="56" rx="1.4" fill="none" stroke="#c8963a" stroke-width="1"/>
         ${[[35, 50], [67, 50], [35, 106], [67, 106]].map(([x, y]) => `<path d="M${x} ${y - 3.4}L${x + 3.4} ${y}L${x} ${y + 3.4}L${x - 3.4} ${y}Z" fill="url(#${u}br)" stroke="#0b0612" stroke-width="1"/>`).join('')}
@@ -414,15 +415,14 @@ const CARD_BACKS = {
         <path d="M88 54L12 100" stroke="#0b0612" stroke-width="5.4" stroke-linecap="round"/><path d="M88 54L12 100" stroke="url(#${u}ch)" stroke-width="3" stroke-dasharray="4.2 1.4"/>
         <path d="M43 72H59V88Q59 90 57 90H45Q43 90 43 88Z" fill="url(#${u}br)" stroke="#0b0612" stroke-width="1.8"/>
         <path d="M45.4 72V67.4A5.6 5.6 0 0 1 56.6 67.4V72" fill="none" stroke="#0b0612" stroke-width="3.4"/><path d="M45.4 72V67.4A5.6 5.6 0 0 1 56.6 67.4V72" fill="none" stroke="#c8d0dc" stroke-width="1.6"/>
+        <circle class="cb-pulse" style="animation-duration:3s" cx="51" cy="80" r="9" fill="url(#${u}gw)"/>
         <path d="M51 75.6L54.2 80L51 84.4L47.8 80Z" fill="#9a4aff" stroke="#0b0612" stroke-width="1"/><path class="cb-glim" d="M51 75.6L54.2 80L51 84.4L47.8 80Z" fill="#f0d8ff"/>
         <path d="M45 74Q45 82 45.6 88" stroke="#fff" stroke-width=".8" opacity=".3" fill="none"/>
-        ${vine('M10 22C22 30 18 42 30 38C38 35 36 26 44 24', [[17, 27, -1.2], [24, 39, 1.6], [36, 33, -1], [41, 25, -2]])}
-        ${vine('M90 132C78 124 82 112 70 116C62 119 64 128 56 130', [[83, 127, 1.9], [76, 115, -1.5], [64, 121, 2.1], [59, 129, 1.1]])}
+        ${['M38 40l2 -3l2 3M39 38.6h2', 'M56 38l0 -4l3 2l-3 2', 'M48 36a2 2 0 1 1 3 1.6l-1 1.4', 'M64 40l1.6 -3.4M63 38h3.4'].map((d, i) => `<path class="cbt-glyph" style="animation-delay:-${(i * 1.15).toFixed(2)}s" d="${d}" fill="none" stroke="#e8c8ff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+        <g class="cbt-vine">${vine('M10 22C22 30 18 42 30 38C38 35 36 26 44 24', [[17, 27, -1.2], [24, 39, 1.6], [36, 33, -1], [41, 25, -2]])}<circle cx="44" cy="24" r="3" fill="#b81a36" stroke="#0b0612" stroke-width="1"/><circle class="cb-glim" style="animation-duration:5s" cx="44" cy="24" r="2.4" fill="#ff5a6a"/><path d="M42.6 23.4Q44 22 45.4 23.6" stroke="#ff8a9a" stroke-width=".7" fill="none"/></g>
+        <g class="cbt-vine2">${vine('M90 132C78 124 82 112 70 116C62 119 64 128 56 130', [[83, 127, 1.9], [76, 115, -1.5], [64, 121, 2.1], [59, 129, 1.1]])}<circle cx="56" cy="130" r="3" fill="#b81a36" stroke="#0b0612" stroke-width="1"/><circle class="cb-glim" style="animation-duration:5s" cx="56" cy="130" r="2.4" fill="#ff5a6a"/><path d="M54.6 129.4Q56 128 57.4 129.6" stroke="#ff8a9a" stroke-width=".7" fill="none"/></g>
         ${vine('M10 130C18 122 26 126 32 118', [[16, 125, -1.6], [26, 123, 1.6]])}
         ${vine('M90 24C82 30 76 26 68 32', [[84, 27, 1.6], [74, 28, -1.6]])}
-        <g class="cb-glim" style="animation-duration:5s"><circle cx="44" cy="24" r="3" fill="#d8304a" stroke="#0b0612" stroke-width="1"/><circle cx="56" cy="130" r="3" fill="#d8304a" stroke="#0b0612" stroke-width="1"/></g>
-        <circle cx="44" cy="24" r="3" fill="#b81a36" stroke="#0b0612" stroke-width="1"/><path d="M42.6 23.4Q44 22 45.4 23.6" stroke="#ff8a9a" stroke-width=".7" fill="none"/>
-        <circle cx="56" cy="130" r="3" fill="#b81a36" stroke="#0b0612" stroke-width="1"/><path d="M54.6 129.4Q56 128 57.4 129.6" stroke="#ff8a9a" stroke-width=".7" fill="none"/>
         <path d="M26 46Q25 74 26 104" stroke="#fff" stroke-width=".9" opacity=".14" fill="none"/>
       </g>${cbCorners('#d8b878')}${cbGloss()}`; }},
   wisp:{name:"Will-o'-Wisp", lvl:47, glow:'#7affd8', edge:'#06201c',
@@ -461,12 +461,17 @@ const CARD_BACKS = {
     svg:u => { const st = (cx, cy, r, ri) => { const p = []; for(let i = 0; i < 8; i++){ const a = (-90 + i * 45) * Math.PI / 180, rr = i % 2 ? ri : r; p.push(`${(cx + Math.cos(a) * rr).toFixed(2)} ${(cy + Math.sin(a) * rr).toFixed(2)}`); } return 'M' + p.join('L') + 'Z'; };
       const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7); let sky = '';
       for(let i = 0; i < 26; i++){ const a = R() * Math.PI * 2, r = 3 + R() * 22; sky += `<circle cx="${(50 + Math.cos(a) * r).toFixed(1)}" cy="${(88 + Math.sin(a) * r).toFixed(1)}" r="${(.3 + R() * .8).toFixed(2)}" fill="#e8dcff" opacity="${(.4 + R() * .6).toFixed(2)}"/>`; }
+      /* Nebelarme: drei Spiralarme um die Portalmitte (50|88), drehen langsam */
+      const arms = ['#b06aff', '#ff8ad8', '#6ac8ff'].map((c, k) => { let d = ''; for(let j = 0; j <= 14; j++){ const t = j / 14, a = k * 2.094 + t * 3.4, r = 3 + t * 26; d += (j ? 'L' : 'M') + (50 + Math.cos(a) * r).toFixed(1) + ' ' + (88 + Math.sin(a) * r).toFixed(1); }
+        return `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".16"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" opacity=".38"/>`; }).join('');
       return `<defs>${cbBase(u, '#1e1856', '#04020c')}
       <linearGradient id="${u}pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ae4"/><stop offset=".33" stop-color="#ffd88a"/><stop offset=".66" stop-color="#9affc8"/><stop offset="1" stop-color="#8ad0ff"/></linearGradient>
       <linearGradient id="${u}pr2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ae4"/><stop offset=".33" stop-color="#8ad0ff"/><stop offset=".66" stop-color="#c89aff"/><stop offset="1" stop-color="#9affc8"/></linearGradient>
       <radialGradient id="${u}vd" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#4a28a0"/><stop offset=".6" stop-color="#140a3a"/><stop offset="1" stop-color="#03010a"/></radialGradient>
       <linearGradient id="${u}stn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4070"/><stop offset=".5" stop-color="#2e2650"/><stop offset="1" stop-color="#1a1434"/></linearGradient>
       <linearGradient id="${u}au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#a87a20"/></linearGradient>
+      <radialGradient id="${u}cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4e8ff" stop-opacity=".9"/><stop offset=".25" stop-color="#c89aff" stop-opacity=".55"/><stop offset=".6" stop-color="#7a4ad8" stop-opacity=".18"/><stop offset="1" stop-color="#4a28a0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${u}dp" cx=".5" cy=".5" r=".5"><stop offset=".35" stop-color="#03010a" stop-opacity="0"/><stop offset="1" stop-color="#03010a" stop-opacity=".75"/></radialGradient>
       <clipPath id="${u}pc"><path d="M30 128V66A20 20 0 0 1 70 66V128Z"/></clipPath>
       ${cbFrame(u, '#8a6a20', '#ffe08a')}
       <g clip-path="url(#${u}in)">
@@ -475,20 +480,26 @@ const CARD_BACKS = {
         ${[[24, 76], [24, 92], [24, 108], [76, 76], [76, 92], [76, 108]].map(([x, y]) => `<path d="M${x} ${y}H${x < 50 ? x + 6 : x - 6}" stroke="#0b0612" stroke-width="1"/>`).join('')}
         <path d="M30 128V66A20 20 0 0 1 70 66V128Z" fill="url(#${u}vd)"/>
         <g clip-path="url(#${u}pc)"><g class="cb-spin-slow" style="transform-box:view-box;transform-origin:50px 88px">${sky}</g>
-          <circle class="cb-pulse" cx="50" cy="88" r="20" fill="#a070ff" opacity=".25"/>
+          <g class="cbg-neb">${arms}</g>
+          <circle cx="50" cy="88" r="34" fill="url(#${u}dp)"/>
+          ${[0, 1, 2, 3].map(i => `<circle class="cbg-tun" style="animation-delay:-${(i * 1.6).toFixed(1)}s" cx="50" cy="88" r="26" fill="none" stroke="${i % 2 ? '#8ad0ff' : '#d8b8ff'}" stroke-width="1.1"/>`).join('')}
+          <circle class="cb-pulse" style="animation-duration:3.2s" cx="50" cy="88" r="17" fill="url(#${u}cg)"/>
+          ${Array.from({length:8}, (_, i) => `<g transform="rotate(${i * 45 + (i % 2) * 17} 50 88)"><circle class="cbg-in" style="animation-delay:-${(i * .55).toFixed(2)}s;animation-duration:${(3.6 + (i % 3) * .5).toFixed(1)}s" cx="50" cy="88" r="${i % 3 ? .7 : 1}" fill="${['#fff', '#e8d0ff', '#c8f0ff'][i % 3]}"/></g>`).join('')}
           <g class="cb-spin-s" style="transform-box:view-box;transform-origin:50px 88px"><ellipse cx="50" cy="88" rx="17" ry="5" fill="none" stroke="#c8a8ff" stroke-width=".7" opacity=".5" transform="rotate(-20 50 88)"/></g></g>
         <path d="M30 128V66A20 20 0 0 1 70 66V128" fill="none" stroke="#0b0612" stroke-width="2.2"/>
         <path d="M27 128V64.6A23 23 0 0 1 73 64.6V128" fill="none" stroke="url(#${u}pr)" stroke-width="2"/>
         <path class="cb-hue2" d="M27 128V64.6A23 23 0 0 1 73 64.6V128" fill="none" stroke="url(#${u}pr2)" stroke-width="2"/>
-        <g class="cb-core" style="transform-box:view-box;transform-origin:50px 88px"><path d="${st(50, 88, 11, 3.2)}" fill="#f4ecff" stroke="#0b0612" stroke-width="1.3" stroke-linejoin="round"/><circle cx="50" cy="88" r="2.2" fill="#c89aff"/></g>
+        <g class="cbg-rays"><path d="${st(50, 88, 15, 1.2)}" fill="#e8d8ff" opacity=".3"/></g>
+        <g class="cbg-core"><path d="${st(50, 88, 11, 3.2)}" fill="#f4ecff" stroke="#0b0612" stroke-width="1.3" stroke-linejoin="round"/><circle cx="50" cy="88" r="2.2" fill="#c89aff"/></g>
         <path d="M20 128H80V136H20Z" fill="url(#${u}au)" stroke="#0b0612" stroke-width="1.8"/><path d="M14 136H86V145H14Z" fill="#8a6a20" stroke="#0b0612" stroke-width="1.8"/>
         <path d="M22 130H78" stroke="#fff4c8" stroke-width=".8" opacity=".5"/>
         <path d="M44 34L50 23L56 34L50 40Z" fill="url(#${u}au)" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/><circle class="cb-rune" cx="50" cy="32" r="2" fill="#c89aff" stroke="#0b0612" stroke-width=".8"/>
         <path d="M18 70H24V128H18ZM76 70H82V128H76Z" fill="#3a3060" stroke="#0b0612" stroke-width="1.4"/>
+        ${[[21, 84, 0], [21, 100, .9], [21, 116, 1.8], [79, 84, 1.35], [79, 100, 2.25], [79, 116, .45]].map(([x, y, d]) => `<path d="M${x} ${y - 2.6}L${x + 1.6} ${y}L${x} ${y + 2.6}L${x - 1.6} ${y}Z" fill="#1a1434"/><path class="cb-rune" style="animation-delay:-${d}s;animation-duration:2.7s" d="M${x} ${y - 2.6}L${x + 1.6} ${y}L${x} ${y + 2.6}L${x - 1.6} ${y}Z" fill="#c89aff"/>`).join('')}
         <path d="M17 66H25V71H17ZM75 66H83V71H75Z" fill="url(#${u}au)" stroke="#0b0612" stroke-width="1.2"/>
         <path d="M33 70A17 17 0 0 1 44 52" stroke="#fff" stroke-width="1" opacity=".18" fill="none"/>
       </g>${cbCorners('#ffe08a')}${cbGloss()}
-      <rect class="cb-frshim" x="7" y="7" width="86" height="139" rx="4.5" fill="none" stroke="#fff4d8" stroke-width="1.1" stroke-dasharray="20 431" stroke-linecap="round"/>`; }},
+      ${[[10, 10, 0], [90, 10, 1.1], [90, 143, 2.2], [10, 143, 3.3]].map(([x, y, d]) => `<path class="cbg-glint" style="animation-delay:-${d}s" d="M${x} ${y - 6}L${x + .9} ${y - .9}L${x + 6} ${y}L${x + .9} ${y + .9}L${x} ${y + 6}L${x - .9} ${y + .9}L${x - 6} ${y}L${x - .9} ${y - .9}Z" fill="#fff8e0"/>`).join('')}`; }},
 };
 
 let cardBackId = (() => { try { const v = localStorage.getItem('abyssCardBack'); return v && CARD_BACKS[v] ? v : 'abyss'; } catch(e){ return 'abyss'; } })();
@@ -544,6 +555,25 @@ function cardBackEl(size, opt = {}){
 .cback .cbz-swing{transform-box:view-box;transform-origin:50px 8px;animation:cbzSwing 5.4s ease-in-out infinite alternate}
 .cback .cbz-wing{transform-origin:100% 50%;animation:cbzWing 2.6s ease-in-out infinite}
 .cback .cbz-float{animation:cbzFloat 5.6s ease-in-out infinite}
+/* 22.12.: Voidborn Gate (Lv 60) mit Tiefe, Thornbound Tome lebendiger; nur transform/opacity, nahtlose Schleifen */
+.cback.cb-gate{container-type:inline-size}
+.cback .cbg-neb{transform-box:view-box;transform-origin:50px 88px;animation:cbSpin 38s linear infinite}
+.cback .cbg-tun{opacity:0;animation:cbgTun 6.4s linear infinite}
+.cback .cbg-in{opacity:0;animation:cbgIn 4s cubic-bezier(.45,0,.85,.55) infinite}
+.cback .cbg-rays{transform-box:view-box;transform-origin:50px 88px;animation:cbSpinR 24s linear infinite}
+.cback .cbg-core{transform-box:view-box;transform-origin:50px 88px;animation:cbgCore 3.2s ease-in-out infinite}
+.cback .cbg-glint{opacity:0;animation:cbgGlint 4.4s ease-in-out infinite}
+.cback .cbt-leak{animation:cbPulse 3s ease-in-out infinite}
+.cback .cbt-glyph{opacity:0;animation:cbtGlyph 4.6s ease-out infinite}
+.cback .cbt-vine{transform-origin:0 0;animation:cbtVine 6.5s ease-in-out infinite alternate}
+.cback .cbt-vine2{transform-origin:100% 100%;animation:cbtVine 7.5s ease-in-out infinite alternate-reverse}
+@container (max-width:44px){.cback .cbg-in,.cback .cbt-glyph{display:none}.cback .cbg-neb{animation:none}}
+@keyframes cbgTun{0%{transform:scale(1);opacity:0}15%{opacity:.55}75%{opacity:.4}100%{transform:scale(.12);opacity:0}}
+@keyframes cbgIn{0%{transform:translateY(-27px) scale(1);opacity:0}18%{opacity:1}80%{opacity:.85}100%{transform:translateY(0) scale(.25);opacity:0}}
+@keyframes cbgCore{0%,100%{transform:scale(.94)}50%{transform:scale(1.07)}}
+@keyframes cbgGlint{0%,60%,100%{opacity:0;transform:scale(0)}72%{opacity:.95;transform:scale(1)}84%{opacity:0;transform:scale(.25)}}
+@keyframes cbtGlyph{0%{transform:translateY(0);opacity:0}20%{opacity:.85}100%{transform:translateY(-15px);opacity:0}}
+@keyframes cbtVine{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 @keyframes cbzBub{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}85%{opacity:.7}100%{transform:translate(3px,-70px);opacity:0}}
 @keyframes cbzSwing{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
 @keyframes cbzWing{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.8)}60%{transform:scaleX(.86)}}

@@ -1,0 +1,1 @@
+window.ROW = (ids, big=150, small=46) => '<div style="display:flex;gap:16px;padding:12px;align-items:flex-end">' + ids.map(id => '<div style="display:flex;gap:6px;align-items:flex-end">' + cardBackEl(big,{id}).outerHTML + cardBackEl(small,{id}).outerHTML + '</div>').join('') + '</div>';
