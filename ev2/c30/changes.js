@@ -85,3 +85,11 @@ function c30BlockReason(h, s){
 (() => { const C = CARDS; if(C.harbinger) Object.assign(C.harbinger, {dmg:25, up:{...C.harbinger.up, dmg:6}}); })();
 /* 01.12.: Bottomless Gourd: „Gain 2 Strength.“ (Foil ersetzt die Zahl automatisch) */
 (() => { if(CARDS.bottomless) CARDS.bottomless.buffText = 'Gain 2 Strength.'; })();
+
+/* 21.12. (Nutzer): Evil Thoughts Foil/Foil+: bei 100 Corruption 3 statt 2 Karten ziehen (Foil unterscheidet sich auch in der Stufe) */
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+    try { if(c && c.key === 'evilthoughts' && s && isFoil(c) && corruptionOf() >= 100) s.draw = (s.draw || 0) + 1; } catch(e){}
+    return s; }; }
+{ const _cd = cardDesc; cardDesc = function(c){ const r = _cd.apply(this, arguments);
+    try { if(c && c.key === 'evilthoughts' && isFoil(c) && typeof r === 'string') return r.replace(/(→|&rarr;)(\s*draw )2\b/, '$1$23'); } catch(e){}
+    return r; }; }
