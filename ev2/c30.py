@@ -1218,7 +1218,7 @@ R("""gain ${m2v(x.lnHits, b('lnHits'))} hits.`]}""", """gain ${m2v(x.lnHits, b('
 R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c30pl(tgt.m2scT)}`""")
 R("if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;", "if(typeof hdbTurnSkip === 'function' && hdbTurnSkip(h)) continue;\nif(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;")   # 10.12. Paket 6: eingefrorener Held setzt den Zug aus
 exec(open('/home/claude/ev2/aimfx.py').read())   # 06.12.: cardHitGroup/tauntPeek gemeinsam fuer playCard + aimfx.js
-exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung
+exec(open('/home/claude/ev2/music3.py').read())   # 21.12.: Musik-Engine v3 (ersetzt die alte Oszillator-Musik von 06.12.)
 # 09.12.: Starlight Constellation +50 % (8 -> 12 pro empowered Tick)
 R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + (x.constelV || 12);")
 R("v += (t.status.constel || 8);", "v += (t.status.constel || 12);")

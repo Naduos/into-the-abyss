@@ -55,4 +55,3 @@ rep("[84, 91, 96].forEach((m, k) => { const tt = t + 0.08 + k * 0.07", "[72, 79,
 rep("osc(c, 'sine', hz(86 + i * 2 + (i % 2) * 3)", "osc(c, 'sine', hz(74 + i * 2 + (i % 2) * 3)")
 rep("[79, 83, 86, 91].forEach((m, k) => { const tt = t + 0.25 + k * 0.06", "[67, 71, 74, 79].forEach((m, k) => { const tt = t + 0.25 + k * 0.06")
 rep("[84, 88, 91, 96].forEach((m, k) => { const tt = t + 0.5 + k * 0.08", "[72, 76, 79, 84].forEach((m, k) => { const tt = t + 0.5 + k * 0.08")
-rep("osc(c, 'square', 3900, t, t + 0.7)", "osc(c, 'triangle', 3900, t, t + 0.7)")

@@ -237,20 +237,41 @@ M3.buildInst = name => {
     const s = genItem(def, root, l, q); b.items[sampleKey(root, l, q)] = s; b.bytes += s.ch.length * s.ch[0].length * 4; }
   b.done = true; return b;
 };
-/* Asynchron (Browser): verteilt die Arbeit, damit die Oberfläche flüssig bleibt; onProgress(0..1) */
+/* Asynchron (Browser): verteilt die Arbeit, damit die Oberfläche flüssig bleibt; onProgress(0..1).
+   Mit M3.remote (Web-Worker-Pool, siehe ev2/c30/music3.js) rechnet ein Hintergrund-Thread; sonst in M3.sliceMs-Häppchen im Hauptthread.
+   Fertige Samples werden gleich zu AudioBuffern gemacht (Rohdaten frei, kein Hänger beim ersten Anspielen). */
+M3.sliceMs = 6; M3.remote = null;
+const PEND = {};
+function warm(s){ if(typeof AudioBuffer === 'function') abuf(null, s); }
+function itemBytes(s){ return s.ch ? s.ch.length * s.ch[0].length * 4 : 0; }
 M3.prepare = async (names, onProgress) => {
   names = [...new Set(names)].filter(n => !(BANK[n] && BANK[n].done));
   const jobs = []; names.forEach(n => { const def = M3.INST[n]; if(!def) { console.warn('M3: Instrument fehlt', n); return; }
     BANK[n] = BANK[n] || {items: {}, bytes: 0, done: false};
-    for(const root of def.roots) for(let l = 0; l < def.layers.length; l++) for(let q = 0; q < def.rr; q++) jobs.push([n, root, l, q]); });
-  let i = 0, t0 = Date.now();
-  for(const [n, root, l, q] of jobs){
-    const k = sampleKey(root, l, q), b = BANK[n];
-    if(!b.items[k]){ const s = genItem(M3.INST[n], root, l, q); b.items[k] = s; b.bytes += s.ch.length * s.ch[0].length * 4; }
-    i++; if(Date.now() - t0 > 12){ if(onProgress) onProgress(i / jobs.length); await new Promise(res => setTimeout(res, 0)); t0 = Date.now(); }
+    for(const root of def.roots) for(let l = 0; l < def.layers.length; l++) for(let q = 0; q < def.rr; q++) if(!BANK[n].items[sampleKey(root, l, q)]) jobs.push([n, root, l, q, BANK[n]]); });
+  let i = 0;
+  const put = (n, b, k, s) => { if(BANK[n] !== b || b.items[k]) return; s.bytes = itemBytes(s); warm(s); b.items[k] = s; b.bytes += s.bytes; };
+  if(M3.remote){
+    let failed = false; const R = M3.remote;
+    const one = async () => { while(i < jobs.length && !failed){ const [n, root, l, q, b] = jobs[i++], k = sampleKey(root, l, q), pk = n + '|' + k;
+      if(BANK[n] !== b || b.items[k]) continue;
+      try { const s = await (PEND[pk] || (PEND[pk] = R(n, root, l, q).finally(() => { delete PEND[pk]; }))); put(n, b, k, s); }
+      catch(e){ console.warn('M3: Worker-Fehler', e); failed = true; return; }
+      if(onProgress) onProgress(i / jobs.length); } };
+    await Promise.all([one(), one()]);
+    if(failed){ if(M3.remote === R) M3.remote = null; return M3.prepare(names, onProgress); }
+  } else {
+    let t0 = Date.now();
+    for(const [n, root, l, q, b] of jobs){
+      const k = sampleKey(root, l, q);
+      if(BANK[n] === b && !b.items[k]) put(n, b, k, genItem(M3.INST[n], root, l, q));
+      i++; if(Date.now() - t0 > M3.sliceMs){ if(onProgress) onProgress(i / jobs.length); await new Promise(res => setTimeout(res, 0)); t0 = Date.now(); }
+    }
   }
-  names.forEach(n => { if(BANK[n]) BANK[n].done = true; }); if(onProgress) onProgress(1);
+  names.forEach(n => { const b = BANK[n], def = M3.INST[n]; if(b && def && Object.keys(b.items).length >= def.roots.length * def.layers.length * def.rr) b.done = true; }); if(onProgress) onProgress(1);
 };
+/* Ein Sample in einem Hintergrund-Thread berechnen (Web Worker ruft das auf) */
+M3.genItem = (name, root, l, q) => genItem(M3.INST[name], root, l, q);
 M3.unload = names => names.forEach(n => delete BANK[n]);   // Instrumente eines anderen Bioms freigeben
 M3.bankBytes = () => Object.values(BANK).reduce((a, b) => a + b.bytes, 0);
 M3.bankInfo = () => Object.fromEntries(Object.entries(BANK).map(([k, b]) => [k, b.bytes]));
@@ -692,7 +713,7 @@ class Director {
     this.eng.pump(c, now + 3);
     let h = this.eng.nextBar(c, now + 0.25 + (cont ? 0.1 : F * 0.5));
     let tb = h ? h[0] : c.t;
-    if(!cont && tb - now > 2.6){ const sec = c.C.form[h ? h[1] : c.fi]; const bt = 60 / sec.bpm; const prevBar = c.hist.filter(x => x[0] <= now).pop() || h; tb = prevBar[0] + Math.ceil((now + 0.25 + F * 0.5 - prevBar[0]) / bt) * bt; h = null; }
+    if(!cont && tb - now > 2.6){ const sec = c.C.form[h ? h[1] : c.fi]; const bt = 60 / sec.bpm; const prevBar = c.hist.filter(x => x[0] <= now).pop() || h || c.hist[0]; if(prevBar){ tb = prevBar[0] + Math.ceil((now + 0.25 + F * 0.5 - prevBar[0]) / bt) * bt; h = null; } }
     let o = {};
     if(cont && h){ o = {fi: h[1], bar: h[2]}; }
     else if(opt.skip) o = {fi: compile(s).loop};

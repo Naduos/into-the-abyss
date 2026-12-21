@@ -3,7 +3,6 @@
 
   python3 tools/music3/render.py song NAME [--secs S] [--tail S] [--out DATEI.mp3]   neues Lied (volle Länge + Loop-Übergang)
   python3 tools/music3/render.py all                                                   alle neuen Lieder -> bilder/musik/neu_*.mp3
-  python3 tools/music3/render.py old NAME [--secs 60] [--game /tmp/m3/g.html]          altes Lied aus der gebauten HTML -> alt_*.mp3
   python3 tools/music3/render.py stems NAME                                            Lautheit je Spur (Mischung prüfen)
   python3 tools/music3/render.py cpu NAME                                              CPU (Offline-Faktor, Echtzeit-Planung), Speicher
   python3 tools/music3/render.py switch A B T                                          Überblendung A -> B bei Sekunde T (Hörprobe)
@@ -60,24 +59,8 @@ def render_new(pg, name, secs=None, tail=20, out=None, from_sec=0):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('args', nargs='*')
     ap.add_argument('--secs', type=float); ap.add_argument('--tail', type=float, default=20); ap.add_argument('--out')
-    ap.add_argument('--game', default='/tmp/m3/g.html')
     a = ap.parse_args()
     with sync_playwright() as p:
-        if a.cmd == 'old':
-            b = browser(p); pg = b.new_page(); errs = []
-            pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-            pg.route('**/unpkg.com/**', lambda r: r.abort())
-            pg.goto('file://' + a.game); pg.wait_for_timeout(1500)
-            for name in a.args:
-                secs = a.secs or 60
-                res = pg.evaluate("""async ([n, s]) => { const b = await AUDIO.renderSong(n, s); return {pcm: (function(buf){
-                    const n = buf.length, L = buf.getChannelData(0), R = buf.getChannelData(1), a = new Int16Array(n * 2);
-                    for(let i = 0; i < n; i++){ a[2*i] = Math.max(-32768, Math.min(32767, Math.round(L[i] * 32767))); a[2*i+1] = Math.max(-32768, Math.min(32767, Math.round(R[i] * 32767))); }
-                    const u = new Uint8Array(a.buffer); let s = ''; for(let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); })(b)}; }""", [name, secs])
-                out = os.path.join(OUT, f'alt_{name}.mp3'); write_audio(res['pcm'], out)
-                print(json.dumps({'old': name, 'file': out}))
-            if errs: print('ERR', errs)
-            return
         b, pg, errs = open_preview(p)
         if a.cmd == 'song':
             for n in a.args: print(json.dumps(render_new(pg, n, a.secs, a.tail, a.out)))

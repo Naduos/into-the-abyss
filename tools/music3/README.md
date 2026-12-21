@@ -1,8 +1,8 @@
-# Musik-Engine v3 (Entwurf, 21.12.) – noch NICHT im Spiel
+# Musik-Engine v3 (21.12.) – im Spiel (ersetzt die alte Oszillator-Musik)
 
 Ziel: deutlich hochwertigere Musik als die alte Oszillator-Musik (`ev2/music2.py`, `ev2/c30/music2_songs.js`,
 `music_citadel.js`), weiterhin ohne Audiodateien, alles prozedural in WebAudio (läuft in Chromium/WebView2).
-Eingebaut wird erst nach Freigabe durch den Nutzer.
+Eingebaut am 21.12. nach Freigabe der Hörproben (Anbindung: siehe Abschnitt „Anbindung im Spiel“).
 
 ## Dateien
 
@@ -139,25 +139,22 @@ Neue Instrumente: `M3.defInst(name, {type, roots, sr, layers, rr, poly, gain, at
 Pegel so wählen, dass `mf` mittig im Umfang etwa so laut ist wie `strings`; `poly` begrenzt gleichzeitige
 Ausklänge je Spur (CPU). Speicher: `sr` so niedrig wie klanglich möglich (22050 für dunkle Klänge, 16000 Drone).
 
-## Einbau ins Spiel (Plan, erst nach Freigabe)
+## Anbindung im Spiel (Stand 21.12.)
 
-1. **Laden**: `engine.js`, `instruments.js`, `songs/*.js` als Modul in `ev2/c30/` (z. B. `music3.js`, eingehängt über
-   `c30.py` hinter `music2`). Kein Build-Schritt nötig außer Zusammenfügen.
-2. **Regie**: `const D3 = new M3.Director(AUDIO.state.ctx, AUDIO.state.g.music, {master: 'light', volume: …})` beim
-   ersten Nutzer-Klick (gleicher AudioContext wie AUDIO). Der Musik-Lautstärkeregler wirkt weiter über `g.music`.
-3. **Umschalten**: `AUDIO.music` (bzw. der Wrapper in `ev2/c30/music2.js`) ruft für Lieder, die es in `M3.SONGS`
-   gibt, `D3.music(name, opt)` auf und stoppt das alte Lied (`_am(null)`); sonst bleibt der alte Sequenzer (Fallback,
-   z. B. Biome ohne neue Musik). Rollen-Tabelle in `music2.js` auf neue Namen umstellen:
-   `MUS2_ROLE.citadel = {explore: 'citadel_explore', fight: 'citadel_fight', boss: 'citadel_boss', boss3: 'citadel_boss3', camp: 'citadel_camp'}`,
-   Titel: `'title'`. Überblendungen wie bisher: Takt-genau, gleiche Leistung, `skip` (Kampf ohne Intro),
-   Boss→Boss3 taktgleich (`song.link`, kurze lineare Blende).
-4. **Vorbereiten**: Beim Titelbild `M3.prepare(M3.songInsts('title'))`, beim Biom-Intro die Instrumente des Bioms
-   (`['explore','fight','boss','boss3','camp'].flatMap(r => M3.songInsts(biome + '_' + r))`), Instrumente des vorigen
-   Bioms mit `M3.unload([...])` freigeben. `D3.music` wartet selbst, falls noch etwas fehlt (das alte Lied läuft so lange).
-   Die Berechnung läuft in 12-ms-Häppchen im Hauptthread (UI bleibt flüssig); später optional in einen Worker.
-5. **Koop**: rein lokal wie bisher (jeder Client wählt aus dem Spielzustand), nichts wird gesendet.
-6. **Aufräumen**: alte Lieder/Instrumente der ersetzten Biome aus `music2_songs.js`/`music_citadel.js` entfernen
-   ("Ersetzen heißt löschen"), Test `tests/music2_t.py` auf die neuen Namen anpassen.
+- **Quellen = diese Dateien.** `ev2/music3.py` (Patch, am Ende von `c30.py`) fügt `engine.js`, `instruments*.js` (als Funktion `M3_CORE`),
+  `songs/{title,citadel,forest,night,mountain,desert}.js` und `ev2/c30/music3.js` (Anbindung) in das Hauptskript ein.
+  Neues Biom/neue Lieddatei: in `music3.py` (`_m3core`/`_m3songs`) eintragen, `MUS2_ROLE` in `music3.js` ergänzt sich über die Biomliste dort.
+- **AUDIO** (`game_before_clean.bak`) enthält nur noch Graph, Lautstärken (`volumes`) und Soundeffekte. Musik hängt über `AUDIO.state.onInit/onMusic` ein;
+  Musikregler/Stummschalten wirken über `g.music` wie vorher. Alte Lieder/Instrumente/Sequenzer sind gelöscht.
+- **Regie**: `new M3.Director(ctx, A.g.music, {realtime: false, master: 'light'})`, getaktet von `music3.js` (120 ms, Hintergrund-Tab 6 s Vorlauf, im
+  Schnellvorlauf pausiert, danach `m3Catch` überspringt verpasste Takte). Rollen: `explore` (Karte/Shop/Event/Belohnung), `fight` (Kampf, Elite, setzt ohne Intro ein),
+  `boss`, `boss3` (ab Phase 3, taktgleich per `link`), `camp`. Titel = `AUDIO.music('title')`.
+- **Pegel**: `M3_ROLE_K` in `music3.js` (Titel/Erkundung/Kampf/Boss ×2,1 = +6,4 dB, Lagerfeuer ×1,15), gemessen durch den echten Spielgraph:
+  −10 bis −12 LUFS (alte Musik −6 bis −12), Spitze ≤ −1,2 dBFS, kein Clipping.
+- **Samples**: Berechnung in 2 Web Workern (`M3.remote`, derselbe Code per `M3_CORE.toString()`), Ersatz ohne Worker: 6-ms-Häppchen. Fertige Samples sofort als
+  AudioBuffer (Rohdaten frei). Geladen werden Titel (beim Start nach 1,5 s) und das aktuelle Biom (explore zuerst); alles andere gibt ein 4-s-Aufräumer frei
+  (`MX.unload`), solange es kein laufendes Lied braucht. Fehlt etwas, spielt das alte Lied weiter und die Regie wechselt, sobald alles da ist.
+- **Test**: `GAME=… python3 tests/music3_t.py [biome] [mitschnitt.webm]` (alle Rollen je Biom, Pegel, Speicher, Fehler).
 
 ## Hinweise für die Biom-Agenten (Wald, Nacht, Berge, Wüste)
 
