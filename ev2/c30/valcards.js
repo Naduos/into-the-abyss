@@ -4,7 +4,7 @@
    Reverberation (Heilung in % max HP: +5 %-Punkte je Stufe, Regel "% bonus" des Value-Gems), Heart of the Network ("heals N more HP").
    Bewusst NICHT: Pro-Stapel-Werte (GMV_PER: Blazing Heart, Crowd Surf, Lucid Gift, Unspool) und Obergrenzen (Cover Up "max 4"), Lament (Token). */
 /* Value bleibt gesperrt: Anzahl statt Wert (Aegis of the Seraph: Zahl verhinderter Debuffs) und Pro-Stapel-Heilung (Reclaim Blood, Atonement; wie GMV_PER) */
-const VC_NO = new Set(['aegisseraph', 'reclaimblood', 'atonement']), VC_CAP = new Set(['dmx_liver', 'sw_staticward']), VC_NOPROT = new Set(['cw_guardiannetwork', 'cw_livingweave']);   // Protection aendert dort den Text nicht (Audit 21.12.)
+const VC_NO = new Set(['aegisseraph', 'reclaimblood', 'atonement']), VC_CAP = new Set(['dmx_liver', 'sw_staticward', 'cw_soulretribution']), VC_NOPROT = new Set(['cw_guardiannetwork', 'cw_livingweave']);   // Protection aendert dort den Text nicht (Audit 21.12.)
 const VC_SACRIFICE = new Set(['deeptribute', 'tidaloffering']), VC_BUFFN = new Set(['c3_whitehart', 'c3_dreamcatcher']);
 try { if(!GMV_VAL_PCT.includes('sgReverb')) GMV_VAL_PCT.push('sgReverb'); } catch(e){}
 { const _st = stats; stats = function(c){

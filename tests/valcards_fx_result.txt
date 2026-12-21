@@ -5,3 +5,7 @@ FOILDIFF whispersrlyeh n=OK foil=UNPLAYABLE
 --- Nachlauf (Folgeangriff + Rundenende) fuer NOFX ---
 OK 16: ac2_swallow alphacall arcanecircuit astralinfusion c3_crows c3_slowsunrise cw_barbedknot db2_feverbreak deathsentence eresonance fadeout gravegas hymndawn knockout thornsjudg thousandyears
 NOFX 1: cw_soulretribution
+
+--- Nachlauf nicht spielbare 22 + Foil lucidterror/whispersrlyeh (Bedingungen hergestellt: Gold, Sanity, Depth; Folgeangriff + Rundenende) ---
+OK 24: abyssalbinding abyssaldevastation blacktide broodmother c3_sponsor eldritchroar gperfectdef harbinger kingsvault lucidterror sealdeep sfg_rain shadowinvest spawnbrood summonassassin summonexploder summonguardian summonhealer summonleviathan summonsleeper summonspawn tentaclesorder unbrokenfaith whispersrlyeh
+cw_soulretribution: Value zeigte 'Each hit +2' ohne Wirkung -> gesperrt (VC_CAP)

@@ -76,7 +76,7 @@ async def audit_test(p):
     new = [k for k in r['ctx'] if k not in VC_REVIEWED]
     rec('Value aendert nur Damage-/Block-/Heal-Zahlen (Ausnahmen geprueft)', not new, new[:30])
     rec('Gesperrt: Overdrive, Watchtower, Stage Presence, Obergrenzen', True)
-    s2 = await pg.evaluate("() => ['de_overdrive', 'de_watchtower', 'sgstagepres', 'dmx_liver', 'sw_staticward'].map(k => canSocket(newCard(k), {type:'damage', tier:2, id:1}))")
+    s2 = await pg.evaluate("() => ['de_overdrive', 'de_watchtower', 'sgstagepres', 'dmx_liver', 'sw_staticward', 'cw_soulretribution'].map(k => canSocket(newCard(k), {type:'damage', tier:2, id:1}))")
     rec('Overdrive/Watchtower/Stage Presence/dmx_liver/sw_staticward: Value gesperrt', all(x for x in s2), s2)
     print('Value offen auf', r['open'], 'Karten')
     await b.close()
@@ -89,6 +89,21 @@ async def sweep_test(p):
       const h2 = S.heroes.singer, c2 = h2.deck.find(x => x.key === 'sgstagepres'); return {gemsOnCard:(c2.gems || []).length, bag:(h2.gems || []).filter(g => g.id === 901 && g.type === 'damage' && g.tier === 2).length, bag0, name:cardName ? cardName(c2) : ''}; }""")
     rec('Laden: Value auf Stage Presence zurueck in den Beutel (Typ/Stufe erhalten)', r['gemsOnCard'] == 0 and r['bag'] == 1, r)
     await b.close()
+
+async def coop_sweep_test(p):
+    """Koop: derselbe Schnappschuss mit gesperrtem Gem auf beiden Seiten anwenden (Laden/Resync) -> gleicher Zustand (stateStr), Gem im Beutel."""
+    sides = []
+    for i in range(2):
+        b, pg, errs = await boot(p, ('singer', 'knight'), 21, extra={'singer': 'popidol'}); await pg.evaluate(HELP); sides.append((b, pg))
+    A, B = sides[0][1], sides[1][1]
+    sn = await A.evaluate("""() => { const h = S.heroes.singer; let c = h.deck.find(x => x.key === 'sgstagepres'); if(!c){ h.deck.push({...newCard('sgstagepres')}); c = h.deck[h.deck.length - 1]; }
+      c.gems = [{type:'damage', tier:2, id:901}]; const g = h.deck.find(x => x.key !== 'sgstagepres' && CARDS[x.key].dmg > 0); if(g) g.gems = [{type:'damage', tier:1, id:902}]; return JSON.parse(JSON.stringify(c3SnapTake())); }""")
+    outs = []
+    for pg in (A, B):
+        outs.append(await pg.evaluate("""(sn) => { c3SnapApply(sn); const h = S.heroes.singer; return {st:stateStr(), bag:(h.gems || []).filter(g => g.id === 901).length, on:(h.deck.find(x => x.key === 'sgstagepres').gems || []).length, keep:h.deck.filter(x => (x.gems || []).some(g => g.id === 902)).length}; }""", sn))
+    rec('Koop: Schnappschuss mit gesperrtem Gem -> beide Seiten gleicher Zustand', outs[0]['st'] == outs[1]['st'], [len(outs[0]['st']), len(outs[1]['st'])])
+    rec('Koop: Gem auf beiden Seiten im Beutel, erlaubtes Gem bleibt', all(o['bag'] == 1 and o['on'] == 0 and o['keep'] == 1 for o in outs), outs[0]['bag'])
+    for b, pg in sides: await b.close()
 
 async def main():
     async with async_playwright() as p:
@@ -108,6 +123,6 @@ async def main():
                 rec(f'{key}: Fehler', False, e)
             await b.close()
     async with async_playwright() as p2:
-        await head_test(p2); await lock_test(p2); await audit_test(p2); await sweep_test(p2)
+        await head_test(p2); await lock_test(p2); await audit_test(p2); await sweep_test(p2); await coop_sweep_test(p2)
     bad = [n for n, ok, d in R if not ok]; print('FAILED' if bad else 'ALL OK', len(bad)); raise SystemExit(1 if bad else 0)
 asyncio.run(main())

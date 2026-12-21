@@ -15,7 +15,7 @@ RUN = r"""async ([keys, foilSample, deepMode]) => {
   const num = (o, dep) => { if(o == null || dep > 3) return 0; if(typeof o === 'number') return o; if(typeof o !== 'object') return 0; let s = 0; for(const k in o){ if(k === 'el' || k === 'node') continue; try { s += num(o[k], dep + 1); } catch(e){} } return s; };
   const snap = () => { const H = heroList(), E = S.enemies; return {en:E.reduce((a, e) => a + Math.max(0, e.hp), 0), blk:H.reduce((a, u) => a + (u.block || 0), 0), hp:H.reduce((a, u) => a + u.hp, 0),
     st:H.concat(E).reduce((a, u) => a + num(u.status, 0) + num(u.servants && u.servants.map(x => x.atk), 0) + num(u.m2hot, 1) + num(u.m2later, 1), 0) + num(S.pendingFx && S.pendingFx.map(f => f.n), 0)}; };
-  const reset = () => { T.clean(); for(const u of heroList()){ u.maxHp = 300; u.hp = 40; u.block = 20; u.dead = false; u.energy = 10; if(u.sg){ u.sg.cheer = 10; u.sg.boo = 10; } u.status = {}; u.servants = []; u.hand.length = 0; u.m2hot = []; u.m2later = []; }
+  const reset = () => { T.clean(); for(const u of heroList()){ u.maxHp = 300; u.hp = 40; u.block = 20; u.dead = false; u.energy = 10; u.gold = 500; u.sanity = 100; u.status.depth = 30; if(u.sg){ u.sg.cheer = 10; u.sg.boo = 10; } u.status = {depth:30}; u.servants = []; u.hand.length = 0; u.m2hot = []; u.m2later = []; }
     for(const e of S.enemies){ e.dead = false; e.maxHp = 5000; e.hp = 5000; e.block = 0; e.status = {poison:10, burn:10, bleed:10, mark:15, dream:5, ice:2}; } S.pendingFx = []; };
   const once = async (hid, key, gems, up, foil, deep) => { reset(); const h = S.heroes[hid]; try { if(CARDS[key].sacrifice || CARDS[key].sacAll || /servant/i.test(JSON.stringify(CARDS[key]).slice(0, 400))){ for(let i = 0; i < 2; i++) summonServant(h, Object.keys(SERVANTS)[0]); } } catch(e){} const c = T.put(hid, key, {gems, upgraded:!!up, foil:!!foil}); const s = stats(c), d = CARDS[key];
     const tgt = (d.allyTarget || d.heroTarget || (d.target && /hero/i.test(d.target))) ? (heroList().find(u => u.id !== hid) || h).id : undefined;
@@ -57,7 +57,7 @@ async def main():
                 chunk = keys[i:i + 25]
                 try:
                     b, pg, errs = await boot(p, party, 21, extra=extra); await pg.evaluate(HELP)
-                    r = await pg.evaluate(RUN, [[[k, ch] for k in chunk], (n % 10) == 0 and not DEEP, bool(DEEP)])
+                    r = await pg.evaluate(RUN, [[[k, ch] for k in chunk], ((n % 10) == 0 and not DEEP) or bool(os.environ.get('FOILALL')), bool(DEEP)])
                     for x in r: res[x['key']] = x
                     await b.close()
                 except Exception as e:
