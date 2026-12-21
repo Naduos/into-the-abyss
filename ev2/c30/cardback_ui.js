@@ -23,8 +23,11 @@ const CBU = {};
 const cbuPct = () => { const T = achTotals(); return T.all ? T.got / T.all * 100 : 0; };
 const cbuReq = id => { const u = CARD_BACK_UNLOCK[id]; if(!u || u.pct) return []; if(u.cat) return ACH_DEFS.filter(d => d.cat === u.cat).map(d => d.id); return [].concat(u.ach || []).filter(a => achDef(a)); };
 const cbuAll = () => { try { return localStorage.getItem('abyssCbAll') === '1'; } catch(e){ return false; } };
+/* 21.12.: Ruecken mit Feld lvl gehoeren ab diesem Spielerlevel (cosm.js darf cosmLvlOwned(lvl) liefern, sonst Metaprogression direkt) */
+function cbLvlOwned(id){ const L = CARD_BACKS[id].lvl; try { if(typeof cosmLvlOwned === 'function') return !!cosmLvlOwned(L); return typeof metaLoad === 'function' && (metaLoad().lvl | 0) >= L; } catch(e){ return false; } }
 function cbOwned(id){
   if(id === 'abyss' || cbuAll()) return !!CARD_BACKS[id];
+  if(CARD_BACKS[id] && CARD_BACKS[id].lvl) return cbLvlOwned(id);   // 21.12.: Level-Belohnungen (Spielerlevel)
   if(!CARD_BACKS[id] || !CARD_BACK_UNLOCK[id]) return false;
   try { if((achLoad().cb || {})[id]) return true; } catch(e){}
   const u = CARD_BACK_UNLOCK[id]; if(u.pct) return cbuPct() >= u.pct - 1e-9;
@@ -79,6 +82,7 @@ addEventListener('load', () => setTimeout(() => { try {
 
 /* ---------- Texte ---------- */
 function cbuHint(id){
+  if(CARD_BACKS[id] && CARD_BACKS[id].lvl) return `Reach player level ${CARD_BACKS[id].lvl}.`;
   const u = CARD_BACK_UNLOCK[id]; if(!u) return '';
   if(u.hint) return u.hint;
   if(u.pct) return `Unlock ${u.pct}% of all achievements.`;
@@ -110,7 +114,7 @@ function cbuTile(id, big){
   const tx = document.createElement('div'); tx.className = 'cbu-tx';
   const u = CARD_BACK_UNLOCK[id], req = cbuReq(id).map(achDef);
   tx.innerHTML = `<b>${achEsc(cbuName(id))}</b>` + (own
-    ? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
+    ? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : CARD_BACKS[id].lvl ? 'Player level ' + CARD_BACKS[id].lvl + ' reward.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
     : `<span class="cbu-sub">${achEsc(cbuHint(id))}</span><em class="cbu-go">${u && u.pct ? 'Show progress ›' : req.length === 1 && !(req[0].hidden && !achGot(req[0].id)) ? achEsc(req[0].name) + ' ›' : req.length ? 'Show achievement ›' : ''}</em>`);
   if(own){ const bt = document.createElement('button'); bt.className = 'cbu-eqb b-no' + (eq ? ' on' : ''); bt.textContent = eq ? 'Equipped' : 'Equip'; bt.disabled = eq; bt.dataset.b = id;
     bt.onclick = ev => { ev.stopPropagation(); if(cbEquip(id)){ cbuRenderBody(); const n = document.querySelector('#achWin .cbu-tile.eq'); if(n){ n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 700); } } };

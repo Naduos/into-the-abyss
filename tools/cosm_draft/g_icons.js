@@ -1,0 +1,1 @@
+window.GAL_ICONS = (sz) => '<div style="display:flex;flex-wrap:wrap;gap:'+(sz>60?18:10)+'px;padding:20px;justify-content:center">' + Object.keys(COSM_ICONS).map(k => '<div style="text-align:center;width:'+(sz+20)+'px">' + cosmIconSvg(k, sz) + (sz>60?'<div style="font:700 13px Nunito;margin-top:4px">'+COSM_ICONS[k].name+'</div>':'') + '</div>').join('') + '</div>';

@@ -88,6 +88,7 @@ _files.insert(_files.index('gem_bp.js'), 'gem_status_fx.js')   # 11.12.: Status-
 _files.insert(_files.index('gem_vals.js'), 'dissrap2_art.js'); _files.insert(_files.index('gem_vals.js'), 'dissrap2.js')   # 17.12.: Diss Rapper 8 neue Karten (Clean Version, Triple Threat, Shots Fired, Royalties, Rap Sheet, Crew Love, Exposed, Hype Man); VOR den Edelstein-Huellen
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
+_files += ['cosm_art.js']   # 21.12.: Kosmetik-Grafiken Level-Belohnungen (COSM_ICONS, COSM_FRAMES/cosmFrame, CAMP_DECO/cosmCampDeco), nur Daten/SVG
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
 _files += ['herodebuffs.js']   # 10.12. Paket 6: Ice/Frozen, Mark, Deserves a Beating, Dream/Nightmare, Shutdown auf Helden (Grundlage der Echoes); heroDebuffTest
 _files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/

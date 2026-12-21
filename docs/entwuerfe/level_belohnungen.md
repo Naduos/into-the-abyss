@@ -24,7 +24,7 @@ Quellen der Mockups und aller Entwurfsgrafiken: `tools/level_rewards_draft/lr_ar
 | 34 | Lagerfeuer-Deko | Hanging Lanterns | Laternenschnur zwischen zwei Pfählen, schwingt leicht |
 | 35 | Titel | Tidebreaker | Has stood against the drowned tide. |
 | 36 | Profilsymbol | Raven Skull | Rabenschädel, violettes Auge |
-| 37 | Wegwahl-Marker | Company Banner | Wimpel in Spielerfarbe über dem Gruppen-Knoten |
+| 37 | Lagerfeuer-Deko | Company Standard | Kriegsbanner am Pfahl neben dem Feuer, Tuch bewegt sich im Wind (Ersatz für Wegwahl-Marker) |
 | 38 | Kartenrücken | Ashen Moth | Aschgrauer Nachtfalter mit Glut-Augenflecken, Ascheflocken |
 | 39 | Profilsymbol | Black Candle | Schwarze Kerze, violette Flamme |
 | **40** | **Rahmen Silber + Titel** | **Moon-Sworn** | Silberring mit Nieten, Sichelmond oben, Seitenzacken |
@@ -34,7 +34,7 @@ Quellen der Mockups und aller Entwurfsgrafiken: `tools/level_rewards_draft/lr_ar
 | 44 | Titel | Hollow-Eyed | Has looked into the abyss too long. |
 | 45 | Kartenrücken | Thornbound Tome | Angekettetes Buch mit Schloss und Dornenranken |
 | 46 | Profilsymbol | Thorned Rose | Rote Rose mit Dornen |
-| 47 | Wegwahl-Marker | Will-o'-Wisp | Kleines Irrlicht, schwebt über dem Knoten, zieht beim Wählen voraus |
+| 47 | Kartenrücken | Will-o'-Wisp | Irrlicht über nebligem Sumpf, schwebt, blinzelt, Funken (Ersatz für Wegwahl-Marker) |
 | 48 | Titel | Ashborn | Rose again from the embers. |
 | 49 | Profilsymbol | Crowned Skull | Totenkopf mit Krone |
 | **50** | **Rahmen Gold + Titel** | **Abyss-Sworn** | Goldring mit Krone oben, Flügelchen, violetter Stein unten (+ Level-Achievement) |
@@ -42,7 +42,7 @@ Quellen der Mockups und aller Entwurfsgrafiken: `tools/level_rewards_draft/lr_ar
 | 52 | Profilsymbol | Watcher's Eye | Auge im Dreieck mit Strahlen |
 | 53 | Titel | Bane of Crowns | Kings and queens of the deep fear this name. |
 | 54 | Profilsymbol | Kraken Coil | Tentakel-Spirale |
-| 55 | Wegwahl-Marker | Shadow Wolf | Wolfskopf-Token |
+| 55 | Profilsymbol | Shadow Wolf | Wolfskopf mit leuchtenden Augen vor blassem Mond (Ersatz für Wegwahl-Marker) |
 | 56 | Profilsymbol | Shattered Hourglass | Gesprungene Sanduhr |
 | 57 | Lagerfeuer-Deko | Spirit Wisps | Drei blasse Irrlichter kreisen ums Lager |
 | 58 | Profilsymbol | Void Star | Schwarzer 8-Zack-Stern mit violettem Rand |
@@ -52,7 +52,7 @@ Quellen der Mockups und aller Entwurfsgrafiken: `tools/level_rewards_draft/lr_ar
 | 70, 80, 90, 100, 110 | Stern am Rahmen | 1 bis 5 Sterne | kleine Goldsterne unten am Rahmen |
 | 115, 125 … | Titel | the Eternal, the Eternal II, III … | endlos weiter |
 
-Zählung: 19 Titel (13 bis Level 60 + 6 endlos, dazu der vorhandene „Abyss-Touched“ aus dem Level-25-Achievement), 4 Rahmen + 5 Sterne, 12 Profilsymbole (+ 1 Start-Symbol „Abyss Eye“), 4 Kartenrücken, 4 Lagerfeuer-Deko, 3 Wegwahl-Marker.
+Zählung: 19 Titel (13 bis Level 60 + 6 endlos, dazu der vorhandene „Abyss-Touched“ aus dem Level-25-Achievement), 4 Rahmen + 5 Sterne, 13 Profilsymbole (+ 1 Start-Symbol „Abyss Eye“), 5 Kartenrücken, 5 Lagerfeuer-Deko. Wegwahl-Marker gestrichen (Nutzer 21.12.: es gibt keine richtige Map).
 Kartenrücken-Themen sind bewusst anders als die vorhandenen 12 (`abyss`, `hard`, `grove`, `moon`, `citadel`, `desert`, `peaks`, `crest`, `astral`, `crystal`, `maelstrom`, `omma`); „Hollow Crown“ und „Eye of the Deep“ aus dem alten Vorschlag fallen weg (zu nah an Royal Crest bzw. It That Remembers).
 
 ## XP-Bedarf und Zeitaufwand
@@ -83,23 +83,21 @@ Pro Level also 3 bis 7 Runs, ein Stern nach 60 alle ~80 Runs. Der Übergang ist 
 - **Appearance-Fenster** (Klick auf das Profilsymbol): Reiter Symbol, Frame, Title, Card back (der bisherige Kartenrücken-Dialog `cbOpenTab` zieht als Reiter hierher). Gesperrte Einträge grau mit „Lv N“, Vorschau der Spielerkarte rechts.
 - **Spielerlevel-Fenster**: rechts Umschalter „Talent trees / Level rewards“. Rewards zeigt oben „Next reward at level N“ + „Next big reward“, darunter 35 Kacheln (26–60, 7×5; erhalten = grüner Haken, nächste = Gold-Leuchten, gesperrt = blass), unten Hinweis zu Sternen/Titeln nach 60. Links unter „How to earn XP“: aktuelles Aussehen + „Change“. Ab Level 25 steht in der Talentpunkt-Box „All talent points earned. Levels now unlock cosmetic rewards.“
 - **Lagerfeuer-Deko**: ein Stück aktiv, steht hinten in der Lagerfeuer-Szene (hinter Helden und Tieren, nie über Knöpfen). Animationen nur transform/opacity.
-- **Wegwahl-Marker**: Token über dem aktuellen Knoten (wie heute die Gruppenmarkierung), nie über Raumsymbolen. Banner nimmt die Spielerfarbe.
 
 ## Einbauplan (Dateien)
-1. `ev2/c30/meta.js`: Kurve ab 25 (`metaXpStep`, Zweig `l >= META_MAX_PTS`), Tabelle `META_COSMETIC` (aus `lr_art.js` `TABLE`), Speicher `d.look = {sym, frame, title, camp, marker}` im Meta-Spielstand. Freischaltung rein aus `d.lvl` ableiten (nichts extra speichern), Achievements `meta_lvl50` / `meta_lvl60` in `META_LVL_ACH`.
+1. `ev2/c30/meta.js`: Kurve ab 25 (`metaXpStep`, Zweig `l >= META_MAX_PTS`), Tabelle `META_COSMETIC` (aus `lr_art.js` `TABLE`), Speicher `d.look = {sym, frame, title, camp, back}` im Meta-Spielstand. Freischaltung rein aus `d.lvl` ableiten (nichts extra speichern), Achievements `meta_lvl50` / `meta_lvl60` in `META_LVL_ACH`.
 2. Neues Modul `ev2/c30/cosmetic.js` (Einhängen in `c30.py`): `PROFILE_SYMBOLS`, `AVATAR_FRAMES`, `frameSvg`, `symInFrame`, `TITLES`, `CAMP_DECOR`, `MAP_MARKERS` (Kunst aus `lr_art.js` übernehmen), Appearance-Fenster (Stil `muFrame`).
-3. `ev2/c30/cardback.js`: 4 Einträge `sunken`, `moth`, `tome`, `gate` in `CARD_BACKS` + Bedingung `{lvl:N}` in der Freischaltung. Regel 22: Rücken überall prüfen (Stapel, Ziehen/Mischen, verdeckte Belohnung, Abstimmungs-Marker).
+3. `ev2/c30/cardback.js`: erledigt: 5 Einträge `sunken`, `moth`, `tome`, `wisp`, `gate` mit Feld `lvl` (siehe unten). Regel 22: Rücken überall prüfen (Stapel, Ziehen/Mischen, verdeckte Belohnung, Abstimmungs-Marker).
 4. `ev2/c30/mainmenu2.js` (`mm2Badge`, `mm2BadgeBack`): `.mm2-back` zeigt Symbol im Rahmen statt Rücken, Klick öffnet Appearance; Titelzeile unter `#tiName`.
 5. `ev2/c30/meta_ui.js` (`muOpenLevel`): Umschalter + Reward-Ansicht, Look-Box links, Text der Talentpunkt-Box ab 25.
-6. Lagerfeuer: Deko-Ebene im Lagerfeuer-Bildschirm (hinter `CAMPBG`-Tieren). Wegwahl: Marker an der Gruppenmarkierung der Karte (`mapthemes.js` / Karten-Renderer).
-7. Run-Ende (`rewardlog.js` / XP-Anzeige): Zeile „Level 37: Map marker Company Banner“ bei Level-Up, Vorschau der nächsten Belohnung.
+6. Lagerfeuer: Deko-Ebene im Lagerfeuer-Bildschirm (hinter `CAMPBG`-Tieren). 
+7. Run-Ende (`rewardlog.js` / XP-Anzeige): Zeile „Level 37: Campfire decor Company Standard“ bei Level-Up, Vorschau der nächsten Belohnung.
 8. Tests: Freischaltung je Level (Grenzen 25/26/60/61/70), Speichern/Laden von `look`, Koop-Anzeige, Bilder in 1280/1920.
 
 ## Koop-Anzeige
 - Beim Beitreten schickt jeder Client neben dem Namen `{lvl, sym, frame, stars, title}` (klein, nur Anzeige). Der Host prüft nichts, keine Spielwirkung.
 - Lobby (Bild 11): Bereit-Liste mit Symbol im Rahmen, Name, „Lv N“, Titel; Team-Plätze unten mit Symbol, Name und Titel unter dem Heldennamen.
-- Wegwahl im Koop: Marker der Gruppe = Marker des Hosts (oder der Reihe nach wechselnd, siehe Fragen).
-- Lagerfeuer im Koop: Deko des Hosts.
+- Lagerfeuer im Koop: jeder Spieler sieht seine eigene Deko (Nutzer 21.12.).
 
 ## Achievement-Vorschläge (Regel 21, nur mit Zustimmung)
 - „Abyss-Sworn“: Reach player level 50. (ohne XP, wie die anderen Level-Achievements)
@@ -113,3 +111,13 @@ Pro Level also 3 bis 7 Runs, ein Stern nach 60 alle ~80 Runs. Der Übergang ist 
 4. Koop: Wegwahl-Marker und Lagerfeuer-Deko vom Host, oder jeder Spieler seine eigene (dann mehrere Marker nebeneinander)?
 5. Sollen Spieler unter Level 25 die Leiste schon sehen (Vorfreude) oder erst ab 25?
 6. Rückwirkend: Spieler, die schon über 25 sind, bekommen mit der neuen Kurve sofort ihre Stufen – gewollt?
+
+## Grafiken (Stand 21.12., eingebaut als Daten, Freischaltung macht `cosm.js`)
+Überarbeitet nach Nutzer-Feedback (Symbole und Deko „hochwertiger“): Schattierungsflächen, eigener Szenen-Hintergrund je Symbol, Feuer-Randlicht bei der Deko.
+- `ev2/c30/cosm_art.js` (in `c30.py` nach `cardback.js`):
+  - `COSM_ICONS` = {id:{name, lvl, c, bg, art}}, Ausgabe `cosmIconSvg(id, size)`. IDs: `abyss_eye` (Start, lvl 0), `ember` 27, `moonfang` 31, `key` 33, `raven` 36, `candle` 39, `blade` 43, `rose` 46, `crowned` 49, `watcher` 52, `kraken` 54, `wolf` 55, `hourglass` 56, `voidstar` 58.
+  - `COSM_FRAMES` (none/bronze 30/silver 40/gold 50/prism 60) und `cosmFrame(tier, stars, size, {shape:'round'|'portrait', ratio, inner})`; `cosmIconInFrame(id, tier, stars, size)`. Portrait-Rahmen wird über das Heldenbild gelegt (viewBox -12 -18, Innenmaß 100 × 100·ratio).
+  - `CAMP_DECO` = {id:{name, lvl, desc, layer:'back', svg(u)}} in Szenen-Koordinaten 1280×720. IDs: `lanterns` 34, `standard` 37, `totems` 42, `ravens` 51, `wisps` 57. Einhängen: `cosmCampDeco(svgDerLagerfeuerSzene, id)` (vor `.cpx-gl`, also hinter Feuerschein, Tieren, vorderen Tannen und Helden; leere id entfernt). Vorschau: `cosmCampDecoPreview(id, w)`.
+  - Animationen nur transform/opacity (Laternen schwingen, Banner weht, Augen glimmen, Rabe neigt Kopf, Irrlichter schweben, Prismatic-Rahmen dreht).
+- Kartenrücken in `cardback.js` (`CARD_BACKS`, Feld `lvl`): `sunken` 28, `moth` 38, `tome` 45, `wisp` 47, `gate` 60, alle animiert. `cardback_ui.js`: `cbOwned` gibt Rücken mit `lvl` ab diesem Spielerlevel frei (`cosmLvlOwned(lvl)` falls vorhanden, sonst `metaLoad().lvl`), Hinweis „Reach player level N.“.
+- Bilder: `bilder/cosmetics/` (icons_vorher_nachher, icons_klein, frames, camp_deko_wald, camp_deko_citadel, camp_deko_uebersicht, ersatz, cardbacks, cardbacks_anim.gif, cardbacks_kampf_gate). Werkzeuge: `tools/cosm_draft/`.
