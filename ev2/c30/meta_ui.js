@@ -664,8 +664,8 @@ function muRunEnd(won, instant){
   const lvlNow = muLvl(), xpNow = metaXp(), max = META_MAX_PTS;
   let G = META.lastGain; if(!G || G.xpAfter !== xpNow) G = {xpBefore:xpNow, xpAfter:xpNow, lvlBefore:lvlNow, lvlAfter:lvlNow, gained:0, parts:[], ptsBefore:Math.min(max, lvlNow), ptsAfter:Math.min(max, lvlNow)};
   const WHY = {run:'Run score', defeat:'Defeat, halved', achievements:'Achievements'};
-  const nxL = G.lvlAfter + 1, nxR = nxL <= max ? '+1 talent point' : 'no more points, level only';
-  const tip = (G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.') + `<br><span style="color:#ffd870">Next:</span> level ${nxL}, ${nxR}`;
+  const nxL = G.lvlAfter + 1, nxR = typeof cosmNextTxt === 'function' ? cosmNextTxt(nxL) : nxL <= max ? '+1 talent point' : 'no more points, level only';
+  const tip = (G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.') + `<br><span style="color:#ffd870">Next:</span> level ${nxL}, ${muEsc(nxR)}` + (typeof cosmGained === 'function' ? cosmGained(G.lvlBefore, G.lvlAfter) : '');
   const L = document.createElement('div'); L.className = 'mu-rx l'; L.dataset.tip = 'XP'; L.dataset.tiph = encodeURIComponent(`<b>Player XP</b><div>${tip}</div>`);
   L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span><span class="mu-rxx"></span></div>`;
   const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
@@ -674,7 +674,7 @@ function muRunEnd(won, instant){
   host.appendChild(L); host.appendChild(R);
   const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), nxx = L.querySelector('.mu-rxx'), bdg = L.querySelector('.mu-bdg');
   const ptsEm = R.querySelector('small em'), stones = R.querySelectorAll('.mu-stones i');
-  const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; nxx.innerHTML = `Next: <b>Level ${lvl + 1}</b>, ${lvl + 1 <= max ? '+1 talent point' : '+1 level'}`; return p; };
+  const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; nxx.innerHTML = `Next: <b>Level ${lvl + 1}</b>, ${typeof cosmNextTxt === 'function' ? muEsc(cosmNextTxt(lvl + 1)) : lvl + 1 <= max ? '+1 talent point' : '+1 level'}`; return p; };
   setNx(G.xpBefore, G.lvlBefore);
   const final = () => { bar.style.setProperty('--f', muProg(G.xpAfter, G.lvlAfter).f); muBn(bdg, G.lvlAfter); em.textContent = `+${muFmt(G.gained)} XP`; setNx(G.xpAfter, G.lvlAfter);
     ptsEm.textContent = `${G.ptsAfter} / ${max}`; stones.forEach((s, i) => s.classList.toggle('on', i < G.ptsAfter)); R.classList.toggle('glow', muNewPts() > 0); L.dataset.done = '1'; };

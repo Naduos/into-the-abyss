@@ -213,6 +213,7 @@ _js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (T
 _js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B (Wirkungen der allgemeinen Knoten)
 _js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase C (Klassenknoten VC/MCR/CCR/SCR je Subklasse)
 _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
+_js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Belohnungen 26+, Cosmetics-Menue, Rahmen, Koop-Anzeige); nach meta_ui.js und cardback_ui.js
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]

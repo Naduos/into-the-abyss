@@ -28,14 +28,14 @@ function metaText(spec, id){ const n = META_TREE[id]; if(!n) return null;
 
 /* ---------- Speicher ---------- */
 const META = {d:null, saveT:0, run:null, lastGain:null, ended:null};
-function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0, tpl:{}}; }
+function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0, tpl:{}, look:{}}; }
 function metaLoad(){
   if(META.d) return META.d;
   let d = null;
   try { const raw = window.localStorage && localStorage.getItem(META_KEY); if(raw) d = JSON.parse(raw); } catch(e){ d = null; }
   if(!d || typeof d !== 'object') d = metaBlank();
   d = Object.assign(metaBlank(), d, {v:META_VER});
-  for(const k of ['alloc', 'ach', 'tpl']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+  for(const k of ['alloc', 'ach', 'tpl', 'look']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
   d.xp = Math.max(0, +d.xp || 0); d.lvl = metaLvlOf(d.xp);
   return META.d = d;
 }
@@ -44,8 +44,9 @@ function metaSave(){ clearTimeout(META.saveT); META.saveT = setTimeout(metaFlush
 addEventListener('pagehide', () => { if(META.saveT) metaFlush(); }); addEventListener('visibilitychange', () => { if(document.hidden && META.saveT) metaFlush(); });
 
 /* ---------- Level und XP ---------- */
-const META_XP_LATE = 150;   /* ab 25 unveraendert (Nutzer 20.12.): 3*(75+14*l) + 150*(l-24) */      // PLATZHALTER: ab Level 25 deutlich steilere Kurve (zusaetzlich +150 XP je Level ueber 24, Grundstufe x3)
-const metaXpStep = l => Math.ceil((l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : 3 * (75 + 14 * l) + META_XP_LATE * (l - META_MAX_PTS + 1)) / 10) * 10;   // Nutzer 20.12.: glatte 10er-Schritte   // XP von Level l auf l+1
+/* Nutzer 21.12.: ab Level 25 flach (Kosmetik-Belohnungen 26 bis 60): Level l auf l+1 kostet 500 + 15*(l-25) XP, hoechstens 1200 (3 bis 7 Runs je Level, Level 60 nach ~180 Runs) */
+const META_XP_LATE0 = 500, META_XP_LATE_ADD = 15, META_XP_LATE_MAX = 1200;
+const metaXpStep = l => Math.ceil((l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : Math.min(META_XP_LATE_MAX, META_XP_LATE0 + META_XP_LATE_ADD * (l - META_MAX_PTS))) / 10) * 10;   // glatte 10er-Schritte   // XP von Level l auf l+1
 function metaXpForLevel(l){ l = Math.max(0, l | 0); let t = 0; for(let n = 0; n < l; n++) t += metaXpStep(n); return t; }   // Gesamt-XP, ab der Level l erreicht ist
 function metaLvlOf(xp){ let l = 0; while(l < 1000 && xp >= metaXpForLevel(l + 1)) l++; return l; }
 const metaLevel = () => metaLoad().lvl;

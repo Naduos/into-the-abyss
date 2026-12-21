@@ -123,7 +123,7 @@ function mm2Badge(){
     const pen = document.createElement('i'); pen.className = 'mm2-pen'; pen.innerHTML = MM2_PEN; row.appendChild(pen);
     nm.placeholder = 'Set your name'; nm.setAttribute('data-tip', 'Your name, shown to your friends in co-op');
     if(lab) lab.remove();
-    bd.querySelector('.mm2-back').addEventListener('click', ev => { ev.stopPropagation(); try { cbOpenTab(); } catch(e){ try { achOpen(); } catch(e2){} } });
+    bd.querySelector('.mm2-back').addEventListener('click', ev => { ev.stopPropagation(); try { if(typeof cosmOpen === 'function') cosmOpen(); else cbOpenTab(); } catch(e){ try { achOpen(); } catch(e2){} } });
     const upd = () => bd.classList.toggle('mm2-empty', !nm.value.trim());
     nm.addEventListener('input', () => { upd(); mm2FitName(nm); }); nm.addEventListener('keydown', ev => { if(ev.key === 'Enter') nm.blur(); }); upd();
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => mm2FitName(nm));

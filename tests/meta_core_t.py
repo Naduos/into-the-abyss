@@ -29,7 +29,9 @@ async def main():
         # Kurve
         check(await E("metaXpForLevel(25)") == 6200 and await E("metaLvlOf(6199)") == 24 and await E("metaLvlOf(6200)") == 25, "Kurve: Level 25 bei 6200 XP")
         late = await E("[metaXpForLevel(26)-metaXpForLevel(25), metaXpForLevel(27)-metaXpForLevel(26), metaXpStep(24)]")
-        check(late[0] > 3 * late[2] and late[1] > late[0], 'Kurve nach 25 deutlich steiler ' + str(late))
+        check(late[0] == 500 and late[1] == 520 and late[2] == 440, 'Kurve ab 25 flach: 500, 520 (' + str(late) + ')')
+        c60 = await E("[metaXpForLevel(60) - metaXpForLevel(25), metaXpStep(80), metaXpStep(200), metaLvlOf(metaXpForLevel(61) - 1), metaLvlOf(metaXpForLevel(61))]")
+        check(26000 < c60[0] < 27000 and c60[1] == 1200 and c60[2] == 1200 and c60[3:] == [60, 61], 'Level 60 bei ~32 700 XP gesamt, Deckel 1200 ' + str(c60))
         # Level 30: 25 Punkte
         await E("META.d.xp = metaXpForLevel(30); META.d.lvl = metaLvlOf(META.d.xp)")
         check(await E("metaLevel()") == 30 and await E("metaPoints()") == 25, 'Level 30 gibt weiter 25 Punkte')
