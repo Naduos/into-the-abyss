@@ -27,7 +27,7 @@ LVL = '#muLvl .mu-h1, #muLvl .mu-x, #muLvl .mu-lt strong, #muLvl .mu-lt .mu-bar,
 TREE = '#muTree .mu-ab, #muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
 HS = '#heroSelect .mu-hsbtn, #heroSelect .hs-why, #heroSelect .hs-dname h2, #heroSelect .hs-dsub, #heroSelect .hs-badges, #heroSelect .hs-lead, #heroSelect .hs-big'
 RUN = '#rcp .mu-rx, #rcp .rc-btns button, #rcp .rc-btns .rc-wait, #rcp .rc-heroes > *, #rcp .rc-hls, #rcp .mu-rx small span, #rcp .mu-rx small em, #rcp .mu-rx .mu-bar, #rcp .mu-rx .mu-rxn, #rcp .mu-rx .mu-stones, #rcp .mu-rx .mu-bdg'
-CARD = '#mm2Badge .mu-plv, #mm2Badge .mu-pbar, #mm2Badge input#tiName, #mm2Badge .mm2-pen, #mm2Badge .mm2-back, #mm2Badge .mm2-nm small'
+CARD = '#mm2Badge .mu-pbox, #mm2Badge .mu-plv, #mm2Badge .mu-pbar, #mm2Badge input#tiName, #mm2Badge .mm2-pen, #mm2Badge .mm2-back, #mm2Badge .mm2-nm small'
 fails = []
 # Level 7 (7 Punkte), 2 davon neu (Marker); unabhaengig von der XP-Kurve
 SETLV = "(()=>{const d=metaLoad(); if(d.lvl!==7){ d.xp=metaXpForLevel(7)+Math.round(metaXpStep(7)*.3); d.lvl=7; d.uiSeen=5; metaFlush(); } try{muTitle();}catch(e){} })()"
@@ -43,7 +43,7 @@ async def run_res(b, W, H):
     # Player-Karte
     chk(tag + ' Karte', await pg.evaluate(PROBE, [CARD, '#mm2Badge', None])); await shot('menu')
     if not await pg.evaluate("!!document.querySelector('#mm2Badge .mu-new')"): fails.append(tag + ' Karte: kein Marker fuer neue Punkte')
-    await pg.click('#mm2Badge .mm2-nm small'); await pg.wait_for_timeout(450)
+    await pg.click('#mm2Badge .mu-pbox'); await pg.wait_for_timeout(450)
     if not await pg.evaluate("!!document.getElementById('muLvl')"): fails.append(tag + ' Klick auf Player-Karte oeffnet kein Spielerlevel-Fenster')
     chk(tag + ' Spielerlevel', await pg.evaluate(PROBE, [LVL, '#muLvl .mu-box', None])); await shot('level')
     # Subklasse waehlen -> Baum

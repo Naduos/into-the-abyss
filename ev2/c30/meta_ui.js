@@ -264,10 +264,15 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #muLvl .mu-t.free small b{color:#ffd870}
 #muLvl .mu-t.some{border-color:#4a3a2a}
 /* ===== Player-Karte im Hauptmenue ===== */
-#mm2Badge .mu-plv{display:inline-flex;align-items:center;margin-left:8px;padding:0 6px;height:14px;border-radius:7px;background:linear-gradient(#5a2ab0,#3a1c6a);border:1px solid #1a0f22;color:#fff4d8;font:700 9.5px/14px Inter,sans-serif;letter-spacing:.4px;text-transform:none}
-#mm2Badge .mm2-nm small{display:flex;align-items:center}
-#mm2Badge .mu-pbar{--h:4px;margin-top:4px;border-width:1px}
-#mm2Badge{cursor:pointer}
+/* 21.12.: Level + Talente als eigener Knopf rechts, getrennt vom Namen (Nutzer: Weg zum Talentbaum nicht erkennbar) */
+#mm2Badge .mu-pbox{all:unset;position:relative;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;row-gap:5px;margin-left:6px;padding:6px 10px 7px;border-radius:10px;border:1.5px solid #6a4a8a;background:linear-gradient(#2c2238,#1a1424);box-shadow:0 2px 0 #0a0614;cursor:pointer;flex:none;transition:border-color .15s,background .15s}
+#mm2Badge .mu-pbox:hover{border-color:#c09af0;background:linear-gradient(#36294a,#1f182c)}
+#mm2Badge .mu-pbox:focus-visible{outline:2px solid #c09af0;outline-offset:2px}
+#mm2Badge .mu-plv{display:inline-flex;align-items:center;padding:0 7px;height:18px;border-radius:9px;background:linear-gradient(#5a2ab0,#3a1c6a);border:1px solid #1a0f22;color:#fff4d8;font:700 11px/18px Inter,sans-serif;letter-spacing:.3px;white-space:nowrap}
+#mm2Badge .mu-plv b{margin-left:3px;font-size:12px}
+#mm2Badge .mu-ptl{display:inline-flex;align-items:center;gap:5px;color:#efe4ff;font:700 12px Inter,sans-serif;white-space:nowrap}
+#mm2Badge .mu-ptl svg{flex:none}
+#mm2Badge .mu-pbar{--h:4px;grid-column:1 / -1;margin:0;border-width:1px}
 #mm2Badge .mu-new{top:-6px;right:-6px}
 /* Heldenwahl-Knopf */
 #heroSelect .mu-hsbtn{all:unset;position:relative;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:9px;border:1.5px solid #6a4a8a;background:linear-gradient(#2c2238,#1a1424);color:#efe4ff;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #0a0614;transition:border-color .12s}
@@ -517,14 +522,16 @@ function muMark(el){ if(!el) return; const n = muNewPts() > 0, m = el.querySelec
 function muTitle(){
   try { const bd = document.getElementById('mm2Badge'); if(!bd) return;
     const lab = bd.querySelector('.mm2-nm small'), nm = bd.querySelector('.mm2-nm');
-    if(lab && !lab.querySelector('.mu-plv')) lab.insertAdjacentHTML('beforeend', '<span class="mu-plv">Lv&nbsp;<b>0</b></span>');
-    if(nm && !nm.querySelector('.mu-pbar')) nm.insertAdjacentHTML('beforeend', '<div class="mu-pbar mu-bar"><i></i></div>');
-    if(!bd._mu){ bd._mu = 1;
-      /* Name und Stift bleiben Umbenennen, Kartenruecken bleibt Rueckenwahl; der Rest der Karte oeffnet das Spielerlevel */
-      bd.addEventListener('click', ev => { const t = ev.target; if(t.closest('input,.mm2-pen,.mm2-back,.mm2-nrow')) return; ev.preventDefault(); ev.stopPropagation(); muOpenLevel(); }, true); }
-    const lvl = muLvl(), pr = muProg(metaXp(), lvl); bd.querySelector('.mu-plv b').textContent = lvl; bd.querySelector('.mu-pbar i').style.setProperty('--f', pr.f);
-    const lb = bd.querySelector('.mm2-nm small'); if(lb) lb.dataset.tip = `Player level ${lvl}: ${muFmt(pr.cur)} / ${muFmt(pr.need)} XP. Click for talents and details`;
-    muMark(bd);
+    try { lab.querySelector('.mu-plv')?.remove(); nm.querySelector(':scope > .mu-pbar')?.remove(); bd.querySelector(':scope > .mu-new')?.remove(); } catch(e){}   // alte Lage (im Namen) aufraeumen
+    let box = bd.querySelector('.mu-pbox');
+    if(!box){ box = document.createElement('button'); box.type = 'button'; box.className = 'mu-pbox b-no';
+      box.innerHTML = `<span class="mu-plv">Lv<b>0</b></span><span class="mu-ptl">${muIco('tp', 14)}Talents</span><div class="mu-pbar mu-bar"><i></i></div>`;
+      box.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); muOpenLevel(); }); bd.appendChild(box); }
+    const lvl = muLvl(), pr = muProg(metaXp(), lvl); box.querySelector('.mu-plv b').textContent = lvl; box.querySelector('.mu-pbar i').style.setProperty('--f', pr.f);
+    const pts = metaPoints(), fr = muNewPts();
+    box.dataset.tip = `Player level ${lvl}: ${muFmt(pr.cur)} / ${muFmt(pr.need)} XP.` + (fr > 0 ? ` New talent points to spend.` : '') + ` Click for talents and level rewards`;
+    if(lab) delete lab.dataset.tip;
+    muMark(box);
   } catch(e){ console.warn('meta_ui title', e); }
 }
 function muRefreshAll(){ try { muTitle(); muHsBtn(); const r = document.querySelector('.mu-rx.r'); if(r) r.classList.toggle('glow', muNewPts() > 0); } catch(e){} }
