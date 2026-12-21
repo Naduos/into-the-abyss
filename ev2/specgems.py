@@ -85,7 +85,7 @@ R("function applySpecGem(s, type, t, f){", """async function specGemPost(h, c, s
   if(x.gemRune && h.runeGemFight !== S.fight){ h.runeGemFight = S.fight; const rn = rollRune(); h.gems.push(rn); if(!PREVIEW) floatText(h, '+1 Rune', 'gold-f'); updateCounters(); }
   if(x.gemFence && killed){ h.gold += x.gemFence; if(!PREVIEW) floatText(h, `+${x.gemFence} Gold`, 'gold-f'); updateCounters(); }
   if(x.gemSpread && tgt && !tgt.dead && tgt.status.poison){ const n = Math.floor(tgt.status.poison * x.gemSpread / 100); if(n) withNeighbors(tgt, 2).filter(e => e !== tgt && !e.dead).forEach(e => applyStatus(e, 'poison', n)); }
-  if(x.gemLull){ const L = s.aoe ? alive() : tgt && !tgt.dead ? withNeighbors(tgt, s.extra || 0) : []; L.filter(e => (e.status.dream || 0) >= 7).forEach(e => { e.status.strength = (e.status.strength || 0) - x.gemLull; if(!PREVIEW) floatText(e, `−${x.gemLull} Strength`, 'status-f'); updateUnit(e); }); }
+  if(x.gemLull){ const L = (s.aoe || s.dreamAll) ? alive() : tgt && !tgt.dead ? withNeighbors(tgt, s.extra || 0) : []; L.filter(e => (e.status.dream || 0) >= 7).forEach(e => { e.status.strength = (e.status.strength || 0) - x.gemLull; if(!PREVIEW) floatText(e, `−${x.gemLull} Strength`, 'status-f'); updateUnit(e); }); }
   await sleep(120);
 }
 function applySpecGem(s, type, t, f){""")

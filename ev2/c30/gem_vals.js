@@ -126,7 +126,8 @@ function gmvValueFn(c, s, base){
       const C = gmvCat(), flat = (k, extra) => [...new Set([...C[k].names, ...extra])].filter(f => !GMV_PER.has(f));   // Pro-Stapel-Werte ("+2 per Whisper") bleiben den %-Gems
       if(v){ const one = s.dmg > 0 && !gemMulti(s); add(flat('dmg', GEM_FLEX.dmg.fields.filter(f => f !== 'hymn')), v * (one ? 2 : 1)); }
       if(v) add(GMV_VAL_PCT, 5 * v * (s.dmg > 0 && !gemMulti(s) ? 2 : 1));   // Prozent-Boni: +5 %-Punkte je Stufe
-      if(v || p) add(flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk')), v + p);
+      if(v || p){ const bn = flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk'));   // 21.12.: Protection erhoeht nur Block, nicht die Zahl verhinderter Debuffs (dbBlock, Aegis of the Seraphim)
+        add(bn.filter(f => f !== 'dbBlock'), v + p); if(v && bn.includes('dbBlock')) add(['dbBlock'], v); }
       if(v) add(flat('heal', C3_VAL_HEAL_AX), v);
     } catch(e){ console.error(e); }
     return s; }

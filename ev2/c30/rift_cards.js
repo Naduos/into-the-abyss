@@ -4,7 +4,8 @@ FOIL_FIELDS.ax.push('rfWeak', 'rfMark');
 const pl = (n, w) => n === 1 ? w : w + 's';
 const RFL = {
   rfPortal:(s, x, b, V) => `The hero gains ${V('rfPortal')} Portal.`,
-  rfPortalAll:(s, x, b, V) => s.blockAll && s.rfRune !== 'rn_wide' ? null : `ALL heroes gain ${V('rfPortalAll')} Portal.`,
+  rfPortalAll:(s, x, b, V, c) => s.blockAll && s.rfRune !== 'rn_wide' && !(c && CARDS[c.key] && !CARDS[c.key].blockAll) ? null :   // Block nur durch Protection-Gem (Portal Network): Portal-Zeile bleibt
+    `ALL heroes gain ${V('rfPortalAll')} Portal.`,
   rfFewest:(s, x, b, V) => `The hero with the fewest Portal gains ${V('rfFewest')} Portal.`,
   rfRelay:() => 'Relay.',
   rfBp:(s, x) => `The next card with a Rune you play this turn costs ${x.rfBp} less.`,
@@ -38,7 +39,7 @@ const RFL = {
 const RFORDER = ['rfWorm', 'rfChalk', 'rfForge', 'rfWeak', 'rfMark', 'rfPortal', 'rfPortalAll', 'rfFewest', 'rfPush', 'rfBp', 'rfBeacon', 'rfMirror', 'rfAnchor', 'rfPhase', 'rfBreach', 'rfHorizon', 'rfCleanse', 'rfAllDraw', 'rfInscribed', 'rfHeart', 'rfMomEn', 'rfVector', 'rfRelay',
   'rfDraw', 'rfRuneHit', 'rfPSdraw', 'rfShard', 'rfSing', 'rfKT', 'rfHarm'];
 const RF_SHK = ['rfInscribed', 'rfHeart', 'rfSing', 'rfBreach'], RF_MDK = ['rfAnchor', 'rfPhase', 'rfShard'];   // Werte, die Shelter (Schaden -> Block) bzw. Mending (Block -> Heilung) mit dem Stufenfaktor umrechnen
-const T = (s, x, b, c) => { const V = k => s.rfCF && s.rfCF !== 1 && (s.rfShelter ? RF_SHK : s.rfMend ? RF_MDK : []).includes(k) ? m2v(rfSc(x[k], s.rfCF), rfSc(b(k), s.rfCF)) : C3V(x, b, k), L = []; for(const k of RFORDER) if(x[k]){ const t = RFL[k](s, x, b, V); if(t) L.push(t); } return L; };
+const T = (s, x, b, c) => { const V = k => s.rfCF && s.rfCF !== 1 && (s.rfShelter ? RF_SHK : s.rfMend ? RF_MDK : []).includes(k) ? m2v(rfSc(x[k], s.rfCF), rfSc(b(k), s.rfCF)) : C3V(x, b, k), L = []; for(const k of RFORDER) if(x[k]){ const t = RFL[k](s, x, b, V, c); if(t) L.push(t); } return L; };
 const RF = e => ({ax:{c3:'rf', ...e}});
 const kwP = 'Portal', kwR = 'Relay', kwM = 'Momentum (Archer)';
 const D = {

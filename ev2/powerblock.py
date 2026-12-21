@@ -5,8 +5,8 @@ def _pb(a, b, cnt=1):
     global s
     assert s.count(a) == cnt, (a[:70], s.count(a))
     s = s.replace(a, b)
-_pb("buffApply(x, s.buff.key, s.buff.n, s.buff.foil); if(s.buff.fx)", "buffApply(x, s.buff.key, s.buff.n, s.buff.foil); if(s.pbb) pbStore(x, s.buff.key, s.pbb); if(s.buff.fx)")
-_pb("for(const u of living()){ m2Heal(h, u, h.status.heartForest); gainBlock(u, h.status.heartForest); }", "for(const u of living()){ m2Heal(h, u, pbAdd(h, 'heartForest', h.status.heartForest)); gainBlock(u, pbAdd(h, 'heartForest', h.status.heartForest)); }")  # 17.12.: Value auch auf die Heilung
+_pb("buffApply(x, s.buff.key, s.buff.n, s.buff.foil); if(s.buff.fx)", "buffApply(x, s.buff.key, s.buff.n, s.buff.foil); if(s.pbb) pbStore(x, s.buff.key, s.pbb, s.pbv); if(s.buff.fx)")
+_pb("for(const u of living()){ m2Heal(h, u, h.status.heartForest); gainBlock(u, h.status.heartForest); }", "for(const u of living()){ m2Heal(h, u, pbAdd(h, 'heartForest', h.status.heartForest, 2)); gainBlock(u, pbAdd(h, 'heartForest', h.status.heartForest)); }")  # 17.12.: Value auch auf die Heilung
 _pb("living().reduce((a, u) => a + (u.status.heartForest || 0), 0)", "living().reduce((a, u) => a + (u.status.heartForest ? pbAdd(u, 'heartForest', u.status.heartForest) : 0), 0)", 3)
 _pb("bcpm(h, 'celFort', (h.status.celFort >= 2 ? 15 : 10))", "pbAdd(h, 'celFort', bcpm(h, 'celFort', (h.status.celFort >= 2 ? 15 : 10)))")
 _pb("gainBlock(h, R2((up ? 20 : 15) * c))", "gainBlock(h, pbAdd(h, 'unbreak', R2((up ? 20 : 15) * c)))")

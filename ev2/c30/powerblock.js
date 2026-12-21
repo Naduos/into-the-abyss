@@ -4,15 +4,19 @@
       Gem-Bonus wird je Kopie in u.bcl[key][i].pb gespeichert (Reset mit dem Status), pbAdd(u, key, wert) addiert ihn am Ausloeser; Text und Tooltip zeigen ihn gruen. */
 GEM_FLEX.blk.buffs.push('binding', 'deepmark', 'glEndure', 'sgSustain', 'sgHypeTrain', 'c3open', 'swAura');
 GEM_FLEX.blk.fields.push('pbBlk');
+const PB_BOTH_CARD = new Set(['heartforest', 'dw2_dreamwithin', 'th2_soreloser']);
 const PB_KEY = {heartforest:'heartForest', celestialfort:'celFort', unbreakfaith:'unbreak', gcolosseum:'colChamp', gunbchamp:'unbChamp', gking:'kingArena', sgafterglow:'sgAfterglow',
   c3_undefeated:'c3undef', ra_kineticbulwark:'raBulwark', dw2_dreamwithin:'dwDreamIn', th2_soreloser:'thSore'};
 for(const k in PB_KEY) if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), pbBlk:1};   // Marker: macht die Karte Block-/Value-Gem-tauglich (GEM_FLEX), Wert 1 + Gem-Bonus
-function pbBn(u, key){ const L = u && u.status && u.status[key] && u.bcl && u.bcl[key]; return L ? L.reduce((a, e) => a + (e.pb || 0), 0) : 0; }
-function pbAdd(u, key, v){ return v + pbBn(u, key); }
-function pbStore(u, key, v){ if(!u || !(v > 0)) return; const L = u.bcl && u.bcl[key]; if(L && L.length){ const e = L[L.length - 1]; e.pb = (e.pb || 0) + v; } }
+/* 21.12.: Zweitwert (Heilung/Schaden neben dem Block): nur Value-Gems (e.pbv), Protection erhoeht nur den Block (e.pb). part 2 = Zweitwert. */
+function pbBn(u, key, part){ const L = u && u.status && u.status[key] && u.bcl && u.bcl[key]; return L ? L.reduce((a, e) => a + (part === 2 ? (e.pbv || 0) : (e.pb || 0)), 0) : 0; }
+function pbAdd(u, key, v, part){ return v + pbBn(u, key, part); }
+function pbStore(u, key, v, vv){ if(!u || !(v > 0)) return; const L = u.bcl && u.bcl[key]; if(L && L.length){ const e = L[L.length - 1]; e.pb = (e.pb || 0) + v; if(vv > 0) e.pbv = (e.pbv || 0) + vv; } }
 { const _st = stats; stats = function(c){
   const s = _st.apply(this, arguments);
-  try { if(s && s.ax && s.ax.pbBlk > 1) s.pbb = s.ax.pbBlk - 1; } catch(e){}
+  try { if(s && s.ax && s.ax.pbBlk > 1){ s.pbb = s.ax.pbBlk - 1;
+    const vg = c && c.gems ? c.gems.filter(g => g.type === 'damage') : [];   // Zweitwert nur durch Value-Gems
+    if(vg.length && PB_BOTH_CARD.has(c.key)){ const s2 = _st.call(this, {...c, gems:vg}); s.pbv = Math.max(0, ((s2 && s2.ax && s2.ax.pbBlk) || 1) - 1); } else s.pbv = 0; } } catch(e){}
   return s; }; }
 if(typeof C3H !== 'undefined' && C3H.piag){ const _pg = C3H.piag.post; C3H.piag.post = async function(h, c, s){ await _pg.apply(this, arguments); try { if(s && s.pbb) pbStore(h, 'sgAfterglow', s.pbb); } catch(e){} }; }
 function pbText(h, pb, key){
@@ -46,7 +50,7 @@ for(const key of Object.values(PB_KEY)){ const d = STATUS[key]; if(!d || !d.tip)
 const PB_BOTH = {heartForest:/(heal )(?:<b[^>]*>)?(\d+)(?:<\/b>)?(\s*(?:<span[^>]*>)?HP)/, dwDreamIn:/(deal )(?:<b[^>]*>)?(\d+)(?:<\/b>)?(\s*(?:<span[^>]*>)?damage)/, thSore:/(deal )(?:<b[^>]*>)?(\d+)(?:<\/b>)?(\s*(?:<span[^>]*>)?damage)/};
 { const _cd = cardDesc; cardDesc = function(c){
   let h = _cd.apply(this, arguments);
-  try { const key = c && PB_KEY[c.key], re = key && PB_BOTH[key]; if(re && typeof h === 'string'){ const pb = (stats(c).pbb) || 0; if(pb > 0) h = h.replace(re, (m, a, n, b) => `${a}<b class="up">${+n + pb}</b>${b}`); } } catch(e){}
+  try { const key = c && PB_KEY[c.key], re = key && PB_BOTH[key]; if(re && typeof h === 'string'){ const pb = (stats(c).pbv) || 0; if(pb > 0) h = h.replace(re, (m, a, n, b) => `${a}<b class="up">${+n + pb}</b>${b}`); } } catch(e){}
   return h; }; }
 for(const key in PB_BOTH){ const d = STATUS[key]; if(!d || !d.tip) continue; const _t = d.tip;
-  d.tip = function(n, u){ let t = _t.apply(this, arguments); try { const pb = pbBn(u, key); if(pb > 0) t = key === 'heartForest' ? t.replace(/(heal )(\d+)/i, (m, a, x) => a + (+x + pb)) : t.replace(/(deal )(\d+)( damage)/, (m, a, x, b) => a + (+x + pb) + b); } catch(e){} return t; }; }
+  d.tip = function(n, u){ let t = _t.apply(this, arguments); try { const pb = pbBn(u, key, 2); if(pb > 0) t = key === 'heartForest' ? t.replace(/(heal )(\d+)/i, (m, a, x) => a + (+x + pb)) : t.replace(/(deal )(\d+)( damage)/, (m, a, x, b) => a + (+x + pb) + b); } catch(e){} return t; }; }

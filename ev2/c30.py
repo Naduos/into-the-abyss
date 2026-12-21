@@ -207,6 +207,7 @@ _js += '\n' + open(_D + 'perf1220.js').read()   # 20.12.: Leistung 4 Helden Teil
 _js += '\n' + open(_D + 'tipscale.js').read()   # 20.12.: Status-Tooltips skalieren mit der Spielflaeche (so gross wie Keyword-Erklaerungen)
 _js += '\n' + open(_D + 'spiritbond_gem.js').read()   # 20.12.: Spirit Bond nimmt Edelsteine (Bonus-Werte als Kartenwerte); ganz am Ende, nach gem_status_fx/gem_vals/bal1214_b
 _js += '\n' + open(_D + 'valcards.js').read()   # 20.12.: Value-Gem auf weiteren Karten mit eigenem Code (Sonata, Sacrifice-Block, White Hart, Dreamcatcher, Reverberation, Heart of the Network, Sockel)
+_js += '\n' + open(_D + 'gem_audit_fix.js').read()   # 21.12.: Gem-Audit: Sockel-Sperren fuer wirkungslose Gems
 _js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (Talentbaum-Daten, Konto-XP/Level, Speicher, Start-Aktion, Achievement-XP); vor meta_ui.js
 _js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B (Wirkungen der allgemeinen Knoten)
 _js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase C (Klassenknoten VC/MCR/CCR/SCR je Subklasse)
