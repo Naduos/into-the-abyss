@@ -657,9 +657,9 @@ function muRunEnd(won, instant){
   const host = document.getElementById('rcp'); if(!host || host.querySelector('.mu-rx')) return;
   const lvlNow = muLvl(), xpNow = metaXp(), max = META_MAX_PTS;
   let G = META.lastGain; if(!G || G.xpAfter !== xpNow) G = {xpBefore:xpNow, xpAfter:xpNow, lvlBefore:lvlNow, lvlAfter:lvlNow, gained:0, parts:[], ptsBefore:Math.min(max, lvlNow), ptsAfter:Math.min(max, lvlNow)};
-  const WHY = {run:'Run score (rooms, bosses, difficulty)', defeat:'Defeat, halved', achievements:'Achievements'};
+  const WHY = {run:'Run score', defeat:'Defeat, halved', achievements:'Achievements'};
   const nxL = G.lvlAfter + 1, nxR = nxL <= max ? '+1 talent point' : 'no more points, level only';
-  const tip = (G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.') + `<br><b>Next:</b> level ${nxL}, ${nxR}`;
+  const tip = (G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.') + `<br><span style="color:#ffd870">Next:</span> level ${nxL}, ${nxR}`;
   const L = document.createElement('div'); L.className = 'mu-rx l'; L.dataset.tip = 'XP'; L.dataset.tiph = encodeURIComponent(`<b>Player XP</b><div>${tip}</div>`);
   L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span><span class="mu-rxx"></span></div>`;
   const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
