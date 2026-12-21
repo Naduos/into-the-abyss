@@ -36,7 +36,8 @@ function mfxCardNodes(){      // gecacht je S.meta
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
   try { if(c && s && !c.rune && mfxCardNodes()){ const h = heroOfCard(c); if(h && h.hero){ const d = cardD(c);
-    if(d.type === 'attack' && metaHas(h, 'MNL') && (s.dmg > 0 || s.dmgMax > 0)){ const v = gemMulti(s) ? 1 : 2; s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); }
+    if(metaHas(h, 'MNL') && (s.dmg > 0 || s.dmgMax > 0)){   // 21.12.: alle Schadenskarten, nicht nur Attacks
+ const v = gemMulti(s) ? 1 : 2; s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); }
     if(d.type === 'block' && metaHas(h, 'VBN2')){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 2; }
     if(metaHas(h, 'SN2')){ if(s.heal > 0) s.heal += 2; if(s.healAll > 0) s.healAll += 1;
       /* Heilung ueber Zeit: jeder Tick +2 (Einzelziel) bzw. +1 (alle), wie Value-Gems; im Wrath (Radiant Burn) nicht */
@@ -45,7 +46,7 @@ function mfxCardNodes(){      // gecacht je S.meta
 /* Executioner: Gegner unter 25 % HP, +1 Schaden je Treffer (Einzeltreffer +2); wie Edelstein-Schaden vor Crit/Prozent */
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
   let add = 0;
-  try { if(K && K.atk && mfxHero(h) && metaHas(h, 'MN2') && t && !t.hero && krPct(t) < 25) add = gemMulti(s) ? 1 : 2; } catch(e){}
+  try { if(K && (K.atk || K.dmgc) && mfxHero(h) && metaHas(h, 'MN2') && t && !t.hero && krPct(t) < 25) add = gemMulti(s) ? 1 : 2; } catch(e){}
   if(!add) return _kh.apply(this, arguments);
   h.kxTurnDmg = (h.kxTurnDmg || 0) + add;
   try { return _kh.apply(this, arguments); } finally { h.kxTurnDmg -= add; } }; }

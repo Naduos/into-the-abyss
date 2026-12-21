@@ -1,6 +1,6 @@
 /* === GLADIATOR-NEUAUFLAGE (29.11.2026): 44 Karten rund um Block, Konter, Crit. Präfix gl === */
-DRUNK_OPTS.glAdapt = [{id:'gOff', name:'Offensive', text:'Your next 2 Attacks deal +6 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 20 Block.'}];
-DRUNK_OPTS.glAdaptUp = [{id:'gOff', name:'Offensive', text:'Your next 2 Attacks deal +9 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 26 Block.'}];
+DRUNK_OPTS.glAdapt = [{id:'gOff', name:'Offensive', text:'Your next 2 damage cards deal +6 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 20 Block.'}];
+DRUNK_OPTS.glAdaptUp = [{id:'gOff', name:'Offensive', text:'Your next 2 damage cards deal +9 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 26 Block.'}];
 krAdd({
   // Common
   gshieldup:     {name:'Shield Up',           rarity:'common', cost:1, type:'block', block:9, selfOnly:true, up:{block:4}, upText:'13 Block', artFrom:'scutum'},
@@ -18,7 +18,7 @@ krAdd({
   gcombatmom:    {name:'Combat Momentum',     rarity:'uncommon', cost:1, type:'skill', kx:{blkReq:8, blkE:1, blkDraw:1}, up:{kx:{blkReq:-2, blkE:1}}, upText:'6 Block, 2 Energy', artFrom:'battlecry'},
   gglchallenge:  {name:"Gladiator's Challenge", rarity:'uncommon', cost:2, type:'skill', block:12, selfOnly:true, kx:{taunt:2}, up:{block:6, kx:{taunt:1}}, upText:'3 turns, 18 Block', artFrom:'bladestorm'},
   gpunishing:    {name:'Punishing Blow',      rarity:'uncommon', cost:2, type:'attack', dmg:14, kx:{critIfBlock:10}, up:{dmg:4, kx:{critIfBlock:-2}}, upText:'18, Crit at 8 Block', artFrom:'earthshaker'},
-  gsandstorm:    {name:'Sandstorm Tactics',   rarity:'uncommon', cost:1, type:'block', block:8, selfOnly:true, kx:{nextPierce:1}, up:{block:4, kx:{nextPierce:1}}, upText:'12 Block, next 2 Attacks'},
+  gsandstorm:    {name:'Sandstorm Tactics',   rarity:'uncommon', cost:1, type:'block', block:8, selfOnly:true, kx:{nextPierce:1}, up:{block:4, kx:{nextPierce:1}}, upText:'12 Block, next 2 damage cards'},
   gduelist:      {name:"Duelist's Rhythm",    rarity:'uncommon', cost:1, type:'skill', kx:{nextDmg:3, nextUses:2, nextTurn:1, nextHitDraw:1}, up:{kx:{nextDmg:2}}, upText:'+5 damage', artFrom:'feint'},
   gbloodshed:    {name:'Arena Bloodshed',     rarity:'uncommon', cost:2, type:'attack', dmg:14, kx:{healSelf:4, healBlk:3}, up:{dmg:4, kx:{healSelf:2, healBlk:1}}, upText:'18, heal 6 or 10', artFrom:'bloodbath'},
   gunshaken:     {name:'Unshaken',            rarity:'uncommon', cost:2, type:'block', block:18, selfOnly:true, kx:{lo50Block:8}, up:{block:6, kx:{lo50Block:4}}, upText:'24, +12', artFrom:'attrition'},
@@ -27,7 +27,7 @@ krAdd({
   gtactical:     {name:'Tactical Opening',    rarity:'uncommon', cost:1, type:'skill', kx:{nextDmg:5, nextCritBlk:15}, up:{kx:{nextDmg:3, nextCritBlk:-3}}, upText:'+8, Crit at 12 Block', artFrom:'netthrow'},
   // Rare
   gchampstrike:  {name:"Champion's Strike",   rarity:'rare', cost:3, type:'attack', dmg:24, kx:{blk15Pct:50}, up:{dmg:6, kx:{blk15Pct:25}}, upText:'30, +75%', artFrom:'champion'},
-  gironglad:     {name:'Iron Gladiator',      rarity:'rare', cost:2, type:'buff', buff:{key:'ironGlad', n:2}, buffText:'Whenever you gain Block, your next Attack gains +2 damage.', up:{buffN:2}, upText:'+4 damage', artFrom:'titanstrike'},
+  gironglad:     {name:'Iron Gladiator',      rarity:'rare', cost:2, type:'buff', buff:{key:'ironGlad', n:2}, buffText:'Whenever you gain Block, your next damage card gains +2 damage.', up:{buffN:2}, upText:'+4 damage', artFrom:'titanstrike'},
   garenadom:     {name:'Arena Dominance',     rarity:'rare', cost:2, type:'skill', block:20, selfOnly:true, kx:{taunt:2, arenaDom:1}, up:{block:5, kx:{arenaDom:1}}, upText:'25 Block, 2 Energy', artFrom:'chariot'},
   gbloodchamp:   {name:'Bloodied Champion',   rarity:'rare', cost:2, type:'attack', dmg:20, kx:{critIfLo:50}, up:{dmg:6, kx:{critIfLo:10}}, upText:'26, Crit below 60%', artFrom:'bloodstrike'},
   gperfectdef:   {name:'Perfect Defense',     rarity:'rare', cost:2, type:'block', block:25, selfOnly:true, kx:{nextDmg:10, nextNeedBlock:1, endTurn:1}, up:{block:7, kx:{nextDmg:4}}, upText:'32 Block, +14', artFrom:'perfectform'},
@@ -36,7 +36,7 @@ krAdd({
   gadapt:        {name:'Battle Adaptation',   rarity:'rare', cost:2, type:'skill', kx:{adapt:1, adaptDmg:6, adaptBlk:20}, up:{kx:{adapt:1, adaptDmg:3, adaptBlk:6}}, upText:'+9 or 26 Block', artFrom:'netandtrident'},
   gshieldexpl:   {name:'Shield Explosion',    rarity:'rare', cost:3, type:'attack', kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:25}}, upText:'150%'},
   // Epic
-  gcolosseum:    {name:'Colosseum Champion',  rarity:'epic', cost:3, type:'buff', buff:{key:'colChamp', n:1}, buffText:'Whenever you kill an enemy: gain 10 Block, your next Attack deals +10 damage.', buffTextUp:'Whenever you kill an enemy: gain <b class="up">15</b> Block, your next Attack deals <b class="up">+15</b> damage.', up:{buffN:1}, upText:'15 Block, +15', artFrom:'emperorfavor'},
+  gcolosseum:    {name:'Colosseum Champion',  rarity:'epic', cost:3, type:'buff', buff:{key:'colChamp', n:1}, buffText:'Whenever you kill an enemy: gain 10 Block, your next damage card deals +10 damage.', buffTextUp:'Whenever you kill an enemy: gain <b class="up">15</b> Block, your next damage card deals <b class="up">+15</b> damage.', up:{buffN:1}, upText:'15 Block, +15', artFrom:'emperorfavor'},
   gendlessduel:  {name:'Endless Duel',        rarity:'epic', cost:3, type:'attack', dmg:12, hits:3, kx:{hasBlockAdd:3}, up:{dmg:4, kx:{hasBlockAdd:1}}, upText:'16 per hit, +4', artFrom:'whirlwind'},
   gunbchamp:     {name:'Unbreakable Champion',rarity:'epic', cost:3, type:'buff', buff:{key:'unbChamp', n:1}, buffText:'The first time each turn you fall below 50% HP: gain 20 Block and 1 Energy.', buffTextUp:'The first time each turn you fall below 50% HP: gain <b class="up">30</b> Block and <b class="up">2</b> Energy.', up:{buffN:1}, upText:'30 Block, 2 Energy', artFrom:'freedom'},
   gcrowdroar:    {name:"Crowd's Roar",        rarity:'epic', cost:3, type:'block', block:15, selfOnly:true, kx:{turnDmg:8, blk20Draw:2}, up:{block:5, kx:{turnDmg:4}}, upText:'+12, 20 Block', artFrom:'crowdroar'},
@@ -46,7 +46,7 @@ krAdd({
   gbarrage:      {name:'Shieldstrike Barrage',rarity:'epic', cost:4, type:'attack', aoe:true, kx:{blockDmgPct:100}, up:{kx:{blockDmgPct:25}}, upText:'125%'},
   gcounterhit:   {name:'Counterhit',          rarity:'epic', cost:3, type:'buff', buff:{key:'counterhit', n:100}, buffNoCap:true, buffText:'Whenever you are attacked and still have Block after the hit, deal damage equal to your remaining Block back to the attacker.', buffTextUp:'Whenever you are attacked and still have Block after the hit, deal damage equal to <b class="up">150%</b> of your remaining Block back to the attacker.', up:{buffN:50}, upText:'150%'},
   // Legendary
-  gking:         {name:'King of the Arena',   rarity:'legendary', cost:4, type:'buff', buff:{key:'kingArena', n:1}, buffText:'Whenever you gain Block, your next Attack gains +2 damage. Whenever you deal Attack damage, gain 3 Block. Whenever you kill an enemy, gain 1 Energy.', buffTextUp:'Whenever you gain Block, your next Attack gains <b class="up">+3</b> damage. Whenever you deal Attack damage, gain <b class="up">5</b> Block. Whenever you kill an enemy, gain <b class="up">2</b> Energy.', up:{buffN:1}, upText:'+3, 5 Block, 2 Energy'},
+  gking:         {name:'King of the Arena',   rarity:'legendary', cost:4, type:'buff', buff:{key:'kingArena', n:1}, buffText:'Whenever you gain Block, your next damage card gains +2 damage. Whenever you deal Attack damage, gain 3 Block. Whenever you kill an enemy, gain 1 Energy.', buffTextUp:'Whenever you gain Block, your next damage card gains <b class="up">+3</b> damage. Whenever you deal Attack damage, gain <b class="up">5</b> Block. Whenever you kill an enemy, gain <b class="up">2</b> Energy.', up:{buffN:1}, upText:'+3, 5 Block, 2 Energy'},
   gshowdown:     {name:'Final Showdown',      rarity:'legendary', cost:4, type:'attack', dmg:40, kx:{critIfBlock:15, lo50Pct:50}, up:{dmg:10, kx:{lo50Pct:25}}, upText:'50, +75%', artFrom:'strike'},
   gpeople:       {name:"The People's Champion", rarity:'legendary', cost:4, type:'block', block:35, selfOnly:true, kx:{nextDmg:10, nextUses:3, nextKillDraw:2}, up:{block:10, kx:{nextDmg:4}}, upText:'45 Block, +14'},
   gaegiscata:    {name:'Aegis Cataclysm',     rarity:'legendary', cost:3, type:'attack', aoe:true, kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:50}}, upText:'175%'},
@@ -152,7 +152,7 @@ function glDescPost(c, s, d, L){
   if(x.nextCritBlk) L.push(cnd(blk >= x.nextCritBlk, `If you have at least <b${x.nextCritBlk < b('nextCritBlk') ? ' class="up"' : ''}>${x.nextCritBlk}</b> Block: it also gains <b>Crit</b>.`));
   if(x.nextPierce) L.push(`Your next ${x.nextPierce > 1 ? `<b class="up">${x.nextPierce}</b> Attacks` : 'Attack'} this turn ${x.nextPierce > 1 ? 'ignore' : 'ignores'} enemy Block.`);
   if(x.healSelf) L.push(`Heal ${v('healSelf')} HP, or <b>${x.healSelf + x.healBlk}</b> if you have Block.`);
-  if(x.adapt) L.push(`Choose one: your next 2 Attacks deal +${v('adaptDmg')} damage, or gain ${v('adaptBlk')} Block.`);
+  if(x.adapt) L.push(`Choose one: your next 2 damage cards deal +${v('adaptDmg')} damage, or gain ${v('adaptBlk')} Block.`);
   if(x.endTurn) L.push('<b>End your turn.</b>');
 }
 function glKeywords(c, s, d, add){

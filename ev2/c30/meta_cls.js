@@ -17,7 +17,7 @@ function mcStats(h, c, s){
   if(sp === 'barbarian' && has('SCR') && d.type === 'skill' && s.heal > 0) s.heal += krLo(h, 25) ? 3 : krLo(h, 50) ? 2 : 1;
   if(sp === 'deadeye' && has('VC') && s.ax && (s.ax.cov || s.ax.covSelf || s.ax.covAll)){ const a = {...s.ax}; for(const q of ['cov', 'covSelf', 'covAll']) if(a[q]) a[q] += 1; s.ax = a; }
   if(sp === 'rift' && c.rune){ if(has('VC') && d.type === 'block'){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 1; }
-    if(has('MCR') && d.type === 'attack' && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } } }
+    if(has('MCR') && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } } }
   if(sp === 'stormweaver' && has('MCR') && k === 'sparkarrow' && s.dmg > 0) s.dmg += 1;
   if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
   if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
@@ -25,13 +25,13 @@ function mcStats(h, c, s){
   if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
-  try { if(c && c.sfGift && s && s.dmg > 0 && CARDS[c.key] && CARDS[c.key].sfGift === 'off' && cardD(c).type === 'attack' && mfxOn() && mcFind('soulforger', 'MCR')){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } } } catch(e){}
+  try { if(c && c.sfGift && s && s.dmg > 0 && CARDS[c.key] && CARDS[c.key].sfGift === 'off' && mfxOn() && mcFind('soulforger', 'MCR')){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } } } catch(e){}
   try { if(c && s && mfxOn() && mcAnyCls()){ const h = heroOfCard(c); if(h && h.hero && metaNodes(h).length) mcStats(h, c, s); } } catch(e){ console.error(e); }
   return s; }; }
 
 /* ---------- Schaden pro Treffer: krHit ---------- */
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
-  try { if(K && K.atk && mcOn(h) && mcAnyCls()){ const sp = h.spec;
+  try { if(K && (K.atk || K.dmgc) && mcOn(h) && mcAnyCls()){ const sp = h.spec;
     if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
     if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
     if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
@@ -41,7 +41,7 @@ function mcStats(h, c, s){
       if(metaHas(h, 'VC') || metaHas(h, 'SCR')){ if(h.mcHn && h.mcHn.r === S.round) h.mcHn.n++; else h.mcHn = {r:S.round, n:1};
         if(h.mcHn.n % 5 === 0){ if(metaHas(h, 'VC')) gainBlock(h, 2, true); if(metaHas(h, 'SCR')){ const l = mcLowest(); if(l) gainBlock(l, 2, true); } } } } } } catch(e){ console.error(e); }
   let out = _kh.apply(this, [h, s, t, K, amount]);
-  try { if(K && K.atk && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}   // nach dem Crit: genau +1 / +2
+  try { if(K && (K.atk || K.dmgc) && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}   // nach dem Crit: genau +1 / +2
   return out; }; }
 
 /* ---------- Reduktionen (Deadeye SCR, Dreamweaver SCR, Plaguedoctor VC/SCR): gleiche Zahl in Kampf und Vorschau ---------- */

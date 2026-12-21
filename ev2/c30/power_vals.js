@@ -122,7 +122,7 @@ pwDef('retribincarn', 'retInc', {more:['pct', 50, 75], thorn:['buff', 5, 7]},
 pwDef('celestialfort', 'celFort', {block:['block', 10, 15], thorn:['buff', 3, 5]},
   'Whenever you Taunt, ALL heroes gain {block} Block. Whenever you gain Block, gain {thorn} Thorns.', {noPb:1});
 pwDef('gcolosseum', 'colChamp', {block:['block', 20, 25], dmg:['dmg', 20, 25]},
-  'Whenever you kill an enemy: gain {block} Block, your next Attack deals +{dmg} damage.', {noPb:1});
+  'Whenever you kill an enemy: gain {block} Block, your next damage card deals +{dmg} damage.', {noPb:1});
 pwDef('sleepingeyes', 'sleepingeyes', {dream:['debuff', 1, 1], draw:['draw', 1, 1], energy:['energy', 0, 1]},
   'Your attacks give enemies with Dream {dream} more Dream. Every Nightmare draws you {draw} card{S:draw}{?energy: and gives {energy} Energy}.');
 pwDef('plagueengine', 'plagueEng', {poison:['poison', 3, 5], bonus:['poison', 2, 4]},
@@ -138,21 +138,21 @@ pwDef('avatarguard', 'guardAvatar', {turns:['dur', 1, 2], more:['pct', 50, 75], 
 pwDef('unbreakfaith', 'unbreak', {block:['block', 15, 20], thorn:['buff', 10, 15]},
   'Whenever you fall below {#50}% HP (once per turn): gain {block} Block and {thorn} Thorns.', {noPb:1});
 pwDef('gking', 'kingArena', {dmg:['dmg', 3, 4], block:['block', 4, 6], energy:['energy', 1, 2]},
-  'Gaining Block gives your next Attack +{dmg} damage. Dealing Attack damage gives {block} Block. Kills give {energy} Energy.', {noPb:1});
+  'Gaining Block gives your next damage card +{dmg} damage. Dealing Attack damage gives {block} Block. Kills give {energy} Energy.', {noPb:1});
 pwDef('gmaster', 'moc', {every:['fix', 3, 2], dmg:['dmg', 10, 10]},
   'Every {~every} Attack you play gains Crit and +{dmg} damage.', {words:{every:{3:'third', 2:'second'}}});
 pwDef('lastdrop', 'lastDrop', {heal:['heal', 15, 25], energy:['energy', 2, 3], ls:['pct', 10, 15]},
-  'Once per turn, when you fall below {#25}% HP: remove all Bleed, heal {heal} HP and gain {energy} Energy. Attacks gain Lifesteal {ls}.');
+  'Once per turn, when you fall below {#25}% HP: remove all Bleed, heal {heal} HP and gain {energy} Energy. Damage cards gain Lifesteal {ls}.');
 
 /* Barbarian, Gladiator, Nightfighter, Tidecaller */
 pwDef('bunstoppable', 'unstop', {energy:['energy', 1, 2], dmg:['dmg', 8, 12]},
-  'The first time each turn you fall below {#25}% HP: gain {energy} Energy, your next Attack gains +{dmg} damage.');
+  'The first time each turn you fall below {#25}% HP: gain {energy} Energy, your next damage card gains +{dmg} damage.');
 pwDef('endlessfury', 'endlessfury', {dmg:['dmg', 3, 4], energy:['energy', 1, 1]},
-  'Every time you lose HP, your next Attack gains +{dmg} damage. The first time each turn you fall below {#25}% HP: gain {energy} Energy.');
+  'Every time you lose HP, your next damage card gains +{dmg} damage. The first time each turn you fall below {#25}% HP: gain {energy} Energy.');
 pwDef('berserkheart', 'bheart', {energy:['energy', 1, 2]},
   'Below {#50}% HP: gain {energy} Energy at the start of each turn.');
 pwDef('unbound', 'unbound', {lo50:['pct', 25, 40], lo25:['pct', 50, 75]},
-  'Below {#50}% HP, your Attacks deal +{lo50} damage. Below {#25}% HP, +{lo25} instead.');
+  'Below {#50}% HP, your damage cards deal +{lo50} damage. Below {#25}% HP, +{lo25} instead.');
 pwDef('gunbchamp', 'unbChamp', {block:['block', 20, 30], energy:['energy', 1, 2]},
   'The first time each turn you fall below {#50}% HP: gain {block} Block and {energy} Energy.', {noPb:1});
 pwDef('pyramid', 'pyramid', {energy:['energy', 1, 1], owed:['debuff', 5, 5]},

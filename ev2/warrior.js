@@ -44,7 +44,7 @@ krAdd({
   bloodiedadv:  {name:'Bloodied Advance',  rarity:'common', cost:1, type:'attack', dmg:7, kx:{pull:1, lo50Dmg:5, lo25Ls:25}, up:{dmg:3, kx:{lo50Dmg:1, lo25Ls:15}}, upText:'10/16 damage, Lifesteal 40%', artFrom:'shoulder'},
   // Uncommon
   bloodletter:  {name:'Bloodletter',       rarity:'uncommon', cost:2, type:'attack', atk:'front', dmg:16, kx:{bleed:6, lo50Bleed:3}, up:{dmg:5, kx:{bleed:2}}, upText:'21 damage, Bleed 8/11', artFrom:'rendsweep'},
-  unrelenting:  {name:'Unrelenting Rage',  rarity:'uncommon', cost:2, type:'buff', buff:{key:'unrelent', n:2}, buffText:'Whenever you lose HP, your next Attack gains +2 damage.', up:{buffN:1}, upText:'+3 damage', artFrom:'warlordfury'},
+  unrelenting:  {name:'Unrelenting Rage',  rarity:'uncommon', cost:2, type:'buff', buff:{key:'unrelent', n:2}, buffText:'Whenever you lose HP, your next damage card gains +2 damage.', up:{buffN:1}, upText:'+3 damage', artFrom:'warlordfury'},
   berserkcharge:{name:"Berserker's Charge",rarity:'uncommon', cost:2, type:'attack', atk:'front', selfDmg:6, dmg:22, up:{selfDmg:-2, dmg:7}, upText:'Lose 4 HP, 29 damage', artFrom:'gore'},
   intimidating: {name:'Intimidating Presence', rarity:'uncommon', cost:2, type:'skill', weakAll:2, kx:{warcry:1, lo50WeakAll:1}, up:{weakAll:1}, upText:'Weak 3, or 4', artFrom:'intimidate'},
   bbloodpact:   {name:'Blood Pact',        rarity:'uncommon', cost:1, type:'skill', selfDmg:8, draw:2, up:{selfDmg:-3, draw:1}, upText:'Lose 5 HP, draw 3', artFrom:'bloodpact'},
@@ -55,24 +55,24 @@ krAdd({
   bloodforblood:{name:'Blood for Blood',   rarity:'uncommon', cost:1, type:'skill', selfOnly:true, draw:2, kx:{selfBleed:6, nextLs:33, lo50Energy:1}, up:{draw:1, kx:{selfBleed:2, nextLs:17, lo50Energy:1}}, upText:'Bleed 8, draw 3, 50%, 2 Energy'},
   // Rare
   execaxe:      {name:"Executioner's Axe", rarity:'rare', cost:3, type:'attack', atk:'front', dmg:27, kx:{critBelow:40}, up:{dmg:8, kx:{critBelow:10}}, upText:'35 damage, Crit below 50%', artFrom:'executioner'},
-  bloodrage:    {name:'Blood Rage',        rarity:'rare', cost:2, type:'buff', buff:{key:'bloodrage', n:5}, buffText:'Below 50% HP, all your Attacks gain +5 damage.', up:{buffN:2}, upText:'+7 damage', artFrom:'bloodavatar'},
+  bloodrage:    {name:'Blood Rage',        rarity:'rare', cost:2, type:'buff', buff:{key:'bloodrage', n:5}, buffText:'Below 50% HP, all your damage cards gain +5 damage.', up:{buffN:2}, upText:'+7 damage', artFrom:'bloodavatar'},
   brampage:     {name:'Rampage',           rarity:'rare', cost:3, type:'attack', atk:'front', dmg:7, hits:3, kx:{lo50Dmg:3}, up:{dmg:2, kx:{lo50Dmg:1}}, upText:'9 per hit, +4', artFrom:'rampage'},
   bbloodlust:   {name:'Bloodlust',         rarity:'rare', cost:2, type:'skill', selfDmg:10, energy:3, kx:{nextPct:50}, up:{selfDmg:-4, kx:{nextPct:25}}, upText:'Lose 6 HP, +75%'},
   fearless:     {name:'Fearless',          rarity:'rare', cost:2, type:'skill', kx:{warcry:1, fear:30, lo50Next:5}, up:{kx:{fear:10, lo50Next:3}}, upText:'40% less, +8 damage', artFrom:'warpaint'},
   carnage:      {name:'Carnage',           rarity:'rare', cost:3, type:'attack', atk:'front', dmg:24, kx:{lostPct:50}, up:{dmg:6, kx:{lostPct:25}}, upText:'30 damage, +75%', artFrom:'decapitate'},
   transfusion:  {name:'Blood Transfusion', rarity:'rare', cost:2, type:'skill', heal:16, selfOnly:true, kx:{lo25Heal:9, lo25Cleanse:1}, up:{heal:4, kx:{lo25Heal:3}}, upText:'Heal 20 or 32'},
-  bunstoppable: {name:'Unstoppable',       rarity:'rare', cost:3, type:'buff', buff:{key:'unstop', n:1}, buffText:'The first time each turn you fall below 25% HP: gain 1 Energy, your next Attack gains +8 damage.', buffTextUp:'The first time each turn you fall below 25% HP: gain <b class="up">2</b> Energy, your next Attack gains <b class="up">+12</b> damage.', up:{buffN:1}, upText:'2 Energy, +12 damage', artFrom:'unstoppable'},
+  bunstoppable: {name:'Unstoppable',       rarity:'rare', cost:3, type:'buff', buff:{key:'unstop', n:1}, buffText:'The first time each turn you fall below 25% HP: gain 1 Energy, your next damage card gains +8 damage.', buffTextUp:'The first time each turn you fall below 25% HP: gain <b class="up">2</b> Energy, your next damage card gains <b class="up">+12</b> damage.', up:{buffN:1}, upText:'2 Energy, +12 damage', artFrom:'unstoppable'},
   crazedcharge: {name:'Blood-Crazed Charge', rarity:'rare', cost:3, type:'attack', selfDmg:8, dmg:24, kx:{pull:1, ls:10}, up:{selfDmg:-3, dmg:8}, upText:'Lose 5 HP, 32 damage'},
   ruinouscleave:{name:'Ruinous Cleave',    rarity:'rare', cost:3, type:'attack', atk:'front', dmg:20, kx:{consumeBleed:2, ls:50}, up:{dmg:6, kx:{consumeBleed:1, ls:25}}, upText:'26 damage, +3 per Bleed, 75%', artFrom:'skullsplit'},
   // Epic
   mountainsplit:{name:'Mountain Splitter', rarity:'epic', cost:4, type:'attack', atk:'front', dmg:38, kx:{lo50Pct:50}, up:{dmg:10, kx:{lo50Pct:25}}, upText:'48 damage, +75%'},
-  endlessfury:  {name:'Endless Fury',      rarity:'epic', cost:3, type:'buff', buff:{key:'endlessfury', n:3}, buffText:'Every time you lose HP, your next Attack gains +3 damage. The first time each turn you fall below 25% HP: gain 1 Energy.', up:{buffN:1}, upText:'+4 damage'},
+  endlessfury:  {name:'Endless Fury',      rarity:'epic', cost:3, type:'buff', buff:{key:'endlessfury', n:3}, buffText:'Every time you lose HP, your next damage card gains +3 damage. The first time each turn you fall below 25% HP: gain 1 Energy.', up:{buffN:1}, upText:'+4 damage'},
   bloodstorm:   {name:'Bloodstorm',        rarity:'epic', cost:3, type:'attack', atk:'front', dmg:5, hits:4, up:{dmg:2}, upText:'7 per hit', artFrom:'axethrow'},
   berserkheart: {name:"Berserker's Heart", rarity:'epic', cost:3, type:'buff', buff:{key:'bheart', n:1}, buffText:'Below 50% HP: gain 1 Energy at the start of each turn.', up:{buffN:1}, upText:'2 Energy', artFrom:'bloodlust'},
   rupture:      {name:'Rupture',           rarity:'epic', cost:3, type:'attack', atk:'front', selfDmg:10, dmg:32, kx:{bleed:8}, up:{selfDmg:-4, dmg:10, kx:{bleed:4}}, upText:'Lose 6 HP, 42 damage, Bleed 12'},
   warpath:      {name:'Warpath',           rarity:'epic', cost:2, type:'skill', selfDmg:5, kx:{warcry:1, turnDmg:8, lo50Draw:2}, up:{selfDmg:-2, kx:{turnDmg:4}}, upText:'+12 damage, lose 3 HP', artFrom:'warbanner'},
   bloodreaper:  {name:'Blood Reaper',      rarity:'epic', cost:3, type:'attack', atk:'front', dmg:32, kx:{ls:25}, up:{dmg:10, kx:{ls:8}}, upText:'42 damage, 33%'},
-  soakedfrenzy: {name:'Blood-Soaked Frenzy', rarity:'epic', cost:3, type:'buff', buff:{key:'soaked', n:4}, buffText:'Whenever you apply Bleed to yourself, your next Attack gains +4 damage per stack.', up:{buffN:1}, upText:'+5 per stack', artFrom:'bloodfrenzy'},
+  soakedfrenzy: {name:'Blood-Soaked Frenzy', rarity:'epic', cost:3, type:'buff', buff:{key:'soaked', n:4}, buffText:'Whenever you apply Bleed to yourself, your next damage card gains +4 damage per stack.', up:{buffN:1}, upText:'+5 per stack', artFrom:'bloodfrenzy'},
   butchermarch: {name:"Butcher's March",   rarity:'epic', cost:3, type:'attack', dmg:14, hits:2, kx:{pull:1, killHeal:10}, up:{dmg:4, kx:{killHeal:5}}, upText:'18 per hit, heal 15'},
   reclaimblood: {name:'Reclaim the Blood', rarity:'epic', cost:2, type:'skill', selfOnly:true, kx:{reclaim:3, reclaimE:5}, up:{kx:{reclaim:1, reclaimE:-1}}, upText:'4 HP per Bleed, 1 Energy per 4'},
   ironless:     {name:'Ironless Berserker',rarity:'epic', cost:3, type:'buff', buff:{key:'ironless', n:25}, buffText:'You can no longer gain Block. Instead you take 25% less damage from everything, including your own HP loss.', up:{buffN:10}, upText:'35%', artFrom:'toughhide'},
@@ -80,14 +80,14 @@ krAdd({
   reservoir:    {name:'Blood Reservoir',   rarity:'epic', cost:4, type:'skill', selfOnly:true, kx:{resCut:25, resConv:100}, up:{kx:{resCut:-10, resConv:50}}, upText:'Max HP cut only 15%, +50% Block'},
   // Legendary
   worldbreaker: {name:'Worldbreaker',      rarity:'legendary', cost:5, type:'attack', atk:'front', dmg:55, kx:{lo50Pct:50}, up:{dmg:15, kx:{lo50Pct:25}}, upText:'70 damage, +75%'},
-  unbound:      {name:'Unbound Berserker', rarity:'legendary', cost:4, type:'buff', buff:{key:'unbound', n:1}, buffText:'Below 50% HP, your Attacks deal +25% damage. Below 25% HP, +50% instead.', buffTextUp:'Below 50% HP, your Attacks deal <b class="up">+40%</b> damage. Below 25% HP, <b class="up">+75%</b> instead.', up:{buffN:1}, upText:'+40% / +75%'},
+  unbound:      {name:'Unbound Berserker', rarity:'legendary', cost:4, type:'buff', buff:{key:'unbound', n:1}, buffText:'Below 50% HP, your damage cards deal +25% damage. Below 25% HP, +50% instead.', buffTextUp:'Below 50% HP, your damage cards deal <b class="up">+40%</b> damage. Below 25% HP, <b class="up">+75%</b> instead.', up:{buffN:1}, upText:'+40% / +75%'},
   feastofblood: {name:'Feast of Blood',    rarity:'legendary', cost:4, type:'skill', heal:35, selfOnly:true, kx:{feastPer:2}, up:{heal:10, kx:{feastPer:1}}, upText:'Heal 45, +3 per 10 HP', artFrom:'feast'},
   apocalypse:   {name:'Apocalypse',        rarity:'legendary', cost:4, type:'attack', atk:'front', selfDmg:20, dmg:24, hits:2, up:{selfDmg:-10, dmg:8}, upText:'Lose 10 HP, 2 × 32', artFrom:'ragnarok'},
-  avatarrage:   {name:'Avatar of Rage',    rarity:'legendary', cost:4, type:'buff', buff:{key:'avatarRage', n:3}, buffText:'HP thresholds 85%, 60%, 35%. Attacks +3 damage per threshold you are below. First time each turn below 25% HP: heal 10.',
-                  buffTextUp:'HP thresholds <b class="up">90%, 65%, 40%</b>. Attacks <b class="up">+4</b> damage per threshold you are below. First time each turn below 25% HP: heal <b class="up">15</b>.', up:{buffN:1}, upText:'90/65/40, +4, heal 15'},
+  avatarrage:   {name:'Avatar of Rage',    rarity:'legendary', cost:4, type:'buff', buff:{key:'avatarRage', n:3}, buffText:'HP thresholds 85%, 60%, 35%. Damage cards +3 damage per threshold you are below. First time each turn below 25% HP: heal 10.',
+                  buffTextUp:'HP thresholds <b class="up">90%, 65%, 40%</b>. Damage cards <b class="up">+4</b> damage per threshold you are below. First time each turn below 25% HP: heal <b class="up">15</b>.', up:{buffN:1}, upText:'90/65/40, +4, heal 15'},
   bloodapoc:    {name:'Blood Apocalypse',  rarity:'legendary', cost:4, type:'attack', selfDmg:15, dmg:40, kx:{pull:1, consumeBleed:3}, up:{selfDmg:-5, dmg:15, kx:{consumeBleed:1}}, upText:'Lose 10 HP, 55 damage, +4 per Bleed'},
-  lastdrop:     {name:'The Last Drop',     rarity:'legendary', cost:4, type:'buff', buff:{key:'lastDrop', n:1}, buffText:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal 15 HP and gain 2 Energy. Your Attacks gain Lifesteal 10%.',
-                  buffTextUp:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Your Attacks gain Lifesteal <b class="up">15%</b>.', up:{buffN:1}, upText:'Heal 25, 3 Energy, 15%'},
+  lastdrop:     {name:'The Last Drop',     rarity:'legendary', cost:4, type:'buff', buff:{key:'lastDrop', n:1}, buffText:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal 15 HP and gain 2 Energy. Your damage cards gain Lifesteal 10%.',
+                  buffTextUp:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Your damage cards gain Lifesteal <b class="up">15%</b>.', up:{buffN:1}, upText:'Heal 25, 3 Energy, 15%'},
 }, 'barbarian');
 
 /* ---------- Startdecks (Gladiator/Paladin vorläufig mit allgemeinen Karten, bis ihre Karten kommen) ---------- */
@@ -95,7 +95,7 @@ krAdd({
   const b = by('barbarian');
   b.desc = 'An aggressive front fighter who hurts himself on purpose to become ever more dangerous. His own HP are a resource: the closer he gets to death, the harder his huge two-handed axe hits.';
   b.passiveName = 'Bloodied Fury';
-  b.passive = '<span class="krp"><b class="krhp t0">Below 75% HP</b>: +2 damage on all Attacks.</span><span class="krp"><b class="krhp t1">Below 50% HP</b>: +4 more.</span><span class="krp"><b class="krhp t2">Below 25% HP</b>: all his Attacks Crit.</span><span class="krp krsub">The bonuses stack.</span>';
+  b.passive = '<span class="krp"><b class="krhp t0">Below 75% HP</b>: +2 damage on all damage cards.</span><span class="krp"><b class="krhp t1">Below 50% HP</b>: +4 more.</span><span class="krp"><b class="krhp t2">Below 25% HP</b>: all his damage cards Crit.</span><span class="krp krsub">The bonuses stack.</span>';
   b.tag = 'Berserker';
   b.starter = ['axecleave','axecleave','axecleave','recklessswing','deepwound','bloodrush','savageroar','bloodfeast','braceyourself','braceyourself'];
   by('templar').starter = ['heavystrike','heavystrike','heavystrike','braceyourself','braceyourself','braceyourself','wsecondwind','battlerhythm','cleavingblow','unyielding'];
@@ -137,7 +137,7 @@ function krTurnStart(h){
   if(h.status.bheart && krLo(h, 50) && !h.dead){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + h.status.bheart); if(!PREVIEW) floatText(h, `Berserker's Heart +${h.status.bheart} Energy`, 'blk'); }
   krSyncNext(h);
 }
-function krSyncNext(h){                                                 // Anzeige: „Next Attack +X“ als Status
+function krSyncNext(h){                                                 // Anzeige: „Next damage card +X“ als Status
   if(!h || !h.status) return;
   const L = h.kxNext || [], dmg = L.reduce((t, x) => t + (x.dmg || 0), 0) + (h.kxRage || 0), pct = L.reduce((t, x) => t + (x.pct || 0), 0), ls = L.reduce((t, x) => t + (x.ls || 0), 0);
   if(dmg) h.status.krnext = dmg; else delete h.status.krnext;
@@ -201,7 +201,7 @@ function krHp(t, before){
 /* ---------- Karten: vor/bei/nach den Treffern ---------- */
 function krPre(h, c, s, d, target, recipient){
   glDmgPre(h, s, d);
-  const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), missing:h.maxHp - h.hp};
+  const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), dmgc:!!((s.dmg > 0 || x.wcAoe) && (d.type === 'attack' || ['barbarian', 'templar', 'gladiator'].includes(h.spec))), missing:h.maxHp - h.hp};
   if(x.pull && target && !target.hero && S.enemies.includes(target) && !target.dead && alive()[0] !== target){   // Pull: vor dem Angriff nach vorne ziehen
     const first = alive()[0];
     S.enemies.splice(S.enemies.indexOf(target), 1); S.enemies.splice(S.enemies.indexOf(first), 0, target);
@@ -209,7 +209,7 @@ function krPre(h, c, s, d, target, recipient){
     if(!PREVIEW) refreshUI();
   }
   if(x.pull) s.atkType = 'front';
-  if(K.atk){                                                             // „nächster Angriff“-Boni verbrauchen
+  if(K.dmgc){                                                            // „nächste Schadenskarte“-Boni verbrauchen (21.12.: nicht nur Attacks)
     for(const n of (h.kxNext || [])){ n.uses--; if(n.needBlock && !(h.block > 0)) continue; K.dmg += n.dmg || 0; K.pct += n.pct || 0; K.ls += n.ls || 0; if(n.crit) K.critNext = true; if(n.pierce) K.pierce = true; if((n.killDraw || n.killGold) && !n.kdUsed) (K.killDrawObjs = K.killDrawObjs || []).push(n); if(n.hitDraw && !n.hdUsed){ n.hdUsed = true; K.hitDraw = (K.hitDraw || 0) + n.hitDraw; } }
     K.dmg += h.kxRage || 0; h.kxRage = 0;
     h.kxNext = (h.kxNext || []).filter(n => n.uses > 0); krSyncNext(h);
@@ -227,7 +227,7 @@ function krPre(h, c, s, d, target, recipient){
 }
 function krHit(h, s, t, K, amount){                                     // pro Treffer: flache Boni, Prozente, Crit
   const x = s.kx || {};
-  if(K.atk){
+  if(K.dmgc){                                                            // 21.12.: alle Warrior-/Barbarian-Boni auf allen Schadenskarten (nicht nur Attacks)
     amount += krPassiveDmg(h) + K.dmg + (h.kxTurnDmg || 0) + dmHitAdd(h, s) + (h.hero ? h.status.strength || 0 : 0);
     if(h.status.bloodrage && krLo(h, 50)) amount += h.status.bloodrage;
     if(x.lo50Dmg && krLo(h, 50)) amount += x.lo50Dmg;
@@ -306,7 +306,7 @@ function krDescPre(c, s, d, L){
   const x = s.kx || {};
   if(x.warcry) L.push('<b>War Cry</b>.');
   if(x.pull) L.push('Pull any enemy to the front row.');
-  if(CND_CTX && CND_CTX.live && CND_CTX.h && CND_CTX.h.spec === 'barbarian' && s.dmg && d.type === 'attack' && krStage(CND_CTX.h) >= 3) L.push('<b class="up">Crit</b> (Bloodied Fury).');
+  if(CND_CTX && CND_CTX.live && CND_CTX.h && CND_CTX.h.spec === 'barbarian' && (s.dmg || x.wcAoe) && krStage(CND_CTX.h) >= 3) L.push('<b class="up">Crit</b> (Bloodied Fury).');
   plDescPre(c, s, d, L);
 }
 function krDescPost(c, s, d, L){
@@ -319,11 +319,11 @@ function krDescPost(c, s, d, L){
   if(x.selfBleed) L.push(`Apply ${v('selfBleed')} Bleed to yourself.`);
   if(x.shake) L.push(`ALL enemies deal ${v('shake')} less damage on their next attack.`);
   if(x.fear) L.push(`ALL enemies deal ${v('fear')}% less damage this turn.`);
-  if(x.nextDmg) L.push(x.nextUses > 1 ? `Your next <b>${x.nextUses}</b> Attacks${x.nextTurn ? ' this turn' : ''} gain +${v('nextDmg')} damage.` : `Your next Attack${x.nextTurn ? ' this turn' : ''} gains +${v('nextDmg')} damage.`);
-  if(x.nextPct) L.push(`Your next Attack deals +${v('nextPct')}% damage.`);
-  if(x.nextLs) L.push(`Your next Attack gains Lifesteal ${v('nextLs')}%.`);
-  if(x.fade) L.push('Your next Attack costs 1 less.');
-  if(x.turnDmg) L.push(`Your Attacks this turn gain +${v('turnDmg')} damage.`);
+  if(x.nextDmg) L.push(x.nextUses > 1 ? `Your next <b>${x.nextUses}</b> damage cards${x.nextTurn ? ' this turn' : ''} gain +${v('nextDmg')} damage.` : `Your next damage card${x.nextTurn ? ' this turn' : ''} gains +${v('nextDmg')} damage.`);
+  if(x.nextPct) L.push(`Your next damage card deals +${v('nextPct')}% damage.`);
+  if(x.nextLs) L.push(`Your next damage card gains Lifesteal ${v('nextLs')}%.`);
+  if(x.fade) L.push('Your next damage card costs 1 less.');
+  if(x.turnDmg) L.push(`Your damage cards this turn gain +${v('turnDmg')} damage.`);
   if(x.blockBonus) L.push(cnd(CND_CTX && CND_CTX.live && alive().some(e => e.block > 0), `If the enemy has Block: +${v('blockBonus')} damage.`));
   if(x.debuffBonus) L.push(cnd(CND_CTX && CND_CTX.live && alive().some(e => ENEMY_DEBUFFS.concat(['bleed']).some(k => (e.status[k] || 0) > 0)), `If the enemy has a debuff: +${v('debuffBonus')} damage.`));
   if(x.execPct) L.push(cnd(CND_CTX && CND_CTX.live && alive().some(e => krPct(e) < x.execPct), `If the enemy is below <b${x.execPct > b('execPct') ? ' class="up"' : ''}>${x.execPct}%</b> HP: +${x.execBonus || 50}% damage.`));
@@ -338,12 +338,12 @@ function krDescPost(c, s, d, L){
   if(x.lo50WeakAll) L.push(cnd(krCnd(50), `Below 50% HP: Weak <b>${s.weakAll + x.lo50WeakAll}</b> instead.`));
   if(x.lo50Energy) L.push(cnd(krCnd(50), `Below 50% HP: gain ${v('lo50Energy')} Energy.`));
   if(x.lo50Draw) L.push(cnd(krCnd(50), `Below 50% HP: draw <b>${x.lo50Draw}</b> cards.`));
-  if(x.lo50Next) L.push(cnd(krCnd(50), `Below 50% HP: your next Attack gains +${v('lo50Next')} damage.`));
+  if(x.lo50Next) L.push(cnd(krCnd(50), `Below 50% HP: your next damage card gains +${v('lo50Next')} damage.`));
   if(x.lsLowE != null){ L.push(cnd(krCnd(30), `Below 30% HP: gain ${v('lsLowE')} Energy.`)); L.push(cnd(CND_CTX && CND_CTX.live && !krLo(CND_CTX.h, 30), `Otherwise: lose <b>${x.lsHp}</b> HP and gain ${v('lsE')} Energy.`)); }
   if(x.cleanse) L.push(`Remove ${v('cleanse')} debuff stack${x.cleanse > 1 ? 's' : ''} from yourself.`);
   if(x.reclaim){ L.push(`Remove all your Bleed and heal ${v('reclaim')} HP per stack.`); L.push(cnd(krCnd(25), `Below 25% HP: gain 1 Energy per <b${x.reclaimE < b('reclaimE') ? ' class="up"' : ''}>${x.reclaimE}</b> Bleed removed.`)); }
   if(x.resCut) L.push(`Reduce your Max HP by <b${x.resCut < b('resCut') ? ' class="up"' : ''}>${x.resCut}%</b> for this fight. Excess healing becomes Block${x.resConv > 100 ? ` <b class="up">(+${x.resConv - 100}%)</b>` : ''}.`);
-  if(x.feastPer) L.push(`Your next 3 Attacks gain +${v('feastPer')} damage for every 10 HP you were missing.`);
+  if(x.feastPer) L.push(`Your next 3 damage cards gain +${v('feastPer')} damage for every 10 HP you were missing.`);
   if(x.killHeal) L.push(cnd(false, `If this kills: heal ${v('killHeal')} HP.`));
   if(x.ls) L.push(`<b>Lifesteal</b> ${v('ls')}%.`);
   if(x.lo25Ls) L.push(cnd(krCnd(25), `Below 25% HP: <b>Lifesteal</b> ${v('lo25Ls')}%.`));

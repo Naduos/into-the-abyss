@@ -62,12 +62,12 @@ Object.assign(STATUS, {
   veteran:   {icon:'veteranIcon',   tip:n => `Arena Veteran (buff): your first Attack each turn deals +${n} damage.`},
   arenaGuard:{icon:'arenaGuardIcon',tip:n => `Arena Guard: if an enemy attacks you before your next turn, gain ${n} Block.`},
   arenaDom:  {icon:'arenaDomIcon',  tip:n => `Arena Dominance: the first time an enemy attacks you this turn, gain ${n} Energy.`},
-  ironGlad:  {icon:'ironGladIcon',  tip:n => `Iron Gladiator (buff): whenever you gain Block, your next Attack gains +${n} damage.`},
+  ironGlad:  {icon:'ironGladIcon',  tip:n => `Iron Gladiator (buff): whenever you gain Block, your next damage card gains +${n} damage.`},
   glEndure:  {icon:'glEndureIcon',  tip:n => `Gladiator's Endurance (buff): whenever you take damage while you have Block, gain ${n} Block at the start of your next turn.`},
-  colChamp:  {icon:'colChampIcon',  flag:true, tip:n => `Colosseum Champion (buff): on kill gain ${n >= 2 ? 15 : 10} Block, your next Attack +${n >= 2 ? 15 : 10} damage.`},
+  colChamp:  {icon:'colChampIcon',  flag:true, tip:n => `Colosseum Champion (buff): on kill gain ${n >= 2 ? 15 : 10} Block, your next damage card +${n >= 2 ? 15 : 10} damage.`},
   unbChamp:  {icon:'unbChampIcon',  flag:true, tip:n => `Unbreakable Champion (buff): the first time each turn you fall below 50% HP, gain ${n >= 2 ? 30 : 20} Block and ${n >= 2 ? 2 : 1} Energy.`},
   moc:       {icon:'mocIcon', show:(n, u) => `${(u && u.kxMoc) || 0}/${n}`, tip:(n, u) => `Master of Combat (buff): every ${n === 2 ? 'second' : 'third'} Attack gains Crit and +10 damage. Count: ${(u && u.kxMoc) || 0}/${n}.`},
   counterhit:{icon:'counterhitIcon',tip:n => `Counterhit (buff): when you are attacked and still have Block, deal ${n}% of your remaining Block back to the attacker.`},
-  kingArena: {icon:'kingArenaIcon', flag:true, tip:n => `King of the Arena (buff): gaining Block: next Attack +${n >= 2 ? 3 : 2}; dealing Attack damage: +${n >= 2 ? 5 : 3} Block; kill: +${n >= 2 ? 2 : 1} Energy.`},
+  kingArena: {icon:'kingArenaIcon', flag:true, tip:n => `King of the Arena (buff): gaining Block: next damage card +${n >= 2 ? 3 : 2}; dealing Attack damage: +${n >= 2 ? 5 : 3} Block; kill: +${n >= 2 ? 2 : 1} Energy.`},
 });
 Object.assign(STATUS_LABEL, {veteran:'Arena Veteran', arenaGuard:'Arena Guard', arenaDom:'Arena Dominance', ironGlad:'Iron Gladiator', glEndure:"Gladiator's Endurance", colChamp:'Colosseum Champion', unbChamp:'Unbreakable Champion', moc:'Master of Combat', counterhit:'Counterhit', kingArena:'King of the Arena'});

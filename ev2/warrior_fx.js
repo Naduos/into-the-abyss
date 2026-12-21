@@ -64,7 +64,7 @@ Object.assign(SVG, {
   bloodiedKwIcon: KRI('<rect x="4" y="15" width="32" height="10" rx="5" fill="#1a0d10" stroke="#000" stroke-width="2"/><rect x="5" y="16" width="12" height="8" rx="4" fill="#c41a1a"/><path d="M20 10 V30" stroke="#c8ccd4" stroke-width="3"/><path d="M20 10 L17 6 M20 30 L23 34" stroke="#ff4a3a" stroke-width="2.4"/>'),
   pullKwIcon: KRI('<path d="M34 20 H10" stroke="#c8ccd4" stroke-width="3.4" stroke-dasharray="4 2.4"/><path d="M14 12 L6 20 L14 28" stroke="#c8ccd4" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="20" r="5" fill="#8a2a1a" stroke="#2a0402" stroke-width="2"/>'),
 });
-// Anzeige: wie viele Angriffe ein „Next Attack“-Bonus noch haelt (Rest-Zaehler am Status, Tooltip je Zeile)
+// Anzeige: wie viele Angriffe ein „Next damage card“-Bonus noch haelt (Rest-Zaehler am Status, Tooltip je Zeile)
 function krNextGroups(u, key){
   const m = {}; for(const x of ((u && u.kxNext) || [])) if(x[key] && !x.turn) m[x.uses || 1] = (m[x.uses || 1] || 0) + x[key];
   if(key === 'dmg' && u && u.kxRage) m[1] = (m[1] || 0) + u.kxRage;
@@ -72,7 +72,7 @@ function krNextGroups(u, key){
 }
 function krNextMax(u, key){ const g = krNextGroups(u, key); const mx = g.length ? g[0][0] : 0; return mx > 1 ? mx : 0; }
 function krNextTip(u, key, n, fmt){
-  const g = krNextGroups(u, key), at = k => k > 1 ? `${k} Attacks` : 'Attack';
+  const g = krNextGroups(u, key), at = k => k > 1 ? `${k} damage cards` : 'damage card';
   if(g.length <= 1){ const k = g.length ? g[0][0] : 1; return `Next ${at(k)}: ${fmt(n)}.`; }
   return g.map(([k, v], i) => { const t = `${fmt(v)} for the next ${at(k)}`; return i ? t : t.charAt(0).toUpperCase() + t.slice(1); }).join(', ') + '.';
 }
@@ -83,22 +83,22 @@ Object.assign(STATUS, {
   krnext:     {icon:'krnextIcon',    tip:(n, u) => krNextTip(u, 'dmg', n, v => `+${v} damage`),    turns:u => krNextMax(u, 'dmg')},
   krnextpct:  {icon:'krnextpctIcon', tip:(n, u) => krNextTip(u, 'pct', n, v => `+${v}% damage`),   turns:u => krNextMax(u, 'pct')},
   krnextls:   {icon:'krnextlsIcon',  tip:(n, u) => krNextTip(u, 'ls', n, v => `Lifesteal ${v}%`),  turns:u => krNextMax(u, 'ls')},
-  krkillgold: {icon:'krkillgoldIcon', tip:n => `If your next Attack kills an enemy: gain ${n} Gold.`},
+  krkillgold: {icon:'krkillgoldIcon', tip:n => `If your next damage card kills an enemy: gain ${n} Gold.`},
   krturn:     {icon:'krturnIcon',    tip:n => `Warpath: your Attacks this turn gain +${n} damage.`},
-  unrelent:   {icon:'unrelentIcon',  tip:n => `Unrelenting Rage (buff): whenever you lose HP, your next Attack gains +${n} damage.`},
-  endlessfury:{icon:'endlessfuryIcon', tip:n => `Endless Fury (buff): every time you lose HP, your next Attack gains +${n} damage.`},
-  bloodrage:  {icon:'bloodrageIcon', tip:n => `Blood Rage (buff): below 50% HP, all your Attacks gain +${n} damage.`},
-  unstop:     {icon:'unstopIcon',    tip:n => `Unstoppable (buff): the first time each turn you fall below 25% HP, gain ${n} Energy and your next Attack gains +${4 + 4 * n} damage.`},
+  unrelent:   {icon:'unrelentIcon',  tip:n => `Unrelenting Rage (buff): whenever you lose HP, your next damage card gains +${n} damage.`},
+  endlessfury:{icon:'endlessfuryIcon', tip:n => `Endless Fury (buff): every time you lose HP, your next damage card gains +${n} damage.`},
+  bloodrage:  {icon:'bloodrageIcon', tip:n => `Blood Rage (buff): below 50% HP, all your damage cards gain +${n} damage.`},
+  unstop:     {icon:'unstopIcon',    tip:n => `Unstoppable (buff): the first time each turn you fall below 25% HP, gain ${n} Energy and your next damage card gains +${4 + 4 * n} damage.`},
   bheart:     {icon:'bheartIcon',    tip:n => `Berserker's Heart (buff): below 50% HP, gain ${n} Energy at the start of each turn.`},
-  soaked:     {icon:'soakedIcon',    tip:n => `Blood-Soaked Frenzy (buff): whenever you apply Bleed to yourself, your next Attack gains +${n} damage per stack.`},
+  soaked:     {icon:'soakedIcon',    tip:n => `Blood-Soaked Frenzy (buff): whenever you apply Bleed to yourself, your next damage card gains +${n} damage per stack.`},
   ironless:   {icon:'ironlessIcon',  tip:n => `Ironless Berserker (buff): you cannot gain Block, but take ${n}% less damage from everything (also your own HP loss).`},
   unquench:   {icon:'unquenchIcon',  tip:n => `Unquenchable Blood (buff): allies cannot heal you; your own healing is increased by ${n}%.`},
   reservoir:  {icon:'reservoirIcon', tip:n => `Blood Reservoir: Max HP reduced for this fight. Excess healing becomes Block (${n}%).`},
-  unbound:    {icon:'unboundIcon',   flag:true, tip:n => `Unbound Berserker (buff): below 50% HP your Attacks deal +${n >= 2 ? 40 : 25}% damage, below 25% HP +${n >= 2 ? 75 : 50}% instead.`},
+  unbound:    {icon:'unboundIcon',   flag:true, tip:n => `Unbound Berserker (buff): below 50% HP your damage cards deal +${n >= 2 ? 40 : 25}% damage, below 25% HP +${n >= 2 ? 75 : 50}% instead.`},
   avatarRage: {icon:'avatarRageIcon',flag:true, tip:n => `Avatar of Rage (buff): HP thresholds ${n >= 4 ? '90/65/40' : '85/60/35'}%, +${n} damage per threshold you are below, the first time each turn you fall below 25% HP, heal up to ${n >= 4 ? 40 : 35}% HP.`},
   lastDrop:   {icon:'lastDropIcon',  flag:true, tip:n => `The Last Drop (buff): once per turn below 25% HP: remove your Bleed, heal ${n >= 2 ? 25 : 15} HP, gain ${n >= 2 ? 3 : 2} Energy. Attacks: Lifesteal ${n >= 2 ? 15 : 10}%.`},
 });
-Object.assign(STATUS_LABEL, {bleed:'Bleed', shaken:'Shaken', fear:'Fearful', krnext:'Next Attack', krkillgold:'Gold on Kill', unrelent:'Unrelenting Rage', endlessfury:'Endless Fury', bloodrage:'Blood Rage', unstop:'Unstoppable', bheart:"Berserker's Heart",
+Object.assign(STATUS_LABEL, {bleed:'Bleed', shaken:'Shaken', fear:'Fearful', krnext:'Next damage card', krkillgold:'Gold on Kill', unrelent:'Unrelenting Rage', endlessfury:'Endless Fury', bloodrage:'Blood Rage', unstop:'Unstoppable', bheart:"Berserker's Heart",
   soaked:'Blood-Soaked Frenzy', ironless:'Ironless Berserker', unquench:'Unquenchable Blood', reservoir:'Blood Reservoir', unbound:'Unbound Berserker', avatarRage:'Avatar of Rage', lastDrop:'The Last Drop'});
 STATUS_CLS.bleed = 'bleed-f';
 ['bleed', 'shaken', 'fear'].forEach(k => { DEBUFF_SET.add(k); if(!ENEMY_DEBUFFS.includes(k)) ENEMY_DEBUFFS.push(k); });
@@ -106,17 +106,17 @@ if(!HERO_DEBUFF_KEYS.includes('bleed')) HERO_DEBUFF_KEYS.push('bleed');
 DBF_COL.bleed = '#c0182a'; DBF_COL.shaken = '#ff8a6a'; DBF_COL.fear = '#b89adf';
 GLOSS_STATUS.push(
   ['bleedIcon', 'Bleed', 'Deals damage equal to its stacks at the start of each round (ignores Block), then loses 1 stack. Any healing – also Lifesteal – removes all Bleed at once. The Barbarian can also bleed himself (Self-Bleed) and consume it for bonuses.'],
-  ['warcryKwIcon', 'War Cry', 'A battle shout of the Barbarian: weakens enemies or strengthens his next Attacks.'],
+  ['warcryKwIcon', 'War Cry', 'A battle shout of the Barbarian: weakens enemies or strengthens his next damage cards.'],
   ['bloodiedKwIcon', 'Bloodied', 'The card has an extra effect while you are below the HP threshold shown on it.'],
   ['pullKwIcon', 'Pull', 'Pulls the chosen enemy to the front row before the Attack hits.'],
   ['shakenIcon', 'Shaken', 'The enemy deals less damage on its next attack.'],
   ['fearIcon', 'Fearful', 'The enemy deals less damage this turn.'],
-  ['krnextIcon', 'Next Attack', 'Your next Attack gains the shown bonus (damage, % damage or Lifesteal).'],
-  ['bloodrageIcon', 'Bloodied Fury (Barbarian)', 'Passive: below 75% HP +2 damage on all Attacks, below 50% +4 more, below 25% all Attacks Crit. The chain on his HP bar shows the thresholds; it breaks when he falls below one.'],
+  ['krnextIcon', 'Next damage card', 'Your next damage card gains the shown bonus (damage, % damage or Lifesteal).'],
+  ['bloodrageIcon', 'Bloodied Fury (Barbarian)', 'Passive: below 75% HP +2 damage on all damage cards, below 50% +4 more, below 25% all damage cards Crit. The chain on his HP bar shows the thresholds; it breaks when he falls below one.'],
 );
 { const L = GLOSS_STATUS.find(g => g[1] === 'Lifesteal'); if(L) L[2] = 'Heals for a share of the damage dealt: cards with "Lifesteal X%" heal you for X% of the damage the card deals; enemies with Lifesteal heal for all unblocked damage. Like any healing, Lifesteal removes Bleed.'; }
 KW_TERMS['Bloodied Fury (Barbarian)'] = ['Bloodied Fury'];
-KW_TERMS['Next Attack'] = [];
+KW_TERMS['Next damage card'] = [];
 KW_TERMS['Shaken'] = ['Shaken']; KW_TERMS['Fearful'] = ['Fearful'];
 
 /* ---------- Kette an der HP-Leiste des Barbaren ---------- */

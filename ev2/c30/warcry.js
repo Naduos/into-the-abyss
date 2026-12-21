@@ -84,16 +84,20 @@ GLOSS_STATUS.push(['wcRhythmIcon', "Warlord's Rhythm (Buff)", 'Until the end of 
       const x = s && s.kx; if(x && x.wcLoCut){ const o = typeof heroOfCard === 'function' ? heroOfCard(c) : null; if(o && o.spec === 'barbarian' && krLo(o, 25)) s.cost = Math.max(0, s.cost - x.wcLoCut); } } catch(e){}
     return s; }; }
 /* Echoing Cleave: +X pro War Cry dieser Runde (flach, vor Prozenten und Crit) */
-{ const _kp = krPre; krPre = function(h, c, s, d){ const K = _kp.apply(this, arguments); try { const x = s.kx || {}; if(K && K.atk && x.wcPer) K.dmg += x.wcPer * (h.wcTurn || 0); } catch(e){} return K; }; }
+{ const _kp = krPre; krPre = function(h, c, s, d){ const K = _kp.apply(this, arguments); try { const x = s.kx || {}; if(K && K.dmgc && x.wcPer) K.dmg += x.wcPer * (h.wcTurn || 0); } catch(e){} return K; }; }
 function wcStun(e){ if(e.dead || e.mindCD || e.ccImmune || e.frozen){ if(!e.dead && e.ccImmune && !PREVIEW) floatText(e, 'CC immune', 'status-f'); return; } e.mindStun = true; if(!PREVIEW){ floatText(e, 'Stunned!', 'status-f'); updateUnit(e); } }
 { const _kpo = krPost; krPost = async function(h, c, s, d, K){
     const x = s.kx || {};
     if(x.warcry){ h.wcTurn = (h.wcTurn || 0) + 1; h.wcFight = (h.wcFight || 0) + 1; if(!c._wcRe) (h.wcList = h.wcList || []).push({key:c.key, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g}))}); }
+    if(x.wcAoe && !h.dead){   // Flaechenschaden zaehlt als Schadenskarte: Passiv, „next“-Boni, Rage, %, Crit und Lifesteal wirken (21.12.)
+      const pa0 = S.actor; S.actor = h;
+      try { const n0 = krLo(h, 50) && x.wcAoeLo ? x.wcAoeLo : x.wcAoe;
+        for(const e of alive().slice()){ const n = K && K.dmgc ? krHit(h, s, e, K, n0) : n0, hp0 = e.hp; dealDamage(e, n); if(K) krOnHit(h, s, e, K, hp0 - e.hp); if(e.hp <= 0) killEnemy(e); else if(x.wcAoeBleed) applyStatus(e, 'bleed', x.wcAoeBleed); } } finally { S.actor = pa0; }
+    }
     await _kpo.apply(this, arguments);
     if(h.dead) return;
     const pa = S.actor; S.actor = h;
     try {
-      if(x.wcAoe){ const n = krLo(h, 50) && x.wcAoeLo ? x.wcAoeLo : x.wcAoe; for(const e of alive().slice()){ dealDamage(e, n); if(e.hp <= 0) killEnemy(e); else if(x.wcAoeBleed) applyStatus(e, 'bleed', x.wcAoeBleed); } }
       if(x.wcBleed){ const n = krLo(h, 25) && x.wcBleed25 ? x.wcBleed25 : krLo(h, 50) && x.wcBleed50 ? x.wcBleed50 : x.wcBleed; for(const e of alive()) applyStatus(e, 'bleed', n); }
       if(x.wcStr){ const n = krLo(h, 50) && x.wcStr50 ? x.wcStr50 : x.wcStr; for(const u of living()) applyStatus(u, 'strength', n); }
       if(x.wcStun) for(const e of alive()) wcStun(e);
@@ -183,7 +187,7 @@ const wcMalPct = c => ((c && c.gems) || []).reduce((a, g) => a + (g && !g.rune &
 /* Rally, Open Veins, Sanguine Cleave, Blood Tide */
 { const _kp = krPre; krPre = function(h, c, s, d, target){ const K = _kp.apply(this, arguments);
     try { const x = s.kx || {}; if(K){ K.wcT = target && !target.hero ? target : null;
-      if(K.atk && x.sangPer){ const t = K.wcT || alive()[0]; K.dmg += x.sangPer * ((h.status.bleed || 0) + (t ? t.status.bleed || 0 : 0)); } } } catch(e){} return K; }; }
+      if(K.dmgc && x.sangPer){ const t = K.wcT || alive()[0]; K.dmg += x.sangPer * ((h.status.bleed || 0) + (t ? t.status.bleed || 0 : 0)); } } } catch(e){} return K; }; }
 { const _kpo = krPost; krPost = async function(h, c, s, d, K){
     const x = s.kx || {};
     await _kpo.apply(this, arguments);
