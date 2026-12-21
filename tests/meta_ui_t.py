@@ -26,7 +26,7 @@ PROBE = r"""(([sel, frame, pairsOnly]) => {
 LVL = '#muLvl .mu-h1, #muLvl .mu-x, #muLvl .mu-lt strong, #muLvl .mu-lt .mu-bar, #muLvl .mu-lx span, #muLvl .mu-lt .mu-bdg, #muLvl .mu-lp b, #muLvl .mu-lp em, #muLvl .mu-lp .mu-stones, #muLvl h3, #muLvl .mu-src > div > span, #muLvl .mu-close, #muLvl .mu-rh span, #muLvl .mu-row > span, #muLvl .mu-t strong, #muLvl .mu-t small, #muLvl .mu-t .mu-hd'
 TREE = '#muTree .mu-ab, #muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
 HS = '#heroSelect .mu-hsbtn, #heroSelect .hs-why, #heroSelect .hs-dname h2, #heroSelect .hs-dsub, #heroSelect .hs-badges, #heroSelect .hs-lead, #heroSelect .hs-big'
-RUN = '#rcp .mu-rx, #rcp .rc-btns button, #rcp .rc-btns .rc-wait, #rcp .rc-heroes > *, #rcp .rc-hls, #rcp .mu-rx small span, #rcp .mu-rx small em, #rcp .mu-rx .mu-bar, #rcp .mu-rx .mu-rxn, #rcp .mu-rx .mu-stones, #rcp .mu-rx .mu-bdg'
+RUN = '#rcp .mu-rx, #rcp .rc-btns button, #rcp .rc-btns .rc-wait, #rcp .rc-heroes > *, #rcp .rc-hls, #rcp .mu-rx small span, #rcp .mu-rx small em, #rcp .mu-rx .mu-bar, #rcp .mu-rx .mu-rxn, #rcp .mu-rx .mu-rxx, #rcp .mu-rx .mu-stones, #rcp .mu-rx .mu-bdg'
 CARD = '#mm2Badge .mu-pbox, #mm2Badge .mu-plv, #mm2Badge .mu-pbar, #mm2Badge input#tiName, #mm2Badge .mm2-pen, #mm2Badge .mm2-back, #mm2Badge .mm2-nm small'
 fails = []
 # Level 7 (7 Punkte), 2 davon neu (Marker); unabhaengig von der XP-Kurve
@@ -181,11 +181,63 @@ async def zerotest(b):
     if errs: fails.append('0-Punkte-Test Fehler: ' + '; '.join(errs[:3]))
     await pg.close()
 
+
+KOM = '#muTree .mu-pts > *, #muTree .mu-backb, #muTree .mu-h1, #muTree .mu-x, .mu-pop h2, .mu-pop p, .mu-pop .mu-pr > *, .mu-pop .mu-cc, .mu-pop .mu-cr > em, .mu-pop .mu-sl > *, .mu-pop .mu-sl small'
+KOMF = '/home/claude/dev/bilder/meta_komfort/'
+async def komforttest(b, W, H):
+    tag = f'{W}x{H}'; os.makedirs(KOMF, exist_ok=True)
+    pg = await b.new_page(viewport={'width':W, 'height':H}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.add_init_script(INIT % 800); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2000)
+    await pg.evaluate("(()=>{const d=metaLoad(); d.lvl=10; d.xp=metaXpForLevel(10)+30; d.uiSeen=10; d.alloc={templar:['V1','VH1','VHN','VB1','M1','M2L','VC'], druid:['V1']}; d.tpl={}; metaFlush(); muOpenTree('templar','lvl');})()")
+    await pg.wait_for_timeout(400); await pg.mouse.move(3, 3)
+    shot = lambda n: pg.screenshot(path=f'{KOMF}{n}_{tag}.png') if SHOTS else asyncio.sleep(0)
+    await shot('1_baum')
+    chk(tag + ' Baum+Knoepfe', await pg.evaluate(PROBE, [TREE + ', #muTree #muCopy, #muTpl', '#muTree .mu-box', None]))
+    # Copy
+    await pg.click('#muCopy'); await pg.wait_for_timeout(250)
+    chk(tag + ' Copy-Dialog', await pg.evaluate(PROBE, [KOM, '#muTree .mu-box', None]))
+    await pg.click('.mu-pop .mu-cc.all'); await pg.wait_for_timeout(150); await shot('2_copy_all')
+    n = await pg.evaluate("document.querySelectorAll('.mu-pop .mu-cc[data-sp].on').length")
+    tot = await pg.evaluate("muSpecs().length - 1")
+    if n != tot: fails.append(f'{tag} All waehlt {n} von {tot}')
+    await pg.click('.mu-pop .mu-cc.all'); await pg.click('.mu-pop .mu-cc[data-sp=druid]'); await pg.click('.mu-pop .mu-cc[data-sp=knight]' if False else '.mu-pop .mu-cc[data-sp=drunkmaster]')
+    await pg.click('#muPopGo'); await pg.wait_for_timeout(150)
+    if await pg.evaluate("JSON.stringify(metaAlloc('druid'))") != '["V1"]': fails.append(tag + ' Copy ueberschreibt ohne Bestaetigung')
+    if 'Overwrite' not in await pg.evaluate("document.querySelector('#muPopGo').textContent"): fails.append(tag + ' keine Overwrite-Abfrage')
+    await shot('3_copy_confirm')
+    await pg.click('#muPopGo'); await pg.wait_for_timeout(200)
+    src = await pg.evaluate("JSON.stringify(metaAlloc('templar'))")
+    for t in ['druid', 'drunkmaster']:
+        if await pg.evaluate(f"metaSame(metaAlloc('{t}'), {src})") is not True: fails.append(f'{tag} Copy {t} falsch')
+    ls = await pg.evaluate("metaFlush(), JSON.parse(localStorage.getItem('abyssMeta')).alloc")
+    if sorted(ls.get('druid') or []) != sorted(json.loads(src)): fails.append(tag + ' localStorage nach Copy')
+    chk(tag + ' Copy-Ergebnis', await pg.evaluate(PROBE, [KOM, '#muTree .mu-box', None])); await shot('4_copy_done')
+    await pg.click('#muPopUndo'); await pg.wait_for_timeout(150)
+    if await pg.evaluate("JSON.stringify(metaAlloc('druid'))") != '["V1"]' or await pg.evaluate("metaAlloc('drunkmaster').length") != 0: fails.append(tag + ' Undo stellt nicht her')
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)
+    if await pg.evaluate("!!document.querySelector('.mu-pop')") or not await pg.evaluate("!!document.getElementById('muTree')"): fails.append(tag + ' Esc: erst Dialog schliessen')
+    # Vorlagen
+    await pg.click('#muTpl'); await pg.wait_for_timeout(250)
+    await pg.fill('.mu-sl[data-i="0"] input', 'Tanky'); await pg.click('.mu-sl[data-i="0"] [data-a=save]'); await pg.wait_for_timeout(150)
+    await pg.evaluate("(()=>{metaTake('templar','M3')||0; })()")
+    await pg.evaluate("(()=>{['VHN2','VH2'].forEach(i=>metaTake('templar',i)); muPaint(document.getElementById('muTree'));})()")
+    await pg.click('.mu-sl[data-i="1"] [data-a=save]'); await pg.wait_for_timeout(150)
+    chk(tag + ' Vorlagen', await pg.evaluate(PROBE, [KOM, '#muTree .mu-box', None])); await shot('5_vorlagen')
+    t = await pg.evaluate("metaFlush(), JSON.parse(localStorage.getItem('abyssMeta')).tpl.templar")
+    if not t or t[0]['name'] != 'Tanky' or t[2] is not None or len(t[1]['ids']) <= len(t[0]['ids']): fails.append(f'{tag} Vorlagen-Speicher {t}')
+    await pg.click('.mu-sl[data-i="0"] [data-a=load]'); await pg.wait_for_timeout(120)
+    if 'Replace' not in await pg.evaluate("document.querySelector('.mu-sl[data-i=\"0\"] [data-a=load]').textContent"): fails.append(tag + ' Load ohne Abfrage')
+    await pg.click('.mu-sl[data-i="0"] [data-a=load]'); await pg.wait_for_timeout(150)
+    if not await pg.evaluate(f"metaSame(metaAlloc('templar'), {json.dumps(t[0]['ids'])})"): fails.append(tag + ' Load falsch')
+    if errs: fails.append(tag + ' Komfort Fehler: ' + '; '.join(errs[:3]))
+    await pg.close()
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         await clicktest(b)
         await zerotest(b)
+        for W, H in [(1280, 720), (1920, 1080), (2560, 1440)]: await komforttest(b, W, H)
         if '--click' in sys.argv: RES[:] = []
         for W, H in RES: await run_res(b, W, H)
         await b.close()

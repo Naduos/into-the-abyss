@@ -28,14 +28,14 @@ function metaText(spec, id){ const n = META_TREE[id]; if(!n) return null;
 
 /* ---------- Speicher ---------- */
 const META = {d:null, saveT:0, run:null, lastGain:null, ended:null};
-function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0}; }
+function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0, tpl:{}}; }
 function metaLoad(){
   if(META.d) return META.d;
   let d = null;
   try { const raw = window.localStorage && localStorage.getItem(META_KEY); if(raw) d = JSON.parse(raw); } catch(e){ d = null; }
   if(!d || typeof d !== 'object') d = metaBlank();
   d = Object.assign(metaBlank(), d, {v:META_VER});
-  for(const k of ['alloc', 'ach']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+  for(const k of ['alloc', 'ach', 'tpl']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
   d.xp = Math.max(0, +d.xp || 0); d.lvl = metaLvlOf(d.xp);
   return META.d = d;
 }
@@ -75,6 +75,21 @@ function metaCanDrop(spec, id){ const a = metaAlloc(spec); if(!a.includes(id)) r
 function metaTake(spec, id){ if(!metaCanTake(spec, id)) return false; const d = metaLoad(); (d.alloc[spec] = metaAlloc(spec).slice()).push(id); metaSave(); return true; }
 function metaDrop(spec, id){ if(!metaCanDrop(spec, id)) return false; const d = metaLoad(); d.alloc[spec] = metaAlloc(spec).filter(x => x !== id); if(!d.alloc[spec].length) delete d.alloc[spec]; metaSave(); return true; }
 function metaReset(spec){ const d = metaLoad(); if(d.alloc[spec]){ delete d.alloc[spec]; metaSave(); } }
+/* Komfort (21.12.): Baum kopieren, Vorlagen (3 Slots je Subklasse). Alles lokal; Knoten-IDs sind je Subklasse gleich (auch Klassenknoten). */
+const metaSame = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+function metaSetAlloc(spec, ids){ const d = metaLoad(); const u = metaSanitize(ids); if(metaCost(u) > metaPoints()) return false; if(u.length) d.alloc[spec] = u; else delete d.alloc[spec]; metaSave(); return true; }
+function metaCopyTree(from, targets){   // -> {undo:{spec:ids}, n}; Ziele ohne Aenderung werden uebersprungen
+  const src = metaAlloc(from).slice(), undo = {}; let n = 0;
+  for(const t of targets){ if(t === from) continue; const was = metaAlloc(t).slice(); if(metaSame(was, src)) continue; undo[t] = was; if(metaSetAlloc(t, src)) n++; else delete undo[t]; }
+  return {undo, n};
+}
+function metaUndoCopy(undo){ for(const t of Object.keys(undo || {})) metaSetAlloc(t, undo[t]); }
+function metaTpl(spec){ const d = metaLoad(); const a = d.tpl[spec]; return [0, 1, 2].map(i => { const e = Array.isArray(a) ? a[i] : null; return e && Array.isArray(e.ids) && e.ids.length ? {name:String(e.name || '').slice(0, 14), ids:e.ids.slice()} : null; }); }
+function metaTplSave(spec, slot, name){ const d = metaLoad(), a = metaTpl(spec), ids = metaAlloc(spec).slice(); if(!ids.length || !(slot >= 0 && slot < 3)) return false;
+  a[slot] = {name:String(name || '').slice(0, 14), ids}; d.tpl[spec] = a; metaSave(); return true; }
+function metaTplClear(spec, slot){ const d = metaLoad(), a = metaTpl(spec); a[slot] = null; d.tpl[spec] = a; metaSave(); }
+function metaTplLoad(spec, slot){ const e = metaTpl(spec)[slot]; return !!e && metaSetAlloc(spec, e.ids); }
+function metaAreaPts(ids){ const o = {}; ids.forEach(i => { const n = META_TREE[i]; if(n) o[n.area] = (o[n.area] || 0) + n.cost; }); return o; }
 /* Pruefung fuer die Start-Aktion (auch fremde Daten): nur bekannte Knoten, ueber Kanten verbunden, Kosten <= 25 Punkte; sonst leer */
 function metaSanitize(ids){
   if(!Array.isArray(ids)) return [];

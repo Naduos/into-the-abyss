@@ -280,13 +280,14 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #heroSelect .mu-hsbtn b{font:700 11px Inter,sans-serif;color:#ffd870;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.4)}
 #heroSelect .mu-hsbtn .mu-new{top:-6px;right:-6px}
 /* Run-Ende */
-.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:58px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .mu-rx.on{opacity:1;transform:none}
 .mu-rx.l{left:30px}.mu-rx.r{right:30px;cursor:pointer}
 .mu-rx > div:not(.mu-bdg){flex:1;min-width:0}
 .mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
 .mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}
 .mu-rx .mu-bar{--h:9px;margin:5px 0 3px}
+.mu-rx .mu-rxx{display:block;margin-top:2px;font:600 10px Inter,sans-serif;color:#d8c8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu-rx .mu-rxx b{color:#ffd870}
 .mu-rx .mu-rxn{display:block;font:700 10.5px Inter,sans-serif;color:#a898c0;white-space:nowrap}
 .mu-rx.r .mu-stones{margin-top:9px;gap:0;justify-content:space-between}
 .mu-rx small span{display:inline-flex;align-items:center;gap:4px}
@@ -297,6 +298,26 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 .mu-rx.r.glow .mu-rg{animation:muGlow 2.4s ease-in-out infinite}
 @keyframes muGlow{0%,100%{opacity:.2}50%{opacity:.8}}
 body.mu-open #mm2Badge{visibility:hidden}
+#muTree .mu-pts .mu-dark{padding:5px 12px;font-size:13px}
+.mu-pop{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:6;width:600px;max-height:560px;box-sizing:border-box;padding:14px 18px 14px;border-radius:14px;border:2px solid #5a4470;background:linear-gradient(#241a30,#140e1c);box-shadow:0 10px 36px rgba(0,0,0,.7),0 0 0 2px #0a0614;display:flex;flex-direction:column;gap:9px}
+.mu-pop h2{margin:0;font:400 19px Cinzel,serif;letter-spacing:1.5px;color:#f3cd78}
+.mu-pop p{margin:0;font:500 12px/1.4 Inter,sans-serif;color:#a898c0}
+.mu-pop .mu-pr{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.mu-pop .mu-pr span{flex:1;font:600 12px Inter,sans-serif;color:#9fd8a0}
+.mu-pop .mu-pr span.warn{color:#ffb8a8}
+.mu-cg{display:flex;flex-direction:column;gap:5px;overflow-y:auto;padding-right:4px;max-height:330px;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
+.mu-cr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mu-cr>em{flex:none;width:96px;font:700 10px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#b49a7a;font-style:normal}
+.mu-cc{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:3px 8px;border-radius:9px;border:2px solid #3a2c4a;background:#150f1e;color:#cbbfdc;font:600 11.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.mu-cc b{margin-left:auto;font:700 10px Inter,sans-serif;color:#ffd870}
+.mu-cc:hover{border-color:#8a6aa8}.mu-cc.on{border-color:#e8b83a;background:#2a2014;color:#fff}.mu-cc[disabled]{opacity:.4;cursor:default}
+.mu-cc.all{flex:none;width:100%;justify-content:center;font-size:12.5px}
+.mu-sl{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1.5px solid #3a2c4a;background:rgba(0,0,0,.25)}
+.mu-sl>i{flex:none;font:400 20px Cinzel,serif;color:#ffd870;font-style:normal;width:20px;text-align:center}
+.mu-sl>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mu-sl input{box-sizing:border-box;width:100%;padding:3px 7px;border-radius:7px;border:1.5px solid #3a2c4a;background:#120c1a;color:#e6d8f4;font:600 12.5px Inter,sans-serif}
+.mu-sl small{font:600 11px Inter,sans-serif;color:#a898c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-sl small b{font-weight:700}
+.mu-sl .mu-dark{padding:4px 10px;font-size:12.5px;flex:none}
 `; document.head.appendChild(st); } catch(e){} })();
 
 /* ---------- Fensterrahmen ---------- */
@@ -313,7 +334,7 @@ function muClose(quiet){ ['muTree', 'muLvl'].forEach(i => { const e = document.g
   if(quiet) return; document.body.classList.remove('mu-open'); removeEventListener('keydown', muKey, true); MU.back = null;
   try { if(typeof hideTip === 'function') hideTip(); } catch(e){} muRefreshAll(); }
 /* Esc: im Baum zurueck (Spielerlevel bzw. Heldenwahl), sonst schliessen */
-function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.preventDefault(); if(document.getElementById('muTree') && MU.back === 'lvl') muOpenLevel(); else muClose(); }
+function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.preventDefault(); { const pp = document.querySelector('.mu-pop'); if(pp){ pp.remove(); return; } } if(document.getElementById('muTree') && MU.back === 'lvl') muOpenLevel(); else muClose(); }
 
 /* ---------- Talentbaum ---------- */
 const MU_R = {s:9, n:13, j:13, c:15, k:19, start:14};
@@ -453,7 +474,7 @@ function muOpenTree(spec, back){
   const w = muFrame('muTree', `
     ${back === 'lvl' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Player Level</span></button>` : back === 'hs' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Hero selection</span></button>` : ''}
     <h1 class="mu-h1">${muIco('tp', 26)}<span>Talents</span></h1>
-    <div class="mu-pts"><div class="mu-pc" data-tip="Points: talent points spent in this subclass / points earned. Every subclass can use all of them."><em>Points</em><b>0</b><span>/ 0</span></div><button type="button" class="mu-dark b-no" id="muReset">Reset</button></div>
+    <div class="mu-pts"><button type="button" class="mu-dark b-no" id="muCopy">Copy to…</button><button type="button" class="mu-dark b-no" id="muTpl">Templates</button><div class="mu-pc" data-tip="Points: talent points spent in this subclass / points earned. Every subclass can use all of them."><em>Points</em><b>0</b><span>/ 0</span></div><button type="button" class="mu-dark b-no" id="muReset">Reset</button></div>
     <div class="mu-side">
       <div class="mu-cur">${muHead(sp, 48)}<div><strong>${muEsc(sp.name)}</strong><small>${muEsc(muClsName(sp.cls))}</small></div></div>
       <div class="mu-acc">${muBadge(lvl, 34)}<div><small>Player level</small><div class="mu-bar"><i style="--f:${pr.f}"></i></div><span>${muFmt(pr.cur)} / ${muFmt(pr.need)} XP</span></div></div>
@@ -463,6 +484,7 @@ function muOpenTree(spec, back){
     <div class="mu-stage"><svg viewBox="0 0 ${MU_ST_W} ${MU_ST_H}">${muSvgTree()}</svg><div class="mu-hint"></div></div>`);
   { const b = w.querySelector('#muBack'); if(b) b.onclick = () => back === 'lvl' ? muOpenLevel() : muClose(); }
   muPaint(w);
+  w.querySelector('#muCopy').onclick = () => muPop(w, 'copy'); w.querySelector('#muTpl').onclick = () => muPop(w, 'tpl');
   const rs = w.querySelector('#muReset'); let armed = 0;
   rs.onclick = () => { if(!metaAlloc(MU.spec).length) return;
     if(!armed){ armed = setTimeout(() => { armed = 0; rs.textContent = 'Reset'; rs.classList.remove('warn'); }, 2500); rs.textContent = 'Sure?'; rs.classList.add('warn'); return; }
@@ -485,6 +507,45 @@ function muOpenTree(spec, back){
   });
 }
 
+
+/* ---------- Komfort: Baum kopieren / Vorlagen (Fenster im Talentfenster) ---------- */
+function muAreaTxt(ids){ const P = metaAreaPts(ids), AB = {Vitality:'Vit', Strength:'Str', Fortune:'For', Artifice:'Art', Support:'Sup'}, L = Object.keys(P).filter(k => P[k]).map(k => `<b style="color:${MU_AREA_COL[k] || '#cbbfdc'}">${AB[k] || k} ${P[k]}</b>`); return L.length ? L.join(' ') : '<b>empty</b>'; }
+function muPop(w, mode){
+  const old = w.querySelector('.mu-pop'); if(old){ const same = old.dataset.mode === mode; old.remove(); if(same) return; }
+  const spec = MU.spec, pop = document.createElement('div'); pop.className = 'mu-pop'; pop.dataset.mode = mode; w.querySelector('.mu-box').appendChild(pop);
+  pop.addEventListener('pointerdown', e => e.stopPropagation());
+  let armed = 0, undo = null; const arm = (btn, txt, fn) => { if(btn._arm){ clearTimeout(btn._arm); btn._arm = 0; fn(); return; } const o = btn.textContent; btn.textContent = txt; btn.classList.add('warn'); btn._arm = setTimeout(() => { btn._arm = 0; btn.textContent = o; btn.classList.remove('warn'); }, 2600); };
+  const repaint = () => { muPaint(w); try { metaResendClaim(); } catch(e){} };
+  if(mode === 'copy'){
+    const L = muSpecs().filter(s => s.id !== spec), by = {}; L.forEach(s => (by[s.cls] = by[s.cls] || []).push(s)); const sel = new Set();
+    const src = metaAlloc(spec);
+    pop.innerHTML = `<h2>Copy to…</h2><p>Copies the ${src.length} talents of this tree (${metaSpent(spec)} points, class talents too) to the chosen subclasses. Their old setup is replaced.</p>
+      <div class="mu-cg"><button type="button" class="mu-cc all b-no" data-all="1">All subclasses</button>${Object.keys(by).map(c => `<div class="mu-cr"><em>${muEsc(muClsName(c))}</em>${by[c].map(s => { const u = metaSpent(s.id); return `<button type="button" class="mu-cc b-no" data-sp="${s.id}" title="${muEsc(s.name)}"><span>${muEsc(s.name)}</span>${u ? `<b>${u}</b>` : ''}</button>`; }).join('')}</div>`).join('')}</div>
+      <div class="mu-pr"><span></span><button type="button" class="mu-dark b-no" id="muPopUndo" style="display:none">Undo</button><button type="button" class="mu-dark b-no" id="muPopGo" disabled>Copy</button><button type="button" class="mu-dark b-no" id="muPopX">Close</button></div>`;
+    const go = pop.querySelector('#muPopGo'), msg = pop.querySelector('.mu-pr span'), un = pop.querySelector('#muPopUndo');
+    const upd = () => { pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => b.classList.toggle('on', sel.has(b.dataset.sp))); pop.querySelector('.mu-cc.all').classList.toggle('on', sel.size === L.length);
+      go.disabled = !sel.size || !src.length; go.textContent = 'Copy'; go.classList.remove('warn'); clearTimeout(go._arm); go._arm = 0; msg.className = ''; msg.textContent = !src.length ? 'This tree is empty.' : sel.size ? `${sel.size} selected` : ''; if(!src.length) msg.className = 'warn'; };
+    pop.addEventListener('click', e => { const b = e.target.closest('.mu-cc'); if(!b) return; if(b.dataset.all){ if(sel.size === L.length) sel.clear(); else L.forEach(s => sel.add(s.id)); } else if(sel.has(b.dataset.sp)) sel.delete(b.dataset.sp); else sel.add(b.dataset.sp); un.style.display = 'none'; upd(); });
+    go.onclick = () => { const t = [...sel], over = t.filter(i => metaAlloc(i).length && !metaSame(metaAlloc(i), src)).length;
+      const run = () => { const r = metaCopyTree(spec, t); undo = r.undo; muSnd('take'); repaint(); pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => { const u = metaSpent(b.dataset.sp), x = b.querySelector('b'); if(x) x.remove(); if(u) b.insertAdjacentHTML('beforeend', `<b>${u}</b>`); });
+        sel.clear(); upd(); msg.textContent = `Copied to ${r.n} subclass${r.n === 1 ? '' : 'es'}.`; un.style.display = r.n ? '' : 'none'; };
+      if(over) arm(go, `Overwrite ${over}?`, run); else run(); };
+    un.onclick = () => { metaUndoCopy(undo); undo = null; muSnd('reset'); repaint(); un.style.display = 'none'; pop.querySelectorAll('.mu-cc[data-sp]').forEach(b => { const u = metaSpent(b.dataset.sp), x = b.querySelector('b'); if(x) x.remove(); if(u) b.insertAdjacentHTML('beforeend', `<b>${u}</b>`); }); msg.className = ''; msg.textContent = 'Copy undone.'; };
+    upd();
+  } else {
+    const draw = () => { const T = metaTpl(spec), cur = metaAlloc(spec);
+      pop.innerHTML = `<h2>Templates</h2><p>Three saved setups for this subclass. Load replaces the current talents.</p>${T.map((e, i) => `<div class="mu-sl" data-i="${i}"><i>${i + 1}</i><div><input type="text" maxlength="14" placeholder="Name (optional)" value="${muEsc(e ? e.name : '')}"><small>${e ? `${metaCost(e.ids)} points: ${muAreaTxt(e.ids)}` : 'Empty'}</small></div><button type="button" class="mu-dark b-no" data-a="save"${cur.length ? '' : ' disabled'}>Save</button><button type="button" class="mu-dark b-no" data-a="load"${e ? '' : ' disabled'}>Load</button></div>`).join('')}
+        <div class="mu-pr"><span></span><button type="button" class="mu-dark b-no" id="muPopX">Close</button></div>`; };
+    draw(); const msg = () => pop.querySelector('.mu-pr span');
+    pop.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if(!b) return; const row = b.closest('.mu-sl'), i = +row.dataset.i, T = metaTpl(spec), cur = metaAlloc(spec);
+      if(b.dataset.a === 'save'){ const run = () => { metaTplSave(spec, i, row.querySelector('input').value.trim()); muSnd('take'); draw(); msg().textContent = `Saved to slot ${i + 1}.`; };
+        if(T[i] && !metaSame(T[i].ids, cur)) arm(b, 'Replace?', run); else run(); }
+      else { const run = () => { if(metaTplLoad(spec, i)){ muSnd('take'); repaint(); draw(); msg().textContent = `Loaded slot ${i + 1}.`; } else { draw(); msg().className = 'warn'; msg().textContent = 'Not enough points for this setup.'; } };
+        if(cur.length && !metaSame(T[i].ids, cur)) arm(b, 'Replace?', run); else run(); } });
+    pop.addEventListener('keydown', e => e.stopPropagation());
+  }
+  pop.addEventListener('click', e => { if(e.target.id === 'muPopX') pop.remove(); });
+}
 /* ---------- Spielerlevel-Fenster mit Subklassenwahl ---------- */
 const MU_MEDAL = `<svg viewBox="0 0 20 20" width="22" height="22">${muS('M6 1.6H9.4L10 6.4L7.8 7.6Z', '#c84a5a', 1)}${muS('M14 1.6H10.6L10 6.4L12.2 7.6Z', '#4a6ac8', 1)}${muS('M10 6.2A5.6 5.6 0 1 1 9.99 6.2Z', '#e8b83a')}<circle cx="10" cy="11.8" r="3.2" fill="none" stroke="#a87a1a" stroke-width="1.1"/></svg>`;
 function muOpenLevel(){
@@ -596,17 +657,18 @@ function muRunEnd(won, instant){
   const host = document.getElementById('rcp'); if(!host || host.querySelector('.mu-rx')) return;
   const lvlNow = muLvl(), xpNow = metaXp(), max = META_MAX_PTS;
   let G = META.lastGain; if(!G || G.xpAfter !== xpNow) G = {xpBefore:xpNow, xpAfter:xpNow, lvlBefore:lvlNow, lvlAfter:lvlNow, gained:0, parts:[], ptsBefore:Math.min(max, lvlNow), ptsAfter:Math.min(max, lvlNow)};
-  const WHY = {run:'Run score', defeat:'Defeat, halved', achievements:'Achievements'};
-  const tip = G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.';
+  const WHY = {run:'Run score (rooms, bosses, difficulty)', defeat:'Defeat, halved', achievements:'Achievements'};
+  const nxL = G.lvlAfter + 1, nxR = nxL <= max ? '+1 talent point' : 'no more points, level only';
+  const tip = (G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.') + `<br><b>Next:</b> level ${nxL}, ${nxR}`;
   const L = document.createElement('div'); L.className = 'mu-rx l'; L.dataset.tip = 'XP'; L.dataset.tiph = encodeURIComponent(`<b>Player XP</b><div>${tip}</div>`);
-  L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span></div>`;
+  L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span><span class="mu-rxx"></span></div>`;
   const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
   R.innerHTML = `<i class="mu-rg"></i><div><small><span>${muIco('tp', 12)}Talent points</span><em>${G.ptsBefore} / ${max}</em></small>${muStones(G.ptsBefore)}</div>`;
   R.onclick = ev => { ev.stopPropagation(); let sp = null; try { const H = heroList(), me = S.mode === 'guest' ? H.find(h => h.owner === NET.me) : H[0]; sp = (me || H[0]).spec; } catch(e){} muOpenTree(sp); };
   host.appendChild(L); host.appendChild(R);
-  const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), bdg = L.querySelector('.mu-bdg');
+  const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), nxx = L.querySelector('.mu-rxx'), bdg = L.querySelector('.mu-bdg');
   const ptsEm = R.querySelector('small em'), stones = R.querySelectorAll('.mu-stones i');
-  const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; return p; };
+  const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; nxx.innerHTML = `Next: <b>Level ${lvl + 1}</b>, ${lvl + 1 <= max ? '+1 talent point' : '+1 level'}`; return p; };
   setNx(G.xpBefore, G.lvlBefore);
   const final = () => { bar.style.setProperty('--f', muProg(G.xpAfter, G.lvlAfter).f); muBn(bdg, G.lvlAfter); em.textContent = `+${muFmt(G.gained)} XP`; setNx(G.xpAfter, G.lvlAfter);
     ptsEm.textContent = `${G.ptsAfter} / ${max}`; stones.forEach((s, i) => s.classList.toggle('on', i < G.ptsAfter)); R.classList.toggle('glow', muNewPts() > 0); L.dataset.done = '1'; };
