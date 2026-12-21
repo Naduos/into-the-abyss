@@ -148,7 +148,7 @@ DEATH_STYLE.drunkmaster = 'a5drunk';
   { const gourd = `<g opacity="0">${SM('opacity', '0;1', .02, 1.12)}<g>${ST('translate', '104.4 62.6;105 60;106 146.6;108 140;109 146.6;112 147;114 147', 1.25, 1.12, ' keyTimes="0;.06;.3;.4;.5;.75;1"' + SPL(6, '.45 0 .7 .7'))}
       <g>${ST('rotate', '-16;-22;40;60;72;86;84', 1.25, 1.12, ' keyTimes="0;.06;.3;.4;.5;.75;1"')}${DK5.gourd}</g></g></g>`;
     const puddle = `<ellipse cx="132" cy="157.4" rx="0" ry="0" fill="#c0202a" opacity=".55">${SM('rx', '0;9', .6, 2.3)}${SM('ry', '0;2', .6, 2.3)}</ellipse><ellipse cx="130" cy="156.8" rx="0" ry=".5" fill="#fff" opacity=".4">${SM('rx', '0;3', .6, 2.4)}</ellipse>`;
-    const bub = (x, y, r, b, d, dx) => `<g opacity="0">${SM('opacity', '0;.95;.8;0', d, b, ' keyTimes="0;.15;.7;1"')}<g>${ST('translate', `${x} ${y};${f1(x + dx)} ${f1(y - 30 - r * 6)}`, d, b, SPL(1, '.2 .6 .4 1'))}
+    const bub = (x, y, r, b, d, dx) => `<g opacity="0">${SM('opacity', '0;.95;.8;0', d, b, ' keyTimes="0;.15;.7;1"')}<g>${ST('translate', `${x} ${y};${f1(+x + +dx)} ${f1(y - 30 - r * 6)}`, d, b, SPL(1, '.2 .6 .4 1'))}
       <circle r="${r}" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".85" stroke-width=".7"/><circle cx="${f1(-r * .35)}" cy="${f1(-r * .35)}" r="${f1(r * .3)}" fill="#fff"/></g></g>`;
     let bubs = ''; for(let i = 0; i < 22; i++){ const y = 150 - (i / 22) * 90 + rnd(i, 1) * 10; bubs += bub(f1(46 + rnd(i, 2) * 34), f1(y), f1(1 + rnd(i, 3) * 2.2), f1(1.6 + (i / 22) * .6 + rnd(i, 4) * .2), f1(1 + rnd(i, 5) * .7), f1((rnd(i, 6) - .5) * 14)); }
     const rib = `<g opacity="0">${SM('opacity', '0;1;1', 1.4, 2.0, ' keyTimes="0;.05;1"')}<g>${ST('translate', '68 25;60 60;72 100;62 138;66 155', 1.4, 2.0, ' keyTimes="0;.25;.5;.78;1"' + SPL(4))}

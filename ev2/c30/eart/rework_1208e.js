@@ -253,7 +253,7 @@ EA2_BODY.rw_acolyte = Pl => { const id = Pl.id, M = Pl.m, Dk = Pl.d, EYc = Pl.e 
     + nose(60, 38.6, 7, '#d8bcae', 1) + line('M52 43 Q51 47 53 50 M68 43 Q69 47 67 50', '#a8202a', 1.2, .8)
     + P('M55.6 49.4 Q60 48.4 64.4 49.4 Q60 51.6 55.6 49.4Z', '#3a0a10', 1) + line('M60 50.6 L60 54', '#a8202a', 1, .7);
   const face = OLD_FACE ? faceOld : faceNew;
-  return {svg:`${d}${shadow(60, 30)}${feet}${grp('ewb', bArm, [80, 60])}${robe}${hood}${grp('edp', face, [60, 40])}${grp('ewf', fArm, [40, 60])}`,
+  return {svg:`${d}${shadow(60, 146, 30, 6)}${feet}${grp('ewb', bArm, [80, 60])}${robe}${hood}${grp('edp', face, [60, 40])}${grp('ewf', fArm, [40, 60])}`,
     f:[22, 86], b:[96, 86], h:[60, 4], pf:[40, 60], pb:[80, 60]}; };
 
 /* ====================================================================================================

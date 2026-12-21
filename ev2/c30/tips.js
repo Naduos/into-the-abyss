@@ -140,7 +140,9 @@ const CSS = `
 #tipDlg{width:360px;max-width:92%;box-sizing:border-box;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:22px 20px 16px;text-align:center;animation:tipPop .18s ease-out}
 #tipDlg p{margin:0 0 14px;font-size:15px;line-height:1.4}
 #tipDlg .row{display:flex;gap:10px;justify-content:center}
-#menu #mOpts .orow .mbtn.tipReset{width:auto;min-width:0;margin:0;padding:4px 14px;font:700 12.5px Georgia,serif}
+html body #menu #mOpts .orow .mbtn.tipReset{width:auto;min-width:0;margin:0;padding:3px 14px;flex:none;font:700 12.5px Georgia,serif}
+/* Optionen passten seit den Tipp-Zeilen nicht mehr in den Rahmen (Zurueck/Diagnose lagen ausserhalb): Zeilen kompakter */
+html body #menu #mOpts .orow{padding:2px 4px}html body #menu #mOpts .tpl-sep{margin-top:4px;margin-bottom:4px}
 `;
 function ensureCss(){ if(document.getElementById('tipCss')) return; const s = document.createElement('style'); s.id = 'tipCss'; s.textContent = CSS; document.head.appendChild(s); }
 let L = null, cur = null; /* cur = {id, kind, el, anchor(), ok(), t0, form, place()} */
@@ -280,6 +282,7 @@ function ensureOpts(){
   if(!avail()) return;
   const op = document.getElementById('mOpts'), anchor = document.getElementById('optEndAsk');
   if(!op || !anchor || document.getElementById('optTips')) return;
+  ensureCss();                                                  /* Reset-Knopf/Zeilenabstand brauchen das Tipp-CSS auch ohne sichtbaren Tipp */
   const rowEnd = anchor.closest('.orow'); if(!rowEnd) return;
   const oi = rowEnd.querySelector('.tpl-oi');
   const r1 = document.createElement('div'); r1.className = 'orow';
