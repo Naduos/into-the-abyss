@@ -62,6 +62,11 @@ async def main():
             if not await pg.evaluate("!!document.querySelector('#achWin .cbu-grid')"): fails.append(tag + ' Reiter Card backs leer')
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
             if await pg.evaluate("document.querySelector('#mm2Badge .mm2-back').dataset.cz.split('|')[0]") != 'moonfang': fails.append(tag + ' Hauptmenue zeigt neues Symbol nicht')
+            # Spielerkarte schlank: Stift direkt hinter dem Namen, nichts ragt aus der Karte, keine Rahmen an Heldenbildern
+            bw = await pg.evaluate("(()=>{ const b = document.getElementById('mm2Badge').getBoundingClientRect(), i = document.getElementById('tiName').getBoundingClientRect(), pen = document.querySelector('#mm2Badge .mm2-pen').getBoundingClientRect(); return [Math.round(b.width), pen.left - i.right, [...document.querySelectorAll('#mm2Badge *')].filter(e => !e.closest('svg') && e.getBoundingClientRect().right > b.right + 1).length]; })()")
+            if bw[2]: fails.append(f'{tag} Spielerkarte: Inhalt ragt heraus {bw}')
+            if bw[1] > 40 * W / 1280: fails.append(f'{tag} Stift zu weit vom Namen {bw}')
+            if await pg.evaluate("document.querySelectorAll('.cz-hf, .cz-pf').length"): fails.append(tag + ' Rahmen an Heldenbildern')
             if pg.errs: fails.append(tag + ' Fehler ' + '; '.join(pg.errs[:3]))
             await pg.close()
             # unter Level 25

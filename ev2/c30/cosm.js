@@ -1,7 +1,7 @@
-/* ===== Kosmetik-System (21.12.): Level-Belohnungen 26 bis 60 und danach, Cosmetics-Menue, Profilsymbol/Rahmen/Titel, Koop-Anzeige =====
+/* ===== Kosmetik-System (21.12.): Level-Belohnungen 26 bis 60 und danach, Cosmetics-Menue, Profilsymbol/Rahmen/Titel =====
    Grafiken: cosm_art.js (COSM_ICONS, COSM_FRAMES, cosmFrame, cosmIconInFrame, CAMP_DECO, cosmCampDeco), Kartenruecken mit Feld lvl in CARD_BACKS. Alles optional (typeof-Pruefung).
    Freischaltung nur aus dem Spielerlevel (metaLoad().lvl), nichts extra gespeichert; Auswahl: metaLoad().look = {icon, frame, title, camp}. Keine Spielwirkung.
-   Koop: Titel/Symbol/Rahmen/Sterne jedes Spielers gehen als reine Anzeige an die anderen (Event 'cosm', Lobby-Feld looks); Lagerfeuer-Deko ist rein lokal. */
+   Rahmen nur ums Profilsymbol (Hauptmenue, Cosmetics, Level-Fenster), nie an Heldenportraets/Lobby. Nichts davon geht ins Netz; Lagerfeuer-Deko ist rein lokal. */
 const COSM_TITLES = [
   [25, 'Abyss-Touched', 'Reached player level 25.'], [26, 'Deepwalker', 'Has gone further down than most.'], [29, 'Lanternbearer', 'Carries light where others stop.'],
   [30, 'Ember-Sworn', 'Bound to the embers of the deep.'], [32, 'Gravewarden', 'Keeps the dead where they belong.'], [35, 'Tidebreaker', 'Has stood against the drowned tide.'],
@@ -64,13 +64,6 @@ function cosmLook(){
 function cosmSet(kind, id){
   if(!(kind in COSM_DEF) || !(id === COSM_DEF[kind] || cosmAvail(kind, id))) return false;
   const d = metaLoad(); d.look = d.look || {}; if(d.look[kind] === id) return true; d.look[kind] = id; metaSave(); cosmChanged(); return true;
-}
-const cosmPub = () => { const l = cosmLook(); return {i:l.icon, f:l.frame, s:l.stars, t:l.title, l:l.lvl}; };
-function cosmPubClean(o){
-  o = o && typeof o === 'object' ? o : {}; const has = (T, k) => typeof T !== 'undefined' && Object.prototype.hasOwnProperty.call(T, k);
-  return {icon:typeof o.i === 'string' && has(typeof COSM_ICONS !== 'undefined' ? COSM_ICONS : undefined, o.i) ? o.i : 'abyss_eye',
-    frame:typeof o.f === 'string' && o.f !== 'none' && has(typeof COSM_FRAMES !== 'undefined' ? COSM_FRAMES : undefined, o.f) ? o.f : 'none',
-    stars:Math.max(0, Math.min(5, o.s | 0)), title:cosmTitleDef(o.t) ? o.t : '', lvl:Math.max(0, Math.min(9999, o.l | 0))};
 }
 /* ---------- Darstellung ---------- */
 function cosmAvatar(look, size){
@@ -187,15 +180,7 @@ function cosmCampPrev(id, w){
 #mm2Badge .mm2-back.cz-av:hover .cz-in{transform:scale(1.07)}
 #mm2Badge .mm2-title{display:block;max-width:196px;margin-top:1px;font:italic 600 12px Georgia,serif;color:#e8b860;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px #000}
 #mm2Badge .mm2-title:empty{display:none}
-/* Rahmen um Heldenbilder */
-.cz-hf{position:absolute;inset:-6px -8px -4px;pointer-events:none;z-index:0}
-.cz-hf svg{display:block;width:100%;height:100%;overflow:visible;opacity:.95}
-.rc-av .cz-hf{inset:0}
-/* Koop: Spielerzeile / Platz */
-.cz-pl{display:inline-block;vertical-align:middle;width:26px;height:26px;margin-right:6px;position:relative;line-height:0}
-.cz-pl .cz-in{position:absolute;left:50%;top:50%;width:0;height:0}.cz-pl .cz-in svg{position:absolute;left:-18px;top:-18px}
-.hs-slot .cz-sl *{max-width:none!important}
-.cz-tl{display:block;font:italic 600 10.5px Georgia,serif;color:#e8b860;margin-top:1px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mm2Badge .mm2-nrow{align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.cz-pane,#muLvl .cz-rt.nxt{animation:none!important}}
 `; document.head.appendChild(st); } catch(e){} })();
 
@@ -293,93 +278,32 @@ function cosmBadge(){
     b.classList.add('cz-av'); b.setAttribute('aria-label', 'Cosmetics'); b.dataset.tip = 'Your profile: click to change icon, frame, title and card back';
     if(b.dataset.cz !== key || !b.firstChild){ b.dataset.cz = key; b.innerHTML = `<span class="cz-in">${cosmAvatar(L, 72)}</span>`; }
     let t = bd.querySelector('.mm2-title'); if(!t){ t = document.createElement('em'); t.className = 'mm2-title'; const nm = bd.querySelector('.mm2-nm'); if(nm) nm.appendChild(t); }
-    const td = cosmTitleDef(L.title); t.textContent = td ? td.name : ''; } catch(e){ console.warn('cosm badge', e); }
+    const td = cosmTitleDef(L.title); t.textContent = td ? td.name : ''; cosmFitName(); } catch(e){ console.warn('cosm badge', e); }
+}
+/* Namensfeld an den Inhalt anpassen (Stift direkt hinter dem Namen, Karte nicht unnoetig breit); lange Namen: max 192 px, danach schrumpft die Schrift wie bisher */
+function cosmFitName(){
+  try { const i = document.getElementById('tiName'); if(!i || !i.closest('#mm2Badge')) return;
+    if(!i._cz){ i._cz = 1; i.addEventListener('input', cosmFitName); try { document.fonts.ready.then(cosmFitName); } catch(e){} }
+    const ph = !i.value, cs = getComputedStyle(i, ph ? '::placeholder' : null), m = document.createElement('span');
+    m.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:pre;visibility:hidden;font:' + (cs.fontStyle + ' ' + cs.fontWeight + " 16px " + getComputedStyle(i).fontFamily) + ';letter-spacing:' + cs.letterSpacing;
+    m.textContent = i.value || i.placeholder || ''; document.body.appendChild(m); const tw = m.getBoundingClientRect().width / ((document.getElementById('titleScreen') || {}).offsetWidth ? 1 : 1); m.remove();
+    const sc = i.offsetWidth ? i.getBoundingClientRect().width / i.offsetWidth : 1;
+    const w = Math.max(60, Math.min(192, Math.ceil(tw / (sc || 1)) + 8));
+    i.style.setProperty('width', w + 'px', 'important');
+    const nm = i.closest('.mm2-nm'); if(nm && typeof mm2FitName === 'function') mm2FitName(i);
+    const t = document.querySelector('#mm2Badge .mm2-title'); if(t) t.style.maxWidth = '192px';
+  } catch(e){}
 }
 { const _b = mm2BadgeBack; mm2BadgeBack = function(){ const r = _b.apply(this, arguments); cosmBadge(); return r; }; }
-function cosmChanged(){ try { cosmBadge(); cosmFrameAll(); cosmPortraitFrames(); cosmNetSend(); cosmCamp(); } catch(e){} }
+function cosmChanged(){ try { cosmBadge(); cosmCamp(); } catch(e){} }
 addEventListener('load', () => setTimeout(() => { try { cosmBadge(); } catch(e){} }, 400));
-/* ---------- Rahmen um Heldenbilder (Kampf, Run-Ende) ---------- */
-const CZ_NET = {looks:{}, looksIn:{}, g:null, sent:0};
-function cosmSlotLook(slot){
-  let me = 'host'; try { me = typeof cbuMe === 'function' ? cbuMe() : myRole(); } catch(e){}
-  if(!slot || slot === me) return cosmLook();
-  const o = (CZ_NET.looks || {})[slot]; return o ? Object.assign(cosmPubClean(o), {camp:''}) : null;
-}
-function cosmHeroOwner(id){ try { return S.roles && S.roles[id]; } catch(e){ return null; } }
-/* Rahmen nur noch an Portraets (Heldenleiste, Formation, Inventar, Run-Ende, Heldenwahl), nicht mehr um die Kampffigur */
-function cosmFrameEl(el, id){ try { const host = el.querySelector(':scope > .sprite'), f = host && host.querySelector(':scope > .cz-hf'); if(f) f.remove(); } catch(e){} }
-const CZ_PF = [
-  ['#heroSwitch .hsw[data-id]', e => cosmSlotLook(cosmHeroOwner(e.dataset.id))],
-  ['#overlay .formation .fhero[data-id]', e => cosmSlotLook(cosmHeroOwner(e.dataset.id))],
-  ['.inv-tab[data-id]', e => cosmSlotLook(cosmHeroOwner(e.dataset.id))],
-  ['#rsScreen .rs-hero .rs-pic', e => { let H = []; try { H = heroList(); } catch(x){} const i = [...document.querySelectorAll('#rsScreen .rs-hero')].indexOf(e.closest('.rs-hero')); return H[i] ? cosmSlotLook(cosmHeroOwner(H[i].id)) : null; }]
-];
-function cosmPortraitFrames(){
-  try { if(typeof cosmFrame !== 'function') return;
-    CZ_PF.forEach(([sel, look]) => document.querySelectorAll(sel).forEach(host => {
-      const sv = host.querySelector('svg'); let f = host.querySelector(':scope > .cz-pf');
-      const L = look(host), key = L && L.frame && L.frame !== 'none' ? L.frame + (L.stars || 0) : '';
-      if(!key || !sv){ if(f) f.remove(); return; }
-      const w = sv.getBoundingClientRect().width, h = sv.getBoundingClientRect().height; if(w < 4 || h < 4) return;
-      if(getComputedStyle(host).position === 'static') host.style.position = 'relative';
-      const clip = getComputedStyle(host).overflow !== 'visible';
-      const hr = host.getBoundingClientRect(), sr = sv.getBoundingClientRect(), sc = (host.offsetWidth ? hr.width / host.offsetWidth : 1) || 1, pad = Math.max(2, Math.round(h / sc * .07)), k2 = key + '|' + Math.round(w) + 'x' + Math.round(h) + '@' + Math.round(sr.left - hr.left) + ',' + Math.round(sr.top - hr.top);
-      if(f && f.dataset.k === k2) return; if(f) f.remove();
-      let fl = Math.round((sr.left - hr.left) / sc - pad), ft = Math.round((sr.top - hr.top) / sc - pad), fw = Math.round(w / sc + 2 * pad), fh = Math.round(h / sc + 2 * pad);
-      if(clip){ const bw = host.clientWidth, bh = host.clientHeight; fl = Math.max(0, fl); ft = Math.max(0, ft); fw = Math.min(fw, bw - fl); fh = Math.min(fh, bh - ft); }
-      f = document.createElement('div'); f.className = 'cz-hf cz-pf'; f.dataset.k = k2;
-      f.style.cssText = `position:absolute;inset:auto;left:${fl}px;top:${ft}px;width:${fw}px;height:${fh}px;z-index:2`;
-      f.innerHTML = cosmFrame(L.frame, h >= 40 ? (L.stars || 0) : 0, 100, {shape:'portrait', ratio:fh / fw}); host.appendChild(f);
-    }));
-  } catch(e){ console.warn('cosm portrait frames', e); }
-}
-function cosmRunFrames(){
-  try { const P = document.querySelectorAll('#rcp .rc-hero:not([data-cz])'); if(!P.length) return; let H = []; try { H = heroList(); } catch(e){}
-    P.forEach((el, i) => { el.dataset.cz = '1'; const h = H[i], av = el.querySelector('.rc-av'); if(!h || !av || typeof cosmFrame !== 'function') return; const L = cosmSlotLook(cosmHeroOwner(h.id)); if(!L || L.frame === 'none') return;
-      const f = document.createElement('div'); f.className = 'cz-hf cz-tiny'; f.style.zIndex = 1; f.innerHTML = cosmFrame(L.frame, 0, 100, {shape:'portrait', ratio:1.1}); av.style.position = 'relative'; av.appendChild(f); }); } catch(e){ console.warn('cosm run frames', e); }
-}
-function cosmFrameAll(){ try { document.querySelectorAll('.unit.player').forEach(el => { const m = /hero-(\S+)/.exec(el.className); if(m) cosmFrameEl(el, el._cid || m[1]); }); } catch(e){} }
-{ const _bu = buildUnit; buildUnit = function(u, isHero){ const el = _bu.apply(this, arguments); try { if(isHero && el && el.querySelector) cosmFrameEl(el, u.id); } catch(e){} return el; }; }
-/* ---------- Koop: Anzeige-Daten der Mitspieler ---------- */
-{ const _ld = lobbyData; lobbyData = function(){ const r = _ld.apply(this, arguments); try { r.looks = Object.assign({}, CZ_NET.looksIn, {host:cosmPub()}); } catch(e){} return r; }; }
-function cosmNetSend(){
-  try { if(!NET || !NET.g || !(NET.room || NET.code)) return; const me = typeof cbuMe === 'function' ? cbuMe() : 'host';
-    if(me === 'host'){ if(typeof sendLobby === 'function') sendLobby(); } else NET.g.emit('cosm', {me:NET.me, look:cosmPub()}).catch(() => {}); } catch(e){}
-}
-{ const _li = listen; listen = function(topic, fn){ const r = _li.apply(this, arguments);
-  try { if(NET.g && NET.g !== CZ_NET.g){ CZ_NET.g = NET.g;
-    NET.g.on('cosm', msg => { if(msg.sameTab || !msg.data) return;
-      const g = Object.values(NET.guests || {}).find(x => x.me && x.me === msg.data.me); if(!g || !g.slot) return;
-      const c = cosmPubClean(msg.data.look), pub = {i:c.icon, f:c.frame, s:c.stars, t:c.title, l:c.lvl};
-      if(JSON.stringify(CZ_NET.looksIn[g.slot]) !== JSON.stringify(pub)){ CZ_NET.looksIn[g.slot] = pub; CZ_NET.looks = Object.assign({}, CZ_NET.looks, {[g.slot]:pub}); try { sendLobby(); cosmFrameAll(); cosmCoopUi(); } catch(e){} } });
-    NET.g.on('lobby', msg => { if(msg.sameTab || !msg.data) return;
-      if(msg.data.looks && typeof msg.data.looks === 'object'){ CZ_NET.looks = Object.assign({}, msg.data.looks); try { cosmFrameAll(); cosmCoopUi(); } catch(e){} }
-      const sl = msg.data.tokens && msg.data.tokens[NET.me], now = performance.now(), mine = JSON.stringify(cosmPub());
-      if(sl && JSON.stringify((CZ_NET.looks || {})[sl]) !== mine && now - CZ_NET.sent > 2000){ CZ_NET.sent = now; NET.g.emit('cosm', {me:NET.me, look:cosmPub()}).catch(() => {}); } });
-  } } catch(e){ console.warn('cosm net', e); }
-  return r; }; }
-/* Lobby / Heldenwahl: Symbol im Rahmen vor dem Namen, Titel unter dem Heldennamen */
-function cosmCoopUi(){
-  try { const el = document.getElementById('heroSelect'); if(!el || !(HSEL && HSEL.ctx) || HSEL.ctx.mode === 'solo' || !HSEL.ctx.players) return; const ctx = HSEL.ctx;
-    el.querySelectorAll('.lobbyroster > span').forEach((sp, i) => { const sl = ctx.players[i]; if(!sl) return; const L = cosmSlotLook(sl); if(!L) return; const key = [L.icon, L.frame, L.stars, L.title].join('|');
-      let m = sp.querySelector(':scope > .cz-pl'); if(m && m.dataset.k === key) return; if(m) m.remove(); m = document.createElement('i'); m.className = 'cz-pl'; m.dataset.k = key; m.title = L.title ? (cosmTitleDef(L.title) || {}).name : '';
-      m.innerHTML = `<span class="cz-in">${cosmAvatar(L, 40)}</span>`; sp.insertBefore(m, sp.firstChild); });
-    el.querySelectorAll('.hs-slot[data-cls]').forEach(s => { const t = ctx.team && ctx.team[s.dataset.cls]; if(!t) return; const L = cosmSlotLook(t.owner); if(!L) return; const key = [L.icon, L.frame, L.stars, L.title].join('|');
-      let m = s.querySelector(':scope > .cz-sl'); if(m && m.dataset.k === key) return; if(m) m.remove(); m = document.createElement('i'); m.className = 'cz-pl cz-sl'; m.dataset.k = key; m.style.cssText = 'position:absolute;left:5px;top:5px;margin:0;z-index:3;pointer-events:none;width:30px;height:30px'; m.title = pName(t.owner) + (L.title ? ', ' + (cosmTitleDef(L.title) || {}).name : '');
-      m.innerHTML = `<span class="cz-in">${cosmAvatar(L, 40)}</span>`; s.appendChild(m);
-      const tx = s.querySelector('.hs-txt'), td = L.title ? cosmTitleDef(L.title) : null; let tl = tx && tx.querySelector(':scope > .cz-tl');
-      if(tx && td){ if(!tl){ tl = document.createElement('span'); tl.className = 'cz-tl'; tx.appendChild(tl); } tl.textContent = td.name; } else if(tl) tl.remove(); }); } catch(e){}
-}
-{ const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { cosmCoopUi(); } catch(e){} return r; }; }
-setInterval(() => { try { cosmPortraitFrames(); } catch(e){} }, 700);
-setInterval(() => { try { const h = document.getElementById('heroSelect'); if(h && h.classList.contains('show')) cosmCoopUi(); } catch(e){} }, 800);
 /* ---------- Lagerfeuer-Deko: nur lokal, jeder Spieler sieht seine eigene ---------- */
 function cosmCamp(){
   try { const svg = document.querySelector('.shx-bg[data-k="camp"] svg'); if(!svg || typeof cosmCampDeco !== 'function') return; const L = cosmLook(), g = svg.querySelector('g.czd-layer');
     if(g ? g.classList.contains('czd-' + L.camp) : !L.camp) return; cosmCampDeco(svg, L.camp);
   } catch(e){ console.warn('cosm camp', e); }
 }
-try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; cosmCamp(); cosmFrameAll(); cosmRunFrames(); cosmPortraitFrames(); }); }).observe(document.getElementById('stage') || document.body, {childList:true, subtree:true}); } catch(e){}
+try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; cosmCamp(); }); }).observe(document.getElementById('stage') || document.body, {childList:true, subtree:true}); } catch(e){}
 /* ---------- Kartenruecken aus Level-Belohnungen: Freischaltung ueber CARDBACK.lvl ---------- */
 function cosmBackSetup(){
   try { for(const k in CARD_BACKS) if(CARD_BACKS[k] && CARD_BACKS[k].lvl > 0 && !CARD_BACK_UNLOCK[k]) CARD_BACK_UNLOCK[k] = {lvl:CARD_BACKS[k].lvl, hint:`Reach player level ${CARD_BACKS[k].lvl}.`}; } catch(e){}

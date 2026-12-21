@@ -1,4 +1,4 @@
-# Kosmetik im Koop (cosm.js): Titel/Symbol/Rahmen der Mitspieler kommen an, Heldenrahmen je Besitzer. Aufruf: GAME=/tmp/cz/g.html python3 tests/cosm_coop_t.py
+# Kosmetik im Koop (cosm.js): Koop-Lobby wie vor den Kosmetik-Aenderungen (keine Kosmetik-Elemente), keine Rahmen an Heldenbildern. Aufruf: GAME=/tmp/cz/g.html python3 tests/cosm_coop_t.py
 #!/usr/bin/env python3
 """Regression (08.12.): Host spielt vorher solo (PRE=3), dann Koop mit 2 Gaesten (je eigener Browser-Kontext/localStorage). Erwartet: abweichend=0, keine "sync problem"-Meldung.
 usage: GAME=/tmp/x/g.html PRE=3 python3 tests/coop_prerun_t.py hostach 1  (Szenarien: none, hostach, guestach, seen)
@@ -28,7 +28,7 @@ STEP = """(()=>{ const ph=S.phase; if(busy()) return 'busy'; const me=S.party.fi
     const c=h.hand.find(c=>{const s=stats(c); return s.cost<=h.energy && !CARDS[c.key].unplayable && !(s.dmg && !e);});
     if(c) dispatch({t:'play', h:h.id, card:c.id, target:stats(c).dmg?e.id:h.id}); else dispatch({t:'end', h:h.id}); return ph; }
   return ph; })()"""
-OUT = '/home/claude/dev/bilder/cosmetics_ui/'
+OUT = os.environ.get('OUT', '/home/claude/dev/bilder/cosmetics_ui/')
 LOOKS = {'host':{'icon':'crowned','frame':'gold','title':'t50'}, 'g1':{'icon':'moonfang','frame':'silver','title':'t40'}, 'g2':{'icon':'ember','frame':'bronze','title':'t30'}}
 fails = []
 async def main():
@@ -36,7 +36,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pages = {}; errs = []
         async def mk(name):
-            ctx = await b.new_context(viewport={'width':1280,'height':720}); pg = await ctx.new_page()
+            ctx = await b.new_context(viewport={'width':int(os.environ.get('VW', 1280)),'height':int(os.environ.get('VH', 720))}); pg = await ctx.new_page()
             pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:200]))
             async def relay(m):
                 for n, o in list(pages.items()):
@@ -61,10 +61,10 @@ async def main():
         await G1.evaluate("HSEL.ctx.onPick('mage','elemental')"); await H.wait_for_timeout(500)
         await G2.evaluate("HSEL.ctx.onPick('ranger','deadeye')"); await H.wait_for_timeout(2500)
         for n, pg in pages.items():
-            looks = await pg.evaluate("JSON.stringify(Object.fromEntries(['host','g1','g2'].map(s => { const L = cosmSlotLook(s); return [s, L ? [L.icon, L.frame, L.title] : null]; })))")
-            exp = json.dumps({s:[LOOKS[s]['icon'], LOOKS[s]['frame'], LOOKS[s]['title']] for s in ('host','g1','g2')}, separators=(',', ':'))
-            if looks != exp: fails.append(f'{n}: Looks {looks} != {exp}')
-            print(n, 'Slots:', await pg.evaluate("[document.querySelectorAll('.hs-slot[data-cls]').length, document.querySelectorAll('.hs-slot .cz-sl').length, JSON.stringify(document.querySelector('.hs-slot .cz-sl').getBoundingClientRect()), getComputedStyle(document.querySelector('.hs-slot .cz-sl')).display+getComputedStyle(document.querySelector('.hs-slot')).overflow+getComputedStyle(document.querySelector('.hs-slot')).position]"))
+            cz = await pg.evaluate("document.querySelectorAll('#heroSelect [class*=cz-], .cz-hf, .cz-pf, .cz-pl, .cz-tl').length")
+            print(n, 'Lobby: Slots', await pg.evaluate("document.querySelectorAll('.hs-slot[data-cls]').length"), 'Kosmetik-Elemente', cz)
+            if cz: fails.append(f'{n}: Lobby enthaelt Kosmetik-Elemente ({cz})')
+            if await pg.evaluate("typeof cosmCoopUi !== 'undefined' || typeof cosmPortraitFrames !== 'undefined' || typeof CZ_NET !== 'undefined'"): fails.append(n + ': Portrait-/Koop-Reste im Code')
             await pg.screenshot(path=f'{OUT}koop_lobby_{n}.png') if n in ('host', 'g1') else None
         await G1.evaluate("HSEL.ctx.onGo()"); await G2.evaluate("HSEL.ctx.onGo()"); await H.wait_for_timeout(800)
         await H.evaluate("(()=>{ try{ HSEL.seed=7; }catch(e){} HSEL.ctx.onGo(); })()")
@@ -80,9 +80,9 @@ async def main():
         for n, pg in pages.items():
             await pg.evaluate("document.querySelectorAll('button').forEach(b => { if(/No thanks|Got it/.test(b.textContent)) b.click(); })"); await pg.wait_for_timeout(500)
             await pg.evaluate("document.getElementById('invBtn').click()"); await pg.wait_for_timeout(1500)
-            fr = await pg.evaluate("JSON.stringify(Object.fromEntries([...document.querySelectorAll('.inv-tab[data-id]')].map(u => [u.dataset.id, u.querySelector('.cz-pf') ? u.querySelector('.cz-pf').dataset.k.split('|')[0].replace(/(\d+)$/,'') : null])))")
-            print(n, 'Rahmen an Portraets (Inventar-Reiter):', fr, 'Phase', await pg.evaluate('S.phase'))
-            if json.loads(fr) != {'knight':'gold', 'mage':'silver', 'ranger':'bronze'}: fails.append(f'{n}: Portraetrahmen {fr}')
+            fr = await pg.evaluate("document.querySelectorAll('.cz-hf, .cz-pf').length")
+            print(n, 'Portraetrahmen im Spiel:', fr, 'Phase', await pg.evaluate('S.phase'))
+            if fr: fails.append(f'{n}: Heldenportraets haben Rahmen ({fr})')
             if await pg.evaluate("document.querySelectorAll('.unit.player .cz-hf').length"): fails.append(n + ': Rahmen um die Kampffigur')
         await H.screenshot(path=OUT + 'koop_inventar_host.png')
         await H.evaluate("document.getElementById('invBtn').click()")
