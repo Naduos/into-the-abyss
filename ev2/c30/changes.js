@@ -33,7 +33,9 @@ function c30BlockReason(h, s){
   set('carrionswarm', {dmg:4, hits:3, up:{dmg:1, poison:1}, upText:'5 damage, 2 Poison'});
   set('umbralcloak', {block:8, up:{block:3}, upText:'11 Block'});
   set('markweak', {cost:0});
-  set('throatslit', {kx:{bleed:2}, up:{dmg:2, ax:{invisDmg:2}, kx:{bleed:1}}, upText:'9 damage, bonus 8, 3 Bleed'});
+  set('throatslit', {dmg:9, kx:{bleed:2}, up:{dmg:2, ax:{invisDmg:2}, kx:{bleed:1}}, upText:'11 damage, bonus 8, 3 Bleed'});
+  set('corruptstrike', {dmg:7});   // 21.12.: 6 -> 7, Upgrade (+25%) 9
+  set('isolation', {cost:2});      // 21.12.: Kosten 3 -> 2
   set('openwound', {kx:{bleed:2}, up:{kx:{bleed:1}}, upText:'3 Bleed, Expose upgraded'});
   if(C.serrated) C.serrated.kx = {...(C.serrated.kx || {}), bleed:1};
   /* ---- Brawler ---- */

@@ -252,7 +252,7 @@ function krOnHit(h, s, t, K, dealt){
   dmOnHit(h, s, t, K, dealt);
   if(t.hp <= 0 && !(K.killedSet = K.killedSet || new Set()).has(t)){ K.killedSet.add(t); K.killed = true; glOnKill(h); }
   const x = s.kx || {};
-  if(x.bleed && t.hp > 0 && !t.dead && !(K.bled || (K.bled = new Set())).has(t)){ K.bled.add(t); applyStatus(t, 'bleed', x.bleed + (x.lo50Bleed && krLo(h, 50) ? x.lo50Bleed : 0)); }
+  if(x.bleed && t.hp > 0 && !t.dead){ (K.bled || (K.bled = new Set())).add(t); applyStatus(t, 'bleed', x.bleed + (x.lo50Bleed && krLo(h, 50) ? x.lo50Bleed : 0)); }
 }
 async function krPost(h, c, s, d, K){
   const x = s.kx || {};
@@ -314,7 +314,7 @@ function krDescPost(c, s, d, L){
   const x = s.kx || {}, b = k => (d.kx || {})[k] || 0, v = (k, base) => `<b${(x[k] || 0) > (base == null ? b(k) : base) ? ' class="up"' : ''}>${x[k]}</b>`;
   if(!d.kr && !x.bleed && !x.lo50Dmg && !x.ls) return;
   const per = s.hits > 1 ? ' per hit' : '';
-  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed.`);
+  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);
   if(x.lo50Bleed) L.push(cnd(krCnd(50), `Below 50% HP: apply <b>${x.bleed + x.lo50Bleed}</b> Bleed instead.`));
   if(x.selfBleed) L.push(`Apply ${v('selfBleed')} Bleed to yourself.`);
   if(x.shake) L.push(`ALL enemies deal ${v('shake')} less damage on their next attack.`);
