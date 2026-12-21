@@ -64,7 +64,7 @@ async def main():
             res = await E(f"""(()=>{{ const h = S.heroes['{cls}'], out = {{bad:[], cov:{{}}}}, keys = cardPool(h.id, h.spec); const cs = keys.map(k => ({{id:uid++, key:k, gems:[]}})); h.deck.push(...cs);
               const cov = k => out.cov[k] = (out.cov[k]||0)+1; const dummy = hp => ({{hp, maxHp:20, status:{{}}, hero:false, block:0, id:'d'}});
               for(const c of cs){{ const d = cardD(c); S.meta = {{}}; const b = stats(c); S.meta = {{'{cls}':['MNL','VBN2','SN2','MN2']}}; const a = stats(c);
-                const kk = () => ({{dmg:0,pct:0,ls:0,crit:false,dealt:0,killed:false,consumed:0,atk:true,missing:0}});
+                const kk = () => ({{dmg:0,pct:0,ls:0,crit:false,dealt:0,killed:false,consumed:0,atk:true,dmgc:true,missing:0}});   // 21.12.: Warrior-Boni laufen ueber K.dmgc (alle Schadenskarten)
                 if(d.type==='attack' && (b.dmg>0 || b.dmgMax>0)){{ const want = gemMulti(b) ? 1 : 2; if(a.dmg - b.dmg !== want) out.bad.push([c.key,'sharpen',b.dmg,a.dmg,want]); cov(gemMulti(b)?'multi':'single'); if(b.aoe) cov('aoe'); }}
                 else if(a.dmg !== b.dmg) out.bad.push([c.key,'sharpen-nonatk',b.dmg,a.dmg]);
                 if(d.type==='block' && (b.block>0 || b.blockAll>0)){{ const w = b.blockAll>0 ? [1,0] : [0,2]; if(a.blockAll-b.blockAll!==w[0] || a.block-b.block!==w[1]) out.bad.push([c.key,'bulwark',b.block,a.block,b.blockAll,a.blockAll]); cov(b.blockAll>0?'blockAll':'block1'); }}

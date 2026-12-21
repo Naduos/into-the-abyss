@@ -296,7 +296,7 @@ function cosmBadge(){
     const td = cosmTitleDef(L.title); t.textContent = td ? td.name : ''; } catch(e){ console.warn('cosm badge', e); }
 }
 { const _b = mm2BadgeBack; mm2BadgeBack = function(){ const r = _b.apply(this, arguments); cosmBadge(); return r; }; }
-function cosmChanged(){ try { cosmBadge(); cosmFrameAll(); cosmNetSend(); cosmCamp(); } catch(e){} }
+function cosmChanged(){ try { cosmBadge(); cosmFrameAll(); cosmPortraitFrames(); cosmNetSend(); cosmCamp(); } catch(e){} }
 addEventListener('load', () => setTimeout(() => { try { cosmBadge(); } catch(e){} }, 400));
 /* ---------- Rahmen um Heldenbilder (Kampf, Run-Ende) ---------- */
 const CZ_NET = {looks:{}, looksIn:{}, g:null, sent:0};
@@ -306,13 +306,32 @@ function cosmSlotLook(slot){
   const o = (CZ_NET.looks || {})[slot]; return o ? Object.assign(cosmPubClean(o), {camp:''}) : null;
 }
 function cosmHeroOwner(id){ try { return S.roles && S.roles[id]; } catch(e){ return null; } }
-function cosmFrameEl(el, id){
-  try { const L = cosmSlotLook(cosmHeroOwner(id)), host = el.querySelector(':scope > .sprite'); if(!host) return;
-    let f = host.querySelector(':scope > .cz-hf'); const key = L && L.frame !== 'none' ? L.frame + L.stars : '';
-    if(!key || typeof cosmFrame !== 'function'){ if(f) f.remove(); return; }
-    if(f && f.dataset.k === key) return; if(f) f.remove();
-    f = document.createElement('div'); f.className = 'cz-hf'; f.dataset.k = key; f.innerHTML = cosmFrame(L.frame, L.stars, 100, {shape:'portrait', ratio:1.3}); host.insertBefore(f, host.firstChild);
-  } catch(e){ console.warn('cosm hero frame', e); }
+/* Rahmen nur noch an Portraets (Heldenleiste, Formation, Inventar, Run-Ende, Heldenwahl), nicht mehr um die Kampffigur */
+function cosmFrameEl(el, id){ try { const host = el.querySelector(':scope > .sprite'), f = host && host.querySelector(':scope > .cz-hf'); if(f) f.remove(); } catch(e){} }
+const CZ_PF = [
+  ['#heroSwitch .hsw[data-id]', e => cosmSlotLook(cosmHeroOwner(e.dataset.id))],
+  ['#overlay .formation .fhero[data-id]', e => cosmSlotLook(cosmHeroOwner(e.dataset.id))],
+  ['.inv-tab[data-id]', e => cosmSlotLook(cosmHeroOwner(e.dataset.id))],
+  ['#rsScreen .rs-hero .rs-pic', e => { let H = []; try { H = heroList(); } catch(x){} const i = [...document.querySelectorAll('#rsScreen .rs-hero')].indexOf(e.closest('.rs-hero')); return H[i] ? cosmSlotLook(cosmHeroOwner(H[i].id)) : null; }]
+];
+function cosmPortraitFrames(){
+  try { if(typeof cosmFrame !== 'function') return;
+    CZ_PF.forEach(([sel, look]) => document.querySelectorAll(sel).forEach(host => {
+      const sv = host.querySelector('svg'); let f = host.querySelector(':scope > .cz-pf');
+      const L = look(host), key = L && L.frame && L.frame !== 'none' ? L.frame + (L.stars || 0) : '';
+      if(!key || !sv){ if(f) f.remove(); return; }
+      const w = sv.getBoundingClientRect().width, h = sv.getBoundingClientRect().height; if(w < 4 || h < 4) return;
+      if(getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      const clip = getComputedStyle(host).overflow !== 'visible';
+      const hr = host.getBoundingClientRect(), sr = sv.getBoundingClientRect(), sc = (host.offsetWidth ? hr.width / host.offsetWidth : 1) || 1, pad = Math.max(2, Math.round(h / sc * .07)), k2 = key + '|' + Math.round(w) + 'x' + Math.round(h) + '@' + Math.round(sr.left - hr.left) + ',' + Math.round(sr.top - hr.top);
+      if(f && f.dataset.k === k2) return; if(f) f.remove();
+      let fl = Math.round((sr.left - hr.left) / sc - pad), ft = Math.round((sr.top - hr.top) / sc - pad), fw = Math.round(w / sc + 2 * pad), fh = Math.round(h / sc + 2 * pad);
+      if(clip){ const bw = host.clientWidth, bh = host.clientHeight; fl = Math.max(0, fl); ft = Math.max(0, ft); fw = Math.min(fw, bw - fl); fh = Math.min(fh, bh - ft); }
+      f = document.createElement('div'); f.className = 'cz-hf cz-pf'; f.dataset.k = k2;
+      f.style.cssText = `position:absolute;inset:auto;left:${fl}px;top:${ft}px;width:${fw}px;height:${fh}px;z-index:2`;
+      f.innerHTML = cosmFrame(L.frame, h >= 40 ? (L.stars || 0) : 0, 100, {shape:'portrait', ratio:fh / fw}); host.appendChild(f);
+    }));
+  } catch(e){ console.warn('cosm portrait frames', e); }
 }
 function cosmRunFrames(){
   try { const P = document.querySelectorAll('#rcp .rc-hero:not([data-cz])'); if(!P.length) return; let H = []; try { H = heroList(); } catch(e){}
@@ -347,9 +366,12 @@ function cosmCoopUi(){
       m.innerHTML = `<span class="cz-in">${cosmAvatar(L, 40)}</span>`; sp.insertBefore(m, sp.firstChild); });
     el.querySelectorAll('.hs-slot[data-cls]').forEach(s => { const t = ctx.team && ctx.team[s.dataset.cls]; if(!t) return; const L = cosmSlotLook(t.owner); if(!L) return; const key = [L.icon, L.frame, L.stars, L.title].join('|');
       let m = s.querySelector(':scope > .cz-sl'); if(m && m.dataset.k === key) return; if(m) m.remove(); m = document.createElement('i'); m.className = 'cz-pl cz-sl'; m.dataset.k = key; m.style.cssText = 'position:absolute;left:5px;top:5px;margin:0;z-index:3;pointer-events:none;width:30px;height:30px'; m.title = pName(t.owner) + (L.title ? ', ' + (cosmTitleDef(L.title) || {}).name : '');
-      m.innerHTML = `<span class="cz-in">${cosmAvatar(L, 40)}</span>`; s.appendChild(m); }); } catch(e){}
+      m.innerHTML = `<span class="cz-in">${cosmAvatar(L, 40)}</span>`; s.appendChild(m);
+      const tx = s.querySelector('.hs-txt'), td = L.title ? cosmTitleDef(L.title) : null; let tl = tx && tx.querySelector(':scope > .cz-tl');
+      if(tx && td){ if(!tl){ tl = document.createElement('span'); tl.className = 'cz-tl'; tx.appendChild(tl); } tl.textContent = td.name; } else if(tl) tl.remove(); }); } catch(e){}
 }
 { const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { cosmCoopUi(); } catch(e){} return r; }; }
+setInterval(() => { try { cosmPortraitFrames(); } catch(e){} }, 700);
 setInterval(() => { try { const h = document.getElementById('heroSelect'); if(h && h.classList.contains('show')) cosmCoopUi(); } catch(e){} }, 800);
 /* ---------- Lagerfeuer-Deko: nur lokal, jeder Spieler sieht seine eigene ---------- */
 function cosmCamp(){
@@ -357,7 +379,7 @@ function cosmCamp(){
     if(g ? g.classList.contains('czd-' + L.camp) : !L.camp) return; cosmCampDeco(svg, L.camp);
   } catch(e){ console.warn('cosm camp', e); }
 }
-try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; cosmCamp(); cosmFrameAll(); cosmRunFrames(); }); }).observe(document.getElementById('stage') || document.body, {childList:true, subtree:true}); } catch(e){}
+try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; cosmCamp(); cosmFrameAll(); cosmRunFrames(); cosmPortraitFrames(); }); }).observe(document.getElementById('stage') || document.body, {childList:true, subtree:true}); } catch(e){}
 /* ---------- Kartenruecken aus Level-Belohnungen: Freischaltung ueber CARDBACK.lvl ---------- */
 function cosmBackSetup(){
   try { for(const k in CARD_BACKS) if(CARD_BACKS[k] && CARD_BACKS[k].lvl > 0 && !CARD_BACK_UNLOCK[k]) CARD_BACK_UNLOCK[k] = {lvl:CARD_BACKS[k].lvl, hint:`Reach player level ${CARD_BACKS[k].lvl}.`}; } catch(e){}
