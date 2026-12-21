@@ -1,4 +1,5 @@
 // Balance-Simulation: node sim.js game.html startSeed nRuns party(comma) specIdx out.json
+// Metaprogression: Jobliste 4. Spalte = JSON {heroId:[nodeIds]} (oder Umgebung SIM_META); SIM_METARAW=1 laesst Knoten ohne Startanbindung zu.
 // Grenzen/Fortschritt (Umgebung): SIM_MAX_SEC=Sekunden je Lauf (Standard 1200), SIM_MAX_ROOM=Raum, ab dem abgebrochen wird (0 = keine Grenze),
 // SIM_BOT=2 lädt zusätzlich sim_bot2.js (starker Bot, siehe tools/BOT.md). SIM_LITE=0 schaltet die schnelle Anzeige ab (Standard: updateUnit ohne DOM-Teil, ca. 3x schneller).
 // SIM_IDLE_SEC=max. Wartezeit je Aktion (Standard 120), SIM_PROGRESS=Datei für Fortschrittszeilen (Standard: stderr). out.json wird nach JEDEM Lauf geschrieben (Teilergebnisse bleiben erhalten).
@@ -27,6 +28,7 @@ w = dom.window;
   if(process.env.SIM_DIFF === 'nightmare') w.eval('window.nmBlock = function(){ return ""; };');   // Nightmare ist im Profil erst nach einem Hard-Sieg frei: im Sim freischalten (sonst faellt die Auswahl still auf hard)
   if(process.env.SIM_CW === '1') w.eval('if(typeof cwUnlock === "function") cwUnlock();');   // Chainweaver ist gesperrt: nur im privaten Sim freischalten
   if(process.env.SIM_RB === '1') w.eval('if(typeof rbUnlock === "function") rbUnlock();');   // Runebinder ist gesperrt: nur im privaten Sim freischalten (nur mit SIM_RB=1)
+  if(process.env.SIM_METARAW === '1') w.eval('metaSanitize = function(ids){ return Array.isArray(ids) ? ids.slice() : []; };');   // Einzelknoten-Messung: Knoten ohne Anbindung an den Start erlauben
   w.eval('window.RUNWON = false; BOTSTATE.hs = {}; { const _rw = runWon; runWon = function(){ window.RUNWON = true; return _rw.apply(this, arguments); }; }');
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
 (async () => {
@@ -44,7 +46,7 @@ w = dom.window;
     if(dom) dom.window.close(); await mkDom();   // jeder Lauf in frischem Fenster (keine Timer/Zustände aus dem Vorlauf)
     const party = partyS.split(',');
     const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
-    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo', difficulty:${JSON.stringify(process.env.SIM_DIFF || 'normal')}, diffMods:${JSON.stringify((process.env.SIM_MODS || '').split(',').filter(Boolean))}})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
+    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo', difficulty:${JSON.stringify(process.env.SIM_DIFF || 'normal')}, diffMods:${JSON.stringify((process.env.SIM_MODS || '').split(',').filter(Boolean))}, meta:${JSON.stringify(JOBS && JOBS[r][3] ? JSON.parse(JOBS[r][3]) : (process.env.SIM_META ? JSON.parse(process.env.SIM_META) : {}))}})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
     await idle();
     let steps = 0, stuck = false, limit = null; const bio = [];
     const t0 = Date.now(); let tLast = t0;
