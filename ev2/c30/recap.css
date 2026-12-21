@@ -1,5 +1,5 @@
 /* Run-Recap (07.12., ueberarbeitet): ruhiges Raster, neutrale Panels, Farbe nur als kleiner Akzent */
-#rcp{position:absolute;inset:0;z-index:60;opacity:0;transition:opacity .45s;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 26px 14px;box-sizing:border-box;color:#e6dcc8;font-family:Inter,system-ui,sans-serif;
+#rcp{position:absolute;inset:0;z-index:60;opacity:0;transition:opacity .45s;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 26px 24px;box-sizing:border-box;color:#e6dcc8;font-family:Inter,system-ui,sans-serif;
   background:radial-gradient(ellipse at 50% -15%,var(--glow),transparent 55%),linear-gradient(180deg,#0d0912,#08050b)}
 #rcp.on{opacity:1}
 #rcp.lose{--glow:rgba(140,30,30,.22);--tc1:#f2b0a4;--tc2:#c0453a;--ec:#e8604f}
