@@ -20,8 +20,15 @@ Beim Laden gehen gesperrte Gems per `c3GemSweep` zurueck in den Beutel (bestehen
 - Foil/Schwellen: keine Schwelle der Gem-Zeilen (7+ Dream, 20+ Mark, 50 % HP) aendert sich durch Foil; die einzigen Abweichungen im Vergleich stammen aus Kartenbasiswerten (c3_thumbs, ex_mercystroke), nicht aus Gems. Kein Text mit undefined/NaN.
 - Wrath-Gem setzt Wrath (Zustand liegt ausserhalb des Messfensters, per Einzeltest bestaetigt).
 
+| 7 | a | Fold setzbar auf 0-Kosten-Karten (kann nichts senken) | `gem_audit_fix.js`: "Already costs 0" |
+| 8 | Value | Value auf Aegis of the Seraphim: Debuff-Zahl ist kein Damage/Block/Heal | war schon in `VC_NO` (valcards.js) gesperrt, Test in valcards_t und `gem_audit_t.py fix` |
+
+## Zustandstests (Modus `scen`, `fix`, Einzelproben)
+- Haste: Karte steht in der Starthand-Reihenfolge am Ende (Initiate). Retain: bleibt ueber das Zugende, ohne Gem weg. Finale Stufe 3 und 6: Vormerken am Zugende, Folgezug +1 bzw. +2 Karten, +1 Energie, +10 Block (exakt).
+- Summoning: mit Depth wird ein Diener gerufen (Depth -2). Rune: Gem erzeugt eine Rune. Mercy Gate: mit Portal heilen alle Helden mit Portal. Fold: -1 Energie nach Runenkarte. Wrath: setzt Wrath. Wild: oeffnet die Spirit-Auswahl (Codepfad `m2OpenPick`).
+- Opener auf Karten mit nur Prozentwerten wirkt (Vow of Protection: Schadensminderung 25 auf 29 Prozent, `kx.drTarget`); der Messlauf sah das nicht, daher keine Sperre.
+- Nicht per Spielzug messbar, nur Codepfad geprueft: Etching/Glyphwork (Whitelist je Karte `RB_ETCH_OK`/`RB_GLYPH_OK`, Regel 13 bereits eingebaut), Anchor, Encore.
+
 ## Offen, nur gemeldet
-- (d) nicht setzbar, obwohl moeglich: nicht systematisch bewertet (Sperrzahlen siehe `/tmp/ga/play_report.txt`, z. B. Bolster 132 von 149 gesperrt, weil keine Buffs; Overture nur Powers; Bulwark nur Block).
-- Value auf Aegis of the Seraphim erhoeht die Zahl verhinderter Debuffs (3), der Kartentext zeigt "2" (Value-Agent).
-- Nicht messbar im Messlauf (bedingt oder Zustand ausserhalb des Snapshots, daher keine Aussage): Haste, Retain, Finale (Zugende/Kampfbeginn), Fold, Relay, Anchor, Rune (Voraussetzungen), Etching/Glyphwork (Imprint-Ladungen), Wild (Auswahlfenster), Encore auf Singer-Karten, Summoning/Depth (Depth noetig), Gamble auf Karten mit Werten 1 bis 2 (Wurf rundet gleich), Foil auf Karten ohne Zahlen (nur Optik).
-- Opener auf Karten mit nur Prozentwerten (Vow of Protection, Divine Shield, Angelic Veil, Voltage Surge): kein Bonus, keine Karte gezogen (Opener-Regel: ohne Werte 1 Karte ziehen, Prozent zaehlt offenbar als Wert).
+- Regel 13 (d), Gem nicht setzbar obwohl moeglich: nicht einzeln bewertet. Sperrzahlen aus dem Messlauf stehen in `tests/gem_audit_an.py`-Ausgabe; auffaellig nur: Bolster/Malice/Equilibrium nur auf Karten mit Stapeln (gewollt), Overture nur Powers, Bulwark nur Block.
+- Gamble auf Karten mit Werten 1 bis 2 (Wurf rundet haeufig gleich) und Foil auf Karten ohne Zahlen (nur Optik): kein Fehler, nur schwache Wirkung.

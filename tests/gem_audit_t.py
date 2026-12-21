@@ -40,13 +40,14 @@ PLAY = r"""async ([cards, gems, hid, upfoil]) => {
   const add = (m, k, v) => { if(v) m[k] = (m[k] || 0) + v; };
   const snap = (hid) => { const m = {}, H = heroList(), E = S.enemies, me = S.heroes[hid];
     for(const e of E){ add(m, 'e.hp', Math.max(0, e.hp)); add(m, 'e.blk', e.block || 0); for(const k in (e.status || {})) add(m, 'e.' + k, num(e.status[k], 0)); }
-    for(const u of H){ const p = u.id === hid ? 'p.' : 'a.'; add(m, p + 'hp', u.hp); add(m, p + 'blk', u.block || 0); add(m, p + 'en', u.energy || 0); for(const k in (u.status || {})) add(m, p + 's.' + k, num(u.status[k], 0)); add(m, p + 'srv', (u.servants || []).length); add(m, p + 'hand', u.hand.length); add(m, p + 'pile', (u.draw || []).length + (u.discard || []).length); for(const k in u){ if(typeof u[k] === 'number' && !['hp', 'maxHp', 'block', 'energy', 'cardsTurn', 'uid'].includes(k) && !/^(x|y|id|idx|slot|lane)$/.test(k)) add(m, p + 'f.' + k, u[k]); } if(u.sg) for(const k in u.sg) if(typeof u.sg[k] === 'number') add(m, p + 'sg.' + k, u.sg[k]); add(m, p + 'hot', num(u.m2hot, 1) + num(u.m2later, 1)); }
+    for(const u of H){ const p = u.id === hid ? 'p.' : 'a.'; add(m, p + 'hp', u.hp); add(m, p + 'blk', u.block || 0); add(m, p + 'en', u.energy || 0); for(const k in (u.status || {})) add(m, p + 's.' + k, num(u.status[k], 0)); add(m, p + 'srv', (u.servants || []).length); try { const sg = JSON.stringify(u, (k, v) => (['hand', 'draw', 'discard', 'deck', 'exhaust', 'el', 'node', 'hp', 'block', 'energy', 'cardsTurn', 'gold'].includes(k) || typeof v === 'function') ? undefined : v); let hh = 0; for(let i = 0; i < sg.length; i++) hh = (hh * 31 + sg.charCodeAt(i)) % 1000003; m[p + 'sig'] = hh; } catch(e){}
+      try { let hh = 0; const sg = JSON.stringify(u.hand.map(c => [c.key, c.resonating, c.cwRes, c.fading, c.cost, c.gems && c.gems.length, c.upgraded])); for(let i = 0; i < sg.length; i++) hh = (hh * 31 + sg.charCodeAt(i)) % 1000003; m[p + 'hsig'] = hh; } catch(e){} add(m, p + 'hand', u.hand.length); add(m, p + 'pile', (u.draw || []).length + (u.discard || []).length); for(const k in u){ if(typeof u[k] === 'number' && !['hp', 'maxHp', 'block', 'energy', 'cardsTurn', 'uid'].includes(k) && !/^(x|y|id|idx|slot|lane)$/.test(k)) add(m, p + 'f.' + k, u[k]); } if(u.sg) for(const k in u.sg) if(typeof u.sg[k] === 'number') add(m, p + 'sg.' + k, u.sg[k]); add(m, p + 'hot', num(u.m2hot, 1) + num(u.m2later, 1)); }
     add(m, 'hand', me.hand.length); add(m, 'draw', (me.draw || []).length + (me.discard || []).length); add(m, 'gold', S.gold || 0); add(m, 'fx', num((S.pendingFx || []).map(f => f.n), 0)); return m; };
   const reset = (hid) => { T.clean(); for(const u of heroList()){ u.maxHp = 300; u.hp = 40; u.block = 20; u.dead = false; u.energy = 6; u.cardsTurn = 0; for(const k in u) if(/^gm[A-Z]/.test(k) && (typeof u[k] === 'number' || typeof u[k] === 'boolean')) u[k] = 0; if(!(u.draw && u.draw.length >= 6)){ u.draw = (u.draw || []).concat(u.deck.slice(0, 8).map(c => ({...c, id:uid++, gems:[]}))); } if(u.sg){ u.sg.cheer = 10; u.sg.boo = 10; } u.status = {}; u.servants = []; u.hand.length = 0; u.m2hot = []; u.m2later = []; }
     for(const e of S.enemies){ e.dead = false; e.maxHp = 5000; e.hp = 5000; e.block = 0; e.status = {poison:10, burn:10, bleed:10, mark:15, dream:5, ice:2}; } S.pendingFx = []; S.gold = 100; };
   const once = async (hid, key, gems, up, foil, tw) => { reset(hid); const h = S.heroes[hid]; try { if(CARDS[key].sacrifice || CARDS[key].sacAll || /servant/i.test(JSON.stringify(CARDS[key]).slice(0, 400))){ for(let i = 0; i < 2; i++) summonServant(h, Object.keys(SERVANTS)[0]); } } catch(e){}
     { const gt = tw || (gems[0] && gems[0].type); const E0 = S.enemies;
-      if(gt === 'summongem' || gt === 'depthgem' || gt === 'tidegem') S.heroes[hid].status.depth = 6; if(gt === 'mfdgem') for(const e of E0){ e.hp = 1000; } if(gt === 'lullgem') for(const e of E0) e.status.dream = 10; if(gt === 'snipergem') for(const e of E0) e.status.mark = 30;
+      if(gt === 'foldgem') S.heroes[hid].runeTurn = 1; if(gt === 'relaygem') for(const u of heroList()) u.status.raPortal = 2; if(gt === 'summongem' || gt === 'depthgem' || gt === 'tidegem') S.heroes[hid].status.depth = 6; if(gt === 'mfdgem') for(const e of E0){ e.hp = 1000; } if(gt === 'lullgem') for(const e of E0) e.status.dream = 10; if(gt === 'snipergem') for(const e of E0) e.status.mark = 30;
       if(gt === 'collectgem') for(const e of E0) e.status.owed = 6; if(gt === 'arenagem' || gt === 'lootgem' || gt === 'fencegem' || gt === 'paybackgem'){ for(const e of E0) e.hp = 1; } if(gt === 'shadowgem' || gt === 'critgem') for(const e of E0) e.status.mark = 3; }
     const c = T.put(hid, key, {gems, upgraded:!!up, foil:!!foil}); const d = CARDS[key];
     const tgt = (d.allyTarget || d.heroTarget || (d.target && /hero/i.test(d.target))) ? (heroList().find(u => u.id !== hid) || h).id : undefined;
@@ -60,7 +61,7 @@ PLAY = r"""async ([cards, gems, hid, upfoil]) => {
   for(const key of cards){ const r = {key, g:{}};
     try { let A = null; for(let t = 0; t < 2; t++){ A = await once(hid, key, [], upfoil[0], upfoil[1]); if(A.err || !A.played) break; }
       r.base = A; if(A.err || !A.played){ out.push(r); continue; }
-      const TW = new Set(['summongem', 'depthgem', 'tidegem', 'mfdgem', 'lullgem', 'snipergem', 'collectgem', 'arenagem', 'lootgem', 'fencegem', 'paybackgem', 'shadowgem', 'critgem']);
+      const TW = new Set(['foldgem', 'relaygem', 'summongem', 'depthgem', 'tidegem', 'mfdgem', 'lullgem', 'snipergem', 'collectgem', 'arenagem', 'lootgem', 'fencegem', 'paybackgem', 'shadowgem', 'critgem']);
       const A0 = A;
       for(const gt of gems){ const tier = Math.max(gt[1], 2); let best = null; const tw = TW.has(gt[0]) ? gt[0] : undefined; A = tw ? await once(hid, key, [], upfoil[0], upfoil[1], tw) : A0; if(A.err || !A.played){ r.g[gt[0]] = {st:'UNPLAYABLE'}; continue; }
         { reset(hid); const c0 = T.put(hid, key, {gems:[], upgraded:!!upfoil[0], foil:!!upfoil[1]}); let cs = ''; try { cs = canSocket(c0, {type:gt[0], tier, id:uid++}); } catch(e){ cs = 'EXC'; } S.heroes[hid].hand.pop(); if(cs){ r.g[gt[0]] = {blocked:cs}; continue; } }
@@ -188,6 +189,29 @@ FIXT = r"""async () => {
   // 4. Lull: nicht auf Heil-/Zieh-Karten, wirkt auf Dream-ALL-Karten
   { const c0 = {id:uid++, key:'luciddream', gems:[]}; h.deck.push(c0); const prev = h.spec; h.spec = 'dreamweaver'; const r = canSocket(c0, {type:'lullgem', tier:3, id:uid++}); ok(!!r, 'Lull auf luciddream gesperrt: ' + r);
     const r2 = canSocket({id:uid++, key:'dreamseed', gems:[]}, {type:'lullgem', tier:3, id:uid++}); h.spec = prev; ok(true, 'Lull auf dreamseed: ' + (r2 || 'ok')); }
+  // 5. Opener nur mit Zuwachs, Fold nicht auf 0-Kosten, Radius-Sperrliste, Value auf Aegis of the Seraphim gesperrt
+  { const q = (k, g) => { const c = {id:uid++, key:k, gems:[]}; h.deck.push(c); return canSocket(c, {type:g, tier:3, id:uid++}); };
+    ok(!q('vowprotect', 'openergem'), 'Opener auf Vow of Protection bleibt frei (hebt Schadensminderung 25 auf 29 Prozent)');
+    ok(!!q('massfling', 'radius') && !q('axecleave', 'radius'), 'Radius: Massfling gesperrt (' + q('massfling', 'radius') + ')');
+    ok(!!q('aegisseraph', 'damage'), 'Value auf Aegis of the Seraphim gesperrt: ' + q('aegisseraph', 'damage')); }
+  return out; }"""
+SCEN = r"""async () => {
+  const hs = Object.values(S.heroes), h = hs[0], out = [];
+  const ok = (c, m) => out.push((c ? 'OK   ' : 'FAIL ') + m);
+  const endAll = async () => { const r0 = S.round; for(const u of heroList()) if(!u.ended && !u.dead && !u.turnDone) await dispatch({t:'end', h:u.id}); for(let i = 0; i < 300 && (busy() || S.phase !== 'hero' || S.round === r0); i++) await sleep(50); await sleep(1800); };
+  const prep = (key, gt, tier) => { for(const u of heroList()){ u.status = {}; u.block = 0; u.energy = 6; u.hand.length = 0; } for(const e of S.enemies){ e.hp = e.maxHp = 5000; e.dead = false; }
+    return T.put(h.id, key, {gems: gt ? [{type:gt, tier, id:uid++}] : []}); };
+  // Haste: Initiate-Karte kommt als letzte Karte aufs Blatt der Starthand
+  { const a = {id:uid++, key:'axecleave', gems:[]}, b = {id:uid++, key:'axecleave', gems:[{type:'haste', tier:5, id:uid++}]}; const o = openingOrder([b, a]); ok(o[o.length - 1] === b, 'Haste: Karte steht in der Starthand-Reihenfolge am Ende (Initiate)'); }
+  // Retain
+  for(const gt of [null, 'retaingem']){ const c = prep('axecleave', gt, 3); const id = c.id; await endAll(); ok(gt ? h.hand.some(x => x.id === id) : !h.hand.some(x => x.id === id), 'Retain ' + (gt || 'ohne Gem') + ': Karte ' + (h.hand.some(x => x.id === id) ? 'bleibt' : 'weg')); }
+  // Finale: letzte gespielte Karte -> Zugende vormerken -> naechster Zugbeginn gibt Karten/Energie/Block
+  const res = {};
+  for(const [gt, tier] of [[null, 3], ['finalegem', 3], ['finalegem', 6]]){ const c = prep('axecleave', gt, tier); await dispatch({t:'play', h:h.id, card:c.id, target:S.enemies[0].id, opt:'off'}); for(let i = 0; i < 80 && busy(); i++) await sleep(40);
+    h.sgDrawBonus = 0; await finishHeroTurn(h); const pend = h.status.finale || 0; h.energy = 3; h.block = 0; S.round = Math.max(2, S.round + 1); krTurnStart(h);
+    res[(gt || 'none') + tier] = {draw:h.sgDrawBonus || 0, en:h.energy, blk:h.block, pend}; }
+  ok(res.finalegem3.draw === res.none3.draw + 1, 'Finale Stufe 3: +1 Karte im Folgezug (' + JSON.stringify(res.none3) + ' vs ' + JSON.stringify(res.finalegem3) + ')');
+  ok(res.finalegem6.draw >= res.none3.draw + 2 && res.finalegem6.en === res.none3.en + 1 && res.finalegem6.blk >= res.none3.blk + 10, 'Finale Stufe 6: +2 Karten, +1 Energie, +10 Block (' + JSON.stringify(res.finalegem6) + ')');
   return out; }"""
 async def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'static'
@@ -200,6 +224,8 @@ async def main():
             for x in r: print(x['key'], x['gt'], x['tier'], x['k'], 'got', x['got'], '|', x['txt'])
         if mode == 'fix':
             r = await pg.evaluate(FIXT); print('\n'.join(r)); sys.exit(1 if any(x.startswith('FAIL') for x in r) else 0)
+        if mode == 'scen':
+            r = await pg.evaluate(SCEN); print('\n'.join(r)); sys.exit(1 if any(x.startswith('FAIL') for x in r) else 0)
         if mode == 'pb':
             r = await pg.evaluate(PBT)
             for x in r: print(x['key'], x['gt'], x['cs'] or 'ok', 'pbb', x['pbb'], 'pbv', x['pbv'], x['pb'], '|', x['txt'])
