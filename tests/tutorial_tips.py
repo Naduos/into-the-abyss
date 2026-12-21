@@ -38,6 +38,11 @@ async def wait_cur(pg, want=None, t=8):
   return await cur(pg)
 async def chk(pg, label):
   await pg.wait_for_timeout(600)
+  # Die Sonde misst erst 900 ms nach Textwechsel (alle 250 ms): auf eine frische Messung warten (max 6 s), solange die Blase da ist
+  n0 = await pg.evaluate('window.__ovlN')
+  for i in range(24):
+    if await pg.evaluate('window.__ovlN') > n0 or not await pg.evaluate("!!document.querySelector('#tutLayer .tutBub, #tipLayer .tipBub')"): break
+    await pg.wait_for_timeout(250)
   o = await pg.evaluate('({n:window.__ovlN, h:window.__ovl})')
   ck((o['n'] > 0 or label.startswith('Tipps')) and not o['h'], 'keine Ueberdeckung harter Elemente (%s, %d Messungen) %s' % (label, o['n'], o['h'][:2]))
 async def shot(pg, path):
