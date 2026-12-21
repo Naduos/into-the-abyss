@@ -9763,7 +9763,7 @@ bloodletting: {name:'Bloodletting', rarity:'common', cost:1, type:'skill', selfO
 bloodiedadv: {name:'Bloodied Advance', rarity:'common', cost:1, type:'attack', dmg:7, kx:{pull:1, lo50Dmg:5, lo25Ls:25}, up:{dmg:3, kx:{lo50Dmg:1, lo25Ls:15}}, upText:'10/16 damage, Lifesteal 40%', artFrom:'shoulder'},
 
 bloodletter: {name:'Bloodletter', rarity:'uncommon', cost:2, type:'attack', atk:'front', dmg:16, kx:{bleed:6, lo50Bleed:3}, up:{dmg:5, kx:{bleed:2}}, upText:'21 damage, Bleed 8/11', artFrom:'rendsweep'},
-unrelenting: {name:'Unrelenting Rage', rarity:'uncommon', cost:2, type:'buff', buff:{key:'unrelent', n:2}, buffText:'Whenever you lose HP, your next Attack gains +2 damage.', up:{buffN:1}, upText:'+3 damage', artFrom:'warlordfury'},
+unrelenting: {name:'Unrelenting Rage', rarity:'uncommon', cost:2, type:'buff', buff:{key:'unrelent', n:2}, buffText:'Whenever you lose HP, your next damage card gains +2 damage.', up:{buffN:1}, upText:'+3 damage', artFrom:'warlordfury'},
 berserkcharge:{name:"Berserker's Charge",rarity:'uncommon', cost:2, type:'attack', atk:'front', selfDmg:6, dmg:22, up:{selfDmg:-2, dmg:7}, upText:'Lose 4 HP, 29 damage', artFrom:'gore'},
 intimidating: {name:'Intimidating Presence', rarity:'uncommon', cost:2, type:'skill', weakAll:2, kx:{warcry:1, lo50WeakAll:1}, up:{weakAll:1}, upText:'Weak 3, or 4', artFrom:'intimidate'},
 bbloodpact: {name:'Blood Pact', rarity:'uncommon', cost:1, type:'skill', selfDmg:8, draw:2, up:{selfDmg:-3, draw:1}, upText:'Lose 5 HP, draw 3', artFrom:'bloodpact'},
@@ -9774,24 +9774,24 @@ brutaldrag: {name:'Brutal Drag', rarity:'uncommon', cost:2, type:'attack', dmg:1
 bloodforblood:{name:'Blood for Blood', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, draw:2, kx:{selfBleed:6, nextLs:33, lo50Energy:1}, up:{draw:1, kx:{selfBleed:2, nextLs:17, lo50Energy:1}}, upText:'Bleed 8, draw 3, 50%, 2 Energy'},
 
 execaxe: {name:"Executioner's Axe", rarity:'rare', cost:3, type:'attack', atk:'front', dmg:27, kx:{critBelow:40}, up:{dmg:8, kx:{critBelow:10}}, upText:'35 damage, Crit below 50%', artFrom:'executioner'},
-bloodrage: {name:'Blood Rage', rarity:'rare', cost:2, type:'buff', buff:{key:'bloodrage', n:5}, buffText:'Below 50% HP, all your Attacks gain +5 damage.', up:{buffN:2}, upText:'+7 damage', artFrom:'bloodavatar'},
+bloodrage: {name:'Blood Rage', rarity:'rare', cost:2, type:'buff', buff:{key:'bloodrage', n:5}, buffText:'Below 50% HP, all your damage cards gain +5 damage.', up:{buffN:2}, upText:'+7 damage', artFrom:'bloodavatar'},
 brampage: {name:'Rampage', rarity:'rare', cost:3, type:'attack', atk:'front', dmg:7, hits:3, kx:{lo50Dmg:3}, up:{dmg:2, kx:{lo50Dmg:1}}, upText:'9 per hit, +4', artFrom:'rampage'},
 bbloodlust: {name:'Bloodlust', rarity:'rare', cost:2, type:'skill', selfDmg:10, energy:3, kx:{nextPct:50}, up:{selfDmg:-4, kx:{nextPct:25}}, upText:'Lose 6 HP, +75%'},
 fearless: {name:'Fearless', rarity:'rare', cost:2, type:'skill', kx:{warcry:1, fear:30, lo50Next:5}, up:{kx:{fear:10, lo50Next:3}}, upText:'40% less, +8 damage', artFrom:'warpaint'},
 carnage: {name:'Carnage', rarity:'rare', cost:3, type:'attack', atk:'front', dmg:24, kx:{lostPct:50}, up:{dmg:6, kx:{lostPct:25}}, upText:'30 damage, +75%', artFrom:'decapitate'},
 transfusion: {name:'Blood Transfusion', rarity:'rare', cost:2, type:'skill', heal:16, selfOnly:true, kx:{lo25Heal:9, lo25Cleanse:1}, up:{heal:4, kx:{lo25Heal:3}}, upText:'Heal 20 or 32'},
-bunstoppable: {name:'Unstoppable', rarity:'rare', cost:3, type:'buff', buff:{key:'unstop', n:1}, buffText:'The first time each turn you fall below 25% HP: gain 1 Energy, your next Attack gains +8 damage.', buffTextUp:'The first time each turn you fall below 25% HP: gain <b class="up">2</b> Energy, your next Attack gains <b class="up">+12</b> damage.', up:{buffN:1}, upText:'2 Energy, +12 damage', artFrom:'unstoppable'},
+bunstoppable: {name:'Unstoppable', rarity:'rare', cost:3, type:'buff', buff:{key:'unstop', n:1}, buffText:'The first time each turn you fall below 25% HP: gain 1 Energy, your next damage card gains +8 damage.', buffTextUp:'The first time each turn you fall below 25% HP: gain <b class="up">2</b> Energy, your next damage card gains <b class="up">+12</b> damage.', up:{buffN:1}, upText:'2 Energy, +12 damage', artFrom:'unstoppable'},
 crazedcharge: {name:'Blood-Crazed Charge', rarity:'rare', cost:3, type:'attack', selfDmg:8, dmg:24, kx:{pull:1, ls:10}, up:{selfDmg:-3, dmg:8}, upText:'Lose 5 HP, 32 damage'},
 ruinouscleave:{name:'Ruinous Cleave', rarity:'rare', cost:3, type:'attack', atk:'front', dmg:20, kx:{consumeBleed:2, ls:50}, up:{dmg:6, kx:{consumeBleed:1, ls:25}}, upText:'26 damage, +3 per Bleed, 75%', artFrom:'skullsplit'},
 
 mountainsplit:{name:'Mountain Splitter', rarity:'epic', cost:4, type:'attack', atk:'front', dmg:38, kx:{lo50Pct:50}, up:{dmg:10, kx:{lo50Pct:25}}, upText:'48 damage, +75%'},
-endlessfury: {name:'Endless Fury', rarity:'epic', cost:3, type:'buff', buff:{key:'endlessfury', n:3}, buffText:'Every time you lose HP, your next Attack gains +3 damage. The first time each turn you fall below 25% HP: gain 1 Energy.', up:{buffN:1}, upText:'+4 damage'},
+endlessfury: {name:'Endless Fury', rarity:'epic', cost:3, type:'buff', buff:{key:'endlessfury', n:3}, buffText:'Every time you lose HP, your next damage card gains +3 damage. The first time each turn you fall below 25% HP: gain 1 Energy.', up:{buffN:1}, upText:'+4 damage'},
 bloodstorm: {name:'Bloodstorm', rarity:'epic', cost:3, type:'attack', atk:'front', dmg:5, hits:4, up:{dmg:2}, upText:'7 per hit', artFrom:'axethrow'},
 berserkheart: {name:"Berserker's Heart", rarity:'epic', cost:3, type:'buff', buff:{key:'bheart', n:1}, buffText:'Below 50% HP: gain 1 Energy at the start of each turn.', up:{buffN:1}, upText:'2 Energy', artFrom:'bloodlust'},
 rupture: {name:'Rupture', rarity:'epic', cost:3, type:'attack', atk:'front', selfDmg:10, dmg:32, kx:{bleed:8}, up:{selfDmg:-4, dmg:10, kx:{bleed:4}}, upText:'Lose 6 HP, 42 damage, Bleed 12'},
 warpath: {name:'Warpath', rarity:'epic', cost:2, type:'skill', selfDmg:5, kx:{warcry:1, turnDmg:8, lo50Draw:2}, up:{selfDmg:-2, kx:{turnDmg:4}}, upText:'+12 damage, lose 3 HP', artFrom:'warbanner'},
 bloodreaper: {name:'Blood Reaper', rarity:'epic', cost:3, type:'attack', atk:'front', dmg:32, kx:{ls:25}, up:{dmg:10, kx:{ls:8}}, upText:'42 damage, 33%'},
-soakedfrenzy: {name:'Blood-Soaked Frenzy', rarity:'epic', cost:3, type:'buff', buff:{key:'soaked', n:4}, buffText:'Whenever you apply Bleed to yourself, your next Attack gains +4 damage per stack.', up:{buffN:1}, upText:'+5 per stack', artFrom:'bloodfrenzy'},
+soakedfrenzy: {name:'Blood-Soaked Frenzy', rarity:'epic', cost:3, type:'buff', buff:{key:'soaked', n:4}, buffText:'Whenever you apply Bleed to yourself, your next damage card gains +4 damage per stack.', up:{buffN:1}, upText:'+5 per stack', artFrom:'bloodfrenzy'},
 butchermarch: {name:"Butcher's March", rarity:'epic', cost:3, type:'attack', dmg:14, hits:2, kx:{pull:1, killHeal:10}, up:{dmg:4, kx:{killHeal:5}}, upText:'18 per hit, heal 15'},
 reclaimblood: {name:'Reclaim the Blood', rarity:'epic', cost:2, type:'skill', selfOnly:true, kx:{reclaim:3, reclaimE:5}, up:{kx:{reclaim:1, reclaimE:-1}}, upText:'4 HP per Bleed, 1 Energy per 4'},
 ironless: {name:'Ironless Berserker',rarity:'epic', cost:3, type:'buff', buff:{key:'ironless', n:25}, buffText:'You can no longer gain Block. Instead you take 25% less damage from everything, including your own HP loss.', up:{buffN:10}, upText:'35%', artFrom:'toughhide'},
@@ -9799,14 +9799,14 @@ unquenchable: {name:'Unquenchable Blood',rarity:'epic', cost:3, type:'buff', buf
 reservoir: {name:'Blood Reservoir', rarity:'epic', cost:4, type:'skill', selfOnly:true, kx:{resCut:25, resConv:100}, up:{kx:{resCut:-10, resConv:50}}, upText:'Max HP cut only 15%, +50% Block'},
 
 worldbreaker: {name:'Worldbreaker', rarity:'legendary', cost:5, type:'attack', atk:'front', dmg:55, kx:{lo50Pct:50}, up:{dmg:15, kx:{lo50Pct:25}}, upText:'70 damage, +75%'},
-unbound: {name:'Unbound Berserker', rarity:'legendary', cost:4, type:'buff', buff:{key:'unbound', n:1}, buffText:'Below 50% HP, your Attacks deal +25% damage. Below 25% HP, +50% instead.', buffTextUp:'Below 50% HP, your Attacks deal <b class="up">+40%</b> damage. Below 25% HP, <b class="up">+75%</b> instead.', up:{buffN:1}, upText:'+40% / +75%'},
+unbound: {name:'Unbound Berserker', rarity:'legendary', cost:4, type:'buff', buff:{key:'unbound', n:1}, buffText:'Below 50% HP, your damage cards deal +25% damage. Below 25% HP, +50% instead.', buffTextUp:'Below 50% HP, your damage cards deal <b class="up">+40%</b> damage. Below 25% HP, <b class="up">+75%</b> instead.', up:{buffN:1}, upText:'+40% / +75%'},
 feastofblood: {name:'Feast of Blood', rarity:'legendary', cost:4, type:'skill', heal:35, selfOnly:true, kx:{feastPer:2}, up:{heal:10, kx:{feastPer:1}}, upText:'Heal 45, +3 per 10 HP', artFrom:'feast'},
 apocalypse: {name:'Apocalypse', rarity:'legendary', cost:4, type:'attack', atk:'front', selfDmg:20, dmg:24, hits:2, up:{selfDmg:-10, dmg:8}, upText:'Lose 10 HP, 2 × 32', artFrom:'ragnarok'},
-avatarrage: {name:'Avatar of Rage', rarity:'legendary', cost:4, type:'buff', buff:{key:'avatarRage', n:3}, buffText:'HP thresholds 85%, 60%, 35%. Attacks +3 damage per threshold you are below. Once per turn while below 25% HP: heal 10.',
-buffTextUp:'HP thresholds <b class="up">90%, 65%, 40%</b>. Attacks <b class="up">+4</b> damage per threshold you are below. First time each turn below 25% HP: heal <b class="up">15</b>.', up:{buffN:1}, upText:'90/65/40, +4, heal 15'},
+avatarrage: {name:'Avatar of Rage', rarity:'legendary', cost:4, type:'buff', buff:{key:'avatarRage', n:3}, buffText:'HP thresholds 85%, 60%, 35%. Damage cards +3 damage per threshold you are below. Once per turn while below 25% HP: heal 10.',
+buffTextUp:'HP thresholds <b class="up">90%, 65%, 40%</b>. Damage cards <b class="up">+4</b> damage per threshold you are below. First time each turn below 25% HP: heal <b class="up">15</b>.', up:{buffN:1}, upText:'90/65/40, +4, heal 15'},
 bloodapoc: {name:'Blood Apocalypse', rarity:'legendary', cost:4, type:'attack', selfDmg:15, dmg:40, kx:{pull:1, consumeBleed:3}, up:{selfDmg:-5, dmg:15, kx:{consumeBleed:1}}, upText:'Lose 10 HP, 55 damage, +4 per Bleed'},
-lastdrop: {name:'The Last Drop', rarity:'legendary', cost:4, type:'buff', buff:{key:'lastDrop', n:1}, buffText:'Once per turn, when you fall below 25% HP: remove all Bleed, heal 15 HP and gain 2 Energy. Attacks gain Lifesteal 10%.',
-buffTextUp:'Once per turn, when you fall below 25% HP: remove all Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Attacks gain Lifesteal <b class="up">15%</b>.', up:{buffN:1}, upText:'Heal 25, 3 Energy, 15%'},
+lastdrop: {name:'The Last Drop', rarity:'legendary', cost:4, type:'buff', buff:{key:'lastDrop', n:1}, buffText:'Once per turn, when you fall below 25% HP: remove all Bleed, heal 15 HP and gain 2 Energy. Damage cards gain Lifesteal 10%.',
+buffTextUp:'Once per turn, when you fall below 25% HP: remove all Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Damage cards gain Lifesteal <b class="up">15%</b>.', up:{buffN:1}, upText:'Heal 25, 3 Energy, 15%'},
 }, 'barbarian');
 
 
@@ -9814,7 +9814,7 @@ buffTextUp:'Once per turn, when you fall below 25% HP: remove all Bleed, heal <b
 const b = by('barbarian');
 b.desc = 'An aggressive front fighter who hurts himself on purpose to become ever more dangerous. His own HP are a resource: the closer he gets to death, the harder his huge two-handed axe hits.';
 b.passiveName = 'Bloodied Fury';
-b.passive = '<span class="krp"><b class="krhp t0">Below 75% HP</b>: +2 damage on all Attacks.</span><span class="krp"><b class="krhp t1">Below 50% HP</b>: +4 more.</span><span class="krp"><b class="krhp t2">Below 25% HP</b>: all his Attacks Crit.</span><span class="krp krsub">The bonuses stack.</span>';
+b.passive = '<span class="krp"><b class="krhp t0">Below 75% HP</b>: +2 damage on all damage cards.</span><span class="krp"><b class="krhp t1">Below 50% HP</b>: +4 more.</span><span class="krp"><b class="krhp t2">Below 25% HP</b>: all his damage cards Crit.</span><span class="krp krsub">The bonuses stack.</span>';
 b.tag = 'Berserker';
 b.starter = ['axecleave','axecleave','axecleave','recklessswing','deepwound','bloodrush','savageroar','bloodfeast','braceyourself','braceyourself'];
 by('templar').starter = ['heavystrike','heavystrike','heavystrike','braceyourself','braceyourself','braceyourself','wsecondwind','battlerhythm','cleavingblow','unyielding'];
@@ -9843,7 +9843,7 @@ function krStage(h){ if(!h || h.spec !== 'barbarian' || h.dead) return 0; const 
 const krLo = (h, n) => !!h && krPct(h) < n;
 function krPassiveLive(h, sp){
 const T = krThr(h), M = h.maxHp, at = p => Math.ceil(M * p / 100) - 1, A = lvSum(h, 'avatarRage'), st = krStage(h);
-const fx = [`+${2 + A} damage on all Attacks.`, `+${4 + A} more.`, `all his Attacks Crit${A ? ` (+${A} more)` : ''}.`];
+const fx = [`+${2 + A} damage on all damage cards.`, `+${4 + A} more.`, `all his damage cards Crit${A ? ` (+${A} more)` : ''}.`];
 return T.map((p, i) => `<span class="krp${st > i ? ' on' : ''}"><b class="krhp t${i}">Below ${p}% HP (≤${at(p)})</b>: ${fx[i]}</span>`).join('') + '<span class="krp krsub">The bonuses stack.</span>';
 }
 function krPassiveDmg(h){
@@ -9925,7 +9925,7 @@ if(s0 !== s1 && !h.dead && h.hp > 0) krStageFx(h, s0, s1);
 
 function krPre(h, c, s, d, target, recipient){
 glDmgPre(h, s, d);
-const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), missing:h.maxHp - h.hp};
+const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), dmgc:!!((s.dmg > 0 || x.wcAoe) && (d.type === 'attack' || ['barbarian', 'templar', 'gladiator'].includes(h.spec))), missing:h.maxHp - h.hp};
 if(x.pull && target && !target.hero && S.enemies.includes(target) && !target.dead && alive()[0] !== target){
 const first = alive()[0];
 S.enemies.splice(S.enemies.indexOf(target), 1); S.enemies.splice(S.enemies.indexOf(first), 0, target);
@@ -9933,7 +9933,7 @@ if(!PREVIEW && first.el && target.el && first.el.before){ try { krPullFx(h, targ
 if(!PREVIEW) refreshUI();
 }
 if(x.pull) s.atkType = 'front';
-if(K.atk){
+if(K.dmgc){
 for(const n of (h.kxNext || [])){ n.uses--; if(n.needBlock && !(h.block > 0)) continue; K.dmg += n.dmg || 0; K.pct += n.pct || 0; K.ls += n.ls || 0; if(n.crit) K.critNext = true; if(n.pierce) K.pierce = true; if((n.killDraw || n.killGold) && !n.kdUsed) (K.killDrawObjs = K.killDrawObjs || []).push(n); if(n.hitDraw && !n.hdUsed){ n.hdUsed = true; K.hitDraw = (K.hitDraw || 0) + n.hitDraw; } }
 K.dmg += h.kxRage || 0; h.kxRage = 0;
 h.kxNext = (h.kxNext || []).filter(n => n.uses > 0); krSyncNext(h);
@@ -9951,7 +9951,7 @@ return K;
 }
 function krHit(h, s, t, K, amount){
 const x = s.kx || {};
-if(K.atk){
+if(K.dmgc){
 amount += krPassiveDmg(h) + K.dmg + (h.kxTurnDmg || 0) + dmHitAdd(h, s);
 if(h.status.bloodrage && krLo(h, 50)) amount += h.status.bloodrage;
 if(x.lo50Dmg && krLo(h, 50)) amount += x.lo50Dmg;
@@ -10030,7 +10030,7 @@ function krDescPre(c, s, d, L){
 const x = s.kx || {};
 if(x.warcry) L.push('<b>War Cry</b>.');
 if(x.pull) L.push('Pull any enemy to the front row.');
-if(CND_CTX && CND_CTX.live && CND_CTX.h && CND_CTX.h.spec === 'barbarian' && s.dmg && d.type === 'attack' && krStage(CND_CTX.h) >= 3) L.push('<b class="up">Crit</b> (Bloodied Fury).');
+if(CND_CTX && CND_CTX.live && CND_CTX.h && CND_CTX.h.spec === 'barbarian' && (s.dmg || x.wcAoe) && krStage(CND_CTX.h) >= 3) L.push('<b class="up">Crit</b> (Bloodied Fury).');
 plDescPre(c, s, d, L);
 }
 function krDescPost(c, s, d, L){
@@ -10043,11 +10043,11 @@ if(x.lo50Bleed) L.push(cnd(krCnd(50), `Below 50% HP: apply <b>${x.bleed + x.lo50
 if(x.selfBleed) L.push(`Apply ${v('selfBleed')} Bleed to yourself.`);
 if(x.shake) L.push(`ALL enemies deal ${v('shake')} less damage on their next attack.`);
 if(x.fear) L.push(`ALL enemies deal ${v('fear')}% less damage this turn.`);
-if(x.nextDmg) L.push(x.nextUses > 1 ? `Your next <b>${x.nextUses}</b> Attacks${x.nextTurn ? ' this turn' : ''} gain +${v('nextDmg')} damage.` : `Your next Attack${x.nextTurn ? ' this turn' : ''} gains +${v('nextDmg')} damage.`);
-if(x.nextPct) L.push(`Your next Attack deals +${v('nextPct')}% damage.`);
-if(x.nextLs) L.push(`Your next Attack gains Lifesteal ${v('nextLs')}%.`);
-if(x.fade) L.push('Your next Attack costs 1 less.');
-if(x.turnDmg) L.push(`Your Attacks this turn gain +${v('turnDmg')} damage.`);
+if(x.nextDmg) L.push(x.nextUses > 1 ? `Your next <b>${x.nextUses}</b> damage cards${x.nextTurn ? ' this turn' : ''} gain +${v('nextDmg')} damage.` : `Your next damage card${x.nextTurn ? ' this turn' : ''} gains +${v('nextDmg')} damage.`);
+if(x.nextPct) L.push(`Your next damage card deals +${v('nextPct')}% damage.`);
+if(x.nextLs) L.push(`Your next damage card gains Lifesteal ${v('nextLs')}%.`);
+if(x.fade) L.push('Your next damage card costs 1 less.');
+if(x.turnDmg) L.push(`Your damage cards this turn gain +${v('turnDmg')} damage.`);
 if(x.blockBonus) L.push(cnd(CND_CTX && CND_CTX.live && alive().some(e => e.block > 0), `If the enemy has Block: +${v('blockBonus')} damage.`));
 if(x.debuffBonus) L.push(cnd(CND_CTX && CND_CTX.live && alive().some(e => ENEMY_DEBUFFS.concat(['bleed']).some(k => (e.status[k] || 0) > 0)), `If the enemy has a debuff: +${v('debuffBonus')} damage.`));
 if(x.execPct) L.push(cnd(CND_CTX && CND_CTX.live && alive().some(e => krPct(e) < x.execPct), `If the enemy is below <b${x.execPct > b('execPct') ? ' class="up"' : ''}>${x.execPct}%</b> HP: +${x.execBonus || 50}% damage.`));
@@ -10062,12 +10062,12 @@ if(x.lo25Cleanse) L.push(cnd(krCnd(25), `Below 25% HP: remove 1 debuff stack and
 if(x.lo50WeakAll) L.push(cnd(krCnd(50), `Below 50% HP: Weak <b>${s.weakAll + x.lo50WeakAll}</b> instead.`));
 if(x.lo50Energy) L.push(cnd(krCnd(50), `Below 50% HP: gain ${v('lo50Energy')} Energy.`));
 if(x.lo50Draw) L.push(cnd(krCnd(50), `Below 50% HP: draw <b>${x.lo50Draw}</b> cards.`));
-if(x.lo50Next) L.push(cnd(krCnd(50), `Below 50% HP: your next Attack gains +${v('lo50Next')} damage.`));
+if(x.lo50Next) L.push(cnd(krCnd(50), `Below 50% HP: your next damage card gains +${v('lo50Next')} damage.`));
 if(x.lsLowE != null){ L.push(cnd(krCnd(30), `Below 30% HP: gain ${v('lsLowE')} Energy.`)); L.push(cnd(CND_CTX && CND_CTX.live && !krLo(CND_CTX.h, 30), `Otherwise: lose <b>${x.lsHp}</b> HP and gain ${v('lsE')} Energy.`)); }
 if(x.cleanse) L.push(`Remove ${v('cleanse')} debuff stack${x.cleanse > 1 ? 's' : ''} from yourself.`);
 if(x.reclaim){ L.push(`Remove all Bleed: heal ${v('reclaim')} HP per stack.`); L.push(cnd(krCnd(25), `Below 25% HP: +1 Energy per <b${x.reclaimE < b('reclaimE') ? ' class="up"' : ''}>${x.reclaimE}</b> stacks.`)); }
 if(x.resCut) L.push(`Reduce your Max HP by <b${x.resCut < b('resCut') ? ' class="up"' : ''}>${x.resCut}%</b> for this fight. Excess healing becomes Block${x.resConv > 100 ? ` <b class="up">(+${x.resConv - 100}%)</b>` : ''}.`);
-if(x.feastPer) L.push(`Your next 3 Attacks gain +${v('feastPer')} damage for every 10 HP you were missing.`);
+if(x.feastPer) L.push(`Your next 3 damage cards gain +${v('feastPer')} damage for every 10 HP you were missing.`);
 if(x.killHeal) L.push(cnd(false, `If this kills: heal ${v('killHeal')} HP.`));
 if(x.ls) L.push(`<b>Lifesteal</b> ${v('ls')}%.`);
 if(x.lo25Ls) L.push(cnd(krCnd(25), `Below 25% HP: <b>Lifesteal</b> ${v('lo25Ls')}%.`));
@@ -10285,8 +10285,8 @@ if(x.eatBlock && h.block){ h.block = 0; if(!PREVIEW){ floatText(h, 'Block consum
 }
 
 
-DRUNK_OPTS.glAdapt = [{id:'gOff', name:'Offensive', text:'Your next 2 Attacks deal +6 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 20 Block.'}];
-DRUNK_OPTS.glAdaptUp = [{id:'gOff', name:'Offensive', text:'Your next 2 Attacks deal +9 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 26 Block.'}];
+DRUNK_OPTS.glAdapt = [{id:'gOff', name:'Offensive', text:'Your next 2 damage cards deal +6 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 20 Block.'}];
+DRUNK_OPTS.glAdaptUp = [{id:'gOff', name:'Offensive', text:'Your next 2 damage cards deal +9 damage.'}, {id:'gDef', name:'Defensive', text:'Gain 26 Block.'}];
 krAdd({
 
 gshieldup: {name:'Shield Up', rarity:'common', cost:1, type:'block', block:9, selfOnly:true, up:{block:4}, upText:'13 Block', artFrom:'scutum'},
@@ -10304,7 +10304,7 @@ griposte: {name:'Riposte', rarity:'uncommon', cost:2, type:'attack', block:8, dm
 gcombatmom: {name:'Combat Momentum', rarity:'uncommon', cost:1, type:'skill', kx:{blkReq:8, blkE:1, blkDraw:1}, up:{kx:{blkReq:-2, blkE:1}}, upText:'6 Block, 2 Energy', artFrom:'battlecry'},
 gglchallenge: {name:"Gladiator's Challenge", rarity:'uncommon', cost:2, type:'skill', block:12, selfOnly:true, kx:{taunt:2}, up:{block:6, kx:{taunt:1}}, upText:'3 turns, 18 Block', artFrom:'bladestorm'},
 gpunishing: {name:'Punishing Blow', rarity:'uncommon', cost:2, type:'attack', dmg:14, kx:{critIfBlock:10}, up:{dmg:4, kx:{critIfBlock:-2}}, upText:'18, Crit at 8 Block', artFrom:'earthshaker'},
-gsandstorm: {name:'Sandstorm Tactics', rarity:'uncommon', cost:1, type:'block', block:8, selfOnly:true, kx:{nextPierce:1}, up:{block:4, kx:{nextPierce:1}}, upText:'12 Block, next 2 Attacks'},
+gsandstorm: {name:'Sandstorm Tactics', rarity:'uncommon', cost:1, type:'block', block:8, selfOnly:true, kx:{nextPierce:1}, up:{block:4, kx:{nextPierce:1}}, upText:'12 Block, next 2 damage cards'},
 gduelist: {name:"Duelist's Rhythm", rarity:'uncommon', cost:1, type:'skill', kx:{nextDmg:3, nextUses:2, nextTurn:1, nextHitDraw:1}, up:{kx:{nextDmg:2}}, upText:'+5 damage', artFrom:'feint'},
 gbloodshed: {name:'Arena Bloodshed', rarity:'uncommon', cost:2, type:'attack', dmg:14, kx:{healSelf:4, healBlk:3}, up:{dmg:4, kx:{healSelf:2, healBlk:1}}, upText:'18, heal 6 or 10', artFrom:'bloodbath'},
 gunshaken: {name:'Unshaken', rarity:'uncommon', cost:2, type:'block', block:18, selfOnly:true, kx:{lo50Block:8}, up:{block:6, kx:{lo50Block:4}}, upText:'24, +12', artFrom:'attrition'},
@@ -10313,7 +10313,7 @@ gshieldstrike: {name:'Shieldstrike', rarity:'uncommon', cost:2, type:'attack', k
 gtactical: {name:'Tactical Opening', rarity:'uncommon', cost:1, type:'skill', kx:{nextDmg:5, nextCritBlk:15}, up:{kx:{nextDmg:3, nextCritBlk:-3}}, upText:'+8, Crit at 12 Block', artFrom:'netthrow'},
 
 gchampstrike: {name:"Champion's Strike", rarity:'rare', cost:3, type:'attack', dmg:24, kx:{blk15Pct:50}, up:{dmg:6, kx:{blk15Pct:25}}, upText:'30, +75%', artFrom:'champion'},
-gironglad: {name:'Iron Gladiator', rarity:'rare', cost:2, type:'buff', buff:{key:'ironGlad', n:2}, buffText:'Whenever you gain Block, your next Attack gains +2 damage.', up:{buffN:2}, upText:'+4 damage', artFrom:'titanstrike'},
+gironglad: {name:'Iron Gladiator', rarity:'rare', cost:2, type:'buff', buff:{key:'ironGlad', n:2}, buffText:'Whenever you gain Block, your next damage card gains +2 damage.', up:{buffN:2}, upText:'+4 damage', artFrom:'titanstrike'},
 garenadom: {name:'Arena Dominance', rarity:'rare', cost:2, type:'skill', block:20, selfOnly:true, kx:{taunt:2, arenaDom:1}, up:{block:5, kx:{arenaDom:1}}, upText:'25 Block, 2 Energy', artFrom:'chariot'},
 gbloodchamp: {name:'Bloodied Champion', rarity:'rare', cost:2, type:'attack', dmg:20, kx:{critIfLo:50}, up:{dmg:6, kx:{critIfLo:10}}, upText:'26, Crit below 60%', artFrom:'bloodstrike'},
 gperfectdef: {name:'Perfect Defense', rarity:'rare', cost:2, type:'block', block:25, selfOnly:true, kx:{nextDmg:10, nextNeedBlock:1, endTurn:1}, up:{block:7, kx:{nextDmg:4}}, upText:'32 Block, +14', artFrom:'perfectform'},
@@ -10322,7 +10322,7 @@ gcrushcounter: {name:'Crushing Counter', rarity:'rare', cost:3, type:'attack', d
 gadapt: {name:'Battle Adaptation', rarity:'rare', cost:2, type:'skill', kx:{adapt:1, adaptDmg:6, adaptBlk:20}, up:{kx:{adapt:1, adaptDmg:3, adaptBlk:6}}, upText:'+9 or 26 Block', artFrom:'netandtrident'},
 gshieldexpl: {name:'Shield Explosion', rarity:'rare', cost:3, type:'attack', kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:25}}, upText:'150%'},
 
-gcolosseum: {name:'Colosseum Champion', rarity:'epic', cost:3, type:'buff', buff:{key:'colChamp', n:1}, buffText:'Whenever you kill an enemy: gain 10 Block, your next Attack deals +10 damage.', buffTextUp:'Whenever you kill an enemy: gain <b class="up">15</b> Block, your next Attack deals <b class="up">+15</b> damage.', up:{buffN:1}, upText:'15 Block, +15', artFrom:'emperorfavor'},
+gcolosseum: {name:'Colosseum Champion', rarity:'epic', cost:3, type:'buff', buff:{key:'colChamp', n:1}, buffText:'Whenever you kill an enemy: gain 10 Block, your next damage card deals +10 damage.', buffTextUp:'Whenever you kill an enemy: gain <b class="up">15</b> Block, your next damage card deals <b class="up">+15</b> damage.', up:{buffN:1}, upText:'15 Block, +15', artFrom:'emperorfavor'},
 gendlessduel: {name:'Endless Duel', rarity:'epic', cost:3, type:'attack', dmg:12, hits:3, kx:{hasBlockAdd:3}, up:{dmg:4, kx:{hasBlockAdd:1}}, upText:'16 per hit, +4', artFrom:'whirlwind'},
 gunbchamp: {name:'Unbreakable Champion',rarity:'epic', cost:3, type:'buff', buff:{key:'unbChamp', n:1}, buffText:'The first time each turn you fall below 50% HP: gain 20 Block and 1 Energy.', buffTextUp:'The first time each turn you fall below 50% HP: gain <b class="up">30</b> Block and <b class="up">2</b> Energy.', up:{buffN:1}, upText:'30 Block, 2 Energy', artFrom:'freedom'},
 gcrowdroar: {name:"Crowd's Roar", rarity:'epic', cost:3, type:'block', block:15, selfOnly:true, kx:{turnDmg:8, blk20Draw:2}, up:{block:5, kx:{turnDmg:4}}, upText:'+12, 20 Block', artFrom:'crowdroar'},
@@ -10332,7 +10332,7 @@ gmaster: {name:'Master of Combat', rarity:'epic', cost:3, type:'buff', buff:{key
 gbarrage: {name:'Shieldstrike Barrage',rarity:'epic', cost:4, type:'attack', aoe:true, kx:{blockDmgPct:100}, up:{kx:{blockDmgPct:25}}, upText:'125%'},
 gcounterhit: {name:'Counterhit', rarity:'epic', cost:3, type:'buff', buff:{key:'counterhit', n:100}, buffNoCap:true, buffText:'Whenever you are attacked and still have Block after the hit, deal 100% of your remaining Block as damage to the attacker.', buffTextUp:'Whenever you are attacked and still have Block after the hit, deal <b class="up">150</b>% of your remaining Block as damage to the attacker.', up:{buffN:50}, upText:'150%'},
 
-gking: {name:'King of the Arena', rarity:'legendary', cost:4, type:'buff', buff:{key:'kingArena', n:1}, buffText:'Gaining Block gives your next Attack +2 damage. Dealing Attack damage gives 3 Block. Kills give 1 Energy.', buffTextUp:'Gaining Block gives your next Attack <b class="up">+3</b> damage. Dealing Attack damage gives <b class="up">5</b> Block. Kills give <b class="up">2</b> Energy.', up:{buffN:1}, upText:'+3, 5 Block, 2 Energy'},
+gking: {name:'King of the Arena', rarity:'legendary', cost:4, type:'buff', buff:{key:'kingArena', n:1}, buffText:'Gaining Block gives your next damage card +2 damage. Dealing Attack damage gives 3 Block. Kills give 1 Energy.', buffTextUp:'Gaining Block gives your next damage card <b class="up">+3</b> damage. Dealing Attack damage gives <b class="up">5</b> Block. Kills give <b class="up">2</b> Energy.', up:{buffN:1}, upText:'+3, 5 Block, 2 Energy'},
 gshowdown: {name:'Final Showdown', rarity:'legendary', cost:4, type:'attack', dmg:40, kx:{critIfBlock:15, lo50Pct:50}, up:{dmg:10, kx:{lo50Pct:25}}, upText:'50, +75%', artFrom:'strike'},
 gpeople: {name:"The People's Champion", rarity:'legendary', cost:4, type:'block', block:35, selfOnly:true, kx:{nextDmg:10, nextUses:3, nextKillDraw:2}, up:{block:10, kx:{nextDmg:4}}, upText:'45 Block, +14'},
 gaegiscata: {name:'Aegis Cataclysm', rarity:'legendary', cost:3, type:'attack', aoe:true, kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:50}}, upText:'175%'},
@@ -10438,7 +10438,7 @@ if(x.nextNeedBlock) L.push('Only if you still have Block when you play that Atta
 if(x.nextCritBlk) L.push(cnd(blk >= x.nextCritBlk, `If you have at least <b${x.nextCritBlk < b('nextCritBlk') ? ' class="up"' : ''}>${x.nextCritBlk}</b> Block: it also gains <b>Crit</b>.`));
 if(x.nextPierce) L.push(`Your next ${x.nextPierce > 1 ? `<b class="up">${x.nextPierce}</b> Attacks` : 'Attack'} this turn ${x.nextPierce > 1 ? 'ignore' : 'ignores'} enemy Block.`);
 if(x.healSelf) L.push(`Heal ${v('healSelf')} HP, or <b>${x.healSelf + x.healBlk}</b> if you have Block.`);
-if(x.adapt) L.push(`Choose one: your next 2 Attacks deal +${v('adaptDmg')} damage, or gain ${v('adaptBlk')} Block.`);
+if(x.adapt) L.push(`Choose one: your next 2 damage cards deal +${v('adaptDmg')} damage, or gain ${v('adaptBlk')} Block.`);
 if(x.endTurn) L.push('<b>End your turn.</b>');
 }
 function glKeywords(c, s, d, add){
@@ -26541,7 +26541,7 @@ return Object.keys(m).map(Number).sort((a, b) => b - a).map(k => [k, m[k]]);
 }
 function krNextMax(u, key){ const g = krNextGroups(u, key); const mx = g.length ? g[0][0] : 0; return mx > 1 ? mx : 0; }
 function krNextTip(u, key, n, fmt){
-const g = krNextGroups(u, key), at = k => k > 1 ? `${k} Attacks` : 'Attack';
+const g = krNextGroups(u, key), at = k => k > 1 ? `${k} damage cards` : 'damage card';
 if(g.length <= 1){ const k = g.length ? g[0][0] : 1; return `Next ${at(k)}: ${fmt(n)}.`; }
 return g.map(([k, v], i) => { const t = `${fmt(v)} for the next ${at(k)}`; return i ? t : t.charAt(0).toUpperCase() + t.slice(1); }).join(', ') + '.';
 }
@@ -26552,22 +26552,22 @@ fear: {icon:'fearIcon', show:() => 1, tip:n => `Fearful: deals ${n}% less damage
 krnext: {icon:'krnextIcon', tip:(n, u) => krNextTip(u, 'dmg', n, v => `+${v} damage`), turns:u => krNextMax(u, 'dmg')},
 krnextpct: {icon:'krnextpctIcon', tip:(n, u) => krNextTip(u, 'pct', n, v => `+${v}% damage`), turns:u => krNextMax(u, 'pct')},
 krnextls: {icon:'krnextlsIcon', tip:(n, u) => krNextTip(u, 'ls', n, v => `Lifesteal ${v}%`), turns:u => krNextMax(u, 'ls')},
-krkillgold: {icon:'krkillgoldIcon', tip:n => `If your next Attack kills an enemy: gain ${n} Gold.`},
+krkillgold: {icon:'krkillgoldIcon', tip:n => `If your next damage card kills an enemy: gain ${n} Gold.`},
 krturn: {icon:'krturnIcon', tip:n => `Warpath: your Attacks this turn gain +${n} damage.`},
-unrelent: {icon:'unrelentIcon', tip:n => `Unrelenting Rage (buff): whenever you lose HP, your next Attack gains +${n} damage.`},
-endlessfury:{icon:'endlessfuryIcon', tip:n => `Endless Fury (buff): every time you lose HP, your next Attack gains +${n} damage.`},
-bloodrage: {icon:'bloodrageIcon', tip:n => `Blood Rage (buff): below 50% HP, all your Attacks gain +${n} damage.`},
-unstop: {icon:'unstopIcon', tip:n => `Unstoppable (buff): the first time each turn you fall below 25% HP, gain ${n} Energy and your next Attack gains +${4 + 4 * n} damage.`},
+unrelent: {icon:'unrelentIcon', tip:n => `Unrelenting Rage (buff): whenever you lose HP, your next damage card gains +${n} damage.`},
+endlessfury:{icon:'endlessfuryIcon', tip:n => `Endless Fury (buff): every time you lose HP, your next damage card gains +${n} damage.`},
+bloodrage: {icon:'bloodrageIcon', tip:n => `Blood Rage (buff): below 50% HP, all your damage cards gain +${n} damage.`},
+unstop: {icon:'unstopIcon', tip:n => `Unstoppable (buff): the first time each turn you fall below 25% HP, gain ${n} Energy and your next damage card gains +${4 + 4 * n} damage.`},
 bheart: {icon:'bheartIcon', tip:n => `Berserker's Heart (buff): below 50% HP, gain ${n} Energy at the start of each turn.`},
-soaked: {icon:'soakedIcon', tip:n => `Blood-Soaked Frenzy (buff): whenever you apply Bleed to yourself, your next Attack gains +${n} damage per stack.`},
+soaked: {icon:'soakedIcon', tip:n => `Blood-Soaked Frenzy (buff): whenever you apply Bleed to yourself, your next damage card gains +${n} damage per stack.`},
 ironless: {icon:'ironlessIcon', tip:n => `Ironless Berserker (buff): you cannot gain Block, but take ${n}% less damage from everything (also your own HP loss).`},
 unquench: {icon:'unquenchIcon', tip:n => `Unquenchable Blood (buff): allies cannot heal you; your own healing is increased by ${n}%.`},
 reservoir: {icon:'reservoirIcon', tip:n => `Blood Reservoir: Max HP reduced for this fight. Excess healing becomes Block (${n}%).`},
-unbound: {icon:'unboundIcon', flag:true, tipHtml:n => `<b>Unbound Berserker</b><span class="krp"><b class="krhp t1">Below 50% HP</b>: Attacks +${n >= 2 ? 40 : 25}% damage.</span><span class="krp"><b class="krhp t2">Below 25% HP</b>: Attacks +${n >= 2 ? 75 : 50}% damage instead.</span>`, tip:n => `Unbound Berserker (buff): below 50% HP your Attacks deal +${n >= 2 ? 40 : 25}% damage, below 25% HP +${n >= 2 ? 75 : 50}% instead.`},
+unbound: {icon:'unboundIcon', flag:true, tipHtml:n => `<b>Unbound Berserker</b><span class="krp"><b class="krhp t1">Below 50% HP</b>: Damage cards +${n >= 2 ? 40 : 25}% damage.</span><span class="krp"><b class="krhp t2">Below 25% HP</b>: Damage cards +${n >= 2 ? 75 : 50}% damage instead.</span>`, tip:n => `Unbound Berserker (buff): below 50% HP your damage cards deal +${n >= 2 ? 40 : 25}% damage, below 25% HP +${n >= 2 ? 75 : 50}% instead.`},
 avatarRage: {icon:'avatarRageIcon',flag:true, tipHtml:n => `<b>Avatar of Rage</b><span class="krp">HP thresholds: ${(n >= 4 ? [90, 65, 40] : [85, 60, 35]).map((v, i) => `<b class="krhp t${i}">${v}%</b>`).join(' / ')}</span><span class="krp">+${n} damage per threshold you are below.</span><span class="krp">The first time each turn you fall <b class="krhp t2">below 25% HP</b>, heal up to <b class="krhp t2">${n >= 4 ? 40 : 35}%</b> HP.</span>`, tip:n => `Avatar of Rage (buff): HP thresholds ${n >= 4 ? '90/65/40' : '85/60/35'}%, +${n} damage per threshold you are below, the first time each turn you fall below 25% HP, heal up to ${n >= 4 ? 40 : 35}% HP.`},
 lastDrop: {icon:'lastDropIcon', flag:true, tip:n => `The Last Drop (buff): once per turn below 25% HP: remove your Bleed, heal ${n >= 2 ? 25 : 15} HP, gain ${n >= 2 ? 3 : 2} Energy. Attacks: Lifesteal ${n >= 2 ? 15 : 10}%.`},
 });
-Object.assign(STATUS_LABEL, {bleed:'Bleed', shaken:'Shaken', fear:'Fearful', krnext:'Next Attack', krkillgold:'Gold on Kill', unrelent:'Unrelenting Rage', endlessfury:'Endless Fury', bloodrage:'Blood Rage', unstop:'Unstoppable', bheart:"Berserker's Heart",
+Object.assign(STATUS_LABEL, {bleed:'Bleed', shaken:'Shaken', fear:'Fearful', krnext:'Next damage card', krkillgold:'Gold on Kill', unrelent:'Unrelenting Rage', endlessfury:'Endless Fury', bloodrage:'Blood Rage', unstop:'Unstoppable', bheart:"Berserker's Heart",
 soaked:'Blood-Soaked Frenzy', ironless:'Ironless Berserker', unquench:'Unquenchable Blood', reservoir:'Blood Reservoir', unbound:'Unbound Berserker', avatarRage:'Avatar of Rage', lastDrop:'The Last Drop'});
 STATUS_CLS.bleed = 'bleed-f';
 ['bleed', 'shaken', 'fear'].forEach(k => { DEBUFF_SET.add(k); if(!ENEMY_DEBUFFS.includes(k)) ENEMY_DEBUFFS.push(k); });
@@ -26575,17 +26575,17 @@ if(!HERO_DEBUFF_KEYS.includes('bleed')) HERO_DEBUFF_KEYS.push('bleed');
 DBF_COL.bleed = '#c0182a'; DBF_COL.shaken = '#ff8a6a'; DBF_COL.fear = '#b89adf';
 GLOSS_STATUS.push(
 ['bleedIcon', 'Bleed', 'Deals damage equal to its stacks at the start of each round (ignores Block), then loses 1 stack. Any healing – also Lifesteal – removes all Bleed at once. The Barbarian can also bleed himself (Self-Bleed) and consume it for bonuses.'],
-['warcryKwIcon', 'War Cry', 'A battle shout of the Barbarian: weakens enemies or strengthens his next Attacks.'],
+['warcryKwIcon', 'War Cry', 'A battle shout of the Barbarian: weakens enemies or strengthens his next damage cards.'],
 ['bloodiedKwIcon', 'Bloodied', 'The card has an extra effect while you are below the HP threshold shown on it.'],
 ['pullKwIcon', 'Pull', 'Pulls the chosen enemy to the front row before the Attack hits.'],
 ['shakenIcon', 'Shaken', 'The enemy deals less damage on its next attack.'],
 ['fearIcon', 'Fearful', 'The enemy deals less damage this turn.'],
-['krnextIcon', 'Next Attack', 'Your next Attack gains the shown bonus (damage, % damage or Lifesteal).'],
-['bloodrageIcon', 'Bloodied Fury (Barbarian)', 'Passive: below 75% HP +2 damage on all Attacks, below 50% +4 more, below 25% all Attacks Crit. The chain on his HP bar shows the thresholds; it breaks when he falls below one.'],
+['krnextIcon', 'Next damage card', 'Your next damage card gains the shown bonus (damage, % damage or Lifesteal).'],
+['bloodrageIcon', 'Bloodied Fury (Barbarian)', 'Passive: below 75% HP +2 damage on all damage cards, below 50% +4 more, below 25% all damage cards Crit. The chain on his HP bar shows the thresholds; it breaks when he falls below one.'],
 );
 { const L = GLOSS_STATUS.find(g => g[1] === 'Lifesteal'); if(L) L[2] = 'Heals for a share of the damage dealt: cards with "Lifesteal X%" heal you for X% of the damage the card deals; enemies with Lifesteal heal for all unblocked damage. Like any healing, Lifesteal removes Bleed.'; }
 KW_TERMS['Bloodied Fury (Barbarian)'] = ['Bloodied Fury'];
-KW_TERMS['Next Attack'] = [];
+KW_TERMS['Next damage card'] = [];
 KW_TERMS['Shaken'] = ['Shaken']; KW_TERMS['Fearful'] = ['Fearful'];
 
 
@@ -26789,13 +26789,13 @@ Object.assign(STATUS, {
 veteran: {icon:'veteranIcon', tip:n => `Arena Veteran (buff): your first Attack each turn deals +${n} damage.`},
 arenaGuard:{icon:'arenaGuardIcon',tip:n => `Arena Guard: if an enemy attacks you before your next turn, gain ${n} Block.`},
 arenaDom: {icon:'arenaDomIcon', tip:n => `Arena Dominance: the first time an enemy attacks you this turn, gain ${n} Energy.`},
-ironGlad: {icon:'ironGladIcon', tip:n => `Iron Gladiator (buff): whenever you gain Block, your next Attack gains +${n} damage.`},
+ironGlad: {icon:'ironGladIcon', tip:n => `Iron Gladiator (buff): whenever you gain Block, your next damage card gains +${n} damage.`},
 glEndure: {icon:'glEndureIcon', tip:n => `Gladiator's Endurance (buff): whenever you take damage while you have Block, gain ${n} Block at the start of your next turn.`},
-colChamp: {icon:'colChampIcon', flag:true, tip:n => `Colosseum Champion (buff): on kill gain ${n >= 2 ? 15 : 10} Block, your next Attack +${n >= 2 ? 15 : 10} damage.`},
+colChamp: {icon:'colChampIcon', flag:true, tip:n => `Colosseum Champion (buff): on kill gain ${n >= 2 ? 15 : 10} Block, your next damage card +${n >= 2 ? 15 : 10} damage.`},
 unbChamp: {icon:'unbChampIcon', flag:true, tip:n => `Unbreakable Champion (buff): the first time each turn you fall below 50% HP, gain ${n >= 2 ? 30 : 20} Block and ${n >= 2 ? 2 : 1} Energy.`},
 moc: {icon:'mocIcon', show:(n, u) => `${(u && u.kxMoc) || 0}/${n}`, tip:(n, u) => `Master of Combat (buff): every ${n === 2 ? 'second' : 'third'} Attack gains Crit and +10 damage. Count: ${(u && u.kxMoc) || 0}/${n}.`},
 counterhit:{icon:'counterhitIcon',tip:n => `Counterhit (buff): when you are attacked and still have Block, deal ${n}% of your remaining Block back to the attacker.`},
-kingArena: {icon:'kingArenaIcon', flag:true, tip:n => `King of the Arena (buff): gaining Block: next Attack +${n >= 2 ? 3 : 2}; dealing Attack damage: +${n >= 2 ? 5 : 3} Block; kill: +${n >= 2 ? 2 : 1} Energy.`},
+kingArena: {icon:'kingArenaIcon', flag:true, tip:n => `King of the Arena (buff): gaining Block: next damage card +${n >= 2 ? 3 : 2}; dealing Attack damage: +${n >= 2 ? 5 : 3} Block; kill: +${n >= 2 ? 2 : 1} Energy.`},
 });
 Object.assign(STATUS_LABEL, {veteran:'Arena Veteran', arenaGuard:'Arena Guard', arenaDom:'Arena Dominance', ironGlad:'Iron Gladiator', glEndure:"Gladiator's Endurance", colChamp:'Colosseum Champion', unbChamp:'Unbreakable Champion', moc:'Master of Combat', counterhit:'Counterhit', kingArena:'King of the Arena'});
 
@@ -36149,7 +36149,7 @@ const CULL_T = {
 const cullIdx = c => (isFoil(c) ? 2 : 0) + (c.upgraded ? 1 : 0);
 const CULL = {run:'*', pv:{}};
 SVG.cullIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 5C11 5 6 11 6 18C6 23 9 26 11 27V33H29V27C31 26 34 23 34 18C34 11 29 5 20 5Z" fill="#f2ece0" stroke="#2a0a0a" stroke-width="2"/><circle cx="14" cy="19" r="4" fill="#2a0a0a"/><circle cx="26" cy="19" r="4" fill="#2a0a0a"/><path d="M18 26L20 23L22 26Z" fill="#2a0a0a"/><path d="M15 33V29M20 33V29M25 33V29" stroke="#2a0a0a" stroke-width="1.6"/><path d="M3 37L37 3" stroke="#2a0a0a" stroke-width="6" stroke-linecap="round"/><path d="M3 37L37 3" stroke="#ff2a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M5 35L35 5" stroke="#fff" stroke-width="1" opacity=".7"/></svg>`;
-GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: also hits the lowest-HP enemy next, as often as listed. Energy: +1 per Execute, at most 2 per card.']);
+GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: after an Execute or kill, also hits the rearmost enemy (Back Attack), as often as listed. Energy: +1 per Execute or kill, at most 2 per card.']);
 try { KW_TERMS['Execute'] = ['Execute', 'Executes']; } catch(e){}
 try { KW_SCAN = null; } catch(e){}
 
@@ -36162,8 +36162,8 @@ return _co.apply(this, arguments); }; }
 const CULLTXT = (mode) => (s, x, b) => {
 const bs = `(bosses take ${C3V(x, b, 'c3m')})`;
 const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> all below ${C3V(x, b, 'c3n')}% HP ${bs}.` : mode === 2 ? `Target below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
-if(mode === 2) L.push(C3K(null, `<b>Execute</b>: chain, max ${x.c3q}.`));
-if(mode === 3) L.push(C3K(null, `<b>Execute</b>: +1 Energy`));
+if(mode === 2) L.push(C3K(null, `<b>Execute</b> or kill: chain to the rearmost enemy, max ${x.c3q}.`));
+if(mode === 3) L.push(C3K(null, `<b>Execute</b> or kill: +1 Energy`));
 return L; };
 c3Add({
 ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, crit:true, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
@@ -36227,17 +36227,19 @@ const o = {n:x.c3n, m:x.c3m + Math.max(0, s.dmg - base)};
 const hit = (K.c3hits || []).filter(e => !e.dead);
 if(k === 1){ await cullTry(h, (K.c3hits || [])[0], o, K); return; }
 if(k === 2){
-let r = await cullTry(h, (K.c3hits || [])[0], o, K), n = 0;
+const t0 = (K.c3hits || [])[0];
+let r = t0 && t0.dead ? 'cull' : await cullTry(h, t0, o, K), n = 0;
 while(r === 'cull' && n < x.c3q && !h.dead){
-const nx = alive().slice().sort((a, b) => a.hp - b.hp)[0]; if(!nx) break; n++;
+const nx = rearmost(); if(!nx || nx.dead) break; n++;
 if(!PREVIEW){ try { AX.flash(nx, '#ff2a2a', {b:1}); } catch(e){} await sleep(220); }
 let amt = krHit(h, s, nx, K, Math.round(s.dmg * (K.cullInv ? INVIS_MULT : 1)));
-if(K.cullA && K.cullA.has(nx)) amt = Math.round(amt * 1.5);
+if(s.assn || (K.cullA && K.cullA.has(nx))) amt = Math.round(amt * 1.5);
+if(s.assn) (K.cullA = K.cullA || new Set()).add(nx);
 const dealt = c3OwnerHit(h, nx, amt); cullStatus(s, nx); krOnHit(h, s, nx, K, dealt); cullKilled(h, null, nx);
-r = nx.dead ? null : await cullTry(h, nx, o, K); }
+r = nx.dead ? 'cull' : await cullTry(h, nx, o, K); }
 return; }
 const snap = hit.filter(e => e.hp / e.maxHp * 100 < o.n);
-let n = 0;
+let n = (K.c3hits || []).filter((e, i, a) => e.dead && a.indexOf(e) === i).length;
 for(const e of snap){ if(e.dead) continue; if(await cullTry(h, e, o, K, true) === 'cull') n++; }
 if(n) c3Energy(h, Math.min(x.c3e, n));
 }};
@@ -38676,7 +38678,7 @@ pv.style.left = px + 'px'; pv.style.top = top + 'px';
 }
 
 
-function glAdaptTxt(st, o){ const x = st && st.kx; if(x && x.adapt){ if(o.id === 'gOff') return `Your next 2 Attacks deal +${x.adaptDmg} damage.`; if(o.id === 'gDef') return `Gain ${x.adaptBlk} Block.`; } return o.text; }
+function glAdaptTxt(st, o){ const x = st && st.kx; if(x && x.adapt){ if(o.id === 'gOff') return `Your next 2 damage cards deal +${x.adaptDmg} damage.`; if(o.id === 'gDef') return `Gain ${x.adaptBlk} Block.`; } return o.text; }
 
 
 GEM_TYPES.lightning.onlyLabel = 'Cards that deal damage';
@@ -68748,16 +68750,20 @@ if(s && s.kx && s.kx.wcAoe && s.carry && s.carry.bleed){ s.kx = {...s.kx, bleed:
 const x = s && s.kx; if(x && x.wcLoCut){ const o = typeof heroOfCard === 'function' ? heroOfCard(c) : null; if(o && o.spec === 'barbarian' && krLo(o, 25)) s.cost = Math.max(0, s.cost - x.wcLoCut); } } catch(e){}
 return s; }; }
 
-{ const _kp = krPre; krPre = function(h, c, s, d){ const K = _kp.apply(this, arguments); try { const x = s.kx || {}; if(K && K.atk && x.wcPer) K.dmg += x.wcPer * (h.wcTurn || 0); } catch(e){} return K; }; }
+{ const _kp = krPre; krPre = function(h, c, s, d){ const K = _kp.apply(this, arguments); try { const x = s.kx || {}; if(K && K.dmgc && x.wcPer) K.dmg += x.wcPer * (h.wcTurn || 0); } catch(e){} return K; }; }
 function wcStun(e){ if(e.dead || e.mindCD || e.ccImmune || e.frozen){ if(!e.dead && e.ccImmune && !PREVIEW) floatText(e, 'CC immune', 'status-f'); return; } e.mindStun = true; if(!PREVIEW){ floatText(e, 'Stunned!', 'status-f'); updateUnit(e); } }
 { const _kpo = krPost; krPost = async function(h, c, s, d, K){
 const x = s.kx || {};
 if(x.warcry){ h.wcTurn = (h.wcTurn || 0) + 1; h.wcFight = (h.wcFight || 0) + 1; if(!c._wcRe) (h.wcList = h.wcList || []).push({key:c.key, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g}))}); }
+if(x.wcAoe && !h.dead){
+const pa0 = S.actor; S.actor = h;
+try { const n0 = krLo(h, 50) && x.wcAoeLo ? x.wcAoeLo : x.wcAoe;
+for(const e of alive().slice()){ const n = K && K.dmgc ? krHit(h, s, e, K, n0) : n0, hp0 = e.hp; dealDamage(e, n); if(K) krOnHit(h, s, e, K, hp0 - e.hp); if(e.hp <= 0) killEnemy(e); else if(x.wcAoeBleed) applyStatus(e, 'bleed', x.wcAoeBleed); } } finally { S.actor = pa0; }
+}
 await _kpo.apply(this, arguments);
 if(h.dead) return;
 const pa = S.actor; S.actor = h;
 try {
-if(x.wcAoe){ const n = krLo(h, 50) && x.wcAoeLo ? x.wcAoeLo : x.wcAoe; for(const e of alive().slice()){ dealDamage(e, n); if(e.hp <= 0) killEnemy(e); else if(x.wcAoeBleed) applyStatus(e, 'bleed', x.wcAoeBleed); } }
 if(x.wcBleed){ const n = krLo(h, 25) && x.wcBleed25 ? x.wcBleed25 : krLo(h, 50) && x.wcBleed50 ? x.wcBleed50 : x.wcBleed; for(const e of alive()) applyStatus(e, 'bleed', n); }
 if(x.wcStr){ const n = krLo(h, 50) && x.wcStr50 ? x.wcStr50 : x.wcStr; for(const u of living()) applyStatus(u, 'strength', n); }
 if(x.wcStun) for(const e of alive()) wcStun(e);
@@ -68847,7 +68853,7 @@ try { if(r && c && g && !g.rune && ['malicegem', 'resonancegem'].includes(g.type
 
 { const _kp = krPre; krPre = function(h, c, s, d, target){ const K = _kp.apply(this, arguments);
 try { const x = s.kx || {}; if(K){ K.wcT = target && !target.hero ? target : null;
-if(K.atk && x.sangPer){ const t = K.wcT || alive()[0]; K.dmg += x.sangPer * ((h.status.bleed || 0) + (t ? t.status.bleed || 0 : 0)); } } } catch(e){} return K; }; }
+if(K.dmgc && x.sangPer){ const t = K.wcT || alive()[0]; K.dmg += x.sangPer * ((h.status.bleed || 0) + (t ? t.status.bleed || 0 : 0)); } } } catch(e){} return K; }; }
 { const _kpo = krPost; krPost = async function(h, c, s, d, K){
 const x = s.kx || {};
 await _kpo.apply(this, arguments);
@@ -73947,7 +73953,7 @@ text:'You control the heroes your host gave you. Everyone plays at the same time
 const SOLO_HINT = 'Works best with allies.';
 const INTRO = {
 templar: () => ({lead:'Every non-Attack card turns the Thornwarden into a wall of spikes.', pts:['Each non-Attack card played gives [[1 Block]] and [[2 Thorns]] until the next turn.', 'Every enemy that hits the Thornwarden pays for it.'], tip:'Play a few Skills before the enemies act.'}),
-barbarian: () => ({lead:"The lower the Barbarian's HP, the harder the Attacks hit.", pts:['Below [[75% HP]]: {{+2 damage}}.', 'Below [[50% HP]]: {{+4 damage}} more. The bonuses stack.', 'Below [[25% HP]]: every Attack Crits.'], tip:'Cards like Reckless Swing cost HP on purpose, Blood Feast heals it back.'}),
+barbarian: () => ({lead:"The lower the Barbarian's HP, the harder his damage cards hit.", pts:['Below [[75% HP]]: {{+2 damage}}.', 'Below [[50% HP]]: {{+4 damage}} more. The bonuses stack.', 'Below [[25% HP]]: every damage card Crits.'], tip:'Cards like Reckless Swing cost HP on purpose, Blood Feast heals it back.'}),
 gladiator: () => ({lead:'Block turns into bonus damage.', pts:['At the end of your turn, [[33%]] of your Block becomes bonus damage.', 'It boosts the first Attack of the next turn.'], tip:'End your turn with 12 Block and that first hit deals {{+3}}.'}),
 elemental: () => ({lead:'Every card has an element: Fire, Ice or Lightning.', pts:['Play all [[3 elements]] in one turn.', 'The next elemental card this turn is {{played twice}}.', 'Once per turn.']}),
 druid: () => ({lead:'Each fight starts with a random Spirit.', pts:['At the start of every round, and whenever you change Spirit, you get its free Spirit Card.', 'The Wolf, for example, adds {{+5 damage}} against Weak enemies.']}),
@@ -74468,9 +74474,9 @@ return r; }; }
 try { for(const k of ['massfling', 'ac2_swallow', 'bb_openveins', 'db2_feverbreak', 'db2_plaguebell', 'spreadinfect', 'chokeslam', 'de_readfield', 'de_rhythmhunt', 'dropguard', 'knockout', 'ko_focus', 'dw2_awakenedmind', 'prepare', 'sgstepinto']) C3_RADIUS_NONE.add(k); } catch(e){}
 
 
-const META_NODES = [["start","start",0,"","Start","",800,820,"#b08ae8",-1],["V1","s",1,"Vitality","+1 Max HP","+1 max HP.",800,708,"#4fc46a",-1],["VH1","s",1,"Vitality","+1 Max HP","+1 max HP.",742,618,"#4fc46a",-1],["VB1","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",858,618,"#4fc46a",-1],["VC","c",2,"Vitality","Class Talent","",800,501,"#4fc46a",0],["VHN","n",2,"Vitality","Toughness","+4 max HP.",670,528,"#4fc46a",-1],["VH2","s",1,"Vitality","+1 Max HP","+1 max HP.",660,436,"#4fc46a",-1],["VHN2","n",2,"Vitality","Vigor","Resting at a campfire heals 10% more.",631,357,"#4fc46a",-1],["VH3","s",1,"Vitality","+1 Max HP","+1 max HP.",603,278,"#4fc46a",-1],["VHK","k",3,"Vitality","Hardy","At the start of each biome: +3 max HP for the rest of the run.",570,189,"#4fc46a",-1],["VBN","n",2,"Vitality","Drilled","At run start, 1 random Block card in your starting deck is upgraded.",930,528,"#4fc46a",-1],["VB2","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",940,436,"#4fc46a",-1],["VBN2","n",2,"Vitality","Bulwark","Block cards give +1 Block per target. Block on a single hero: +2 (like gems).",969,357,"#4fc46a",-1],["VB3","s",1,"Vitality","Brace","Round 1 of each fight: +1 Block.",997,278,"#4fc46a",-1],["VBK","k",3,"Vitality","Steadfast","At the end of your turn, up to 5 Block is kept.",1030,189,"#4fc46a",-1],["M1","s",1,"Strength","Bloodletting","When the hero kills an enemy, heal 1 HP.",907,785,"#e0503a",-1],["M2L","s",1,"Strength","+1 Max HP","+1 max HP.",978,709,"#e0503a",-1],["M2R","s",1,"Strength","+1 Max HP","+1 max HP.",1009,805,"#e0503a",-1],["MNL","n",2,"Strength","Sharpen","Attacks deal +1 damage per hit. Single-hit attacks: +2 (like gems).",1045,615,"#e0503a",-1],["MM3","n",2,"Strength","Battle-Tested","At run start, 1 random Attack in your starting deck is upgraded.",1104,721,"#e0503a",-1],["MCR","c",2,"Strength","Class Talent","",1118,842,"#e0503a",1],["M4","s",1,"Strength","+1 Max HP","+1 max HP.",1189,694,"#e0503a",-1],["MN2","n",2,"Strength","Executioner","Enemies below 25% HP take +1 damage per hit from attacks, +2 from single-hit attacks.",1269,668,"#e0503a",-1],["M5","s",1,"Strength","+1 Max HP","+1 max HP.",1349,642,"#e0503a",-1],["MK","k",3,"Strength","Ambush","Round 1 of each fight: +2 Energy and draw 1 card.",1439,612,"#e0503a",-1],["F1","s",1,"Fortune","+10 Gold","+10 starting gold.",866,911,"#e8b83a",-1],["F2L","s",1,"Fortune","+10 Gold","+10 starting gold.",961,955,"#e8b83a",-1],["F2R","s",1,"Fortune","Bounty","+5 gold after each Elite fight.",879,1015,"#e8b83a",-1],["FNL","n",2,"Fortune","Prospector","Once per biome: the next gem you find is one tier higher.",1071,989,"#e8b83a",-1],["FM3","n",2,"Fortune","Keen Eye","Card rewards have slightly better rarity (+3% chance for Rare or higher).",988,1078,"#e8b83a",-1],["FCR","n",2,"Fortune","Gem Sense","Found gems have slightly better tiers (+5% chance for a higher tier).",877,1130,"#e8b83a",-1],["F4","s",1,"Fortune","+10 Gold","+10 starting gold.",1040,1151,"#e8b83a",-1],["FN2","n",2,"Fortune","Haggler","All shop prices -10%.",1090,1219,"#e8b83a",-1],["F5","s",1,"Fortune","+10 Gold","+10 starting gold.",1139,1287,"#e8b83a",-1],["FK","k",3,"Fortune","Spoils of War","The first Elite of each biome drops one additional gem.",1195,1364,"#e8b83a",-1],["C1","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",734,911,"#5a8ae8",-1],["C2L","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",721,1015,"#5a8ae8",-1],["C2R","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",639,955,"#5a8ae8",-1],["CNL","n",2,"Artifice","Thrift","Each further Card Remove costs only 15 gold more instead of 25.",723,1130,"#5a8ae8",-1],["CM3","n",2,"Artifice","Reforge","At run start: transform 1 starting card (choose 1 of 3, Uncommon at most).",612,1078,"#5a8ae8",-1],["CCR","c",2,"Artifice","Class Talent","",529,989,"#5a8ae8",2],["C4","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",560,1151,"#5a8ae8",-1],["CN2","n",2,"Artifice","Greater Reforge","At run start: transform 2 more starting cards, same rules as Reforge.",510,1219,"#5a8ae8",-1],["C5","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",461,1287,"#5a8ae8",-1],["CK","k",3,"Artifice","Purge","1 free Card Remove per biome.",405,1364,"#5a8ae8",-1],["CCF","n",2,"Artifice","Cleansing Fire","Campfires offer an extra button, Remove a card (instead of Rest or Upgrade).",406,1117,"#5a8ae8",-1],["S1","s",1,"Support","+1 Max HP","+1 max HP.",693,785,"#3fc9c0",-1],["S2L","s",1,"Support","+1 Max HP","+1 max HP.",591,805,"#3fc9c0",-1],["S2R","s",1,"Support","+1 Max HP","+1 max HP.",622,709,"#3fc9c0",-1],["SNL","n",2,"Support","Campfire Tales","When the hero rests at a campfire, all other heroes heal 10%.",482,842,"#3fc9c0",-1],["SM3","n",2,"Support","Practiced","At run start, 1 random Skill in your starting deck is upgraded.",496,721,"#3fc9c0",-1],["SCR","c",2,"Support","Class Talent","",555,615,"#3fc9c0",3],["S4","s",1,"Support","+1 Max HP","+1 max HP.",411,694,"#3fc9c0",-1],["SN2","n",2,"Support","Soothe","Healing gives +1 HP per target. Healing a single hero: +2 (like gems).",331,668,"#3fc9c0",-1],["S5","s",1,"Support","+1 Max HP","+1 max HP.",251,642,"#3fc9c0",-1],["SK","k",3,"Support","Overflow","Overheal on a hero becomes Block (up to 5 per turn).",161,612,"#3fc9c0",-1],["JVMa","s",1,"","+1 Max HP","+1 max HP.",1004,453,"#b08ae8",-1],["JVM","j",2,"","Vanguard","When the hero kills an enemy, gain 2 Block.",1086,426,"#b08ae8",-1],["JVMb","s",1,"","+1 Max HP","+1 max HP.",1086,513,"#b08ae8",-1],["JMFa","s",1,"","+1 Max HP","+1 max HP.",1212,900,"#b08ae8",-1],["JMF","j",2,"","Plunder","+15 gold after each Elite fight.",1263,971,"#b08ae8",-1],["JMFb","s",1,"","+5 Gold","+5 starting gold.",1181,997,"#b08ae8",-1],["JFCa","s",1,"","+5 Gold","+5 starting gold.",851,1237,"#b08ae8",-1],["JFC","j",2,"","Layaway","Freeze 1 card or gem in a shop: it returns in the next shop.",800,1307,"#b08ae8",-1],["JFCb","s",1,"","+1 Max HP","+1 max HP.",749,1237,"#b08ae8",-1],["JCSa","s",1,"","+1 Max HP","+1 max HP.",419,997,"#b08ae8",-1],["JCS","j",2,"","Second Wind","When the hero upgrades a card at a campfire, heal 8 HP.",337,971,"#b08ae8",-1],["JCSb","s",1,"","+1 Max HP","+1 max HP.",388,900,"#b08ae8",-1],["JSVa","s",1,"","+1 Max HP","+1 max HP.",514,513,"#b08ae8",-1],["JSV","j",2,"","Lifebond","+2 max HP. Healing the hero receives is increased by 2. Overheal on the hero heals the hero with the lowest HP (up to 3 per turn).",514,426,"#b08ae8",-1],["JSVb","s",1,"","+1 Max HP","+1 max HP.",596,453,"#b08ae8",-1]];
+const META_NODES = [["start","start",0,"","Start","",800,820,"#b08ae8",-1],["V1","s",1,"Vitality","+1 Max HP","+1 max HP.",800,708,"#4fc46a",-1],["VH1","s",1,"Vitality","+1 Max HP","+1 max HP.",742,618,"#4fc46a",-1],["VB1","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",858,618,"#4fc46a",-1],["VC","c",2,"Vitality","Class Talent","",800,501,"#4fc46a",0],["VHN","n",2,"Vitality","Toughness","+4 max HP.",670,528,"#4fc46a",-1],["VH2","s",1,"Vitality","+1 Max HP","+1 max HP.",660,436,"#4fc46a",-1],["VHN2","n",2,"Vitality","Vigor","Resting at a campfire heals 10% more.",631,357,"#4fc46a",-1],["VH3","s",1,"Vitality","+1 Max HP","+1 max HP.",603,278,"#4fc46a",-1],["VHK","k",3,"Vitality","Hardy","At the start of each biome: +3 max HP for the rest of the run.",570,189,"#4fc46a",-1],["VBN","n",2,"Vitality","Drilled","At run start, 1 random Block card in your starting deck is upgraded.",930,528,"#4fc46a",-1],["VB2","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",940,436,"#4fc46a",-1],["VBN2","n",2,"Vitality","Bulwark","Block cards give +1 Block per target. Block on a single hero: +2 (like gems).",969,357,"#4fc46a",-1],["VB3","s",1,"Vitality","Brace","Round 1 of each fight: +1 Block.",997,278,"#4fc46a",-1],["VBK","k",3,"Vitality","Steadfast","At the end of your turn, up to 5 Block is kept.",1030,189,"#4fc46a",-1],["M1","s",1,"Strength","Bloodletting","When the hero kills an enemy, heal 1 HP.",907,785,"#e0503a",-1],["M2L","s",1,"Strength","+1 Max HP","+1 max HP.",978,709,"#e0503a",-1],["M2R","s",1,"Strength","+1 Max HP","+1 max HP.",1009,805,"#e0503a",-1],["MNL","n",2,"Strength","Sharpen","Damage cards deal +1 damage per hit. Single-hit damage: +2 (like gems).",1045,615,"#e0503a",-1],["MM3","n",2,"Strength","Battle-Tested","At run start, 1 random Attack in your starting deck is upgraded.",1104,721,"#e0503a",-1],["MCR","c",2,"Strength","Class Talent","",1118,842,"#e0503a",1],["M4","s",1,"Strength","+1 Max HP","+1 max HP.",1189,694,"#e0503a",-1],["MN2","n",2,"Strength","Executioner","Enemies below 25% HP take +1 damage per hit from damage cards, +2 from single-hit damage.",1269,668,"#e0503a",-1],["M5","s",1,"Strength","+1 Max HP","+1 max HP.",1349,642,"#e0503a",-1],["MK","k",3,"Strength","Ambush","Round 1 of each fight: +2 Energy and draw 1 card.",1439,612,"#e0503a",-1],["F1","s",1,"Fortune","+10 Gold","+10 starting gold.",866,911,"#e8b83a",-1],["F2L","s",1,"Fortune","+10 Gold","+10 starting gold.",961,955,"#e8b83a",-1],["F2R","s",1,"Fortune","Bounty","+5 gold after each Elite fight.",879,1015,"#e8b83a",-1],["FNL","n",2,"Fortune","Prospector","Once per biome: the next gem you find is one tier higher.",1071,989,"#e8b83a",-1],["FM3","n",2,"Fortune","Keen Eye","Card rewards have slightly better rarity (+3% chance for Rare or higher).",988,1078,"#e8b83a",-1],["FCR","n",2,"Fortune","Gem Sense","Found gems have slightly better tiers (+5% chance for a higher tier).",877,1130,"#e8b83a",-1],["F4","s",1,"Fortune","+10 Gold","+10 starting gold.",1040,1151,"#e8b83a",-1],["FN2","n",2,"Fortune","Haggler","All shop prices -10%.",1090,1219,"#e8b83a",-1],["F5","s",1,"Fortune","+10 Gold","+10 starting gold.",1139,1287,"#e8b83a",-1],["FK","k",3,"Fortune","Spoils of War","The first Elite of each biome drops one additional gem.",1195,1364,"#e8b83a",-1],["C1","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",734,911,"#5a8ae8",-1],["C2L","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",721,1015,"#5a8ae8",-1],["C2R","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",639,955,"#5a8ae8",-1],["CNL","n",2,"Artifice","Thrift","Each further Card Remove costs only 15 gold more instead of 25.",723,1130,"#5a8ae8",-1],["CM3","n",2,"Artifice","Reforge","At run start: transform 1 starting card (choose 1 of 3, Uncommon at most).",612,1078,"#5a8ae8",-1],["CCR","c",2,"Artifice","Class Talent","",529,989,"#5a8ae8",2],["C4","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",560,1151,"#5a8ae8",-1],["CN2","n",2,"Artifice","Greater Reforge","At run start: transform 2 more starting cards, same rules as Reforge.",510,1219,"#5a8ae8",-1],["C5","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",461,1287,"#5a8ae8",-1],["CK","k",3,"Artifice","Purge","1 free Card Remove per biome.",405,1364,"#5a8ae8",-1],["CCF","n",2,"Artifice","Cleansing Fire","Campfires offer an extra button, Remove a card (instead of Rest or Upgrade).",406,1117,"#5a8ae8",-1],["S1","s",1,"Support","+1 Max HP","+1 max HP.",693,785,"#3fc9c0",-1],["S2L","s",1,"Support","+1 Max HP","+1 max HP.",591,805,"#3fc9c0",-1],["S2R","s",1,"Support","+1 Max HP","+1 max HP.",622,709,"#3fc9c0",-1],["SNL","n",2,"Support","Campfire Tales","When the hero rests at a campfire, all other heroes heal 10%.",482,842,"#3fc9c0",-1],["SM3","n",2,"Support","Practiced","At run start, 1 random Skill in your starting deck is upgraded.",496,721,"#3fc9c0",-1],["SCR","c",2,"Support","Class Talent","",555,615,"#3fc9c0",3],["S4","s",1,"Support","+1 Max HP","+1 max HP.",411,694,"#3fc9c0",-1],["SN2","n",2,"Support","Soothe","Healing gives +1 HP per target. Healing a single hero: +2 (like gems).",331,668,"#3fc9c0",-1],["S5","s",1,"Support","+1 Max HP","+1 max HP.",251,642,"#3fc9c0",-1],["SK","k",3,"Support","Overflow","Overheal on a hero becomes Block (up to 5 per turn).",161,612,"#3fc9c0",-1],["JVMa","s",1,"","+1 Max HP","+1 max HP.",1004,453,"#b08ae8",-1],["JVM","j",2,"","Vanguard","When the hero kills an enemy, gain 2 Block.",1086,426,"#b08ae8",-1],["JVMb","s",1,"","+1 Max HP","+1 max HP.",1086,513,"#b08ae8",-1],["JMFa","s",1,"","+1 Max HP","+1 max HP.",1212,900,"#b08ae8",-1],["JMF","j",2,"","Plunder","+15 gold after each Elite fight.",1263,971,"#b08ae8",-1],["JMFb","s",1,"","+5 Gold","+5 starting gold.",1181,997,"#b08ae8",-1],["JFCa","s",1,"","+5 Gold","+5 starting gold.",851,1237,"#b08ae8",-1],["JFC","j",2,"","Layaway","Freeze 1 card or gem in a shop: it returns in the next shop.",800,1307,"#b08ae8",-1],["JFCb","s",1,"","+1 Max HP","+1 max HP.",749,1237,"#b08ae8",-1],["JCSa","s",1,"","+1 Max HP","+1 max HP.",419,997,"#b08ae8",-1],["JCS","j",2,"","Second Wind","When the hero upgrades a card at a campfire, heal 8 HP.",337,971,"#b08ae8",-1],["JCSb","s",1,"","+1 Max HP","+1 max HP.",388,900,"#b08ae8",-1],["JSVa","s",1,"","+1 Max HP","+1 max HP.",514,513,"#b08ae8",-1],["JSV","j",2,"","Lifebond","+2 max HP. Healing the hero receives is increased by 2. Overheal on the hero heals the hero with the lowest HP (up to 3 per turn).",514,426,"#b08ae8",-1],["JSVb","s",1,"","+1 Max HP","+1 max HP.",596,453,"#b08ae8",-1]];
 const META_EDGES = [["start","V1"],["V1","VH1"],["VH1","VHN"],["VHN","VH2"],["VH2","VHN2"],["VHN2","VH3"],["VH3","VHK"],["V1","VB1"],["VB1","VBN"],["VBN","VB2"],["VB2","VBN2"],["VBN2","VB3"],["VB3","VBK"],["VH1","VC"],["VB1","VC"],["start","M1"],["M1","M2L"],["M2L","MNL"],["M1","M2R"],["M2R","MCR"],["M2L","MM3"],["MM3","M4"],["M4","MN2"],["MN2","M5"],["M5","MK"],["M2R","MM3"],["start","F1"],["F1","F2L"],["F2L","FNL"],["F1","F2R"],["F2R","FCR"],["F2L","FM3"],["FM3","F4"],["F4","FN2"],["FN2","F5"],["F5","FK"],["F2R","FM3"],["start","C1"],["C1","C2L"],["C2L","CNL"],["C1","C2R"],["C2R","CCR"],["C2L","CM3"],["CM3","C4"],["C4","CN2"],["CN2","C5"],["C5","CK"],["C2R","CM3"],["C4","CCF"],["start","S1"],["S1","S2L"],["S2L","SNL"],["S1","S2R"],["S2R","SCR"],["S2L","SM3"],["SM3","S4"],["S4","SN2"],["SN2","S5"],["S5","SK"],["S2R","SM3"],["VBN","JVMa"],["JVMa","JVM"],["JVM","JVMb"],["JVMb","MNL"],["MCR","JMFa"],["JMFa","JMF"],["JMF","JMFb"],["JMFb","FNL"],["FCR","JFCa"],["JFCa","JFC"],["JFC","JFCb"],["JFCb","CNL"],["CCR","JCSa"],["JCSa","JCS"],["JCS","JCSb"],["JCSb","SNL"],["SCR","JSVa"],["JSVa","JSV"],["JSV","JSVb"],["JSVb","VHN"]];
-const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: attacks deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Counterstrike uses 40% instead of 33% of the Gladiator's Block.","At run start, 1 starting card gets a fitting Uncommon gem.","The Gladiator's Block cards on other heroes give +1 Block."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2. In Wrath: the same bonus as damage on enemies below 50% / 25% HP."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Attacks from Invisible: +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Attacks deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that are Attacks deal +2 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
+const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: damage cards deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Counterstrike uses 40% instead of 33% of the Gladiator's Block.","At run start, 1 starting card gets a fitting Uncommon gem.","The Gladiator's Block cards on other heroes give +1 Block."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2. In Wrath: the same bonus as damage on enemies below 50% / 25% HP."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Damage cards played while Invisible: +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Damage cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Damage cards deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that deal damage deal +2 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
 const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Strength",1439,560,"#e0503a"],["Fortune",1248,1444,"#e8b83a"],["Artifice",352,1444,"#5a8ae8"],["Support",161,560,"#3fc9c0"]];
 
 
@@ -74666,7 +74672,8 @@ return META_FX.any;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
 try { if(c && s && !c.rune && mfxCardNodes()){ const h = heroOfCard(c); if(h && h.hero){ const d = cardD(c);
-if(d.type === 'attack' && metaHas(h, 'MNL') && (s.dmg > 0 || s.dmgMax > 0)){ const v = gemMulti(s) ? 1 : 2; s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); }
+if(metaHas(h, 'MNL') && (s.dmg > 0 || s.dmgMax > 0)){
+const v = gemMulti(s) ? 1 : 2; s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); }
 if(d.type === 'block' && metaHas(h, 'VBN2')){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 2; }
 if(metaHas(h, 'SN2')){ if(s.heal > 0) s.heal += 2; if(s.healAll > 0) s.healAll += 1;
 
@@ -74675,7 +74682,7 @@ return s; }; }
 
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
 let add = 0;
-try { if(K && K.atk && mfxHero(h) && metaHas(h, 'MN2') && t && !t.hero && krPct(t) < 25) add = gemMulti(s) ? 1 : 2; } catch(e){}
+try { if(K && (K.atk || K.dmgc) && mfxHero(h) && metaHas(h, 'MN2') && t && !t.hero && krPct(t) < 25) add = gemMulti(s) ? 1 : 2; } catch(e){}
 if(!add) return _kh.apply(this, arguments);
 h.kxTurnDmg = (h.kxTurnDmg || 0) + add;
 try { return _kh.apply(this, arguments); } finally { h.kxTurnDmg -= add; } }; }
@@ -74944,7 +74951,7 @@ const sp = h.spec, d = cardD(c), k = c.key, has = id => metaHas(h, id);
 if(sp === 'barbarian' && has('SCR') && d.type === 'skill' && s.heal > 0) s.heal += krLo(h, 25) ? 3 : krLo(h, 50) ? 2 : 1;
 if(sp === 'deadeye' && has('VC') && s.ax && (s.ax.cov || s.ax.covSelf || s.ax.covAll)){ const a = {...s.ax}; for(const q of ['cov', 'covSelf', 'covAll']) if(a[q]) a[q] += 1; s.ax = a; }
 if(sp === 'rift' && c.rune){ if(has('VC') && d.type === 'block'){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 1; }
-if(has('MCR') && d.type === 'attack' && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } } }
+if(has('MCR') && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } } }
 if(sp === 'stormweaver' && has('MCR') && k === 'sparkarrow' && s.dmg > 0) s.dmg += 1;
 if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
 if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
@@ -74952,13 +74959,13 @@ if(sp === 'nightfighter' && has('MCR') && s.consumePayback > 0 && s.dmg > 0) s.d
 if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
-try { if(c && c.sfGift && s && s.dmg > 0 && cardD(c) && cardD(c).sfGift === 'off' && cardD(c).type === 'attack' && mfxOn() && mcFind('soulforger', 'MCR')){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } } } catch(e){}
+try { if(c && c.sfGift && s && s.dmg > 0 && cardD(c) && cardD(c).sfGift === 'off' && mfxOn() && mcFind('soulforger', 'MCR')){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } } } catch(e){}
 try { if(c && s && mfxOn() && mcAnyCls()){ const h = heroOfCard(c); if(h && h.hero && metaNodes(h).length) mcStats(h, c, s); } } catch(e){ console.error(e); }
 return s; }; }
 
 
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
-try { if(K && K.atk && mcOn(h) && mcAnyCls()){ const sp = h.spec;
+try { if(K && (K.atk || K.dmgc) && mcOn(h) && mcAnyCls()){ const sp = h.spec;
 if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
 if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
 if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
@@ -74968,7 +74975,7 @@ if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round) am
 if(metaHas(h, 'VC') || metaHas(h, 'SCR')){ if(h.mcHn && h.mcHn.r === S.round) h.mcHn.n++; else h.mcHn = {r:S.round, n:1};
 if(h.mcHn.n % 5 === 0){ if(metaHas(h, 'VC')) gainBlock(h, 2, true); if(metaHas(h, 'SCR')){ const l = mcLowest(); if(l) gainBlock(l, 2, true); } } } } } } catch(e){ console.error(e); }
 let out = _kh.apply(this, [h, s, t, K, amount]);
-try { if(K && K.atk && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}
+try { if(K && (K.atk || K.dmgc) && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}
 return out; }; }
 
 
@@ -89346,7 +89353,7 @@ pwDef('retribincarn', 'retInc', {more:['pct', 50, 75], thorn:['buff', 5, 7]},
 pwDef('celestialfort', 'celFort', {block:['block', 10, 15], thorn:['buff', 3, 5]},
 'Whenever you Taunt, ALL heroes gain {block} Block. Whenever you gain Block, gain {thorn} Thorns.', {noPb:1});
 pwDef('gcolosseum', 'colChamp', {block:['block', 20, 25], dmg:['dmg', 20, 25]},
-'Whenever you kill an enemy: gain {block} Block, your next Attack deals +{dmg} damage.', {noPb:1});
+'Whenever you kill an enemy: gain {block} Block, your next damage card deals +{dmg} damage.', {noPb:1});
 pwDef('sleepingeyes', 'sleepingeyes', {dream:['debuff', 1, 1], draw:['draw', 1, 1], energy:['energy', 0, 1]},
 'Your attacks give enemies with Dream {dream} more Dream. Every Nightmare draws you {draw} card{S:draw}{?energy: and gives {energy} Energy}.');
 pwDef('plagueengine', 'plagueEng', {poison:['poison', 3, 5], bonus:['poison', 2, 4]},
@@ -89362,21 +89369,21 @@ pwDef('avatarguard', 'guardAvatar', {turns:['dur', 1, 2], more:['pct', 50, 75], 
 pwDef('unbreakfaith', 'unbreak', {block:['block', 15, 20], thorn:['buff', 10, 15]},
 'Whenever you fall below {#50}% HP (once per turn): gain {block} Block and {thorn} Thorns.', {noPb:1});
 pwDef('gking', 'kingArena', {dmg:['dmg', 3, 4], block:['block', 4, 6], energy:['energy', 1, 2]},
-'Gaining Block gives your next Attack +{dmg} damage. Dealing Attack damage gives {block} Block. Kills give {energy} Energy.', {noPb:1});
+'Gaining Block gives your next damage card +{dmg} damage. Dealing Attack damage gives {block} Block. Kills give {energy} Energy.', {noPb:1});
 pwDef('gmaster', 'moc', {every:['fix', 3, 2], dmg:['dmg', 10, 10]},
 'Every {~every} Attack you play gains Crit and +{dmg} damage.', {words:{every:{3:'third', 2:'second'}}});
 pwDef('lastdrop', 'lastDrop', {heal:['heal', 15, 25], energy:['energy', 2, 3], ls:['pct', 10, 15]},
-'Once per turn, when you fall below {#25}% HP: remove all Bleed, heal {heal} HP and gain {energy} Energy. Attacks gain Lifesteal {ls}.');
+'Once per turn, when you fall below {#25}% HP: remove all Bleed, heal {heal} HP and gain {energy} Energy. Damage cards gain Lifesteal {ls}.');
 
 
 pwDef('bunstoppable', 'unstop', {energy:['energy', 1, 2], dmg:['dmg', 8, 12]},
-'The first time each turn you fall below {#25}% HP: gain {energy} Energy, your next Attack gains +{dmg} damage.');
+'The first time each turn you fall below {#25}% HP: gain {energy} Energy, your next damage card gains +{dmg} damage.');
 pwDef('endlessfury', 'endlessfury', {dmg:['dmg', 3, 4], energy:['energy', 1, 1]},
-'Every time you lose HP, your next Attack gains +{dmg} damage. The first time each turn you fall below {#25}% HP: gain {energy} Energy.');
+'Every time you lose HP, your next damage card gains +{dmg} damage. The first time each turn you fall below {#25}% HP: gain {energy} Energy.');
 pwDef('berserkheart', 'bheart', {energy:['energy', 1, 2]},
 'Below {#50}% HP: gain {energy} Energy at the start of each turn.');
 pwDef('unbound', 'unbound', {lo50:['pct', 25, 40], lo25:['pct', 50, 75]},
-'Below {#50}% HP, your Attacks deal +{lo50} damage. Below {#25}% HP, +{lo25} instead.');
+'Below {#50}% HP, your damage cards deal +{lo50} damage. Below {#25}% HP, +{lo25} instead.');
 pwDef('gunbchamp', 'unbChamp', {block:['block', 20, 30], energy:['energy', 1, 2]},
 'The first time each turn you fall below {#50}% HP: gain {block} Block and {energy} Energy.', {noPb:1});
 pwDef('pyramid', 'pyramid', {energy:['energy', 1, 1], owed:['debuff', 5, 5]},
