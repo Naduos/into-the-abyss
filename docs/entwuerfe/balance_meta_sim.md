@@ -81,3 +81,6 @@ Gleiche 24 Teams/Seeds, Bot v2, Deckel 11, ohne Talente (Dateien aus `git show 5
 
 ## Gesamtfazit
 Der Baum wirkt insgesamt stark (Deckel 20: +4.3 Räume, Boss 10 von 42 auf 83 %), aber einzelne Knoten und einzelne Klassenknoten sind einzeln nicht messbar (Effekte < 0.3 Räume). Die Stärke entsteht aus der Summe vieler kleiner Boni (HP, Block, Startkarten-Upgrades). Hebel zur Abschwächung daher eher beim Gesamtumfang (Punktezahl, Anzahl +HP-Knoten, Start-Upgrades) als bei einem Einzelknoten. Siege (Raum 40) bleiben unmessbar, weil der Bot sie nicht erreicht.
+
+## E. Regression 0.9.16 gegen aktuelles dev (21.12. 03:05, Build 4e123712), 48 gepaarte Teams, ohne Talente, Normal, Deckel 11
+Skript `tools/metasim/meta_reg2.py`. Boss 10 geschlagen: **0.9.16 14/48 (29 %), dev 16/48 (33 %)**. Gepaarte Unterschiede 6 für dev gegen 4 für 0.9.16, also kein Rückgang. Der frühere Eindruck (33 → 21 %) kam vom älteren dev-Build von 00:45 (24 Teams) und war Zufall oder inzwischen behoben. Sterbeorte Raum 10 (0.9.16 / dev): Morrgan 12/12, Archimedes 5/5, Khepri 4/4, Vaelor 5/5, Malgrath 8/6: Khepri unverändert. Schaden je Raum (Ø Teams, inkl. Boss): 58.0 / 54.4. Subklassen: Abweichungen höchstens ±2 bis 3 Teams (Drunkmaster −2, Thornwarden −2, Celestial +3, Pop Idol +2), alle im Rauschen, keine Konzentration.
