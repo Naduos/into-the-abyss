@@ -31,11 +31,10 @@ Object.assign(STATUS, {
   dbVir:{icon:'dbOutbreakIcon', tip:(n, u) => `Virulence ${n}: the damage of this enemy's Outbreak. Attack cards of every hero that hit it add ${dbAtkAdd(u)} more. Cleanse removes it and ends the Infection.`},
   dbZero:{icon:'dbZeroIcon', tip:() => "Patient Zero: this enemy's next Outbreak also hits ALL other enemies for the same damage."},
   dbFever:{icon:'dbFeverIcon', tip:n => `Fever Pitch (buff): at the start of your turn, each Infected enemy gains ${n} Virulence.`},
-  dbEndless:{icon:'dbEndlessIcon', tip:(n, u) => { const c = u ? bcp(u, 'dbEndless') : 1; return `Endless Plague (buff): after an Outbreak, the Infection starts over with ${Math.round(c * 100)}% of its Virulence (each copy adds 100%, a Foil copy 150%).`; }},
+  dbEndless:{icon:'dbEndlessIcon', tip:(n, u) => { const c = u ? bcp(u, 'dbEndless') : 1; return `Endless Plague (buff): after an Outbreak, the Infection starts over with ${Math.round(c * 100)}% of its Virulence (each copy adds 100%).`; }},
   dbHerald:{icon:'dbHeraldIcon', tip:n => `Herald of Pestilence (buff): attack cards of every hero add ${n} more Virulence to Infected enemies.`},
 });
-{ const _fb0 = foilBuffText; foilBuffText = function(t){ const r = _fb0.apply(this, arguments);   // Endless Plague: Foil-Kopie 150 %
-    return /starts over with 100% of its Virulence/.test(r) ? r.replace('100% of', '<b class="up">150</b>% of') : r; }; }
+/* 21.12.: Endless Plague Foil: kein 150 % mehr (Regel 8: Prozent max 100). Foil wirkt ueber den Standard: Kosten -1. */
 { const _fb = foilBuffText; foilBuffText = function(t){ const r = _fb.apply(this, arguments);
     return /multiplied by the copies played\./.test(r) ? r.replace('copies played.', 'copies played, this copy counting as <b class="up">1.5</b>.') : r; }; }
 Object.assign(STATUS_LABEL, {dbInfect:'Infection', dbVir:'Infection', dbZero:'Patient Zero', dbFever:'Fever Pitch', dbEndless:'Endless Plague', dbHerald:'Herald of Pestilence'});

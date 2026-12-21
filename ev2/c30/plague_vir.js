@@ -79,7 +79,7 @@ BUFF_LEVEL_KEYS.dbWaste = 'max';                    // buff.n = % je Virulence (
     try { if(s && s.buff && s.buff.key === 'dbWaste') s.buff = {...s.buff, pv:{...(s.buff.pv || {}), cap:Math.round((c && c.upgraded ? PDV.wasteCapUp : PDV.wasteCap) * (c && c.foil ? 1.5 : 1))}}; } catch(e){}
     return s; }; }
 { const _cd = cardDesc; cardDesc = function(c){ let r = _cd.apply(this, arguments);   // Wasting Sickness: Zahlen im Text == Wirkung (% je Virulence = buff.n x Foil, auch Gamble-Spanne; Obergrenze = pv.cap, gruen ueber Normal)
-    try { if(c && c.key === 'db3_wasting' && typeof r === 'string'){ const sb = stats(c).buff, f = sb.foil || 1, cap = sb.pv.cap, fmt = v => String(Math.round(v * 10) / 10);
+    try { if(c && c.key === 'db3_wasting' && typeof r === 'string'){ const sb = stats(c).buff, f = sb.foil || 1, cap = sb.pv.cap, fmt = v => String(Math.max(1, Math.round(v)));
       let tok = `<b${sb.n * f > 1 ? ' class="up"' : ''}>${fmt(sb.n * f)}</b>`;
       if(typeof GAM !== 'undefined' && !GAM.disp && typeof gamGem === 'function' && gamGem(c)){ const R = {};
         for(const w of ['lo', 'hi']){ GAM.disp = w; GAM.obj = c; try { R[w] = stats(c).buff.n * f; } finally { GAM.disp = null; GAM.obj = null; } }
@@ -99,7 +99,7 @@ const dbTaintN = u => (u && u.status && u.status.dbTaint && u.dbTaintN) || 1;
 
 /* ---------- Wasting Sickness: Infizierte Gegner machen weniger Schaden ---------- */
 const pdvWasteRate = u => { const L = u && u.status && u.status.dbWaste && u.bcl && u.bcl.dbWaste;   // % je Virulence: Summe der Kopien (n x Foil je Kopie)
-  return Math.round((L && L.length ? L.reduce((a, e) => a + (e.n || 1) * (e.foil || 1), 0) : (u && u.status && u.status.dbWaste) || 0) * PDV.wastePer * 10) / 10; };
+  return Math.round((L && L.length ? L.reduce((a, e) => a + (e.n || 1) * (e.foil || 1), 0) : (u && u.status && u.status.dbWaste) || 0) * PDV.wastePer); };
 const pdvWasteCap = u => { const L = u && u.status && u.status.dbWaste && u.bcl && u.bcl.dbWaste;      // Obergrenze: hoechste gespielte Variante, nie addiert
   return Math.min(PDV.wasteHard, L && L.length ? Math.max(...L.map(e => (e.pv && e.pv.cap) || PDV.wasteCap)) : PDV.wasteCap); };
 function pdvWastePct(e){

@@ -47,6 +47,7 @@ _files += ['wolfcards.js']   # 07.12.: Druid Wolf-Angriffe (Snapping Jaws, Wild 
 _files += ['spiritcards.js']   # 07.12.: Druid Spirit-Karten (Bear/Deer/Raven/Spider, 15 Karten) + Crippling Bite (Thorn Whip), Front-Hero-Ziel, White Hart
 _files += ['primal_art.js', 'primal.js']   # 06.12.: Primal Calling + 5 Primal Cards (Druid), Auswahl-Dialog, Fading
 _files += ['spiritfade.js']   # 07.12.: Spirit-Karten zeigen Fading (verschwinden am Zugende, wie bisher)
+_files += ['pctfix.js']   # 21.12.: Forbidden One ganzzahlig (+2% je 4 Corruption)
 _files += ['kwspace.js']   # 21.12.: Hover-Keyword nach Zeilenende (VulnerableSingle enemy), Fading-Tooltip auf Spirit-Karten
 _files += ['roles.js']   # 07.12.: Rollen-Tags Rift/Druide
 _files += ['sb_lock.js']   # 07.12.: Soulbinder-Klasse ausgegraut (Rework in progress), Heldenwahl + Glossar
@@ -688,7 +689,7 @@ R("""  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); (h.vanished = 
   if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); h.draw = h.draw.filter(x => x !== c); h.hand = h.hand.filter(x => x !== c); (h.vanished = h.vanished || []).filter(x => x === c).length || (h.vanished = h.vanished || []).push(c);""")
 # 30.11. abends: Buffs mehrfach spielen – Sonderregeln je Buff
 R("""h.status.thorns = Math.ceil(h.status.thorns * (h.status.enduring >= 2 ? .75 : .5));""", """h.status.thorns = Math.ceil(h.status.thorns * c3EndKeep(h));""")
-R("""s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * (eh.corruption || 0)));""", """s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * bcp(eh, 'forbidden') * (eh.corruption || 0)));""")
+R("""s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * (eh.corruption || 0)));""", """s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.02 * Math.floor((eh.corruption || 0) / 4) * bcp(eh, 'forbidden')));""")   # 21.12.: ganzzahlig, +2% je 4 Corruption (vorher 0,5% je Corruption)
 R("""(h.spec === 'deadeye' ? (t.status.mark || 0) >= 20 : t === rearmost()))){ amount *= 2;""", """(h.spec === 'deadeye' ? (t.status.mark || 0) >= 20 : t === rearmost()))){ amount = Math.round(amount * (2 + (h.status.critBuff ? 0.5 * (bcp(h, 'critBuff') - 1) : 0)));""")
 R("""m2SetSpirit(h, v); if(p.from === 'avatar' && (h.status.avatarWild || 0) >= 2) m2SpiritFx(h, v, 1); }""", """m2SetSpirit(h, v); if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h)); }""")
 R("""  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * (dreamEaterOn() ? 2 : 1) * (e.nmBoost || 1)), 'crit-f');""",
