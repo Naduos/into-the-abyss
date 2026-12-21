@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Musik v3 – Vorschau</title>
+<style>body{background:#111;color:#ddd;font:14px sans-serif;padding:20px}button{margin:3px;padding:6px 10px;background:#2a2a3a;color:#eee;border:1px solid #555;border-radius:4px;cursor:pointer}#st{margin-top:10px;color:#9c9}</style>
+</head><body>
+<h3>Musik-Engine v3 – Vorschau Nacht (Entwurf, nicht im Spiel)</h3>
+<div id="b"></div><div id="st">bereit</div>
+<script src="engine.js"></script>
+<script src="instruments.js"></script>
+<script src="instruments_night.js"></script>
+<script src="songs/night.js"></script>
+<script src="songs/night_demo.js"></script>
+<script src="analyze.js"></script>
+<script>
+let ctx, dir;
+const st = document.getElementById('st'), b = document.getElementById('b');
+function ensure(){ if(!ctx){ ctx = new AudioContext(); dir = new M3.Director(ctx, ctx.destination); } }
+Object.keys(M3.SONGS).forEach(n => { const x = document.createElement('button'); x.textContent = n;
+  x.onclick = async () => { ensure(); st.textContent = 'bereite ' + n + ' vor…'; await M3.prepare(M3.songInsts(n), p => st.textContent = 'Samples ' + Math.round(p * 100) + ' %'); dir.music(n, {skip: n.includes('fight')}); st.textContent = 'spielt ' + n; };
+  b.appendChild(x); });
+const s = document.createElement('button'); s.textContent = 'Stop'; s.onclick = () => { ensure(); dir.music(null, {fade: 2}); }; b.appendChild(s);
+</script>
+</body></html>
