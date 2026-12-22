@@ -106,15 +106,15 @@ async def party(p, pty):
 async def main():
     R = {'textSame':[], 'statsSame':[], 'errors':[], 'sample':{'same':[], 'err':[], 'n':0}, 'punch':None, 'jsErrors':[], 'checked':0}
     async with async_playwright() as p:
-        for pty in (['knight','mage','assassin','ranger'], ['brawler','soulbinder','eldritch','singer']):
+        async def one(pty):
             b, pg, errs = await party(p, pty)
-            a = await pg.evaluate(AUDIT)
+            a = await pg.evaluate(AUDIT); s = await pg.evaluate(SAMPLEJS, SAMPLE // 2); u = await pg.evaluate(PUNCH) if 'brawler' in pty else None
+            await b.close(); return a, s, u, errs
+        for a, s, u, errs in await asyncio.gather(*[one(x) for x in (['knight','mage','assassin','ranger'], ['brawler','soulbinder','eldritch','singer'])]):
             for k in ('textSame','statsSame','errors'): R[k] += a[k]
-            R['checked'] += a['checked']
-            s = await pg.evaluate(SAMPLEJS, SAMPLE // 2)
-            R['sample']['same'] += s['same']; R['sample']['err'] += s['err']; R['sample']['n'] += s['n']
-            if 'brawler' in pty: R['punch'] = await pg.evaluate(PUNCH)
-            R['jsErrors'] += errs; await b.close()
+            R['checked'] += a['checked']; R['sample']['same'] += s['same']; R['sample']['err'] += s['err']; R['sample']['n'] += s['n']
+            if u: R['punch'] = u
+            R['jsErrors'] += errs
     json.dump(R, open(OUT, 'w'), indent=1)
     bad = len(R['textSame']) + len(R['statsSame']) + len(R['errors']) + len(R['sample']['same']) + len(R['sample']['err']) + len(R['punch']['fail']) + len(R['jsErrors'])
     print(f"geprueft {R['checked']} Karte/Edelstein/Variante; Text gleich {len(R['textSame'])}, Stats gleich {len(R['statsSame'])}, Fehler {len(R['errors'])}; Kampfprobe {R['sample']['n']}: wirkungslos {len(R['sample']['same'])}, Fehler {len(R['sample']['err'])}; Counter Punch {len(R['punch']['rows'])} Faelle, Fehler {len(R['punch']['fail'])}; JS-Fehler {len(R['jsErrors'])}")

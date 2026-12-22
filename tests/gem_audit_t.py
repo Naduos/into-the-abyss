@@ -12,7 +12,7 @@ SKIP = ('damage',)
 STATIC = r"""() => {
   const strip = o => JSON.stringify(o, (k, v) => typeof v === 'function' || k === 'el' || k === 'node' ? undefined : v);
   const txt = c => { try { return new DOMParser().parseFromString(cardDesc(c), 'text/html').body.textContent; } catch(e){ return 'ERR'; } };
-  const h = S.heroes.knight, res = [], keys = Object.keys(CARDS).filter(k => !CARDS[k].curse && k !== 'hex');
+  const h = S.heroes.knight, res = [], keys = Object.keys(CARDS).filter(k => !CARDS[k].curse && k !== 'hex').filter((k, i) => i % PART_N === PART_I);
   const SP = {}; for(const t in GEM_TYPES) if(GEM_TYPES[t].spec) SP[t] = GEM_TYPES[t].spec;
   const origSpec = h.spec;
   for(const k of keys){ const d = CARDS[k];
@@ -235,7 +235,8 @@ async def main():
                 bad = x.get('err') or (x['when'] != 'own' and not x.get('status')) or (x['k'] == 'riftgem' and 0) or (x['when'] in ('fight', 'turn', 'win') and not x.get('diff') and x['k'] != 'riftgem') or (x.get('apGot') is not None and x['apGot'] != x['apWant'])
                 if bad: print(('FEHLER ' if bad else 'info   '), x['k'], x['when'], x.get('diff'), x.get('err') or '', x.get('apGot', ''), x.get('apWant', ''))
         if mode == 'static':
-            r = await pg.evaluate(STATIC); json.dump(r, open(OUT + '/static.json', 'w'))
+            PI, PN = map(int, os.environ.get('PART', sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/'))   # Teil i/n fuer parallele Laeufe
+            r = await pg.evaluate(STATIC.replace('PART_N', str(PN)).replace('PART_I', str(PI))); json.dump(r, open(OUT + (f'/static_{PI}.json' if PN > 1 else '/static.json'), 'w'))
             print(len(r), 'Eintraege', int(time.time() - t0), 's; Fehler:', errs[:3])
         await b.close()
 asyncio.run(main())

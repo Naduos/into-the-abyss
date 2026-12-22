@@ -20,7 +20,14 @@ alltest.py singer
 allcards_check.py
 arch_pull_t.py 4 0 2
 art_nan_t.py
-bosscoop_all.py
+bosscoop_all.py elite:thornwood elite:bloodbloom elite:briarblades elite:bramblegolem
+bosscoop_all.py elite:vampirelord elite:lichking elite:necromancer elite:phantomduel
+bosscoop_all.py elite:juggernaut elite:granitetitan elite:dwarfthane elite:runeshaman
+bosscoop_all.py elite:colossalworm elite:scarabqueen elite:cactuswarlord elite:miragedjinn
+bosscoop_all.py boss:morrgan boss:malgrath
+bosscoop_all.py boss:vaelor boss:khepri
+bosscoop_all.py event:smith event:demon event:smash event:wolf event:bear event:serpent
+bosscoop_all.py event:falcon event:attic event:rob event:stagfree event:hired
 bottlesmash_t.py
 buddy_coop_det_t.py
 card_audit_t.py
@@ -78,7 +85,10 @@ fin_omglitch_t.py novid
 focus_t.py
 followup_preview.py
 gem_ally_t.py
-gem_audit_t.py static
+gem_audit_t.py static 0/4
+gem_audit_t.py static 1/4
+gem_audit_t.py static 2/4
+gem_audit_t.py static 3/4
 gem_dup_keep.py
 gem_encore_t.py
 gem_energy_infinite_t.py
@@ -119,7 +129,10 @@ needt_tgt_t.py @G
 nighthag_t.py
 nm_new_t.py
 nm_prev_t.py
-notoken_t.py
+notoken_t.py 0/4
+notoken_t.py 1/4
+notoken_t.py 2/4
+notoken_t.py 3/4
 om_uiskip_t.py
 options_fit_t.py
 overcharge_bolster_t.py
@@ -127,7 +140,9 @@ overcharge_t.py
 p7_echo_mech_t.py
 p7_echo_specs_t.py
 p7c_echo_coop_t.py
-p7c_echo_t.py specs hard side
+p7c_echo_t.py specs
+p7c_echo_t.py hard
+p7c_echo_t.py side
 p7c_echo_t.py mech mirror2 cap lock intent
 perf_memo_t.py
 phantom_riposte_t.py @G

@@ -19,7 +19,8 @@ TT.eliteFight = async function(id){
   const B = Object.keys(BIOMES).find(b => BIOMES[b].elites.includes(id));
   if(B) return R.room('elite', {biome:B, elite:id, n:4});
   if(id === 'blacksmith'){ await R.evRoom('forge', 'forest'); const h = heroList()[0];
-    for(let i = 0; i < 12 && S.fightKind !== 'smith'; i++){ const c = h.deck.find(x => canUpgrade(x)); if(!c) break; dispatch({t:'ev', op:'forge', h:h.id, card:c.id}); await TT.idle(); await sleep(250); await TT.idle(); }
+    for(let i = 0; i < 40 && S.fightKind !== 'smith'; i++){ for(let q = 0; q < 60 && S.phase === 'event' && typeof EVLK !== 'undefined' && (EVLK.tryRelease(), EVLK.state() !== 'idle'); q++) await sleep(50);   /* Klicksperre des Events abwarten */
+      const c = h.deck.find(x => canUpgrade(x)); if(!c) break; dispatch({t:'ev', op:'forge', h:h.id, card:c.id}); await TT.idle(); await sleep(250); await TT.idle(); }
     for(let i = 0; i < 60 && S.phase !== 'hero'; i++) await sleep(100); await TT.idle(); }   /* Kampfbeginn abwarten */
   else if(id === 'demon'){ await R.evRoom('bargain', 'night'); const h = heroList()[0]; dispatch({t:'ev', op:'pick', h:h.id, v:'no'}); await TT.idle(); await sleep(300); await TT.idle(); }
   else if(id === 'giant'){ await R.evRoom('golem', 'mountain'); await R.vote('smash'); }

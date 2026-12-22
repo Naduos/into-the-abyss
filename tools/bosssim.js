@@ -8,6 +8,10 @@ let [,, file, bossS, partyS, seed0S, nS, out] = process.argv;  // node bosssim.j
 let specS='0';
 const JOBS = null;
 let html = fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, '');
+const LITE = process.env.SIM_LITE !== '0';
+if(LITE){ const A = /function updateUnit\(u\)\{ if\(PREVIEW\) return;\s*dmSyncTaunted\(u\);\s*if\(u\) setTimeout\(\(\) => syncRage\(u\), 0\);\s*const el = u\.el; if\(!el\) return;/; if(A.test(html)) html = html.replace(A, m => m + '\n  if(window.SIM_LITE) return;'); else process.stderr.write('SIM_LITE: updateUnit-Muster fehlt, langsamer Modus\n'); }   // 15.12.: Muster ohne feste Einrückung (shrink_svg entfernt sie)
+if(LITE){ const A = 'function refreshUI(){ if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, A + '\n  if(window.SIM_LITE){ heroList().forEach(updateUnit); return; }'); }   // Kopfzeile/Hand/Knöpfe neu zeichnen entfällt, die Status-Abgleiche in updateUnit bleiben
+{ const A = 'function citPlaceRider(){\n  try { if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, 'function citPlaceRider(){\n  try { if(PREVIEW || window.SIM_LITE) return;'); }   // Reiter-Platzierung (Grimhorn): nur Layout, getComputedStyle je Frame (in jsdom Minuten pro Zug)
 const errs = [];
 const vc = new VirtualConsole();
 vc.on('error', (...a) => errs.push(a.map(x => x && x.stack ? x.stack.split('\n').slice(0,3).join(' | ') : String(x)).join(' ').slice(0, 400)));
@@ -18,7 +22,7 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'da
   win.Element.prototype.getAnimations = function(){ return []; }; win.document.getAnimations = () => [];
 } });
 w = dom.window;
- setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8'));
+ setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8')); if(LITE){ w.eval('window.SIM_LITE = true; if(typeof fitEnemySide === "function") fitEnemySide = function(){};'); const cs = new w.Proxy({getPropertyValue: () => ''}, {get: (t, k) => k in t ? t[k] : ''}); w.getComputedStyle = () => cs; }
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; fitEnemySide = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; if(FASTER_ON){ updateUnit = function(){}; refreshUI = function(){}; updateIncoming = function(){}; updateCounters = function(){}; syncRage = function(){}; } }'.replace('process_fast', process.env.FAST ? 'true' : 'false').replace('FASTER_ON', process.env.FASTER ? 'true' : 'false')); res(); }, 800); });
 (async () => {
   const idle = async () => { const te = Date.now() + 1000 * 60; for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };

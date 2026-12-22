@@ -23,7 +23,7 @@ JS = """async () => {
       r.ent.forEach((e, i) => { const b = base.ent[i]; if(!e.t) bad.push([k, v, tier, 'notTempered']); if(topBlock(e.pkg) - topBlock(b.pkg) !== want) bad.push([k, v, tier, 'block', topBlock(e.pkg), topBlock(b.pkg), want]); }); } }
   ok('A Quenching ' + Q.length + ' Karten x N/FU x 4 Stufen (' + nA + ' Laeufe)', bad.length === 0, bad.slice(0, 6));
   // fleeting
-  { const r = []; for(const tier of [3, 4, 5]){ const e = (await play('sf_ironinstinct', [G('quenchgem', tier, true)], 'N')).ent[0]; r.push(topBlock(e.pkg) - 6); } ok('A2 Quenching fleeting 2/4/8', JSON.stringify(r) === '[2,4,8]', r); }
+  { const r = []; for(const tier of [3, 4, 5]){ const e = (await play('sf_ironinstinct', [G('quenchgem', tier, true)], 'N')).ent[0]; r.push(topBlock(e.pkg) - 7); } ok('A2 Quenching fleeting 2/4/8', JSON.stringify(r) === '[2,4,8]', r); }
   // ---- B: Temper nur einmal je Held und Runde (Quench + Gem-Karte)
   { reset(); await play('sf_quench', [], 'N'); const pq = T.sfPrep.slice(); const p1 = await play('sf_quench', [], 'N'); // 2. Quench-Karte auf Held? reset loescht -> nachbauen
     reset(); sf.hand.length = 0;

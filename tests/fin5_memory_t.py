@@ -99,25 +99,25 @@ async def main():
         # --- Lock 75: Top-Quelle je Held, Mindestwert, kein Lernen unter Mindestwert
         await E("""(()=>{ tRst(); tInj('knight','card:pholystrike',300); tInj('knight','thorns',250); tInj('knight','dot:poison',100); tInj('eldritch','servant:spawn',40); tInj('ranger','cover',120); })()""")
         await E("tPush(75)"); r = json.loads(await E("tSt()"))
-        chk('Lock 75: Knight Top-Quelle 50 %, Ranger cover 50 %, Eldritch unter Mindestwert nichts', r['ph'] == 2 and r['R'] == {'knight':{'card:pholystrike':50}, 'ranger':{'cover':50}} and r['mem'] == 2 and r['rem']['knight'] == 1 and r['rem']['eldritch'] == 0, r)
-        chk('Notch-Platz und Phase im Protokoll', [(x['h'], x['n'], x['ph']) for x in r['L']] == [('knight', 0, 1), ('ranger', 1, 1)], r['L'])
+        chk('Lock 75: Knight Top-Quelle 50 %, Ranger cover 50 %, Eldritch lernt auch bei wenig Schaden (kein Mindestwert seit 13.12.)', r['ph'] == 2 and r['R'] == {'knight':{'card:pholystrike':50}, 'ranger':{'cover':50}, 'eldritch':{'servant:spawn':50}} and r['mem'] == 3 and r['rem']['knight'] == 1 and r['rem']['eldritch'] == 1, r)
+        chk('Notch-Platz und Phase im Protokoll', [(x['h'], x['n'], x['ph']) for x in r['L']] == [('knight', 0, 1), ('ranger', 1, 1), ('eldritch', 2, 1)], r['L'])
         # --- Lock 50: gelernte Top-Quelle -> zweitbeste (ueber Mindestwert)
         await E("""(()=>{ tInj('knight','card:pholystrike',400); tInj('knight','thorns',200); tInj('knight','dot:burn',30); tInj('ranger','cover',500); tInj('assassin','trap',60); })()""")
         await E("tPush(50)"); r = json.loads(await E("tSt()"))
-        chk('Lock 50: Knight zweitbeste (thorns) 50 %, Pholystrike bleibt 50 %, Ranger nichts Neues, Assassin trap', r['ph'] == 3 and r['R'] == {'knight':{'card:pholystrike':50, 'thorns':50}, 'ranger':{'cover':50}, 'assassin':{'trap':50}}, r['R'])
-        chk('Phase 3: ein Kristall je Held mit gelernten Quellen (knight, ranger, assassin)', sorted(r['sh']) == ['assassin', 'knight', 'ranger'], r['sh'])
+        chk('Lock 50: Knight zweitbeste (thorns) 50 %, Pholystrike bleibt 50 %, Ranger nichts Neues, Assassin trap', r['ph'] == 3 and r['R'] == {'knight':{'card:pholystrike':50, 'thorns':50}, 'ranger':{'cover':50}, 'eldritch':{'servant:spawn':50}, 'assassin':{'trap':50}}, r['R'])
+        chk('Phase 3: ein Kristall je Held mit gelernten Quellen (alle vier)', sorted(r['sh']) == ['assassin', 'eldritch', 'knight', 'ranger'], r['sh'])
         await E("(async()=>{ await sleep(1200); })()")
         # --- Kristall nimmt vollen Schaden (keine Resistenz), Zerstoeren setzt alle Resistenzen dieses Helden zurueck
         r = await E("""(async()=>{ const sh = S.enemies.find(x => x.key === 'b_omshard' && x.omHero === 'knight'); const he = histBegin(S.heroes.ranger, 'Shot'); S.actor = S.heroes.ranger; const hp0 = sh.hp; dealDamage(sh, 11); S.actor = null; histEnd(he); const full = hp0 - sh.hp; const mm = JSON.stringify(tB().mem.t[3] || {});
           sh.hp = 0; killEnemy(sh); await sleep(2900); return {full, mm, R:JSON.stringify(tB().mem.R), rem:S.heroes.knight.status.omRemembered || 0, mem:tB().status.omMemory, f:tB().mem.L.filter(x => x.f).map(x => x.h + x.src)}; })()""")
         chk('Kristall: voller Schaden (11), nicht gezaehlt', r['full'] == 11 and r['mm'] == '{}', r)
         R = json.loads(r['R'])
-        chk('Kristall zerstoert: alle Resistenzen des Knights weg, Ranger/Assassin bleiben', R.get('knight') == {} and R['ranger'] == {'cover':50} and R['assassin'] == {'trap':50} and r['rem'] == 0 and r['mem'] == 2, r)
+        chk('Kristall zerstoert: alle Resistenzen des Knights weg, Ranger/Assassin bleiben', R.get('knight') == {} and R['ranger'] == {'cover':50} and R['assassin'] == {'trap':50} and r['rem'] == 0 and r['mem'] == 3, r)
         chk('Vergessene Eintraege als f markiert', sorted(r['f']) == ['knightcard:pholystrike', 'knightthorns'], r['f'])
         # --- Lock 25: lernt NICHTS, Kristalle weg, Resistenzen der nicht zerstoerten bleiben
         await E("tInj('ranger','card:xx',900); tInj('knight','card:zz',900)")
         await E("tPush(25)"); r = json.loads(await E("tSt()"))
-        chk('Lock 25: nichts gelernt, Resistenzen nicht zerstoerter Kristalle bleiben, Zaehler weg', r['ph'] == 4 and r['R'] == {'knight':{}, 'ranger':{'cover':50}, 'assassin':{'trap':50}} and r['sh'] == [] and await E("tB().mem.t[3] === undefined && Object.keys(tB().mem.w).length === 0"), r['R'])
+        chk('Lock 25: nichts gelernt, Resistenzen nicht zerstoerter Kristalle bleiben, Zaehler weg', r['ph'] == 4 and r['R'] == {'knight':{}, 'ranger':{'cover':50}, 'eldritch':{'servant:spawn':50}, 'assassin':{'trap':50}} and r['sh'] == [] and await E("tB().mem.t[3] === undefined && Object.keys(tB().mem.w).length === 0"), r['R'])
         # --- Gleichstand: zuletzt schadende Quelle, dann Key
         r = await E("""(()=>{ tRst(); tInj('knight','card:b',100); tInj('knight','card:a',100); tInj('eldritch','card:c',100); tInj('eldritch','card:d',100); tInj('eldritch','card:c',0);
           const e = tB(); return [OMMEM.cands(e, 1, 'knight')[0][0], OMMEM.cands(e, 1, 'eldritch')[0][0]]; })()""")
