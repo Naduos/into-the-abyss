@@ -84,10 +84,14 @@ for(const k of pdKinds){ const d = PD[k]; if(d.when === 'own') continue;
       for(const k of pdKinds){ const d = PD[k]; if(d.when === 'own') continue;
         if(first){ const n = pdCopies(h, k); if(n) h.status['pd' + k] = n; else delete h.status['pd' + k]; if(k === 'fencegem') h.pdFence = 0; }
         const n = pdN(h, k); if(!n) continue;
+        if(k === 'holygem') continue;   // Thorns: erst nach plTurnStart (loescht die alten Thorns)
         if(d.when === 'turn' || (d.when === 'fight' && first)){ d.run(h, n); }
       }
       updateUnit(h);
     } } catch(e){ console.error(e); }
+    return r; }; }
+{ const _pt = plTurnStart; plTurnStart = function(h){ const r = _pt.apply(this, arguments);
+    try { if(h && h.hero !== false && !h.dead && !PREVIEW){ const n = pdN(h, 'holygem'); if(n) PD.holygem.run(h, n); } } catch(e){ console.error(e); }
     return r; }; }
 // Kampfende: Heilung/Gold
 { const _v = victory; victory = async function(){

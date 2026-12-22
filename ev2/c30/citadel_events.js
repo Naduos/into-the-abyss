@@ -302,7 +302,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
     ev.pend[h.id] = []; GXE(sn, {title:'Recycled', theme:'gold', col:'#b890ff'});
     updateUnit(h); return ev2HeroCheck(ev);
   }
-  const careful = q.kind === 'citRepC';
+  const careful = q.kind === 'citRepC'; if(!repOkAny(c)) return;
   if(careful && (h.gold < 60 || !repOkC(c))) return;
   if(!careful && h.deck.length <= MIN_DECK) return;
   ev.pend[h.id] = [];
@@ -317,13 +317,15 @@ EV3_ACT.replicator = async (ev, a, h) => {
   updateUnit(h); return ev2HeroCheck(ev);
 };
 
+/* Counter Punch (Knockout) und Rune Forge gibt es genau einmal: nie kopieren oder recyceln */
+function repOkAny(c){ const d = cardD(c); return !d.punchCard && !d.noRemove; }
 /* ====================================================================== Gemeinsame Auswahl-Fenster (Pawnbroker, Replicator) */
 const CLAIM = {
   citPawnCard:{title:h => `${h.name}: pawn a card`, hint:'Click a card to leave it with the pawnbroker. Its gems return to your bag. Cards that are already upgraded cannot be pawned.', ok:pawnCardOk, off:'Already upgraded', op:'pawnCard'},
   citPawnGem:{title:h => `${h.name}: pawn a gem`, hint:'Click a gem to leave it with the pawnbroker. Gems socketed in a card leave the card. Prismatic gems cannot be pawned.', gems:true},
   citRepC:{title:h => `${h.name}: careful copy (60 gold)`, hint:'Click a Common, Uncommon or Rare card to copy it. The copy has no gems and is not Foil.', ok:repOkC, off:'Epic or Legendary', op:'repCard'},
   citRepO:{title:h => `${h.name}: overclocked copy`, hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:() => true, op:'repCard'},
-  citRepR:{title:h => `${h.name}: recycle a card`, hint:'Click a card to remove it from your deck. Its gems return to your bag. You gain 25 gold.', ok:() => true, op:'repCard'},
+  citRepR:{title:h => `${h.name}: recycle a card`, hint:'Click a card to remove it from your deck. Its gems return to your bag. You gain 25 gold.', ok:repOkAny, off:'Cannot be removed', op:'repCard'},
 };
 const _claimHTML = ev2ClaimHTML;
 ev2ClaimHTML = function(ev){

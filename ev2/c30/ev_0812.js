@@ -349,7 +349,7 @@ Object.assign(EV2, {
     storyNow:ev => ev.resolved ? '<p class="evx-rules"><b>The bell rings louder.</b> Everyone takes their reward.</p>' : ''},
 });
 EV2_VOTES.sleeplessbell = ev => ev.resolved ? [] : [
-  {id:'silence', icon:'bellSilence', name:'Silence the Bell', lines:['Fight the Bell Warden.', `Every hero gains ${evL([60, 75, 90, 105])} gold and chooses 1 of 3 Rare cards.`]},
+  {id:'silence', icon:'bellSilence', name:'Silence the Bell', lines:['Fight the Bell Warden.', `Every hero gains ${evL([60, 75, 90, 105])} gold and chooses 1 of 3 cards, Rare or better.`]},
   {id:'ring', icon:'bellRing', name:'Ring it Louder', lines:['Every hero takes damage equal to 10% of max HP and chooses 1 of 3 Epic cards.', 'The next fight has 1 extra enemy.']},
   {id:'pray', icon:'bellPray', name:'Pray for the Dead', lines:['All heroes heal 40% of max HP.', 'Every hero gets 1 Hex in the deck.']},
   {id:'leave', name:'Slip past', btn:true}];

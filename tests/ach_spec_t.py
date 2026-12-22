@@ -4,7 +4,7 @@ import asyncio, json, os, shutil, sys, subprocess
 from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEP = open(os.path.join(HERE, 'ach_spec_step.js')).read()
-SRC = '/home/claude/src/game.html'; GAME = '/tmp/b/g.html'
+SRC = os.environ.get('GAME', '/home/claude/src/game.html'); GAME = '/tmp/b/as.html'
 LIB = r"""
 window.T = {
   sleep: ms => new Promise(r => setTimeout(r, ms)),
@@ -140,7 +140,7 @@ TESTS['G'] = [
 ]
 
 async def run(letters):
-    shutil.copy(SRC, GAME); out = []; bad = 0
+    os.makedirs('/tmp/b', exist_ok=True); shutil.copy(SRC, GAME); out = []; bad = 0
     async with async_playwright() as p:
         for L in letters:
             party, specs = P[L]; b, pg, errs = await boot(p, party, specs)

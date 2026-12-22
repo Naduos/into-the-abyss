@@ -164,7 +164,7 @@ function plDescPost(c, s, d, L){
   if(x.drAll) L.push(`ALL heroes take ${v('drAll')}% less damage this turn.`);
   if(x.blk5Bonus) L.push(cnd(!!H && H.block >= 5, `If you have at least 5 Block: +${v('blk5Bonus')} damage.`));
   if(x.removeBuff) L.push(x.removeBuff >= 99 ? 'Remove ALL buffs from the target.' : `Remove ${v('removeBuff')} buff${x.removeBuff > 1 ? 's' : ''} from the target.`);
-  if(x.critIfRemoved) L.push(cnd(false, 'If a buff is removed: <b>Crit</b>.'));
+  if(x.critIfRemoved) L.push(cnd(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => plEnemyBuffs(e).length > 0)), 'If a buff is removed: <b>Crit</b>.'));
   if(x.cleanseTgt) L.push(x.cleanseTgt > 1 ? `Remove ${v('cleanseTgt')} stacks of random debuffs.` : `Remove one stack of a random debuff.`);
   if(x.thorn10Pct) L.push(cnd(!!H && (H.status.thorns || 0) >= 10, `If you have at least 10 Thorns: +${v('thorn10Pct')}% damage.`));
   if(x.thornsDmgPct) L.push(`Plus ${v('thornsDmgPct')}% of your Thorns as damage${s.aoe ? ' to each enemy' : ''}.`);

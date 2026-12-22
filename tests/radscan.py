@@ -28,7 +28,7 @@ RUN = """async ([cls,key,prep])=>{ const h=S.heroes[cls]; if(!h) return 'nohero'
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:160])); await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+    pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:160])); await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
     L=await pg.evaluate(JS_LIST)
     classes=await pg.evaluate("Object.keys(SPECS)")
     groups={}

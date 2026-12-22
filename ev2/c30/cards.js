@@ -45,7 +45,7 @@ c3Add({
 C3H.tearopen = {post:async (h, c, s, d, K) => { for(const t of K.c3hits) if(!t.dead && t.status.bleed){ t.status.bleed *= 2; if(!PREVIEW){ floatText(t, `Bleed ×2 → ${t.status.bleed}`, 'bleed-f'); updateUnit(t); } } }};
 c3Add({
   c3_mendbulwark:{name:'Mending Bulwark', rarity:'common', cost:1, type:'skill', heal:4, allyTarget:true, ax:{c3:'mendbulwark', c3n:3}, up:{heal:2, ax:{c3n:1}}, upText:'Heal 6, +4',
-    c3txt:(s, x, b) => [C3K(null, `If the target has Block: heal ${C3V(x, b, 'c3n')} more.`)]},
+    c3txt:(s, x, b) => [C3K(!!(CND_CTX && CND_CTX.live && living().some(u => u.block > 0)), `If the target has Block: heal ${C3V(x, b, 'c3n')} more.`)]},
   c3_sanctshield:{name:'Sanctified Shield', rarity:'uncommon', cost:2, type:'block', block:9, allyTarget:true, ax:{c3:'sanctshield', c3q:8}, up:{block:3, ax:{c3q:2}}, upText:'12 Block, max 10',
     c3txt:(s, x, b) => [`At the start of your next turn: heal it 1 HP for every 2 Block it still has (max ${C3V(x, b, 'c3q')}).`]},
   c3_shieldmercy:{name:'Shield of Mercy', rarity:'rare', cost:2, type:'skill', ax:{c3:'shieldmercy', c3q:12}, up:{ax:{c3q:4}}, upText:'Up to 16',
@@ -196,4 +196,4 @@ C3H.consumebrood = {need:h => servantsOf(h).length >= 2 ? '' : 'You need at leas
 /* 09.12. (Nutzer): Sleep Paralysis (Cthulhu's Dreamweaver) ist jetzt Epic */
 CARDS.sleepparalysis.rarity = 'epic';
 /* 18.12.: Rundengebundene Helden-Effekte nicht in den naechsten Kampf mitnehmen (z. B. Sanctified Shield: Rundenstempel des alten Kampfs blieb haengen) */
-{ const _fs = krFightStart; krFightStart = function(h){ try { if(h){ delete h.c3sanct; delete h.c3day; } if(S){ delete S.c3heat; delete S.c3tight; delete S.sgRequiem; delete S.sgBlind; } } catch(e){} return _fs.apply(this, arguments); }; }
+{ const _fs = krFightStart; krFightStart = function(h){ try { if(h){ for(const k of ['c3sanct', 'c3day', 'c3guard', 'c3feintR', 'c3feintCrit', 'mcCt', 'mfxOv', 'mfxLb', 'c3ovl', 'rfFold', 'kxEndure', 'kxMoc', '_mcInv']) delete h[k]; } if(S){ delete S.c3heat; delete S.c3tight; delete S.sgRequiem; delete S.sgBlind; delete S.c3sealed; delete S.c3grove; }   /* Rundenmarken enden mit dem Kampf (S.round beginnt neu bei 1) */ } catch(e){} return _fs.apply(this, arguments); }; }

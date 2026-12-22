@@ -6,7 +6,7 @@ async def main():
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     pg = await b.new_page(viewport={'width':1280,'height':720}); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
     await pg.evaluate("OPT.speed=3; dispatch({t:'start', seed:7, roles:{knight:'host', mage:'host'}, party:['knight','mage'], specs:{knight:'templar',mage:'elemental'}, mode:'solo'})")
     await pg.wait_for_timeout(1500)
     await pg.evaluate("(async()=>{ S.biome='night'; S.affix=null; S.eliteBag=['necromancer']; await startFight('elite'); })()")

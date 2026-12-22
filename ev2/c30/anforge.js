@@ -106,7 +106,7 @@ function anfFillGrid(grid, ev, cur){
     const el = makeCard(c); w.appendChild(el);
     el.oncontextmenu = e => { e.preventDefault(); e.stopPropagation(); showCardDetail(c); };
     if(t === 'anomaly'){
-      const lock = !!cardD(c).noRemove, ok = act && !lock && cur.gold >= cost;
+      const lock = !!(cardD(c).noRemove || cardD(c).punchCard), ok = act && !lock && cur.gold >= cost;
       if(ok){ el.classList.add('pickable'); w.classList.add('can');
         /* als <button> (b-no: ohne globalen Knopfstil), damit autoLeaveTick eine moegliche Aktion sieht und nicht automatisch verlaesst */
         w.insertAdjacentHTML('beforeend', `<button class="anf-tag b-no" tabindex="-1">${ANF_RIFT}Transform${cost ? ` <em>${cost} Gold</em>` : ' <em class="anf-free">Free</em>'}</button>`);
@@ -135,7 +135,7 @@ function anfRender(ev){
   roomScreen.style.setProperty('--ac', E.ac);
   if(!roomScreen.querySelector(':scope > .evx-bg')){
     const f = (typeof EVBG2 !== 'undefined' && EVBG2[t]) || EVBG[t]; let svg = ''; try { svg = f ? f() : ''; } catch(e){}
-    roomScreen.insertAdjacentHTML('afterbegin', `<div class="evx-bg evs-back" data-t="${t}">${svg}</div><div class="evs-shade"></div>`);
+    roomScreen.insertAdjacentHTML('afterbegin', `<div class="evx-bg evs-back" data-t="anf-${t}">${svg}</div><div class="evs-shade"></div>`);
   }
   if(!root){
     roomScreen.insertAdjacentHTML('beforeend', `<div class="anf anf-${t}" data-t="${t}"><div class="anf-head"></div><div class="anf-tabs"></div>
@@ -181,4 +181,4 @@ function anfRender(ev){
 /* 17.12. (Nutzer): Anomaly mit mehreren eigenen Helden – nicht automatisch verlassen, solange ein anderer eigener Held noch Gold fuer einen Versuch und eine verwandelbare Karte hat */
 function anfOtherCan(ev){
   try { if(!ev || ev.type !== 'anomaly') return false;
-    return heroList().some(h => anfCanAct(ev, h) && h.gold >= anomTries(ev, h.id) * 10 && (h.deck || []).some(c => !cardD(c).noRemove)); } catch(e){ return false; } }
+    return heroList().some(h => anfCanAct(ev, h) && h.gold >= anomTries(ev, h.id) * 10 && (h.deck || []).some(c => !cardD(c).noRemove && !cardD(c).punchCard)); } catch(e){ return false; } }

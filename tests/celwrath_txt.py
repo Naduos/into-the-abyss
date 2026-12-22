@@ -8,7 +8,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page(viewport={'width':1280,'height':720})
     await pg.add_init_script("window.__errs=[]; addEventListener('error', e => window.__errs.push(String(e.message)));")
-    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
     await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:9, roles:{mage:'host'}, party:['mage'], specs:{mage:'elemental'}, mode:'solo'})")
     for k in range(150):
       if await pg.evaluate("S.phase==='hero' && !busy()"): break

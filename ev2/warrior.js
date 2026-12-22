@@ -201,7 +201,7 @@ function krHp(t, before){
 /* ---------- Karten: vor/bei/nach den Treffern ---------- */
 function krPre(h, c, s, d, target, recipient){
   glDmgPre(h, s, d);
-  const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), dmgc:!!((s.dmg > 0 || x.wcAoe) && (d.type === 'attack' || ['barbarian', 'templar', 'gladiator'].includes(h.spec))), missing:h.maxHp - h.hp};
+  const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), dmgc:!!((s.dmg > 0 || x.wcAoe) && (d.type === 'attack' || ['barbarian', 'templar', 'gladiator'].includes(h.spec))), missing:h.maxHp - h.hp, lo25:krLo(h, 25)};
   if(x.pull && target && !target.hero && S.enemies.includes(target) && !target.dead && alive()[0] !== target){   // Pull: vor dem Angriff nach vorne ziehen
     const first = alive()[0];
     S.enemies.splice(S.enemies.indexOf(target), 1); S.enemies.splice(S.enemies.indexOf(first), 0, target);
@@ -273,7 +273,7 @@ async function krPost(h, c, s, d, K){
   const gainE = n => { if(n > 0){ h.manaTurn = (h.manaTurn || 0) + n; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW) floatText(h, `+${n} Energy`, 'blk'); } };
   if(x.lo50Energy && krLo(h, 50)) gainE(x.lo50Energy);
   if(x.lsLowE != null) gainE(krLo(h, 30) ? x.lsLowE : x.lsE);
-  let cl = (x.cleanse || 0) + (x.lo25Cleanse && krLo(h, 25 + 0.0001 + (s.heal ? 100 : 0) * 0) ? x.lo25Cleanse : 0);
+  let cl = (x.cleanse || 0) + (x.lo25Cleanse && K.lo25 ? x.lo25Cleanse : 0);
   if(cl) krCleanse(h, cl);
   if(x.reclaim){ const n = h.status.bleed || 0; delete h.status.bleed; if(n){ if(krLo(h, 25) && x.reclaimE) gainE(Math.floor(n / x.reclaimE)); heal(h, n * x.reclaim); } else if(!PREVIEW) floatText(h, 'No Bleed', 'status-f'); }
   if(x.resCut && !h.kxResMax){ h.kxResMax = h.maxHp; h.maxHp = Math.max(1, Math.round(h.maxHp * (1 - x.resCut / 100))); h.hp = Math.min(h.hp, h.maxHp); h.status.reservoir = x.resConv || 100; if(!PREVIEW){ floatText(h, `Max HP −${x.resCut}%`, 'status-f'); updateUnit(h); } }

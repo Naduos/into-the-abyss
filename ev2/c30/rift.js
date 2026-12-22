@@ -246,7 +246,7 @@ const rfHzIgn = u => !!(_rfHzE && u && u.hero && u.rfHzCur === _rfHzE.id + ':' +
 /* ---------- Edelsteine: Mercy Gate (relaygem), Gateway (gategem) ---------- */
 Object.assign(GEM_TYPES, {
   relaygem:{name:'Mercy Gate', spec:'rift', minTier:2, color:'#8fd6b4', adj:'Merciful', fx:t => t >= 6 ? 'When played: every hero with Portal heals 5 HP. Only on Self cards' : `When played: every hero with Portal heals ${t - 1} HP. Only on Self cards`},
-  gategem:{name:'Gateway', spec:'rift', minTier:3, color:'#a070ff', adj:'Gated', fx:t => t >= 6 ? 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)' : 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)'},
+  gategem:{name:'Gateway', spec:'rift', minTier:3, color:'#a070ff', adj:'Gated', fx:() => 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)'},
 });
 { const L = SPEC_GEMS.rift = SPEC_GEMS.rift || []; ['relaygem', 'gategem'].forEach(k => { if(!L.includes(k)) L.push(k); }); L.sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); }
 try { ['relaygem', 'gategem'].forEach(k => { if(!PRISM_TYPES.includes(k)) PRISM_TYPES.push(k); GEM_TYPES[k].prism = true; }); } catch(e){}
@@ -258,7 +258,7 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
       const x = {...(s.ax || {})}; let ch = false;
       for(const g of c.gems){ if(g.rune) continue; const f = g.fleeting ? FLEET_MULT : 1;
         if(g.type === 'relaygem' && g.tier >= 2){ x.rfMercy = (x.rfMercy || 0) + (g.tier - 1) * f; ch = true; }
-        if(g.type === 'gategem' && g.tier >= 3){ const single = CARDS[c.key].type === 'attack' && s.dmg > 0 && !s.aoe && !s.random && (s.hits || 1) <= 1; x.rfGate = (x.rfGate || 0) + (single && g.tier < 6 ? 2 : 1); ch = true; } }
+        if(g.type === 'gategem' && g.tier >= 3){ const single = CARDS[c.key].type === 'attack' && s.dmg > 0 && !s.aoe && !s.random && (s.hits || 1) <= 1; x.rfGate = (x.rfGate || 0) + (single ? 2 : 1); ch = true; } }
       if(ch){ s.ax = x; if(!x.c3) x.c3 = 'rf'; } } } catch(e){ console.error(e); }
     return s; }; }
 { const _dp = krDescPost; krDescPost = function(c, s, d, L){

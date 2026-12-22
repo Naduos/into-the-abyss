@@ -22,6 +22,8 @@ function mcStats(h, c, s){
   if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
   if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
   if(sp === 'nightfighter' && has('MCR') && s.consumePayback > 0 && s.dmg > 0) s.dmg += 4;
+  if(sp === 'elemental' && d.el === 'fire' && has('MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; }
+  if(sp === 'elemental' && d.el === 'ice' && has('SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; }
   if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
@@ -29,11 +31,15 @@ function mcStats(h, c, s){
   try { if(c && s && mfxOn() && mcAnyCls()){ const h = heroOfCard(c); if(h && h.hero && metaNodes(h).length) mcStats(h, c, s); } } catch(e){ console.error(e); }
   return s; }; }
 
+/* Nightblade MCR: playCardInner loescht Invisible vor den Treffern, deshalb den Stand davor merken */
+{ const _pi = playCardInner; playCardInner = async function(h){ const nb = h && h.spec === 'assassin'; if(nb) h._mcInv = !!h.status.invis;
+    try { return await _pi.apply(this, arguments); } finally { if(nb) delete h._mcInv; } }; }
+
 /* ---------- Schaden pro Treffer: krHit ---------- */
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
   try { if(K && (K.atk || K.dmgc) && mcOn(h) && mcAnyCls()){ const sp = h.spec;
     if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
-    if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
+    if(sp === 'assassin' && metaHas(h, 'MCR') && (h.status.invis || h._mcInv) && !(K.mcInvT = K.mcInvT || new Set()).has(t)){ K.mcInvT.add(t); amount += 3; }   // Text ohne "per hit": einmal je Karte und Ziel
     if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
     if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
     if(sp === 'drunkmaster' && t && !t.hero){
@@ -137,12 +143,10 @@ const mcCelBon = (h, t) => { try { if(h && h.spec === 'celestial' && t && !t.her
   try { if(h && h.hero && h.spec === 'celestial' && v > 0 && mcHas(h, 'MCR') && r !== v){ const M = 1.6, bon = typeof CEL_BON !== 'undefined' ? CEL_BON : 0;
     return bon > 0 && v > bon ? Math.round((v - bon) * M) + Math.round(bon * M) : Math.round(v * M); } } catch(e){}
   return r; }; }
-/* Elemental MCR/SCR: Fire +1 Burn, Lightning +1 Schaden, Ice +1 Ice (am Kartenwert) */
+/* Elemental MCR: Lightning +1 Schaden (Burn und Ice stehen in mcStats, damit der Kartentext sie zeigt) */
 { const _p = m2Pre; m2Pre = function(h, c, s, d, target, recipient){ const MX = _p.apply(this, arguments);
   try { if(h && h.spec === 'elemental' && mfxOn() && d && d.el){
-    if(d.el === 'fire' && mcHas(h, 'MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; }
-    if(d.el === 'light' && mcHas(h, 'MCR') && MX && (s.dmg > 0 || s.dmgMax > 0 || MX.lnMax > 0)){ MX.lnMin += 1; MX.lnMax += 1; }
-    if(d.el === 'ice' && mcHas(h, 'SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; } } } catch(e){ console.error(e); }
+    if(d.el === 'light' && mcHas(h, 'MCR') && MX && (s.dmg > 0 || s.dmgMax > 0 || MX.lnMax > 0)){ MX.lnMin += 1; MX.lnMax += 1; } } } catch(e){ console.error(e); }
   return MX; }; }
 
 /* ---------- Thief: Gold nach Kampf, Block klauen ---------- */

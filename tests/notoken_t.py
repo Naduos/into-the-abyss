@@ -25,7 +25,7 @@ async def main():
         pg = await b.new_page(viewport={'width':1280,'height':720}); errs=[]
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.route('**/unpkg.com/**', lambda r: r.abort())
-        await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+        await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
         await pg.evaluate("OPT.speed=5; dispatch(%s)" % json.dumps({'t':'start','seed':21,'roles':{'ranger':'host'},'party':['ranger'],'specs':{'ranger':'stormweaver'},'mode':'solo'}))
         for k in range(200):
             if await pg.evaluate("S.phase==='hero' && !busy()"): break

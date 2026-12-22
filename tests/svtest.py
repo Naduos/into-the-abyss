@@ -8,7 +8,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':1280,'height':720})
     pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
     await pg.route('**/unpkg.com/**', lambda r: r.abort())
-    await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1500)
+    await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1500)
     await pg.evaluate("OPT.speed=3; dispatch({t:'start', seed:42, roles:{mage:'host',knight:'host',brawler:'host'}, party:['mage','knight','brawler'], specs:{mage:'elemental',knight:'templar',brawler:'knockout'}, mode:'solo'})")
     for i in range(STEPS):
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(40)

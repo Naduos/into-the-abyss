@@ -15,7 +15,7 @@ async def boot(p, party, seed=21, force=None, b=None):
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' and 'nm' in m.text else None)
     await pg.route('**/unpkg.com/**', lambda r: r.abort())
-    await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+    await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
     sp = full_specs(party)
     await pg.evaluate("""([seed, specs, force]) => { window.NM_TEST = true; if(force) window.__NM_FORCE = force; OPT.speed = 3;
       const party = Object.keys(specs); dispatch({t:'start', seed, roles:Object.fromEntries(party.map(id => [id, 'host'])), party, specs, mode:'solo', difficulty:'nightmare'}); }""", [seed, sp, force])

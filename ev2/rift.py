@@ -50,9 +50,9 @@ R("|| CARDS[c.key].punchCard || h.gold < removeCost(h)", "|| CARDS[c.key].punchC
 R("if(!c || CARDS[c.key].punchCard || c3DeckLen(h) <= MIN_DECK) return null;", "if(!c || CARDS[c.key].punchCard || CARDS[c.key].noRemove || c3DeckLen(h) <= MIN_DECK) return null;")
 R("pick(s.deck.filter(x => !CARDS[x.key].punchCard)); evRemoveCard(s, c.id);", "pick(s.deck.filter(x => !CARDS[x.key].punchCard && !CARDS[x.key].noRemove)); if(c) evRemoveCard(s, c.id);")
 R("ok = canRemove && !CARDS[c.key].punchCard; why = CARDS[c.key].punchCard ? 'Cannot be removed' : '';", "ok = canRemove && !CARDS[c.key].punchCard && !CARDS[c.key].noRemove; why = CARDS[c.key].noRemove ? 'Rune Forge can\\'t be removed.' : CARDS[c.key].punchCard ? 'Cannot be removed' : '';")
-R("const cost = anomTries(ev, h.id) * 10; if(h.gold < cost) return;\n    h.gold -= cost;", "const cost = anomTries(ev, h.id) * 10; if(h.gold < cost || CARDS[c.key].noRemove) return;\n    h.gold -= cost;")
-R("const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost;", "const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost && !CARDS[c.key].noRemove;")
-R("if(o.id === 'sacrifice'){ const c = pick(h.deck); evRemoveCard(h, c.id); }", "if(o.id === 'sacrifice'){ const c = pick(h.deck.filter(x => !CARDS[x.key].noRemove)); if(c) evRemoveCard(h, c.id); }")
+R("const cost = anomTries(ev, h.id) * 10; if(h.gold < cost) return;\n    h.gold -= cost;", "const cost = anomTries(ev, h.id) * 10; if(h.gold < cost || CARDS[c.key].noRemove || CARDS[c.key].punchCard) return;\n    h.gold -= cost;")
+R("const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost;", "const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost && !CARDS[c.key].noRemove && !CARDS[c.key].punchCard;")
+R("if(o.id === 'sacrifice'){ const c = pick(h.deck); evRemoveCard(h, c.id); }", "if(o.id === 'sacrifice'){ const c = pick(h.deck.filter(x => !CARDS[x.key].noRemove && !CARDS[x.key].punchCard)); if(c) evRemoveCard(h, c.id); }")
 # ---- Lagerfeuer: Unsocket nimmt beim Rift auch Runen heraus (zurueck in den Beutel) ----
 R("""      const c = h.deck.find(x => x.id === a.card); const g = c && c.gems.find(x => x.id === a.gem);
       if(!g) return;

@@ -7,7 +7,7 @@ async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page(viewport={'width':1280,'height':720}); errs=[]
     pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)[:200]))
-    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1500)
+    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1500)
     log = []; shot = 0
     async def step(name, js, wait=600):
       nonlocal shot

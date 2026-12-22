@@ -11,6 +11,6 @@ s = s[:_scr2.end(1)] + '\n/* === radiusally (13.12.) === */\n' + open('/home/cla
 # Ring Entrance (ko_entrance, noPool + noCopy): kommt nur ueber das Startdeck. Zufalls-Temp-Karte (axRandCard) und Replicator-Kopie sperren.
 R("""return d.char === clsOf(h.id) && (!d.spec || d.spec === h.spec) && !d.basic && !d.token && !d.custom""", """return d.char === clsOf(h.id) && (!d.spec || d.spec === h.spec) && !d.basic && !d.token && !d.custom && !d.noPool""")
 R("""const repOkC = c => [""", """const repOkC = c => !(cardD(c) || {}).noCopy && [""")
-R("""hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:() => true,""", """hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:c => !(cardD(c) || {}).noCopy, off:'Cannot be copied',""")
+R("""hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:() => true,""", """hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:c => !(cardD(c) || {}).noCopy && repOkAny(c), off:'Cannot be copied',""")
 R("""if(careful && (h.gold < 60 || !repOkC(c))) return;""", """if(q.kind !== 'citRepR' && (cardD(c) || {}).noCopy) return;
 if(careful && (h.gold < 60 || !repOkC(c))) return;""")

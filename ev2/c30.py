@@ -487,6 +487,13 @@ R("""  if(u.hero && u.spec === 'knockout'){ amount = Math.floor(amount * KO_BLOC
   """  if(u.hero && u.spec === 'knockout' && S.actor && S.actor.hero && S.actor !== u){ amount = Math.floor(amount * KO_BLOCK); if(amount <= 0) return; }   // Knockout Champion: Block von anderen Helden −50 %""")
 R("""    if(S.round === 1){ const pc = h.draw.findIndex(c => CARDS[c.key].punchCard); if(pc >= 0) h.draw.push(h.draw.splice(pc, 1)[0]); }   // Knockout Punch startet auf der Hand""",
   """    if(S.round === 1) h.draw = h.draw.filter(c => !CARDS[c.key].punchCard);   // Counter Punch wird nie gezogen (liegt nur im Deck)""")
+# 22.12.: stirbt ein Held am Rundenanfang (Counter Punch gegen Thorned u. a.), Niederlage bzw. Zugende wie sonst
+R('''  if(heroList().every(x => x.turnDone)){ await sleep(600); return checkTeamDone(); }   // niemand''',
+  '''  checkHeroDeaths(); for(const h of heroList()) if(h.dead) h.turnDone = true;
+  if(allHeroesDead()){ await sleep(400); return defeat(); }
+  if(heroList().every(x => x.turnDone)){ await sleep(600); return checkTeamDone(); }   // niemand''')
+R('''localStorage.getItem(SEEN_KEY)) || []; }''', '''localStorage.getItem(SEEN_KEY)); return Array.isArray(o) ? o : []; }''')
+R('''const storedSeen = () => { try { return JSON''', '''const storedSeen = () => { try { const o = JSON''')
 R("""    h.guardLock = false;                                               // Unbreakable Will+: endet mit dem nächsten eigenen Zug""",
   """    h.guardLock = !!(h.koLockR != null && S.round <= h.koLockR);       // Unbreakable Will+: endet mit dem nächsten eigenen Zug; Standing Strong: 2 Züge""")
 R("""    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""",

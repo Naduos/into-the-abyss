@@ -158,7 +158,7 @@ Szene: Glockenturm über einem Friedhof, die Glocke schwingt von selbst. Bei Gle
 
 | Option | Wirkung |
 |---|---|
-| Silence the Bell | Elite-Kampf gegen den **Bell Warden** (siehe unten, ohne Banner). Sieg: jeder Held 60/75/90/105 Gold und 1 von 3 Rare-Karten. |
+| Silence the Bell | Elite-Kampf gegen den **Bell Warden** (siehe unten, ohne Banner). Sieg: jeder Held 60/75/90/105 Gold und 1 von 3 Karten, Rare oder besser. |
 | Ring it Louder | Jeder Held nimmt Schaden in Höhe von 10 % seiner max HP und wählt 1 von 3 Epic-Karten. Der nächste Kampf hat 1 zusätzlichen Gegner. Animation: Hand am Seil ruckt zweimal, Glocke schwingt, Schallwellen, Grabsteine beben. |
 | Pray for the Dead | Alle Helden heilen 40 % ihrer max HP (vorher 20 %), jeder bekommt 1 Hex ins Deck. Gebets-Animation mit Lichtstrahl und aufsteigenden Funken. |
 | Slip past | nichts |

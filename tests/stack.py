@@ -6,7 +6,7 @@ COMBOS=[['N'],['N','N'],['N','N','N'],['U'],['U','U'],['N','U'],['F'],['F','N'],
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200])); await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+    pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200])); await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
     groups=await pg.evaluate("""(()=>{ const G={}; for(const k in CARDS){ const d=CARDS[k]; if(!d.buff || (d.token&&d.basic)) continue;
        let cls=d.char, sp=d.spec; if(sp && !cls){ for(const c in SPECS){ const L=Array.isArray(SPECS[c])?SPECS[c].map(x=>x.id||x):Object.keys(SPECS[c]); if(L.includes(sp)) cls=c; } }
        if(!cls){ cls='knight'; } if(!sp){ const L=Array.isArray(SPECS[cls])?SPECS[cls].map(x=>x.id||x):Object.keys(SPECS[cls]); sp=L[0]; }

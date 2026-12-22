@@ -6,7 +6,7 @@
 const TUT_ENABLED = true;   /* Schalter: vom Nutzer am 20.12. fuer 0.9.13 freigegeben */
 const avail = () => TUT_ENABLED || window.TUT_FORCE === true;
 const TIPS_KEY = 'dc-tips';
-const LS = window.localStorage;
+const LS = (() => { try { return window.localStorage; } catch(e){ return null; } })() || {length:0, key:() => null, getItem:() => null, setItem(){}, removeItem(){}};   // gesperrter Speicher darf das Spiel nicht anhalten
 const _lsSet = Storage.prototype.setItem, _lsRem = Storage.prototype.removeItem;
 const G = window.TUTG = {on:false, step:-1, pressed:false, won:false, ended:false, hov:{}, lastAct:0, calmAt:0, started:0};
 

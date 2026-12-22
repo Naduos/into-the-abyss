@@ -76,7 +76,7 @@ c3Add({
   c3_gauntlet:{name:'Throw the Gauntlet', rarity:'common', cost:1, type:'skill', ax:{c3:'gduel', c3n:2, c3blk:5, needT:1}, up:{ax:{c3n:1, c3blk:3}}, upText:'Duel 3, 8 Block', c3kw:C3_DUELKW,
     c3txt:(s, x, b) => [`<b>Duel</b> ${C3V(x, b, 'c3n')} an enemy. Gain ${C3V(x, b, 'c3blk')} Block.`]},
   c3_lunge:{name:'Lunge', rarity:'common', cost:1, type:'attack', dmg:7, ax:{c3:'glunge'}, up:{dmg:3}, upText:'10 damage', c3kw:C3_DUELKW,
-    c3txt:() => [C3K(null, 'If the target is your <b>Duel</b> opponent: draw 1 card.')]},
+    c3txt:() => [C3K(!!(CND_CTX && CND_CTX.live && c3DuelOf(CND_CTX.h) && cndTargets().includes(c3DuelOf(CND_CTX.h))), 'If the target is your <b>Duel</b> opponent: draw 1 card.')]},
   c3_feint:{name:'Feint', rarity:'uncommon', cost:1, type:'block', selfOnly:true, block:8, ax:{c3:'gfeint'}, up:{block:4}, upText:'12 Block', c3kw:C3_DUELKW,
     c3txt:() => [C3K(null, 'If your <b>Duel</b> opponent attacks you before your next turn: your next Attack against it gains Crit.')]},
   c3_press:{name:'Press the Advantage', rarity:'uncommon', cost:2, type:'attack', dmg:6, hits:2, ax:{c3press:1}, up:{dmg:2}, upText:'8 damage twice', c3kw:C3_DUELKW,
@@ -102,7 +102,9 @@ C3H.gfeint = {post:async (h) => { h.c3feintR = S.round; }};
 C3H.gthumbs = {need:(h) => c3DuelOf(h) ? '' : 'No Duel opponent',
   post:async (h, c, s, d, K) => { const e = c3DuelOf(h); if(!e) return;
     if(e.hp / e.maxHp * 100 < s.ax.c3n){ if(!PREVIEW) try { c3ThumbsFx(e); } catch(x){} if(!PREVIEW) await sleep(380);
-      if(e.boss) c3OwnerHit(h, e, s.ax.c3m); else { e.block = 0; c3OwnerHit(h, e, e.hp); } c3Gold(h, s.ax.c3g || 15); } }};
+      if(e.boss) c3OwnerHit(h, e, s.ax.c3m); else { e.block = 0; c3OwnerHit(h, e, e.hp); }
+      if(e.hp <= 0 && !((K.killedSet = K.killedSet || new Set()).has(e))){ K.killedSet.add(e); K.killed = true; glOnKill(h); }   // zaehlt als Kill des Helden (King of the Arena, Colosseum Champion)
+      c3Gold(h, s.ax.c3g || 15); } }};
 
 /* ---------- Status, Glossar, Symbole ---------- */
 const C3_DUEL_SW = (sz) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}"><g stroke="#1a1208" stroke-width="1.6" stroke-linejoin="round">

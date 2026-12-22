@@ -36,7 +36,7 @@ EVENTS.forge.desc = 'The blacksmith is away. His hammer and anvil are free to us
 /* ---------- Gildenhaus: Spender wählen (Heldenleiste = Kassenbuch), Spenden als bebilderte Karten ---------- */
 ev2GuildHTML = function(ev){
   const tiers = guildTiers(), names = ['Hearth', 'Armory', 'Vault', 'Throne'];
-  const fx = ['All heroes heal 30%.', 'Every hero chooses 1 of 3 Rare cards.', 'Every hero gets an Epic gem.', 'Every hero gets a Legendary gem and removes a card for free.'];
+  const fx = ['All heroes heal 30%.', 'Every hero chooses 1 of 3 cards, Rare or better.', 'Every hero gets an Epic gem.', 'Every hero gets a Legendary gem and removes a card for free.'];
   const bars = tiers.map((x, i) => { const prev = i ? tiers[i - 1] : 0, p = Math.max(0, Math.min(1, (ev.pot - prev) / (x - prev)));
     return `<div class="gt ${ev.pot >= x ? 'on' : ''}"><div class="gt-h"><b>${i + 1} – ${names[i]}</b><span>${x} gold</span></div><div class="gt-bar"><i style="width:${(p * 100).toFixed(0)}%"></i></div><small>${fx[i]}</small></div>`; }).join('');
   const my = evMyHeroes().filter(h => !h.dead);

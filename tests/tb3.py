@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 async def main(TESTS):
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200])); pg.on('console', lambda m: print('CONSOLE',m.text[:300]) if m.text.startswith('CR') else None); await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
+    pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200])); pg.on('console', lambda m: print('CONSOLE',m.text[:300]) if m.text.startswith('CR') else None); await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1200)
     cur=None
     for T in TESTS:
       key,gem,tier,prep,after=T[:5]

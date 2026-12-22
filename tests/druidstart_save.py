@@ -6,7 +6,7 @@ async def main():
         b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width':1280,'height':720}); pg = await ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.route('**/unpkg.com/**', lambda r: r.abort())
-        await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_function('typeof HSEL!=="undefined"', timeout=30000); await pg.wait_for_timeout(1000)
+        await pg.goto('file://' + __import__('os').environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_function('typeof HSEL!=="undefined"', timeout=30000); await pg.wait_for_timeout(1000)
         await pg.evaluate("OPT.speed=3; dispatch({t:'start', seed:42, roles:{mage:'host'}, party:['mage'], specs:{mage:'druid'}, spirits:{mage:['deer','raven']}, mode:'solo'})")
         await pg.wait_for_timeout(1500)
         for i in range(12):

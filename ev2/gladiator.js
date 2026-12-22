@@ -113,7 +113,7 @@ function glOnHit(h, e, b0){
     const v = Math.round(h.block * h.status.counterhit / 100);
     if(!PREVIEW) try { glCounterhitFx(h, e); } catch(er){}
     const a0 = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'counterhit'), () => dealDamage(e, v)); S.actor = a0;
-    if(e.hp <= 0) killEnemy(e);
+    if(e.hp <= 0){ killEnemy(e); glOnKill(h); }
   }
 }
 function glTurnStart(h){
@@ -144,7 +144,7 @@ function glDescPost(c, s, d, L){
   if(x.arenaGuard) L.push(`If an enemy attacks you before your next turn: gain ${v('arenaGuard')} more Block.`);
   if(x.arenaDom) L.push(`The first time an enemy attacks you each turn: gain ${v('arenaDom')} Energy.`);
   if(x.blkReq) L.push(cnd(blk >= x.blkReq, `If you have at least <b${x.blkReq < b('blkReq') ? ' class="up"' : ''}>${x.blkReq}</b> Block: gain ${v('blkE')} Energy${x.blkDraw ? ' and draw 1 card' : ''}.`));
-  if(x.blk20Draw) L.push(cnd(false, `If you then have at least 20 Block: draw ${x.blk20Draw} cards.`));
+  if(x.blk20Draw) L.push(cnd(!!H && blk + (s.block || 0) >= 20, `If you then have at least 20 Block: draw ${x.blk20Draw} cards.`));
   if(x.nextKillGold) L.push(cnd(false, `If ${x.nextUses > 1 ? 'one of them' : 'it'} kills an enemy: gain ${v('nextKillGold')} Gold.`));
   if(x.nextKillDraw) L.push(cnd(false, `If ${x.nextUses > 1 ? 'one of them' : 'it'} kills an enemy: draw ${v('nextKillDraw')} card${x.nextKillDraw > 1 ? 's' : ''}.`));
   if(x.nextHitDraw) L.push('If the first one hits: draw 1 card.');
