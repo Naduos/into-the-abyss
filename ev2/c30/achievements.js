@@ -328,6 +328,9 @@ function achRenderDetail(w){
       <div class="ach-state">${got ? 'Unlocked ' + when : (sec ? 'Not unlocked yet' : 'Not unlocked yet')}</div>
       ${!sec && d.reward ? `<div class="ach-rw big">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>${list}</div>`;
 }
+/* 22.12.: Reiter Classes nach Subklasse gruppiert, Subklassen alphabetisch (IDs sp_<spec>_n und nmc_<spec>) */
+const ACH_CLS_SHORT = {diss:'dissrapper', dream:'dreamweaver', drunk:'drunkmaster', ko:'knockout', plague:'deathbringer', pop:'popidol', storm:'stormweaver', street:'nightfighter', tide:'tidecaller'};   // Kurznamen in alten IDs (IDs bleiben wegen der Spielstaende)
+const achClsOf = d => { const k = d.cat === 'subclasses' ? (/^(?:sp|nmc)_([a-z0-9]+)/i.exec(d.id) || [])[1] || '' : ''; return ACH_CLS_SHORT[k] || k; };
 function achRender(){
   const w = document.getElementById('achWin'); if(!w) return;
   const T = achTotals(ACHW.cat && ACHW.cat !== 'all' ? ACHW.cat : null), pct = T.all ? Math.round(T.got / T.all * 100) : 0;
@@ -341,10 +344,13 @@ function achRender(){
   const L = ACH_DEFS.filter(d => ACHW.cat === 'all' || d.cat === ACHW.cat), body = w.querySelector('.ach-body');
   if(!L.length){ body.innerHTML = `<div class="ach-empty">${ACH_MEDAL(56)}<b>No achievements yet.</b></div>`; return; }
   const ord = d => achGot(d.id) ? 0 : (d.hidden ? 2 : 1);
-  body.innerHTML = '<div class="ach-grid">' + L.slice().sort((a, b) => ord(a) - ord(b)).map(d => {
+  const byCls = ACHW.cat === 'subclasses', cn = d => achSpecName(achClsOf(d));
+  const LS = L.slice().sort(byCls ? (a, b) => cn(a).localeCompare(cn(b), 'en') : (a, b) => ord(a) - ord(b));
+  body.innerHTML = `<div class="ach-grid${byCls ? ' cls' : ''}">` + LS.map((d, i) => {
+    let hd = ''; if(byCls && (!i || achClsOf(LS[i - 1]) !== achClsOf(d))){ const G = LS.filter(x => achClsOf(x) === achClsOf(d)); hd = `<div class="ach-ch"><b>${achEsc(cn(d))}</b><span>${G.filter(x => achGot(x.id)).length}/${G.length}</span></div>`; }
     const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon() : achIconOf(d);
     const when = got ? achDate(achLoad().got[d.id]) : '';
-    return `<div class="ach-tile${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</span>
+    return hd + `<div class="ach-tile${byCls && d.id.startsWith('nmc_') ? ' wide' : ''}${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</span>
       ${!sec && !got ? achProgHtml(d) : ''}
       ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${!sec && d.reward ? `<div class="ach-rw">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>`; }).join('') + '</div>';
 }
