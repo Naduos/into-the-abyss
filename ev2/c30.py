@@ -221,7 +221,8 @@ for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js'): _js += '\n' + open(_D
 s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{[^\n]*', 'const BIOME_BG = {}, BIOME_FLOOR = {};', s, count=1)   # alte Hintergruende raus
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
 _js += '\n' + open(_D + 'cardart_rev2.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 2 (486)
-_js += "\n" + open(_D + "eart/rework_1222.js").read()   # 22.12.: Gegnerfiguren neu gezeichnet (vom Nutzer freigegeben); muss die letzte Zeile sein (nach bossart5.js)
+_js += "\n" + open(_D + "eart/rework_1222.js").read()   # 22.12.: Gegnerfiguren neu gezeichnet (vom Nutzer freigegeben); muss vor den Boss-Dateien stehen (nach bossart5.js)
+_js += "\n" + open(_D + "eart/boss_rev_mk.js").read()   # 22.12.: Bosse Malgrath, Khepri neu
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]

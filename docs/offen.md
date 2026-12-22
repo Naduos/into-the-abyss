@@ -36,3 +36,8 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - Fertig: Ebene 1 in `ev2/c30/tutorial.js` (letztes Modul in c30.py), `TUT_ENABLED = false`, Test mit `window.TUT_FORCE = true`, Testskript /tmp/night/8/t4.py (ggf. nach tests/ kopieren).
 - Fehlt: Ebene 2 (Tipps, Option Tips/Reset tips), Ebene 3 (Subklassen-Intros, Dreamweaver-Text mit 19.12.-Korrektur), Tempo 1.5x/2x und 1920x1080 testen, Freigabe + Plan-Fragen 1-5.
 - Weiter: Plan docs/projekt/tutorial-plan.md; Bericht /tmp/night/8_bericht.md.
+
+## Neue Heldenmodelle (Nutzer 22.12., nach dem Bilder-Rundumschlag)
+- Zu jedem Charaktermodell (alle Subklassen, dazu jede Formwechsel-Gestalt, z. B. Acolyte und Celestial Mage) ein sehr hochwertiges, zum Spiel passendes neues Modell entwerfen; Grundidee des Designs bleibt gleich.
+- Je Modell 2-3 passende Ruhe-Animationen (gute alte duerfen uebernommen werden) und eine Todesanimation. Bewegungen anatomisch korrekt (kein loser Arm).
+- So oft neu machen, bis alle mindestens 4,7/5 haben. Erst zeigen, **nichts ersetzen bis zum Ok des Nutzers**.
