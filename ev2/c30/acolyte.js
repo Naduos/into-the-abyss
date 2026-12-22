@@ -159,16 +159,114 @@ function acWhStats(c, kind){
   try { return stats({id:-1, key, upgraded:!!c.upgraded, foil:isFoil(c), gems:(c.gems || []).filter(g => g && !g.rune && AC_WH_GEMS.has(g.type)).map(g => ({...g}))}); }
   finally { delete CARDS[key]; }
 }
+/* 22.12. Whisper-Animation (grafiker): die Karte steigt als Geisterkarte aus der Hand (bzw. klein über dem Helden, wenn sie einem Mitspieler gehört)
+   und pulsiert violett-grün, Schriftzeichen ziehen in einem Bogen zum Ziel (Gegner, Held(en) oder in die Karte selbst), am Ziel ein kleiner Einschlag.
+   Reines DOM (WeakMap statt Kartenfeld, kein Spielzustand), Zeiten über OPT.speed wie sleep(); aus bei PREVIEW/FASTFWD. */
+const AC_WHG = ['M2 8Q8 2 14 8Q8 14 2 8Z', 'M4 14C4 8 12 10 11 5C10 2 6 3 7 6', 'M8 2V14M4 4Q8 9 12 4', 'M3 13L13 3M6 3Q3 6 6 9', 'M8 14V8M8 8Q3 6 4 2M8 8Q13 6 12 2'];
+const acWhGlyph = (i, col) => `<svg viewBox="0 0 16 16" width="22" height="22"><path d="${AC_WHG[i % AC_WHG.length]}" fill="none" stroke="#170a26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="${AC_WHG[i % AC_WHG.length]}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>${i % AC_WHG.length === 0 ? `<circle cx="8" cy="8" r="1.6" fill="#170a26"/>` : ''}</svg>`;
+const AC_WHGHOST = new WeakMap();
+const acWhK = () => 1 / Math.max(.25, (typeof OPT !== 'undefined' && +OPT.speed) || 1);
+function acWhLayer(){ let L = document.getElementById('whfxL');
+  if(!L){ L = document.createElement('div'); L.id = 'whfxL'; L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden'; document.body.appendChild(L); }
+  return L; }
+{ const st = document.createElement('style');
+  st.textContent = `#whfxL .whghost{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;transform-origin:50% 50%}
+#whfxL .whghost .card{pointer-events:none;margin:0;position:relative}
+#whfxL .whaura{position:absolute;inset:-9px;border-radius:15px;pointer-events:none;opacity:0;border:2px solid #9be8c2;background:radial-gradient(closest-side,#8a5cff00 62%,#8a5cff40 86%,#5aff9a30);box-shadow:0 0 14px #5aff9a99,0 0 26px #8a5cff77,inset 0 0 18px #8a5cff66}
+#whfxL .whg{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;will-change:transform,opacity}
+#whfxL .whtrail{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(closest-side,#b98cffaa,#7a48e055 55%,#5aff9a00);will-change:transform,opacity}
+#whfxL .whg svg{display:block}
+#whfxL .whring{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2.5px solid #b48cff;box-shadow:0 0 10px #5aff9a,inset 0 0 10px #8a5cff88}
+#whfxL .whmist{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(closest-side,#c9a8ff88,#6a3cd044 55%,#5aff9a00)}`;
+  document.head.appendChild(st); }
+function acWhSrc(h, c){                                                   // Mittelpunkt der flüsternden Karte (Geisterkarte, Handkarte oder Held)
+  const g = AC_WHGHOST.get(c);
+  if(g && g.el && g.el.isConnected) return {x:g.x, y:g.y};
+  try { const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect(); if(r && r.width) return {x:r.left + r.width / 2, y:r.top + r.height / 2}; } catch(e){}
+  try { return AX.mid(h); } catch(e){ return {x:innerWidth / 2, y:innerHeight * .7}; }
+}
 function acWhFx(h, c){
   if(!acFx()) return;
-  try { const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i]; if(el){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100); } } catch(e){}
+  const K = acWhK();
   try { AUDIO.sfx('acwhisper'); } catch(e){}
-  try { const sp = h.el && h.el.querySelector('.sprite'), r = sp && sp.getBoundingClientRect();                    // flüsternder Schimmer auch am Helden (die Hand ist am Zugende eingeklappt)
-    if(r && r.width){ sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 12px #5aff9a) brightness(1.25)', offset:.35}, {filter:'none'}], {duration:800, easing:'ease-out'});
-      const L = document.createElement('div'); L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60'; document.body.appendChild(L);
-      for(let i = 0; i < 6; i++){ const w = document.createElement('i'); w.className = 'aco-spark'; w.style.left = (r.left + r.width * (.2 + Math.random() * .6)) + 'px'; w.style.top = (r.top + r.height * (.3 + Math.random() * .5)) + 'px'; L.appendChild(w);
-        w.animate([{opacity:0, transform:'translate(0,0) scale(.5)'}, {opacity:.9, offset:.25}, {opacity:0, transform:`translate(${(Math.random() - .5) * 30}px,-${35 + Math.random() * 35}px) scale(1.1)`}], {duration:900, delay:i * 60, easing:'ease-out', fill:'forwards'}); }
-      setTimeout(() => L.remove(), 1500); } } catch(e){}
+  const old = AC_WHGHOST.get(c);
+  if(old && old.el && old.el.isConnected){                                  // Many Mouths: dieselbe Karte flüstert erneut, Geisterkarte pulsiert nur nochmal
+    try { old.aura.animate([{opacity:.35}, {opacity:1, offset:.3}, {opacity:.55}], {duration:520 * K, easing:'ease-out', fill:'forwards'});
+      old.inner.animate([{transform:'scale(1)'}, {transform:'scale(1.05)', offset:.3}, {transform:'scale(1)'}], {duration:480 * K, easing:'ease-out'}); } catch(e){}
+    return; }
+  try {                                                                   // Handkarte sichtbar (z. B. Recitation): die echte Karte hebt sich
+    const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect();
+    if(el && r && r.width && r.bottom <= innerHeight + 4){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100 * K); return; }
+  } catch(e){}
+  try {                                                                   // Geisterkarte
+    const L = acWhLayer(), w = document.createElement('div'); w.className = 'whghost';
+    const inner = document.createElement('div'); inner.style.cssText = 'position:relative'; const ce = makeCard(c); ce.classList.remove('playable', 'selected');
+    const aura = document.createElement('div'); aura.className = 'whaura'; inner.appendChild(aura); inner.appendChild(ce); w.appendChild(inner); L.appendChild(w);
+    const cw = ce.offsetWidth || 120, chh = ce.offsetHeight || 170;
+    let sc, x, y;
+    if(mine(h.id)){                                                      // eigene Karte: steigt dort auf, wo die Hand war (links nach rechts wie in der Hand)
+      const list = acWhList(h), n = Math.max(1, list.length), k = Math.max(0, list.indexOf(c));
+      sc = .66; const gap = Math.min(cw * sc * 1.12, (innerWidth * .5) / n);
+      x = innerWidth / 2 + (k - (n - 1) / 2) * gap; y = innerHeight - 14 - chh * sc / 2;
+    } else { const m = AX.mid(h); sc = .4; x = m.x; y = Math.max(chh * sc / 2 + 40, m.r.top - chh * sc / 2 - 8); }
+    const tx = x - cw / 2, ty = y - chh / 2, rot = (Math.random() - .5) * 4;
+    w.style.width = cw + 'px';
+    w.animate([{transform:`translate(${tx}px,${ty + 46}px) scale(${sc * .9}) rotate(${rot}deg)`, opacity:0},
+               {transform:`translate(${tx}px,${ty - 4}px) scale(${sc}) rotate(${rot * .4}deg)`, opacity:1, offset:.7},
+               {transform:`translate(${tx}px,${ty}px) scale(${sc}) rotate(0deg)`, opacity:1}], {duration:300 * K, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
+    aura.animate([{opacity:0}, {opacity:1, offset:.45}, {opacity:.55}], {duration:520 * K, delay:120 * K, easing:'ease-out', fill:'forwards'});
+    inner.animate([{transform:'translateY(0)'}, {transform:'translateY(-3px)'}, {transform:'translateY(0)'}], {duration:900 * K, delay:300 * K, iterations:4, easing:'ease-in-out'});
+    const g = {el:w, inner, aura, x, y, tx, ty, sc}; AC_WHGHOST.set(c, g);
+    setTimeout(() => { if(w.isConnected) acWhEnd(c); }, 6000);
+  } catch(e){ console.error(e); }
+  try { const sp = h.el && h.el.querySelector('.sprite'); if(sp) sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 9px #8a5cff) brightness(1.12)', offset:.35}, {filter:'none'}], {duration:700 * K, easing:'ease-out'}); } catch(e){}
+}
+function acWhEnd(c){                                                      // Geisterkarte sinkt zurück und verblasst (nicht blockierend)
+  const g = AC_WHGHOST.get(c); AC_WHGHOST.delete(c); if(!g || !g.el || !g.el.isConnected) return;
+  const K = acWhK();
+  try { const a = g.el.animate([{transform:`translate(${g.tx}px,${g.ty}px) scale(${g.sc})`, opacity:1}, {transform:`translate(${g.tx}px,${g.ty + 30}px) scale(${g.sc * .92})`, opacity:0}], {duration:260 * K, easing:'ease-in', fill:'forwards'});
+    a.onfinish = () => g.el.remove(); setTimeout(() => g.el.remove(), 600 * K + 200); } catch(e){ g.el.remove(); }
+}
+function acWhImpact(p, col, big){                                         // kleiner Einschlag am Ziel
+  const K = acWhK(), L = acWhLayer();
+  const m = document.createElement('i'); m.className = 'whmist'; m.style.transform = `translate(${p.x}px,${p.y}px)`; L.appendChild(m);
+  m.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.3)`, opacity:0}, {transform:`translate(${p.x}px,${p.y}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${p.x}px,${p.y}px) scale(1.35)`, opacity:0}], {duration:520 * K, easing:'ease-out', fill:'forwards'}).onfinish = () => m.remove();
+  const r = document.createElement('i'); r.className = 'whring'; if(col) r.style.borderColor = col; L.appendChild(r);
+  r.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.25)`, opacity:1}, {transform:`translate(${p.x}px,${p.y}px) scale(${big ? 1.5 : 1.2})`, opacity:0}], {duration:440 * K, easing:'ease-out', fill:'forwards'}).onfinish = () => r.remove();
+  for(let i = 0; i < 5; i++){ const a = (i / 5) * Math.PI * 2 + Math.random() * .6, d = 26 + Math.random() * 14, s = document.createElement('i'); s.className = 'whg';
+    s.innerHTML = acWhGlyph(i + 2, i % 2 ? '#7dffb4' : '#c4a2ff'); L.appendChild(s);
+    s.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.5) rotate(0deg)`, opacity:0}, {transform:`translate(${p.x + Math.cos(a) * d * .45}px,${p.y + Math.sin(a) * d * .45}px) scale(.85)`, opacity:1, offset:.3},
+      {transform:`translate(${p.x + Math.cos(a) * d}px,${p.y + Math.sin(a) * d - 8}px) scale(.6) rotate(${(Math.random() - .5) * 80}deg)`, opacity:0}], {duration:520 * K, easing:'ease-out', fill:'forwards'}).onfinish = () => s.remove(); }
+  setTimeout(() => { for(const x of L.querySelectorAll('.whring,.whmist')) if(!x.getAnimations().length) x.remove(); }, 1200 * K);
+}
+async function acWhBolt(h, c, targets, mode){                             // Schriftzeichen ziehen von der Karte zum Ziel; wartet bis zur Ankunft
+  if(!acFx()) return;
+  const K = acWhK(), L = acWhLayer(), src = acWhSrc(h, c), self = mode === 'self';
+  const T = self ? [null] : (targets || []).filter(Boolean).slice(0, 5); if(!T.length) return;
+  const per = self ? 7 : T.length > 2 ? 4 : 6, dur = 400, col = mode === 'block' ? ['#5dffa0', '#9dffd0'] : ['#b98cff', '#5dffa0'];
+  const dests = [];
+  T.forEach((t, ti) => {
+    let dst; try { dst = self ? src : AX.mid(t); } catch(e){ return; } dests.push(dst);
+    for(let i = 0; i < per; i++){
+      const s = document.createElement('i'); s.className = 'whg'; s.innerHTML = acWhGlyph(i + ti, col[i % 2]); L.appendChild(s);
+      const kf = [], N = 9;
+      if(self){ const a0 = (i / per) * Math.PI * 2, r0 = 70;
+        for(let k = 0; k <= N; k++){ const f = k / N, a = a0 + f * 2.4, r = r0 * (1 - f); kf.push({transform:`translate(${src.x + Math.cos(a) * r}px,${src.y + Math.sin(a) * r * .8}px) scale(${.6 + .5 * Math.sin(f * Math.PI)})`, opacity:f < .12 ? f / .12 : f > .85 ? (1 - f) / .15 : 1}); } }
+      else { const dx = dst.x - src.x, dy = dst.y - src.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, arc = Math.min(140, len * .32) * (ny < 0 ? 1 : -1) * (.75 + (i % 3) * .2), wob = 6 + (i % 2) * 5;
+        for(let k = 0; k <= N; k++){ const f = k / N, b = 4 * f * (1 - f), wv = Math.sin(f * Math.PI * 3 + i) * wob * b;
+          kf.push({transform:`translate(${src.x + dx * f + nx * (arc * b + wv)}px,${src.y + dy * f + ny * (arc * b + wv)}px) scale(${.55 + .45 * Math.sin(f * Math.PI)}) rotate(${f * 160 * (i % 2 ? 1 : -1)}deg)`, opacity:f < .1 ? f / .1 : f > .9 ? (1 - f) / .1 : 1}); } }
+      s.animate(kf, {duration:dur * K, delay:i * 32 * K, easing:'cubic-bezier(.35,.1,.55,1)', fill:'both'}).onfinish = () => s.remove();
+      if(i % 2 === 0){ const m = document.createElement('i'); m.className = 'whtrail'; if(mode === 'block') m.style.filter = 'hue-rotate(-120deg)'; L.appendChild(m);   // weiche Nebelspur hinter den Zeichen
+        m.animate(kf.map(k => ({transform:k.transform.replace(/rotate\([^)]*\)/, ''), opacity:k.opacity * .7})), {duration:dur * K, delay:(i * 32 + 40) * K, easing:'cubic-bezier(.35,.1,.55,1)', fill:'both'}).onfinish = () => m.remove();
+        setTimeout(() => m.remove(), (dur + i * 32 + 400) * K + 300); }
+      setTimeout(() => s.remove(), (dur + i * 32 + 300) * K + 300);
+    }
+  });
+  await sleep(dur * .92 + 40);
+  if(!acFx()) return;
+  try { AUDIO.sfx('acwhisper', {hit:1}); } catch(e){}
+  if(self){ const g = AC_WHGHOST.get(c); if(g && g.inner) g.inner.animate([{transform:'scale(1)'}, {transform:'scale(1.07)', offset:.3}, {transform:'scale(1)'}], {duration:380 * K, easing:'ease-out'}); acWhImpact(src, '#7dffb4', false); }
+  else dests.forEach((d, i) => acWhImpact(d, mode === 'block' ? '#7dffb4' : null, i === 0 && T.length === 1));
 }
 async function acPlayFree(h, c, opts){                                    // Karte kostenlos ausspielen (Zufallsziel bzw. Standardziel), ganz normaler Ablauf
   const i = h.hand.indexOf(c); if(i < 0 || h.dead) return false;
@@ -189,7 +287,7 @@ async function acWhAtk(h, c){                                            // Fhta
 }
 async function acWhEffect(h, c){                                          // der eigene Effekt einer Whisper-Karte (ein Mal)
   const d = CARDS[c.key], x = d.ax || {}, sx = c.upgraded && d.up && d.up.ax || {};
-  const prev = S.actor; S.actor = h;
+  const prev = S.actor; S.actor = h; let fx = 0;
   try {
     for(const kind of ['whDmg', 'whLow', 'whAll']){
       if(!x[kind]) continue;
@@ -198,6 +296,7 @@ async function acWhEffect(h, c){                                          // der
         const e = pick(alive());
         let amt = w.dmg + (h.status.strength || 0); if(w.bonusRange) amt += rand(0, w.bonusRange);
         const L = w.extra > 0 ? withNeighbors(e, w.extra) : [e];
+        await acWhBolt(h, c, L, 'dmg'); fx = 1;
         for(const t of L){ if(t.dead) continue; const dealt = dealDamage(t, amt);
           if(t.hp <= 0){ killEnemy(t); continue; }
           if(w.poison) applyStatus(t, 'poison', w.poison); if(w.burn) applyStatus(t, 'burn', w.burn); if(w.ice) applyStatus(t, 'ice', w.ice);
@@ -205,14 +304,15 @@ async function acWhEffect(h, c){                                          // der
           if(w.leech && dealt > 0) heal(h, Math.min(w.leech, w.leechCap || 10)); }
       }
       if(w.block > 0){
-        if(kind === 'whLow'){ const t = living().slice().sort((a, b) => a.block - b.block)[0]; if(t) gainBlock(t, w.block, true); }
+        if(kind === 'whLow'){ const t = living().slice().sort((a, b) => a.block - b.block)[0]; if(t){ await acWhBolt(h, c, [t], 'block'); fx = 1; gainBlock(t, w.block, true); } }
         else gainBlock(h, w.block, true);
       }
-      if(w.blockAll > 0) for(const u of living()) gainBlock(u, w.blockAll, true);
+      if(w.blockAll > 0){ await acWhBolt(h, c, living(), 'block'); fx = 1; for(const u of living()) gainBlock(u, w.blockAll, true); }
       if(w.sanity > 0){ h.sanity = Math.min(SANITY_MAX, sanityOf(h) + w.sanity); if(acFx()) floatText(h, `+${w.sanity} Sanity`, 'heal-f'); }
       if(w.corrupt) addCorruption(h, w.corrupt);
     }
     if(x.whAtk && alive().length && !h.dead) await acWhAtk(h, c);
+    if((x.whGrow || x.whCD) && !fx && !h.dead) await acWhBolt(h, c, null, 'self');
     if(x.whGrow){ const up = acWhGrowVal(c); c.whGrow = Math.min(x.whCap || 1e9, (c.whGrow || 0) + up); }
     if(x.whCD) c.whCD = (c.whCD || 0) + 1;
   } finally { S.actor = prev; }
@@ -236,6 +336,7 @@ async function acWhisper(h, c){                                           // Whi
     if(!alive().length || h.dead) break;
     if(acFx()) await sleep(200);
   }
+  acWhEnd(c);
 }
 async function acWhisperAll(h){                                           // alle Whisper-Karten der Hand, links nach rechts
   const list = acWhList(h);
@@ -307,14 +408,27 @@ C3H.acLitany = {need:h => acLitElig(h, null).length ? '' : 'No card to whisper t
       return; }
     return _pd.apply(this, arguments); }; }
 
-/* ---------- Klang: leises Flüstern (Rauschen mit wandernden Formanten, dezent) ---------- */
+/* ---------- Klang: leises Flüstern (Rauschen mit wandernden Formanten, dezent; 22.12. tiefer und weicher, keine hohen Zischlaute)
+   o.hit: weicher Hauch beim Eintreffen am Ziel (tiefes Rauschen + leiser Unterton) ---------- */
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
     if(n !== 'acwhisper') return _sfx.apply(this, arguments);
     try { if(FASTFWD) return; const A = AUDIO.state, c = A && A.ctx, g = A && A.g; if(!c || !g || !g.sfx) return;
-      const t = c.currentTime + .01, len = Math.floor(c.sampleRate * .7), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      [[2600, 5200], [1700, 3300]].forEach(([f0, f1], i) => { const ns = c.createBufferSource(); ns.buffer = buf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + .45);
-        const e = c.createGain(); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05 - i * .02, t + .14); e.gain.exponentialRampToValueAtTime(.0001, t + .6);
-        ns.connect(bp); bp.connect(e); e.connect(g.sfx); if(g.sfxRev) e.connect(g.sfxRev); ns.start(t); ns.stop(t + .65); });
+      const t = c.currentTime + .01, hit = !!(o && o.hit), D = hit ? .5 : .75, len = Math.floor(c.sampleRate * D), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const out = c.createBiquadFilter(); out.type = 'lowpass'; out.frequency.value = hit ? 1400 : 3200; out.Q.value = .5; out.connect(g.sfx); if(g.sfxRev) out.connect(g.sfxRev);
+      if(!hit){
+        [[1500, 2300, .05], [820, 1250, .04]].forEach(([f0, f1, v]) => { const ns = c.createBufferSource(); ns.buffer = buf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 4; bp.frequency.setValueAtTime(f0, t); bp.frequency.linearRampToValueAtTime(f1, t + .3); bp.frequency.linearRampToValueAtTime(f0 * 1.1, t + .65);
+          const e = c.createGain(); e.gain.setValueAtTime(0, t);                       // drei weiche Silben
+          [[.0, .12, .2], [.22, .32, .4], [.42, .52, .7]].forEach(([a0, a1, a2], k) => { const pk = v * [1, .8, .6][k]; e.gain.linearRampToValueAtTime(pk * .15, t + a0 + .01); e.gain.linearRampToValueAtTime(pk, t + a1); e.gain.linearRampToValueAtTime(pk * .12, t + a2); });
+          e.gain.linearRampToValueAtTime(0, t + .72);
+          ns.connect(bp); bp.connect(e); e.connect(out); ns.start(t); ns.stop(t + .74); });
+      } else {
+        const ns = c.createBufferSource(); ns.buffer = buf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6; bp.frequency.setValueAtTime(700, t); bp.frequency.exponentialRampToValueAtTime(260, t + .4);
+        const e = c.createGain(); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05, t + .03); e.gain.exponentialRampToValueAtTime(.0001, t + .45);
+        ns.connect(bp); bp.connect(e); e.connect(out); ns.start(t); ns.stop(t + .48);
+        const os = c.createOscillator(); os.type = 'sine'; os.frequency.setValueAtTime(196, t); os.frequency.exponentialRampToValueAtTime(147, t + .35);
+        const oe = c.createGain(); oe.gain.setValueAtTime(0, t); oe.gain.linearRampToValueAtTime(.018, t + .02); oe.gain.exponentialRampToValueAtTime(.0001, t + .38);
+        os.connect(oe); oe.connect(out); os.start(t); os.stop(t + .4);
+      }
     } catch(e){} }; }
 
 /* 16.12.: Sanity-Kosten aller Acolyte-Karten -20 % (Rundung auf ganze Zahl, mind. 1): 5 -> 4, 7 -> 6, 10 -> 8. Upgrade-Delta und Stufen-Texte laufen mit (Thousand Eyes -2 bleibt: 6 -> 4; Black Tide Stufe 50 %: +4 statt +5). */
