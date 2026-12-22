@@ -5,7 +5,6 @@
    Der Conductor (Event-Elite der Steam Tram) steht in c30/citadel_conductor.js. */
 const CITEV = (() => {
 const O = '#1a0e04', fx = () => { try { return !PREVIEW && !FASTFWD && !gxOff(); } catch(x){ return false; } };
-const wait = ms => new Promise(r => setTimeout(r, ms));
 const spd = () => Math.max(1, +(OPT && OPT.speed) || 1);
 const mult = () => evL([1, 1.2, 1.4, 1.6]);
 
@@ -55,8 +54,8 @@ GXT.boom = {c:'#ff8a5a', fill:'linear-gradient(#ff6a5a,#b8252a)', snd:'rumble'};
 .fs-plq table{border-collapse:collapse;width:100%}.fs-plq td{padding:1.5px 6px;vertical-align:middle;white-space:nowrap}
 .fs-plq td.s{width:92px}.fs-plq td.s svg{vertical-align:middle;margin-right:-6px}.fs-plq td.p{text-align:right;font-weight:700}
 .fs-plq tr.boom td{color:#7a1408}.fs-plq i{position:absolute;width:7px;height:7px;border-radius:50%;background:#f4e0a0;border:1.5px solid #3a2410}
-.fs-bn{position:absolute;left:0;width:60%;top:34%;text-align:center;pointer-events:none;font:700 44px Georgia,serif;-webkit-text-stroke:2px #1c1014;text-shadow:0 3px 6px #000;z-index:3}
-.fs-bn small{display:block;font:600 18px Inter,sans-serif;-webkit-text-stroke:0;color:#f4e8d0;margin-top:6px}
+.fs-bn{position:absolute;left:85.2%;top:66%;pointer-events:none;text-align:center;white-space:nowrap;padding:8px 20px 9px;border-radius:14px;border:3px solid #140b1c;background:linear-gradient(#33263f,#1d1428);box-shadow:0 6px 14px rgba(0,0,0,.45);font:700 28px 'Abyss Serif',Georgia,serif;text-shadow:0 2px 0 #140b1c;z-index:3;opacity:0}
+.fs-bn small{display:block;font:600 15px Inter,sans-serif;color:#f4e8d0;margin-top:2px;max-width:200px;white-space:normal;text-wrap:balance}
 .cd-bridge-card{box-shadow:0 0 0 3px #ff4a3a,0 0 16px 3px rgba(255,74,58,.65)!important}
 .cd-bridge-card>.cd-bb{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;box-sizing:border-box;background:#2a1418 url("data:image/svg+xml;utf8,${encodeURIComponent(typeof CONDUCTOR_FX !== 'undefined' ? CONDUCTOR_FX.lowBridge().replace('width="18" height="18"', 'width="26" height="26"') : '')}") center/contain no-repeat;border:2px solid #ff4a3a;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .cd-bridge-card>.cd-bb>svg{width:18px;height:18px}`;
@@ -139,10 +138,10 @@ function fsSync(ev){
 async function fsAnim(ev, h, f, syms, kind, rustBefore){
   if(!fx() || !(ev2Sel.id === h.id) || !mine(h.id)) return;
   const bg = roomScreen.querySelector('.evx-bg[data-t="fortune"]'); const g = bg && bg.querySelector('.fs-mach'); if(!g) return;
-  const R = FS_RES()[kind], K = spd();
+  const R = FS_RES()[kind], K = spd() * 2.8, V = .5, tok = bg._tok = {};   // Walzen stehen nach 0,39 / 0,55 / 0,71 s, Ergebnis nach 0,76 s; V = Versatz der Zeiten nach dem letzten Halt
   bg._anim = true;
   const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), ease = x => x * x * (3 - 2 * x);
-  const STOP = [1.5, 2.0, 2.5], from = f.reels.slice();
+  const STOP = [1.1, 1.55, 2.0], from = f.reels.slice();
   const to = syms.map((k, i) => { const cur = from[i], tgt = FORTUNE.symAt(k); return cur + (3 + i) * 12 + ((tgt - cur % 12) + 12) % 12; });
   const reelPos = (i, u) => { const s = .4, e = STOP[i], a = seg(u, s, e); let p, blur;
     if(u < s){ p = from[i]; blur = 0; }
@@ -150,7 +149,7 @@ async function fsAnim(ev, h, f, syms, kind, rustBefore){
     else { const du = u - e; p = to[i] + .16 * Math.sin(du * 26) * Math.exp(-du * 11); blur = 0; }
     return [p, blur]; };
   const nrust = syms.filter(k => k === 'rust').length;
-  const T = kind === 'boom' ? 5.0 : R.win ? 4.6 : 3.6;
+  const T = (kind === 'boom' ? 3.4 : 2.95) - V, TE = (kind === 'boom' ? 4.6 : 4.4) - V;   // T: Gewinn springt heraus, TE: Automat klingt dahinter aus
   const ov = document.createElementNS('http://www.w3.org/2000/svg', 'g'); bg.querySelector('svg').appendChild(ov);
   const bn = document.createElement('div'); bn.className = 'fs-bn'; bg.appendChild(bn);
   const sfxAt = {}; const once = (k, u, a, fn) => { if(u >= a && !sfxAt[k]){ sfxAt[k] = 1; fn(); } };
@@ -159,20 +158,21 @@ async function fsAnim(ev, h, f, syms, kind, rustBefore){
     let d = ''; const nn = 8; for(let j = 0; j < nn; j++){ const a = j / nn * Math.PI * 2, w = Math.PI / nn, p = (rr, aa) => `${(Math.cos(aa) * rr).toFixed(1)} ${(Math.sin(aa) * rr).toFixed(1)}`; d += `${j ? 'L' : 'M'}${p(r, a - w * .55)}L${p(r + 2.4, a - w * .38)}L${p(r + 2.4, a + w * .38)}L${p(r, a + w * .55)}`; }
     s += `<g transform="translate(${x} ${y.toFixed(1)}) rotate(${(t * 200 + i * 40).toFixed(0)})" opacity="${(1 - cl((k - .75) / .25)).toFixed(2)}"><path d="${d}Z" fill="${col}" stroke="#1c1014" stroke-width="1.3"/><circle r="${(r * .4).toFixed(1)}" fill="#2a1a10" stroke="#1c1014"/></g>`; } return s; };
   const t0 = performance.now(); let u = 0, reelDone = [0, 0, 0];
+  const end = () => { ov.remove(); bn.remove(); if(bg._tok !== tok) return; bg._tok = null; bg._anim = false; g._sig = null; try { if(S.event === ev && bg.isConnected) fsSync(ev); } catch(x){} };
   await new Promise(res => { const step = () => {
-    u = (performance.now() - t0) / 1000 * K;
-    if(!g.isConnected || u >= T){ return res(); }
+    u = (performance.now() - t0) / 1000 * K; if(u >= T) res();
+    if(!g.isConnected || u >= TE || bg._tok !== tok){ end(); return res(); }
     const st = {t:u, rust:rustBefore, lamps:'on', reels:[0, 0, 0], blur:[0, 0, 0]};
     for(let i = 0; i < 3; i++){ const [p, b] = reelPos(i, u); st.reels[i] = p; st.blur[i] = b; if(u >= STOP[i] && !reelDone[i]){ reelDone[i] = 1; S1('click', {p:.6 + i * .15}); } }
     st.lever = u < 0 ? 0 : u < .3 ? ease(u / .3) : u < 1 ? Math.max(0, 1 - ease((u - .3) / .5)) + Math.sin((u - .3) * 22) * .08 * Math.exp(-(u - .3) * 5) : 0;
     st.steam = u > .25 && u < 1.6 ? seg(u, .25, 1.6) : 0;
-    if(u > .4 && u < 2.55) st.lamps = 'run';
+    if(u > .4 && u < 2.05) st.lamps = 'run';
     once('lev', u, .05, () => { S1('whoosh', {p:.5}); try { citSfx('steam'); } catch(x){} });
-    let over = '', banner = '';
+    let over = '', banner = ''; u += V;
     if(u > 2.55){
       if(kind === 'boom'){
-        if(u < 3.1){ st.spark = 1; }
-        if(u >= 3.1){ st.boom = Math.min(1, seg(u, 3.1, 4.9)); st.lamps = 'off'; once('boom', u, 3.1, () => { try { P3.p3Sfx('boom'); } catch(x){} }); }
+        if(u < 2.9){ st.spark = 1; }
+        if(u >= 2.9){ st.boom = Math.min(1, seg(u, 2.9, 4.7)); st.lamps = 'off'; once('boom', u, 2.9, () => { try { P3.p3Sfx('boom'); } catch(x){} }); }
         banner = R.name;
       } else if(kind === 'nothing'){ if(u < 3.3) st.lamps = 'off'; once('ploink', u, 2.6, () => { S1('hit', {p:.3}); }); if(u > 2.7) banner = R.name; if(nrust === 2 && u < 3.4){ st.spark = 1; once('warn', u, 2.6, () => { try { citSfx('rust'); } catch(x){} }); } }
       else {
@@ -183,15 +183,15 @@ async function fsAnim(ev, h, f, syms, kind, rustBefore){
         banner = R.name;
       }
     }
-    st.t = u; g._sig = null; g.innerHTML = FORTUNE.machine(st); ov.innerHTML = over;
-    if(banner){ bn.innerHTML = `${banner}${R.sub ? `<small>${R.sub}</small>` : ''}`; bn.style.color = kind === 'boom' ? '#ff8a5a' : kind === 'nothing' ? '#b8a8a0' : '#ffe070'; bn.style.opacity = seg(u, 2.6, 2.9).toFixed(2); }
+    const bo = 1 - seg(u, TE + V - .4, TE + V); u -= V; st.t = u; g._sig = null; g.innerHTML = FORTUNE.machine(st); ov.innerHTML = over;
+    if(banner){ bn.innerHTML = `${banner}${R.sub ? `<small>${R.sub}</small>` : ''}`; bn.style.color = kind === 'boom' ? '#ff8a5a' : kind === 'nothing' ? '#b8a8a0' : '#ffe070'; const bq = seg(u + V, 2.6, 2.9); bn.style.opacity = Math.min(1, bq * 2, bo).toFixed(2); bn.style.transform = `translate(-50%,-50%) scale(${(bq < .6 ? .6 + .46 * bq / .6 : 1.06 - .06 * (bq - .6) / .4).toFixed(3)})`; }
     requestAnimationFrame(step); }; requestAnimationFrame(step); });
-  ov.remove(); bn.remove(); bg._anim = false; g._sig = null;
 }
 function fsApply(ev, h, f, kind){
   const R = FS_RES()[kind], tf = f.last;
   f.last = R.sub ? `${R.name} ${R.sub.replace(/^Take damage.*/, '')}`.trim() : R.name;
-  if(R.gold){ h.gold += R.gold; floatText(h, `+${R.gold} Gold`, 'gold-f'); try { histGold(h, R.gold); } catch(x){} updateCounters(); }
+  if((R.gold || R.gem) && fx() && mine(h.id)) try { const tr = roomScreen.querySelector('.evx-bg[data-t="fortune"]').getBoundingClientRect(); EVOFX.setSpot(tr.left + tr.width * .851, tr.top + tr.height * .795, .4); } catch(x){}   // der Gewinn springt aus dem Ausgabefach
+  if(R.gold){ const sn = GXS(); h.gold += R.gold; GXE(sn, {title:R.name, theme:'gold', col:'#f0c070'}); floatText(h, `+${R.gold} Gold`, 'gold-f'); try { histGold(h, R.gold); } catch(x){} updateCounters(); }
   if(R.gem){ const sn = GXS(); h.gems.push(evGem(R.gem)); GXE(sn, {title:R.name, theme:'gold', col:'#f0c070'}); }
   if(R.cards){ ev.pend[h.id] = (ev.pend[h.id] || []).concat([{kind:'cards', keys:evSpecCards(h, R.cards === 'epic' ? 'epic' : R.cards), foil:false}]); }
   if(kind === 'jackpot'){ ev.pend[h.id] = (ev.pend[h.id] || []).concat([{kind:'cards', keys:evSpecCards(h, 'legendary'), foil:false}]); }
@@ -248,7 +248,7 @@ EV3_ACT.pawn = async (ev, a, h) => {
   } else return;
   ev.pend[h.id] = []; pawnSync(h);
   try { if(fx() && mine(h.id)) AUDIO.sfx('socket'); } catch(x){}
-  GXE(sn, {title:'Pawned', theme:'gold', col:'#f0c070', notes:[`${h.name}: back after 4 fights`]});
+  GXE(sn, {title:'Pawned', theme:'gold', col:'#f0c070', lost:'give', notes:[`${h.name}: back after 4 fights`]});
   updateUnit(h); return ev2HeroCheck(ev);
 };
 /* Pfand: Status am Helden (pawnTicket, Zahl = verbleibende Kaempfe), Rueckgabe nach dem 4. Kampf */
@@ -287,8 +287,6 @@ EV2.replicator = {name:'The Replicator', biome:'citadel', ac:'#b890ff', mode:'he
     {id:'leave', icon:'rpLeave', name:'Leave', fx:'Switch the machine off and go.'}]};
 const repOkC = c => ['common', 'uncommon', 'rare'].includes(rarityOf(c)) && !(CARDS[c.key] || {}).token && (CARDS[c.key] || {}).type !== 'curse';
 EV3_PICK.replicator = (ev, h, o) => { const k = {careful:'citRepC', over:'citRepO', recycle:'citRepR'}[o.id]; if(k) ev.pend[h.id] = [{kind:k}]; };
-{ const _hp = ev2HeroPick;                                         // Leave: Maschine schaltet ab (nur Optik, vor dem Abschluss abgewartet)
-  ev2HeroPick = async function(ev, h, o){ if(ev && ev.type === 'replicator' && o && o.id === 'leave' && fx() && mine(h.id)){ try { await citRepAnim('leave', h, null); } catch(x){ console.error('rep anim', x); } } return _hp.apply(this, arguments); }; }
 EV3_ACT.replicator = async (ev, a, h) => {
   if(a.op === 'citBack'){ if(h && (ev.pend[h.id] || []).length) backPick(ev, h); return; }
   if(a.op !== 'repCard') return 'next';
@@ -297,7 +295,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
   const sn = GXS();
   if(q.kind === 'citRepR'){
     if(h.deck.length <= MIN_DECK) return;
-    if(fx() && mine(h.id)){ const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))}; ev.pend[h.id] = []; try { await citRepAnim('recycle', h, snap); } catch(x){ console.error('rep anim', x); } ev.pend[h.id] = [q]; }
+    if(fx() && mine(h.id)){ const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))}; ev.pend[h.id] = []; try { await EVOFX.play('replicator', 'do_recycle', {h:h.id, card:snap}); } catch(x){ console.error('rep anim', x); } ev.pend[h.id] = [q]; }
     const rc = evRemoveCard(h, c.id); if(!rc) return; h.gold += 25; floatText(h, '+25 Gold', 'gold-f'); try { histGold(h, 25); } catch(x){} updateCounters();
     ev.pend[h.id] = []; GXE(sn, {title:'Recycled', theme:'gold', col:'#b890ff'});
     updateUnit(h); return ev2HeroCheck(ev);
@@ -310,7 +308,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
   const kind = careful ? 'careful' : fail ? 'fail' : 'ok';
   if(careful){ h.gold -= 60; floatText(h, '-60 Gold', 'dmg'); try { histGold(h, -60); } catch(x){} updateCounters(); }
   const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))};
-  if(fx() && mine(h.id)){ try { await citRepAnim(kind, h, snap); } catch(x){ console.error('rep anim', x); } }
+  if(fx() && mine(h.id)){ try { await EVOFX.play('replicator', 'do_' + kind, {h:h.id, card:snap}); } catch(x){ console.error('rep anim', x); } }
   if(fail){ const rc = evRemoveCard(h, c.id); if(!rc){ h.deck = h.deck.filter(x => x !== c); evGemsBack(h, c); } }
   else { const cp = cardCopy(c, careful ? {foil:false, djVanish:false} : {}); if(careful){ delete cp.djVanish; } h.deck.push(cp); }
   GXE(sn, {title:fail ? 'The machine jams!' : careful ? 'A careful copy' : 'Overclocked copy', theme:fail ? 'boom' : 'gold', col:fail ? '#ff8a5a' : '#b890ff', notes:fail ? ['The original is lost, its gems return to your bag'] : []});
@@ -368,32 +366,6 @@ EV2.tram = {name:'The Steam Tram', biome:'citadel', ac:'#f0c070', mode:'vote', c
     "On the roof, a tall figure in a conductor's cap stands perfectly still, a lantern where its head should be. Far ahead, the tracks vanish into a tunnel. The tram will not wait long. It never does."],
   rules:'The group votes. Every option affects the whole team.'};
 EV2_VOTES.tram = TRAM_VOTES;
-/* Tunnel-Effekt (nur Anzeige, Zustand aendert der Aufrufer): Dauer bis zum Aufprall ~2.3 s, danach Ausblenden */
-function tramFx(){
-  if(!fx()) return 0;
-  const L = document.createElement('div'); L.className = 'cit-tunnel'; L.style.cssText = 'position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden';
-  const rnd = seed => { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }; const f1 = v => (+v).toFixed(1);
-  const R = rnd(808); let streaks = '', sparks = '';
-  for(let i = 0; i < 26; i++){ const a = R() * Math.PI * 2, r0 = 60 + R() * 120, r1 = 700 + R() * 300; streaks += `<path d="M${f1(640 + Math.cos(a) * r0)} ${f1(360 + Math.sin(a) * r0)} L${f1(640 + Math.cos(a) * r1)} ${f1(360 + Math.sin(a) * r1)}" stroke="${R() < .3 ? '#ffb070' : '#f4e8d8'}" stroke-width="${f1(1.5 + R() * 3)}" opacity="${f1(.25 + R() * .4)}"/>`; }
-  for(let i = 0; i < 18; i++) sparks += `<circle class="ct-sp" cx="${f1(560 + R() * 160)}" cy="${f1(90 + R() * 40)}" r="${f1(1.5 + R() * 2.5)}" fill="${R() < .5 ? '#fff6b0' : '#ff9a3a'}" style="--dx:${f1((R() - .5) * 700)}px;--dy:${f1(200 + R() * 500)}px;animation-delay:${f1(R() * .5)}s"/>`;
-  const arch = `<g class="ct-arch"><path d="M-400 900 V360 Q-400 -260 640 -260 Q1680 -260 1680 360 V900 H1480 V380 Q1480 -120 640 -120 Q-200 -120 -200 380 V900Z" fill="#4a2418" stroke="${O}" stroke-width="10"/>
-    ${Array.from({length:13}, (_, i) => { const a = Math.PI + i / 12 * Math.PI; return `<path d="M${f1(640 + Math.cos(a) * 840)} ${f1(380 + Math.sin(a) * 640)} L${f1(640 + Math.cos(a) * 1040)} ${f1(380 + Math.sin(a) * 640 * 1.2)}" stroke="${O}" stroke-width="6"/>`; }).join('')}</g>`;
-  L.innerHTML = `<style>.cit-tunnel .ct-dark{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(8,3,2,.72) 0,rgba(10,4,2,.88) 30%,#050202 62%);opacity:0;animation:ctDark 2.6s ease-in-out forwards}
-@keyframes ctDark{0%{opacity:0}22%{opacity:.35}34%{opacity:1}78%{opacity:1}100%{opacity:0}}
-.cit-tunnel svg{position:absolute;inset:0;width:100%;height:100%}
-.cit-tunnel .ct-arch{transform-origin:640px 380px;transform:scale(.18);opacity:0;animation:ctArch .95s cubic-bezier(.55,0,.9,.6) .1s forwards}
-@keyframes ctArch{0%{transform:scale(.18);opacity:0}15%{opacity:1}100%{transform:scale(2.6);opacity:1}}
-.cit-tunnel .ct-str{opacity:0;animation:ctStr 1.5s linear .9s forwards}@keyframes ctStr{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
-.cit-tunnel .ct-sp{opacity:0;animation:ctSp .9s ease-out 1.1s forwards}@keyframes ctSp{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-.cit-tunnel .ct-light{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,220,160,.55),rgba(255,220,160,0) 45%);opacity:0;animation:ctLight .7s ease-out 2.25s forwards}
-@keyframes ctLight{0%{opacity:0}30%{opacity:1}100%{opacity:0}}</style>
-    <div class="ct-dark"></div><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><g class="ct-str">${streaks}</g>${arch}${sparks}</svg><div class="ct-light"></div>`;
-  document.body.appendChild(L);
-  const shake = () => roomScreen.animate([{transform:'translate(0,0)'}, {transform:'translate(-5px,3px)'}, {transform:'translate(4px,-3px)'}, {transform:'translate(-3px,-2px)'}, {transform:'translate(0,0)'}], {duration:420, iterations:3});
-  try { AUDIO.sfx('whoosh', {p:.8}); AUDIO.sfx('rumble', {p:.7}); try { citSfx('steam'); } catch(x){} } catch(e){}
-  setTimeout(shake, 950); setTimeout(() => L.remove(), 3300);
-  return 2300;
-}
 EV3_RESOLVE.tram = async (ev, v) => {
   if(v === 'leave'){ GXE(GXS(), {title:'The tram rolls on without you', theme:'steam'}); return ev2Finish(); }
   if(v === 'ride'){
@@ -403,9 +375,8 @@ EV3_RESOLVE.tram = async (ev, v) => {
     return ev2Finish();
   }
   if(v === 'tunnel'){
-    const t = tramFx(); if(t) await wait(t);
-    const sn = GXS(); for(const h of heroList()) evHurt(h, Math.round(h.maxHp * .1));
-    GXE(sn, {title:'Through the tunnel', theme:'steam'}); if(t) await wait(900);
+        const sn = GXS(); for(const h of heroList()) evHurt(h, Math.round(h.maxHp * .1));
+    await gxWait(GXE(sn, {title:'Through the tunnel', theme:'steam'}));   // Leisten laufen schon waehrend der Tunnelfahrt (evoptfx.js, tram.tunnel .free)
     await banner('The Conductor', 'He keeps the timetable. Mind your heads.', 1500);
     return ev2Fight({ev:'tram', list:[{be:'conductor'}], special:{name:'The Conductor', desc:(BE.conductor || {}).desc || ''}, elite:true});
   }
@@ -419,7 +390,7 @@ EV3_AFTER.tram = () => { try { setBiomeBg(S.biome); } catch(x){} };
       S.room++; S.sinceElite = (S.sinceElite || 0) + 1; S.lastRoom = 'normal'; S.sinceShop = (S.sinceShop ?? 9) + 1;
       try { if(!PREVIEW && S.rs) (S.rs.ol = S.rs.ol || []).push(S.room); } catch(x){}
       updateRoomLabel();
-      await banner('The tram rolls on', 'You skip a room, and its reward.', 1500);
+      if(!PREVIEW && !FASTFWD) toast('Tram ticket used: this room is skipped, and so is its reward.');
       return enterMap();
     }
     return _er.apply(this, arguments); }; }

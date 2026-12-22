@@ -208,7 +208,7 @@ function ev2Bind(ev){
   else sortCards(h.deck).forEach(card => {
     const ok = c.kind === 'upgrade' ? canUpgrade(card) : c.kind === 'foil' ? !card.foil : true;
     const w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(card); w.appendChild(el);
-    if(ok){ el.classList.add('pickable'); el.onclick = () => c.kind === 'upgrade' ? showUpgradePreview(card, () => { if(busy()) return; const oe = makeCard(card); send({card:card.id}); gxUpgradeFx(oe, () => { const nc = h.deck.find(x => x.id === card.id); return nc && nc.upgraded ? makeCard(nc) : null; }); }) : (c.kind === 'remove' || c.kind === 'prune') ? (() => { if(busy()) return; try { gxPoofFx(el); el.style.visibility = 'hidden'; } catch(e){} setTimeout(() => send({card:card.id}), 900); })() : send({card:card.id}); }
+    if(ok){ el.classList.add('pickable'); el.onclick = () => c.kind === 'upgrade' ? showUpgradePreview(card, () => { if(busy()) return; const oe = makeCard(card); send({card:card.id}); gxUpgradeFx(oe, () => { const nc = h.deck.find(x => x.id === card.id); return nc && nc.upgraded ? makeCard(nc) : null; }); }) : (c.kind === 'remove' || c.kind === 'prune') ? (() => { if(busy()) return; try { gxPoofFx(el); el.style.visibility = 'hidden'; } catch(e){} setTimeout(() => send({card:card.id}), 340); })() : send({card:card.id}); }
     else { el.style.opacity = .45; w.insertAdjacentHTML('beforeend', `<div class="evbtns"><span class="keys">${c.kind === 'foil' ? 'Already Foil' : 'Already upgraded'}</span></div>`); }
     grid.appendChild(w);
   });
@@ -230,13 +230,4 @@ function mineSwingFx(b){
   for(let k = 0; k < 7; k++){ const e = document.createElement('i'), a = -Math.PI / 2 + (Math.random() - .5) * 2.4, d = 18 + Math.random() * 26, z = 3 + Math.random() * 4;
     e.style.cssText = `position:fixed;left:${r.left + r.width / 2}px;top:${r.top + r.height * .38}px;width:${z}px;height:${z}px;margin:${-z / 2}px;background:${k % 2 ? '#8a7a6a' : '#5a4a3a'};border-radius:2px;pointer-events:none`;
     L.appendChild(e); e.animate([{transform:'translate(0,0) rotate(0)', opacity:1}, {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 30}px) rotate(${Math.random() * 300}deg)`, opacity:0}], {duration:600, easing:'cubic-bezier(.2,.6,.5,1)', fill:'forwards'}); }
-}
-function mineFoundFx(ev, n){
-  if(gxOff()) return;
-  setTimeout(() => {
-    const box = roomScreen.querySelector('.ev2-depth'); if(!box) return;
-    box.animate([{boxShadow:'0 0 0 0 rgba(255,211,90,0)'}, {boxShadow:'0 0 22px 4px rgba(255,211,90,.55)', offset:.3}, {boxShadow:'0 0 0 0 rgba(255,211,90,0)'}], {duration:900});
-    const last = box.querySelector('span:last-child'); if(last) last.animate([{transform:'scale(.6)', opacity:0}, {transform:'scale(1.12)', opacity:1, offset:.5}, {transform:'scale(1)', opacity:1}], {duration:420, easing:'ease-out'});
-    try { AUDIO.sfx(n === 1 ? 'coinclink' : 'socket'); } catch(e){}
-  }, 60);
 }

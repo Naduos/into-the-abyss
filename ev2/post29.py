@@ -62,5 +62,6 @@ exec(open('/home/claude/ev2/popidol_late.py').read())      # 12.12.: Pop Idol Da
 exec(open('/home/claude/ev2/bal1214_b.py').read())      # 14.12.: Balance Gruppe B (Ranger, Plaguedoctor, Bard/Rock, Druide)
 exec(open('/home/claude/ev2/enemy_del.py').read())      # 20.12.: alte Gegner (Nicht-Biom-Pfad: NORMALS, ELITES, SUPPORTS, BOSSES) samt Bildern entfernt
 exec(open('/home/claude/ev2/artprune_rev.py').read())      # 22.12.: alte Kartenbilder hinter cardart_rev1/2 streichen
+exec(open('/home/claude/ev2/evgain_cut.py').read())      # 22.12.: alte Event-Ergebnisfenster raus (nur wenn c30/evgain.js eingehaengt ist)
 if __import__('os').environ.get('LAZY', '1') != '0': exec(open('/home/claude/ev2/lazyart.py').read())      # Ladezeit (08.12.): Gegnerbilder erst bei Bedarf
 open(P, 'w').write(s); print('post29 ok')

@@ -185,7 +185,7 @@ async function ev2Action(a){
       if(key){ const sn = GXS(); const nc = newCard(key); if(c.foil) nc.foil = true; h.deck.push(nc); if(c.rec) c.rec.push(nc.id); GXE(sn, {title:'Added to the deck', theme:'gold', col:'#ffd35a'}); } }
     else if(c.kind === 'prune' || c.kind === 'remove'){ if(a.card !== -1){ const rc = evRemoveCard(h, a.card); if(!rc) return; } }
     else if(c.kind === 'forage'){ if(a.i === -2){ h.gold += c.gold; floatText(h, `+${c.gold} Gold`, 'gold-f'); updateCounters(); } else { const key = c.keys[a.i]; if(!key) return; const sn = GXS(); h.deck.push(newCard(key)); GXE(sn, {title:'Added to the deck', theme:'heal', col:'#ffd35a'}); void(`${CARDS[key].name}`); } }
-    else if(c.kind === 'foil'){ if(a.card !== -1){ const fc = h.deck.find(x => x.id === a.card); if(!fc || fc.foil) return; fc.foil = true; fc.djVanish = true; (c.rec || []).push(fc.id); GXE(GXS(), {title:'Foil!', theme:'crystal', col:'#ff9ad8', notes:[`${h.name}'s ${cardName(fc)} is now Foil – all values +50%`]}); } }
+    else if(c.kind === 'foil'){ if(a.card !== -1){ const fc = h.deck.find(x => x.id === a.card); if(!fc || fc.foil) return; const sn = GXS(); fc.foil = true; fc.djVanish = true; (c.rec || []).push(fc.id); GXE(sn, {title:'Foil!', theme:'crystal', col:'#ff9ad8'}); } }
     else if(c.kind === 'upgrade'){ if(a.card !== -1){ const uc = h.deck.find(x => x.id === a.card); if(!uc || !canUpgrade(uc)) return; uc.upgraded = true; if(c.rec) c.rec.push(uc.id); } }
     q.shift(); updateUnit(h);
     return ev2HeroCheck(ev);
@@ -273,7 +273,6 @@ async function ev2Resolve(ev, v){
       }
       ev.depth = n;
       if(n === 1) ev.cart.gold += evL([20, 30, 40, 50]); else ev.cart.gems.push(n);
-      if(!PREVIEW && !FASTFWD) try { mineFoundFx(ev, n); } catch(e){}
       if(n >= 5){ GXE(GXS(), {title:'The bottom of the mine!', theme:'crystal', notes:['No deeper level – take the cart']}); }
       return;
     }
@@ -289,16 +288,16 @@ async function ev2HeroPick(ev, h, o){
     if(o.id === 'prune') ev.pend[h.id] = [{kind:'prune'}];
   }
   if(t === 'altar' && o.pct){
-    const hp0 = h.hp; evHurt(h, Math.round(h.maxHp * o.pct / 100));
-    const g = evGem(o.tier); h.gems.push(g);
-    try { if(mine(h.id)) gxBloodFx(h, hp0, h.hp, g); } catch(e){}
+    const sn = GXS(); evHurt(h, Math.round(h.maxHp * o.pct / 100)); h.gems.push(evGem(o.tier));
+    GXE(sn, {title:'The altar drinks', theme:'crimson'});
   }
   if(t === 'bargain'){
     if(o.hex){
-      const sn = GXS(); for(let k = 0; k < o.hex; k++) h.deck.push(newCard('hex')); GXE(sn, {title:'The bargain is sealed', theme:'curse'});
+      const sn = GXS(); for(let k = 0; k < o.hex; k++) h.deck.push(newCard('hex'));
       floatText(h, `+${o.hex} Hex`, 'status-f');
       const rar = o.id === 't1' ? 'epic' : 'legendary';
       ev.pend[h.id] = [{kind:'cards', keys:evSpecCards(h, rar), foil:o.id === 't3'}];
+      GXE(sn, {title:'The bargain is sealed', theme:'curse'});   // nach pend: die Hex-Karten erscheinen unter der Auswahl
     }
   }
   updateUnit(h);

@@ -1,8 +1,9 @@
-/* ===== 08.12.: Event-Options-Animationen (Grafiker) =====
-   Kurze Auswahl-Animation (0,8 bis 1,8 s) fuer jede Event-Option, die noch keine eigene hatte. Liste: tools/evoptanim_2026-12-08.md.
+/* ===== Event-Options-Animationen (Grafiker, 08.12.; gestrafft 22.12.) =====
+   Kurze Auswahl-Animation fuer jede Event-Option: 0,36 bis 0,78 s echte Zeit, das Ergebnis (evgain.js) setzt schon ein, waehrend sie ausklingt.
    Nur Optik: laeuft auf jedem Client (die Aktion wird ueberall ausgefuehrt), nie in PREVIEW/FASTFWD, keine Spiel-Zufaelle (eigener Zufall).
-   Haken: ev2Resolve (Abstimmung), ev2HeroPick (pro Held), eventAction (Embrace, Fortune, Guild, Golem-Gem, Forge, Anomaly, Buddy), startFight (Arena).
-   Motor: eine Zeitleiste (ms) mit zwei Canvas-Ebenen (hinter/vor dem Optionsbild) und DOM-Bild; EVOFX.manual + EVOFX.step(ms) fuer Videos mit kontrollierter Uhr.
+   Haken: ev2Resolve (Abstimmung), ev2HeroPick (pro Held), eventAction (Embrace, Ferry, Fortune, Guild, Golem-Gem, Forge, Anomaly, Buddy), startFight (Arena), citRepAnim (Replicator).
+   Motor: eine Zeitleiste (ms) mit zwei Canvas-Ebenen (hinter/vor dem Optionsbild) und DOM-Bild, auch fuer evgain.js; EVOFX.manual + EVOFX.step(ms) fuer Videos mit kontrollierter Uhr.
+   Rezepte sind in "Rezeptzeit" geschrieben (Physik in px/s); play() spielt sie schneller ab (PACE: Zielzeit je Rezeptlaenge), Klang-Einsaetze laufen mit.
    Zusaetzlich: ruhiger Hover auf allen Event-Optionskarten (Bild hebt sich leicht an und glimmt). */
 const EVOFX = (() => {
 const DK = '#140c06';
@@ -37,9 +38,12 @@ function frame(dt){
   E.waits = E.waits.filter(w => !w.done);
   if(!E.items.length && !E.cues.length && !E.waits.length) teardown();
 }
-function loop(now){ if(E.manual){ E.raf = 0; return; } const dt = Math.min(50, now - (E.last || now)) / (typeof gxK === 'function' ? gxK() : 1); E.last = now; frame(dt); if(E.L || E.waits.length) E.raf = requestAnimationFrame(loop); else E.raf = 0; }
+const speed = () => Math.min(2, Math.max(1, (typeof OPT !== 'undefined' && +OPT.speed) || 1)) / (typeof gxK === 'function' ? gxK() : 1);   // Spieltempo 1/1,5/2, gxK nur zum Debuggen
+const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(x){ return false; } };
+function loop(now){ if(E.manual){ E.raf = 0; return; } const dt = Math.min(100, now - (E.last || now)) * speed(); E.last = now; frame(dt); if(E.L || E.waits.length) E.raf = requestAnimationFrame(loop); else E.raf = 0; }
 function kick(){ if(!E.manual && !E.raf){ E.last = 0; E.raf = requestAnimationFrame(loop); } }
-const until = at => new Promise(r => { E.waits.push({at, r}); kick(); });
+/* Warten auf eine Stelle der Zeitleiste; Notbremse ueber setTimeout, damit ein Fenster im Hintergrund (keine Bilder) nie haengen bleibt */
+const until = at => new Promise(r => { E.waits.push({at, r}); kick(); if(!E.manual) setTimeout(r, (at - E.t) / speed() + 350); });
 
 /* ---------------------------------------------------------------- Partikel-Formen (kraeftig, dunkle Kontur, Glanzlinie) */
 const lw = s => Math.max(1.2, s * .16);
@@ -70,9 +74,13 @@ const SH = {
   rock(g, s, c, q){ g.beginPath(); q.pts.forEach(([a, r], i) => g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r * s, Math.sin(a) * r * s)); g.closePath(); g.fillStyle = c; g.fill(); g.strokeStyle = DK; g.lineWidth = lw(s); g.stroke(); },
   note(g, s, c){ g.fillStyle = c; g.strokeStyle = DK; g.lineWidth = lw(s) * .7; g.beginPath(); g.ellipse(-s * .3, s * .55, s * .45, s * .32, -.4, 0, 7); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(s * .1, s * .45); g.lineTo(s * .1, -s); g.quadraticCurveTo(s * .7, -s * .7, s * .6, -s * .2); g.lineWidth = Math.max(1.5, s * .2); g.strokeStyle = DK; g.stroke(); g.lineWidth = Math.max(1, s * .1); g.strokeStyle = c; g.stroke(); },
-  bat(g, s, c, q, t){ const f = Math.sin(t * .03 + q.ph) * .5 + .5; g.beginPath(); g.moveTo(0, -s * .25);
-    g.quadraticCurveTo(s * .6, -s * (.9 * f + .1), s * 1.2, -s * (.5 * f)); g.quadraticCurveTo(s * .8, s * .05, s * .5, s * .2); g.quadraticCurveTo(s * .25, 0, 0, s * .35);
-    g.quadraticCurveTo(-s * .25, 0, -s * .5, s * .2); g.quadraticCurveTo(-s * .8, s * .05, -s * 1.2, -s * (.5 * f)); g.quadraticCurveTo(-s * .6, -s * (.9 * f + .1), 0, -s * .25); g.fillStyle = c; g.fill(); g.strokeStyle = '#05020a'; g.lineWidth = Math.max(1, s * .12); g.stroke(); },
+  /* Fledermaus von der Seite, Kopf nach rechts (c.burst spiegelt sie in Flugrichtung); beide Fluegel schlagen */
+  bat(g, s, c, q, t){ const f = Math.sin(t * .03 + q.ph), L = [];
+    const wing = (x, h) => { const p = new Path2D(); p.moveTo(x + s * .3, 0); p.quadraticCurveTo(x + s * .5, -h * .6, x + s * .15, -h); p.quadraticCurveTo(x - s * .05, -h * .68, x - s * .45, -h * .72); p.quadraticCurveTo(x - s * .4, -h * .42, x - s * .8, -h * .22); p.quadraticCurveTo(x - s * .45, -h * .12, x - s * .45, s * .1); p.closePath(); L.push(p); };
+    wing(s * .22, s * (.8 + .8 * f)); wing(-s * .1, s * (-.4 + 1.05 * f));
+    const b = new Path2D(); b.moveTo(-s * .95, 0); b.quadraticCurveTo(-s * .3, -s * .22, s * .3, -s * .26); b.lineTo(s * .3, -s * .85); b.lineTo(s * .6, -s * .46); b.lineTo(s * .76, -s * .78); b.lineTo(s * .84, -s * .34); b.lineTo(s * 1.12, -s * .14); b.quadraticCurveTo(s * .9, s * .08, s * .6, s * .06); b.quadraticCurveTo(0, s * .32, -s * .95, s * .14); b.closePath(); L.push(b);
+    g.strokeStyle = '#05020a'; g.lineWidth = Math.max(1.6, s * .2); g.lineJoin = 'round'; L.forEach(p => g.stroke(p)); g.fillStyle = c; g.fill(L[0]); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill(L[0]); g.fillStyle = c; g.fill(L[2]); g.lineWidth = Math.max(.8, s * .08); g.stroke(L[1]); g.fill(L[1]); g.fillStyle = 'rgba(0,0,0,.18)'; g.fill(L[1]);
+    g.fillStyle = '#ffd86a'; g.beginPath(); g.arc(s * .74, -s * .2, s * .07, 0, 6.3); g.fill(); },
   card(g, s, c){ const w = s * 1.4, h = s * 2; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, s * .2); g.fillStyle = '#2a2034'; g.fill(); g.lineWidth = lw(s); g.strokeStyle = DK; g.stroke();
     g.beginPath(); g.roundRect(-w / 2 + s * .18, -h / 2 + s * .18, w - s * .36, h * .45, s * .1); g.fillStyle = c; g.fill(); },
   streak(g, s, c){ const L = s * 5, gr = g.createLinearGradient(-L, 0, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, c); g.strokeStyle = gr; g.lineWidth = Math.max(1, s * .3); g.lineCap = 'round'; g.beginPath(); g.moveTo(-L, 0); g.lineTo(0, 0); g.stroke(); },
@@ -86,7 +94,7 @@ const SH = {
 const POLY = n => { const a0 = rnd() * 6.28; return Array.from({length:n}, (_, i) => [a0 + i * 6.28 / n + rr(-.35, .35), rr(.55, 1)]); };
 
 /* ---------------------------------------------------------------- Bausteine */
-function mkCtx(type, key, info){
+function mkCtx(type, key, info = {}){
   const W = innerWidth, H = innerHeight, rs = typeof roomScreen !== 'undefined' ? roomScreen : document.body;
   const sel = info.el || (info.v != null && rs.querySelector(`[data-v="${info.v}"]`)) || null;
   const rect = el => { if(!el || !el.isConnected) return null; const r = el.getBoundingClientRect(); return r.width ? {x:r.left + r.width / 2, y:r.top + r.height / 2, w:r.width, h:r.height} : null; };
@@ -96,13 +104,15 @@ function mkCtx(type, key, info){
   const chip = info.h ? rect(rs.querySelector(`.ev2-hero[data-h="${info.h}"]`)) : null;
   const ac = ((typeof EV2 !== 'undefined' && EV2[type]) || (typeof EVENTS !== 'undefined' && EVENTS[type]) || {}).ac || '#ffd35a';
   const icSrc = icEl ? icEl.outerHTML : (info.icon && typeof EVI !== 'undefined' && EVI[info.icon]) || '';
-  const c = {type, key, W, H, o, chips, chip, ac, icSrc, mid:{x:W / 2, y:H * .45}, sel};
+  const c = {type, key, info, W, H, o, chips, chip, ac, icSrc, mid:{x:W / 2, y:H * .45}, sel};
   c.at = (ms, fn) => { E.cues.push({at:E.t + ms, fn}); };
-  c.draw = (s, d, f, front) => { E.items.push({s:E.t + s, d, f, front}); };
-  c.domEl = (el, s, d, f) => { E.dom.appendChild(el); el.style.opacity = '0'; E.items.push({s:E.t + s, d, f, dom:el}); return el; };
+  c.draw = (s, d, f, front) => { E.items.push({s:E.t + s, d, f, front:front === true, dim:!!(front && front.dim)}); };
+  c.domEl = (el, s, d, f, end) => { E.dom.appendChild(el); el.style.opacity = '0'; E.items.push({s:E.t + s, d, f, dom:el, end}); return el; };
+  c.z = Math.min(1.5, Math.max(.7, Math.min(W / 1280, H / 720)));
+  c.spot = (x, y, s) => { E.spot = {x, y, s, t:performance.now()}; };   // hier springt der Gewinn heraus (evgain.js)
   c.snd = (ms, k) => c.at(ms, () => snd(k));
   /* Abdunkeln (ganzer Bildschirm, hinter allem) */
-  c.dim = (a = .35, s = 0, d = 1200, col = '8,6,14') => c.draw(s, d, (g, p) => { g.fillStyle = `rgba(${col},${(a * env(p, .18, .35)).toFixed(3)})`; g.fillRect(0, 0, W, H); });
+  c.dim = (a = .35, s = 0, d = 1200, col = '8,6,14') => c.draw(s, d, (g, p) => { g.fillStyle = `rgba(${col},${(a * env(p, .18, .3)).toFixed(3)})`; g.fillRect(0, 0, W, H); }, {dim:true});
   c.glow = (x, y, r, col, s = 0, d = 800, a = .8, front) => c.draw(s, d, (g, p) => { const k = env(p, .25, .55), R = r * (.7 + .3 * ease.out(p)); const gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a * k; g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2); }, front);
   c.ring = (x, y, r0, r1, col, w = 6, s = 0, d = 700, front, sy = 1) => c.draw(s, d, (g, p) => { const q = ease.out(p); g.globalAlpha = (1 - p) * .9; g.strokeStyle = col; g.lineWidth = w * (1 - p * .6); g.beginPath(); g.ellipse(x, y, r0 + (r1 - r0) * q, (r0 + (r1 - r0) * q) * sy, 0, 0, 7); g.stroke(); }, front);
   c.rays = (x, y, n, col, len, s = 0, d = 900, front, rot = 0) => c.draw(s, d, (g, p) => { const k = env(p, .25, .5); g.globalCompositeOperation = 'lighter'; g.translate(x, y); g.rotate(rot + p * .25);
@@ -118,7 +128,8 @@ function mkCtx(type, key, info){
     const D = life + (o.stagger || 0);
     c.draw(s, D, (g, p, t) => { for(const q of P){ const tt = t - q.dl; if(tt < 0 || tt > q.lf) continue; const u = tt / 1000, k = o.drag || 1.6, f = (1 - Math.exp(-k * u)) / k, pp = tt / q.lf;
       const X = q.x + q.vx * f + (o.wind || 0) * u * u * .5, Y = q.y + q.vy * f + (o.grav || 0) * u * u * .5; g.save(); g.translate(X, Y);
-      g.rotate(sh === 'streak' ? Math.atan2(q.vy * Math.exp(-k * u) + (o.grav || 0) * u, q.vx * Math.exp(-k * u) + (o.wind || 0) * u) : q.r + q.vr * u);
+      if(sh === 'bat'){ if(q.vx < 0) g.scale(-1, 1); g.rotate(Math.max(-.7, Math.min(.7, Math.atan2(q.vy, Math.abs(q.vx)) * .6))); }
+      else g.rotate(sh === 'streak' ? Math.atan2(q.vy * Math.exp(-k * u) + (o.grav || 0) * u, q.vx * Math.exp(-k * u) + (o.wind || 0) * u) : q.r + q.vr * u);
       g.globalAlpha = Math.min(cl(pp / .08), cl((1 - pp) / (o.fade || .35))) * (o.a || 1); const sc = o.grow ? 1 + o.grow * pp : o.shrink ? 1 - o.shrink * pp : 1;
       SH[sh](g, q.sz * sc, q.c, q.q, tt, pp); g.restore(); } }, o.front);
     return D + s; };
@@ -136,7 +147,7 @@ function mkCtx(type, key, info){
   c.icon = (o = {}) => {
     if(!c.icSrc) return 0;
     const el = document.createElement('div'); el.className = 'evofx-ic'; el.innerHTML = c.icSrc; const sv = el.firstElementChild; if(sv){ sv.setAttribute('width', 64); sv.setAttribute('height', 64); sv.style.cssText = 'width:100%;height:100%;overflow:visible'; }
-    const sz = 64, sc = o.sc || 2.4, to = o.to || c.mid, fi = o.fly || 260, d = o.d || 1300, s = o.s || 0, fo = o.fo || 260, m = o.m || (() => ({}));
+    const sz = 64, sc = (o.sc || 2.4) * c.z, to = o.to || c.mid, fi = o.fly || 260, d = o.d || 1300, s = o.s || 0, fo = o.fo || 230, m = o.m || (() => ({}));
     el.style.cssText = `position:absolute;left:0;top:0;width:${sz}px;height:${sz}px;transform-origin:${o.origin || '50% 50%'};filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 14px ${o.glow || ac})`;
     c.domEl(el, s, d, (e, p, t) => { const a = cl(t / fi), b = cl((t - (d - fo)) / fo), q = ease.out(a), mm = m(p, t) || {};
       const x = c.o.x + (to.x - c.o.x) * q + (mm.x || 0), y = c.o.y + (to.y - c.o.y) * q + (mm.y || 0) - b * 10, S = (c.o.w / sz) + (sc - c.o.w / sz) * ease.back(a);
@@ -155,8 +166,9 @@ function snd(kind){
   if(String(kind).startsWith('sfx:')){ try { AUDIO.sfx(kind.slice(4)); } catch(x){} return; }
   if(kind === 'bell'){ try { EV0812_ART.sfx('bellToll'); } catch(x){} return; }
   let A = null; try { A = citAud(); } catch(x){} if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
-  const noise = (dur, type, f, q, pk, a, dec, at = 0, f2) => { const nn = citNoise(c, t + at, dur), x = c.createBiquadFilter(); x.type = type; x.frequency.setValueAtTime(f, t + at); if(f2) x.frequency.exponentialRampToValueAtTime(f2, t + at + dur); x.Q.value = q || 1; const g = citEnv(c, t + at, a, pk, dec); nn.connect(x); x.connect(g); g.connect(out); };
-  const tone = (f, dur, type, pk, at = 0, f2, a = .004) => { const os = c.createOscillator(); os.type = type; os.frequency.setValueAtTime(f, t + at); if(f2) os.frequency.exponentialRampToValueAtTime(f2, t + at + dur); const g = citEnv(c, t + at, a, pk, dur); os.connect(g); g.connect(out); if(A.g.sfxRev) g.connect(A.g.sfxRev); os.start(t + at); os.stop(t + at + dur + .1); };
+  const Q = .62;   // 22.12.: Klaenge auf die kurzen Zeiten gestrafft
+  const noise = (dur, type, f, q, pk, a, dec, at = 0, f2) => { dur *= Q; a = Math.max(.001, a * Q); dec *= Q; at *= Q; const nn = citNoise(c, t + at, dur), x = c.createBiquadFilter(); x.type = type; x.frequency.setValueAtTime(f, t + at); if(f2) x.frequency.exponentialRampToValueAtTime(f2, t + at + dur); x.Q.value = q || 1; const g = citEnv(c, t + at, a, pk, dec); nn.connect(x); x.connect(g); g.connect(out); };
+  const tone = (f, dur, type, pk, at = 0, f2, a = .004) => { dur *= .75; at *= Q; a = Math.max(.003, a * Q); const os = c.createOscillator(); os.type = type; os.frequency.setValueAtTime(f, t + at); if(f2) os.frequency.exponentialRampToValueAtTime(f2, t + at + dur); const g = citEnv(c, t + at, a, pk, dur); os.connect(g); g.connect(out); if(A.g.sfxRev) g.connect(A.g.sfxRev); os.start(t + at); os.stop(t + at + dur + .1); };
   switch(kind){
     case 'whoosh': noise(.55, 'bandpass', 380, 1.2, .14, .18, .35, 0, 900); break;
     case 'leave': noise(.6, 'bandpass', 300, 1, .09, .2, .4, 0, 620); break;
@@ -187,6 +199,12 @@ function snd(kind){
     case 'weld': for(let i = 0; i < 3; i++) noise(.05, 'bandpass', 1700 + i * 150, 4, .06, .001, .05, i * .09); break;
     case 'swish': noise(.25, 'bandpass', 700, 1.5, .1, .03, .2, 0, 1500); break;
     case 'hush': noise(.9, 'lowpass', 700, .7, .1, .1, .75, 0, 220); tone(98, .8, 'sine', .06, 0, 70, .05); break;
+    /* Bausteine evgain.js: Plopp, Flug, Antippen, Treffer, Zerfall */
+    case 'pop': tone(300, .1, 'triangle', .07, 0, 430); noise(.08, 'bandpass', 900, 1.2, .05, .002, .07); break;
+    case 'fly': noise(.42, 'bandpass', 420, 1.1, .055, .12, .26, 0, 880); break;
+    case 'tap': tone(262, .12, 'triangle', .06, 0, 220); noise(.05, 'lowpass', 700, .8, .07, .001, .05); break;
+    case 'hurt': tone(96, .24, 'sine', .22, 0, 58); noise(.2, 'lowpass', 620, .8, .12, .002, .18); break;
+    case 'ash': noise(.5, 'bandpass', 640, .9, .1, .05, .4, 0, 260); break;
     case 'tick': [0, .22, .44].forEach(a => noise(.03, 'bandpass', 1200, 6, .08, .001, .03, a)); break;
     case 'heal': tone(392, .6, 'sine', .05, 0, 523, .08); tone(523, .6, 'sine', .035, .1, 659, .08); break;
   }
@@ -222,8 +240,8 @@ R['glassstorm.walk'] = c => {
   c.snd(0, 'storm'); c.snd(t0 + 200, 'sfx:shine');
   return d; };
 R['glassstorm.statue'] = c => {
-  const d = 1600, m = M(c); c.pulse(); c.dim(.55, 0, d, '10,30,44');
-  const T = 720; c.icon({d:T + 20, sc:2.5, fo:30, fly:240, m:(p, t) => { const k = seg(t, 260, T); return {x:Math.sin(t * .9) * 3.5 * k, r:Math.sin(t * .7) * 2 * k}; }});
+  const d = 1350, m = M(c); c.pulse(); c.dim(.5, 0, d, '10,30,44');   // die beiden echten Edelsteine springen danach aus den Scherben (evgain.js)
+  const T = 640; c.icon({d:T + 20, sc:2.5, fo:30, fly:240, m:(p, t) => { const k = seg(t, 260, T); return {x:Math.sin(t * .9) * 3.5 * k, r:Math.sin(t * .7) * 2 * k}; }});
   /* Risse wachsen ueber die Statue */
   const cracks = [[[0, -60], [-8, -30], [6, -6], [-6, 22], [4, 52]], [[-6, -20], [-30, -10], [-40, 8]], [[6, -6], [28, 6], [34, 30]], [[-6, 22], [-24, 40]]];
   c.draw(260, T - 260, (g, p) => { g.translate(m.x, m.y); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -236,17 +254,6 @@ R['glassstorm.statue'] = c => {
   c.burst(m.x, m.y, {s:T, n:44, shape:'shard', cols:['#bff4ff', '#7ad8f0', '#e8fcff', '#5ab8e0'], spd:560, size:9, life:900, grav:520, spin:9, jx:30, jy:50, front:true});
   c.burst(m.x, m.y, {s:T, n:18, shape:'spark', cols:['#e8fcff', '#9ae8ff'], spd:420, size:5, life:500, front:true});
   c.shake(5, T, 320); c.snd(T, 'shatter');
-  /* zwei Edelsteine fliegen heraus */
-  const to = c.chip || {x:c.W / 2, y:c.H * .25};
-  [[-1, '#ff4a8a'], [1, '#4ae89a']].forEach(([sd, col], i) => {
-    const hx = m.x + sd * 90, hy = m.y - 80, s0 = T + 40, s1 = T + 470 + i * 60, s2 = d - 40;
-    c.draw(s0, s2 - s0, (g, p, t) => { let x, y, sc = 1;
-      if(t < s1 - s0){ const q = ease.out(t / (s1 - s0)); x = m.x + (hx - m.x) * q; y = m.y + (hy - m.y) * q - Math.sin(q * Math.PI) * 40; sc = .4 + .6 * ease.back(Math.min(1, q * 1.3)); }
-      else { const q = ease.io(cl((t - (s1 - s0)) / (s2 - s1))); x = hx + (to.x + sd * 14 - hx) * q; y = hy + (to.y - hy) * q - Math.sin(q * Math.PI) * 50; sc = 1 - q * .55; }
-      g.translate(x, y + Math.sin(t * .012 + i) * 2); g.globalAlpha = cl((s2 - s0 - t) / 90); const gl = g.createRadialGradient(0, 0, 0, 0, 0, 34 * sc); gl.addColorStop(0, col); gl.addColorStop(1, 'rgba(0,0,0,0)');
-      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha *= .55; g.fillStyle = gl; g.fillRect(-40, -40, 80, 80); g.restore(); g.rotate(Math.sin(t * .01 + i) * .15); SH.gem(g, 16 * sc, col); }, true);
-    c.burst(to.x + sd * 14, to.y, {s:s2 - 60, n:8, shape:'spark', cols:[col, '#fff'], spd:140, size:4, life:420, front:true});
-    c.snd(s0 + 160 + i * 110, i ? 'gem2' : 'gem'); });
   return d; };
 R['glassstorm.shelter'] = c => { const d = base(c, {d:1300, gc:'rgba(255,200,120,.9)', ic:{m:(p, t) => ({y:Math.sin(t * .006) * 3})}});
   c.stream({s:60, d:1100, n:40, shape:'grain', cols:['#e8c070', '#c89a50', '#bff4ff'], size:4, spd:1500, y0:0, y1:c.H * .32, ang:.05, a:.8});
@@ -262,7 +269,7 @@ R['sleeplessbell.ring'] = c => {
   const swing = t => { const a = t > 300 ? 18 * Math.exp(-(t - 300) / 520) * Math.sin((t - 300) / 115) : 0; const b = t > 860 ? 10 * Math.exp(-(t - 860) / 420) * Math.sin((t - 860) / 115) : 0; return a + b; };
   c.icon({d:1650, sc:2.6, to:{x:bx, y:by}, origin:'50% 12%', glow:'#ffd86a', m:(p, t) => ({r:swing(t), y:pull(t) * .6})});
   /* Schallwellen (tief, golden) */
-  for(const [st, n] of [[320, 3], [880, 2]]) for(let i = 0; i < n; i++){ c.ring(bx, by + 20, 50, W * .62, 'rgba(255,216,106,.55)', 14, st + i * 170, 1000); c.ring(bx, by + 20, 50, W * .62, 'rgba(255,240,190,.5)', 3, st + i * 170, 1000); }
+  for(const [st, n] of [[320, 3], [880, 2]]) for(let i = 0; i < n; i++){ c.ring(bx, by + 20, 50, W * .27, 'rgba(255,216,106,.4)', 9, st + i * 170, 700); c.ring(bx, by + 20, 50, W * .27, 'rgba(255,240,190,.5)', 3, st + i * 170, 700); }
   c.glow(bx, by, 260, 'rgba(255,200,90,.8)', 300, 700, .5); c.glow(bx, by, 200, 'rgba(255,200,90,.7)', 860, 600, .35);
   c.shake(4, 340, 520); c.shake(3, 890, 420);
   /* Graeber beben am unteren Rand */
@@ -282,6 +289,11 @@ R['sleeplessbell.ring'] = c => {
 R['sleeplessbell.silence'] = c => { const d = base(c, {d:1300, gc:'rgba(160,140,255,.8)', ic:{m:(p, t) => ({r:Math.sin(t * .04) * 10 * Math.exp(-t / 300)})}});
   for(let i = 0; i < 3; i++) c.draw(300 + i * 160, 600, (g, p) => { const r = 260 * (1 - ease.out(p)) + 40; g.globalAlpha = Math.sin(p * Math.PI) * .6; g.strokeStyle = '#b8a8ff'; g.lineWidth = 5; g.beginPath(); g.arc(c.mid.x, c.mid.y, r, 0, 7); g.stroke(); });
   c.snd(0, 'hush'); return d; };
+/* Gebet: Kerzenlicht von oben, Seelenlichter steigen von den Graebern auf */
+R['sleeplessbell.pray'] = c => { const d = base(c, {d:1500, dimA:.45, dimCol:'10,8,20', gc:'rgba(255,214,130,.8)', gr:210, ic:{m:(p, t) => ({y:Math.sin(t * .006) * 3})}}), m = M(c);
+  c.draw(100, 1300, (g, p) => { const k = env(p, .22, .4), w = 60 + 60 * ease.out(cl(p * 2)); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .34 * k; const gr = g.createLinearGradient(0, 0, 0, m.y + 130); gr.addColorStop(0, 'rgba(255,240,190,.9)'); gr.addColorStop(1, 'rgba(255,214,130,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(m.x - w * .45, 0); g.lineTo(m.x + w * .45, 0); g.lineTo(m.x + w * 1.6, m.y + 130); g.lineTo(m.x - w * 1.6, m.y + 130); g.closePath(); g.fill(); });
+  c.rise({s:120, n:26, shape:'mote', cols:['#ffe9a8', '#ffd86a'], x:c.W / 2, y:c.H - 40, w:c.W * .4, spd:420, size:5, life:1000, stagger:320, a:.9});
+  c.snd(0, 'chime'); c.snd(500, 'heal'); return d; };
 R['sleeplessbell.leave'] = LEAVE;
 
 /* --- Fairy Ring --- */
@@ -293,7 +305,6 @@ R['fairyring.dance'] = c => { const d = base(c, {d:1400, gc:'rgba(255,154,216,.9
 R['fairyring.offer'] = c => { const d = base(c, {d:1300, gc:'rgba(255,200,120,.8)'}), m = M(c);
   c.burst(c.o.x, c.o.y - 30, {n:5, shape:'coin', cols:['#ffc83a'], spd:200, dir:-Math.PI / 2, spread:.8, size:9, life:500, grav:400});
   c.ring(m.x, m.y, 20, 170, 'rgba(255,154,216,.8)', 6, 520, 600); c.burst(m.x, m.y, {s:540, n:18, shape:'spark', cols:['#ff9ad8', '#fff', '#c86aff'], spd:260, size:6, life:600, front:true});
-  c.burst(m.x, m.y - 10, {s:600, n:1, shape:'gem', cols:['#c86aff'], spd:10, size:14, life:600, spin:.5, grow:.3, front:true});
   c.snd(0, 'sfx:coin'); c.snd(540, 'gem'); return d; };
 R['fairyring.swap'] = c => { const d = base(c, {d:1200, gc:'rgba(255,154,216,.8)'}), m = M(c);
   c.draw(250, 800, (g, p) => { const a = ease.io(p) * Math.PI; [[0, '#9a9aa8'], [Math.PI, '#ffd23a']].forEach(([o, col]) => { g.save(); g.translate(m.x + Math.cos(a + o) * 110, m.y + Math.sin(a + o) * 34); g.globalAlpha = env(p, .15, .25); SH.card(g, 16, col); g.restore(); }); }, true);
@@ -315,6 +326,14 @@ R['spring.prune'] = c => { const d = base(c, {d:1200, gc:'rgba(125,255,138,.6)'}
   c.draw(380, 260, (g, p) => { g.globalAlpha = 1 - p * .6; g.strokeStyle = '#fff'; g.lineWidth = 6 * (1 - p); g.lineCap = 'round'; g.beginPath(); g.arc(m.x - 40, m.y + 50, 120, -1.6 + p * .2, -1.6 + 1.6 * ease.out(cl(p * 2))); g.stroke(); }, true);
   c.burst(m.x + 20, m.y, {s:450, n:10, shape:'leaf', cols:['#4ab84a', '#8ad86a', '#8a6a3a'], spd:200, size:6, life:900, grav:380, front:true});
   c.snd(380, 'snap'); return d; };
+/* Altar: Schnitt, Blut faellt in die Schale (Menge nach Stufe) */
+const ALT = {thin:[8, .16], deep:[14, .22], vein:[22, .3], heart:[32, .38]};
+for(const k in ALT) R['altar.' + k] = c => { const [n, a] = ALT[k], d = base(c, {d:1300, gc:'rgba(255,60,70,.75)', ic:{m:(p, t) => ({x:t > 300 && t < 460 ? Math.sin(t * .5) * 5 : 0})}}), m = M(c);
+  c.wash('#7a0010', a * .6, 260, 800);
+  c.draw(290, 300, (g, p) => { const q = ease.out(cl(p * 2.4)); g.globalAlpha = 1 - p; g.lineCap = 'round'; for(const [w, col] of [[11, DK], [6, '#ff4a5a'], [2, '#ffd8d8']]){ g.strokeStyle = col; g.lineWidth = w * (1 - p * .5); g.beginPath(); g.moveTo(m.x - 80, m.y - 60); g.lineTo(m.x - 80 + 160 * q, m.y - 60 + 120 * q); g.stroke(); } }, true);
+  c.burst(m.x, m.y + 6, {s:370, n, shape:'drop', cols:['#c01a2a', '#ff4a5a', '#8a0a18'], spd:260, dir:-Math.PI / 2, spread:2.6, size:6, life:800, grav:1000, spin:.4, front:true});
+  c.ring(m.x, m.y + 88, 20, 150 + n * 3, 'rgba(255,60,80,.75)', 5, 620, 560, false, .28);
+  c.snd(290, 'swish'); c.snd(380, 'heart'); return d; };
 R['altar.none'] = LEAVE;
 const HUNT = {wolf:['#ff6a5a', 'streak'], bear:['#5a8aff', 'rock'], serpent:['#7dff6a', 'mote'], falcon:['#ffd25a', 'feather']};
 for(const k in HUNT) R['hunt.' + k] = c => { const [col, sh] = HUNT[k], d = base(c, {d:1400, gc:col, ic:{glow:col}}), m = M(c);
@@ -331,7 +350,6 @@ R['stag.free'] = c => { const d = base(c, {d:1400, gc:'rgba(232,240,255,.8)'}), 
   c.snd(380, 'snap'); c.snd(500, 'chime'); return d; };
 R['stag.trophy'] = c => { const d = base(c, {d:1300, gc:'rgba(255,210,90,.8)'}), m = M(c);
   c.burst(m.x, m.y, {s:350, n:16, shape:'coin', cols:['#ffc83a'], spd:420, dir:-Math.PI / 2, spread:2.4, size:8, life:950, grav:900, front:true});
-  c.burst(m.x, m.y - 10, {s:380, n:1, shape:'gem', cols:['#4ae89a'], spd:120, dir:-Math.PI / 2, spread:.2, size:13, life:800, spin:1, front:true});
   c.snd(350, 'sfx:coin'); c.snd(420, 'gem'); return d; };
 R['stag.rob'] = c => { const d = base(c, {d:1200, gc:'rgba(255,120,90,.8)'}), m = M(c);
   for(const sd of [-1, 1]) c.draw(200, 400, (g, p) => { const q = ease.in(cl(p * 1.3)); g.translate(m.x + sd * (160 - 150 * q), m.y - 20); g.rotate(sd * (.9 - .5 * q)); g.globalAlpha = env(p, .1, .15);
@@ -347,8 +365,8 @@ const pact = (k, n, gold) => c => { const d = base(c, {d:1400, dimA:.45, gc:gold
   if(gold){ c.rays(m.x, m.y - 30, 12, 'rgba(255,220,90,.85)', 260, 450, 900); c.burst(m.x, m.y - 40, {s:500, n:16, shape:'spark', cols:['#ffd23a', '#fff'], spd:240, size:6, life:600, front:true}); }
   c.snd(0, 'dark'); c.snd(500, gold ? 'chime' : 'smoke'); return d; };
 R['bargain.t1'] = pact('t1', 1); R['bargain.t2'] = pact('t2', 3); R['bargain.t3'] = pact('t3', 5, true);
-R['bargain.no'] = c => { const d = 1100; c.pulse(); c.dim(.4, 0, d, '30,4,8'); c.wash('#c0102a', .25, 150, 700); c.shake(6, 200, 500);
-  c.burst(c.W / 2, c.H * .45, {s:150, n:20, shape:'puff', cols:['rgba(200,30,40,.45)', 'rgba(60,0,10,.5)'], spd:360, size:20, life:800, grow:.4}); c.snd(150, 'dark'); c.snd(200, 'slam'); return d; };
+R['bargain.no'] = c => { const d = 1100; c.pulse(); c.dim(.32, 0, d, '14,6,20'); c.wash('#c0102a', .05, 150, 380); c.shake(5, 200, 400);
+  c.burst(c.W / 2, c.H * .45, {s:150, n:20, shape:'puff', cols:['rgba(150,30,60,.3)', 'rgba(50,10,40,.4)'], spd:360, size:20, life:800, grow:.4}); c.snd(150, 'dark'); c.snd(200, 'slam'); return d; };
 const MANOR = {candle:['#ffb04a', 'mote'], glint:['#ffd35a', 'coin'], scratch:['#c8b8e8', 'puff'], musicbox:['#ff9ad8', 'note']};
 for(const k in MANOR) R['manor.' + k] = c => { const [col, sh] = MANOR[k], d = base(c, {d:1400, dimA:.45, gc:col, ic:{m:(p, t) => ({ry:-62 * ease.io(seg(t, 320, 760))})}}), m = M(c);
   c.glow(m.x + 30, m.y, 200, col, 480, 800, .7, true);
@@ -367,23 +385,32 @@ R['embrace.embrace'] = c => { const d = base(c, {d:1500, dimA:.55, gc:'rgba(255,
   c.ring(m.x, m.y, 30, 260, 'rgba(255,40,60,.75)', 8, 700, 650); c.burst(m.x, m.y, {s:720, n:12, shape:'bat', cols:['#3a0a1a', '#5a0a20'], spd:520, size:11, life:800, spin:.3, front:true});
   c.snd(0, 'dark'); c.snd(680, 'heart'); return d; };
 R['embrace.refuse'] = LEAVE;
+/* Faehrmann: die Muenze dreht sich in der Luft und faellt in den schwarzen Fluss */
+const FERRYC = {copper:'#ff9a5a', silver:'#d8e4f4', gold:'#ffd35a'};
+for(const k in FERRYC) R['ferry.' + k] = c => { const col = FERRYC[k], d = base(c, {d:1300, dimA:.4, gc:col, ga:.45, ic:{glow:col, m:(p, t) => { const q = seg(t, 200, 900); return {y:-70 * Math.sin(q * Math.PI) + 26 * q, ry:720 * ease.io(q)}; }}}), m = M(c);
+  for(let i = 0; i < 3; i++) c.ring(m.x, m.y + 104, 14, 170 + i * 30, 'rgba(138,216,200,.7)', 4, 820 + i * 110, 480, false, .26);
+  c.burst(m.x, m.y + 96, {s:830, n:12, shape:'drop', cols:['#8ad8c8', '#d8fff6'], spd:250, dir:-Math.PI / 2, spread:1.5, size:4, life:460, grav:900, front:true});
+  c.snd(180, 'gem'); c.snd(820, 'water'); return d; };
 
 /* --- Mountain: Mine, Guild, Golem, Avalanche --- */
-R['mine.take'] = c => { const d = 1200, to = c.chips.length ? c.chips : [{x:c.W / 2, y:c.H * .2}]; c.pulse(); c.dim(.25, 0, d); const o = c.o;
-  to.forEach((r, i) => { for(let j = 0; j < 4; j++){ const s = 100 + i * 70 + j * 60, x0 = o.x + rr(-30, 30); c.draw(s, 650, (g, p) => { const q = ease.io(p), x = x0 + (r.x - x0) * q, y = o.y + (r.y - o.y) * q - Math.sin(q * Math.PI) * 120; g.translate(x, y); g.globalAlpha = cl((1 - p) / .1); SH.coin(g, 8, '', {ph:j, sp:.02}, p * 650); }, true); }
-    c.burst(r.x, r.y, {s:700 + i * 70, n:6, shape:'spark', cols:['#ffd35a', '#fff'], spd:120, size:4, life:400, front:true}); });
-  c.snd(100, 'sfx:coin'); c.snd(700, 'sfx:coinclink'); return d; };
+R['mine.take'] = c => { const d = base(c, {d:1200, gc:'rgba(255,211,90,.8)', ic:{m:(p, t) => ({x:-60 * (1 - ease.out(seg(t, 0, 420))), r:Math.sin(t * .03) * 4 * (1 - seg(t, 200, 520))})}}), m = M(c);
+  c.burst(m.x, m.y - 30, {s:420, n:16, shape:'coin', cols:['#ffc83a'], spd:400, dir:-Math.PI / 2, spread:1.9, size:8, life:760, grav:1000, front:true});
+  c.burst(m.x, m.y - 30, {s:430, n:7, shape:'gem', cols:['#4ae89a', '#4ab8ff', '#c86aff'], spd:330, dir:-Math.PI / 2, spread:1.7, size:7, life:740, grav:900, spin:2, front:true});
+  c.snd(0, 'creak'); c.snd(420, 'sfx:coin'); return d; };
 R['mine.leave'] = LEAVE;
-R['guild.don'] = c => { const d = 900, o = c.o, to = {x:c.W / 2, y:c.H * .22};
-  for(let j = 0; j < 4; j++) c.draw(j * 70, 560, (g, p) => { const q = ease.io(p), x = o.x + (to.x - o.x) * q, y = o.y + (to.y - o.y) * q - Math.sin(q * Math.PI) * 90; g.translate(x, y); g.globalAlpha = cl((1 - p) / .15); SH.coin(g, 8, '', {ph:j, sp:.02}, p * 560); }, true);
+R['guild.don'] = c => { const d = 900, o = c.o, pr = (roomScreen.querySelector('.pot-sum svg') || roomScreen.querySelector('.pot-sum') || document.body).getBoundingClientRect(), to = {x:pr.left + pr.width / 2, y:pr.top + pr.height / 2};   // Muenzen in den Topf
+  for(let j = 0; j < 4; j++) c.draw(j * 70, 560, (g, p) => { const q = ease.io(p), x = o.x + (to.x - o.x) * q, y = o.y + (to.y - o.y) * q - Math.sin(q * Math.PI) * 90; g.translate(x, y); g.globalAlpha = cl((1 - p) / .15); SH.coin(g, 13 * c.z, '', {ph:j, sp:.02}, p * 560); }, true);
   c.burst(to.x, to.y, {s:560, n:8, shape:'spark', cols:['#ffd35a', '#fff'], spd:140, size:5, life:400, front:true}); c.snd(0, 'sfx:coin'); c.snd(560, 'sfx:coinclink'); return d; };
 R['golem.feed'] = c => { const d = base(c, {d:1300, gc:'rgba(143,232,255,.85)', ic:{m:(p, t) => ({s:1 + .05 * Math.sin(t * .015)})}}), m = M(c);
   c.burst(m.x, m.y, {n:18, shape:'spark', cols:['#8fe8ff', '#fff'], spd:-220, size:5, life:700, jx:200, jy:100, drag:1, front:true});
   c.ring(m.x, m.y, 30, 180, 'rgba(143,232,255,.8)', 6, 650, 550); c.snd(0, 'chime'); return d; };
-R['golem.gem'] = c => { const d = 1100, m = {x:c.W / 2, y:c.H * .4}; c.dim(.3, 0, d); c.glow(m.x, m.y, 200, 'rgba(143,232,255,.9)', 450, 600, .7);
-  c.draw(0, 500, (g, p) => { const q = ease.io(p); g.translate(c.o.x + (m.x - c.o.x) * q, c.o.y + (m.y - c.o.y) * q - Math.sin(q * Math.PI) * 80); g.rotate(p * 3); SH.gem(g, 14, '#8fe8ff'); }, true);
-  c.burst(m.x, m.y, {s:480, n:20, shape:'shard', cols:['#bff4ff', '#8fe8ff', '#fff'], spd:320, size:6, life:600, grav:300, front:true}); c.ring(m.x, m.y, 20, 200, 'rgba(180,240,255,.8)', 6, 480, 550);
-  c.snd(0, 'swish'); c.snd(480, 'gem'); return d; };
+R['golem.gem'] = c => { const d = 1500, z = c.z, m = {x:c.W * .845, y:c.H * .6}, g0 = (S.heroes[c.info.h] || {gems:[]}).gems.find(g => g.id === c.info.gem), o = c.o; c.dim(.3, 0, d);   // der echte Edelstein ploppt auf und fliegt in die Brust des Golems
+  const w = document.createElement('div'); w.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0'; w.innerHTML = `<div style="position:absolute;left:-40px;top:-40px">${gemSVG(g0 || {type:'damage', tier:2}, 80)}</div>`;
+  c.glow(o.x, o.y - 40 * z, 120 * z, 'rgba(143,232,255,.9)', 0, 700, .5);
+  c.domEl(w, 0, 1160, (e, p, t) => { const q = cl((t - 520) / 640), u = q * q * (2.2 - 1.2 * q), k = t < 230 ? .6 + .46 * ease.out(t / 230) : 1.06 - .06 * cl((t - 230) / 150); e.style.opacity = String(Math.min(cl(t / 120), 1 - seg(q, .92, 1)));
+    e.style.transform = `translate(${(o.x + (m.x - o.x) * u).toFixed(1)}px,${(o.y - 40 * z + (m.y - o.y + 40 * z) * u - Math.sin(u * Math.PI) * 90 * z).toFixed(1)}px) rotate(${(20 * u).toFixed(1)}deg) scale(${(k * z * (1 - .45 * u)).toFixed(3)})`; });
+  c.burst(m.x, m.y, {s:1130, n:16, shape:'shard', cols:['#bff4ff', '#8fe8ff', '#fff'], spd:300, size:6, life:360, grav:300, front:true}); c.ring(m.x, m.y, 20, 150 * z, 'rgba(180,240,255,.8)', 5, 1130, 360);
+  c.snd(0, 'pop'); c.snd(560, 'fly'); c.snd(1130, 'gem'); return d; };
 R['golem.smash'] = c => { const d = base(c, {d:1300, gc:'rgba(143,232,255,.7)', ic:{m:(p, t) => ({x:t > 300 && t < 520 ? Math.sin(t * .8) * 6 : 0})}}), m = M(c);
   c.burst(m.x, m.y, {s:520, n:26, shape:'shard', cols:['#bff4ff', '#8fe8ff', '#5ab8e0'], spd:460, size:8, life:800, grav:600, front:true}); c.shake(6, 520, 380);
   c.glow(m.x, m.y, 220, 'rgba(200,245,255,.9)', 500, 450, .7, true); c.snd(500, 'slam'); c.snd(520, 'crack'); return d; };
@@ -455,10 +482,51 @@ R['tram.ride'] = c => { const d = base(c, {d:1300, gc:'rgba(240,192,112,.6)'}), 
   c.burst(m.x - 40, m.y - 60, {n:14, shape:'puff', cols:['rgba(230,230,240,.55)'], spd:160, dir:-Math.PI / 2, spread:1.2, size:14, life:1000, grav:-60, grow:.8, stagger:300});
   c.stream({s:300, n:22, shape:'streak', cols:['rgba(255,230,180,.8)'], d:900, spd:1800, size:4, a:.6, y0:c.H * .55, y1:c.H * .9, rtl:true});
   c.rise({s:600, n:12, shape:'mote', cols:['#9aff9a'], x:m.x, y:m.y + 80, w:120, spd:150, size:4, life:600, stagger:200}); c.snd(0, 'steam'); c.snd(250, 'sfx:ghit'); c.snd(600, 'heal'); return d; };
+/* Tunnel: die Woelbung rast heran, Dunkelheit, Funken, Licht am Ende (0,95 s) */
+R['tram.tunnel'] = c => { const d = 950, x = c.W / 2, y = c.H * .5, Rm = Math.hypot(c.W, c.H) * .62; c.pulse();
+  c.draw(0, d, (g, p, t) => { const k = Math.min(seg(t, 60, 260), 1 - seg(t, 760, d)); const gr = g.createRadialGradient(x, y, 30, x, y, Rm); gr.addColorStop(0, `rgba(20,10,6,${(.7 * k).toFixed(3)})`); gr.addColorStop(.45, `rgba(8,4,3,${(.94 * k).toFixed(3)})`); gr.addColorStop(1, `rgba(4,2,2,${k.toFixed(3)})`); g.fillStyle = gr; g.fillRect(0, 0, c.W, c.H); });
+  for(let i = 0; i < 5; i++) c.draw(60 + i * 120, 380, (g, p) => { const q = ease.in(p), r = 60 + (Rm - 60) * q; g.globalAlpha = Math.min(1, p * 5) * (1 - seg(p, .85, 1));
+    g.beginPath(); g.arc(x, y + r * .12, r, Math.PI, 0); g.lineTo(x + r, y + r * .8); g.moveTo(x - r, y + r * .12); g.lineTo(x - r, y + r * .8);
+    g.lineCap = 'butt'; g.strokeStyle = DK; g.lineWidth = 12 + r * .2; g.stroke(); g.strokeStyle = i % 2 ? '#6a3a26' : '#7e4a30'; g.lineWidth = 5 + r * .15; g.stroke(); g.strokeStyle = 'rgba(255,190,120,.22)'; g.lineWidth = 1.5 + r * .012; g.stroke(); });
+  const L = Array.from({length:34}, () => ({a:rnd() * 6.283, s:rnd(), w:rr(1.2, 3.4), c:rnd() < .35 ? '#ffb070' : '#f4e8d8'}));
+  c.draw(170, 640, (g, p, t) => { g.lineCap = 'round'; for(const q of L){ const u = (q.s + t / 420) % 1, r0 = 70 + Rm * u * u, r1 = r0 + 30 + 190 * u; g.globalAlpha = env(p, .15, .25) * .6 * Math.min(1, u * 4); g.strokeStyle = q.c; g.lineWidth = q.w; g.beginPath(); g.moveTo(x + Math.cos(q.a) * r0, y + Math.sin(q.a) * r0); g.lineTo(x + Math.cos(q.a) * r1, y + Math.sin(q.a) * r1); g.stroke(); } });
+  c.burst(x, y - c.H * .32, {s:330, n:20, shape:'spark', cols:['#fff6b0', '#ff9a3a'], spd:520, dir:Math.PI / 2, spread:2.6, size:5, life:420, grav:700, front:true});
+  c.glow(x, y, 330, 'rgba(255,224,170,.95)', 690, 260, .8, true); c.shake(5, 240, 480);
+  c.snd(0, 'steam'); c.snd(60, 'rumble'); c.snd(330, 'weld'); return d; };
+R['tram.tunnel'].real = true; R['tram.tunnel'].free = 210;   // ab hier (dunkel) laufen die HP-Leisten mit
 R['tram.leave'] = c => { const d = 1000; c.dim(.28, 0, d); c.stream({n:20, shape:'puff', cols:['rgba(230,230,240,.5)'], d:950, spd:900, size:16, y0:c.H * .3, y1:c.H * .8, a:.8}); c.snd(0, 'steam'); return d; };
 
+/* Replicator: Maschine klappt auf, Karte in die linke Kammer, Strom, rechts das Ergebnis; die Karte selbst fliegt danach ueber evgain.js weiter (Startpunkt c.spot) */
+const REP = (kind, d) => { const f = c => { const m = {x:c.W / 2, y:c.H * .5}, z = c.z * .9, card = c.info.card, hot = kind !== 'careful', MW = 300, MH = 560, P = (x, y) => ({x:m.x + (x - MW / 2) * z, y:m.y + (y - MH / 2) * z});
+  c.pulse(); c.dim(.6, 0, d, '10,8,18');
+  const el = document.createElement('div'); el.style.cssText = `position:absolute;left:${m.x - MW / 2}px;top:${m.y - MH / 2}px;width:${MW}px;height:${MH}px;transform-origin:50% 50%`;
+  el.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" width="${MW}" height="${MH}" style="overflow:visible"><defs>${citRepMachine.defs || ''}</defs>${citRepMachine({dial:kind === 'careful' || kind === 'recycle' ? -55 : 55})}</svg>`;
+  const amp = kind === 'leave' ? 0 : hot ? 3 : 1.6;
+  c.domEl(el, 0, d, (e, p, t) => { const a = ease.back(cl(t / 150)), b = cl((t - (d - 150)) / 150), sh = t > 260 && t < 520 ? amp : 0; e.style.opacity = String(cl(t / 90) * (1 - b)); e.style.transform = `translate(${(Math.sin(t * .9) * sh).toFixed(1)}px,${(Math.cos(t * .7) * sh * .6).toFixed(1)}px) scale(${(z * (.86 + .14 * a)).toFixed(3)})`; });
+  if(kind === 'leave'){ const off = document.createElement('div'); off.style.cssText = `position:absolute;left:${m.x - MW / 2}px;top:${m.y - MH / 2}px;width:${MW}px;height:${MH}px`; c.glow(m.x, m.y, 240 * z, 'rgba(184,144,255,.8)', 60, 240, .6, true); c.draw(230, d - 230, (g, p) => { g.globalAlpha = .5 * env(p, .3, .5); g.fillStyle = '#0a0812'; g.beginPath(); g.roundRect(P(10, 0).x, P(0, 20).y, 280 * z, 520 * z, 20); g.fill(); }, true); c.snd(60, 'snap'); c.snd(160, 'unsmoke'); return d; }
+  const S = .66 * z, L = P(78, 256), Q = P(222, 256), mk = cd => { const w = document.createElement('div'); w.style.cssText = 'position:absolute;left:0;top:0;width:140px;height:214px;transform-origin:50% 50%'; const ce = makeCard(cd); ce.style.margin = '0'; w.appendChild(ce); const bl = document.createElement('i'); bl.style.cssText = 'position:absolute;inset:0;border-radius:10px;background:#120804;opacity:0'; w.appendChild(bl); w.bl = bl; return w; };
+  const put = (e, x, y, s, r = 0, sy = 1) => { e.style.transform = `translate(${x - 70}px,${y - 107}px) rotate(${r}deg) scale(${s},${s * sy})`; };
+  c.domEl(mk(card), 60, d - 60, (e, p, t) => { t += 60; const q = ease.out(seg(t, 60, 250)); let y = m.y + c.H * .5 + (L.y - m.y - c.H * .5) * q, sy = 1, o = cl((t - 60) / 60), r = 10 * (1 - q);
+    if(kind === 'recycle'){ EVOFX.gone = {id:card.id, t:performance.now()}; const u = ease.in(seg(t, 300, 560)); sy = 1 - .94 * u; y += 107 * S * u; if(u >= 1) o = 0; }
+    else if(kind === 'fail'){ const u = seg(t, 480, 700); e.bl.style.opacity = String(.85 * cl(u * 1.6)); r = Math.sin(t * .2) * 3 * (u > 0 && u < .5 ? 1 : 0); y += 26 * ease.in(u); o *= 1 - ease.in(u); }
+    else o *= 1 - cl((t - (d - 150)) / 110);
+    e.style.opacity = String(o); put(e, L.x, y, S, r, sy); });
+  c.snd(60, 'swish'); c.snd(250, 'rumble');
+  const col = kind === 'careful' ? '#a8dcff' : '#ffb070';
+  c.draw(260, 260, (g, p, t) => { const n = Math.floor(t / 36); g.lineCap = 'round'; g.lineJoin = 'round'; for(let i = 0; i < (hot ? 4 : 3); i++){ const y = L.y + (((n * 37 + i * 53) % 100) / 100 - .5) * 150 * z, y2 = Q.y + (((n * 61 + i * 29) % 100) / 100 - .5) * 150 * z; g.beginPath(); g.moveTo(L.x + 30 * z, y); for(let j = 1; j < 6; j++) g.lineTo(L.x + 30 * z + (Q.x - L.x - 60 * z) * j / 6, y + (y2 - y) * j / 6 + (((n * 17 + i * 31 + j * 47) % 21) - 10) * z); g.lineTo(Q.x - 30 * z, y2);
+    g.globalAlpha = env(p, .15, .2); g.strokeStyle = DK; g.lineWidth = 7 * z; g.stroke(); g.strokeStyle = col; g.lineWidth = 4 * z; g.stroke(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.3 * z; g.stroke(); } }, true);
+  if(kind === 'recycle'){ c.burst(L.x, L.y + 90 * z, {s:320, n:26, shape:'grain', cols:['#efe2bc', '#c8b48a', '#8a6a4a'], spd:230, dir:-Math.PI / 2, spread:2.2, size:5, life:420, grav:900, front:true, stagger:180});
+    c.burst(Q.x, Q.y, {s:500, n:9, shape:'coin', cols:['#ffc83a'], spd:320, dir:-Math.PI / 2, spread:1.5, size:8, life:380, grav:900, front:true}); c.glow(Q.x, Q.y, 110 * z, 'rgba(255,220,120,.9)', 480, 240, .7, true); c.snd(320, 'crack'); c.snd(500, 'sfx:coin'); c.spot(Q.x, Q.y, .5); }
+  else if(kind === 'fail'){ c.glow(L.x, L.y, 150 * z, 'rgba(255,140,60,.95)', 470, 260, .8, true); c.burst(L.x, L.y, {s:480, n:26, shape:'spark', cols:['#fff6b0', '#ff8a2a'], spd:420, size:5, life:400, grav:700, front:true}); c.burst(L.x, L.y, {s:520, n:10, shape:'puff', cols:['rgba(60,50,50,.55)'], spd:120, dir:-Math.PI / 2, spread:1.6, size:18, life:420, grav:-120, grow:.8, front:true});
+    c.shake(5, 480, 220); c.snd(470, 'slam'); c.snd(490, 'crack'); c.spot(L.x, L.y, .5); EVOFX.gone = {id:card.id, t:performance.now()}; }
+  else { c.glow(Q.x, Q.y, 170 * z, hot ? 'rgba(255,200,130,.95)' : 'rgba(200,236,255,.95)', 500, 260, .85, true); c.ring(Q.x, Q.y, 30 * z, 150 * z, hot ? 'rgba(255,180,110,.8)' : 'rgba(180,230,255,.8)', 5, 520, 300, true);
+    const cp = mk({...card, gems:[], id:'copy', foil:kind === 'careful' ? false : card.foil}); c.domEl(cp, 520, d - 520, (e, p, t) => { e.style.opacity = String(cl(t / 60)); put(e, Q.x, Q.y, S * (.8 + .2 * ease.back(cl(t / 150)))); });
+    c.snd(510, 'chime'); c.spot(Q.x, Q.y, S); }
+  return d; }; f.real = true; return f; };
+R['replicator.do_careful'] = REP('careful', 800); R['replicator.do_ok'] = REP('ok', 800); R['replicator.do_fail'] = REP('fail', 800); R['replicator.do_recycle'] = REP('recycle', 780); R['replicator.leave'] = REP('leave', 460);
+
 /* --- Allgemeine Events --- */
-R['forge.swing'] = c => { const d = 800, m = c.o; c.burst(m.x, m.y, {n:22, shape:'spark', cols:['#ffb04a', '#ffe08a', '#fff'], spd:340, dir:-Math.PI / 2, spread:2.4, size:5, life:600, grav:600, front:true}); c.glow(m.x, m.y, 140, 'rgba(255,150,60,.9)', 0, 500, .6); c.snd(0, 'sfx:hammer'); return d; };
+R['forge.swing'] = c => { c.snd(0, 'sfx:hammer'); return 300; };   // die Werkstatt geht sofort auf, nur der Schlag klingt
 const ARENA = {easy:['#ffd35a', 12], medium:['#ff9a3a', 18], hard:['#ff4a3a', 26]};
 for(const k in ARENA) R['arena.' + k] = c => { const [col, n] = ARENA[k], d = base(c, {d:1300, gc:col}), m = M(c);
   c.ring(m.x, m.y, 40, 300, col, 7, 300, 700); c.rise({s:300, n, shape:'petal', cols:[col, '#fff', '#ffe08a'], x:c.W / 2, y:c.H + 10, w:c.W * .45, spd:520, size:5, life:1000, grav:400, stagger:250, spin:6});
@@ -473,11 +541,19 @@ R['buddy.hero'] = c => { const d = 700; c.burst(c.o.x, c.o.y, {n:14, shape:'spar
 
 /* ---------------------------------------------------------------- Abspielen */
 const own = h => { try { return !h || mine(h.id || h); } catch(x){ return true; } };   // 12.12.: Pro-Held-Wahl: Animation + Klang nur beim Spieler, der diesen Helden steuert
+/* Rezepte mit f.real = true sind bereits in echter Zeit geschrieben */
+const PACE = d => d <= 1000 ? Math.max(360, d * .42) : Math.min(780, Math.max(560, d * .46));   // echte Laenge je Rezeptlaenge
+const TAIL = 130;                                                                                   // so viel frueher setzt das Ergebnis ein
 async function play(type, key, info = {}, opt = {}){
-  const f = R[type + '.' + key]; if(!f || !on() || (info && info.h && !own(info.h))) return;
+  const f = R[type + '.' + key] || R[type + '.*']; if(!f || !on() || (info && info.h && !own(info.h))) return;
   try { layer(); seed = (type + key).split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7) || 1;
-    const c = mkCtx(type, key, info), d = Math.min(1800, f(c) || 0);
-    kick(); if(opt.noWait) return; await until(E.t + d - 120);
+    let T; if(!opt.noWait) mkCtx(type, key, info).spot(innerWidth / 2, innerHeight * .45, .45);
+    if(calm()){ const c = mkCtx(type, key, info); T = 340; c.dim(.25, 0, T); c.icon({d:T, sc:2, fly:1, fo:120, o:c.mid}); }
+    else { const t0 = E.t, a = E.items.length, b = E.cues.length, D = f(mkCtx(type, key, info)) || 600; T = f.real ? D : PACE(D);
+      const k = D / T, w = v => t0 + (v - t0) / k;   // Rezeptzeit -> echte Zeit
+      if(k !== 1){ for(const it of E.items.slice(a)){ const g = it.f; it.s = w(it.s); it.d /= k; it.f = (x, p, t) => g(x, p, t * k); if(it.dim) it.d += 150; }   // Abdunkeln laeuft nahtlos in die Gewinn-Anzeige ueber
+        for(const q of E.cues.slice(b)) q.at = w(q.at); } }
+    kick(); if(opt.noWait) return; await until(E.t + (f.free || T - TAIL));
   } catch(x){ console.error('evoptfx', type, key, x); }
 }
 const BTN_LEAVE = {pass:1, leave:1, none:1, stop:1, keep:1};
@@ -497,9 +573,10 @@ function keyFor(ev, v){ const t = ev.type;
   try { const ev = S.event, t = ev && ev.type, h = a && a.h && S.heroes[a.h];
     if(ev && a){
       if(t === 'embrace' && a.op === 'drink' && h && own(h) && !h.dead && !(ev.picked || {})[h.id] && !(a.v === 'embrace' && h.embrace)) await play(t, a.v, {v:a.v, h:h.id});
+      else if(t === 'ferry' && a.op === 'coin' && h && own(h) && !(ev.coins || {})[a.tgt]) await play(t, a.coin, {v:a.coin, h:h.id});
       else if(t === 'fortune' && a.op === 'fwalk' && h && own(h)) await play(t, 'walk', {el:roomScreen.querySelector('.fs-walk, [data-op="fwalk"], #fsWalk')});
       else if(t === 'guild' && a.op === 'donate' && h && !ev.closed && (h.gold || 0) > 0 && a.amt > 0 && own(h)) play(t, 'don', {el:roomScreen.querySelector(`.gdon[data-h="${a.h}"][data-a="${a.amt}"]`)}, {noWait:true});
-      else if(t === 'golem' && a.op === 'feedgem' && ev.stage === 'feed' && !ev.fed && h && own(h)) await play(t, 'gem', {el:roomScreen.querySelector(`.fdg[data-g="${a.gem}"]`)});
+      else if(t === 'golem' && a.op === 'feedgem' && ev.stage === 'feed' && !ev.fed && h && own(h)) await play(t, 'gem', {h:a.h, gem:a.gem, el:roomScreen.querySelector(`.fdg[data-g="${a.gem}"]`)});
       else if(t === 'forge' && a.op === 'forgeview' && a.open && !ev.view) play(t, 'swing', {el:roomScreen.querySelector('#evAct')}, {noWait:true});
       else if(t === 'anomaly' && a.op === 'enter' && !ev.entered) await play(t, 'enter', {el:roomScreen.querySelector('#evAct')});
       else if(t === 'buddy' && a.op === 'buddymod') play(t, 'mod', {el:roomScreen.querySelector(`.buddyopt[data-i="${a.i}"]`)}, {noWait:true});
@@ -516,7 +593,7 @@ function keyFor(ev, v){ const t = ev.type;
 @keyframes evoHov{0%,100%{filter:drop-shadow(0 8px 8px rgba(0,0,0,.55)) drop-shadow(0 0 6px color-mix(in srgb,var(--ac,#ffd35a) 55%,transparent))}50%{filter:drop-shadow(0 10px 9px rgba(0,0,0,.5)) drop-shadow(0 0 14px color-mix(in srgb,var(--ac,#ffd35a) 85%,transparent))}}
 @media (prefers-reduced-motion:reduce){.ev2-obj:hover .ev2-ic,.evx-fight:hover .door-ic{animation:none}}`; document.head.appendChild(st); }
 
-return {play, R, snd, keyFor, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
+return {play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 1600 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
 })();
 
 /* 12.12. (Nutzer): Klicksperre 0,4 s nach Betreten eines Events – wer gerade auf "Event" klicken wollte, waehlt sonst sofort eine Option */

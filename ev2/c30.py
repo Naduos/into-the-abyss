@@ -107,6 +107,7 @@ _files += ['ctrbadge.js']   # 16.12.: Zaehler-Plakette (Ereignis x N) + 'Now:'-W
 _files += ['intenticons.js']   # 16.12.: Gegner-Absichtssymbole neu (Runde 3, /tmp/intentneu3/icons.js), Huelle um intentHTML, SVG.atkKw_*
 _files += ['intentplate.js']   # 16.12.: Absichts-Platten (Farbe je Kategorie, geteilte Platte, Boss-Sonderplatten, War Horn/Swaying); legt seine Huelle erst nach dem Laden als aeusserste
 _files += ['golemtick.js']   # 21.12.: verbuendeter Golem: Dauer-Status laufen zu Rundenbeginn ab (nicht in S.party), Namensschild 'Bob'
+_files += ['evgain.js']   # 22.12.: Event-Auswahl: HP-Leisten, Karten und Gems ploppen auf und fliegen ins Inventar (alte Fenster entfernt ev2/evgain_cut.py)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)

@@ -510,8 +510,8 @@ const C3_FLOAT_MUTE = [/^\+\d+ Block$/, /^−\d+ Block$/, /^-\d+ Block$/, /^Bloc
 function buddyGacha(ev){
   buddyAnimFor = ev.rolled; evUi.animating = true; evUi.menu = false;
   const g = $('#gacha'), btn = $('#evAct'); if(!g || !btn){ evUi.animating = false; return; }
-  const upto = Math.max(0, RARITY_ORDER.indexOf(ev.rarity)), N = RARITY_ORDER.length * 2 + upto + 1;
-  const seq = []; for(let i = 0; i < N; i++){ const p = i / (N - 1); seq.push([RARITY_ORDER[i % RARITY_ORDER.length], Math.round(70 + 430 * Math.pow(p, 2.6))]); }
+  const upto = Math.max(0, RARITY_ORDER.indexOf(ev.rarity)), N = RARITY_ORDER.length + upto + 1;   // 22.12.: eine Runde statt zwei, insgesamt etwa 1,6 s
+  const seq = []; for(let i = 0; i < N; i++){ const p = i / (N - 1); seq.push([RARITY_ORDER[i % RARITY_ORDER.length], Math.round(45 + 170 * Math.pow(p, 2.4))]); }
   g.classList.remove('spin', 'hit'); g.classList.add('bg-roll'); btn.onclick = null; btn.style.pointerEvents = 'none';   // nicht „disabled“: sonst greift das globale Grau für gesperrte Knöpfe
   btn.style.minWidth = Math.max(btn.offsetWidth, 270) + 'px';
   let pips = g.querySelector('.bg-pips');
@@ -527,7 +527,7 @@ function buddyGacha(ev){
       P.forEach((p, k) => p.classList.toggle('on', k === ri));
       g.classList.remove('bg-tick'); void g.offsetWidth; g.classList.add('bg-tick');
       try { AUDIO.sfx('gtick', {p:ri, last:i === seq.length}); } catch(e){}
-      return setTimeout(step, i === seq.length ? 260 : ms);
+      return setTimeout(step, i === seq.length ? 160 : ms);
     }
     // Treffer
     g.classList.remove('bg-tick', 'bg-roll'); g.classList.add('bg-hit');
@@ -536,7 +536,7 @@ function buddyGacha(ev){
     for(let k = 0; k < 14; k++){ const a = k / 14 * Math.PI * 2 + Math.random() * .3, d = 70 + Math.random() * 50; sp.insertAdjacentHTML('beforeend', `<i style="--dx:${Math.cos(a) * d * 1.6}px;--dy:${Math.sin(a) * d}px;--dl:${Math.random() * 90}ms"></i>`); }
     g.appendChild(sp); setTimeout(() => sp.remove(), 1300);
     try { AUDIO.sfx('ghit', {p:upto}); } catch(e){}
-    setTimeout(() => { evUi.animating = false; if(alive()){ evUi.menu = true; showEvent(); } }, 1250);
+    setTimeout(() => { evUi.animating = false; if(alive()){ evUi.menu = true; showEvent(); } }, 650);
   };
   step();
 }

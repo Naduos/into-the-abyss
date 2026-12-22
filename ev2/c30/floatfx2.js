@@ -261,6 +261,7 @@ function fx2Match(s){
 window.FX2_MAP = FX2_MAP; window.fx2Match = fx2Match;
 const _ft = floatText;
 floatText = function(u, t, cls){
+  try { if(S.phase === 'event' && S.event && typeof EVGAIN !== 'undefined' && !(S.enemies || []).some(e => !e.dead)) return; } catch(e){}   // Events: Gewinne/Verluste zeigt evgain.js, nichts doppelt
   try {
     if(u && !window.FX2_OFF){ const r = fx2Match(String(t)); if(r){ try { play(u, r.t, r.m, r.arg); } catch(e){ console.warn('fx2', e); } return; } }
   } catch(e){ console.error(e); }

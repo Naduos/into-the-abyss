@@ -8,10 +8,10 @@
    kein Laeuten mehr, die Toten verstummen, der Warden ist 2 Angriffe lang Silenced (-25 % Schaden). Warden faellt: die Glocke verstummt mit ihm.
    Hard: Glocke +20 % HP, Passive Funeral Toll (beim Laeuten zusaetzlich 1 Weak auf alle Helden, 2 Restless Dead). */
 (() => {
+const wait = ms => new Promise(r => setTimeout(r, ms));
 const ART = (typeof EV0812_ART !== 'undefined' && EV0812_ART) || {};
 const K = '#1a0e04';
 const fx = () => { try { return !PREVIEW && !FASTFWD && !gxOff(); } catch(x){ return false; } };
-const wait = ms => new Promise(r => setTimeout(r, ms));
 const alive_ = () => heroList().filter(h => !h.dead);
 const pct = (h, p) => Math.round(h.maxHp * p);
 
@@ -229,41 +229,6 @@ EV3_AFTER.bell = () => {};
 BIOME_EVENTS.forest.push('fairyring'); BIOME_EVENTS.night.push('sleeplessbell'); BIOME_EVENTS.desert.push('glassstorm');
 
 const hitFx = (h, cols, shape = 'shard') => { if(!fx() || !mine(h.id)) return; try { AX.flash(h, cols[0], {b:1.35, dur:300}); AX.sparks(h, cols, 14, {dist:56, sz:5, shape, spin:4, dur:560}); } catch(x){} };
-const FXQ = new Map();                                                     // h.id -> Promise der Anzeige (Zustand steht schon, nur die Folgeanimation wartet)
-{ const _hp = ev2HeroPick;
-  ev2HeroPick = async function(ev, h, o){
-    const r = await _hp.apply(this, arguments);
-    try { const p = h && FXQ.get(h.id); if(p){ FXQ.delete(h.id); if(alive_().every(x => ev.picks[x.id])) await p; } } catch(x){}   // nur der letzte Held haelt den Abschluss an, sonst laeuft die Anzeige nebenher
-    return r; }; }
-
-/* Karte zeigen: Upgrade (vorhandene Hammer-Animation) bzw. Foil (Enthuellung mit Glanz) */
-async function upFx(h, cards, at){
-  if(!fx() || !mine(h.id)) return; await wait(at);
-  for(const c of cards){ try { const oe = makeCard({...c, upgraded:false}); gxUpgradeFx(oe, () => makeCard(c)); } catch(x){ continue; } await wait(2900 * gxK()); }
-}
-async function foilFx(h, c, at){
-  if(!fx() || !mine(h.id)) return; await wait(at);
-  try {
-    const k = gxK(), T = 2600 * k, L = gxLayer('gxup', T + 80);
-    L.innerHTML = '<div class="gxup-dim"></div>'; L.firstChild.animate([{opacity:0}, {opacity:1, offset:.08}, {opacity:1, offset:.9}, {opacity:0}], {duration:T, fill:'forwards'});
-    const st = document.createElement('div'); st.className = 'gxup-card'; st.appendChild(makeCard({...c, foil:false})); L.appendChild(st);
-    const sc = Math.min(innerWidth / 1280, innerHeight / 720) * 1.5; st.style.transform = `translate(-50%,-50%) scale(${sc})`;
-    st.animate([{opacity:0, transform:`translate(-50%,-46%) scale(${sc * .9})`}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.1}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.9}, {opacity:0, transform:`translate(-50%,-50%) scale(${sc})`}], {duration:T, fill:'forwards'});
-    setTimeout(() => { if(!L.isConnected) return;
-      const ne = makeCard(c); ne.style.cssText += ';position:absolute;left:0;top:0;margin:0'; st.appendChild(ne);
-      const rv = ne.animate([{clipPath:'circle(0% at 50% 50%)'}, {clipPath:'circle(75% at 50% 50%)'}], {duration:620 * k, easing:'cubic-bezier(.3,.6,.4,1)', fill:'forwards'});
-      rv.onfinish = () => { const old = st.firstChild; if(old && old !== ne) old.remove(); ne.style.position = ''; ne.style.left = ''; ne.style.top = ''; ne.style.margin = ''; try { rv.cancel(); } catch(x){} ne.style.clipPath = ''; };
-      ne.animate([{filter:'brightness(3) saturate(0)'}, {filter:'brightness(1.4)', offset:.4}, {filter:'none'}], {duration:900 * k});
-      st.animate([{filter:'drop-shadow(0 0 0 rgba(255,154,216,0))'}, {filter:'drop-shadow(0 0 34px rgba(255,154,216,1))', offset:.3}, {filter:'drop-shadow(0 0 12px rgba(143,232,255,.6))'}], {duration:1200 * k, fill:'forwards'});
-      const r = st.getBoundingClientRect();
-      for(let i = 0; i < 26; i++){ const sp = document.createElement('i'); sp.className = 'gxup-spark'; sp.style.left = (r.left + r.width / 2) + 'px'; sp.style.top = (r.top + r.height / 2) + 'px'; L.appendChild(sp);
-        const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 190;
-        sp.animate([{transform:'translate(0,0) scale(1)', opacity:1}, {transform:`translate(${Math.cos(a) * v}px,${Math.sin(a) * v}px) scale(.2)`, opacity:0}], {duration:(500 + Math.random() * 600) * k, easing:'cubic-bezier(.15,.6,.5,1)', fill:'forwards'}); }
-      try { AUDIO.sfx('upgraded'); AUDIO.sfx('reveal'); } catch(x){}
-    }, 700 * k);
-    await wait(T);
-  } catch(x){ console.error('ev0812 foilFx', x); }
-}
 const noBack = f => { try { if(typeof RW !== 'undefined') RW.noBack = 1; return f(); } finally { try { if(typeof RW !== 'undefined') RW.noBack = 0; } catch(x){} } };
 const cardRar = c => (CARDS[c.key] || {}).rarity;
 const cardTyp = c => (CARDS[c.key] || {}).type;
@@ -292,8 +257,7 @@ EV3_PICK.fairyring = (ev, h, o) => {
   if(o.id === 'dance'){
     const ups = shuffle(h.deck.filter(canUpgrade)).slice(0, 2); ups.forEach(c => { c.upgraded = true; });
     evHurt(h, pct(h, .15)); hitFx(h, ['#ff9ad8', '#fff', '#ffd8f0'], 'glint'); updateUnit(h);
-    const T = GXE(sn, {title:'The dance', theme:'crystal', col:'#ff9ad8', notes:ups.map(c => `${cardName(c)} is upgraded`)}) || 0;
-    if(fx() && mine(h.id)) FXQ.set(h.id, upFx(h, ups, T + 150));
+    GXE(sn, {title:'The dance', theme:'crystal', col:'#ff9ad8'});   // Upgrades zeigt evgain.js (Schnappschuss-Vergleich)
   }
   if(o.id === 'offer'){
     const g = evL([40, 55, 70, 85]); h.gold -= g; floatText(h, `-${g} Gold`, 'dmg'); try { histGold(h, -g); } catch(x){}
@@ -311,7 +275,7 @@ EV3_ACT.fairyring = async (ev, a, h) => {
   const sn = GXS();
   noBack(() => { evRemoveCard(h, c.id); h.deck.push(newCard(pick(pool))); });
   ev.pend[h.id] = []; updateUnit(h);
-  GXE(sn, {title:'A fair trade', theme:'crystal', col:'#ff9ad8', notes:['The Fae smile. Nobody can say who got the better deal.']});
+  GXE(sn, {title:'A fair trade', theme:'crystal', col:'#ff9ad8', lost:'give', notes:['The Fae smile. Nobody can say who got the better deal.']});
   return ev2HeroCheck(ev);
 };
 { const _ch = ev2ClaimHTML;
@@ -328,7 +292,7 @@ EV3_ACT.fairyring = async (ev, a, h) => {
       const grid = roomScreen.querySelector('.ev2-cgrid'); if(!grid) return r; grid.innerHTML = '';
       sortCards(h.deck).forEach(card => {
         const ok = swapOk(card), w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(card); w.appendChild(el);
-        if(ok){ el.classList.add('pickable'); el.onclick = () => { if(busy()) return; try { gxPoofFx(el); el.style.visibility = 'hidden'; } catch(x){} setTimeout(() => dispatch({t:'ev', op:'claim', h:h.id, card:card.id}), 900); }; }
+        if(ok){ el.classList.add('pickable'); el.onclick = () => { if(busy()) return; dispatch({t:'ev', op:'claim', h:h.id, card:card.id}); }; }
         else { el.style.opacity = .45; w.insertAdjacentHTML('beforeend', `<div class="evbtns"><span class="keys">${swapWhy(card)}</span></div>`); }
         grid.appendChild(w); });
       grid.querySelectorAll('.card').forEach(x => { try { fitCardDesc(x); } catch(e){} });
@@ -358,7 +322,6 @@ EV3_RESOLVE.sleeplessbell = async (ev, v) => {
   }
   const sn = GXS();
   if(v === 'pray'){
-    await bellPrayFx();   // 08.12. (Nutzer): kurze Gebets-Animation, Heilung 40 %
     alive_().forEach(h => { evHeal(h, .4); h.deck.push(newCard('hex')); floatText(h, '+1 Hex', 'status-f'); updateUnit(h); });
     GXE(sn, {title:'A prayer for the dead', theme:'curse', col:'#ffd86a', notes:['The dead rest easier. A Hex lingers.']});
     return ev2Finish();
@@ -388,8 +351,7 @@ EV3_PICK.glassstorm = (ev, h, o) => {
   if(o.id === 'walk'){
     const c = pick(h.deck.filter(foilOk));
     evHurt(h, pct(h, .2)); hitFx(h, cy); if(c) c.foil = true; updateUnit(h);
-    const T = GXE(sn, {title:'Into the storm', theme:'crystal', col:'#7ad8f0', notes:c ? [`${cardName(c)} is now Foil`] : []}) || 0;
-    if(c && fx() && mine(h.id)) FXQ.set(h.id, foilFx(h, c, T + 150));
+    GXE(sn, {title:'Into the storm', theme:'crystal', col:'#7ad8f0'});
   }
   if(o.id === 'statue'){
     rwSrc('glass storm statue'); h.gems.push(rollGem('gem', h), rollGem('gem', h));
@@ -403,26 +365,3 @@ EV3_PICK.glassstorm = (ev, h, o) => {
 { const st = document.createElement('style'); st.id = 'ev0812Css'; st.textContent = '.evx-fairyring,.evx-sleeplessbell,.evx-glassstorm{--evx-dummy:0}'; document.head.appendChild(st); }
 window.EV0812 = {tollN, doToll, swapOk, foilOk};
 })();
-
-/* 08.12.: Gebets-Animation fuer "Pray for the Dead" (ca. 1,6 s, nur Optik): warmes Kerzenlicht, ein Lichtschein faellt herab,
-   goldene Seelenlichter steigen von den Graebern auf und verblassen. */
-async function bellPrayFx(){
-  if(typeof PREVIEW !== 'undefined' && PREVIEW) return;
-  try {
-    if(!document.getElementById('bellPrayCss')){ const st = document.createElement('style'); st.id = 'bellPrayCss'; st.textContent = `
-#bellPray{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden;animation:bpFade 1.7s ease-in-out forwards}
-#bellPray .bp-glow{position:absolute;left:50%;top:58%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.55),rgba(255,190,90,.18) 40%,transparent 70%);animation:bpGlow 1.7s ease-in-out forwards}
-#bellPray .bp-ray{position:absolute;left:50%;top:-10%;width:26vmin;height:80%;margin-left:-13vmin;background:linear-gradient(180deg,rgba(255,236,180,.0),rgba(255,230,160,.35) 45%,rgba(255,220,140,0));filter:blur(6px);transform-origin:top center;animation:bpRay 1.7s ease-out forwards}
-#bellPray .bp-mote{position:absolute;bottom:18%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff6d6,#ffd86a 55%,rgba(255,200,90,0) 72%);box-shadow:0 0 10px 3px rgba(255,214,110,.6);opacity:0;animation:bpRise 1.5s ease-out forwards}
-@keyframes bpFade{0%{background:rgba(10,8,20,0)}25%{background:rgba(10,8,20,.35)}75%{background:rgba(10,8,20,.35)}100%{background:rgba(10,8,20,0)}}
-@keyframes bpGlow{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
-@keyframes bpRay{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
-@keyframes bpRise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-42vh) scale(1.1)}}`; document.head.appendChild(st); }
-    const o = document.createElement('div'); o.id = 'bellPray';
-    let h = '<div class="bp-glow"></div><div class="bp-ray"></div>';
-    for(let i = 0; i < 14; i++){ const x = 18 + (i * 61 % 64), d = (i % 7) * 0.08; h += `<div class="bp-mote" style="left:${x}%;animation-delay:${d}s"></div>`; }
-    o.innerHTML = h; document.body.appendChild(o);
-    try { AUDIO.sfx('chime'); } catch(e){}
-    await new Promise(r => setTimeout(r, 1700)); o.remove();
-  } catch(e){}
-}
