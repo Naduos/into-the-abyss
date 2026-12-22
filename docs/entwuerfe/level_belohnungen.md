@@ -121,3 +121,38 @@ Pro Level also 3 bis 7 Runs, ein Stern nach 60 alle ~80 Runs. Der Übergang ist 
   - Animationen nur transform/opacity (Laternen schwingen, Banner weht, Augen glimmen, Rabe neigt Kopf, Irrlichter schweben, Prismatic-Rahmen dreht).
 - Kartenrücken in `cardback.js` (`CARD_BACKS`, Feld `lvl`): `sunken` 28, `moth` 38, `tome` 45, `wisp` 47, `gate` 60, alle animiert. `cardback_ui.js`: `cbOwned` gibt Rücken mit `lvl` ab diesem Spielerlevel frei (`cosmLvlOwned(lvl)` falls vorhanden, sonst `metaLoad().lvl`), Hinweis „Reach player level N.“.
 - Bilder: `bilder/cosmetics/` (icons_vorher_nachher, icons_klein, frames, camp_deko_wald, camp_deko_citadel, camp_deko_uebersicht, ersatz, cardbacks, cardbacks_anim.gif, cardbacks_kampf_gate). Werkzeuge: `tools/cosm_draft/`.
+
+## Frühe Belohnungen Level 2–25 (22.12., Grafiken eingebaut, Titel als Daten)
+Nutzer 22.12.: Schon 1–25 gibt es Kosmetik, zusätzlich zum Talentpunkt; gleicher Qualitätsmaßstab, nur weniger pompös (schmale Rahmen ohne Lichtlauf, ruhige Rücken, niedrige Deko, Symbole fast ohne Animation).
+Jedes Level 2–25 genau eine Sache. Bilder: `bilder/cosmetics_early/` (uebersicht, icons, frames, cardbacks + _anim.gif, camp_woodpile/camp_cairns, steigerung, cardbacks_kampf_*). Galerie-Skript `tools/cosm_draft/g_early.js`.
+
+| Lv | Art | Name | Schlüssel |
+|--|--|--|--|
+| 2 | Profilsymbol | Oak Leaf | `COSM_ICONS.leaf` |
+| 3 | Titel | Wanderer | `COSM_EARLY_TITLES` |
+| 4 | Profilsymbol | Red Tonic | `flask` |
+| 5 | Titel | Firekeeper | |
+| 6 | Profilsymbol | Oakwood Shield | `shield` |
+| 7 | Titel | Pathfinder | |
+| 8 | Lagerfeuer | Woodpile (Holzstapel + Hackklotz mit Axt) | `CAMP_DECO.woodpile` |
+| 9 | Profilsymbol | Brass Compass | `compass` |
+| 10 | Rahmen Eisen | Ironbound | `COSM_FRAMES.iron` (early:1) |
+| 11 | Titel | Delver | |
+| 12 | Profilsymbol | Glowcap | `glowcap` |
+| 13 | Titel | Shieldmate | |
+| 14 | Profilsymbol | Iron Helm | `helm` |
+| 15 | Kartenrücken | Wayfarer's Knot (Kleeblattknoten, Glimmen, Glühwürmchen) | `CARD_BACKS.knot` |
+| 16 | Titel | Relic Hunter | |
+| 17 | Profilsymbol | Lucky Coin | `coin` |
+| 18 | Lagerfeuer | Rune Cairns (Steinmänner, Rune glimmt langsam) | `CAMP_DECO.cairns` |
+| 19 | Titel | Nightwatch | |
+| 20 | Rahmen Kupfer | Verdigris (Patina, zwei Blätter oben) | `COSM_FRAMES.copper` (early:1) |
+| 21 | Profilsymbol | Night Owl (blinzelt selten) | `owl` |
+| 22 | Titel | Battle-Scarred | |
+| 23 | Profilsymbol | Jade Scarab | `scarab` |
+| 24 | Titel | Beastslayer | |
+| 25 | Kartenrücken + Titel | Sleeping Fox (atmet, Ohr zuckt) + Abyss-Touched (wie bisher) | `CARD_BACKS.fox` |
+
+- Titel stehen als `COSM_EARLY_TITLES = [{lvl, name, desc}]` in `cosm_art.js`; einhängen (Belohnungsliste, `cosmTitleDef`, Auswahl) macht `cosm.js`.
+- Rahmen mit `early:1`: Ring schmaler (6,2 statt 8,6), keine Lichtläufe, Eisen 4 Nieten + kleine Platte, Kupfer Patina-Flecken + 2 Blätter.
+- Deko: gleiche Platzierung wie die späten (Lücken Feuer/Held, `cosmCampDeco` misst das Feuer), `camp_check.py` (liest jetzt alle `CAMP_DECO`-Einträge) ok für 1–4 Helden, Wald/Citadel, 1280/1920.

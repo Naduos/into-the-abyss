@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 GAME = os.environ.get('GAME', '/tmp/cosm/g.html'); OUT = os.environ.get('OUT', '/tmp/cosm/chk'); os.makedirs(OUT, exist_ok=True)
 BOT = open('/home/claude/dev/tools/sim_bot.js').read()
 PARTIES = [['knight'], ['knight','mage'], ['knight','mage','brawler'], ['knight','mage','brawler','assassin']]
-DECOS = ['lanterns','standard','totems','ravens','wisps']
+DECOS = [x for x in os.environ.get('DECOS', '').split(',') if x]   # leer = alle Eintraege aus CAMP_DECO
 EQUIP = """(id) => { const d = metaLoad(); d.lvl = Math.max(d.lvl | 0, 60); d.look = d.look || {}; d.look.camp = id; try { metaSave(); } catch(e){}
   const svg = roomScreen.querySelector('.shx-bg[data-k="camp"] svg'); if(typeof cosmCamp === 'function') cosmCamp(); else cosmCampDeco(svg, id); }"""
 CHECK = """(id) => { const svg = roomScreen.querySelector('.shx-bg[data-k="camp"] svg');
@@ -38,7 +38,7 @@ async def run(p, biome, party, W, H, shots):
     await pg.wait_for_timeout(2200)
     await pg.evaluate("document.querySelectorAll('button').forEach(b=>{ if(/Got it/.test(b.textContent)) b.click(); })")
     res = {}
-    for d in DECOS:
+    for d in (DECOS or await pg.evaluate('Object.keys(CAMP_DECO)')):
         await pg.evaluate(EQUIP, d); await pg.wait_for_timeout(700)
         res[d] = await pg.evaluate(CHECK, d)
         if shots: await pg.screenshot(path=f'{OUT}/{biome}_{len(party)}_{d}.png')

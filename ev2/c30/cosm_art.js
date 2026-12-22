@@ -5,6 +5,8 @@
    cosmFrame(tier, stars, size, opts)               Rahmen 'bronze'|'silver'|'gold'|'prism' (+ 0-5 Sterne). Nur rund ums Profilsymbol (Innen-r = 34 von 100);
                  opts.inner = SVG-Inhalt fuer das runde Innere (viewBox 100). Gold/Prismatic/Sterne leicht animiert, Bronze/Silber ruhig.
    cosmIconInFrame(id, tier, stars, size)           Profilsymbol im runden Rahmen.
+   22.12.: fruehe Belohnungen Level 2-25 (je Level eine): Symbole leaf/flask/shield/compass/glowcap/helm/coin/owl/scarab, Rahmen iron 10/copper 20 (early:1, schmal, ruhig),
+                 Deko woodpile 8/cairns 18, Ruecken knot 15/fox 25 (cardback.js), Titel als Daten COSM_EARLY_TITLES.
    Animationen nur transform/opacity (CSS unten). Kartenruecken der Level-Belohnungen stehen in cardback.js (CARD_BACKS, Feld lvl). */
 let CZ_UID = 0;
 const CZ_O = '#140b1c';
@@ -309,12 +311,193 @@ const COSM_ICONS = {
         + czGl('M21.6 8.6L18.4 21', .3, .8) + czGl('M12.6 32L15.6 24.8', .25, .8);
     }}
 };
+/* 22.12.: Fruehe Profilsymbole (Level 2-25): gleiche Machart (eigene Szene, Schattenflaechen, klare Silhouette), aber ruhiger, kaum Animation */
+Object.assign(COSM_ICONS, {
+  leaf:{name:'Oak Leaf', lvl:2, c:['#3e7a2c', '#0a1c08'],
+    bg:u => czRays(14, 2, 9, '#eaffb8', .07, 70, 6) + `<path d="M-2 50Q18 44 34 50Q48 55 66 47V66H-2Z" fill="#071405" opacity=".75"/>`
+      + [[11, 20, 30], [52, 14, -40], [50, 44, 70], [9, 44, -20]].map(([x, y, r]) => `<path d="M${x - 4} ${y}Q${x} ${y - 3} ${x + 4} ${y}Q${x} ${y + 3} ${x - 4} ${y}Z" fill="#a8d870" opacity=".22" transform="rotate(${r} ${x} ${y})"/>`).join('') + czDots(13, 8, '#eaffb8', .3, .8, .5, [6, 4, 58, 40]),
+    art:u => {
+      const L = czCR(czMir([[32, 5], [29, 8.6], [24.4, 10.6], [27.2, 15.4], [19.2, 17], [24.8, 22.4], [15.6, 26], [23.4, 31], [16.4, 36.2], [25, 39.4], [21.6, 45], [29, 46.4], [32, 48.4]]), true, .85);
+      const veins = 'M32 9.4Q32.6 28 32 48M32 15.6L26.4 13M32 21.4L21.6 18.6M32 28L18.6 27.2M32 34.6L19.6 36.4M32 40.6L24.4 44.2M32 15.6L37.6 13M32 21.4L42.4 18.6M32 28L45.4 27.2M32 34.6L44.4 36.4M32 40.6L39.6 44.2';
+      return `<defs>${czLG(u + 'lf', '#b4ec6a', '#3c8c2a', .3, 1)}${czRG(u + 'au', '#ffb43a', '#ff8a1a', .5, .1, .5, .55, 0)}</defs><g transform="translate(0 4) rotate(-24 32 30)">`
+        + czShadow(36, 52, 12, 2.2, .35)
+        + czL('M32 47Q32.6 53 30 58', CZ_O, 4) + czL('M32 47Q32.6 53 30 58', '#7a5228', 2)
+        + czSh(u, 1, L, `url(#${u}lf)`, 'M32.4 0H64V64H32.4Z', '#2a7020', 1.8, .5)
+        + `<clipPath id="${u}lc"><path d="${L}"/></clipPath><circle cx="32" cy="7" r="14" fill="url(#${u}au)" clip-path="url(#${u}lc)"/>`
+        + czL(veins, '#235a16', 1, .85) + czL('M32 9.4Q32.6 28 32 48', '#e8ffc0', .6, .35)
+        + czC(24.6, 31.6, 1.6, '#c8f4ff', .8) + `<circle cx="24.1" cy="31.1" r=".55" fill="#fff"/>`
+        + czGl('M21 19.4Q23.4 13.6 27.4 11.2', .3) + `</g>`;
+    }},
+  flask:{name:'Red Tonic', lvl:4, c:['#7a1a2a', '#18040a'],
+    bg:u => `<defs>${czRG(u + 'wg', '#ff9a7a', '#ff6a4a', .5, .5, .5, .4, 0)}</defs><circle cx="32" cy="38" r="24" fill="url(#${u}wg)"/>`
+      + `<path d="M-2 12H66M-2 24H66M14 0V12M40 0V12M26 12V24M52 12V24" stroke="#2a0810" stroke-width="1" opacity=".45"/>`
+      + `<path d="M-2 52H66V66H-2Z" fill="#2a140c"/><path d="M-2 52H66" stroke="${CZ_O}" stroke-width="1.6"/><path d="M-2 53.4H66" stroke="#7a4424" stroke-width="1" opacity=".8"/>`,
+    art:u => {
+      const body = 'M28.2 13H35.8V25.6C42.4 27.6 47.4 33.6 47.4 40.6C47.4 49 40.4 55 32 55C23.6 55 16.6 49 16.6 40.6C16.6 33.6 21.6 27.6 28.2 25.6Z';
+      return `<defs>${czLG(u + 'lq', '#ff6a6a', '#a8102a', .3, 1)}${czLG(u + 'ck', '#c89060', '#6a3e1c', 1, 0)}${czLG(u + 'tg', '#f6ead0', '#c8b48a', 0, 1)}<clipPath id="${u}fc"><path d="${body}"/></clipPath></defs>`
+        + czShadow(32, 55.4, 15, 2.2, .45)
+        + `<path d="${body}" fill="#3a1420"/><g clip-path="url(#${u}fc)">`
+        + `<path d="M8 36.6Q20 34.2 32 36.6T56 36.6V60H8Z" fill="url(#${u}lq)"/><path d="M33 30H60V60H33Z" fill="#6a0818" opacity=".35"/>`
+        + `<ellipse cx="32" cy="36.6" rx="15" ry="1.8" fill="#ffa0a8" opacity=".55"/>`
+        + [[26, 47, 1.4], [30, 43, .9], [36, 49, 1.1], [38.4, 42, .7], [24.4, 41, .6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd0d4" opacity=".55"/>`).join('')
+        + `<path d="M23.4 36Q21.6 44 25 50" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".18"/></g>`
+        + `<path d="${body}" fill="none" stroke="${CZ_O}" stroke-width="1.8" stroke-linejoin="round"/>`
+        + czL('M30 15V25.4', '#fff', 1, .25)
+        + czP('M26.4 10.6H37.6V14H26.4Z', '#c8d4e0', 1.4)
+        + czSh(u, 2, 'M28.6 4.2H35.4L34.8 11H29.2Z', `url(#${u}ck)`, 'M32.6 0H40V14H32.6Z', '#4a2a10', 1.5, .5) + czL('M29.4 6.6H34.6M29.6 8.8H34.4', '#4a2a10', .6, .7)
+        + czL('M35.8 21Q40 21 43 24.2', CZ_O, 2.2) + czL('M35.8 21Q40 21 43 24.2', '#d8c09a', 1)
+        + `<g transform="rotate(16 45 28)">` + czSh(u, 3, 'M41 24H50V32H41Z', `url(#${u}tg)`, 'M41 29.6H50V32H41Z', '#a8946a', 1.3, .6) + czL('M43.2 27H47.8M43.2 29.2H46.6', '#7a3a2a', .7, .8) + `</g>`
+        + czGl('M20.4 34.4Q22 30.4 25.4 28.6', .35);
+    }},
+  shield:{name:'Oakwood Shield', lvl:6, c:['#2e4a6a', '#070d18'],
+    bg:u => czRing(26, '#9ab8e0', .7, .14, '1.4 2.6') + `<path d="M6 58L58 6M6 6L58 58" stroke="#0a1424" stroke-width="5" opacity=".55"/><path d="M-2 54Q32 48 66 54V66H-2Z" fill="#050a12" opacity=".7"/>` + czDots(23, 8, '#c8dcff', .3, .7, .4),
+    art:u => {
+      const studs = Array.from({length:10}, (_, i) => { const [x, y] = czPol(32, 32.6, 20.2, i * 36 - 72); return `<circle cx="${czF(x)}" cy="${czF(y)}" r="1.3" fill="#c8d0dc" stroke="${CZ_O}" stroke-width=".7"/>`; }).join('');
+      return `<defs>${czLG3(u + 'rm', '#e4ecf4', '#8a96a8', '#3a4252', 1, 1)}${czLG(u + 'wd', '#c8884a', '#7a4620', 1, 1)}${czRG(u + 'bs', '#ffffff', '#7a8698', .35, .3, .75)}<clipPath id="${u}wc"><circle cx="32" cy="32.6" r="18.2"/></clipPath></defs>`
+        + czShadow(32, 57.4, 18, 2.4, .45)
+        + czSh(u, 1, 'M32 10.4A22.2 22.2 0 1 1 31.99 10.4Z', `url(#${u}rm)`, 'M0 40Q30 50 60 22V64H0Z', '#3a4456', 1.9, .45)
+        + `<circle cx="32" cy="32.6" r="18.2" fill="url(#${u}wd)" stroke="${CZ_O}" stroke-width="1.5"/><g clip-path="url(#${u}wc)">`
+        + czL('M23.2 12V54M32 12V54M40.8 12V54', '#4a2610', 1.1, .85) + czL('M18 22Q20 26 19.4 31M27 16Q29 22 27.4 28M36 38Q38 44 36.4 50M45 20Q46.6 26 45 30', '#9a5a2a', .7, .7)
+        + `<path d="M14 40Q32 54 52 22V56H14Z" fill="#4a2410" opacity=".45"/></g>`
+        + czL('M43.6 16.6L46.4 19.4M45 15.6L47.6 18.2', '#c8d0dc', .8, .6)
+        + studs
+        + czC(32, 32.6, 6.4, `url(#${u}bs)`, 1.6) + `<path d="M36.4 34.6A5 5 0 0 1 28 36.4" stroke="#5a6478" stroke-width="1.4" fill="none" opacity=".7"/><circle cx="29.8" cy="30.4" r="1.4" fill="#fff" opacity=".75"/>`
+        + czL('M20 24Q22.4 20.4 26 18.6', '#5a2c10', .9, .6) + czGl('M14 26Q17 16.4 26 12.6', .3, 1.1);
+    }},
+  compass:{name:'Brass Compass', lvl:9, c:['#1c5a68', '#031418'],
+    bg:u => czRing(27, '#8ae0e0', .6, .14) + czRing(22, '#8ae0e0', .5, .1)
+      + `<path d="M4 54Q16 44 26 50T48 38T64 22" stroke="#bff4f0" stroke-width="1.1" fill="none" stroke-dasharray="1.6 2.4" opacity=".35"/><path d="M48 10l3 3M51 10l-3 3" stroke="#ff9a8a" stroke-width="1.2" opacity=".45"/>` + czDots(29, 10, '#d8fff8', .3, .7, .45),
+    art:u => {
+      const ticks = Array.from({length:16}, (_, i) => { const [x1, y1] = czPol(32, 35, 13.6, i * 22.5), [x2, y2] = czPol(32, 35, i % 4 ? 15 : 15.8, i * 22.5); return `M${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}`; }).join('');
+      const rose = (r, ri, rot, a, b) => { const P = Array.from({length:4}, (_, i) => czPol(32, 35, r, rot + i * 90)), Q = Array.from({length:4}, (_, i) => czPol(32, 35, ri, rot + 45 + i * 90));
+        return P.map((p, i) => { const q0 = Q[(i + 3) % 4], q1 = Q[i]; return `<path d="M32 35L${czF(q0[0])} ${czF(q0[1])}L${czF(p[0])} ${czF(p[1])}Z" fill="${a}"/><path d="M32 35L${czF(p[0])} ${czF(p[1])}L${czF(q1[0])} ${czF(q1[1])}Z" fill="${b}"/>`; }).join('')
+          + `<path d="${czPoly(P.flatMap((p, i) => [p, Q[i]]))}" fill="none" stroke="${CZ_O}" stroke-width=".9" stroke-linejoin="round"/>`; };
+      return `<defs>${czLG3(u + 'br', '#ffe8a0', '#c8902e', '#6a4010', 1, 1)}${czRG(u + 'fc', '#fff8e4', '#d8c8a0', .4, .35, .7)}</defs>`
+        + czShadow(33, 58, 16, 2.2, .45)
+        + `<circle cx="32" cy="9.6" r="3.6" fill="none" stroke="${CZ_O}" stroke-width="3.6"/><circle cx="32" cy="9.6" r="3.6" fill="none" stroke="url(#${u}br)" stroke-width="1.8"/>`
+        + czSh(u, 1, 'M28.6 12.4H35.4L36.4 15.4H27.6Z', `url(#${u}br)`, '', '', 1.3)
+        + czSh(u, 2, 'M32 14A21 21 0 1 1 31.99 14Z', `url(#${u}br)`, 'M0 44Q32 60 60 24V64H0Z', '#6a4010', 1.9, .45)
+        + `<circle cx="32" cy="35" r="17.4" fill="#2a1a0c" stroke="${CZ_O}" stroke-width="1.2"/><circle cx="32" cy="35" r="16.2" fill="url(#${u}fc)"/>`
+        + czL(ticks, '#6a4a2a', .8) + `<path d="M32 18.2L33.6 20.8H30.4Z" fill="#c0303a"/>`
+        + rose(12.4, 3.4, -90, '#f4ead4', '#8a7a5e') + rose(8, 2.2, -45, '#c8b896', '#6a5a40')
+        + `<g transform="rotate(24 32 35)">${czP('M32 22.6L34.6 35H29.4Z', '#d83a3a', 1.1)}${czP('M32 47.4L34.6 35H29.4Z', '#4a5468', 1.1)}<path d="M32 22.6L32 35H29.4Z" fill="#ff8a8a" opacity=".55"/></g>`
+        + czC(32, 35, 1.8, `url(#${u}br)`, .9)
+        + `<path d="M20.4 28Q24 21.4 31 20" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".28"/>` + czGl('M13.6 28Q16 18.6 24.6 15.4', .3);
+    }},
+  glowcap:{name:'Glowcap', lvl:12, c:['#14545a', '#021012'],
+    bg:u => `<defs>${czRG(u + 'gg', '#7affe8', '#2ad0c8', .5, .5, .5, .5, 0)}</defs><circle class="czi-glow" style="animation-duration:5.4s" cx="30" cy="28" r="24" fill="url(#${u}gg)"/>`
+      + `<path d="M-2 -2H24Q16 6 8 6Q2 10 -2 18Z" fill="#031416" opacity=".85"/><path d="M66 -2H42Q50 4 56 4Q62 10 66 16Z" fill="#031416" opacity=".85"/>`
+      + czDots(43, 12, '#c8fff4', .35, .9, .8, [6, 6, 58, 40]),
+    art:u => {
+      const cap = 'M13 32.6C13 20.4 21.4 11.4 32 11.4C42.6 11.4 51 20.4 51 32.6C51 35 49 35.8 46 35C40 33.6 24 33.6 18 35C15 35.8 13 35 13 32.6Z';
+      const stem = 'M27.4 34.6C28.4 41 27.6 47 26.4 53.4H38.4C36.8 47 36 41 37 34.6Z';
+      const small = 'M5.6 44.6C5.6 39.8 9 36.4 13 36.4C17 36.4 20.4 39.8 20.4 44.6C20.4 45.6 19.6 46 18.4 45.6C15.4 44.8 10.6 44.8 7.6 45.6C6.4 46 5.6 45.6 5.6 44.6Z';
+      return `<defs>${czLG(u + 'cp', '#c8fff0', '#18a0a0', .3, 1)}${czLG(u + 'st', '#f4f0e0', '#a8a490', 1, 0)}${czLG(u + 'rk', '#3a4a52', '#141c22', 0, 1)}</defs>`
+        + czSh(u, 1, 'M2 66V56Q10 50 22 52Q34 48 46 53Q56 50 64 56V66Z', `url(#${u}rk)`, '', '', 1.8) + czL('M8 55.6Q14 53 20 54.4M44 54.4Q50 52.6 56 55', '#5ab86a', 1.6, .7)
+        + czSh(u, 2, stem, `url(#${u}st)`, 'M33.6 30H44V60H33.6Z', '#8a8674', 1.7, .5) + czL('M29.4 38Q29.8 44 29 50', '#fff', .7, .3)
+        + czP('M18.6 34.8C24 33.4 40 33.4 45.4 34.8L44.4 37.4C38 36 26 36 19.6 37.4Z', '#0e5a5a', 1.2) + czL('M23 35.4L23.6 36.6M28 34.8V36.2M32 34.6V36M36 34.8V36.2M41 35.4L40.4 36.6', '#063030', .7)
+        + czSh(u, 3, cap, `url(#${u}cp)`, 'M36 8C46 16 50 24 48 36H64V0Z', '#0e7a7a', 1.9, .5)
+        + [[22, 22, 3, 2.2], [31, 16.6, 2.4, 1.6], [40.6, 21, 2.6, 1.8], [27, 28, 1.8, 1.2], [44.6, 29, 1.6, 1.1]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#f0fff8" stroke="#0e5a5a" stroke-width=".7" opacity=".92"/>`).join('')
+        + czSh(u, 4, 'M11 45.4C11.6 48.4 11 51 10.4 54H15.6C15 51 14.4 48.4 15 45.4Z', `url(#${u}st)`, '', '', 1.3)
+        + czSh(u, 5, small, `url(#${u}cp)`, 'M14 34H24V48H14Z', '#0e7a7a', 1.5, .5) + `<ellipse cx="10.4" cy="40.6" rx="1.6" ry="1.1" fill="#f0fff8" opacity=".9"/>`
+        + czGl('M16.6 24Q19 16.6 25.4 13.4', .35);
+    }},
+  helm:{name:'Iron Helm', lvl:14, c:['#6a2a24', '#160606'],
+    bg:u => czRays(32, 30, 10, '#ffb8a0', .06, 44, 10) + `<path d="M-2 56Q32 50 66 56V66H-2Z" fill="#0e0404" opacity=".75"/>` + czDots(53, 6, '#ffd8c8', .3, .7, .4, [6, 6, 58, 30]),
+    art:u => {
+      const sil = 'M12.6 38C12.6 20.4 21 8.6 32 8.6C43 8.6 51.4 20.4 51.4 38V52C51.4 54 49.8 55.2 47.8 54.4L41.2 51.2V39H22.8V51.2L16.2 54.4C14.2 55.2 12.6 54 12.6 52Z';
+      const rv = (x, y) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#e8eef6" stroke="${CZ_O}" stroke-width=".6"/>`;
+      return `<defs>${czLG3(u + 'st', '#f0f4fa', '#98a4b8', '#3e4658', 1, 1)}${czLG(u + 'bd', '#a8b0c0', '#4a5266', 1, 1)}</defs>`
+        + czShadow(32, 57, 18, 2.4, .5)
+        + `<path d="M22 37H42V55Q32 58.6 22 55Z" fill="#0c0608" stroke="${CZ_O}" stroke-width="1.4"/>`
+        + czSh(u, 1, sil, `url(#${u}st)`, 'M34 0H64V64H41V38H34Z', '#3a4254', 1.9, .5)
+        + czSh(u, 2, 'M30.2 9Q32 8.4 33.8 9L34.6 33H29.4Z', `url(#${u}bd)`, 'M32 0H40V40H32Z', '#3a4254', 1.4, .5)
+        + czSh(u, 3, 'M12.8 33.2Q32 28.4 51.2 33.2V39Q32 34.4 12.8 39Z', `url(#${u}bd)`, 'M34 20H64V50H34Z', '#3a4254', 1.6, .5)
+        + czSh(u, 4, 'M29.6 34.6H34.4V50.6L32 53.4L29.6 50.6Z', `url(#${u}st)`, 'M32 30H40V56H32Z', '#4a5266', 1.4, .55)
+        + rv(16.6, 35.8) + rv(23, 33.6) + rv(41, 33.6) + rv(47.4, 35.8) + rv(32, 13.4) + rv(32, 20.4) + rv(32, 27.4)
+        + czL('M16 44Q16.4 48 17.4 51M47.4 41L44.4 44', '#5a6478', .8, .7)
+        + `<path d="M24.6 40.4Q26.6 44 27.4 50" stroke="#fff" stroke-width=".8" fill="none" opacity=".12"/>`
+        + czGl('M16.4 27Q19 16 26.6 11.4', .35, 1.1);
+    }},
+  coin:{name:'Lucky Coin', lvl:17, c:['#4a2a6a', '#0e0618'],
+    bg:u => `<defs>${czRG(u + 'cg', '#ffe08a', '#ffb43a', .5, .5, .5, .35, 0)}</defs><circle cx="30" cy="30" r="24" fill="url(#${u}cg)"/>` + czDots(61, 14, '#ffe8b0', .3, .8, .6) + `<path d="M-2 56Q32 51 66 56V66H-2Z" fill="#0a0412" opacity=".7"/>`,
+    art:u => {
+      const heart = 'M0 0C-1.4 -3.4 -6.8 -4.4 -7.4 -8.2C-7.8 -11 -4.4 -12.6 -2.4 -10.6C-1.4 -9.6 0 -8.4 0 -8.4C0 -8.4 1.4 -9.6 2.4 -10.6C4.4 -12.6 7.8 -11 7.4 -8.2C6.8 -4.4 1.4 -3.4 0 0Z';
+      const clover = [0, 90, 180, 270].map(a => `<path d="${heart}" transform="translate(29 29.6) rotate(${a + 45}) scale(1.02)" fill="url(#${u}em)" stroke="#5a3406" stroke-width="1.3" stroke-linejoin="round"/>`).join('');
+      const rim = Array.from({length:28}, (_, i) => { const [x, y] = czPol(29, 29.6, 14.8, i * 360 / 28); return `<circle cx="${czF(x)}" cy="${czF(y)}" r=".55" fill="#7a4a10" opacity=".8"/>`; }).join('');
+      return `<defs>${czLG3(u + 'gd', '#fff4b8', '#eab238', '#8a5410', 1, 1)}${czLG(u + 'ed', '#b07a1a', '#5a3408', 0, 1)}${czLG(u + 'em', '#8ae890', '#2a8a3a', 1, 1)}</defs>`
+        + czShadow(38, 56, 16, 2.6, .5)
+        + [[44, 52.6], [44, 49.4], [44, 46.2]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y + 1.6}" rx="12" ry="4" fill="url(#${u}ed)" stroke="${CZ_O}" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="12" ry="4" fill="url(#${u}gd)" stroke="${CZ_O}" stroke-width="1.4"/>`).join('')
+        + `<circle cx="30.6" cy="31.4" r="18.6" fill="url(#${u}ed)" stroke="${CZ_O}" stroke-width="1.8"/>`
+        + czSh(u, 1, 'M29 11A18.6 18.6 0 1 1 28.99 11Z', `url(#${u}gd)`, 'M0 40Q28 52 56 18V64H0Z', '#a86a14', 1.8, .4)
+        + `<circle cx="29" cy="29.6" r="15.6" fill="none" stroke="#8a5410" stroke-width="1" opacity=".8"/>` + rim
+        + czL('M29 31Q30.4 37 34 40.6', '#7a4a10', 2.6) + czL('M29 31Q30.4 37 34 40.6', '#4ab85a', 1.2)
+        + clover + `<circle cx="29" cy="29.6" r="1.4" fill="#fff0b0" stroke="#7a4a10" stroke-width=".7"/>`
+        + czGl('M14.4 24Q17 15.6 25 12.4', .38, 1.1) + czGlint(41.6, 16.4, 4, 1.2);
+    }},
+  owl:{name:'Night Owl', lvl:21, c:['#28346a', '#050818'],
+    bg:u => czDots(67, 22, '#e8ecff', .25, .9, .9, [4, 4, 60, 34]) + `<path d="M40 8Q48 6 54 10Q48 12 40 8Z" fill="#8a9ad8" opacity=".2"/>`
+      + `<path d="M-2 47Q10 44 18 48L14 42M66 46Q56 43 48 47L52 41" stroke="#0a0c1a" stroke-width="2" fill="none" opacity=".8"/>`,
+    art:u => {
+      const body = czCR([[32, 13], [42, 15], [47.6, 26], [47.4, 39], [43, 49], [32, 53.4], [21, 49], [16.6, 39], [16.4, 26], [22, 15]]);
+      const tuft = 'M22.6 17.4L16 6.4L28 13.6Z';
+      const eye = x => `<circle cx="${x}" cy="29" r="6.2" fill="url(#${u}ey)" stroke="${CZ_O}" stroke-width="1.5"/><circle cx="${x}" cy="29.4" r="3.1" fill="#1a0e04"/><circle cx="${x - 1.6}" cy="27.4" r="1.2" fill="#fff" opacity=".9"/>`;
+      const chev = [[27, 40], [32, 42], [37, 40], [29.4, 45.4], [34.6, 45.4]].map(([x, y]) => `M${x - 1.8} ${y - 1}L${x} ${y + .8}L${x + 1.8} ${y - 1}`).join('');
+      return `<defs>${czLG(u + 'fe', '#a8845a', '#5a3e26', .3, 1)}${czLG(u + 'ch', '#f0dcb4', '#bca07a', 0, 1)}${czLG(u + 'wg', '#7a5a3a', '#3a2614', 1, 1)}${czRG(u + 'ey', '#fff0a0', '#ffa020', .4, .4, .7)}${czLG(u + 'br', '#6a4a30', '#2a1a10', 0, 1)}</defs>`
+        + czP(tuft, '#7a5a3a', 1.5) + `<g transform="translate(64 0) scale(-1 1)">${czP(tuft, '#5a3e26', 1.5)}</g>`
+        + czSh(u, 1, body, `url(#${u}fe)`, 'M34 0H64V64H34Z', '#3e2a18', 1.9, .45)
+        + czSh(u, 2, 'M32 34C38 34 41.6 38.6 41.4 44C41 49 37 52 32 52C27 52 23 49 22.6 44C22.4 38.6 26 34 32 34Z', `url(#${u}ch)`, 'M33 30H50V56H33Z', '#a08460', 1.3, .5)
+        + czL(chev, '#7a5a3a', 1, .9)
+        + czP('M17 30C14.4 36 15 44 20 50C22 44 22.6 38 21.6 31Z', `url(#${u}wg)`, 1.4) + czP('M47 30C49.6 36 49 44 44 50C42 44 41.4 38 42.4 31Z', `url(#${u}wg)`, 1.4)
+        + czP('M32 20.6C29 18.6 24 18.6 21 21.4C18.4 24.2 18.4 33 22 35.6C25 37.6 29.4 36.4 32 33.8C34.6 36.4 39 37.6 42 35.6C45.6 33 45.6 24.2 43 21.4C40 18.6 35 18.6 32 20.6Z', '#d8bc90', 1.4)
+        + `<g class="czi-blink" style="animation-duration:7.4s">${eye(25.6)}${eye(38.4)}</g>`
+        + czP('M30.4 32.4H33.6L32 37Z', '#e8a83a', 1.1)
+        + czL('M-2 55.4Q20 51 40 54.6T66 52.6', CZ_O, 6.4) + czL('M-2 55.4Q20 51 40 54.6T66 52.6', `url(#${u}br)`, 3.6)
+        + czL('M26 52.6V56.6M29 53V57M35 53V57M38 52.6V56.6', CZ_O, 2) + czL('M26 52.6V56.6M29 53V57M35 53V57M38 52.6V56.6', '#e8a83a', .9)
+        + czGl('M19.6 22Q21.4 17 26 15.4', .3);
+    }},
+  scarab:{name:'Jade Scarab', lvl:23, c:['#7a4a16', '#180c02'],
+    bg:u => `<defs>${czRG(u + 'sn', '#ffd88a', '#ffb43a', .5, .5, .5, .45, 0)}</defs><circle cx="32" cy="30" r="25" fill="url(#${u}sn)"/>` + czRays(32, 30, 12, '#ffe8b0', .07, 40, 8)
+      + `<path d="M-2 52Q14 46 30 51Q46 56 66 49V66H-2Z" fill="#2a1604" opacity=".75"/>`,
+    art:u => {
+      const leg = d => czL(d, CZ_O, 3.6) + czL(d, '#2a3a32', 1.6);
+      const legs = ['M22 22L13 15.4L10 17.6', 'M20 34L9.4 32L6.6 37.6', 'M22 45L13.4 51L11.6 57'].map(d => leg(d) + `<g transform="translate(64 0) scale(-1 1)">${leg(d)}</g>`).join('');
+      const ely = 'M32 27.4V54.4C24 54.4 18.4 46.6 18.4 37.6C18.4 31.4 22.6 27.4 32 27.4Z';
+      return `<defs>${czLG(u + 'jd', '#9affc8', '#0e6a58', .3, 1)}${czLG(u + 'jd2', '#6ae8b4', '#0a5a4a', .7, 1)}${czLG(u + 'ir', '#c89aff', '#5ad0ff', 0, 1)}</defs>`
+        + czShadow(32, 57.6, 14, 2.2, .45) + legs
+        + czL('M29 11.6Q26 6 22 5.4M35 11.6Q38 6 42 5.4', CZ_O, 2.6) + czL('M29 11.6Q26 6 22 5.4M35 11.6Q38 6 42 5.4', '#2a3a32', 1)
+        + czSh(u, 1, 'M25.6 16.4L26.6 11.6L29 13.2L32 9.8L35 13.2L37.4 11.6L38.4 16.4Z', `url(#${u}jd2)`, '', '', 1.4)
+        + czSh(u, 2, 'M19.6 24C19.6 17.6 25 15.6 32 15.6C39 15.6 44.4 17.6 44.4 24C44.4 26.6 41.6 27.6 32 27.6C22.4 27.6 19.6 26.6 19.6 24Z', `url(#${u}jd)`, 'M34 10H50V30H34Z', '#0a4a3e', 1.6, .5)
+        + czSh(u, 3, ely, `url(#${u}jd)`, 'M0 44Q20 50 32 40V64H0Z', '#0a4a3e', 1.7, .45)
+        + `<g transform="translate(64 0) scale(-1 1)">` + czSh(u, 4, ely, `url(#${u}jd2)`, 'M0 30H64V64H0Z', '#0a4a3e', 1.7, .5) + `</g>`
+        + `<path d="M21 38Q22 46 28 51.4M43 38Q42 46 36 51.4" stroke="url(#${u}ir)" stroke-width="1.4" fill="none" opacity=".55"/>`
+        + czL('M32 27.6V54.4', CZ_O, 1.4) + czL('M25 32V44M39 32V44', '#0a4a3e', .8, .7)
+        + czC(27.6, 21.4, 1.2, '#e8fff4', .6) + czC(36.4, 21.4, 1.2, '#e8fff4', .6)
+        + czGl('M22.6 33Q23.4 29.4 27 28.4', .35) + czGl('M23 21Q24.6 17.6 28.6 17', .3);
+    }}
+});
 const cosmIconSvg = (id, size = 64) => { const I = COSM_ICONS[id] || COSM_ICONS.abyss_eye, u = czU();
   return `<svg class="cz-ico" viewBox="0 0 64 64" width="${size}" height="${size}" style="overflow:visible">${czDisk(u, I.c[0], I.c[1], I.bg ? I.bg(u) : '', I.art(u))}</svg>`; };
+
+/* 22.12.: Fruehe Titel (Level 2-25, schlichter als die spaeten in cosm.js COSM_TITLES). Nur Daten, einhaengen macht cosm.js (id 't' + lvl). */
+const COSM_EARLY_TITLES = [
+  {lvl:3, name:'Wanderer', desc:'Took the first steps into the dark.'},
+  {lvl:5, name:'Firekeeper', desc:'Keeps the campfire burning through the night.'},
+  {lvl:7, name:'Pathfinder', desc:'Finds a way where there is none.'},
+  {lvl:11, name:'Delver', desc:'Goes a little deeper with every run.'},
+  {lvl:13, name:'Shieldmate', desc:'Never leaves a friend behind.'},
+  {lvl:16, name:'Relic Hunter', desc:'Picks up what the deep leaves behind.'},
+  {lvl:19, name:'Nightwatch', desc:'Stands guard while the others sleep.'},
+  {lvl:22, name:'Battle-Scarred', desc:'Every scar is a lesson.'},
+  {lvl:24, name:'Beastslayer', desc:'Has felled what lurks below.'}
+];
 
 /* ---------- Rahmen (Bronze 30, Silber 40, Gold 50, Prismatic 60, + Sterne ab 70) ---------- */
 const COSM_FRAMES = {
   none:{name:'No frame', lvl:0},
+  /* 22.12.: fruehe Rahmen (schmaler Ring, ruhig, ohne Lichtlauf) */
+  iron:{name:'Ironbound', tier:'Iron', lvl:10, early:1, g:['#dfe4ea', '#7e8794', '#2c313a'], hi:'#eef2f6', lo:'#1c2026', acc:'#aab4c0'},
+  copper:{name:'Verdigris', tier:'Copper', lvl:20, early:1, g:['#ffcaa0', '#c2683a', '#5a2410'], hi:'#ffdcc4', lo:'#3a1406', acc:'#5ac8a8'},
   bronze:{name:'Ember-Sworn', tier:'Bronze', lvl:30, g:['#ffd09a', '#c0743a', '#5a2a0e'], hi:'#ffe0b8', lo:'#3a1606', acc:'#ff8a2a'},
   silver:{name:'Moon-Sworn', tier:'Silver', lvl:40, g:['#ffffff', '#aeb8cc', '#4a5470'], hi:'#ffffff', lo:'#2a3046', acc:'#9ad0ff'},
   gold:{name:'Abyss-Sworn', tier:'Gold', lvl:50, g:['#fff4b0', '#e8b030', '#7a4a0c'], hi:'#fffadc', lo:'#4a2a04', acc:'#b06aff'},
@@ -329,6 +512,10 @@ function czFrameGrad(u, tier){
 /* Verzierungen oben (Mitte x=cx, Unterkante y), je Stufe */
 function czTopOrn(tier, cx, y){
   const P = (d, f, w = 1.6) => czP(d, f, w), dx = (x, yy) => `${czF(cx - 50 + x)} ${czF(y - 9 + yy)}`;
+  if(tier === 'iron') return P(`M${dx(43.6, -1)}L${dx(56.4, -1)}L${dx(55.4, 6)}L${dx(44.6, 6)}Z`, '#8a93a0', 1.5) + czL(`M${dx(45, 1.2)}L${dx(55, 1.2)}`, '#eef2f6', .7, .4)
+    + czC(czF(cx - 3.4), czF(y - 7.2), 1, '#dfe4ea', .6) + czC(czF(cx + 3.4), czF(y - 7.2), 1, '#dfe4ea', .6);
+  if(tier === 'copper'){ const lf = 'M0 0C-2.4 -3 -2.4 -7.4 0 -10.4C2.4 -7.4 2.4 -3 0 0Z';
+    return [-1, 1].map(sg => `<g transform="translate(${czF(cx + sg * 1.4)} ${czF(y - 3.6)}) rotate(${sg * 38})">${P(lf, sg < 0 ? '#5ac8a8' : '#3aa088', 1.3)}${czL('M0 -1V-8.4', '#1e6a5a', .6, .8)}</g>`).join('') + czC(czF(cx), czF(y - 3.4), 2.2, '#d27a4a', 1.2); }
   if(tier === 'bronze') return P(`M${dx(50, -12)}C${dx(55.6, -5.6)} ${dx(58, -1.6)} ${dx(58, 2)}A8 8 0 0 1 ${dx(42, 2)}C${dx(42, -1.6)} ${dx(44.4, -5.6)} ${dx(50, -12)}Z`, '#ff7a2a', 1.8)
     + P(`M${dx(50, -3)}C${dx(52, -.6)} ${dx(53, 1)} ${dx(53, 2.6)}A3 3 0 0 1 ${dx(47, 2.6)}C${dx(47, 1)} ${dx(48, -.6)} ${dx(50, -3)}Z`, '#ffe08a', 1.1);
   if(tier === 'silver') return P(`M${dx(46, -13)}A10.6 10.6 0 1 0 ${dx(57.6, 2)}A8.4 8.4 0 1 1 ${dx(46, -13)}Z`, '#eef4ff', 1.8) + czC(czF(cx + 7), czF(y - 19), 1.6, '#9ad0ff', 1)
@@ -349,7 +536,8 @@ function cosmFrame(tier, stars = 0, size = 120, opts = {}){
   const clip = `<clipPath id="${u}cp"><circle cx="50" cy="50" r="34"/></clipPath>`, img = opts.inner ? `<g clip-path="url(#${u}cp)">${opts.inner}</g>` : '';
   const vb = 'viewBox="-12 -14 124 124"', sz = `width="${size}" height="${size}"`;
   if(!F.g) return `<svg class="cz-frame" ${vb} ${sz} style="overflow:visible"><defs>${clip}</defs>${img}<circle cx="50" cy="50" r="34.6" fill="none" stroke="${CZ_O}" stroke-width="3"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="#4a3a5e" stroke-width="2"/></svg>`;
-  let ring = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${CZ_O}" stroke-width="13"/>`;
+  const E = !!F.early;
+  let ring = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${CZ_O}" stroke-width="${E ? 10.2 : 13}"/>`;
   /* Lichtlauf: kurzer heller Bogen auf dem Ring, dreht per transform um die Mitte (unsichtbarer Vollkreis haelt den Drehpunkt in der Mitte) */
   const sheen = (cls, col, len, o, d = 0) => `<g class="${cls}" style="animation-delay:-${d}s"><circle cx="50" cy="50" r="39.5" fill="none"/>`
     + `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${col}" stroke-width="6.4" stroke-linecap="round" stroke-dasharray="${len} 260" opacity="${o * .45}"/>`
@@ -357,12 +545,22 @@ function cosmFrame(tier, stars = 0, size = 120, opts = {}){
   if(tier === 'prism') ring += `<g class="cz-spin"><circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/></g>`
     + `<g class="cz-spin2"><circle class="cz-flow" cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg2)" stroke-width="8.6"/></g>`
     + sheen('cz-sheen', '#ffffff', 26, .7) + sheen('cz-sheen', '#ffe8ff', 18, .5, 3.1);
-  else ring += `<circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/>` + (tier === 'gold' ? sheen('cz-sheen cz-sheen-g', '#fff6c8', 24, .62) : '');
-  ring += `<circle cx="50" cy="50" r="43" fill="none" stroke="${F.hi}" stroke-width=".9" opacity=".45"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="${F.lo}" stroke-width="1.4" opacity=".55"/>`
+  else ring += `<circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="${E ? 6.2 : 8.6}"/>` + (tier === 'gold' ? sheen('cz-sheen cz-sheen-g', '#fff6c8', 24, .62) : '');
+  if(E) ring += `<circle cx="50" cy="50" r="41.9" fill="none" stroke="${F.hi}" stroke-width=".7" opacity=".4"/><circle cx="50" cy="50" r="37.3" fill="none" stroke="${F.lo}" stroke-width="1.1" opacity=".5"/>`
+    + `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.4"/><circle cx="50" cy="50" r="43.4" fill="none" stroke="${CZ_O}" stroke-width="1.4"/>` + czGl('M23.6 28A34 34 0 0 1 37.6 18', .22, 1.1);
+  else ring += `<circle cx="50" cy="50" r="43" fill="none" stroke="${F.hi}" stroke-width=".9" opacity=".45"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="${F.lo}" stroke-width="1.4" opacity=".55"/>`
     + `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.6"/><circle cx="50" cy="50" r="44.2" fill="none" stroke="${CZ_O}" stroke-width="1.6"/>`
     + czGl('M22.6 27.4A35 35 0 0 1 37.6 16.6', .28, 1.3);
   let orn = '';
-  if(tier === 'bronze'){
+  if(tier === 'iron'){
+    orn += [0, 90, 180, 270].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return `<g transform="translate(${czF(x)} ${czF(y)}) rotate(${d + 45})">${czP('M-2.4 -2.4H2.4V2.4H-2.4Z', '#b8c0cc', 1.1)}<path d="M-2.4 -2.4H2.4L-2.4 2.4Z" fill="#fff" opacity=".25"/></g>`; }).join('')
+      + [45, 135, 225, 315].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.1, '#4a525e', .6); }).join('')
+      + czL('M71 22.6L74.4 19.8M27.4 77.6L24.6 80.4', '#1c2026', .8, .55);
+  } else if(tier === 'copper'){
+    orn += [[30, 44], [118, 26], [205, 38], [292, 30]].map(([d, l]) => `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#5ac8a8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${czF(l * .2)} 260" transform="rotate(${d} 50 50)" opacity=".55"/>`).join('')
+      + [60, 120, 240, 300].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.8, '#ffb486', 1) + `<circle cx="${czF(x - .5)}" cy="${czF(y - .5)}" r=".5" fill="#fff" opacity=".7"/>`; }).join('')
+      + czP('M50 85.6L53.4 89.4L50 93.2L46.6 89.4Z', '#d27a4a', 1.4);
+  } else if(tier === 'bronze'){
     orn += [45, 135, 225, 315].map(d => { const [x2, y2] = czPol(50, 50, 54, d), [l1, m1] = czPol(50, 50, 44, d - 7), [l2, m2] = czPol(50, 50, 44, d + 7);
       return czP(`M${czF(l1)} ${czF(m1)}L${czF(x2)} ${czF(y2)}L${czF(l2)} ${czF(m2)}Z`, '#c0743a', 1.6) + czL(`M${czF((l1 + l2) / 2)} ${czF((m1 + m2) / 2)}L${czF(x2)} ${czF(y2)}`, '#5a2a0e', .8, .7); }).join('')
       + [0, 90, 180, 270].concat([22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]).map((d, i) => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), i < 4 ? 2.2 : 1, i < 4 ? '#ffd09a' : '#7a3a14', i < 4 ? 1.2 : .6); }).join('');
@@ -518,6 +716,38 @@ const CAMP_DECO = {
       return `<defs>${pal.map((p, k) => czdGlow(u, 'g' + k, p[2], .5) + czLG(u + 'f' + k, '#ffffff', p[2], 0, 1)).join('')}</defs>`
         + W(A, 432, pal[0][0], pal[0][1], 0, 1.15) + W(Z, 426, pal[1][0], pal[1][1], 1, 1.1) + W(F, 418, pal[2][0], pal[2][1], 2, 1);
     }},
+  /* 22.12.: fruehe Deko (Level 8/18): niedrig, ruhig, gleiche Platzierung in den Luecken Feuer-Held */
+  woodpile:{name:'Woodpile', lvl:8, desc:'A neat stack of split logs and a chopping block with an old axe. The fire will not run out tonight.', layer:'back',
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30;
+      const log = (x, y, r, k) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}bk)" stroke="${CZD_O}" stroke-width="2.2"/>`
+        + `<circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .72)}" fill="url(#${u}rg)"/><circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .44)}" fill="none" stroke="#a8743c" stroke-width=".9" opacity=".8"/>`
+        + `<circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .18)}" fill="#8a5a2a"/>` + (k % 2 ? `<path d="M${x + .6} ${y + .4}L${czF(x + r * .7)} ${czF(y - r * .2)}" stroke="#6a3e1a" stroke-width=".9"/>` : '');
+      const pile = [[-14, 549, 7.4], [0, 549.6, 7.6], [14, 549, 7.2], [-7, 536.4, 7.2], [7.4, 536.6, 7.4], [0, 524.2, 7]].map(([dx, y, r], k) => log(A + dx, y, r, k)).join('');
+      return `<defs>${czLG(u + 'bk', '#6a4426', '#2e1a0c', 1, 0)}${czRG(u + 'rg', '#f0c890', '#c08a50', .4, .4, .7)}${czLG(u + 'st', '#8a5e36', '#3a2210', 1, 0)}${czLG3(u + 'ax', '#e8eef4', '#8a94a4', '#3a4252', 1, 1)}${czLG(u + 'hd', '#a87444', '#5a361a', 1, 0)}</defs>`
+        + `<g transform="translate(${A} 558) scale(1.3) translate(${-A} -558)"><ellipse cx="${A}" cy="558" rx="26" ry="4.6" fill="#000" opacity=".45"/>` + pile
+        + czdRim(`M${A + 21} 552Q${A + 22} 540 ${A + 14} 529`, 1.6, .45) + `</g>`
+        + `<g transform="translate(${Z} 558) scale(1.3) translate(0 -558)"><ellipse cx="0" cy="559" rx="22" ry="4.4" fill="#000" opacity=".45"/>`
+        + czdP('M-16 558V532Q0 526 16 532V558Q0 563 -16 558Z', `url(#${u}st)`, 2.4)
+        + `<ellipse cx="0" cy="532" rx="16" ry="5" fill="url(#${u}rg)" stroke="${CZD_O}" stroke-width="2.2"/><ellipse cx="0" cy="532" rx="9.6" ry="2.8" fill="none" stroke="#a8743c" stroke-width=".9" opacity=".8"/>`
+        + `<path d="M-9 538V556M6 537V557" stroke="#2a160a" stroke-width="1.2" opacity=".7"/>` + czdRim('M-14.6 534V555', 1.6, .4)
+        + czdStick('M3 531L14 492', `url(#${u}hd)`, 3.6, 2) + czdP('M-4.6 530L1.6 520Q8 523 11 530L7 534Q2 531 -4.6 530Z', `url(#${u}ax)`, 2)
+        + czGl('M-2.6 527.6L1.4 522.4', .3, 1) + czdRim('M12 498L4 528', 1.2, .35) + `</g>`;
+    }},
+  cairns:{name:'Rune Cairns', lvl:18, desc:'Two stacked stone cairns. A faint rune glows on each top stone and fades again.', layer:'back',
+    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30;
+      const S = [[0, 548, 19, 8.6], [1.6, 532.6, 15.6, 7.4], [-1.4, 519, 13, 6.6], [.8, 507, 10.4, 5.8], [0, 496.6, 7.4, 5]];
+      const cairn = (x, k, rim) => `<g transform="translate(${x} 558) scale(1.18) translate(0 -558)"><ellipse cx="0" cy="558" rx="24" ry="4.6" fill="#000" opacity=".45"/>`
+        + S.map(([dx, y, rx, ry], i) => `<ellipse cx="${dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${u}sn${i % 2})" stroke="${CZD_O}" stroke-width="2.2"/>`
+          + `<path d="M${czF(dx - rx * .8)} ${czF(y + ry * .45)}Q${dx} ${czF(y + ry * 1.05)} ${czF(dx + rx * .8)} ${czF(y + ry * .45)}" stroke="#14161e" stroke-width="2" fill="none" opacity=".55"/>`
+          + czdRim(`M${czF(dx + rim * rx * .55)} ${czF(y - ry * .62)}Q${czF(dx + rim * rx * .98)} ${czF(y - ry * .1)} ${czF(dx + rim * rx * .7)} ${czF(y + ry * .5)}`, 1.4, .4)).join('')
+        + `<path d="M-14 549Q-10 544 -5 546M9 534Q13 530 15 533M-10 520Q-7 517 -4 519" stroke="#5a8a4a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>`
+        + `<circle class="czd-rune" style="animation-delay:-${k * 2.2}s" cx="0" cy="496" r="16" fill="url(#${u}rg)"/>`
+        + `<path d="M-2.4 492.6V499.4M-2.4 494.4L2.6 492.4M-2.4 496.6L2.6 498.8" stroke="#1a1e2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+        + `<path class="czd-rune" style="animation-delay:-${k * 2.2}s" d="M-2.4 492.6V499.4M-2.4 494.4L2.6 492.4M-2.4 496.6L2.6 498.8" stroke="#b8e4ff" stroke-width="1.1" fill="none" stroke-linecap="round"/>`
+        + czGl(`M${-5.4 * rim} 493Q${-3 * rim} 491.6 0 491.6`, .22, 1) + `</g>`;
+      return `<defs>${czLG(u + 'sn0', '#9aa0b2', '#3e4252', .3, 1)}${czLG(u + 'sn1', '#8a8e9e', '#34384a', .7, 1)}${czdGlow(u, 'rg', '#8ac8ff', .55)}</defs>`
+        + cairn(A, 0, 1) + cairn(Z, 1, -1);
+    }},
   standard:{name:'Company Standard', lvl:37, desc:'A tall war banner planted beside the fire. The cloth stirs in the night wind.', layer:'back',
     svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
       const cloth = 'M0 0H64V92L52 82L42 100L32 86L22 100L12 82L0 92Z';
@@ -609,6 +839,7 @@ function cosmCampDecoPreview(id, w = 320){
 .czd-layer .czd-swing{transform-box:view-box;animation:czdSwing 5s ease-in-out infinite alternate}
 .czd-layer .czd-sway{transform-box:view-box;animation:czdSwing 3.6s ease-in-out infinite alternate}
 .czd-layer .czd-flick{animation:czdFlick 2.6s linear infinite}
+.czd-layer .czd-rune{animation:czdRune 6.4s ease-in-out infinite}
 .czd-layer .czd-wisp{animation:czdWisp 7s ease-in-out infinite}
 .czd-layer .czd-flag{transform-box:view-box;animation:czdFlag 4.2s ease-in-out infinite alternate}
 .czd-layer .czd-tilt{transform-box:view-box;animation:czdTilt 9s ease-in-out infinite}
@@ -617,6 +848,7 @@ function cosmCampDecoPreview(id, w = 320){
 @keyframes czSpin{to{transform:rotate(360deg)}}
 @keyframes czGlow{0%,100%{opacity:.18}50%{opacity:.45}}
 @keyframes czdSwing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes czdRune{0%,100%{opacity:.15}45%,60%{opacity:.95}}
 @keyframes czdFlick{0%,100%{opacity:.75}12%{opacity:.95}20%{opacity:.6}38%{opacity:.9}55%{opacity:.7}70%{opacity:1}85%{opacity:.65}}
 @keyframes czdWisp{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-6px)}50%{transform:translate(0,-9px)}75%{transform:translate(-5px,-4px)}}
 @keyframes czdFlag{from{transform:skewY(-1.4deg) scaleX(.985)}to{transform:skewY(1.4deg) scaleX(1)}}
