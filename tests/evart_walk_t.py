@@ -24,7 +24,7 @@ async def main():
                 await pg.wait_for_timeout(100)
         ctx, pg = await fresh()
         L = await pg.evaluate("[...EVENT_TYPES.filter(t=>t!=='campfire').map(t=>[t, t==='buddy'?'citadel':'forest']), ...Object.entries(BIOME_EVENTS).flatMap(([b,l])=>l.map(t=>[t,b]))]")
-        L = [x for i, x in enumerate(L) if i % PN == PI]
+        ONLY = os.environ.get('ONLY'); L = [x for i, x in enumerate(L) if (x[0] in ONLY.split(',') if ONLY else i % PN == PI)]
         dirty = False
         for t, bi in L:
             k = 0; n = 1
