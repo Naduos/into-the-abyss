@@ -371,7 +371,7 @@ EVBG2.quicksand = () => { const R = evRand(314); let rings = ''; for(let i = 0; 
    <ellipse cx="1100" cy="620" rx="260" ry="80" fill="url(#qsPit)"/>${rings}
    <g transform="translate(1070 566)"><path d="M10 50 Q4 20 20 6 L40 6 Q56 20 50 50Z" fill="#5a3a8a"/><circle cx="30" cy="0" r="14" fill="#e8b48a" stroke="#3a1a0a" stroke-width="2"/><path d="M14 20 L-20 -24 M46 20 L80 -20" stroke="#e8b48a" stroke-width="7" stroke-linecap="round"/><ellipse cx="30" cy="52" rx="60" ry="14" fill="#c08848"/></g>
    ${ev2Motes(R, 18, '#fff0c0')}`); };
-EVBG2.manor = () => { const R = evRand(315); let bats = ''; for(let i = 0; i < 6; i++){ const x = 900 + R() * 340, y = 220 + R() * 90; bats += `<path class="ev-bat" style="animation-delay:-${(R() * 3).toFixed(1)}s" d="M${x.toFixed(0)} ${y.toFixed(0)} q8 -8 14 0 q6 -8 14 0 q-6 2 -14 8 q-8 -6 -14 -8z" fill="#0a0612"/>`; }
+EVBG2.manor = () => { const R = evRand(315); for(let i = 0; i < 18; i++) R();
   return ev2Svg(`<linearGradient id="maSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0618"/><stop offset="1" stop-color="#2a1a3a"/></linearGradient>
    <radialGradient id="maWin" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd270"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>`,
   `<rect width="1280" height="720" fill="url(#maSky)"/><circle cx="170" cy="140" r="64" fill="#f0e8ff"/><circle cx="170" cy="140" r="130" fill="#c8b8ff" opacity=".12"/>
@@ -379,7 +379,7 @@ EVBG2.manor = () => { const R = evRand(315); let bats = ''; for(let i = 0; i < 6
    <path d="M400 300 H520 M760 300 H880 M600 250 H680" stroke="#3a2a4a" stroke-width="3"/>
    ${[[420, 360], [500, 360], [780, 360], [860, 360], [420, 460], [860, 460], [610, 300]].map(([x, y], i) => `<rect x="${x - 18}" y="${y - 30}" width="36" height="52" rx="16" fill="${i === 6 ? '#ffd270' : '#0e0818'}" stroke="#3a2a4a" stroke-width="3"/>${i === 6 ? `<circle cx="${x}" cy="${y}" r="70" fill="url(#maWin)" opacity=".6" class="shx-lglow"/>` : ''}`).join('')}
    <path d="M600 620 V520 Q640 480 680 520 V620Z" fill="#2a1a10" stroke="#3a2a4a" stroke-width="3"/></g>
-   <rect y="610" width="1280" height="110" fill="#0e0818"/>${ev2Trees(R, 8, 640, '#06040a', 200, 320)}${bats}`); };
+   <rect y="610" width="1280" height="110" fill="#0e0818"/>${ev2Trees(R, 8, 640, '#06040a', 200, 320)}`); };
 EVBG2.ferry = () => { const R = evRand(316);
   return ev2Svg(`<linearGradient id="feSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06080e"/><stop offset="1" stop-color="#1a2a2a"/></linearGradient>
    <radialGradient id="feLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bfffe8" stop-opacity=".7"/><stop offset="1" stop-color="#8ad8c8" stop-opacity="0"/></radialGradient>`,

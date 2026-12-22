@@ -117,8 +117,6 @@
 .door-scout{margin-top:6px;font-size:12px;color:#ffd27a;background:rgba(0,0,0,.35);border-radius:6px;padding:3px 6px}
 .evx-bg .qs-ring{animation:qs-ring 3s ease-in-out infinite;transform-origin:640px 560px}
 @keyframes qs-ring{0%,100%{transform:scale(1)}50%{transform:scale(.93)}}
-.evx-bg .ev-bat{animation:ev-bat 2.4s ease-in-out infinite alternate}
-@keyframes ev-bat{from{transform:translate(0,0)}to{transform:translate(26px,-12px)}}
 .ev2-ledger .gcoin{position:relative;inset:auto;flex:none;margin:0}
 .gd span{white-space:nowrap;font-size:12px}.ev2-ledger .gcoin{width:30px;height:30px;font-size:11px}.ev2-ledger .gcoin.all{width:38px}
 .gd{gap:6px;padding-right:4px}

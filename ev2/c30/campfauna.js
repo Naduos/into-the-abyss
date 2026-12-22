@@ -156,16 +156,40 @@ const FAUNA = window.FAUNA = (() => {
       body:{d:'M-18 0Q-10 -8 2 -9Q14 -9 17 -4Q18 3 11 6Q2 9 -8 7Q-15 5 -18 0Z', c:p.c, in:F('M-20 3Q0 5 20 -1V12H-20Z', p.lt, .85) + L('M-6 5q2 2 4 0M0 6q2 2 4 0M6 4.500q2 2 4 0', p.s, 1.2)},
       front:[{d:'M7 -6Q8 -16 18 -16.500Q28 -16 28 -5.500Q27 4 18 5Q8 4 7 -6Z', c:p.c, in:F('M14 -6Q14 -13.500 20.500 -13.500Q27 -13 27 -5.500Q26 2.500 20 2.500Q14 1.500 14 -6Z', p.lt)}, {d:'M9 -13L10 -22L17 -16Z', c:p.c}],
       top:C(18.6, -6.8, 2.5, '#ffd45a') + C(18.9, -6.8, 1.4, o) + C(24.6, -6.8, 2, '#ffd45a') + C(24.8, -6.8, 1.2, o) + F('M20.500 -4.500H23.700L22.400 -.500Z', '#e8a030') + L('M15.500 -9.800Q19 -11 21.600 -8.600Q24 -11 26.600 -9.400', p.s, 1.3)}, q, o, q.sw || 1.6); };
-  /* Fledermaus von vorn: Koerper mit Ohren und Fuessen, je Fluegel Arm und Hand */
-  const bat = (q = {}) => { const o = q.o || '#0c0714', p = {c:'#4c3a5c', m:'#35264a', ey:'#ffd86a', ...q.pal}, T = q.T || .5, b = q.b || 0, sw = q.sw || 1.2;
-    const W = sd => ({at:`translate(${3 * sd} -2) scale(${sd} 1)`, w:wrap(mv('rotate', T, [[0, '-24'], [T * .45, '30'], [T, '-24']], b)), d:'M-2 -3Q6 -8 13 -10Q12 -4 13.500 3Q9 0 6 5Q3 2 -2 5Z', c:p.m, in:L('M0 0Q7 -4 13 -10M4 -4Q5 0 6 5', o, .9, .6), kids:[{at:'translate(12.500 -9)', w:wrap(mv('rotate', T, [[0, '22'], [T * .2, '34'], [T * .5, '-16'], [T, '22']], b)), d:'M-1.500 -1Q8 -4 17 2Q12 3 11.500 8Q7 5 4 10Q3 8 -.500 11.500Q-2 6 -1.500 -1Z', c:p.m, in:L('M0 0Q6 3 4 10M0 0Q8 1 11.500 8', o, .9, .6)}]});
-    return `<g>${mv('translate', T, [[0, '0 1.500'], [T * .5, '0 -1.500'], [T, '0 1.500']], b)}` + join([W(1), W(-1), {d:'M-1.800 6L-2.600 10H-.600L0 7L.600 10H2.600L1.800 6Z', c:p.c}, {d:'M-3.500 -5Q0 -7 3.500 -5Q5 2 0 8Q-5 2 -3.500 -5Z', c:p.c}, {d:'M-4 -6L-4.500 -13L-1.300 -9.800H1.300L4.500 -13L4 -6Q3 -2.500 0 -2.500Q-3 -2.500 -4 -6Z', c:p.c}], o, sw) + C(-1.7, -6.6, .85, p.ey) + C(1.7, -6.6, .85, p.ey) + '</g>'; };
+  /* Fledermaus von der Seite, Kopf voran: Schulter, Handgelenk (piv) und Fingerstrahlen; Schwanzhaut und Fuesse hinten */
+  /* Fluegel schlagen weiter durch als beim Vogel: oben stehen beide als V */
+  const batLift = (i, u) => f(i ? -.2 + (u > 0 ? .78 : .9) * u : .42 + (u > 0 ? .62 : .87) * u);
+  const wBat = {piv:[5, -18], arm:'M6 3Q10 -8 8 -18L4 -22Q-6 -17 -18 -13Q-13 -5 -16 4Q-9 1 -6 6Q0 7 6 3Z', hand:'M3 0Q9 -15 1 -34Q-4 -25 -14 -26Q-11 -17 -23 -13Q-17 -4 -23 5Q-12 5 -2 4Z',
+    armIn:c => L('M3 3L0 -8L5 -18M5 -18L-18 -13M0 -8L-6 6', c, 1.4, .75), handIn:c => L('M0 0L1 -34M0 0L-14 -26M0 0L-23 -13M0 0L-23 5', c, 1.3, .75)};
+  const bat = (q = {}) => { const o = q.o || '#0c0714', p = {c:'#6a5280', s:'#4a3860', lt:'#8a72a0', m:'#46325e', mf:'#35264a', ey:'#ffd86a', ear:'#8a5c7c', ...q.pal}, T = q.T || .5, b = q.b || 0;
+    /* Abschlag gestreckt, Aufschlag im Handgelenk angewinkelt */
+    const H = q.H || {wing:(i, s) => calm ? `<g transform="scale(1 ${batLift(i, .55)})">${s}</g>` : `<g>${mv('scale', T, [[0, `1 ${batLift(i, 1)}`], [T / 2, `1 ${batLift(i, -1)}`], [T, `1 ${batLift(i, 1)}`]], b)}${s}</g>`,
+      hand:(i, s) => `<g>${mv('rotate', T, [[0, '7'], [T / 2, '-24'], [T, '7']], b + T * .75)}${s}</g>`};
+    const B = fly({c:p.m, far:p.mf, fe:p.c, feF:p.s, wz:1.24, wing:wBat, near:[1, 0, 8], farAt:[5, -4, 14],
+      back:[{d:'M-10 -2L-24 1L-20 3.500L-25 6.500L-9 6Z', c:p.mf, in:L('M-9 2L-24 1M-9 4L-25 6.500', p.s, 1.2)}, {d:'M17 -11Q16.500 -21 21.500 -26Q26 -18 22.500 -10Z', c:p.s}],
+      body:{d:'M-14 2Q-9 -6 3 -8Q13 -9 17 -4Q18 2 12 6Q9 9 6 7.500Q-6 9 -14 2Z', c:p.c, in:F('M-16 3Q0 6 19 0V12H-16Z', p.s, .8)},
+      front:[{d:'M10 -7Q12 -14.500 20 -14.500Q25 -14.500 26.500 -10.500L29.300 -8.600Q31 -6 28.800 -3.800Q25.500 -1.200 22 0L20 3.500L17.500 1.500L14 4L13 0Q9.500 -2 10 -7Z', c:p.c, in:F('M12 3Q20 -4 34 -5V8H10Z', p.lt, .55)}, {d:'M11.500 -10Q5 -20 7.500 -29.500Q17.500 -24 19 -12.500Z', c:p.c, in:F('M12.800 -12Q8.600 -19 9.300 -25.500Q15.500 -20.500 16.800 -13Z', p.ear, .8)}],
+      top:C(22.4, -8.8, 1.7, p.ey) + C(22.9, -8.8, .9, o) + C(29, -7.4, 1, o) + L('M29 -4.600Q26 -3.400 23.500 -4.600', o, .9) + F('M25.800 -4L26.500 -1.500L27.500 -4.300Z', '#f4ecdc')}, {H}, o, q.sw || 1.5);
+    return q.H || calm ? B : `<g>${mv('translate', T, [[0, '0 1.500'], [T / 2, '0 -1.500'], [T, '0 1.500']], b)}${B}</g>`; };
   /* ferner Kleinvogel: reine Silhouette mit Kopf, Schnabel, Schwanz und schlagenden Fluegeln */
   const speck = (c, T = .8, b = 0) => { const w = i => `<g transform="translate(${i ? 0 : 1} -1)"><g>${mv('scale', T, [[0, '1 1'], [T * .45, '1 -.700'], [T, '1 1']], b)}<path d="M3 1Q3 -4 -3 -9Q-7 -7 -5 0Z"/></g></g>`; return `<g fill="${c}">${w(0)}<path d="M-6 0L-11 -2L-10.500 1.600L-5 1.500Q0 3 5 1Q7.500 .500 8 -.600L10.500 -1L8 -1.900Q6 -3.600 3.600 -2.200Q-1 -2.600 -6 0Z"/><g opacity=".85">${w(1)}</g></g>`; };
   /* flacher Kreis: oben hin, unten zurueck, weiche Wende an den Enden */
   const circle = (s, T, cx, cy, rx, ry, b, z) => { const k = []; for(let i = 0; i <= 16; i++){ const a = Math.PI + i / 16 * 6.28319; k.push(`${f(cx + Math.cos(a) * rx)} ${f(cy + Math.sin(a) * ry)}`); }
     if(calm) return `<g transform="translate(${cx} ${cy - ry}) scale(${z})">${s}</g>`;
     return `<g><animateTransform attributeName="transform" type="translate" values="${k.join(';')}" dur="${T}s" begin="-${b}s" repeatCount="indefinite"/><g>${mv('scale', T, [[0, `.12 ${z}`], [T * .02, `${z} ${z}`], [T * .48, `${z} ${z}`], [T * .5, `.12 ${z}`], [T * .5001, `-.12 ${z}`], [T * .52, `${-z} ${z}`], [T * .98, `${-z} ${z}`], [T, `-.12 ${z}`]], b)}${s}</g></g>`; };
+  /* Flug auf einer weichen Bahn durch pts (q.open: von Rand zu Rand, sonst geschlossen): Figur schaut immer in Flugrichtung,
+     dreht im Umkehrpunkt durch und neigt sich beim Steigen und Sinken. q.top: Figur von oben (Schmetterling), neigt nur den Kopf in Flugrichtung */
+  const route = (s, pts, q) => { const n = pts.length, P = i => q.open ? pts[Math.max(0, Math.min(n - 1, i))] : pts[(i + n) % n], D = [], seg = q.open ? n - 1 : n, z = q.z || 1;
+    for(let i = 0; i < seg; i++) for(let k = 0; k < 24; k++){ const t = k / 24, [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
+      D.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t))); }
+    D.push(P(seg)); const len = [0]; for(let i = 1; i < D.length; i++) len.push(len[i - 1] + Math.hypot(D[i][0] - D[i - 1][0], D[i][1] - D[i - 1][1]));
+    const N = seg * 8, X = []; for(let i = 0, k = 0; i <= N; i++){ const l = len[len.length - 1] * i / N; while(k < D.length - 2 && len[k + 1] < l) k++; const u = (l - len[k]) / (len[k + 1] - len[k] || 1); X.push([0, 1].map(j => D[k][j] + (D[k + 1][j] - D[k][j]) * u)); }
+    const at = i => q.open ? X[Math.max(0, Math.min(N, i))] : X[(i + N) % N], cl = (v, m) => Math.max(-m, Math.min(m, v));
+    const M = X.map((x, i) => { const a = at(i - 1), b = at(i + 1), vx = b[0] - a[0], vy = b[1] - a[1], h = vx / (Math.hypot(vx, vy) || 1);
+      return [`${f(x[0])} ${f(x[1])}`, q.top ? `${z}` : `${f(cl(h * 3.5, 1) * z)} ${z}`, q.top ? f(h * 68) : f(cl(Math.atan2(vy, Math.abs(vx)) * 40, 24))]; });
+    if(calm){ const m = M[Math.round(N * .4)]; return `<g transform="translate(${m[0]}) scale(${m[1]}) rotate(${m[2]})">${s}</g>`; }
+    const an = (ty, i) => `<animateTransform attributeName="transform" type="${ty}" values="${M.map(m => m[i]).join(';')}" dur="${f(q.T)}s" begin="-${f(q.b || 0)}s" repeatCount="indefinite"/>`;
+    return `<g>${an('translate', 0)}<g${q.top ? ` transform="scale(${z})">` : `>${an('scale', 1)}`}<g>${an('rotate', 2)}${s}</g></g></g>`; };
   /* Segeln mit kurzen Schlagfolgen */
   const soar = (b = 0) => flap(8, [[0, .04], [2.4, -.06], [4.6, .04], [5, .85], [5.4, -.9], [5.85, .9], [6.25, -.9], [6.7, .85], [7.1, -.6], [7.6, .2], [8, .04]], b);
 
@@ -234,7 +258,7 @@ const FAUNA = window.FAUNA = (() => {
       + L('M-14.500 -7Q-6 -11.500 4 -9M11 -7.500Q9.500 -12 7 -13', o, .9) + L('M17 -10.500L20 -13M17.500 -8L20.500 -9', o, 1.1) + C(14.3, -8.6, 1.3, '#ffd45a') + C(14.7, -8.6, .65, o)
       + lg(-11, -4.5, -10, 'M-11 -4.500L-15 -3L-14 0') + lg(-3, -4.5, 10, 'M-3 -4.500L-5.500 -2.500L-4 0') + lg(8, -4.5, -10, 'M8 -4.500L12.500 -3.500L14.500 -6.500'); };
 
-  return {calm, lift, bend, mv, op, wrap, attr, join, stride, flap, soar, circle, speck, deer, goat, canine, camel, squirrel, lizard, eagle, vulture, crow, owlFly, bat, raven, pigeon, duck, heron, owl, frog, cat, foxSit, fennecPeek, butterfly, scarab, F, L, C, eye};
+  return {calm, lift, batLift, bend, mv, op, wrap, attr, join, stride, flap, soar, circle, route, speck, deer, goat, canine, camel, squirrel, lizard, eagle, vulture, crow, owlFly, bat, raven, pigeon, duck, heron, owl, frog, cat, foxSit, fennecPeek, butterfly, scarab, F, L, C, eye};
 })();
 
 /* Figuren kommen aus FAUNA; die Steuerung unten dreht die markierten Teile:
@@ -257,7 +281,7 @@ const CFA = {
     len:[420, 560], pauses:[2, 3], svg:() => FAUNA.lizard(cfaQ)},
   crow: {kind:'fly', sc:.62, speed:150, flap:[.42, 1.4, .9], y:[275, 330], svg:() => FAUNA.crow(cfaQ)},
   owl: {kind:'fly', sc:.7, speed:120, flap:[.62, 1.3, 1.6], y:[280, 330], svg:() => FAUNA.owlFly(cfaQ)},
-  bat: {kind:'fly', sc:.62, speed:150, flap:[.15, 99, 0], y:[270, 335], jitter:1, svg:() => FAUNA.bat({o:'#120d14', T:.34, pal:{c:'#6a4e70', m:'#4a3450'}})},
+  bat: {kind:'fly', sc:.72, speed:150, flap:[.36, 1.7, .3], fold:-24, y:[285, 330], jitter:1, lift:FAUNA.batLift, svg:() => FAUNA.bat({...cfaQ, pal:{c:'#7c5c80', s:'#573e5e', lt:'#9a7c9c', m:'#533a58', mf:'#3e2a44'}})},
   eagle: {kind:'fly', sc:.86, speed:105, flap:[.95, 1.9, 4.5], y:[312, 330], svg:() => FAUNA.eagle(cfaQ)},
   vulture: {kind:'fly', sc:.86, speed:95, flap:[1, 1.6, 6], y:[312, 330], svg:() => FAUNA.vulture(cfaQ)}
 };
@@ -403,14 +427,14 @@ function cfaFly(a, dt){
   const gliding = a.t < a.glideUntil;
   if(!gliding) a.ph += dt / (cyc * (A.jitter ? cfaRnd(.85, 1.15) : 1));
   /* a.wk = Hoehe der Schwingen (1 oben, 0 Segeln, -1 unten), a.hk = Handgelenk (haengt dem Arm nach) */
-  const u = gliding ? .05 * Math.sin(a.t * 2) : .95 * Math.cos(2 * Math.PI * a.ph), h = gliding ? 0 : -9 * Math.sin(2 * Math.PI * a.ph), k = Math.min(1, dt * (gliding ? 5 : 22));
+  const u = gliding ? .05 * Math.sin(a.t * 2) : .95 * Math.cos(2 * Math.PI * a.ph), h = gliding ? 0 : A.fold ? A.fold * (.36 - .64 * Math.sin(2 * Math.PI * a.ph)) : -9 * Math.sin(2 * Math.PI * a.ph), k = Math.min(1, dt * (gliding ? 5 : 22));
   a.wk += (u - a.wk) * k; a.hk += (h - a.hk) * k;
-  a.wings.forEach(w => w.setAttribute('transform', `scale(1 ${FAUNA.lift(+w.dataset.wing, a.wk)})`)); cfaSet(a.hands, `rotate(${a.hk.toFixed(1)})`);
+  a.wings.forEach(w => w.setAttribute('transform', `scale(1 ${(A.lift || FAUNA.lift)(+w.dataset.wing, a.wk)})`)); cfaSet(a.hands, `rotate(${a.hk.toFixed(1)})`);
   const bob = gliding ? 0 : 1.6 * Math.sin(2 * Math.PI * a.ph + 1.2);
   const vy = (y - (a.py == null ? y : a.py)) / Math.max(dt, .001); a.py = y;
-  const pitch = Math.max(-12, Math.min(12, vy * .12));
+  const pitch = /* + = Nase nach unten, auch gespiegelt */ Math.max(-12, Math.min(12, vy * .12));
   const fade = cfaSm(a.t / .4) * (1 - cfaSm((a.t - (a.T - .4)) / .4));
-  a.el.setAttribute('transform', `translate(${a.x.toFixed(1)} ${(y + bob).toFixed(1)}) scale(${(a.dir * a.sc).toFixed(3)} ${a.sc.toFixed(3)}) rotate(${(pitch * a.dir).toFixed(1)})`);
+  a.el.setAttribute('transform', `translate(${a.x.toFixed(1)} ${(y + bob).toFixed(1)}) scale(${(a.dir * a.sc).toFixed(3)} ${a.sc.toFixed(3)}) rotate(${pitch.toFixed(1)})`);
   a.el.setAttribute('opacity', ((a.shadow ? .95 : 1) * fade).toFixed(3));
 }
 /* Steuerung: nur im Warte-Zustand am Feuer, sonst aufräumen */
