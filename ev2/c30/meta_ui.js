@@ -280,7 +280,7 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #heroSelect .mu-hsbtn b{font:700 11px Inter,sans-serif;color:#ffd870;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.4)}
 #heroSelect .mu-hsbtn .mu-new{top:-6px;right:-6px}
 /* Run-Ende */
-.mu-rx{position:relative;z-index:3;flex:none;width:236px;height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.mu-rx{position:relative;z-index:3;flex:none;width:236px;min-height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .mu-rx.on{opacity:1;transform:none}
 .mu-rx.l{justify-self:start}.mu-rx.r{justify-self:end;cursor:pointer}
 .rc-btns.has-rx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px}.rc-btns.has-rx .mu-rxm{display:flex;justify-content:center;gap:14px;align-items:center}
@@ -288,7 +288,7 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 .mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
 .mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}
 .mu-rx .mu-bar{--h:9px;margin:5px 0 3px}
-.mu-rx .mu-rxx{display:block;margin-top:2px;font:600 10px Inter,sans-serif;color:#d8c8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu-rx .mu-rxx b{color:#ffd870}
+.mu-rx .mu-rxx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:2px;font:600 10px/1.2 Inter,sans-serif;color:#d8c8f0;overflow:hidden}.mu-rx .mu-rxx b{color:#ffd870}
 .mu-rx .mu-rxn{display:block;font:700 10.5px Inter,sans-serif;color:#a898c0;white-space:nowrap}
 .mu-rx.r .mu-stones{margin-top:9px;gap:0;justify-content:space-between}
 .mu-rx small span{display:inline-flex;align-items:center;gap:4px}

@@ -14,9 +14,10 @@ const COSM_ROMAN = n => { const R = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], 
 const COSM_KIND = {icon:'Profile icon', title:'Title', frame:'Frame', camp:'Campfire', back:'Card back', star:'Frame star'};
 const COSM_KIND_ORDER = ['frame', 'title', 'icon', 'back', 'camp', 'star'];
 /* Titel nach id: 't<lvl>' (Tabelle) oder 'e<lvl>' (endlos ab 115 alle 10 Level: the Eternal, the Eternal II, ...) */
+const cosmTitleTab = () => COSM_TITLES.concat((typeof COSM_EARLY_TITLES !== 'undefined' ? COSM_EARLY_TITLES : []).map(e => [e.lvl, e.name, e.desc]));   // frueh (Grafik-Daten) + spaet
 function cosmTitleDef(id){
   if(typeof id !== 'string') return null; const m = /^([te])(\d+)$/.exec(id); if(!m) return null; const l = +m[2];
-  if(m[1] === 't'){ const t = COSM_TITLES.find(x => x[0] === l); return t ? {id, lvl:l, name:t[1], desc:t[2]} : null; }
+  if(m[1] === 't'){ const t = cosmTitleTab().find(x => x[0] === l); return t ? {id, lvl:l, name:t[1], desc:t[2]} : null; }
   if(l >= 115 && (l - 115) % 10 === 0 && l <= 2000){ const k = (l - 115) / 10; return {id, lvl:l, name:k ? 'the Eternal ' + COSM_ROMAN(k + 1) : 'the Eternal', desc:'Past the end of the descent.'}; }
   return null;
 }
@@ -26,7 +27,7 @@ const cosmStars = lv => lv >= 70 ? Math.min(5, Math.floor((lv - 60) / 10)) : 0;
 /* Alle Belohnungen als Liste {lvl, kind, id, name, desc}, aufsteigend; Quellen werden bei jedem Aufruf gelesen (Grafik-Dateien duerfen spaeter dazukommen) */
 function cosmRewards(maxLvl = 125){
   const L = [];
-  for(const t of COSM_TITLES) if(t[0] > 25 && t[0] <= maxLvl) L.push({lvl:t[0], kind:'title', id:'t' + t[0], name:t[1], desc:t[2]});
+  for(const t of cosmTitleTab()) if(t[0] > 1 && t[0] <= maxLvl) L.push({lvl:t[0], kind:'title', id:'t' + t[0], name:t[1], desc:t[2]});
   for(let l = 115; l <= maxLvl; l += 10) L.push({lvl:l, kind:'title', id:'e' + l, name:cosmTitleDef('e' + l).name, desc:'Past the end of the descent.'});
   try { if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) if(COSM_ICONS[k].lvl > 0) L.push({lvl:COSM_ICONS[k].lvl, kind:'icon', id:k, name:COSM_ICONS[k].name, desc:'Profile icon'}); } catch(e){}
   try { if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({lvl:COSM_FRAMES[k].lvl, kind:'frame', id:k, name:COSM_FRAMES[k].name, desc:(COSM_FRAMES[k].tier || '') + ' frame'}); } catch(e){}
@@ -37,10 +38,10 @@ function cosmRewards(maxLvl = 125){
 }
 const COSM_REWARDS = { get all(){ return cosmRewards(); } };   // Tabelle der Belohnungen (laufend aus den Grafik-Tabellen erzeugt)
 function cosmNext(lv){ const L = cosmRewards(Math.max(125, lv + 60)).filter(r => r.lvl > lv); if(!L.length) return null; return L.filter(r => r.lvl === L[0].lvl); }
-function cosmNextTxt(l){   // Run-Ende / Tooltip: "Level l gibt ..."
-  if(l <= META_MAX_PTS) return '+1 talent point';
-  const R = cosmRewards(Math.max(125, l)).filter(r => r.lvl === l); if(!R.length) return 'level only';
-  return R.map(r => (COSM_KIND[r.kind] || '').toLowerCase() + ' ' + r.name).join(', ');
+function cosmNextTxt(l){   // Run-Ende / Tooltip: "Level l gibt ..." (bis 25: Talentpunkt plus Kosmetik)
+  const R = cosmRewards(Math.max(125, l)).filter(r => r.lvl === l), T = R.map(r => (COSM_KIND[r.kind] || '').toLowerCase() + ' ' + r.name).join(', ');
+  if(l <= META_MAX_PTS) return '+1 talent point' + (T ? ', ' + T : '');
+  return T || 'level only';
 }
 function cosmGained(l0, l1){   // Run-Ende: neu freigeschaltete Belohnungen (Level l0 exklusiv bis l1)
   if(!(l1 > l0)) return '';
@@ -105,6 +106,7 @@ function cosmCampPrev(id, w){
 #achWin .ach-body.cz-fx .cz-main{display:flex;flex-direction:column;min-height:0}
 #achWin .ach-body.cz-fx .cz-grid{flex:1;min-height:0;overflow-y:auto;align-content:start;padding:3px 4px 6px 0;-webkit-mask-image:linear-gradient(#0000,#000 8px);mask-image:linear-gradient(#0000,#000 8px)}
 #achWin .ach-body.cz-fx .cz-note{flex:none}
+.cz-rt .cz-rl{position:relative}.cz-rt .cz-tpm{display:inline-block;width:5px;height:5px;margin-left:3px;vertical-align:middle;border-radius:50%;background:#7ad8ff;box-shadow:0 0 3px #7ad8ff;text-decoration:none}
 .cz-pane{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes czIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cz-wrap{display:flex;gap:14px;align-items:flex-start}
@@ -201,7 +203,7 @@ function czItems(kind){
   const lv = cosmLvl(), L = [];
   if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0}); }
   else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier}); }
-  else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); L.splice(1, 0, {id:'t25', name:'Abyss-Touched', lvl:25, desc:COSM_TITLES[0][2]}); }
+  else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); }
   else if(kind === 'camp'){ L.push({id:'', name:'No decoration', lvl:0}); if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) L.push({id:k, name:CAMP_DECO[k].name, lvl:CAMP_DECO[k].lvl | 0, desc:CAMP_DECO[k].desc}); }
   return L.sort((a, b) => a.lvl - b.lvl);
 }
@@ -249,17 +251,17 @@ function czPrevPaint(pane, look){
 }
 /* ---------- Spielerlevel-Fenster: Umschalter Talent trees | Level rewards, Aussehen-Kasten ---------- */
 function czRewardTile(r, lv, nxtL){
-  const got = r.lvl <= lv; return `<div class="cz-rt${got ? ' got' : ''}${r.lvl === nxtL ? ' nxt' : ''}" data-tip="${muEsc(`Level ${r.lvl}: ${COSM_KIND[r.kind]}, ${r.name}`)}"><span class="cz-rl">${r.lvl}</span><div class="cz-rv2">${cosmPrev(r.kind, r.id, 40)}</div><span class="cz-rn">${muEsc(r.name)}</span></div>`;
+  const got = r.lvl <= lv; return `<div class="cz-rt${got ? ' got' : ''}${r.lvl === nxtL ? ' nxt' : ''}" data-tip="${muEsc(`Level ${r.lvl}: ${r.lvl <= META_MAX_PTS ? '+1 talent point, ' : ''}${COSM_KIND[r.kind]}, ${r.name}`)}"><span class="cz-rl">${r.lvl}${r.lvl <= META_MAX_PTS ? '<u class="cz-tpm"></u>' : ''}</span><div class="cz-rv2">${cosmPrev(r.kind, r.id, 40)}</div><span class="cz-rn">${muEsc(r.name)}</span></div>`;
 }
 function czRewardView(lv){
   const R = cosmRewards(60).filter(r => r.lvl <= 60), nx = cosmNext(lv), nxL = nx ? nx[0].lvl : 0, pts = Math.min(META_MAX_PTS, lv), byL = {};
   R.forEach(r => (byL[r.lvl] = byL[r.lvl] || []).push(r));
   const tiles = []; for(const l of Object.keys(byL).map(Number).sort((a, b) => a - b)) byL[l].forEach(r => tiles.push(czRewardTile(r, lv, nxL)));
-  const nxHtml = lv < 25 ? `<div class="cz-nv">${muIco('tp', 30)}</div><div>Next reward at level ${lv + 1}<b>+1 talent point</b></div>`
+  const e1 = lv < 25 ? cosmRewards(125).filter(r => r.lvl === lv + 1) : [], nxHtml = lv < 25 ? `<div class="cz-nv">${e1.length ? cosmPrev(e1[0].kind, e1[0].id, 40) : muIco('tp', 30)}</div><div>Next reward at level ${lv + 1}<b>+1 talent point${e1.map(r => ', ' + muEsc(r.name) + ' (' + (COSM_KIND[r.kind] || '').toLowerCase() + ')').join('')}</b></div>`
     : nx ? `<div class="cz-nv">${cosmPrev(nx[0].kind, nx[0].id, 40)}</div><div>Next reward at level ${nxL}${nxL > lv + 1 ? ` (${nxL - lv} more)` : ''}<b>${nx.map(r => `${muEsc(r.name)} (${(COSM_KIND[r.kind] || '').toLowerCase()})`).join(', ')}</b></div>` : `<div>All rewards unlocked.</div>`;
   const big = cosmRewards(125).find(r => r.lvl > lv && (r.kind === 'frame' || r.kind === 'back') && r.lvl >= 30);
   return `<div class="cz-nx">${nxHtml}</div>
-    <div class="cz-pp"><span>Levels 1 to 25: one talent point each</span><div class="cz-dots">${Array.from({length:25}, (_, i) => `<i class="${i < pts ? 'on' : ''}"></i>`).join('')}</div><span>${pts} / 25</span></div>
+    <div class="cz-pp"><span>Levels 1 to 25: one talent point each, plus a cosmetic at most levels</span><div class="cz-dots">${Array.from({length:25}, (_, i) => `<i class="${i < pts ? 'on' : ''}"></i>`).join('')}</div><span>${pts} / 25</span></div>
     <div class="cz-rg">${tiles.join('')}</div>
     <div class="cz-pp"><span>After level 60: a gold star on your frame every 10 levels (max 5, from level 70), a new title every 10 levels (from level 65).</span></div>`;
 }
