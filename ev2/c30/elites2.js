@@ -169,6 +169,7 @@ MINIONS.dwshield = Object.assign({}, BT.dwarfshieldwall, {name:'Dwarf Shield-Bea
 const MIRAGE_T = {key:'b_miragedjinn', name:'Mirage Djinn', hp:112, passive:{shimmer:1}, flyer:true, elk:'miragedjinn', desc:BE.miragedjinn.desc, ai:e => ({name:'Sandstorm Curse'})};
 const PHYL_T = {key:'b_phylactery', name:'Phylactery', hp:20, passive:{armor:2, phylactery:1}, elk:'phylactery', desc:"Holds the Lich King's soul. Armored. Break it to lift his curses.", ai:e => ({name:'Holding the soul'})};
 const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}, elk:'egg', minion:true, desc:'Hatches into a Scarab in 2 turns. Break it first.', ai:e => ({name:'Incubating'})};
+window.elPhylAI = PHYL_T.ai; window.elMirageAI = MIRAGE_T.ai; window.elEggAI = EGG_T.ai;   // Koop-Wiedereinstieg/Resync: nur registrierte Funktionen ueberleben den Schnappschuss (sonst e.ai null), wie citCdAI
 { const R = {mult:1}; }
 
 /* ---------- Erzeugung ---------- */
@@ -385,7 +386,8 @@ const LINES = (e, it) => {
     if(PREVIEW) return _uu.apply(this, arguments);
     try { if(u && !u.hero && u.elk){ sync(u);
         if(u.elk === 'miragedjinn' && !guard){ const real = S.enemies.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead);
-          if(u.mirage && real){ u.hp = u.dead ? 0 : real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; }
+          if(u.mirage && real && !u.dead){ u.hp = real.hp;   /* zerplatzte Trugbilder bleiben unveraendert: Anzeige darf den Spielstand nicht aendern (sonst schlaegt die Uebernahme beim Wiedereinstieg fehl) */
+            u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; }
           if(u.el){ u.el.classList.toggle('mj-mirage', !!u.mirage); u.el.classList.toggle('mj-real', !u.mirage); } } } } catch(x){}
     const r = _uu.apply(this, arguments);
     try { if(u && u.elk === 'miragedjinn' && !u.mirage && !guard){ guard = true; try { S.enemies.filter(o => o.mirage && !o.dead).forEach(m => updateUnit(m)); } finally { guard = false; } } } catch(x){}

@@ -165,6 +165,8 @@ sforge_gems_t.py
 sforge_saveload_t.py
 sing_t.py
 snap_test.py
+snap_ai_t.py
+snap_foes_t.py
 soulaegis_radius_t.py
 soulcrafted_hover.py @G
 spiritbear_hp_t.py

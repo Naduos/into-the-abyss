@@ -32,7 +32,7 @@ async def main():
         async def mk(name):
             pg = await ctx.new_page()
             pg.on('pageerror', lambda e: errs.append(name+': '+str(e)[:200]))
-            pg.on('console', lambda m: errs.append(name+' console: '+m.text[:160]) if (m.type=='error' and 'ERR_FAILED' not in m.text and 'Failed to load' not in m.text) else None)
+            pg.on('console', lambda m: errs.append(name+' console: '+m.text[:900]) if (m.type=='error' and 'ERR_FAILED' not in m.text and 'Failed to load' not in m.text) else None)
             async def relay(m):
                 for n, o in pages.items():
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
@@ -71,6 +71,11 @@ async def main():
             else:
                 await both("(async()=>{ " + EVJS[key].strip()[len("(async()=>{"):-len("})()")] + " })()")
             await H.wait_for_timeout(3000)
+            if kind != 'event':   # nach einer Niederlage laeuft deren Abspann noch: Raumwahl wiederholen, bis der Kampf startet
+                for t in range(6):
+                    if await H.evaluate("S.enemies && S.enemies.length>0 && S.phase!=='map' && S.phase!=='lost' && S.phase!=='won'"): break
+                    await idle(); await H.wait_for_timeout(1500)
+                    await both("(()=>{ heroList().forEach(h=>{h.dead=false; h.hp=h.maxHp;}); S.phase='map'; S.mapVote={}; S.enemies=[]; S.mapOpts=['%s']; })()" % kind); await H.evaluate("dispatch({t:'room', type:'%s'})" % kind); await H.wait_for_timeout(3000)
             for w in range(60):
                 if await H.evaluate("S.enemies && S.enemies.length>0 && !['post','map','lost','won','biome','deeper'].includes(S.phase)"): break
                 await H.wait_for_timeout(500)
@@ -91,9 +96,10 @@ async def main():
                         last = r; rounds += 1; await idle()
                         hs, gs = await H.evaluate("stateHash()"), await G.evaluate("stateHash()")
                         if hs != gs: diffs += 1; print('   DIFF', item, 'round', r, flush=True)
-                        if os.environ.get('REJOIN') and kind == 'boss' and rounds == 3:
+                        if os.environ.get('REJOIN') and rounds == 3:
                             await G.evaluate(f"joinGame('{code}')"); await G.wait_for_timeout(6000); await idle()
                             hs, gs = await H.evaluate("stateHash()"), await G.evaluate("stateHash()"); rj = 'rejoin ' + ('SAME' if hs == gs else 'DIFF')
+                            if hs != gs: print('   H', await H.evaluate('stateStr()'), '\n   G', await G.evaluate('stateStr()'), flush=True)
             if not rounds: print('   FAIL', item, 'Kampf ist nicht gestartet', flush=True)
             res[item] = {'rounds': rounds, 'diff': diffs, 'phase': await H.evaluate("S.phase"), 'rejoin': rj}
             print(item, res[item], flush=True)

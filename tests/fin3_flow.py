@@ -30,6 +30,7 @@ async def main():
             await pg.route('**/unpkg.com/**', lambda r: r.abort())
             await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500);
             await pg.evaluate("localStorage.setItem('abyssFin','1'); localStorage.setItem('dc-tips', JSON.stringify({v:1, seen:[], intro:[], tutAsked:true, tutDone:true}))"); await pg.reload(); await pg.wait_for_timeout(1500)   # nie per Init-Skript: dann verliert Chrome beim Neuladen manchmal den ganzen Speicher
+            await pg.add_style_tag(content='#tipLayer,#tutLayer{display:none!important}')
             pages[name] = pg; return pg
         async def idle(*pgs):
             for pg in pgs:

@@ -66,6 +66,7 @@ const mod = (moves, o) => moves.map(m => o[m.name] ? {...m, ...o[m.name]} : m);
        : e.turn % 3 === 2 ? {atk:'splash', dmg:24 * 0.95, strength:2, name:'Hammer Blow'}
        : e.turn % 3 === 0 ? {dmg:5, burn:3, strength:2, name:'Molten Spray'}
        : {block:12, strength:2, name:'Temper'};
+  window.evSmithAI = SMITH.ai;   // fuer den Schnappschuss registriert (siehe elites2.js)
   SMITH.desc = 'He caught you at his anvil. The hero who upgraded the most is the Thief: his hammer blows go there. Heats up more every round (+2 Strength, stacking).'; }
 EV_DEMON.passive = {hunger:'0'};
 EV_DEMON.desc = 'You refused his bargain. He only strikes the front, and he is always hungry. Hunger grows every turn. Burst him down to starve it.';

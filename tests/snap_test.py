@@ -23,7 +23,7 @@ PARTIES = [
   ({'knight':'gladiator','assassin':'assassin','singer':'dissrapper','brawler':'knockout'}, 26),
 ]
 ENC = "JSON.stringify(c3SnapTake())"
-VOLATILE = set(os.environ.get('SNAP_IGNORE', '').split(',')) - {''}
+VOLATILE = set(os.environ.get('SNAP_IGNORE', '_h5r,_svFl,history').split(',')) - {''}   # reine Anzeige: Ruhe-Animation, Schwebetext-Zaehler, Kampfprotokoll
 def canon(v, p, defs):
     """$i/$r durch Pfade ersetzen (Nummern verschieben sich sonst bei jeder Abweichung)"""
     if isinstance(v, dict):
@@ -75,6 +75,7 @@ async def main():
             return False
         total = bad = 0; phases = {}
         for party, seed in PARTIES:
+            if os.environ.get('SEEDS') and str(seed) not in os.environ['SEEDS'].split(','): continue
             A = await page('A'); ids = list(party)
             await A.evaluate(f"dispatch({{t:'start', seed:{seed}, roles:{json.dumps({i:'host' for i in ids})}, party:{json.dumps(ids)}, specs:{json.dumps(party)}, mode:'solo'}})")
             steps = 0; cps = 0; lastcp = 0; want = ['map', 'hero', 'event', 'post', 'hero', 'map', 'hero', 'post', 'hero', 'event', 'hero', 'hero']
@@ -90,7 +91,8 @@ async def main():
                 for i in range(600):
                     if await A.evaluate(f"NET.seq >= {q0 + K}"): break
                     await A.evaluate(STEP); await A.wait_for_timeout(30); steps += 1
-                await idle(A)
+                okA = await idle(A, 600)
+                if not okA: note('   A nicht ruhig: ' + str(await A.evaluate("JSON.stringify({seq:NET.seq,ph:S.phase,round:S.round,busy:busy(),idle:c3SnapIdle()})")))
                 q1 = await A.evaluate("NET.seq")
                 acts = await A.evaluate(f"JSON.stringify(NET.log.slice({q0 + 1}, {q1 + 1}))")
                 endA = json.loads(await A.evaluate(ENC)); hA = await A.evaluate("stateHash()")
@@ -101,7 +103,8 @@ async def main():
                 tag = f"{seed}_{cps}_{info['ph']}"
                 await B.screenshot(path=f'{OUT}/restore_{tag}.png')
                 await B.evaluate(f"(()=>{{ NET.seq={q0}; NET.runStart=1; for(const a of {acts}){{ logAct(a); enqueue(a); }} }})()")
-                await idle(B, 600)
+                okB = await idle(B, 600)
+                if not okB or await B.evaluate('NET.seq') != q1: note(f'   B nicht ruhig: idle {okB} ' + str(await B.evaluate("JSON.stringify({seq:NET.seq,ph:S.phase,round:S.round,busy:busy(),idle:c3SnapIdle(),en:S.enemies.map(e=>[e.name,e.hp,e.dead,e.intentDone,e.intent&&e.intent.name])})")))
                 endB = json.loads(await B.evaluate(ENC)); hB = await B.evaluate("stateHash()")
                 d = diffpath(endA['S'], endB['S']) or diffpath(endA['x'], endB['x'], 'x')
                 fd = ''
