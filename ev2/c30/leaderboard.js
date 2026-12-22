@@ -52,14 +52,15 @@ function lbBuild(won){
   const rs = S.rs; if(!rs) return null;
   const party = (S.party || []).filter(id => S.heroes[id]);
   if(!party.length) return null;
-  const names = [], own = []; let needName = false;   // own[i] = Index des Spielernamens, dem Held i gehoert
+  const names = [], own = [], who = []; let needName = false;   // own[i] = Index des Spielernamens, dem Held i gehoert
   for(const id of party){ const sl = (S.roles || {})[id] || 'host'; let n = sl === 'host' ? lbMyName() : pName(sl);
-    if(sl === 'host' && !n){ needName = true; n = '?'; } let k = names.indexOf(n); if(k < 0){ names.push(n); k = names.length - 1; } own.push(k); }
+    if(sl === 'host' && !n){ needName = true; n = '?'; } let k = names.indexOf(n); if(k < 0){ names.push(n); who.push(sl); k = names.length - 1; } own.push(k); }
   const classes = party.map(id => { const h = S.heroes[id], sp = h.spec && typeof specOf === 'function' && specOf(h.id, h.spec); return (sp && sp.name) || h.name || id; });
   let deaths = 0; for(const id in rs.h) deaths += rs.h[id].falls || 0;
   const rid = Array.from({length:16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
+  try { stats.look = who.map(sl => ckOfSlot(sl)); } catch(e){}   // Profilbild/Rahmen/Titel je Spielername (cosmnet.js)
   const {fl, ol} = lbRooms(rs.fl, rs.ol);
   const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:(S.difficulty === 'hard' || S.difficulty === 'nightmare') && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0, finph:!won && rs.fin && rs.fin.res === 'lost' ? Math.min(4, Math.max(1, rs.fin.ph | 0)) : undefined,   // Endboss (Paket 11): Phase der Niederlage; der Sieg steht als Typ f in fl
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
@@ -162,7 +163,7 @@ function lbMockRows(players){   // Testdaten fuer Screenshots (nur ueber lbTestM
     const ns = [], cs = [], own = []; for(let k = 0; k < np; k++){ let n; do { n = LB_NAMES[Math.floor(rnd() * LB_NAMES.length)]; } while(ns.includes(n)); ns.push(n); }
     for(let k = 0; k < heroes; k++){ cs.push(all[Math.floor(rnd() * all.length)].name); own.push(k % np); }
     const run = {fl, ol, deaths, won, difficulty:'normal'}, id = 'mock-' + players + '-' + i, hc = cs.length;
-    rows.push({names:ns, classes:cs, own, difficulty:'normal', score:lbScore(run), won, act:lbAct(rooms), run_id:id, date:'2026-12-0' + (1 + i % 2), _m:{run, hc}});
+    rows.push({names:ns, classes:cs, own, look:ns.map(n => ckMock(LB_NAMES.indexOf(n))), difficulty:'normal', score:lbScore(run), won, act:lbAct(rooms), run_id:id, date:'2026-12-0' + (1 + i % 2), _m:{run, hc}});
   }
   rows.sort((a, b) => b.score - a.score); rows.forEach((r, i) => r.rank = i + 1);
   if(rows[4]) rows[4].run_id = 'mock-mine';
@@ -172,7 +173,7 @@ function lbMockDetail(row){
   let sd = 4243 + row.rank * 131; const rnd = () => (sd = (sd * 16807 + 11) % 2147483647) / 2147483647, run = row._m.run;
   const st = lbMockStats(rnd, run, row.classes, row.own), tm = run.fl.reduce((t, x) => t + Math.min(LB_TURNS_CAP, x[2]), 0);
   return {players:row.classes.length, names:row.names, classes:row.classes, difficulty:row.difficulty, score:row.score, won:row.won, act:row.act, rank:row.rank, fights:run.fl.length, elites:run.fl.filter(x => x[1] === 'e').length, bosses:run.fl.filter(x => x[1] === 'b').length,
-    events:run.ol.length, turns:tm, deaths:run.deaths, version:'dev', date:row.date, stats:st};
+    events:run.ol.length, turns:tm, deaths:run.deaths, version:'dev', date:row.date, stats:Object.assign(st, {look:row.look})};
 }
 const lbSleep = ms => new Promise(r => setTimeout(r, ms));
 async function lbFetchTop(){   // Filter: LB.diff '' = alle Schwierigkeiten (je Stufe holen, mischen, nach Punkten sortieren, Rang neu), sonst nur diese
@@ -222,7 +223,7 @@ async function lbLoad(wait){
     if(gw) LB.gmine = lbGuestMatch(rows);
     // Eigener Run fehlt noch: optimistisch einfuegen und als "pending" markieren
     if(ownHere && !rows.some(x => x.run_id === own.run.run_id) && !(rows.length >= 50 && own.run.score < rows[rows.length - 1].score)){
-      const R = own.run, row = {run_id:R.run_id, names:R.names, classes:R.classes, own:R.stats && R.stats.own, difficulty:R.difficulty || 'normal', score:R.score, won:R.won, act:R.finph ? 5 : Math.max(1, Math.ceil((R.room || 1) / 10)), _pending:true, _queued:own.queued};
+      const R = own.run, row = {run_id:R.run_id, names:R.names, classes:R.classes, own:R.stats && R.stats.own, look:R.stats && R.stats.look, difficulty:R.difficulty || 'normal', score:R.score, won:R.won, act:R.finph ? 5 : Math.max(1, Math.ceil((R.room || 1) / 10)), _pending:true, _queued:own.queued};
       let i = rows.findIndex(x => x.score < row.score); if(i < 0) i = rows.length; rows = rows.slice(0, i).concat([row], rows.slice(i)).map((x, n) => Object.assign({}, x, {rank:n + 1})).slice(0, 50);
     }
     LB.rows = rows; LB.state = 'ok';
@@ -251,13 +252,6 @@ const lbFmt = n => (n || 0).toLocaleString('en-US');
 const LB_MEDAL = {1:['#e2b23a', '#7a5410'], 2:['#c3cad6', '#4a5260'], 3:['#c98343', '#5e3414']};
 const lbMedal = r => { const c = LB_MEDAL[r]; return `<svg class="lb-md" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.4"/><path d="M6.5 9 A6.5 6.5 0 0 1 12 5.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".35"/><text x="12" y="16.2" text-anchor="middle" font-size="12" font-weight="800" font-family="Cinzel,serif" fill="${c[1]}">${r}</text></svg>`; };
 /* Team: je Spieler Name mit seinen Helden (own[i] = Spielerindex von Held i); ohne Zuordnung (alte Eintraege): Helden, dann Namen */
-function lbTeam(names, classes, own){
-  names = names || []; classes = classes || [];
-  if(Array.isArray(own) && own.length === classes.length && own.every(i => Number.isInteger(i) && i >= 0 && i < names.length)){
-    return names.map((n, i) => { const cs = classes.filter((c, k) => own[k] === i); return cs.length ? `<span class="lb-pl"><span class="lb-cis">${cs.map(lbClassIcon).join('')}</span><span class="lb-nm">${lbEsc(n)}</span></span>` : ''; }).join('');
-  }
-  return `<span class="lb-pl"><span class="lb-cis">${classes.map(lbClassIcon).join('')}</span><span class="lb-nm">${names.map(lbEsc).join(', ')}</span></span>`;
-}
 const lbTime = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0'); return h ? `${h}:${p(m)}:${p(s % 60)}` : `${m}:${p(s % 60)}`; };
 function lbDetailHtml(d){
   const st = d.stats || {}, n = (d.classes || []).length, has = Array.isArray(st.h) && st.h.length === n && n > 0, df = LB_DIFFS[d.difficulty] || LB_DIFFS.normal;
@@ -270,7 +264,7 @@ function lbDetailHtml(d){
     ['Other rooms', d.events, has ? `${st.ev} event${st.ev === 1 ? '' : 's'}, ${st.sh} shop${st.sh === 1 ? '' : 's'}, ${st.ca} camp${st.ca === 1 ? '' : 's'}` : 'events, shops, camps'], ['Deaths', d.deaths, ''], ['Run time', has && st.rt ? lbTime(st.rt) : '–', '']];
   const pts = bd ? [['Fights', '+' + R(bd.fights), 0], ['Events and camps', '+' + R(bd.other), 0], bd.pen ? ['Death penalty', '−' + R(bd.pen), 1] : null, bd.win ? ['Victory bonus', '+' + R(bd.win), 0] : null, bd.clear ? ['Dungeon cleared', '+' + R(bd.clear), 0] : null, bd.fin ? ['Ommathra defeated', '+' + R(bd.fin), 0] : null,
     f !== 1 ? ['Difficulty ' + df.name, '×' + (+f).toFixed(2), 2] : null].filter(Boolean) : [];
-  let h = `<div class="lb-dsum"><div class="lb-dteam"><div class="lb-team">${lbTeam(d.names, d.classes, st.own)}</div></div><div class="lb-dmeta"><span>${lbEsc(df.name)}</span>${d.date ? '<span>' + lbEsc(d.date) + '</span>' : ''}</div></div>`;
+  let h = `<div class="lb-dsum"><div class="lb-dteam">${ckTeamBig(d)}</div><div class="lb-dmeta"><span>${lbEsc(df.name)}</span>${d.date ? '<span>' + lbEsc(d.date) + '</span>' : ''}</div></div>`;
   h += `<div class="lb-dtop"><div class="lb-tiles">${tiles.map(([t, v, s]) => `<div class="lb-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>
     <div class="lb-pts"><div class="lb-pt-h"><span>Score</span>${d.rank ? `<i>rank ${d.rank}</i>` : ''}</div>${pts.map(([t, v, k]) => `<div class="lb-pt${k === 1 ? ' neg' : ''}"><span>${t}</span><b>${v}</b></div>`).join('')}<div class="lb-pt tot"><span>Total</span><b>${lbFmt(d.score)}</b></div></div></div>`;
   if(!has) return h + '<div class="lb-msg lb-nostat"><span>No detailed statistics were saved for this run.</span></div>';
@@ -311,9 +305,9 @@ function lbDraw(){
   else if(LB.state === 'error') h = `<div class="lb-msg"><b>Could not load the leaderboard</b><span>${/timeout|no connection|Failed to fetch|NetworkError|Load failed/i.test(LB.err) || (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'You seem to be offline or the server is not answering. Check your connection and try again.' : 'Check your connection and try again.'}</span><button class="mbtn lb-retry" id="lbRetry">Retry</button></div>`;
   else if(LB.state === 'ok' && !(LB.rows || []).length) h = '<div class="lb-msg"><div class="lb-big">' + LB_TROPHY + '</div><b>No runs yet</b><span>Finish a run with this party size to take the first place.</span></div>';
   else if(LB.state === 'ok') h = '<div class="lb-head"><span>Rank</span><span>Team</span><span>Difficulty</span><span>Score</span><span></span></div>' + LB.rows.map(r => { const me = r.run_id && r.run_id === mine;
-    return `<div class="lb-row${me ? ' mine' : ''}" data-id="${r._pending ? '' : lbEsc(r.run_id || '')}" tabindex="0" role="button" title="Show run statistics">
-      <span class="lb-rk">${r.rank <= 3 ? lbMedal(r.rank) : '<i>' + r.rank + (r._pending ? '*' : '') + '</i>'}</span>
-      <span class="lb-who"><span class="lb-team">${lbTeam(r.names, r.classes, r.own)}</span>${me ? '<em>you</em>' : ''}${r._pending ? `<em class="lb-pend">${r._queued ? 'pending' : 'not listed yet'}</em>` : ''}</span>
+    return `<div class="lb-row${me ? ' mine' : ''}${r.rank <= 3 ? ' r' + r.rank : ''}" data-id="${r._pending ? '' : lbEsc(r.run_id || '')}" tabindex="0" role="button" aria-label="Show run statistics">
+      <span class="lb-rk">${r.rank <= 3 ? lbMedal(r.rank) : '<i>' + r.rank + (r._pending ? '*' : '') + '</i>'}${me ? '<em class="lb-you">you</em>' : ''}</span>
+      <span class="lb-who">${ckTeam(r)}${r._pending ? `<em class="lb-pend">${r._queued ? 'pending' : 'not listed yet'}</em>` : ''}</span>
       <span class="lb-df"><i class="dico dico-s">${diffIcon(LB_DIFFS[r.difficulty] ? r.difficulty : 'normal')}</i>${lbEsc((LB_DIFFS[r.difficulty] || LB_DIFFS.normal).name)}<small>${r.won ? 'Victory' : 'Fell in act ' + (r.act || 1)}</small></span>
       <span class="lb-sc">${lbFmt(r.score)}</span><span class="lb-go">&#8250;</span></div>`; }).join('');
   const lvl = !V ? 0 : (V.deck != null && V.data && V.data.stats && V.data.stats.h && V.data.stats.h[V.deck] ? 2 : 1), ol = LB._lvl; LB.sp = LB.sp || [];

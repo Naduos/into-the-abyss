@@ -154,6 +154,13 @@ function lbDeck(d){
 /* Statistik-Objekt: nur erlaubte Felder, nur Zahlen (geklemmt), je Held ein Eintrag. Kampf-/Raumlisten kommen aus dem geprueften Lauf. Fehler -> kein Stats (Lauf zaehlt trotzdem). */
 const STAT_MAX = 99999999, STAT_BYTES = 16384, DECK_MAX = 60, KEYRE = /^[a-z0-9_]{1,40}$/;
 const statNum = x => { const n = Number(x); return Number.isFinite(n) ? Math.min(STAT_MAX, Math.max(0, Math.round(n))) : 0; };
+/* Profilbild je Spielername: [Symbol, Rahmen, Sterne, Titel, Level] oder null (nur Form pruefen, der Client kennt die Listen) */
+function lbLook(b, v){
+  const L = b.stats.look; if(!Array.isArray(L) || L.length !== b.names.length) return null;
+  const id = s => typeof s === 'string' && /^[a-z0-9_]{1,24}$/i.test(s);
+  const out = L.filter((x, i) => cleanName(b.names[i])).map(a => Array.isArray(a) && a.length === 5 && id(a[0]) && id(a[1]) && isInt(a[2], 0, 5) && typeof a[3] === 'string' && /^([a-z]\d{1,4})?$/.test(a[3]) && isInt(a[4], 0, 9999) ? a : null);
+  return out.length === v.run.names.length && out.some(Boolean) ? out : null;
+}
 function lbStats(b, v){
   try {
     const st = b && b.stats; if(!st || typeof st !== 'object' || !Array.isArray(st.h) || st.h.length !== v.run.players) return '{}';
@@ -161,6 +168,7 @@ function lbStats(b, v){
     for(const k of LB_STAT_TOP) o[k] = statNum(st[k]);
     o.h = st.h.map(h => { const q = {dead: h && h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) q[k] = statNum(h && h[k]); q.d = lbDeck(h && h.d); return q; });
     if(Array.isArray(st.own) && st.own.length === v.run.players && st.own.every(i => isInt(i, 0, v.run.names.length - 1))) o.own = st.own;
+    const look = lbLook(b, v); if(look) o.look = look;
     o.fl = v.run.fl; o.ol = v.run.ol;
     if(v.fin) o.fin = v.fin;
     if(v.run.mods.length) o.mods = v.run.mods;
@@ -203,9 +211,9 @@ async function top(url, env){
   const players = parseInt(url.searchParams.get('players') || '1', 10), difficulty = url.searchParams.get('difficulty') || 'normal';
   const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '50', 10) || 50));
   if(!isInt(players, 1, 4) || !LB_DIFFS[difficulty]) return json({ok: false, error: 'query'}, 400);
-  const q = await env.DB.prepare("SELECT names, classes, json_extract(stats, '$.own') AS own, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?").bind(players, difficulty, limit).all();
+  const q = await env.DB.prepare("SELECT names, classes, json_extract(stats, '$.own') AS own, json_extract(stats, '$.look') AS look, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?").bind(players, difficulty, limit).all();
   const parse = s => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
-  const rows = (q.results || []).map((r, i) => { const cl = parse(r.classes), own = parse(r.own); return {rank: i + 1, names: parse(r.names), classes: cl, own: own.length === cl.length ? own : null, difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}; });
+  const rows = (q.results || []).map((r, i) => { const cl = parse(r.classes), own = parse(r.own), names = parse(r.names), look = parse(r.look); return {rank: i + 1, names, classes: cl, own: own.length === cl.length ? own : null, look: look.length === names.length ? look : null, difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}; });
   return json({ok: true, players, difficulty, rows});
 }
 

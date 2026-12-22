@@ -150,23 +150,14 @@ function krSyncNext(h){                                                 // Anzei
 function krNext(h, o){ (h.kxNext = h.kxNext || []).push(Object.assign({uses:1}, o)); krSyncNext(h); }
 
 /* ---------- Bleed ---------- */
-async function krBleedTick(){                                           // zu Rundenbeginn: Bleed schadet allen Betroffenen
-  const L = [...living(), ...alive()].filter(u => (u.status.bleed || 0) > 0);
-  if(!L.length) return;
-  for(const u of L){
-    if(u.dead) continue;
-    const n = u.status.bleed;
-    S.actor = u.hero ? null : (heroList().find(x => x.spec === 'barbarian' && !x.dead) || null); S.dotTick = true;
-    if(!PREVIEW) krBleedFx(u, n);
-    loseHP(u, n, 'bleed-f');
-    S.dotTick = false; S.actor = null;
-    if(u.status.bleed) { u.status.bleed--; if(!u.status.bleed) delete u.status.bleed; }
-    updateUnit(u);
-    if(!u.hero && u.hp <= 0) killEnemy(u);
-    if(u.hero) checkHeroDeaths();
-    await sleep(260);
-  }
-  for(const e of S.enemies) if(e.boss && !e.dead) await checkBossPhase(e);
+/* 22.12.: Bleed tickt wie Burn zum eigenen Zugstart: Gegner in enemyTurn direkt nach ihrem Burn, Helden in startTeamTurn direkt nach dem Burn (ignoriert Block, danach -1) */
+function krBleedTick(u){
+  const n = u && !u.dead && u.status.bleed || 0; if(!(n > 0)) return false;
+  S.actor = u.hero ? null : (heroList().find(x => x.spec === 'barbarian' && !x.dead) || null); S.dotTick = true;
+  if(!PREVIEW) krBleedFx(u, n);
+  try { loseHP(u, n, 'bleed-f'); } finally { S.dotTick = false; S.actor = null; }
+  if(u.status.bleed){ u.status.bleed--; if(!u.status.bleed) delete u.status.bleed; }
+  updateUnit(u); return true;
 }
 function krBleedStop(t){                                                // Heilung stoppt Bleed
   if(!t.status || !t.status.bleed) return;

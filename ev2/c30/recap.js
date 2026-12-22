@@ -273,14 +273,15 @@ function recapShow(won, instant){
       return `<div class="rc-mc"><div class="rc-mcs" data-rcc="${RC_OBJ.length - 1}">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
     const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-rcg="${RC_GOBJ.push(g) - 1}" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
     const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--a:${RC_AW[k][0]};--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
+    const ck = typeof ckRecap === 'function' ? ckRecap(h) : null;   // Koop: Profilbild + Spielername statt Klassenzeile
     const fell = h.dead ? (x.ex.fr ? `Fell in Room ${x.ex.fr}` : 'Fallen') : `${Math.max(0, h.hp)} / ${h.maxHp} HP`;
     return `<div class="rc-pan rc-hero${dead ? ' dead' : ''}">
       <div class="rc-htop">
         <div class="rc-av" style="--bg:${(sp && sp.color) || '#4a3a66'}">${svgUid(art)}</div>
         <div class="rc-hinfo">
-          <div class="rc-hn">${rcEsc(sp ? sp.name : heroLabel(h.id))}</div><div class="rc-hs">${rcEsc(cls)}</div>
+          <div class="rc-hn">${rcEsc(sp ? sp.name : heroLabel(h.id))}</div>${ck ? ck.line : `<div class="rc-hs">${rcEsc(cls)}</div>`}
           <div class="rc-hp"><i style="width:${pct}%"></i><span>${fell}</span></div>
-        </div>
+        </div>${ck ? ck.av : ''}
       </div>
       <div class="rc-nums"><div><b>${rcFmt(v.dmg)}</b><small>Dealt</small></div><div><b>${rcFmt(v.blocked)}</b><small>Blocked</small></div><div><b>${rcFmt(v.heal)}</b><small>Healed</small></div><div class="g"><b>${rcFmt(h.gold || 0)}</b><small>Gold</small></div></div>
       <div class="rc-aws">${awh}</div>

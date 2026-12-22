@@ -18,7 +18,7 @@ function incDotDmg(h){ try { const st = h.status || {}, it1 = v => st.intangible
       const avail = kind0 === 'broken' ? +(B[0] && B[0].textContent || 0) : kind0 === 'safe' ? Math.max(heart, n0) : kind0 === 'hit' ? 0 : heart;
       const skull0 = !!box.querySelector('.dpk');
       const hits = Math.max(0, n0 - pois) + hex, n = hits + pois;
-      if(!n){ if(dot >= h.hp && h.hp > 0){ box.className = 'incoming hit'; box.innerHTML = `<i class="dpk">${INC_ICON.skull}</i>`; box.dataset.tip = `No attack incoming, but ${dot} damage from Burn/Bleed at the start of the next round would kill the hero!`; } continue; }
+      if(!n){ if(dot >= h.hp && h.hp > 0){ box.className = 'incoming hit'; box.innerHTML = `<i class="dpk">${INC_ICON.skull}</i>`; box.dataset.tip = `No attack incoming, but ${dot} damage from Burn/Bleed at the start of your next turn would kill the hero!`; } continue; }
       const absorbed = Math.min(avail, hits), through = hits - absorbed + pois, kill = skull0 || (through + dot >= h.hp && h.hp > 0);
       const kind = avail <= 0 ? 'hit' : through > 0 ? 'broken' : 'safe', sk = kill ? `<i class="dpk">${INC_ICON.skull}</i>` : '';
       box.className = 'incoming ' + kind;
@@ -27,7 +27,7 @@ function incDotDmg(h){ try { const st = h.status || {}, it1 = v => st.intangible
       box.dataset.tip = (kind === 'safe' ? `Incoming this round: ${n} damage – fully blocked by your Block.`
         : kind === 'broken' ? `Incoming this round: ${n} damage – your Block absorbs ${absorbed}, ${through} damage hits your HP.`
         : `Incoming this round: ${n} damage – you have no Block.`) + (extra ? ` (${extra}.)` : '')
-        + (dot ? ` Then ${dot} Burn/Bleed at the start of the next round.` : '') + (kill ? ' This would kill the hero!' : ''); } } catch(x){}
+        + (dot ? ` Then ${dot} Burn/Bleed at the start of your next turn.` : '') + (kill ? ' This would kill the hero!' : ''); } } catch(x){}
   return r; }; }
 /* 19.12.: Counter Punch zaehlt fuer den Boss-HP-Lock als eine Aktion (wie eine Karte): Schild erst nach dem ganzen Schlag, restliche Treffer machen Schaden */
 { const _kp = knockoutPunch; knockoutPunch = async function(){

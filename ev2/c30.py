@@ -88,7 +88,7 @@ _files.insert(_files.index('gem_bp.js'), 'gem_status_fx.js')   # 11.12.: Status-
 _files.insert(_files.index('gem_vals.js'), 'dissrap2_art.js'); _files.insert(_files.index('gem_vals.js'), 'dissrap2.js')   # 17.12.: Diss Rapper 8 neue Karten (Clean Version, Triple Threat, Shots Fired, Royalties, Rap Sheet, Crew Love, Exposed, Hype Man); VOR den Edelstein-Huellen
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
-_files += ['cosm_art.js']   # 21.12.: Kosmetik-Grafiken Level-Belohnungen (COSM_ICONS, COSM_FRAMES/cosmFrame, CAMP_DECO/cosmCampDeco), nur Daten/SVG
+_files += ['cosm_art.js', 'cosm_cls_art.js']   # 21.12.: Kosmetik-Grafiken Level-Belohnungen (COSM_ICONS, COSM_FRAMES/cosmFrame, CAMP_DECO/cosmCampDeco), nur Daten/SVG
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
 _files += ['herodebuffs.js']   # 10.12. Paket 6: Ice/Frozen, Mark, Deserves a Beating, Dream/Nightmare, Shutdown auf Helden (Grundlage der Echoes); heroDebuffTest
 _files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/
@@ -214,6 +214,8 @@ _js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B
 _js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase C (Klassenknoten VC/MCR/CCR/SCR je Subklasse)
 _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
 _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Belohnungen 26+, Cosmetics-Menue, Rahmen, Koop-Anzeige); nach meta_ui.js und cardback_ui.js
+_js += '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement je Subklasse mit animiertem Profil-Icon
+_js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -1293,3 +1295,12 @@ R("""(t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (t.
 # 16.12.: Gegner-Cleanse (Heiler: cleanse/cleanseHalf) entfernt nur entfernbare Debuffs (Schloss/Unremovable bleibt, z. B. Duel)
 R("""const n = o => ENEMY_DEBUFFS.reduce((s, k) => s + (o.status[k] || 0), 0);""", """const n = o => ENEMY_DEBUFFS.reduce((s, k) => s + (sbLocked(o, k) ? 0 : (o.status[k] || 0)), 0);""")
 R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w))).sort(""", """const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w)) && !sbLocked(w, k)).sort(""")
+# 22.12.: Bleed tickt wie Burn zum eigenen Zugstart (Helden: startTeamTurn, Gegner: enemyTurn) statt zum Rundenbeginn (warrior.js krBleedTick)
+R("""h.status.burn--; updateUnit(h); }
+  if(burned) await sleep(400);""", """h.status.burn--; updateUnit(h); }
+  for(const h of living()) if(krBleedTick(h)) burned = true;
+  if(burned) await sleep(400);""")
+R("""    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
+    if(e.mindStun){""", """    if(krBleedTick(e)){ await sleep(350); if(e.hp <= 0){ killEnemy(e); await sleep(300); continue; } if(e.boss) await checkBossPhase(e); }
+    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
+    if(e.mindStun){""")

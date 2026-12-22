@@ -1,7 +1,7 @@
 /* ===== Kosmetik-System (21.12.): Level-Belohnungen 26 bis 60 und danach, Cosmetics-Menue, Profilsymbol/Rahmen/Titel =====
    Grafiken: cosm_art.js (COSM_ICONS, COSM_FRAMES, cosmFrame, cosmIconInFrame, CAMP_DECO, cosmCampDeco), Kartenruecken mit Feld lvl in CARD_BACKS. Alles optional (typeof-Pruefung).
    Freischaltung nur aus dem Spielerlevel (metaLoad().lvl), nichts extra gespeichert; Auswahl: metaLoad().look = {icon, frame, title, camp}. Keine Spielwirkung.
-   Rahmen nur ums Profilsymbol (Hauptmenue, Cosmetics, Level-Fenster), nie an Heldenportraets/Lobby. Nichts davon geht ins Netz; Lagerfeuer-Deko ist rein lokal. */
+   Rahmen nur ums Profilsymbol, nie an Heldenportraets. Fuer andere sichtbar (Bestenliste, Ergebnisbildschirm, Lobby): cosmnet.js; Lagerfeuer-Deko ist rein lokal. */
 const COSM_TITLES = [
   [25, 'Abyss-Touched', 'Reached player level 25.'], [26, 'Deepwalker', 'Has gone further down than most.'], [29, 'Lanternbearer', 'Carries light where others stop.'],
   [30, 'Ember-Sworn', 'Bound to the embers of the deep.'], [32, 'Gravewarden', 'Keeps the dead where they belong.'], [35, 'Tidebreaker', 'Has stood against the drowned tide.'],
@@ -201,12 +201,13 @@ const CZ = {sub:'icon', hov:null, lastTab:'back'};
 const CZ_SUBS = [['icon', 'Profile icon'], ['title', 'Title'], ['frame', 'Frame'], ['camp', 'Campfire']];
 function czItems(kind){
   const lv = cosmLvl(), L = [];
-  if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0}); }
+  if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0, cls:COSM_ICONS[k].cls}); }
   else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier}); }
   else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); }
   else if(kind === 'camp'){ L.push({id:'', name:'No decoration', lvl:0}); if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) L.push({id:k, name:CAMP_DECO[k].name, lvl:CAMP_DECO[k].lvl | 0, desc:CAMP_DECO[k].desc}); }
-  return L.sort((a, b) => a.lvl - b.lvl);
+  return L.sort((a, b) => (a.cls ? 1 : 0) - (b.cls ? 1 : 0) || a.lvl - b.lvl);
 }
+const czOwn = (x, lv) => x.cls ? cosmClsOwn(x.id) : x.lvl <= lv;   // Klassen-Icons haengen am Nightmare-Achievement (cosm_cls.js), alles andere am Level
 function czTabsEl(tab, nOwn, nAll){
   const bar = document.createElement('div'); bar.className = 'cz-tabs';
   const i = document.createElement('i'); i.style.transform = `translateX(${(CZ.lastTab === 'cosm' ? 1 : 0) * 100}%)`; bar.appendChild(i);
@@ -215,7 +216,7 @@ function czTabsEl(tab, nOwn, nAll){
   bar.addEventListener('click', e => { const b = e.target.closest('.cz-tb'); if(!b || b.dataset.t === tab) return; ACHW.cbTab = b.dataset.t; ACHW.detail = null; try { achSnd('open'); } catch(er){} achRender(); });
   return bar;
 }
-const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k of ['icon', 'frame', 'title', 'camp']) czItems(k).forEach(x => { if(!x.id) return; all++; if(x.lvl <= lv) own++; });
+const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k of ['icon', 'frame', 'title', 'camp']) czItems(k).forEach(x => { if(!x.id) return; all++; if(czOwn(x, lv)) own++; });
   const ids = typeof cbuIds === 'function' ? cbuIds() : []; return {cz:[own, all], cb:[ids.filter(cbOwned).length, ids.length]}; };
 { const _r = cbuRenderBody; cbuRenderBody = function(){
     const w = document.getElementById('achWin'); if(!w || ACHW.cat !== 'backs' || ACHW.detail) return;
@@ -226,14 +227,15 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
     body.innerHTML = ''; body.appendChild(czTabsEl('cosm', C.cb, C.cz));
     const pane = document.createElement('div'); pane.className = 'cz-pane cz-wrap';
     const sub = CZ.sub, items = czItems(sub), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
-    pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main"><div class="cz-sub">${CZ_SUBS.map(([k, n]) => `<button type="button" class="b-no${k === sub ? ' on' : ''}" data-k="${k}">${n}<span>${czItems(k).filter(x => x.id && x.lvl <= lv).length}/${czItems(k).filter(x => x.id).length}</span></button>`).join('')}</div><div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
+    pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main"><div class="cz-sub">${CZ_SUBS.map(([k, n]) => `<button type="button" class="b-no${k === sub ? ' on' : ''}" data-k="${k}">${n}<span>${czItems(k).filter(x => x.id && czOwn(x, lv)).length}/${czItems(k).filter(x => x.id).length}</span></button>`).join('')}</div><div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
     const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' : sub];
-    items.forEach(x => { const own = x.lvl <= lv, eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
-      const sm = eq ? 'Equipped' : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
+    items.forEach((x, xi) => { if(x.cls && !(items[xi - 1] || {}).cls) grid.insertAdjacentHTML('beforeend', '<div class="cz-hd">Nightmare victories</div>');
+      const own = czOwn(x, lv), eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
+      const sm = eq ? 'Equipped' : x.cls ? achSpecName(x.cls) : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
       if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
       else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : cosmCampPrev(x.id, 128);
         b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
-      b.dataset.tip = own ? (x.desc || x.name) : `${x.name}: reach player level ${x.lvl}`;
+      b.dataset.tip = own ? (x.desc || x.name) : x.cls ? `${x.name}: win a run on Nightmare as ${achSpecName(x.cls)}` : `${x.name}: reach player level ${x.lvl}`;
       b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
       b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; }
         if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scrollTop; ACHW._czKeep = sc; CZ.hov = null; cbuRenderBodyKeep(); } });

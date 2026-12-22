@@ -152,7 +152,9 @@ function metaAchTier(d){
   if(/hard|nm_|nightmare|abyss/i.test(d.id || '')) t = 3;
   return Math.min(3, t);
 }
-const metaAchXpOf = d => d && !d.noXp ? (META_ACH_XP[metaAchTier(d)] || 0) : 0;
+/* Nutzer 22.12.: feste XP je Kategorie (Vorrang vor leicht/mittel/schwer) und einzelne Ausnahmen */
+const META_ACH_CXP = {eternal:200, secret:200, abyssal:100, nightmare:50}, META_ACH_IXP = {nm_x3:100};
+const metaAchXpOf = d => d && !d.noXp ? (META_ACH_IXP[d.id] || META_ACH_CXP[d.cat] || META_ACH_XP[metaAchTier(d)] || 0) : 0;
 function metaAchGrant(id){ const d = achDef(id); if(!d || d.noXp) return 0; const m = metaLoad(); if(m.ach[id]) return 0; m.ach[id] = 1; const n = metaAchXpOf(d); metaAddXp(n, 'ach'); return n; }
 { const _u = achUnlock; achUnlock = function(id){ const was = achGot(id), r = _u.apply(this, arguments); try { if(r && !was && !achOff()) metaAchGrant(id); } catch(e){} return r; }; }
 /* Level-Achievements (Kategorie General, geben keine XP, fest Level 5/15/25) */

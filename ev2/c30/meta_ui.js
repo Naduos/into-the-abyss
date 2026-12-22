@@ -572,7 +572,7 @@ function muOpenLevel(){
       <div class="mu-src">
         <div>${muIco('chest', 22)}<span><b>Runs:</b> every run gives XP from its score. A defeat gives half.${runs ? ` Runs so far: <b>${runs}</b>.` : ''}</span></div>
         <div>${muIco('axe', 22)}<span><b>Hard, Nightmare and modifiers</b> raise the score and with it the XP.</span></div>
-        <div>${MU_MEDAL}<span><b>Achievements:</b> most give XP once, ${ax[0]}, ${ax[1]} or ${ax[2]} by difficulty.</span></div>
+        <div>${MU_MEDAL}<span><b>Achievements:</b> most give XP once, from ${ax[0]} up to ${Math.max(ax[2], ...Object.values(META_ACH_CXP))}.</span></div>
       </div>
       <button type="button" class="mu-dark mu-close b-no" id="muLvlClose">Close</button>
     </div>

@@ -67,6 +67,7 @@ function cvRunAll(){
       if(it.needsAegis && !e.status.aegis) continue;
       try {                                                              // Zugbeginn des Gegners: Burn und weitere Ticks kommen vor Falle und Cover
         if(e.status.burn){ S.actor = dotOwner(e, 'burn'); S.dotTick = true; loseHP(e, m2BurnTick(e), 'burn-f'); S.dotTick = false; S.actor = null; if(e.hp <= 0) continue; }
+        if(krBleedTick(e) && e.hp <= 0) continue;
         if(m2EnemyTick(e) || e.hp <= 0) continue;
       } catch(x){ S.dotTick = false; S.actor = null; }
       const R = {trap:null, cover:null, cancel:false, dead:null, lightMax:0};

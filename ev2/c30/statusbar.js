@@ -74,7 +74,7 @@ function srDebRemovable(u, k){
 }
 
 /* ---------- Reihen bauen ---------- */
-const srRowW = u => Math.max(u._srW || 124, (u.boss || u.elite) && !u.hero ? 172 : 0);
+const srRowW = u => u.el && u.el.querySelector(':scope > .citTag') ? 150 : Math.max(u._srW || 124, (u.boss || u.elite) && !u.hero ? 172 : 0);
 const srCap = u => Math.max(3, Math.floor((srRowW(u) - 12 + 3) / 23));
 function srLockTip(el){
   if(/Unremovable/.test(el.dataset.tip || '')) return;

@@ -122,9 +122,10 @@ const hasRoll = e => { try { rollIntent(e); } catch(x){} };
 const CIT_NM = {grimhorn:'Grimhorn', grimrider:'Brann'};
 const citLS = el => { const r = el.getBoundingClientRect(); return el.offsetWidth ? r.width / el.offsetWidth || 1 : 1; };   // Skalierung der Buehne
 function citTagEl(u){ let t = u.el.querySelector(':scope > .citTag'); if(!t){ t = document.createElement('div'); t.className = 'citTag'; t.innerHTML = `<b>${CIT_NM[u.elk]}</b><i>not hit</i>`; u.el.appendChild(t); } return t; }
+const citRowW = u => { const w = srRowW(u) + 'px'; if(u.el.style.getPropertyValue('--srw') !== w){ u.el.style.setProperty('--srw', w); updateUnit(u); } };   // Paar: schmalere Symbolreihen (srRowW fragt .citTag ab)
 function citUnpair(){
   for(const u of [mammoth(), rider()]) if(u && u.el){ u.el.querySelectorAll(':scope > .citTag, :scope > .citHit').forEach(x => x.remove());
-    u.el.style.removeProperty('--citdx'); const sp = u.el.querySelector('.sprite'); if(sp) sp.style.marginTop = '';
+    citRowW(u); u.el.style.removeProperty('--citdx'); u.el.style.removeProperty('--citdy'); const sp = u.el.querySelector('.sprite'); if(sp) sp.style.marginTop = '';
     const nm = u.el.querySelector('.uname'); if(nm) nm.style.left = nm.style.top = nm.style.translate = ''; }
 }
 function citPlaceRider(){
@@ -133,6 +134,7 @@ function citPlaceRider(){
     const side = document.getElementById('enemySide'); if(!side) return;
     const ms = m.el.querySelector('.sprite svg'), rs = rd.el.querySelector('.sprite svg'); if(!ms || !rs) return;
     rd.el.classList.add('cit-rider'); m.el.classList.add('cit-mount');
+    for(const u of [m, rd]){ citTagEl(u); citRowW(u); }
     const f = citLS(rd.el), fm = citLS(m.el), R = el => el.getBoundingClientRect();
     /* Ruhe-Geometrie (06.12.): nur Layout-Boxen (offset*), keine Transforms. Sprite-Wippen, Angriffs-Posen (eliteatk), Treffer-Wackeln
        und das Absichten-Wippen verschieben so weder Reiter noch Leisten/Namensschilder. */
@@ -146,8 +148,8 @@ function citPlaceRider(){
       const L = r.left + ((o[0] || 0) * (1 - sx) + (tr[0] || 0)) * k, T = r.top + ((o[1] || 0) * (1 - sy) + (tr[1] || 0)) * k, w = r.width * sx, h = r.height * sy;
       return {left:L, top:T, width:w, height:h, right:L + w, bottom:T + h}; };
     /* 1) Reiter-HUD an den Kopf: Abstand Statuszeile -> Helmspitze ueber den Sprite-Rand verkleinern */
-    { const sp = rd.el.querySelector('.sprite'), st = rd.el.querySelector(':scope > .statuses'), b = SP(rd);
-      const head = b.top + 36 * b.height / 216, gap = head - LR(st, rd).bottom, mt = parseFloat(sp.style.marginTop) || 0;
+    { const sp = rd.el.querySelector('.sprite'), low = Math.max(...[...rd.el.querySelectorAll(':scope > .statuses, :scope > .bars')].map(x => LR(x, rd).bottom)), b = SP(rd);   // unterste Zeile der Anzeige (Debuffs stehen unter der HP-Leiste)
+      const head = b.top + 36 * b.height / 216, gap = head - low, mt = parseFloat(sp.style.marginTop) || 0;
       if(Math.abs(gap - 5 * f) > 1) sp.style.marginTop = Math.round(mt - (gap - 5 * f) / f) + 'px'; }
     /* 2) Reiter-Sprite auf den Sattel */
     { const a = SP(m), b = SP(rd), k = f;
@@ -163,15 +165,22 @@ function citPlaceRider(){
       let cx = headX; if(mBot > rTop - 4 * f) cx = Math.min(cx, rb.left - 26 * f - br.width / 2);   // hoehengleich: nie ueberlappen
       else cx = Math.max(Math.min(cx, rb.left - 26 * f - br.width / 2), a.left - 56 * fm + 22 * fm + br.width / 2);   // sonst moeglichst links neben den Reiter, aber nicht weit ueber das Mammut hinaus
       dxN = Math.round((cx - nat) / fm); if(Math.abs(dxN - dx0) > 1) m.el.style.setProperty('--citdx', dxN + 'px'); else dxN = dx0; }
-    /* 4) Namensschilder rechts neben der Absicht (Absicht ohne ihr Wippen gemessen) */
+    /* 3b) viele Debuffs und ein hoher Nachbar: Mammut-HUD etwas hoch, damit die unterste Reihe nicht auf dessen Absicht liegt */
+    let dy = 0; { const row = [...m.el.querySelectorAll(':scope > .statuses')].pop(), q = LR(row, m), sh = dxN * fm, bot = q.bottom;
+      for(const o of S.enemies){ if(o === m || o === rd || o.dead || !o.el) continue; const it = o.el.querySelector(':scope > .intent'); if(!it || it.classList.contains('hidden')) continue;
+        const r = LR(it, o); if(r.width < 4 || r.right < q.left + sh || r.left > q.right + sh || r.bottom < q.top) continue; dy = Math.max(dy, bot + 4 * fm - r.top); }
+      dy = Math.round(Math.min(dy, 26 * fm) / fm); const v = -dy + 'px'; if(m.el.style.getPropertyValue('--citdy') !== v) m.el.style.setProperty('--citdy', v); }
+    /* 4) Namensschilder auf Hoehe der Absicht: Grimhorn links davon, Brann rechts davon (so liegt keins ueber den Symbolen des anderen; Absicht ohne ihr Wippen gemessen) */
     for(const u of [m, rd]){ const t = citTagEl(u), uf = u === m ? fm : f, ur = u === m ? mu : ru, it = u.el.querySelector(':scope > .intent'), sh = u === m ? dxN * fm : 0;
       const ir = LR(it, u), bar = LR(u.el.querySelector(':scope > .bars'), u), vis = !it.classList.contains('hidden') && ir.width > 4;
-      const x = vis ? ir.right + sh + 5 * uf : bar.left + sh + bar.width / 2 - t.offsetWidth * uf / 2, y = bar.top - 21 * uf - t.offsetHeight * uf / 2;
+      const x = vis ? (u === m ? ir.left + sh - 5 * uf - t.offsetWidth * uf : ir.right + sh + 5 * uf) : bar.left + sh + bar.width / 2 - t.offsetWidth * uf / 2, y = (vis ? ir.top + ir.height / 2 : bar.top - 21 * uf) - t.offsetHeight * uf / 2 - (u === m ? dy * fm : 0);
       const L = Math.round((x - ur.left) / uf) + 'px', T = Math.round((y - ur.top) / uf) + 'px'; if(t.style.left !== L) t.style.left = L; if(t.style.top !== T) t.style.top = T; }
     /* 5) Namen unten nebeneinander: "ELITE Grimhorn   Brann" */
     { const mn = m.el.querySelector(':scope > .uname'), rn = rd.el.querySelector(':scope > .uname');
       if(mn && rn){ if(!rn.dataset.cit){ rn.dataset.cit = 1; for(const n of rn.childNodes) if(n.nodeType === 3 && n.textContent.trim()) n.textContent = CIT_NM.grimrider; }
-        const w = R(rn).width, tx0 = parseFloat(mn.style.translate) || 0, r0 = R(mn), gap = 20 * fm, tx = -Math.round((gap + w) / 2 / fm);
+        const w = R(rn).width, tx0 = parseFloat(mn.style.translate) || 0, r0 = R(mn), gap = 12 * fm, nat = r0.left - tx0 * fm;
+        let left = -1e9; for(const o of S.enemies) if(o !== m && o !== rd && !o.dead && o.el){ const q = o.el.querySelector(':scope > .uname'), qr = q && R(q); if(qr && qr.width && qr.left < nat) left = Math.max(left, qr.right + 8 * fm); }   // Schild des linken Nachbarn frei lassen
+        const tx = Math.round(Math.max(nat - (gap + w) / 2, left) / fm - nat / fm);
         if(tx !== tx0) mn.style.translate = tx + 'px 0';
         const L = r0.left + (tx - tx0) * fm + r0.width + gap;
         rn.style.left = Math.round((L - ru.left) / f) + 'px'; rn.style.top = Math.round((r0.top - ru.top) / f) + 'px'; } }
@@ -186,10 +195,11 @@ function citPlaceRider(){
 .unit.cit-rider>:is(.intent,.bars,.statuses,.uname,.citTag,.citHit){pointer-events:auto}
 .unit.cit-rider .sprite svg *{pointer-events:visiblePainted}
 .unit.cit-rider>.statuses:empty{height:0;min-height:0}
-.unit.cit-rider>.uname{position:absolute;margin:0;white-space:nowrap}.unit.cit-rider>.uname .etag{display:none}
+.unit.cit-rider>.uname{position:absolute!important;margin:0;white-space:nowrap}.unit.cit-rider>.uname .etag{display:none}
+.unit:is(.cit-rider,.cit-mount)>.uname .nmpre.nm-two{margin-left:0;margin-right:0}   /* Affix-Zeile bleibt im Namensschild */
 .unit.cit-rider>.citHit{position:absolute;cursor:inherit}
-.unit.cit-mount>:is(.intent,.bars,.statuses){transform:translateX(var(--citdx,-96px))}
-.unit.cit-mount>.incoming.dmgprev{translate:var(--citdx,-96px) 0}
+.unit.cit-mount>:is(.intent,.bars,.statuses){transform:translate(var(--citdx,-96px),var(--citdy,0px))}
+.unit.cit-mount>.incoming.dmgprev{translate:var(--citdx,-96px) var(--citdy,0px)}
 .citTag{position:absolute;z-index:6;white-space:nowrap;font:700 10.5px/14px Inter,sans-serif;letter-spacing:.2px;padding:0 6px;border-radius:7px;color:#f0e4cc;
   background:linear-gradient(#2a2030,#17111c);border:1px solid #6a5a48;box-shadow:0 1px 2px #000a;pointer-events:auto;cursor:help;transition:filter .15s,border-color .15s}
 .unit.cit-rider>.citTag{border-color:#5f87a8;color:#e2eefa}

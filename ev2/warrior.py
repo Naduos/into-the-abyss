@@ -39,7 +39,7 @@ rep("function applyStatus(u, key, n){\n  if(u.dead || !n) return;\n", "function 
 rep("const attackValue = (e, base) => { let v = base + (e.status.strength || 0);", "const attackValue = (e, base) => { let v = Math.max(0, base + (e.status.strength || 0) - (e.status.shaken || 0)); if(e.status.fear) v = Math.round(v * (1 - e.status.fear / 100));")
 rep("    if(it.strength){ await sleep(150); applyStatus(e, 'strength', it.strength); }\n", "    if(e.status.shaken){ delete e.status.shaken; updateUnit(e); }   // Shaken: nur der nächste Angriff\n    if(it.strength){ await sleep(150); applyStatus(e, 'strength', it.strength); }\n")
 # Rundenbeginn: Fearful läuft aus, Bleed tickt; Zugbeginn; Kampfbeginn/-ende
-rep("  await runPendingFx();\n", "  await runPendingFx();\n  (S.enemies || []).forEach(e => { if(e.status && e.status.fear){ delete e.status.fear; updateUnit(e); } });\n  await krBleedTick();\n  if(allHeroesDead()){ await sleep(400); return defeat(); }\n")
+rep("  await runPendingFx();\n", "  await runPendingFx();\n  (S.enemies || []).forEach(e => { if(e.status && e.status.fear){ delete e.status.fear; updateUnit(e); } });\n")
 rep("    h.turnDone = !!h.dead;\n", "    h.turnDone = !!h.dead; krTurnStart(h);\n")
 rep("  heroList().forEach(h => { clearSoulState(h); h.servants = [];", "  heroList().forEach(h => { clearSoulState(h); krFightStart(h); h.servants = [];")
 rep("  heroList().forEach(clearSoulState); lastingEtch();", "  heroList().forEach(clearSoulState); heroList().forEach(krFightEnd); lastingEtch();")
@@ -61,7 +61,7 @@ s = s[:i] + r"""function dotPreview(u, el){ if(PREVIEW) return;                 
   const set = (E, from, w) => { if(!E) return; E.classList.toggle('on', w > 0); E.classList.toggle('lethal', lethal && w > 0); E.style.left = (from / M * 100) + '%'; E.style.width = (w / M * 100) + '%'; };
   set(B, hp - burn, burn); set(P, hp - burn - pois, pois); set(BL, hp - burn - pois - bleed, bleed);
   const sg = (k, t) => typeof tpSeg === 'function' ? tpSeg(k, t) : t;   // 08.12.: Zeilen in der Farbe ihres Leistenstuecks
-  const parts = [burn ? sg('burn', burn + ' Burn') : '', pois ? sg('pois', pois + ' Poison') : '', bleed ? sg('bleed', bleed + ' Bleed (start of the next round)') : ''].filter(Boolean);
+  const parts = [burn ? sg('burn', burn + ' Burn') : '', pois ? sg('pois', pois + ' Poison') : '', bleed ? sg('bleed', bleed + ' Bleed') : ''].filter(Boolean);
   let tip = parts.length ? `${u.hero ? 'Coming up' : 'Next'}: ${parts.join(' + ')} damage${lethal ? ' – lethal!' : ''}` : '';
   if(u.hero && u.spec === 'barbarian'){ const T = krThr(u), at = p => Math.ceil(M * p / 100) - 1, st = krStage(u), A = u.status.avatarRage || 0;
     const fx = [`+${2 + A} damage`, `+${6 + 2 * A} damage`, `+${6 + 3 * A} damage, Crit`];

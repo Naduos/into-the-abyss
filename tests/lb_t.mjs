@@ -108,7 +108,14 @@ assert.deepEqual(D.stats.fl, good('x').fl, 'Kampfliste aus dem geprueften Lauf')
 assert.equal(D.fights, 4); assert.equal(D.bosses, 1); assert.equal(D.elites, 1); assert.equal(D.events, 1); assert.equal(D.deaths, 1);
 const bd = F.lbBreakdown({fl: D.stats.fl, ol: D.stats.ol, deaths: D.deaths, won: D.won, difficulty: D.difficulty}); assert.equal(bd.total, D.score, 'Aufschluesselung == Score');
 r = await call('GET', '/top?players=2&limit=50'); const row = r.j.rows.find(x => x.run_id === 'run-ffffffff1'); assert.deepEqual(row.own, [0, 1], '/top liefert own'); assert(!('stats' in row), 'keine Statistik in /top');
-assert.equal(r.j.rows.find(x => x.run_id === 'run-aaaaaaaa1').own, null, 'alter Eintrag ohne own');
+assert.equal(r.j.rows.find(x => x.run_id === 'run-aaaaaaaa1').own, null, 'alter Eintrag ohne own'); assert.equal(r.j.rows.find(x => x.run_id === 'run-aaaaaaaa1').look, null, 'alter Eintrag ohne look');
+// Profilbilder je Spielername (22.12.): gute Werte bleiben, falsche Form -> null je Spieler bzw. ohne look
+const LK = ['moonfang', 'gold', 2, 't40', 65];
+r = await call('POST', '/submit', good('run-look00001', {stats: mkStats(2, {look: [LK, null]})}), '6.6.7.1'); assert.equal(r.status, 200, JSON.stringify(r.j));
+r = await call('GET', '/top?players=2&limit=50'); assert.deepEqual(r.j.rows.find(x => x.run_id === 'run-look00001').look, [LK, null], '/top liefert look');
+r = await call('GET', '/run?id=run-look00001'); assert.deepEqual(r.j.run.stats.look, [LK, null], '/run liefert look');
+let lkN = 1; for(const [bad, want] of [[[LK], undefined], ['x', undefined], [[LK, ['<b>', 'gold', 0, '', 1]], [LK, null]], [[LK, ['a', 'gold', 9, '', 1]], [LK, null]], [[LK, ['a', 'gold', 0, '"><', 1]], [LK, null]], [[LK, ['a', 'gold', 0, '', 1e9]], [LK, null]], [[LK, [...LK, 'x'.repeat(9999)]], [LK, null]]]){
+  const id = 'run-lookbad0' + lkN++; r = await call('POST', '/submit', good(id, {stats: mkStats(2, {look: bad})}), '6.6.8.' + lkN); assert.equal(r.status, 200); r = await call('GET', '/run?id=' + id); assert.deepEqual(r.j.run.stats.look, want, 'look ' + JSON.stringify(bad).slice(0, 60)); }
 r = await call('GET', '/run?id=run-aaaaaaaa1'); assert.equal(r.status, 200); assert.deepEqual(r.j.run.stats, {}, 'ohne Stats: leeres Objekt');
 assert.equal((await call('GET', '/run?id=nope-nope-nope')).status, 404); assert.equal((await call('GET', '/run?id=x')).status, 400); assert.equal((await call('GET', '/run')).status, 400);
 // Validierung: boese Werte werden geklemmt/gesaeubert, falsche Form -> ohne Stats (Lauf zaehlt trotzdem)

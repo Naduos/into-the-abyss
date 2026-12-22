@@ -77,7 +77,7 @@ function krNextTip(u, key, n, fmt){
   return g.map(([k, v], i) => { const t = `${fmt(v)} for the next ${at(k)}`; return i ? t : t.charAt(0).toUpperCase() + t.slice(1); }).join(', ') + '.';
 }
 Object.assign(STATUS, {
-  bleed:      {icon:'bleedIcon',     tip:n => `Bleed: takes ${n} damage at the start of the next round (ignores Block), then loses 1 stack. Healing (also Lifesteal) removes all Bleed.`},
+  bleed:      {icon:'bleedIcon',     tip:n => `Bleed: takes ${n} damage at the start of its own turn (ignores Block), then loses 1 stack. Healing (also Lifesteal) removes all Bleed.`},
   shaken:     {icon:'shakenIcon',    tip:n => `Shaken: its next attack deals ${n} less damage.`},
   fear:       {icon:'fearIcon',      tip:n => `Fearful: deals ${n}% less damage this turn.`},
   krnext:     {icon:'krnextIcon',    tip:(n, u) => krNextTip(u, 'dmg', n, v => `+${v} damage`),    turns:u => krNextMax(u, 'dmg')},
@@ -105,7 +105,7 @@ STATUS_CLS.bleed = 'bleed-f';
 if(!HERO_DEBUFF_KEYS.includes('bleed')) HERO_DEBUFF_KEYS.push('bleed');
 DBF_COL.bleed = '#c0182a'; DBF_COL.shaken = '#ff8a6a'; DBF_COL.fear = '#b89adf';
 GLOSS_STATUS.push(
-  ['bleedIcon', 'Bleed', 'Deals damage equal to its stacks at the start of each round (ignores Block), then loses 1 stack. Any healing – also Lifesteal – removes all Bleed at once. The Barbarian can also bleed himself (Self-Bleed) and consume it for bonuses.'],
+  ['bleedIcon', 'Bleed', 'Deals damage equal to its stacks at the start of the affected hero\'s or enemy\'s turn, like Burn (ignores Block), then loses 1 stack. Any healing – also Lifesteal – removes all Bleed at once. The Barbarian can also bleed himself (Self-Bleed) and consume it for bonuses.'],
   ['warcryKwIcon', 'War Cry', 'A battle shout of the Barbarian: weakens enemies or strengthens his next damage cards.'],
   ['bloodiedKwIcon', 'Bloodied', 'The card has an extra effect while you are below the HP threshold shown on it.'],
   ['pullKwIcon', 'Pull', 'Pulls the chosen enemy to the front row before the Attack hits.'],

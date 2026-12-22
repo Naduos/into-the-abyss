@@ -1,4 +1,4 @@
-# Kosmetik im Koop (cosm.js): Koop-Lobby wie vor den Kosmetik-Aenderungen (keine Kosmetik-Elemente), keine Rahmen an Heldenbildern. Aufruf: GAME=/tmp/cz/g.html python3 tests/cosm_coop_t.py
+# Kosmetik im Koop (cosm.js, cosmnet.js): jeder sieht in der Lobby und im Ergebnisbildschirm Bild/Rahmen/Titel aller Spieler, keine Rahmen an Heldenbildern. Aufruf: GAME=/tmp/cz/g.html python3 tests/cosm_coop_t.py
 #!/usr/bin/env python3
 """Regression (08.12.): Host spielt vorher solo (PRE=3), dann Koop mit 2 Gaesten (je eigener Browser-Kontext/localStorage). Erwartet: abweichend=0, keine "sync problem"-Meldung.
 usage: GAME=/tmp/x/g.html PRE=3 python3 tests/coop_prerun_t.py hostach 1  (Szenarien: none, hostach, guestach, seen)
@@ -61,11 +61,20 @@ async def main():
         await G1.evaluate("HSEL.ctx.onPick('mage','elemental')"); await H.wait_for_timeout(500)
         await G2.evaluate("HSEL.ctx.onPick('ranger','deadeye')"); await H.wait_for_timeout(2500)
         for n, pg in pages.items():
-            cz = await pg.evaluate("document.querySelectorAll('#heroSelect [class*=cz-], .cz-hf, .cz-pf, .cz-pl, .cz-tl').length")
-            print(n, 'Lobby: Slots', await pg.evaluate("document.querySelectorAll('.hs-slot[data-cls]').length"), 'Kosmetik-Elemente', cz)
-            if cz: fails.append(f'{n}: Lobby enthaelt Kosmetik-Elemente ({cz})')
+            ck = await pg.evaluate("[...document.querySelectorAll('.lobbyroster > span')].map(x => x.querySelectorAll(':scope > .ck-lo').length === 1 && x.dataset.ck ? JSON.parse(x.dataset.ck) : null)")
+            want = [[k, [v['icon'], v['frame'], None, v['title'], 65]] for k, v in LOOKS.items()]
+            for c in ck:
+                if c and c[1]: c[1][2] = None
+            print(n, 'Lobby:', ck)
+            if ck != want: fails.append(f'{n}: Lobby-Bilder falsch: {ck}')
+            ov = await pg.evaluate("(()=>{ const R=[...document.querySelectorAll('.lobbyroster > span')].map(x=>x.getBoundingClientRect()); return R.some((a,i)=>R.some((b,k)=>k>i&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)); })()")
+            if ov: fails.append(n + ': Lobby-Eintraege ueberlappen')
             if await pg.evaluate("typeof cosmCoopUi !== 'undefined' || typeof cosmPortraitFrames !== 'undefined' || typeof CZ_NET !== 'undefined'"): fails.append(n + ': Portrait-/Koop-Reste im Code')
             await pg.screenshot(path=f'{OUT}koop_lobby_{n}.png') if n in ('host', 'g1') else None
+        await H.hover('.lobbyroster > span:nth-child(2)'); await H.wait_for_timeout(400)
+        cd = await H.evaluate("(document.getElementById('ckCard') || {}).innerText || ''"); print('Lobby-Hover:', repr(cd))
+        if 'g1' not in cd or 'Level 65' not in cd: fails.append('Lobby-Hover: ' + repr(cd))
+        await H.screenshot(path=OUT + 'koop_lobby_hover.png'); await H.mouse.move(5, 5)
         await G1.evaluate("HSEL.ctx.onGo()"); await G2.evaluate("HSEL.ctx.onGo()"); await H.wait_for_timeout(800)
         await H.evaluate("(()=>{ try{ HSEL.seed=7; }catch(e){} HSEL.ctx.onGo(); })()")
         for i in range(60):
@@ -87,6 +96,16 @@ async def main():
         await H.screenshot(path=OUT + 'koop_inventar_host.png')
         await H.evaluate("document.getElementById('invBtn').click()")
         await H.screenshot(path=OUT + 'koop_kampf_host.png'); await G1.screenshot(path=OUT + 'koop_kampf_g1.png')
+        # Ergebnisbildschirm: jeder Held zeigt Bild + Name seines Spielers, auf allen Rechnern gleich
+        rs = {}
+        for n, pg in pages.items():
+            await pg.evaluate("recapShow(true, true)"); await pg.wait_for_timeout(1200)
+            rs[n] = await pg.evaluate("[...document.querySelectorAll('.rc-hero')].map(x => { const a = x.querySelector('.ck-rc'), d = a && JSON.parse(a.dataset.ck), t = x.querySelector('.ck-rn'), r = x.getBoundingClientRect(), q = a && a.getBoundingClientRect(); return [d && d[0], d && d[1] && d[1][0], d && d[1] && d[1][1], t && t.innerText, !!q && q.right <= r.right + 1 && q.left >= r.left]; })")
+            await pg.screenshot(path=f'{OUT}koop_ergebnis_{n}.png')
+        print('Ergebnis:', rs['host'])
+        if not (rs['host'] == rs['g1'] == rs['g2']) or len(rs['host']) != 3 or not all(r[0] and r[1] == LOOKS[r[0]]['icon'] and r[2] == LOOKS[r[0]]['frame'] and r[4] for r in rs['host']): fails.append('Ergebnisbildschirm: ' + str(rs))
+        lk = await H.evaluate("JSON.stringify(lbBuild(true))"); print('lbBuild look:', lk[lk.find('"look"'):][:260] if '"look"' in lk else lk[:200])
+        if '"look":[[' not in lk: fails.append('lbBuild ohne look')
         if errs: fails.append('Fehler: ' + '; '.join(errs[:4]))
         await b.close()
     print('cosm_coop:', 'OK' if not fails else f'{len(fails)} Fehler')
