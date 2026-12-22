@@ -5,7 +5,8 @@ const RBG = {
   sf_gift_rb_off:{n:{N:2, U:2, F:3, FU:3, T:3}, v:{N:3, U:4, F:3, FU:4, T:5}},
   sf_gift_rb_def:{b:{N:6, U:8, F:9, FU:12, T:9}, n:{N:1, U:1, F:1, FU:1, T:2}, v:{N:3, U:3, F:3, FU:3, T:5}},
 };
-const gv = (key, f, c) => { const vi = (typeof sfGiftVarOf === 'function' && c && sfGiftVarOf(c)) || 'N', t = typeof sfGiftTemp === 'function' && sfGiftTemp(c), a = RBG[key][f]; return t ? Math.max(a[vi] || 0, a.T) : a[vi]; };
+const gv = (key, f, c) => { let vi = (typeof sfGiftVarOf === 'function' && c && sfGiftVarOf(c)) || 'N'; if(c && (c.gems || []).some(g => g && g.type === 'foilgem') && !/F/.test(vi)) vi = vi === 'U' ? 'FU' : 'F';   // 22.12.: Foil-Gem = Foil-Werte der Gabe
+  const t = typeof sfGiftTemp === 'function' && sfGiftTemp(c), a = RBG[key][f]; return t ? Math.max(a[vi] || 0, a.T) : a[vi]; };
 const lines = (key, g) => {
   if(key === 'sf_gift_rb_off') return [`Apply Edge${g.v > 3 ? ' +' + g.v : ''} to <b>${g.n}</b> Attacks in your team's hands.`];
   return [`Gain <b>${g.b}</b> Block.`, `Apply Fortify${g.v > 3 ? ' +' + g.v : ''} to <b>${g.n}</b> card${g.n > 1 ? 's' : ''} that grant${g.n > 1 ? '' : 's'} Block in your team's hands.`];
