@@ -32,3 +32,15 @@ Beim Laden gehen gesperrte Gems per `c3GemSweep` zurueck in den Beutel (bestehen
 ## Offen, nur gemeldet
 - Regel 13 (d), Gem nicht setzbar obwohl moeglich: nicht einzeln bewertet. Sperrzahlen aus dem Messlauf stehen in `tests/gem_audit_an.py`-Ausgabe; auffaellig nur: Bolster/Malice/Equilibrium nur auf Karten mit Stapeln (gewollt), Overture nur Powers, Bulwark nur Block.
 - Gamble auf Karten mit Werten 1 bis 2 (Wurf rundet haeufig gleich) und Foil auf Karten ohne Zahlen (nur Optik): kein Fehler, nur schwache Wirkung.
+
+## Vollpruefung 22.12.2026 (jede Karte mit jedem Gem, den die Klasse finden kann)
+Umfang: 39 184 Paare ausgespielt (mit und ohne Gem, gleicher Startwert), davon 12 971 gesperrt. Paare ohne sichtbare Wirkung mit Nachlauf (`tests/gem_after_t.py`: Folgekarten, Heilung, HP-Verlust, Zugende, naechste Runde) und Voraussetzungen (`tests/gem_sel_t.py`) nachgeprueft, der Rest einzeln in der passenden Lage nachgespielt.
+
+| Befund | Fix |
+|---|---|
+| Foil-Gem ohne Wirkung auf Runebinder-Gaben (`sf_gift_rb_off`, `sf_gift_rb_def`) | `rune_gifts.js`: Foil-Gem zaehlt wie Foil |
+| Protection auf Quenching Blow und Strike While Hot: Text "Prepare 6 Block", aber kein Block | `sforge_cards.js`: Block wird fuer den Soulforger vorbereitet |
+| Radius auf Everyone Has a Price setzbar, aber ohne Wirkung | gesperrt |
+
+Ohne Messunterschied, aber richtig: Haste, Retain, Opener, Finale, Infinite (wirken nur auf Zeitpunkt oder Wiederholung), Karten mit Ausloeser (Counter Punch bei 10 Fury, Celestial Fortress bei Taunt, Unbreakable Faith unter 50 % HP, The Awakening bei 20 Depth, Barbed Knot beim Abschluss, Elemental Resonance je Elementkarte, Kinetic Bulwark am Zugende): alle in der passenden Lage nachgespielt, Wert = Text.
+Offen: The Silence mit Foil-Gem kostet 1 weniger, im Kartentext steht dazu nichts (die Kosten auf der Karte zeigen es).
