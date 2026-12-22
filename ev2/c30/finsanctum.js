@@ -47,50 +47,13 @@ const sncEye = (cx, cy, rx, op) => `<g opacity="${op}" class="snc-eye"><path d="
   <path d="M${cx - rx} ${cy} Q${cx} ${cy - rx * .42} ${cx + rx} ${cy}" fill="none" stroke="#4a2a6a" stroke-width="6"/><path d="M${cx - rx} ${cy} Q${cx} ${cy + rx * .38} ${cx + rx} ${cy}" fill="none" stroke="#2a1a3a" stroke-width="4"/><path d="M${cx - rx * .6} ${cy + 2} Q${cx} ${cy + 10} ${cx + rx * .6} ${cy + 2}" fill="none" stroke="#ffcf5a" stroke-width="3.4" opacity=".8"/>
   <ellipse cx="${cx}" cy="${cy + 4}" rx="${rx * .1}" ry="3.2" fill="#ffcf5a" opacity=".7"/></g>`;
 const sncFog = (y, h, col, op, n, seed) => { let o = ''; for(let i = 0; i < n; i++){ const x = sncH(i + seed) * 1400 - 60, w = 220 + sncH(i * 3 + seed) * 300; o += `<ellipse cx="${snc2(x)}" cy="${snc2(y + (sncH(i * 7 + seed) - .5) * h)}" rx="${snc2(w)}" ry="${snc2(28 + sncH(i * 5 + seed) * 30)}" fill="${col}" opacity="${snc2(op * (.6 + sncH(i + 9) * .4))}"/>`; } return o; };
-EVBG2.bv_sanctum = () => {
-  let sp = ''; for(let i = 0; i < 26; i++) sp += `<circle class="snc-spark" style="animation-delay:-${snc2(sncH(i + 20) * 9)}s;animation-duration:${snc2(6 + sncH(i + 31) * 6)}s" cx="${snc2(470 + sncH(i) * 340)}" cy="${snc2(420 + sncH(i + 9) * 240)}" r="${snc2(1 + sncH(i + 4) * 2)}" fill="#ffe9a8" opacity="${snc2(.35 + sncH(i + 2) * .5)}"/>`;
-  const pillar = x => `<path d="M${x - 34} 720 V150 Q${x} 128 ${x + 34} 150 V720Z" fill="#2a1840" stroke="${SNC_K}" stroke-width="3"/><path d="M${x - 26} 720 V160" stroke="#3e2658" stroke-width="5"/><path d="M${x - 44} 150 H${x + 44} V128 H${x - 44}Z" fill="#3a2452" stroke="${SNC_K}" stroke-width="3"/><path d="M${x - 44} 690 H${x + 44} V720 H${x - 44}Z" fill="#3a2452" stroke="${SNC_K}" stroke-width="3"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs>
-    <linearGradient id="sncWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1026"/><stop offset="1" stop-color="#2a1840"/></linearGradient>
-    <radialGradient id="sncArch" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#1a0a28"/><stop offset="1" stop-color="#060208"/></radialGradient>
-    <radialGradient id="sncGlow" cx=".5" cy=".85" r=".6"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".5"/><stop offset=".5" stop-color="#ffcf5a" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
-    <radialGradient id="sncPool" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff2c0"/><stop offset=".6" stop-color="#ffcf5a"/><stop offset="1" stop-color="#c88a2a"/></radialGradient>
-    <linearGradient id="sncFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1c44"/><stop offset="1" stop-color="#140a1e"/></linearGradient></defs>
-  <rect width="1280" height="720" fill="url(#sncWall)"/>
-  ${Array.from({length:9}, (_, r) => Array.from({length:14}, (_, c) => `<rect x="${c * 96 + (r % 2) * 48 - 48}" y="${r * 56}" width="94" height="54" rx="4" fill="#22163a" stroke="#160c22" stroke-width="2" opacity=".55"/>`).join('')).join('')}
-  <path d="M440 720 V300 Q440 70 640 40 Q840 70 840 300 V720Z" fill="#3a2452" stroke="${SNC_K}" stroke-width="4"/>
-  <path d="M470 720 V310 Q470 100 640 72 Q810 100 810 310 V720Z" fill="url(#sncArch)" stroke="${SNC_K}" stroke-width="3"/>
-  ${sncFog(420, 120, '#3a2a50', .25, 6, 3)}
-  ${sncEye(640, 250, 110, .7)}
-  ${pillar(250)}${pillar(1030)}
-  <rect width="1280" height="720" fill="url(#sncGlow)"/>
-  <path d="M0 520 H1280 V720 H0Z" fill="url(#sncFloor)"/>
-  ${[0, 1, 2].map(i => `<path d="M${200 + i * 60} ${540 + i * 34} H${1080 - i * 60} V${560 + i * 34} H${200 + i * 60}Z" fill="#3a2452" stroke="${SNC_K}" stroke-width="2.6"/><path d="M${206 + i * 60} ${543 + i * 34} H${1074 - i * 60}" stroke="#5a3e78" stroke-width="2"/>`).join('')}
-  <ellipse cx="640" cy="672" rx="260" ry="44" fill="#1a0e26" stroke="${SNC_K}" stroke-width="4"/><g class="snc-pool"><ellipse cx="640" cy="670" rx="236" ry="34" fill="url(#sncPool)"/></g>
-  <path d="M470 668 Q560 660 640 664 M700 676 Q760 672 800 676" stroke="#fffbe8" stroke-width="2.4" opacity=".7" stroke-linecap="round" fill="none"/>${sp}
-  ${sncLantern(190, 470, 1.1)}${sncLantern(1090, 470, 1.1)}
-  <path d="M150 500 H230 V720 H150Z M1050 500 H1130 V720 H1050Z" fill="#2a1840" stroke="${SNC_K}" stroke-width="3"/>
-  </svg>`;
-};
+
 (() => {
   const K = SNC_K, I = (body, defs = '') => `<svg viewBox="0 0 64 64" width="64" height="64"><defs>${defs}</defs>${body}</svg>`;
-  EVI.sncUp = I(`<path d="M10 46 H54 L50 54 H14Z" fill="#4a4c5a" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 38 H48 Q58 38 58 32 H44 L40 38" fill="#6a6c7a" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 38 H36 V46 H20Z" fill="#3a3c48" stroke="${K}" stroke-width="2"/>
-    <g transform="rotate(-10 30 20)"><rect x="20" y="4" width="20" height="28" rx="3" fill="#c83a3a" stroke="${K}" stroke-width="2.2"/><rect x="23.5" y="8" width="13" height="11" rx="1.5" fill="#ffe9a8" stroke="${K}" stroke-width="1.4"/><path d="M30 24 l3 3 l-3 3 l-3 -3Z" fill="#ffe08a" stroke="${K}" stroke-width="1"/></g>
-    <path d="M46 8 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2Z" fill="#ffe08a" stroke="${K}" stroke-width="1.2"/><path d="M12 40 H40" stroke="#a8aab8" stroke-width="1.4" opacity=".8"/>`);
-  EVI.sncRm = I(`<path d="M18 50 Q14 40 22 32 Q20 42 28 44 Q24 32 34 22 Q34 36 42 38 Q44 30 40 24 Q52 34 46 50Z" fill="url(#sncFire)" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
-    <g transform="rotate(18 32 30)"><rect x="22" y="14" width="18" height="26" rx="3" fill="#7a4ab0" stroke="${K}" stroke-width="2.2"/><rect x="25" y="18" width="12" height="9" rx="1.4" fill="#d8c8f0" stroke="${K}" stroke-width="1.2"/><path d="M22 34 L27 30 L31 35 L36 29 L40 33 V40 H22Z" fill="#2a1638" opacity=".85"/></g>
-    <path d="M12 54 H52" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M12 54 H52" stroke="#5a4a3a" stroke-width="2" stroke-linecap="round"/>`,
-    `<linearGradient id="sncFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ff8a2a"/><stop offset="1" stop-color="#c83a1a"/></linearGradient>`);
-  EVI.sncShop = I(`<path d="M18 22 Q32 14 46 22 L50 52 Q32 60 14 52Z" fill="url(#sncBag)" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 22 Q32 28 44 22" fill="none" stroke="${K}" stroke-width="2.2"/><path d="M22 18 Q26 10 32 12 Q38 10 42 18" fill="#8a5a2a" stroke="${K}" stroke-width="2"/>
-    <circle cx="32" cy="40" r="8" fill="#ffd23a" stroke="${K}" stroke-width="2"/><path d="M32 35 V45 M29 37.5 H34 Q35.5 37.5 35.5 39 Q35.5 40.5 34 40.5 H30 Q28.5 40.5 28.5 42 Q28.5 43.5 30 43.5 H35" fill="none" stroke="#8a5a10" stroke-width="1.6"/>
-    <circle cx="50" cy="16" r="5" fill="#ffd23a" stroke="${K}" stroke-width="1.8"/><circle cx="12" cy="44" r="4" fill="#ffd23a" stroke="${K}" stroke-width="1.6"/><path d="M22 26 Q20 36 21 46" stroke="#e8b878" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round"/>`,
-    `<linearGradient id="sncBag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c88a4a"/><stop offset="1" stop-color="#7a4a1a"/></linearGradient>`);
-  EVI.sncGem = I(`<path d="M8 50 H56 V56 H8Z" fill="#5a4a6a" stroke="${K}" stroke-width="2"/>
-    <path d="M14 34 L20 26 H30 L34 34 L24 46Z" fill="url(#sncG1)" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M14 34 H34 M20 26 L24 34 L30 26" stroke="${K}" stroke-width="1" opacity=".55" fill="none"/>
-    <path d="M32 30 L38 22 H48 L52 30 L42 42Z" fill="url(#sncG2)" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M32 30 H52 M38 22 L42 30 L48 22" stroke="${K}" stroke-width="1" opacity=".55" fill="none"/>
-    <path d="M33 12 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2Z" fill="#fff2c0" stroke="${K}" stroke-width="1.2"/><path d="M28 36 Q33 30 38 34" fill="none" stroke="#ffe08a" stroke-width="2" stroke-dasharray="2 2"/>
-    <circle cx="32" cy="50" r="4.5" fill="#1a1020" stroke="#c8a878" stroke-width="1.6"/><path d="M18 30 L20 28" stroke="#fff" stroke-width="1.4" opacity=".8"/>`,
-    `<linearGradient id="sncG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8af0ea"/><stop offset="1" stop-color="#2a8a9a"/></linearGradient><linearGradient id="sncG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa8"/><stop offset="1" stop-color="#b02a4a"/></linearGradient>`);
+  
+  
+  
+  
 })();
 
 /* ---------------------------------------------------------------- Auswahl-Animation (Station anklicken) */

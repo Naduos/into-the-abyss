@@ -350,7 +350,7 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
   { const _ih = intentHTML; intentHTML = function(e){ const r = _ih.apply(this, arguments);
       try { const it = e && e.intent; if(!it || !it.rust || e.frozen || e.mindStun) return r;
         const who = it.atk === 'aoe' || (!it.dmg && !it.atk) ? 'ALL heroes' : 'the targets', icon = SVG.citRustIcon || SVG.debuffIcon;
-        if(!/class="ip deb"/.test(r.html)) r.html += `<span class="ip deb">${SVG.debuffIcon}</span>`;
+        r.html += `<span class="ip deb">${icon}</span>`;
         const text = `<b>${it.rust}</b> Rust on ${who}`;
         r.tipHtml += `<div class="tl"><span class="ti">${icon}</span><span>${text}</span></div>`; r.tip += (r.tip.endsWith(': ') ? '' : ', ') + text.replace(/<[^>]+>/g, '');
       } catch(x){}

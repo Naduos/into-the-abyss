@@ -395,15 +395,10 @@ Der Pool dieses Bioms hat genau 5 Events. Build your Buddy ist aus dem allgemein
 
 ## Stand 08.12. (Release 0.7.4)
 
-### Neue Szenenbilder
+### Szenenbilder (Stand 22.12.)
 
-Achtzehn Events haben neue Hintergründe (`ev2/c30/evbg_1208.js`, Generator `tools/gen_evbg_1208.py`, Bewertung `tools/evbg_2026-12-08.md`):
-
-- Wald: The Heartwood Spring, The Bloodroot Altar, The Spirit Hunt, The Snared Stag, The Fairy Ring.
-- Nacht: The Dark Bargain, The Hollow Manor, The Ferryman's Toll, The Crimson Embrace.
-- Berge: The Guildhall Donation Drive, The Crystal Golem, The Avalanche, The Collapsing Mine, The Abandoned Armory.
-- Wüste: The Djinn's Three Wishes, The Stranded Caravan, The Quicksand, The Glass Storm.
-- Unverändert (gut genug): Sleepless Bell, Oasis, die 5 Citadel-Events, Forge, Arena, Anomaly.
+33 von 35 Szenen, 79 Optionsbilder und Armory-Schätze sowie die Lore der Mine sind neu gezeichnet (`ev2/c30/evart_1222.js`, ersetzt `evbg_1208.js`). Unverändert: The Replicator, The Fortune Engine.
+Die Bilder von Bossen in den Szenen (z. B. Boss-Abstimmung) kommen zur Laufzeit aus den Gegnerbildern und ändern sich mit ihnen.
 
 ### Auswahl-Animationen je Option
 

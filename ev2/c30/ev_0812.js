@@ -1,5 +1,5 @@
 /* ===== EVENTS 08.12.: The Fairy Ring (Wald), The Sleepless Bell (Nacht), The Glass Storm (Wueste) + Event-Elite Bell Warden =====
-   Entwurf: tools/entwurf_2026-12-07.md Teil 2. Szenen: c30/ev_scene_0812.js (EV0812_BG, generiert aus tools/entwurf_svg).
+   Entwurf: tools/entwurf_2026-12-07.md Teil 2. Szenen: c30/evart_1222.js.
    Bilder des Grafikers: c30/ev_art_0812.js (EV0812_ART, EBA_ART.bellwarden/thebell/restlessdead), Vertrag + Platzhalter-Schluessel: tools/events_0812_keys.md.
    Fehlt ein Bild, zeichnet dieses Modul einen einfachen Platzhalter (Spiel laeuft trotzdem).
    Alle Zufaelle ueber rng()/pick()/shuffle() (koop-synchron), Zustand in S.event / e.elv / S.bellExtra (reine Daten).
@@ -9,7 +9,6 @@
    Hard: Glocke +20 % HP, Passive Funeral Toll (beim Laeuten zusaetzlich 1 Weak auf alle Helden, 2 Restless Dead). */
 (() => {
 const ART = (typeof EV0812_ART !== 'undefined' && EV0812_ART) || {};
-const BGS = (typeof EV0812_BG !== 'undefined' && EV0812_BG) || {};
 const K = '#1a0e04';
 const fx = () => { try { return !PREVIEW && !FASTFWD && !gxOff(); } catch(x){ return false; } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -17,9 +16,6 @@ const alive_ = () => heroList().filter(h => !h.dead);
 const pct = (h, p) => Math.round(h.maxHp * p);
 
 /* ---------- Szenen ---------- */
-EVBG2.fairyring = () => (ART.bg && ART.bg.fairyring ? ART.bg.fairyring() : BGS.fairyring) || '';
-EVBG2.sleeplessbell = () => (ART.bg && ART.bg.sleeplessbell ? ART.bg.sleeplessbell() : BGS.sleeplessbell) || '';
-EVBG2.glassstorm = () => (ART.bg && ART.bg.glassstorm ? ART.bg.glassstorm() : BGS.glassstorm) || '';
 
 /* ---------- Optionsbilder (64x64): Grafiker-Bild oder Platzhalter ---------- */
 const PH = (c, inner) => `<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="27" fill="#241a30" stroke="${c}" stroke-width="3"/>${inner}</svg>`;
@@ -28,12 +24,12 @@ const ICON_PH = {
   fairyDance:PH('#ff9ad8', `<ellipse cx="32" cy="44" rx="20" ry="7" fill="#d83aa8" stroke="${K}" stroke-width="2.5"/><path d="M22 38 l3 -10 l3 10 M36 40 l3 -12 l3 12" stroke="#ffe0f4" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="20" r="5" fill="#fff6a0" stroke="${K}" stroke-width="2"/>`),
   fairyOffer:PH('#ff9ad8', `<path d="M16 42 Q32 22 48 42Z" fill="#ff9ad8" stroke="${K}" stroke-width="3"/><circle cx="32" cy="30" r="8" fill="#ffc83a" stroke="${K}" stroke-width="2.5"/><circle cx="32" cy="30" r="4.5" fill="none" stroke="#a8680e" stroke-width="1.8"/>`),
   fairySwap:PH('#ff9ad8', `<path d="M14 26 H42 M34 18 L42 26 L34 34" stroke="#ffe0f4" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 40 H22 M30 32 L22 40 L30 48" stroke="#ff9ad8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
-  bellSilence:PH('#ffd86a', `${BELLP('#e8b840')}<path d="M16 16 L48 52" stroke="#e8483a" stroke-width="5" stroke-linecap="round"/>`),
-  bellRing:PH('#ffd86a', `${BELLP('#e8b840')}<path d="M32 4 V14" stroke="#7a5a2a" stroke-width="4"/><path d="M10 28 Q6 36 10 44 M54 28 Q58 36 54 44" stroke="#ffe8a0" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  
+  
   bellPray:PH('#ffd86a', `<rect x="26" y="26" width="12" height="22" rx="2" fill="#f4ecd0" stroke="${K}" stroke-width="2.5"/><path d="M32 12 Q40 22 36 26 H28 Q24 22 32 12Z" fill="#ffb02a" stroke="#6a2a04" stroke-width="2.2"/><path d="M16 52 H48" stroke="#8a8a9a" stroke-width="4" stroke-linecap="round"/>`),
-  glassWalk:PH('#7ad8f0', `<path d="M10 22 L26 28 M8 34 L24 36 M14 46 L28 42" stroke="#c8f4ff" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="22" r="5" fill="#2a3a4a" stroke="${K}" stroke-width="2"/><path d="M40 27 V42 M40 42 L34 52 M40 42 L46 52 M40 32 L32 38 M40 32 L48 36" stroke="#2a3a4a" stroke-width="4" stroke-linecap="round"/>`),
-  glassStatue:PH('#7ad8f0', `<path d="M32 10 L44 24 L40 52 H24 L20 24Z" fill="#a8e8ff" stroke="${K}" stroke-width="3" stroke-linejoin="round" opacity=".9"/><path d="M30 14 L36 30 L28 40 L34 52" stroke="#2a5a7a" stroke-width="2.5" fill="none"/>`),
-  glassShelter:PH('#7ad8f0', `<path d="M8 50 Q24 24 40 40 Q48 28 58 46 V54 H8Z" fill="#e8c070" stroke="${K}" stroke-width="3"/><path d="M14 30 Q32 14 50 30 L46 40 Q32 28 18 40Z" fill="#c85a4a" stroke="${K}" stroke-width="2.5"/>`),
+  
+  
+  
 };
 for(const k in ICON_PH) EVI[k] = (ART.icons && ART.icons[k]) || ICON_PH[k];
 

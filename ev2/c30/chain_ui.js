@@ -118,7 +118,7 @@ const heroName = u => u ? u.name : 'a hero';
 const edgeTip = (e, id) => {
   const p = partnerOf(e, id), pn = p ? `${heroName(p.h)}'s ${cardName(p.c)}${p.p === 'hand' ? '' : ' (not in hand)'}` : 'a card';
   const pct = sbEdgePct(e), perf = e.src === 'manual' ? 'Perfect ' : '';
-  const bt = e.burst > 0 ? ` When it completes: ${e.burst} damage to the front enemy.` : '';
+  const bt = e.burst > 0 ? ` When it completes: ${e.burst + (e.cr && e.cr.dmg || 0)} damage to the front enemy.` : '';
   if(e.state === 'open') return `${perf}Soulbind with ${pn}. Play either card to make the other one Resonate (+${pct}%).${bt}`;
   if(e.res.includes(id)) return `${perf}Soulbind with ${pn}. This card is Resonating: +${pct}% damage, Block, healing, buffs and debuffs. Playing it completes the Soulbind.${bt}`;
   return `${perf}Soulbind with ${pn}. That card is Resonating. Playing it completes the Soulbind.${bt}`;

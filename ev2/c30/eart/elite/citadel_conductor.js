@@ -9,7 +9,7 @@
                               {nohatch:1} / {hatchOnly:1}  Figur ohne Dachluke / nur Dachluke (Tod: Luke bleibt stehen)
                               {nocap:1}          ohne Mütze (Tod: Mütze fliegt als eigenes Bild CONDUCTOR_FX.cap() weg)
                               anim:0             Standbild
-   CONDUCTOR_FX: Status-Symbole (timetable(n), lowBridge()), Tram-Dach-Kampfhintergrund (tramBg(), TRAM_FLOOR_CSS),
+   CONDUCTOR_FX: Status-Symbole (timetable(n), lowBridge()),
      Brückenrunde (bridgeBand(t) im Hintergrund, über dem Kampffeld nur Schatten/Staub), Brückenschlag auf einen Helden (bridgeHit(p)),
      Dampfstoß „All Aboard!“ (steamBlast(p)), Lochzangen-Konfetti (confetti(p)). Vorschau: conductor_shot.py */
 (() => {
@@ -125,43 +125,6 @@ window.CONDUCTOR_FX = {
       + `<path d="M4 15 Q20 2 36 15 L36 20 Q20 9 4 20Z" fill="#6a5a5a" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 11 L12 15 M17 8 L18 12 M24 8 L23 12 M30 11 L28 15" stroke="${K}" stroke-width="1.3"/>`
       + `<circle cx="20" cy="28" r="6" fill="#e8c8a0" stroke="${K}" stroke-width="1.8"/><path d="M13 30 Q20 25 27 30 L27 34 Q20 31 13 34Z" fill="#3a5a9a" stroke="${K}" stroke-width="1.5"/>`
       + `<path d="M13 22 L16 24 M27 22 L24 24" stroke="#ffd860" stroke-width="1.6" stroke-linecap="round"/></svg>`; },
-  /* ---------------- Kampfhintergrund „Tram-Dach“: Stadt zieht nach rechts vorbei (Tram fährt nach links), Oberleitung mit Funken,
-     hinteres Dachgeländer, Schornstein mit Rauch nach hinten (rechts). Gleiche 1280×470-Fläche wie CITADEL_BG. */
-  tramBg:() => { const O = '#1c1014', far = '#4a2f45', far2 = '#5a3a50', mid = '#33202c';
-    const scroll = (body, w, dur) => `<g>${body}<g transform="translate(${-w} 0)">${body}</g><animateTransform attributeName="transform" type="translate" from="0 0" to="${w} 0" dur="${dur}s" repeatCount="indefinite"/></g>`;
-    const tower = (x, base, w, h, col, roof, wins = '') => `<path d="M${x - w / 2} ${base}V${base - h}${roof === 'spire' ? `L${x} ${base - h - w * .9}L${x + w / 2} ${base - h}` : roof === 'dome' ? `A${w / 2} ${w / 2.4} 0 0 1 ${x + w / 2} ${base - h}` : `H${x + w / 2}`}V${base}Z" fill="${col}"/>${wins}`;
-    const wins = (x, y, cols, rows, c, seed) => { let s = ''; for(let i = 0; i < cols; i++) for(let j = 0; j < rows; j++) if(((i * 7 + j * 13 + seed) % 5) > 1) s += `<rect x="${x + i * 11}" y="${y + j * 18}" width="5" height="8" rx="1" fill="${c}" opacity=".7"/>`; return s; };
-    const farRow = [[60, 34, 150, 'spire'], [140, 50, 110, 'flat'], [250, 40, 175, 'spire'], [340, 56, 120, 'dome'], [440, 30, 140, 'spire'], [520, 60, 100, 'flat'], [640, 44, 190, 'spire'],
-      [740, 54, 126, 'dome'], [830, 36, 150, 'spire'], [920, 62, 104, 'flat'], [1030, 42, 160, 'spire'], [1120, 58, 118, 'dome'], [1220, 36, 140, 'spire']]
-      .map(([x, w, h, r], i) => tower(x, 330, w, h, far, r, wins(x - w * .3, 330 - h + 30, Math.max(2, Math.round(w / 14)), Math.round(h / 40), '#ffb850', i))).join('')
-      + [[180, 200, 70], [700, 170, 56]].map(([x, y, r]) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${far2}"/><circle r="${r * .55}" fill="${far}"/><circle r="${r * .2}" fill="${far2}"/></g><path d="M${x - 8} ${y}H${x + 8}L${x + 16} 330H${x - 16}Z" fill="${far}"/>`).join('');
-    const midRow = [[80, 70, 120], [300, 60, 150], [520, 80, 100], [760, 66, 140], [980, 72, 120], [1180, 60, 150]]
-      .map(([x, w, h], i) => tower(x, 380, w, h, mid, i % 2 ? 'flat' : 'dome', wins(x - w * .32, 380 - h + 22, Math.round(w / 13), Math.round(h / 30), '#ffa84a', i + 7))).join('')
-      + Array.from({length:6}, (_, i) => `<path d="M${i * 213 + 40} 380V300" stroke="#26161e" stroke-width="10"/><path d="M${i * 213 + 20} 300H${i * 213 + 60}" stroke="#26161e" stroke-width="6"/>`).join('');
-    /* Oberleitungsmasten (vorbeiziehend, schnell) */
-    const masts = Array.from({length:2}, (_, i) => `<g transform="translate(${i * 640 + 200} 0)"><path d="M0 470V30" stroke="${O}" stroke-width="13"/><path d="M0 470V30" stroke="#3a2a2a" stroke-width="9"/><path d="M0 94H60" stroke="${O}" stroke-width="7"/><path d="M0 94H60" stroke="#4a3632" stroke-width="4"/><path d="M0 128L40 94" stroke="#3a2a2a" stroke-width="4"/></g>`).join('');
-    /* Fahrtlinien */
-    const speed = Array.from({length:10}, (_, i) => `<path d="M0 ${120 + i * 31}h${60 + (i * 37) % 90}" stroke="#fff3e0" stroke-width="${i % 3 ? 1.2 : 2}" stroke-linecap="round" opacity="0"><animateTransform attributeName="transform" type="translate" from="-200 0" to="1400 0" dur="${.9 + (i % 4) * .25}s" begin="${(i * .37) % 2}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.25;.25;0" dur="${.9 + (i % 4) * .25}s" begin="${(i * .37) % 2}s" repeatCount="indefinite"/></path>`).join('');
-    /* Oberleitung (fest, oben) + Stromabnehmer vom Dach mit Funken */
-    const wire = `<path d="M0 92 H1280" stroke="${O}" stroke-width="4"/><path d="M0 92 H1280" stroke="#8a7a70" stroke-width="1.6"/><path d="M0 80 Q640 86 1280 80" stroke="${O}" stroke-width="2" fill="none" opacity=".8"/>`
-      + `<path d="M1160 430 L1100 92" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M1160 430 L1100 92" stroke="#5a5e6a" stroke-width="3.6" stroke-linecap="round"/><circle cx="1100" cy="94" r="6" fill="#2a2a30" stroke="${O}" stroke-width="2"/>`
-      + `<circle cx="1100" cy="92" r="16" fill="#9ad8ff" opacity=".25"><animate attributeName="opacity" values=".1;.45;.15;.35;.1" dur=".5s" repeatCount="indefinite"/></circle>`
-      + Array.from({length:7}, (_, i) => `<path d="M1100 92 l${-10 - i * 4} ${4 + (i % 3) * 5}" stroke="${i % 2 ? '#e8f6ff' : '#9ad8ff'}" stroke-width="1.6" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;1;0" dur=".35s" begin="${(i * .13).toFixed(2)}s" repeatCount="indefinite"/></path>`).join('');
-    /* hinteres Dachgeländer (Messing), Schornstein mit Rauch nach rechts, Glocke */
-    const rail = `<path d="M0 402 H1280" stroke="${O}" stroke-width="7"/><path d="M0 402 H1280" stroke="#a8702c" stroke-width="4"/><path d="M0 400.5 H1280" stroke="#ffe8a0" stroke-width="1" opacity=".35"/>`
-      + Array.from({length:17}, (_, i) => `<path d="M${i * 80 + 20} 402 V444" stroke="${O}" stroke-width="6"/><path d="M${i * 80 + 20} 402 V444" stroke="#8a5a2a" stroke-width="3"/><circle cx="${i * 80 + 20}" cy="402" r="3.4" fill="#e0a845" stroke="${O}" stroke-width="1.4"/>`).join('')
-      + `<path d="M0 424 H1280" stroke="${O}" stroke-width="4" opacity=".9"/><path d="M0 424 H1280" stroke="#6a4424" stroke-width="2"/>`;
-    const CX = 1236;
-    const smoke = Array.from({length:7}, (_, i) => `<circle cx="${CX}" cy="330" r="${12 + i * 2}" fill="#5a4a50" stroke="${O}" stroke-width="1.6" opacity="0"><animate attributeName="cx" values="${CX};${CX + 110}" dur="2.2s" begin="${(i * .31).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="cy" values="326;286" dur="2.2s" begin="${(i * .31).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="r" values="8;30" dur="2.2s" begin="${(i * .31).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;0" dur="2.2s" begin="${(i * .31).toFixed(2)}s" repeatCount="indefinite"/></circle>`).join('');
-    const chimney = `<path d="M${CX - 14} 470 V352 L${CX - 20} 334 H${CX + 20} L${CX + 14} 352 V470Z" fill="#2e2226" stroke="${O}" stroke-width="3"/><path d="M${CX - 20} 334 H${CX + 20}" stroke="#a8702c" stroke-width="4"/>`
-      + `<path d="M${CX - 14} 380 H${CX + 14} M${CX - 14} 420 H${CX + 14}" stroke="#a8702c" stroke-width="3"/><path d="M${CX - 9} 356 V466" stroke="#fff" stroke-width="1.2" opacity=".12"/>`;
-    const bell = `<g transform="translate(40 380)"><path d="M0 64V14" stroke="${O}" stroke-width="5"/><path d="M-14 22 Q-14 0 0 0 Q14 0 14 22 L17 26 H-17Z" fill="#e0a845" stroke="${O}" stroke-width="2.4"/><circle cy="29" r="3.4" fill="#a8702c" stroke="${O}" stroke-width="1.4"/><path d="M-8 6 Q-10 14 -10 20" stroke="#fff" stroke-width="1" opacity=".3" fill="none"/></g>`;
-    return `<defs><linearGradient id="tbSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c1530"/><stop offset=".4" stop-color="#3c2440"/><stop offset=".75" stop-color="#7a4040"/><stop offset="1" stop-color="#b86e40"/></linearGradient>
-      <linearGradient id="tbHaze" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8805a" stop-opacity="0"/><stop offset="1" stop-color="#9a6a54" stop-opacity=".35"/></linearGradient></defs>
-      <rect width="1280" height="470" fill="url(#tbSky)"/>
-      ${scroll(farRow, 1280, 60)}<rect y="320" width="1280" height="20" fill="${far}"/><rect y="160" width="1280" height="220" fill="url(#tbHaze)"/>
-      ${scroll(midRow, 1280, 16)}<rect y="376" width="1280" height="100" fill="${mid}"/>
-      ${scroll(masts, 1280, 2.6)}${speed}${wire}${smoke}${chimney}${rail}${bell}`; },
   /* Brückenrunde: Steinbögen ziehen oben durch das Bild (Hintergrund-Ebene, unter Einheiten und HUD), Ziegelstaub rieselt.
      t = Sekunden seit Beginn, enter 0..1 (Einfahrt/Ausfahrt der Brücke) */
   bridgeBand:(t, enter = 1) => { const O = '#1c1014', w = 320, off = (t * 420) % w, y = -18 + (1 - enter) * -150;
@@ -189,12 +152,4 @@ window.CONDUCTOR_FX = {
     for(let i = 0; i < 6; i++){ const yy = y - 20 + i * 14, xx = head + 40 + (i * 53) % 120; s += `<path d="M${n(xx)} ${n(yy)} h${n(60 + i * 10)}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="${n(.5 * (1 - fade))}"/>`; }
     return s; }
 };
-window.TRAM_FLOOR_CSS = `
-#floor.bf-tram{background:
-  repeating-linear-gradient(90deg,transparent 0 158px,rgba(20,10,6,.6) 158px 160px),
-  linear-gradient(180deg,transparent 0 46%,rgba(255,220,150,.22) 46% 47%,transparent 47% 64%,rgba(0,0,0,.35) 64% 65%,transparent 65%),
-  repeating-linear-gradient(90deg,#7a5434 0 38px,#6a4628 38px 40px),
-  linear-gradient(#8a5a34,#5a3a22 55%,#2a1a10)!important}
-#floor.bf-tram::before{background:linear-gradient(90deg,#8a5a2a,#e0a845 50%,#8a5a2a)!important;opacity:.6!important}
-#floor.bf-tram::after{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,170,80,.12),transparent 70%)!important}`;
 })();

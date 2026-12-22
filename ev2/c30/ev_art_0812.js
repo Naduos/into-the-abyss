@@ -69,16 +69,9 @@ const evi = {
     + `<g fill="#6a4a2a" stroke="${O}" stroke-width="1.4"><ellipse cx="13" cy="52" rx="2.6" ry="4" transform="rotate(70 13 52)"/><ellipse cx="27" cy="55" rx="2.6" ry="4" transform="rotate(95 27 55)"/><ellipse cx="40" cy="50" rx="2.6" ry="4" transform="rotate(130 40 50)"/><ellipse cx="49" cy="38" rx="2.6" ry="4" transform="rotate(165 49 38)"/></g>`
     + `<path d="M50 24 L48 14 M45 18 L48 13 L52 17" stroke="#ffe8a0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
   /* Sleepless Bell: Silence the Bell – Glocke, Kloeppel durchgestrichen */
-  bellSilence:s64(defsI + `<path d="M32 4 V10" stroke="${O}" stroke-width="5"/><path d="M32 4 V10" stroke="#8a6a3a" stroke-width="2.4"/>` + bellIc(32, 10, 40, 'e8gold')
-    + `<path d="M32 46 V52" stroke="${O}" stroke-width="4.4"/><ellipse cx="32" cy="54" rx="5" ry="5.4" fill="#5a5e6a" stroke="${O}" stroke-width="2"/>`
-    + `<path d="M12 58 L52 12" stroke="${O}" stroke-width="8.4" stroke-linecap="round"/><path d="M12 58 L52 12" stroke="#e8483a" stroke-width="4.6" stroke-linecap="round"/>`
-    + `<path d="M54 28 q4 4 0 8 M58 24 q7 8 0 16" stroke="#c8b8e8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".35"/>`),
+  
   /* Sleepless Bell: Ring it Louder – Hand zieht am Glockenseil, Klangwellen */
-  bellRing:s64(defsI + `<path d="M32 0 V48" stroke="${O}" stroke-width="5.6" fill="none"/><path d="M32 0 V48" stroke="#d8b878" stroke-width="3" fill="none" stroke-dasharray="3 2.4"/>`
-    + `<path d="M28 46 Q32 44 36 46 L37 54 Q32 56 27 54Z" fill="#c8302a" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M28 54 L27 61 M31 55 L31 62 M34 55 L35 62 M36.5 54 L38 60" stroke="${O}" stroke-width="3.6" stroke-linecap="round"/><path d="M28 54 L27 61 M31 55 L31 62 M34 55 L35 62 M36.5 54 L38 60" stroke="#e8483a" stroke-width="1.8" stroke-linecap="round"/>`
-    + `<path d="M14 44 L22 30 L30 34 L24 48Z" fill="#6a3aa8" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 44 L24 48" stroke="#ffd86a" stroke-width="1.6"/>`
-    + `<path d="M24 22 Q24 18 28 18 L37 18 Q40 18 40 21 L40 33 Q40 36 37 36 L28 36 Q23 36 23 32Z" fill="#e8c8a0" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 22.5 H40 M28 27 H40 M28 31.5 H40" stroke="#9a7450" stroke-width="1.3"/><path d="M24 24 Q20 26 22 31 Q25 33 28 30 L28 24Z" fill="#e8c8a0" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`
-    + `<path d="M46 14 q5 6 0 12 M51 10 q9 10 0 20 M56 6 q12 14 0 28" stroke="#ffd86a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M16 12 q-4 5 0 10 M11 8 q-8 9 0 18" stroke="#ffd86a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/>`),
+  
   /* Sleepless Bell: Pray for the Dead – Kerze auf einem Grabstein */
   bellPray:s64(defsI + `<path d="M4 62 Q32 54 60 62Z" fill="#2a3a2a" stroke="${O}" stroke-width="2"/>`
     + `<path d="M14 60 V28 Q14 12 32 12 Q50 12 50 28 V60Z" fill="url(#e8stone)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 18 Q48 24 48 30 V58" stroke="#3a3854" stroke-width="3" fill="none" opacity=".5"/>`
@@ -92,26 +85,11 @@ const evi = {
     + `<g fill="#c8b8e8" stroke="${O}" stroke-width="1.3"><ellipse cx="24" cy="57" rx="2.4" ry="3.6" transform="rotate(80 24 57)"/><ellipse cx="35" cy="53" rx="2.4" ry="3.6" transform="rotate(70 35 53)"/><ellipse cx="44" cy="47" rx="2.4" ry="3.6" transform="rotate(55 44 47)"/></g>`
     + `<path d="M50 40 L59 33 M54 31 L59 32.6 L58 38" stroke="#ffe8a0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
   /* Glass Storm: Walk into the Storm – Silhouette im Splittersturm */
-  glassWalk:s64(defsI + `<rect x="2" y="2" width="60" height="60" rx="10" fill="url(#e8sky)" stroke="${O}" stroke-width="2.4"/>`
-    + `<path d="M2 40 Q20 30 40 36 Q52 40 62 34 V52 Q62 62 52 62 H12 Q2 62 2 52Z" fill="url(#e8sand)" stroke="${O}" stroke-width="2"/>`
-    + `<path d="M6 18 Q30 12 58 20 M4 28 Q28 22 60 30" stroke="#ffe0b0" stroke-width="1.6" fill="none" opacity=".6"/>`
-    + `<path d="M28 56 L30 42 L26 30 Q27 22 33 22 Q38 23 37 30 L35 40 L40 56 L36 56 L32 46 L32 56Z" fill="#3a1e2a" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="17" r="5" fill="#3a1e2a" stroke="${O}" stroke-width="1.6"/><path d="M37 27 L44 22" stroke="#3a1e2a" stroke-width="4" stroke-linecap="round"/>`
-    + [[12, 14, 20], [50, 12, -30], [18, 40, 60], [48, 44, 10], [10, 30, -50], [55, 30, 70], [40, 8, 40], [22, 22, 0]].map(([x, y, a], i) => `<path d="M0 -${4 + i % 3} L2 0 L0 ${4 + i % 3} L-2 0Z" transform="translate(${x} ${y}) rotate(${a})" fill="${i % 2 ? '#c8f4ff' : '#7ad8f0'}" stroke="${O}" stroke-width="1.2"/>`).join('')
-    + spark4(44, 34, 2.6) + spark4(16, 50, 2)),
+  
   /* Glass Storm: Break the Statue – Glasfaust mit Riss, Edelsteine fallen heraus */
-  glassStatue:s64(defsI + `<path d="M14 54 L12 32 Q12 24 18 22 L20 14 Q22 10 26 11 L28 8 Q32 5 36 8 L38 10 Q43 9 44 14 L45 18 Q51 19 51 26 L50 40 Q48 50 40 54Z" fill="url(#e8glass)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>`
-    + `<path d="M20 14 L22 30 M28 8 L30 28 M38 10 L38 28 M45 18 L44 30" stroke="#2a7aa0" stroke-width="1.6" fill="none" opacity=".7"/><path d="M14 36 Q24 30 34 36" stroke="#2a7aa0" stroke-width="1.6" fill="none" opacity=".7"/>`
-    + `<path d="M34 6 L30 18 L36 24 L28 36 L34 44 L30 56" stroke="${O}" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M30 18 L24 20 M36 24 L42 22 M28 36 L22 40" stroke="${O}" stroke-width="1.4" fill="none"/>`
-    + glint('M16 30 Q16 24 20 22') + glint('M40 12 L41 18')
-    + gemS(50, 54, 6, '#ff5a8a') + gemS(10, 50, 5, '#5aff9a') + `<path d="M40 58 l2 -3 l2 3 l-2 2z M20 58 l2 -3 l2 3 l-2 2z" fill="#c8f4ff" stroke="${O}" stroke-width="1"/>` + spark4(56, 44, 2.6)),
+  
   /* Glass Storm: Shelter behind the Dunes – Tuch ueber einer Duene, darunter Schutz */
-  glassShelter:s64(defsI + `<rect x="2" y="2" width="60" height="60" rx="10" fill="url(#e8sky)" stroke="${O}" stroke-width="2.4"/>`
-    + `<path d="M2 50 Q14 22 40 26 Q56 30 62 44 V52 Q62 62 52 62 H12 Q2 62 2 52Z" fill="url(#e8sand)" stroke="${O}" stroke-width="2.2"/>`
-    + `<path d="M14 40 Q26 22 44 30 L50 46 Q40 40 30 42 Q20 44 14 40Z" fill="#3a8ad8" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 38 Q30 30 42 34 M24 42 Q34 36 46 40" stroke="#ffd860" stroke-width="1.6" fill="none"/>`
-    + `<path d="M44 30 L50 46 M14 40 L12 46" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/><path d="M14 40 Q26 22 44 30" stroke="#fff" stroke-width="1.2" fill="none" opacity=".35"/>`
-    + `<circle cx="30" cy="50" r="7" fill="#ffd8a0" opacity=".35"/><path d="M24 50 Q30 44 36 50" stroke="#fff4d8" stroke-width="2" fill="none" stroke-linecap="round"/>`
-    + `<path d="M6 12 q6 -2 12 0 M42 10 q6 -2 12 0 M30 16 q5 -2 10 0" stroke="#ffe0b0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`
-    + [[10, 22, 30], [54, 18, -20], [36, 8, 70]].map(([x, y, a]) => `<path d="M0 -3.4 L1.6 0 L0 3.4 L-1.6 0Z" transform="translate(${x} ${y}) rotate(${a})" fill="#7ad8f0" stroke="${O}" stroke-width="1"/>`).join(''))
+  
 };
 /* ================================================================ Bell Warden (Event-Elite), 172x220, Boden y=212
    19.12. neu: Kapuzen-Glöckner (Schiefer-Indigo, rote Stola, Messing), Laterne am Hakenstab (hinten), Läutehammer (vorn), Handglocken am Gürtel.

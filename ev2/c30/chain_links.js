@@ -29,7 +29,7 @@ window.cwCardBind = function(x, o){
   for(let p = 0; p < o.pairs; p++){
     const pr = pickPair(h, c, o.mode); if(!pr) break;
     const e = sbAdd(pr[0].c.id, pr[1].c.id, h.id, 'card', 50);
-    if(o.burst > 0) e.burst = o.burst;
+    if(o.burst > 0) e.burst = o.burst; if(o.burst > 0 && o.cr) e.cr = {...o.cr};
     made++;
     try { cwFxBond(pr[0].h, pr[1].h, pr[0].c, pr[1].c, e); } catch(er){}
   }

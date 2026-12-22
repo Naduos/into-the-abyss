@@ -395,34 +395,7 @@ function shardSvg(srcs, spec){
 }
 
 /* ======================= 4. Hintergrund "The Deep" ======================= */
-function ruins(){
-  const g = (x, y, s, r, body) => `<g class="om-ruin" data-x="${x}" data-y="${y}" data-s="${s}" data-r="${r}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
-  const branch = `<path d="M-40 6 Q-6 -4 30 -10 L44 -22 M8 -4 L18 -26 M-14 2 L-24 -16" fill="none" stroke="${KO}" stroke-width="9" stroke-linecap="round"/><path d="M-40 6 Q-6 -4 30 -10 L44 -22 M8 -4 L18 -26 M-14 2 L-24 -16" fill="none" stroke="#5a4a3e" stroke-width="5" stroke-linecap="round"/><path d="M18 -26 q8 -8 14 -2 q-6 8 -14 2Z M44 -22 q10 -6 14 2 q-8 6 -14 -2Z" fill="#3a6a3a" stroke="${KO}" stroke-width="1.6"/>`;
-  const grave = `<path d="M-16 24 V-10 Q-16 -26 0 -26 Q16 -26 16 -10 V24Z" fill="#4a4660" stroke="${KO}" stroke-width="2.4"/><path d="M-6 -12 H6 M0 -18 V2" stroke="#24202e" stroke-width="3" stroke-linecap="round"/><path d="M-16 24 L-10 30 L6 28 L16 24" fill="#2a2636" stroke="${KO}" stroke-width="2"/><path d="M-12 -12 Q-10 -20 -4 -22" stroke="#7a7690" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-  const rock = `<path d="M-22 14 L-12 -18 L6 -26 L20 -6 L14 18 Z" fill="#3e4656"/><path d="M-12 -18 L6 -26 L4 -4 L-14 0Z" fill="#5a6474"/><path d="M-22 14 L-12 -18 L6 -26 L20 -6 L14 18 Z" fill="none" stroke="${KO}" stroke-width="2.4" stroke-linejoin="round"/>`;
-  const sand = `<path d="M-24 -12 L18 -16 L24 12 L-20 16Z" fill="#8a6a42"/><path d="M-24 -12 L18 -16 L19 -9 L-22 -5Z" fill="#aa8a5a"/><path d="M-12 2 l6 -6 l6 6 l-6 6Z" fill="none" stroke="#4a3220" stroke-width="1.6"/><path d="M-24 -12 L18 -16 L24 12 L-20 16Z" fill="none" stroke="${KO}" stroke-width="2.4" stroke-linejoin="round"/>`;
-  const gear = (() => { let d = ''; for(let i = 0; i < 20; i++){ const a = i / 20 * Math.PI * 2, r = i % 2 ? 22 : 27; d += (i ? 'L' : 'M') + r2(Math.cos(a) * r) + ' ' + r2(Math.sin(a) * r); } return `<path d="${d}Z" fill="#7a6238" stroke="${KO}" stroke-width="2.4" stroke-linejoin="round"/><circle r="9" fill="#1a1020" stroke="${KO}" stroke-width="2"/><circle r="15" fill="none" stroke="#4a3a24" stroke-width="2"/>`; })();
-  return `<g opacity=".38">${g(120, 110, 1.1, -12, branch)}${g(470, 150, .8, 8, grave)}${g(540, 70, .9, 20, rock)}${g(1190, 100, 1, -8, sand)}${g(1220, 300, .7, 14, gear)}${g(700, 200, .6, -30, rock)}${g(36, 170, .7, 30, sand)}${g(860, 60, .55, 40, gear)}</g>`;
-}
-function bgInner(){
-  let st = ''; for(let i = 0; i < 90; i++){ const x = hsh(i * 2.3) * 1280, y = hsh(i * 5.1 + 1) * 420; st += `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(.5 + hsh(i) * 1.3)}" fill="${i % 4 ? '#5a5462' : '#8a7c60'}" opacity="${r2(.15 + hsh(i + 3) * .35)}"/>`; }
-  const rings = [0, 1, 2, 3, 4].map(i => `<circle class="om-bgring" data-i="${i}" r="${300 - i * 52}" fill="none" stroke="#120c18" stroke-width="${18 - i * 2.5}" stroke-dasharray="${46 - i * 5} ${16 + i * 3}" opacity="${r2(.85 - i * .1)}"/>`).join('');
-  return `<defs><linearGradient id="omBgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030204"/><stop offset=".6" stop-color="#0a070e"/><stop offset="1" stop-color="#151019"/></linearGradient>
-    <radialGradient id="omBgG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a2c44" stop-opacity=".5"/><stop offset=".5" stop-color="#241a2c" stop-opacity=".25"/><stop offset="1" stop-color="#241a2c" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1280" height="470" fill="url(#omBgV)"/><ellipse class="om-bgglow" cx="900" cy="300" rx="520" ry="300" fill="url(#omBgG)"/>
-    <g transform="translate(900 300) scale(1 .62)"><g class="om-bgrings">${rings}</g></g>${st}<g class="om-ruins">${ruins()}</g>
-    <path d="M0 448 Q320 434 640 442 Q960 450 1280 436 V470 H0Z" fill="#0c0910"/><rect class="om-p4dark" width="1280" height="470" fill="#05010a" opacity="0"/>`;
-}
-function floorSvg(){
-  let cr = ''; for(let i = 0; i < 14; i++){ const x = 60 + hsh(i * 7) * 1160, y = 30 + hsh(i * 3 + 2) * 240, w = 30 + hsh(i) * 60;
-    cr += `<path d="M${r2(x)} ${r2(y)} l${r2(w * .4)} ${r2(4 + hsh(i + 1) * 6)} l${r2(w * .3)} -6 l${r2(w * .3)} 5" fill="none" stroke="#0a0410" stroke-width="2" stroke-linecap="round" opacity=".8"/>`; }
-  let tiles = ''; for(let r = 0; r < 5; r++){ const y = 8 + r * r * 13 + r * 22; tiles += `<path d="M0 ${y} H1280" stroke="#1c1622" stroke-width="${r2(1 + r * .4)}" opacity=".7"/>`; }
-  for(let i = -8; i <= 8; i++) tiles += `<path d="M${640 + i * 60} 0 L${640 + i * 190} 295" stroke="#1c1622" stroke-width="1.2" opacity=".55"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="295" viewBox="0 0 1280 295" preserveAspectRatio="none"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141018"/><stop offset="1" stop-color="#060408"/></linearGradient>
-    <radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8a858" stop-opacity=".1"/><stop offset=".4" stop-color="#3a2c44" stop-opacity=".14"/><stop offset="1" stop-color="#241a2c" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1280" height="295" fill="url(#v)"/>${tiles}${cr}<ellipse cx="905" cy="60" rx="330" ry="70" fill="url(#g)"/><ellipse cx="260" cy="80" rx="250" ry="40" fill="#000" opacity=".25"/></svg>`;
-}
-try { if(typeof BIOME_BG !== 'undefined') BIOME_BG.deep = bgInner; if(typeof BIOME_FLOOR !== 'undefined') BIOME_FLOOR.deep = 'fl-deep'; } catch(x){}
+// Bild und Boden: bgvar_dc.js (BIOME_BG.deep, .fl-deep); hier nur Bewegung und Phase
 let bgPh = 1, bgDrift = 0;
 function bgPhase(ph){ bgPh = ph; const d = document.querySelectorAll('#wall .om-p4dark'); d.forEach(r => r.style.opacity = ph === 4 ? .32 : 0); }
 function bgStep(t){
@@ -863,9 +836,8 @@ try { if(typeof mm2Eye === 'function'){ const _e = mm2Eye; mm2Eye = function(){ 
     const e = c * c * (3 - 2 * c); E.lidT.setAttribute('transform', `translate(0 ${(e * 16.5).toFixed(2)})`); E.lidB.setAttribute('transform', `translate(0 ${(-e * 13.5).toFixed(2)})`); return r; }; } } catch(x){}
 
 /* Fluss-CSS des Bodens (Hintergrund "The Deep") */
-try { const st = document.createElement('style'); st.textContent = `#floor.fl-deep{background:#060408 url("data:image/svg+xml,${encodeURIComponent(floorSvg())}") center top/100% 100% no-repeat!important}`; document.head.appendChild(st); } catch(x){}
 
-return {svg, pose, idle, flick, LID_OPEN, TW, EYES, IC, ICON_KEYS, statusReg, echoSvg, shardSvg, srcIcon, specCol, bgInner, bgPhase, floorSvg, snd, run, layer, ctr, eyeP, vb, ringPos,
+return {svg, pose, idle, flick, LID_OPEN, TW, EYES, IC, ICON_KEYS, statusReg, echoSvg, shardSvg, srcIcon, specCol, bgPhase, snd, run, layer, ctr, eyeP, vb, ringPos,
   charge, stare, grasp, storm, lance, blink, watch, learn, forget, shardAbsorb, echoIn, echoOut, phase, intro, death, blackout, blackoutLift, finale, caption, apply, idleKick, menuScar, MENU, ACH, swapArt};
 })();
 const ommaApply = OMMA.apply, ommaCharge = OMMA.charge, ommaStare = OMMA.stare, ommaGrasp = OMMA.grasp, ommaShardStorm = OMMA.storm, ommaLance = OMMA.lance, ommaBlink = OMMA.blink, ommaWatch = OMMA.watch,

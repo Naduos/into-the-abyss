@@ -25,7 +25,6 @@ _files += ['aspect.js']   # 06.12.: schmale Seitenverhaeltnisse (4:3, 16:10 ...)
 _files += ['floatfx.js']   # 06.12.: Schwebetext nur fuer Schaden/Heilung/Fehlschlag/Einmal-Ereignisse, sonst Animation (Regel 11)
 _files += ['evfix.js']   # 06.12.: Event-Pruefung: Forge-Text, Optionskarten (Forge/Anomaly/Buddy/Gilde), Event-Fenster passt immer auf den Schirm
 _files += ['citadel.js', 'citadel_bg.js', 'citadel_camp.js']   # 06.12.: Clockwork Citadel Phase 1 (Rahmen, Hintergrund, Lagerfeuer); citadel_affix.js/citadel_elites.js folgen
-_files += ['biome_bg2.js']   # 10.12.: neue Kampfhintergruende Wald/Nacht/Berge (Citadel-Standard, animiert, gezeichnete Boeden)
 _files += [f for f in ['citadel_affix.js', 'citadel_elites.js'] if _os.path.exists(_D + f)]
 _files += ['eliteatk.js']   # 06.12.: Angriffs-Animationen Elites/Bosse/Event-Elites (Koerper/Waffe, Projektil, Treffer im Thema)
 _files += ['citadel_fx.js']   # 06.12.: Citadel Phase 2 – Angriffs-/Todes-Animationen, Klaenge, Rust-Absicht der Citadel-Gegner
@@ -63,7 +62,7 @@ _files.insert(_files.index('prismatic.js') + 1 if 'prismatic.js' in _files else 
 _files.insert(_files.index('gem_icons_1209.js') + 1, 'gem_icons_1209b.js')   # 09.12.: Symbole Overture/Echo/Bulwark/Warding/Second Wind/Stoneskin + Statussymbole (Grafiker), direkt nach gem_icons_1209.js
 _files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
 _files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Kill
-_files += [f for f in ['ev_scene_0812.js', 'ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
+_files += [f for f in ['ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
 _files += ['ev_optart_1208.js']   # 08.12.: Options-Bilder der aelteren Events neu (Grafiker), Liste tools/evoptart_2026-12-08.md
 _files.insert(0, 'art_0912.js')   # 09.12.: Kartenbilder Lucid Nightmare, Harvest of Dawn, Eclipse (Grafiker); ganz vorn, damit CARD_ART vor den Karten steht
 _files += ['cards_0912.js']   # 09.12.: Lucid Nightmare, Harvest of Dawn (ersetzt Eternal Starlight), Eclipse (Celestial)
@@ -74,7 +73,6 @@ _files += ['thornfree.js']   # 20.12.: Thorns nie Unremovable
 _files += ['celcurse.js']   # 09.12.: Celestial Wrath-Fassungen aller Schutz-/Buff-Karten (Exposed, Forsaken, Sealed u.a.), Kopfzeilen weg, 'In Wrath'-Zeilen entdoppelt
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _files += ['evlinecolor.js']   # 08.12.: Event-Optionskarten Zeilenfarben (gut/schlecht/Belohnung/neutral), Schalter AUS (EV_LINE_COLORS / localStorage abyssEvColors)
-_files += ['evbg_1208.js']   # 08.12.: 18 schwache Event-Szenenbilder neu gestaltet (Generator tools/gen_evbg_1208.py, Bewertung tools/evbg_2026-12-08.md)
 _files += ['elitebanner.js']   # 08.12.: keine Banner bei Elite-Gegnern (nur Bosse), zentral in banner(), Report tools/elitebanner_2026-12-08.md
 _files += ['histfull.js']   # 08.12.: Fight History vollstaendig (Schaden ausserhalb Aktionen, Bleed, Auslaufen, Beschwoerungen), Bericht tools/fighthistory_2026-12-08.md
 _files += ['gem_gamble.js']   # 09.12.: Gamble-Edelstein (alle Klassen, ab Rare): Wert der Karte rollt 50-150 % bis 100-200 %, Bereich auf Karte/Vorschau, Prismatic-Deckeffekt (Eintrag in prismdeck.js); braucht gem_icons_1209.js fuer Symbol/Farbe
@@ -88,7 +86,8 @@ _files.insert(_files.index('gem_bp.js'), 'gem_status_fx.js')   # 11.12.: Status-
 _files.insert(_files.index('gem_vals.js'), 'dissrap2_art.js'); _files.insert(_files.index('gem_vals.js'), 'dissrap2.js')   # 17.12.: Diss Rapper 8 neue Karten (Clean Version, Triple Threat, Shots Fired, Royalties, Rap Sheet, Crew Love, Exposed, Hype Man); VOR den Edelstein-Huellen
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
-_files += ['cosm_art.js', 'cosm_cls_art.js', 'cosm_fr_art.js']   # 21.12.: Kosmetik-Grafiken Level-Belohnungen (COSM_ICONS, COSM_FRAMES/cosmFrame, CAMP_DECO/cosmCampDeco), nur Daten/SVG
+_files += ['cardback_rev.js']   # 22.12.: Wildwood, Moonveil, Clockwork, Sunscorch, Frostpeak, Royal Crest neu gezeichnet; direkt nach cardback.js
+_files += ['cosm_art.js', 'cosm_cls_art.js', 'cosm_fr_art.js', 'cosm_fr_lvl.js']   # 21.12.: Kosmetik-Grafiken Level-Belohnungen (COSM_ICONS, COSM_FRAMES/cosmFrame, CAMP_DECO/cosmCampDeco), nur Daten/SVG
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
 _files += ['herodebuffs.js']   # 10.12. Paket 6: Ice/Frozen, Mark, Deserves a Beating, Dream/Nightmare, Shutdown auf Helden (Grundlage der Echoes); heroDebuffTest
 _files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/
@@ -209,6 +208,7 @@ _js += '\n' + open(_D + 'tipscale.js').read()   # 20.12.: Status-Tooltips skalie
 _js += '\n' + open(_D + 'spiritbond_gem.js').read()   # 20.12.: Spirit Bond nimmt Edelsteine (Bonus-Werte als Kartenwerte); ganz am Ende, nach gem_status_fx/gem_vals/bal1214_b
 _js += '\n' + open(_D + 'valcards.js').read()   # 20.12.: Value-Gem auf weiteren Karten mit eigenem Code (Sonata, Sacrifice-Block, White Hart, Dreamcatcher, Reverberation, Heart of the Network, Sockel)
 _js += '\n' + open(_D + 'gem_audit_fix.js').read()   # 21.12.: Gem-Audit: Sockel-Sperren fuer wirkungslose Gems
+_js += '\n' + open(_D + 'gem_defer.js').read()   # 22.12.: Gem-Audit: Gems auf Karten, deren Schaden spaeter/woanders faellt (Bloodlust, Battle Adaptation, Barbed Knot ...), Sperren
 _js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (Talentbaum-Daten, Konto-XP/Level, Speicher, Start-Aktion, Achievement-XP); vor meta_ui.js
 _js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B (Wirkungen der allgemeinen Knoten)
 _js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase C (Klassenknoten VC/MCR/CCR/SCR je Subklasse)
@@ -216,6 +216,12 @@ _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Tal
 _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Belohnungen 26+, Cosmetics-Menue, Rahmen, Koop-Anzeige); nach meta_ui.js und cardback_ui.js
 _js += '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement je Subklasse mit animiertem Profil-Icon
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
+_js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Optionsbilder, Armory-Schaetze und Lore neu gezeichnet; nach allen Event-Modulen
+for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js'): _js += '\n' + open(_D + _f).read()   # 22.12.: 3-4 Kampfhintergruende je Biom (Wald/Nacht/Berge, Wueste/Citadel), dazu Tram und The Deep; Auswahl je Kampf aus Run-Seed
+s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{[^\n]*', 'const BIOME_BG = {}, BIOME_FLOOR = {};', s, count=1)   # alte Hintergruende raus
+_js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
+_js += '\n' + open(_D + 'cardart_rev2.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 2 (486)
+_js += "\n" + open(_D + "eart/rework_1222.js").read()   # 22.12.: Gegnerfiguren neu gezeichnet (vom Nutzer freigegeben); muss die letzte Zeile sein (nach bossart5.js)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -656,6 +662,8 @@ R("""  if(x.dmDelayDmg){ (h.dmDelayed = h.dmDelayed || []).push({dmg:x.dmDelayDm
 R("""  const pa = S.actor; S.actor = h; const plundered = new Set();""", """  const pa = S.actor; S.actor = h; const plundered = new Set(); const ccPrev = S._c3cc; S._c3cc = c3CrAdd(c3CrAdd(null, ccPrev), q.carry);""")
 R("""  S.actor = pa; if(!PREVIEW) refreshUI();""", """  S.actor = pa; S._c3cc = ccPrev; if(!PREVIEW) refreshUI();""")
 # Kartentext + Einsetzen + Werte
+# 22.12.: Gegner-Absicht zeigt je Debuff dessen eigenes Symbol statt des allgemeinen Debuff-Zeichens (Test tests/intent_debuff_t.py)
+R("""    parts.push(`<span class="ip deb">${SVG.debuffIcon}</span>`);""", """    for(const [k, ic] of [['poison', 'poisonIcon'], ['burn', 'burnIcon'], ['weak', 'weakIcon'], ['brittle', 'brittleIcon'], ['vulnerable', 'vulnIcon'], ['hex', 'hexIcon']]) if(it[k]) parts.push(`<span class="ip deb">${SVG[ic] || SVG.debuffIcon}</span>`);""")
 R("""function canSocket(c, g){""", """function canSocket(c, g){ const r0 = canSocket0(c, g); if(r0 && /^(Attacks only|No .* on this card)$/.test(r0) && c3CarryOk(c, g)) return ''; return r0; }
 function canSocket0(c, g){""")
 R("""  if(d.type === 'buff' && !c.tmp) L.push('<b class="vanishkw">Vanish</b>');""", """  if(s.carry) try { L.push(c3CarryLine(s).replace(/(\\d+(?:–\\d+)?)/g, '<b>$1</b>')); } catch(e){}

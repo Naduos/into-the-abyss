@@ -52,14 +52,17 @@ c3Add({
 
 /* ---------- Status gBwkPerm: Obergrenze des dauerhaft behaltenen Blocks ---------- */
 SVG.gBwkPermIcon = `<svg width="22" height="22" viewBox="0 0 40 40"><path d="M20 4 L34 9 V20 Q34 31 20 37 Q6 31 6 20 V9Z" fill="#5a6e8e" stroke="#0a0612" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 8 L30.4 11.6 V20 Q30.4 28 20 33 Q9.6 28 9.6 20 V11.6Z" fill="#8aa4c8"/><path d="M15.6 21 V18.4 Q15.6 14 20 14 Q24.4 14 24.4 18.4 V21" stroke="#0a0612" stroke-width="4.4" fill="none"/><path d="M15.6 21 V18.4 Q15.6 14 20 14 Q24.4 14 24.4 18.4 V21" stroke="#ffd24a" stroke-width="2.2" fill="none"/><rect x="12.6" y="20.6" width="14.8" height="11" rx="2.2" fill="#2a7ae0" stroke="#0a0612" stroke-width="2"/><circle cx="20" cy="25" r="1.8" fill="#0a1a3a"/><path d="M20 26 V29" stroke="#0a1a3a" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-STATUS.gBwkPerm = {icon:'gBwkPermIcon', tip:(n, u) => { const k = u && u.bcopy && u.bcopy.gBwkPerm || 1;
-  return k > 1 ? `Bulwark (buff, until the end of the fight): at the start of your turn you keep your Block. Played ${k}×: keep up to ${n} Block.`
-    : `Bulwark (buff, until the end of the fight): at the start of your turn you keep your Block, up to ${n}.`; }};
+STATUS.gBwkPerm = {icon:'gBwkPermIcon', tip:(n, u) => { const k = u && u.bcopy && u.bcopy.gBwkPerm || 1, t = u && u.gBwTal || 0;
+  return `Bulwark (until the end of the fight): at the start of your turn you keep your Block, up to ${n}.${t ? t < n ? ` ${t} of it from talents.` : ' From talents.' : ''}${k > 1 ? ` Played ${k}×.` : ''}`; }};
+/* Ein gemeinsames Symbol (Nutzer 22.12.): Talente, die Block behalten (mfxSteady: Steadfast 5, Gladiator-Klassentalent 2), zeigen das Bulwark-Symbol und zaehlen mit Unbreachable zusammen (30 + 7 = 37).
+   Intern bleiben es zwei Werte, gerechnet wird unveraendert in plCounter. */
+{ const _sh = statusHTML; statusHTML = function(u){ const st = u && u.hero && u.status, tal = st && st.mfxSteady || 0; if(!tal) return _sh.apply(this, arguments);
+    const status = {...st, gBwkPerm:(st.gBwkPerm || 0) + tal}; delete status.mfxSteady; return _sh.call(this, Object.assign(Object.create(Object.getPrototypeOf(u)), u, {status, gBwTal:tal})); }; }
 STATUS_LABEL.gBwkPerm = 'Bulwark';
 if(typeof BUFF_LEVEL_KEYS !== 'undefined' && BUFF_LEVEL_KEYS.gBwkPerm) delete BUFF_LEVEL_KEYS.gBwkPerm;     // Zahlen addieren (Regel 10)
 
 /* ---------- Glossar: allgemeines Bulwark (Helden), getrennt vom Gem-Eintrag und vom Gegner-Status bulwark (hat kein Glossar) ---------- */
-GLOSS_STATUS.push(['gBwkPermIcon', 'Bulwark', 'At the start of your next turn you keep a percentage of your Block instead of losing all of it. With Unbreachable you keep your Block for the rest of the fight, up to a limit. The highest source counts.']);
+GLOSS_STATUS.push(['gBwkPermIcon', 'Bulwark', 'At the start of your next turn you keep a percentage of your Block instead of losing all of it. With Unbreachable you keep your Block for the rest of the fight, up to a limit. The highest source counts. Talents such as Steadfast add their Block on top.']);
 try { KW_TERMS.Bulwark = ['Bulwark']; KW_TERMS['Bulwark (gem)'] = []; KW_SCAN = null; } catch(e){}
 
 /* ---------- Testudo: gmBwk setzen (hoechster Wert), auch fuer Radius-Helden ---------- */

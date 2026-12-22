@@ -5,7 +5,7 @@
    cosmFrame(tier, stars, size, opts)               Rahmen 'bronze'|'silver'|'gold'|'prism' (+ 0-5 Sterne). Nur rund ums Profilsymbol (Innen-r = 34 von 100);
                  opts.inner = SVG-Inhalt fuer das runde Innere (viewBox 100). Gold/Prismatic/Sterne leicht animiert, Bronze/Silber ruhig.
    cosmIconInFrame(id, tier, stars, size)           Profilsymbol im runden Rahmen.
-   22.12.: fruehe Belohnungen Level 2-25 (je Level eine): Symbole leaf/flask/shield/compass/glowcap/helm/coin/owl/scarab, Rahmen iron 10/copper 20 (early:1, schmal, ruhig),
+   22.12.: fruehe Belohnungen Level 2-25 (je Level eine): Symbole leaf/flask/shield/compass/glowcap/helm/coin/owl/scarab, Rahmen iron 10/copper 20,
                  Deko woodpile 8/cairns 18, Ruecken knot 15/fox 25 (cardback.js), Titel als Daten COSM_EARLY_TITLES.
    Animationen nur transform/opacity (CSS unten). Kartenruecken der Level-Belohnungen stehen in cardback.js (CARD_BACKS, Feld lvl). */
 let CZ_UID = 0;
@@ -496,8 +496,8 @@ const COSM_EARLY_TITLES = [
 const COSM_FRAMES = {
   none:{name:'No frame', lvl:0},
   /* 22.12.: fruehe Rahmen (schmaler Ring, ruhig, ohne Lichtlauf) */
-  iron:{name:'Ironbound', tier:'Iron', lvl:10, early:1, g:['#dfe4ea', '#7e8794', '#2c313a'], hi:'#eef2f6', lo:'#1c2026', acc:'#aab4c0'},
-  copper:{name:'Verdigris', tier:'Copper', lvl:20, early:1, g:['#ffcaa0', '#c2683a', '#5a2410'], hi:'#ffdcc4', lo:'#3a1406', acc:'#5ac8a8'},
+  iron:{name:'Ironbound', tier:'Iron', lvl:10, g:['#dfe4ea', '#7e8794', '#2c313a'], hi:'#eef2f6', lo:'#1c2026', acc:'#aab4c0'},
+  copper:{name:'Verdigris', tier:'Copper', lvl:20, g:['#ffcaa0', '#c2683a', '#5a2410'], hi:'#ffdcc4', lo:'#3a1406', acc:'#5ac8a8'},
   bronze:{name:'Ember-Sworn', tier:'Bronze', lvl:30, g:['#ffd09a', '#c0743a', '#5a2a0e'], hi:'#ffe0b8', lo:'#3a1606', acc:'#ff8a2a'},
   silver:{name:'Moon-Sworn', tier:'Silver', lvl:40, g:['#ffffff', '#aeb8cc', '#4a5470'], hi:'#ffffff', lo:'#2a3046', acc:'#9ad0ff'},
   gold:{name:'Abyss-Sworn', tier:'Gold', lvl:50, g:['#fff4b0', '#e8b030', '#7a4a0c'], hi:'#fffadc', lo:'#4a2a04', acc:'#b06aff'},
@@ -509,79 +509,15 @@ function czFrameGrad(u, tier){
   if(tier === 'prism') return `<linearGradient id="${u}rg" x1="0" y1="0" x2="1" y2="1">${czPrismStops}</linearGradient><linearGradient id="${u}rg2" x1="1" y1="0" x2="0" y2="1">${czPrismStops}</linearGradient>`;
   return `<linearGradient id="${u}rg" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${F.g[0]}"/><stop offset=".45" stop-color="${F.g[1]}"/><stop offset="1" stop-color="${F.g[2]}"/></linearGradient>`;
 }
-/* Verzierungen oben (Mitte x=cx, Unterkante y), je Stufe */
-function czTopOrn(tier, cx, y){
-  const P = (d, f, w = 1.6) => czP(d, f, w), dx = (x, yy) => `${czF(cx - 50 + x)} ${czF(y - 9 + yy)}`;
-  if(tier === 'iron') return P(`M${dx(43.6, -1)}L${dx(56.4, -1)}L${dx(55.4, 6)}L${dx(44.6, 6)}Z`, '#8a93a0', 1.5) + czL(`M${dx(45, 1.2)}L${dx(55, 1.2)}`, '#eef2f6', .7, .4)
-    + czC(czF(cx - 3.4), czF(y - 7.2), 1, '#dfe4ea', .6) + czC(czF(cx + 3.4), czF(y - 7.2), 1, '#dfe4ea', .6);
-  if(tier === 'copper'){ const lf = 'M0 0C-2.4 -3 -2.4 -7.4 0 -10.4C2.4 -7.4 2.4 -3 0 0Z';
-    return [-1, 1].map(sg => `<g transform="translate(${czF(cx + sg * 1.4)} ${czF(y - 3.6)}) rotate(${sg * 38})">${P(lf, sg < 0 ? '#5ac8a8' : '#3aa088', 1.3)}${czL('M0 -1V-8.4', '#1e6a5a', .6, .8)}</g>`).join('') + czC(czF(cx), czF(y - 3.4), 2.2, '#d27a4a', 1.2); }
-  if(tier === 'bronze') return P(`M${dx(50, -12)}C${dx(55.6, -5.6)} ${dx(58, -1.6)} ${dx(58, 2)}A8 8 0 0 1 ${dx(42, 2)}C${dx(42, -1.6)} ${dx(44.4, -5.6)} ${dx(50, -12)}Z`, '#ff7a2a', 1.8)
-    + P(`M${dx(50, -3)}C${dx(52, -.6)} ${dx(53, 1)} ${dx(53, 2.6)}A3 3 0 0 1 ${dx(47, 2.6)}C${dx(47, 1)} ${dx(48, -.6)} ${dx(50, -3)}Z`, '#ffe08a', 1.1);
-  if(tier === 'silver') return P(`M${dx(46, -13)}A10.6 10.6 0 1 0 ${dx(57.6, 2)}A8.4 8.4 0 1 1 ${dx(46, -13)}Z`, '#eef4ff', 1.8) + czC(czF(cx + 7), czF(y - 19), 1.6, '#9ad0ff', 1)
-    + czL(`M${dx(44, -4)}Q${dx(45, -9)} ${dx(48.6, -11)}`, '#fff', .8, .5);
-  if(tier === 'gold') return P(`M${dx(33, 8.4)}L${dx(30, -5)}L${dx(39.6, 2.4)}L${dx(50, -9)}L${dx(60.4, 2.4)}L${dx(70, -5)}L${dx(67, 8.4)}Q${dx(50, 3)} ${dx(33, 8.4)}Z`, '#f4c440', 2)
-    + `<path d="M${dx(50, -9)}L${dx(60.4, 2.4)}L${dx(70, -5)}L${dx(67, 8.4)}Q${dx(58, 5.4)} ${dx(50, 5.4)}Z" fill="#a8700c" opacity=".45"/>`
-    + czC(czF(cx), czF(y - 10.6), 2.6, '#b06aff', 1.3) + `<circle class="cz-gem" cx="${czF(cx)}" cy="${czF(y - 10.6)}" r="1.5" fill="#f0e0ff"/>` + czC(czF(cx - 13.4), czF(y - 6.4), 1.6, '#d84a6a', 1) + czC(czF(cx + 13.4), czF(y - 6.4), 1.6, '#d84a6a', 1);
-  if(tier === 'prism') return `<circle class="cz-halo" cx="${czF(cx)}" cy="${czF(y - 8)}" r="9" fill="#e8d0ff"/>` + P(czStar(cx, y - 8, 11, 4, 4, -90), '#fff4c8', 1.8)
-    + czC(czF(cx), czF(y - 8), 2, '#c89aff', 1) + czGlint(cx, y - 8, 9, 0, 'cz-tip');
-  return '';
-}
 function czStars(n, pts){ return pts.slice(0, n).map(([x, y], i) => czP(czStar(x, y, 6.2, 2.7), '#ffd84a', 1.5) + `<circle cx="${czF(x - 1.2)}" cy="${czF(y - 1.6)}" r=".9" fill="#fff" opacity=".6"/>`
   + czGlint(czF(x + 1.4), czF(y - 2.2), 4.6, czF(i * .9 + .3), 'czf-star')).join(''); }
 const CZ_STAR_ANG = [[90], [80, 100], [72, 90, 108], [65, 82, 98, 115], [58, 74, 90, 106, 122]];
-/* opts: {inner:'<svg-Inhalt fuer viewBox 0..100>'} (nur rund: Rahmen gibt es nur ums Profilsymbol, Nutzer 22.12.) */
+/* Grundform nur fuer 'none'; alle echten Rahmen zeichnet CF_DRAW (cosm_fr_art.js, cosm_fr_lvl.js). opts: {inner:'<svg-Inhalt fuer viewBox 0..100>'} (nur rund: Rahmen gibt es nur ums Profilsymbol, Nutzer 22.12.) */
 function cosmFrame(tier, stars = 0, size = 120, opts = {}){
   const u = czU(), F = COSM_FRAMES[tier] || COSM_FRAMES.none, n = Math.max(0, Math.min(5, stars | 0));
   const clip = `<clipPath id="${u}cp"><circle cx="50" cy="50" r="34"/></clipPath>`, img = opts.inner ? `<g clip-path="url(#${u}cp)">${opts.inner}</g>` : '';
   const vb = 'viewBox="-12 -14 124 124"', sz = `width="${size}" height="${size}"`;
   if(!F.g) return `<svg class="cz-frame" ${vb} ${sz} style="overflow:visible"><defs>${clip}</defs>${img}<circle cx="50" cy="50" r="34.6" fill="none" stroke="${CZ_O}" stroke-width="3"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="#4a3a5e" stroke-width="2"/></svg>`;
-  const E = !!F.early;
-  let ring = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${CZ_O}" stroke-width="${E ? 10.2 : 13}"/>`;
-  /* Lichtlauf: kurzer heller Bogen auf dem Ring, dreht per transform um die Mitte (unsichtbarer Vollkreis haelt den Drehpunkt in der Mitte) */
-  const sheen = (cls, col, len, o, d = 0) => `<g class="${cls}" style="animation-delay:-${d}s"><circle cx="50" cy="50" r="39.5" fill="none"/>`
-    + `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${col}" stroke-width="6.4" stroke-linecap="round" stroke-dasharray="${len} 260" opacity="${o * .45}"/>`
-    + `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${czF(len * .55)} 260" stroke-dashoffset="${czF(-len * .22)}" opacity="${o}"/></g>`;
-  if(tier === 'prism') ring += `<g class="cz-spin"><circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/></g>`
-    + `<g class="cz-spin2"><circle class="cz-flow" cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg2)" stroke-width="8.6"/></g>`
-    + sheen('cz-sheen', '#ffffff', 26, .7) + sheen('cz-sheen', '#ffe8ff', 18, .5, 3.1);
-  else ring += `<circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="${E ? 6.2 : 8.6}"/>` + (tier === 'gold' ? sheen('cz-sheen cz-sheen-g', '#fff6c8', 24, .62) : '');
-  if(E) ring += `<circle cx="50" cy="50" r="41.9" fill="none" stroke="${F.hi}" stroke-width=".7" opacity=".4"/><circle cx="50" cy="50" r="37.3" fill="none" stroke="${F.lo}" stroke-width="1.1" opacity=".5"/>`
-    + `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.4"/><circle cx="50" cy="50" r="43.4" fill="none" stroke="${CZ_O}" stroke-width="1.4"/>` + czGl('M23.6 28A34 34 0 0 1 37.6 18', .22, 1.1);
-  else ring += `<circle cx="50" cy="50" r="43" fill="none" stroke="${F.hi}" stroke-width=".9" opacity=".45"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="${F.lo}" stroke-width="1.4" opacity=".55"/>`
-    + `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.6"/><circle cx="50" cy="50" r="44.2" fill="none" stroke="${CZ_O}" stroke-width="1.6"/>`
-    + czGl('M22.6 27.4A35 35 0 0 1 37.6 16.6', .28, 1.3);
-  let orn = '';
-  if(tier === 'iron'){
-    orn += [0, 90, 180, 270].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return `<g transform="translate(${czF(x)} ${czF(y)}) rotate(${d + 45})">${czP('M-2.4 -2.4H2.4V2.4H-2.4Z', '#b8c0cc', 1.1)}<path d="M-2.4 -2.4H2.4L-2.4 2.4Z" fill="#fff" opacity=".25"/></g>`; }).join('')
-      + [45, 135, 225, 315].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.1, '#4a525e', .6); }).join('')
-      + czL('M71 22.6L74.4 19.8M27.4 77.6L24.6 80.4', '#1c2026', .8, .55);
-  } else if(tier === 'copper'){
-    orn += [[30, 44], [118, 26], [205, 38], [292, 30]].map(([d, l]) => `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#5ac8a8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${czF(l * .2)} 260" transform="rotate(${d} 50 50)" opacity=".55"/>`).join('')
-      + [60, 120, 240, 300].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.8, '#ffb486', 1) + `<circle cx="${czF(x - .5)}" cy="${czF(y - .5)}" r=".5" fill="#fff" opacity=".7"/>`; }).join('')
-      + czP('M50 85.6L53.4 89.4L50 93.2L46.6 89.4Z', '#d27a4a', 1.4);
-  } else if(tier === 'bronze'){
-    orn += [45, 135, 225, 315].map(d => { const [x2, y2] = czPol(50, 50, 54, d), [l1, m1] = czPol(50, 50, 44, d - 7), [l2, m2] = czPol(50, 50, 44, d + 7);
-      return czP(`M${czF(l1)} ${czF(m1)}L${czF(x2)} ${czF(y2)}L${czF(l2)} ${czF(m2)}Z`, '#c0743a', 1.6) + czL(`M${czF((l1 + l2) / 2)} ${czF((m1 + m2) / 2)}L${czF(x2)} ${czF(y2)}`, '#5a2a0e', .8, .7); }).join('')
-      + [0, 90, 180, 270].concat([22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]).map((d, i) => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), i < 4 ? 2.2 : 1, i < 4 ? '#ffd09a' : '#7a3a14', i < 4 ? 1.2 : .6); }).join('');
-  } else if(tier === 'silver'){
-    orn += [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.7, '#eef2f8', 1) + `<circle cx="${czF(x - .5)}" cy="${czF(y - .5)}" r=".5" fill="#fff"/>`; }).join('')
-      + [0, 180].map(d => { const [x, y] = czPol(50, 50, 44.6, d), s = d ? -1 : 1; return czP(`M${czF(x)} ${czF(y - 7)}L${czF(x + s * 6)} ${czF(y)}L${czF(x)} ${czF(y + 7)}L${czF(x - s * 1.6)} ${czF(y)}Z`, '#d8e0ec', 1.4) + czL(`M${czF(x)} ${czF(y - 7)}L${czF(x + s * 6)} ${czF(y)}`, '#fff', .7, .6); }).join('');
-  } else if(tier === 'gold'){
-    orn += [180, 0].map(d => { const sg = d ? 1 : -1; return czP(`M${50 + sg * 42} 46Q${50 + sg * 55} 40 ${50 + sg * 57} 28Q${50 + sg * 52} 42 ${50 + sg * 44} 56Z`, '#e8b030', 1.6)
-        + czP(`M${50 + sg * 43} 52Q${50 + sg * 54} 50 ${50 + sg * 58} 40Q${50 + sg * 53} 54 ${50 + sg * 45} 60Z`, '#c8901c', 1.4); }).join('')
-      + Array.from({length:24}, (_, i) => { const [x1, y1] = czPol(50, 50, 37.6, i * 15), [x2, y2] = czPol(50, 50, 39.2, i * 15); return `M${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}`; }).join('').replace(/^(.*)$/, d => czL(d, '#8a5410', .7, .6))
-      + (n ? '' : czP('M50 84L56.6 92L50 100L43.4 92Z', '#b06aff', 1.8) + czGl('M48 89L50 86.6', .35) + `<circle class="cz-gem" cx="50" cy="92" r="2" fill="#f0e0ff"/>`);
-  } else if(tier === 'prism'){
-    orn += `<circle class="cz-glow" cx="50" cy="50" r="47.4" fill="none" stroke="#c89aff" stroke-width="3" opacity=".3"/>`
-      + [180, 0].map(d => { const sg = d ? 1 : -1; return czP(`M${50 + sg * 41} 40Q${50 + sg * 58} 30 ${50 + sg * 60} 12Q${50 + sg * 54} 28 ${50 + sg * 52} 34Q${50 + sg * 59} 32 ${50 + sg * 62} 26Q${50 + sg * 56} 44 ${50 + sg * 43} 54Z`, d ? '#8ad0ff' : '#ff9ae4', 1.6)
-        + czL(`M${50 + sg * 45} 44Q${50 + sg * 54} 36 ${50 + sg * 58} 20`, '#fff', .8, .45); }).join('')
-      + (n ? '' : czP('M50 84L56.6 92L50 100L43.4 92Z', '#8ad8ff', 1.8) + czGlint(50, 92, 5, 1.6))
-      + `<g class="cz-orbit"><circle cx="50" cy="50" r="47.4" fill="none"/>${[[0, '#fff'], [120, '#ffd8f4'], [240, '#d8f4ff']].map(([a, c], i) => { const [x, y] = czPol(50, 50, 47.4, a); return `<circle class="cz-mote" style="animation-delay:-${i * .9}s" cx="${czF(x)}" cy="${czF(y)}" r="1.1" fill="${c}"/>`; }).join('')}</g>`;
-  }
-  orn += czTopOrn(tier, 50, 10);
-  if(n) orn += czStars(n, CZ_STAR_ANG[n - 1].map(d => czPol(50, 50, 49, d)));
-  return `<svg class="cz-frame" ${vb} ${sz} style="overflow:visible"><defs>${clip}${czFrameGrad(u, tier)}</defs>${img}${ring}${orn}</svg>`;
 }
 /* Profilsymbol im runden Rahmen */
 function cosmIconInFrame(id, tier, stars = 0, size = 120){
@@ -794,19 +730,12 @@ function cosmCampDecoPreview(id, w = 320){
 }
 (() => { if(typeof document === 'undefined' || document.getElementById('cosmArtCss')) return; const st = document.createElement('style'); st.id = 'cosmArtCss'; st.textContent = `
 .cz-frame .cz-spin{transform-box:fill-box;transform-origin:center;animation:czSpin 14s linear infinite}
-.cz-frame .cz-glow{animation:czGlow 3.4s ease-in-out infinite}
 /* 22.12.: Rang-Animationen (nur transform/opacity). Gold 50: Lichtlauf + Juwel; Prismatic 60: Farbfluss, zwei Lichtlaeufe, funkelnde Spitze, Funken; Sterne ab 70 funkeln kurz */
-.cz-frame :is(.cz-spin,.cz-spin2,.cz-sheen,.cz-orbit,.cz-tip,.czi-glint,.czf-star,.cz-halo,.cz-gem,.cz-mote){transform-box:fill-box;transform-origin:center}
+.cz-frame :is(.cz-spin,.cz-sheen,.czi-glint,.czf-star,.cz-gem){transform-box:fill-box;transform-origin:center}
 .cz-frame .cz-spin{animation-duration:22s}
-.cz-frame .cz-spin2{animation:czSpinR 31s linear infinite}
-.cz-frame .cz-flow{animation:czFlow 9s ease-in-out infinite}
 .cz-frame .cz-sheen{opacity:0;animation:czSheen 6.2s cubic-bezier(.45,.05,.55,.95) infinite}
 .cz-frame .cz-sheen-g{animation-duration:8.4s}
-.cz-frame .cz-orbit{animation:czSpin 40s linear infinite}
-.cz-frame .cz-mote{animation:czTwk 2.7s ease-in-out infinite}
 .cz-frame .cz-gem{animation:czGem 3.6s ease-in-out infinite}
-.cz-frame .cz-halo{animation:czHalo 3.4s ease-in-out infinite}
-.cz-frame .cz-tip{animation:czGlint 3.4s ease-in-out infinite}
 .cz-frame .czf-star{animation:czGlint 4.6s ease-in-out infinite}
 :is(.cz-frame,.cz-ico) .czi-glint{transform-box:fill-box;transform-origin:center;animation:czGlint 5.2s ease-in-out infinite}
 :is(.cz-frame,.cz-ico) :is(.czi-glow,.czi-pulse,.czi-blink,.czi-look,.czi-coil,.czi-bub,.czi-sand,.czi-bob,.czi-spin,.czi-core,.czi-twk){transform-box:fill-box;transform-origin:center}

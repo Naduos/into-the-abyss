@@ -10,6 +10,7 @@ async def newgame(p, rec):
   b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
   ctx = await b.new_context(viewport={'width':1280,'height':720}, **({'record_video_dir':OUT+'vid','record_video_size':{'width':1280,'height':720}} if rec else {}))
   pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+  await pg.add_init_script("try{ localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],tutAsked:true,tutDone:true})); }catch(e){}")
   await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
   await pg.add_script_tag(path='/home/claude/dev/tools/sim_bot.js')
   await pg.evaluate("OPT.speed=8; dispatch({t:'start', seed:5, roles:Object.fromEntries(%s.map(i=>[i,'host'])), party:%s, specs:Object.fromEntries(%s.map(i=>[i,SPECS[i][0].id])), mode:'solo'})" % (json.dumps(PARTY), json.dumps(PARTY), json.dumps(PARTY)))

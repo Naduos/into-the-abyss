@@ -13,16 +13,17 @@ function mfxState(){ S.mfx = S.mfx || {hb:-1, el:{}, rf:null, vf:-1, shopN:0}; r
 /* ---------- Statussymbole (gesperrt) ---------- */
 { const I = inner => `<svg width="18" height="18" viewBox="0 0 54 54">${inner}</svg>`;
   Object.assign(SVG, {
-    mfxSteadyIcon: I(`<path d="M27 5 L46 11 V28 C46 38 38 46 27 50 C16 46 8 38 8 28 V11Z" fill="#4f86e0" stroke="#10264e" stroke-width="2.4" stroke-linejoin="round"/><rect x="18" y="20" width="18" height="16" rx="2" fill="#a9c8ff" stroke="#10264e" stroke-width="2"/><path d="M22 20 V15 A5 5 0 0 1 32 15 V20" fill="none" stroke="#10264e" stroke-width="2.4"/><path d="M13 14 Q15 12 19 11" stroke="#d6e6ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`),
     mfxOverIcon: I(`<path d="M27 5 C35 16 41 23 41 31 A14 14 0 0 1 13 31 C13 23 19 16 27 5Z" fill="#4fd47a" stroke="#0e4a24" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 44 H42 L38 50 H16Z" fill="#4f86e0" stroke="#10264e" stroke-width="2" stroke-linejoin="round"/><path d="M27 20 V33 M21 27 H33" stroke="#e8ffe8" stroke-width="3.4" stroke-linecap="round"/><path d="M19 17 Q21 13 25 10" stroke="#d6ffdc" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`)});
   Object.assign(STATUS, {
-    mfxSteady: {icon:'mfxSteadyIcon', locked:true, tip:n => `Steadfast: at the end of your turn, ${n} more Block is kept for the next round, on top of any other Block you keep.`},
+    mfxSteady: {icon:'gBwkPermIcon', locked:true, tip:n => `Bulwark: at the start of your turn you keep up to ${n} Block.`},   // Anzeige laeuft ueber gBwkPerm (glad_bulwark.js)
     mfxOver:   {icon:'mfxOverIcon', locked:true, tip:n => `Overflow: healing beyond max HP becomes Block (up to ${n} per turn).`}});
-  Object.assign(STATUS_LABEL, {mfxSteady:'Steadfast', mfxOver:'Overflow'});
+  Object.assign(STATUS_LABEL, {mfxSteady:'Bulwark', mfxOver:'Overflow'});
   try { ['mfxSteady', 'mfxOver'].forEach(k => { LOCKED_BUFFS.add(k); RADIUS_NO_BUFF.add(k); SG_NOT_BUFF.add(k); }); } catch(e){}
-  try { GLOSS_STATUS.push(['mfxSteadyIcon', 'Steadfast', 'Talent: at the end of the turn, up to 5 Block is kept for the next round instead of being lost. A fixed talent effect, it cannot be removed or stolen.'],
-    ['mfxOverIcon', 'Overflow', 'Talent: healing beyond max HP becomes Block, up to 5 per turn. A fixed talent effect, it cannot be removed or stolen.']); Object.assign(KW_TERMS, {'Steadfast':[], 'Overflow':[]}); KW_SCAN = null; } catch(e){}
+  try { GLOSS_STATUS.push(['mfxOverIcon', 'Overflow', 'Talent: healing beyond max HP becomes Block, up to 5 per turn. A fixed talent effect, it cannot be removed or stolen.']); Object.assign(KW_TERMS, {'Overflow':[]}); KW_SCAN = null; } catch(e){}
 }
+
+/* Steadfast-Anzeige = alles, was Talente am Zugende behalten: Steadfast 5 + Klassentalent des Gladiators 2 (meta_cls.js) */
+const mfxSteadyN = h => (metaHas(h, 'VBK') ? 5 : 0) + (h.spec === 'gladiator' && mcHas(h, 'VC') ? 2 : 0);
 
 /* ---------- Quell-Hilfen ---------- */
 const mfxCount = (h, name) => metaCount(h, name);
@@ -58,7 +59,7 @@ function mfxCardNodes(){      // gecacht je S.meta
     if(b > 0) gainBlock(h, b);
     if(metaHas(h, 'MK')){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); h.mfxAmbush = 1; floatText(h, '+2 Energy', 'blk'); }   // Ambush: Runde 1 +2 Energie, +1 Karte (Zug im drawCards-Haken unten)
     updateUnit(h); }
-    if(!PREVIEW && mfxHero(h)){ if(metaHas(h, 'VBK')) h.status.mfxSteady = 5; if(metaHas(h, 'SK')) h.status.mfxOver = 5; updateUnit(h); } } catch(e){ console.error(e); }
+    if(!PREVIEW && mfxHero(h)){ const sk = mfxSteadyN(h); if(sk) h.status.mfxSteady = sk; if(metaHas(h, 'SK')) h.status.mfxOver = 5; updateUnit(h); } } catch(e){ console.error(e); }
   return r; }; }
 /* Ambush: +1 Karte beim Start-Zug von Runde 1 (openDraw gilt nur fuer die Starthand) */
 { const _dc = drawCards; drawCards = function(h, n){
@@ -94,11 +95,11 @@ function mfxLifeLeft(t, ex){          // ex = Ueberheilung auf t; gibt den nicht
   try { if(!PREVIEW && mfxOn() && t && t.hero && !t.dead && metaHas(t, 'JSV')){ const ex = amount - (t.maxHp - t.hp);
     if(ex > 0) amount = amount - (ex - mfxLifeLeft(t, ex)); } } catch(e){ console.error(e); }
   return _ko2.call(this, t, amount); }; }
-/* Kill: Bloodletting (1 HP), Vanguard (2 Block) */
+/* Kill: Bloodletting (1 HP), Vanguard (5 Block, Nutzer 22.12.) */
 { const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
   try { const a = S.actor; if(!PREVIEW && e && e.dead && !was && !e.minionFlee && a && a.hero && !a.dead && mfxOn()){
     if(metaHas(a, 'M1')) heal(a, 1);
-    if(metaHas(a, 'JVM')) gainBlock(a, 2); } } catch(x){ console.error(x); }
+    if(metaHas(a, 'JVM')) gainBlock(a, 5); } } catch(x){ console.error(x); }
   return r; }; }
 
 /* ---------- Run-Start: Max HP, Gold, Rerolls, Upgrades, Reforge ---------- */

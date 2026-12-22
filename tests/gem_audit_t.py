@@ -7,7 +7,7 @@ import asyncio, sys, os, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chain'))
 from cwlib import *
 from cwj import HELP
-OUT = '/tmp/ga'; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('GAOUT', '/tmp/ga'); os.makedirs(OUT, exist_ok=True)
 SKIP = ('damage',)
 STATIC = r"""() => {
   const strip = o => JSON.stringify(o, (k, v) => typeof v === 'function' || k === 'el' || k === 'node' ? undefined : v);
@@ -75,13 +75,16 @@ PLAY = r"""async ([cards, gems, hid, upfoil]) => {
   return out; }"""
 SHAPE = r"""(keys) => keys.map(k => { let sg = ''; try { const c = newCard(k), s = stats(c), d = CARDS[k]; sg = [d.type, s.dmg ? 'D' : '', (s.hits || 1) > 1 ? 'M' : '', d.aoe ? 'A' : '', s.block ? 'B' : '', s.blockAll ? 'BA' : '', s.heal ? 'H' : '', s.healAll ? 'HA' : '', s.draw ? 'W' : '', s.energy ? 'E' : '', (d.allyTarget || d.heroTarget) ? 'Y' : '', d.buff ? 'U' : '', (s.poison || s.burn || s.ice || s.bleed || s.weak || s.vuln) ? 'X' : '', d.cost === 0 ? 'Z' : ''].join(''); } catch(e){ sg = 'ERR'; } return [k, sg]; })"""
 LISTC = r"""() => { const o = []; for(const k of Object.keys(CARDS)){ const d = CARDS[k]; if(d.curse || k === 'hex') continue; const sp = d.spec || null, ch = d.char || (d.spec && (EXP_SPEC_CHAR[d.spec])) || null; o.push([k, sp, ch, !!d.noPool, d.rarity]); } return o; }"""
-GEMS = r"""() => Object.keys(GEM_TYPES).filter(t => t !== 'damage').map(t => [t, GEM_TYPES[t].minTier || 2, GEM_TYPES[t].spec || null])"""
+GEMS = r"""() => Object.keys(GEM_TYPES).filter(t => t !== 'damage' || WITHVAL).map(t => [t, GEM_TYPES[t].minTier || 2, GEM_TYPES[t].spec || null])"""
+GEMS = GEMS.replace('WITHVAL', 'true' if os.environ.get('ALL') else 'false')   # ALL=1: jede Karte, auch Value-Gem
 async def main_play():
     t0 = time.time(); res = {}
-    PER = int(os.environ.get('PER', '8')); ONLYSP = os.environ.get('SPECS'); GENERIC = os.environ.get('GENERIC', '1') == '1'
+    PER = 9999 if os.environ.get('ALL') else int(os.environ.get('PER', '8')); ONLYSP = os.environ.get('SPECS'); GENERIC = os.environ.get('GENERIC', '1') == '1'
     async with async_playwright() as p:
         b, pg, errs = await boot(p, ('knight', 'mage', 'ranger'), 21); await pg.evaluate(HELP)
         lst = await pg.evaluate(LISTC); gems = await pg.evaluate(GEMS); SPECS = await pg.evaluate('EXP_SPEC_CHAR'); await b.close()
+    KEYS = set(os.environ['KEYS'].split(',')) if os.environ.get('KEYS') else None
+    if KEYS: lst = [x for x in lst if x[0] in KEYS]
     groups = {}
     for k, sp, ch, nopool, rar in lst: groups.setdefault((ch or 'knight', sp), []).append(k)
     DEF = ('knight', 'mage', 'assassin', 'ranger', 'brawler', 'soulbinder', 'eldritch', 'singer')
@@ -111,7 +114,7 @@ async def main_play():
                 b, pg, errs = await boot(p, party, 21, extra=extra); await pg.evaluate(HELP)
                 shp = await pg.evaluate(SHAPE, keys); seen = {}; pick = []
                 for k, sg in shp:
-                    if seen.get(sg, 0) < 2 and len(pick) < PER: seen[sg] = seen.get(sg, 0) + 1; pick.append(k)
+                    if (seen.get(sg, 0) < 2 or PER > 999) and len(pick) < PER: seen[sg] = seen.get(sg, 0) + 1; pick.append(k)
                 mine = [g for g in gems if g[2] == sp and sp] ; gen = [g for g in gems if not g[2]] if GENERIC else []
                 for k in pick:
                     try: r = await asyncio.wait_for(pg.evaluate(PLAY, [[k], gen + mine, ch, [0, 0]]), 400)
@@ -120,6 +123,12 @@ async def main_play():
                         try: await b.close()
                         except Exception: pass
                         b, pg, errs = await boot(p, party, 21, extra=extra); await pg.evaluate(HELP)
+                    if os.environ.get('ALL') and not r[0].get('g'):   # nicht spielbar: frische Seite und ein zweiter Versuch, sonst fallen alle folgenden Karten aus
+                        try: await b.close()
+                        except Exception: pass
+                        b, pg, errs = await boot(p, party, 21, extra=extra); await pg.evaluate(HELP)
+                        try: r = await asyncio.wait_for(pg.evaluate(PLAY, [[k], gen + mine, ch, [0, 0]]), 400)
+                        except Exception as e: r = [{'key': k, 'err': 'TIMEOUT2 ' + str(e)[:40]}]
                     for x in r: x['grp'] = [ch, sp]; res[ch + '/' + str(sp) + '/' + x['key']] = x
                     keys_done += 1
                     json.dump(res, open(OUT + '/play' + os.environ.get('TAG', '') + '.json', 'w'))

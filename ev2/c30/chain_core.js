@@ -129,9 +129,9 @@ function cwOnComplete(e, h, c){
     if(st.cwSteady && !h.dead) gainBlock(h, st.cwSteady, true);
     if(st.cwLiving) for(const y of living()) gainBlock(y, st.cwLiving, true); }
   for(const x of living()) if(x.status.cwBast) gainBlock(x, x.status.cwBast, true);
-  if(e.burst > 0){                                                         // Barbed Knot: Abschlussschaden an den vordersten Gegner (kein Angriff: keine Angriffs-Trigger, keine Edelstein-Treffer)
+  if(e.burst > 0){                                                         // Barbed Knot: Abschlussschaden an den vordersten Gegner (kein Angriff: keine Angriffs-Trigger); e.cr = Edelsteine der Karte)
     const en = alive()[0];
-    if(en){ if(!PREVIEW){ try { cwFxThorn(by || h, en); } catch(x){} } const pa = S.actor; S.actor = by || h; try { dealDamage(en, e.burst); } finally { S.actor = pa; }   // Stats: Schaden zaehlt beim Besitzer des Knotens
+    if(en){ if(!PREVIEW){ try { cwFxThorn(by || h, en); } catch(x){} } const pa = S.actor; S.actor = by || h; const pcr = S._c3cc; S._c3cc = e.cr ? {...e.cr} : null; try { dealDamage(en, e.burst); } finally { S.actor = pa; S._c3cc = pcr; }   // Stats: Schaden zaehlt beim Besitzer des Knotens
     if(en.hp <= 0) killEnemy(en); }
   }
   if(!PREVIEW){ try { cwFxComplete(e, h, c); } catch(x){} }

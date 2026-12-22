@@ -1,5 +1,5 @@
 /* ===== CITADEL (06.12.) Phase 4: Event-Elite "The Conductor" (nur ueber die Steam Tram) =====
-   Entwurf: tools/biome_citadel.md 7.8. Figur + Effekte: c30/eart/elite/citadel_conductor.js (EBA_ART.conductor, CONDUCTOR_FX, TRAM_FLOOR_CSS).
+   Entwurf: tools/biome_citadel.md 7.8. Figur + Effekte: c30/eart/elite/citadel_conductor.js (EBA_ART.conductor, CONDUCTOR_FX).
    Zustand in e.elv (tt = Timetable, bridge = Brueckenrunde) und e.status.timetable / h.status.lowBridge; alles ueber S.round -> koop-deterministisch.
    Zyklus (4 Runden, an die Bruecke gekoppelt): Ticket Punch, Brake Lever, Mind your Heads!, All Aboard! (Brueckenrunde = Heldenrunde 4, 8, ...). */
 (() => {
@@ -125,9 +125,7 @@ function cdApply(u){
   nu.dataset.eaSig = sig; if(cur) cur.replaceWith(nu); else sp.prepend(nu); }
 { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(isCd(u)) cdApply(u); } catch(x){} return r; }; }
 
-/* ---------- Hintergrund: Tram-Dach ---------- */
-BIOME_BG.citram = () => CONDUCTOR_FX.tramBg(); BIOME_FLOOR.citram = 'bf-tram';
-{ const st = document.createElement('style'); st.textContent = TRAM_FLOOR_CSS; document.head.appendChild(st); }
+/* ---------- Hintergrund: Tram-Dach (Bild: bgvar_dc.js) ---------- */
 { const _sb = setBiomeBg;
   setBiomeBg = function(key){ try { if(S.phase === 'fight' && S.evFight && S.evFight.ev === 'tram') key = 'citram'; } catch(x){} return _sb.call(this, key); }; }
 

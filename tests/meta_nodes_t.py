@@ -126,7 +126,7 @@ async def main():
               S.meta = {{}}; return out; }})()""")
             ok = (r['b0'] == r['b0'] and r['bVB1'][0] - r['b0'] == 2 and r['bVB2'][0] - r['b0'] == 2 and r['bVB3'][0] - r['b0'] == 1 and r['mk'][0] - r['e0'] == 2 and r['mkCap'] == 10
                   and r['st'] == [5, 5] and r['keep0'] == 0 and r['keep'] == 5 and r['keep3'] == 3 and r['bw'] == 6 and r['bwSt'] == 11 and r['all'] == 8 and r['hJSV'] - r['h0'] == 2 and r['ov0'] == 0 and r['ov'] == 5 and r['ov2'] == 5)
-            if r['kill'] is not None: ok = ok and r['kill'][0] in (1,) and r['kill'][1] >= 2
+            if r['kill'] is not None: ok = ok and r['kill'][0] in (1,) and r['kill'][1] >= 5
             check(ok, f'C {spec}: Brace/Ambush/Status/Steadfast/Lifebond/Overflow/Kill {json.dumps(r)}')
         # ---------- D: Sieg (Bounty, Plunder, Spoils), Belohnungen, Shop, Camp, Remove, Reforge, Koop (auf 3 Subklassen) ----------
         sub = [specs[0], specs[len(specs)//2], specs[-1]]

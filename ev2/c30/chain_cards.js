@@ -61,7 +61,7 @@ const CWK = {
   cw_aegisofthebound:{im:v => ({blockAll:v[0]}), main:{0:'blockAll'}, ext:{1:'block'}, now:x => { for(const u of living()) if(handHas(u, sbSoulbound)) gainBlock(u, x.r(x.v[1]), true); }},
   cw_crossstitch:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, now:x => { if(x.ctx) cwCardBind(x, {mode:'cross', pairs:1}); }},
   cw_balancedweave:{im:v => ({block:v[0]}), main:{0:'block'}, now:x => { if(x.ctx) cwCardBind(x, {mode:'type', pairs:1}); }},
-  cw_barbedknot:{im:v => ({}), show:{0:'cwBurst'}, mod:(s, X) => X.add('cwBurst', X.v[0] + (window.cwRSum ? window.cwRSum(X.c) : 0)), now:x => { if(x.ctx) cwCardBind(x, {mode:'any', pairs:1, burst:x.s.cwBurst || 0}); }},
+  cw_barbedknot:{im:v => ({}), show:{0:'cwBurst'}, mod:(s, X) => X.add('cwBurst', X.v[0] + (window.cwRSum ? window.cwRSum(X.c) : 0)), now:x => { if(x.ctx) cwCardBind(x, {mode:'any', pairs:1, burst:x.s.cwBurst || 0, cr:x.s.carry || null}); }},
   cw_loomofsouls:{im:v => ({}), now:x => { if(x.ctx) cwCardBind(x, {mode:'any', pairs:2}); cwGainEssence(x.h, x.v[0]); }},
   cw_unseverable:{im:v => ({block:v[0]}), main:{0:'block'}, now:x => { x.rec.cwSurvR = S.round; x.rec.status.cwSurv = 1; if(!PREVIEW) updateUnit(x.rec); }},
 };
