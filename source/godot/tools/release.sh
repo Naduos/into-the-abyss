@@ -84,8 +84,7 @@ cd "$CLONE"
 git add -A
 git commit -q -m "Into the Abyss Version ${LABEL:-$V} (Build $V)${NOTES:+ – $NOTES}
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01VL2RaEs3kEaCKLNXaZArbU"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 git -c push.negotiate=true push -q origin "HEAD:$BRANCH"
 # Erst wenn das Paket über GitHub abrufbar ist (richtige Prüfsumme), die neue latest.json veröffentlichen –
 # sonst sehen Spiele das Update, bevor die Datei da ist, und melden „Update fehlgeschlagen“.
@@ -97,7 +96,6 @@ cp "$OUT/latest.json" "$CLONE/updates/latest.json"
 git add updates/latest.json
 git commit -q -m "Update ${LABEL:-$V} (Build $V) freigeben
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01VL2RaEs3kEaCKLNXaZArbU"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 git -c push.negotiate=true push -q origin "HEAD:$BRANCH"
 echo "Veröffentlicht: Version $V"

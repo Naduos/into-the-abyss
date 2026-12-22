@@ -3990,6 +3990,7 @@ html body #viewer.tpl-inv .vhead h2#vTitle{margin:0 24px;font:700 30px 'Abyss Se
 #viewer.glT .glt-let b{font:700 13px 'Abyss Serif',Georgia,serif;color:#b48ae0;width:14px}
 #viewer.glT .glt-let i{flex:1;height:1px;background:linear-gradient(90deg,#3a2f4c,transparent)}
 #viewer.glT .gloss-item.st,#viewer.glT .gg-item{width:auto;box-sizing:border-box;gap:11px;padding:9px 12px 9px 9px;border-radius:12px;border:2px solid #3a2f4c;background:linear-gradient(#211a2c,#130e1b);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 3px 0 #0a0614}
+#viewer.glT .gloss-item.st{contain:layout paint}   /* ohne das waechst der Speicher von Chrome beim Status-Reiter ins Unendliche */
 #viewer.glT .gloss-item.st > div:last-child{min-width:0;flex:1}
 #viewer.glT .gloss-item.st .gl-icon{width:36px;height:36px;border-radius:50%;border:2px solid #0a0614;background:radial-gradient(circle at 40% 35%,#4a3e5c,#1e1828 75%);box-shadow:0 0 0 1px #5a4c6a}
 #viewer.glT .gloss-item.st[data-g="debuff"] .gl-icon{background:radial-gradient(circle at 40% 35%,#5a2a3a,#22101a 75%);box-shadow:0 0 0 1px #7a3a4a}
@@ -9338,7 +9339,7 @@ if(x.wings){ recipient.status.wings = Math.max(recipient.status.wings || 0, x.wi
 if(x.dbBlock){ applyStatus(recipient, 'dbBlock', x.dbBlock); recipient.m2dbUntil = (S.round || 1) + 1; }
 if(x.rebirth && !s.wrathConv && recipient.hp >= recipient.maxHp) applyStatus(recipient, 'strength', x.rebirth);
 if(x.immortal){ recipient.status.immortal = Math.max(recipient.status.immortal || 0, x.immortal); updateUnit(recipient); }
-if(x.bened){ recipient.status.bened = (recipient.status.bened || 0) + x.bened; updateUnit(recipient); }
+if(x.bened){ if(!recipient.status.bened) recipient.m2bt = 0; recipient.status.bened = (recipient.status.bened || 0) + x.bened; updateUnit(recipient); }
 
 if(x.gemSpirit) m2GenSpirit(h, x.gemSpirit);
 if(x.gemPick && h.spec === 'druid') m2OpenPick(h, 'spirit', 'gem');
@@ -9375,14 +9376,13 @@ updateUnit(h);
 }
 for(const h of living()) if(h.status.plagueGarden && alive().length){ floatText(h, 'Plague Garden', 'poison-f'); S.actor = h; alive().forEach(e => applyStatus(e, 'poison', h.status.plagueGarden)); S.actor = null; }
 for(const t of living()){
-if(t.status.bened){ const by = heroList().find(x => x.spec === 'celestial' && !x.dead) || t; m2Heal(by, t, Math.max(1, Math.round(t.maxHp * t.status.bened / 100))); m2HealCount(by); }
+if(t.status.bened){ const by = heroList().find(x => x.spec === 'celestial' && !x.dead) || t; m2Heal(by, t, Math.max(1, Math.round(t.maxHp * celBHNow(t) / 100))); t.m2bt = (t.m2bt || 0) + 1; m2HealCount(by); updateUnit(t); }
 if(!(t.m2hot || []).length) continue;
 for(const q of t.m2hot){
 const by = S.heroes[q.by] && !S.heroes[q.by].dead ? S.heroes[q.by] : null;
 let v = q.n || Math.round(t.maxHp * q.pct / 100);
 t.m2tick = (t.m2tick || 0) + 1;
 if(t.m2constel && (t.m2tick - (t.m2cbase || 0)) % t.m2constel === 0) v += (t.status.constel || 12);
-if(t.status.bened && t.m2tick % 2 === 0) v += Math.round(t.maxHp * t.status.bened / 100);
 if(t.status.hymn){ if(t.hp >= t.maxHp) applyStatus(t, 'empower', t.status.hymn); else v += t.status.hymn; delete t.status.hymn; }
 floatText(t, 'Heal over time', 'heal-f');
 m2Heal(by, t, v); if(q.pow) applyStatus(t, 'empower', q.pow);
@@ -9925,7 +9925,7 @@ if(s0 !== s1 && !h.dead && h.hp > 0) krStageFx(h, s0, s1);
 
 function krPre(h, c, s, d, target, recipient){
 glDmgPre(h, s, d);
-const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), dmgc:!!((s.dmg > 0 || x.wcAoe) && (d.type === 'attack' || ['barbarian', 'templar', 'gladiator'].includes(h.spec))), missing:h.maxHp - h.hp};
+const x = s.kx || {}, K = {dmg:0, pct:0, ls:x.ls || 0, crit:false, dealt:0, killed:false, consumed:0, atk:!!(s.dmg && d.type === 'attack'), dmgc:!!((s.dmg > 0 || x.wcAoe) && (d.type === 'attack' || ['barbarian', 'templar', 'gladiator'].includes(h.spec))), missing:h.maxHp - h.hp, lo25:krLo(h, 25)};
 if(x.pull && target && !target.hero && S.enemies.includes(target) && !target.dead && alive()[0] !== target){
 const first = alive()[0];
 S.enemies.splice(S.enemies.indexOf(target), 1); S.enemies.splice(S.enemies.indexOf(first), 0, target);
@@ -9997,7 +9997,7 @@ if(x.lo50Draw && krLo(h, 50)) drawCards(h, x.lo50Draw);
 const gainE = n => { if(n > 0){ h.manaTurn = (h.manaTurn || 0) + n; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW) floatText(h, `+${n} Energy`, 'blk'); } };
 if(x.lo50Energy && krLo(h, 50)) gainE(x.lo50Energy);
 if(x.lsLowE != null) gainE(krLo(h, 30) ? x.lsLowE : x.lsE);
-let cl = (x.cleanse || 0) + (x.lo25Cleanse && krLo(h, 25 + 0.0001 + (s.heal ? 100 : 0) * 0) ? x.lo25Cleanse : 0);
+let cl = (x.cleanse || 0) + (x.lo25Cleanse && K.lo25 ? x.lo25Cleanse : 0);
 if(cl) krCleanse(h, cl);
 if(x.reclaim){ const n = h.status.bleed || 0; delete h.status.bleed; if(n){ if(krLo(h, 25) && x.reclaimE) gainE(Math.floor(n / x.reclaimE)); heal(h, n * x.reclaim); } else if(!PREVIEW) floatText(h, 'No Bleed', 'status-f'); }
 if(x.resCut && !h.kxResMax){ h.kxResMax = h.maxHp; h.maxHp = Math.max(1, Math.round(h.maxHp * (1 - x.resCut / 100))); h.hp = Math.min(h.hp, h.maxHp); h.status.reservoir = x.resConv || 100; if(!PREVIEW){ floatText(h, `Max HP −${x.resCut}%`, 'status-f'); updateUnit(h); } }
@@ -10257,7 +10257,7 @@ if(x.drTarget) L.push(`The chosen hero takes ${v('drTarget')}% less damage this 
 if(x.drAll) L.push(`ALL heroes take ${v('drAll')}% less damage this turn.`);
 if(x.blk5Bonus) L.push(cnd(!!H && H.block >= 5, `If you have at least 5 Block: +${v('blk5Bonus')} damage.`));
 if(x.removeBuff) L.push(x.removeBuff >= 99 ? 'Remove ALL buffs from the target.' : `Remove ${v('removeBuff')} buff${x.removeBuff > 1 ? 's' : ''} from the target.`);
-if(x.critIfRemoved) L.push(cnd(false, 'If a buff is removed: <b>Crit</b>.'));
+if(x.critIfRemoved) L.push(cnd(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => plEnemyBuffs(e).length > 0)), 'If a buff is removed: <b>Crit</b>.'));
 if(x.cleanseTgt) L.push(x.cleanseTgt > 1 ? `Remove ${v('cleanseTgt')} stacks of random debuffs.` : `Remove one stack of a random debuff.`);
 if(x.thorn10Pct) L.push(cnd(!!H && (H.status.thorns || 0) >= 10, `If you have at least 10 Thorns: +${v('thorn10Pct')}% damage.`));
 if(x.thornsDmgPct) L.push(`Plus ${v('thornsDmgPct')}% of your Thorns as damage${s.aoe ? ' to each enemy' : ''}.`);
@@ -10399,7 +10399,7 @@ if(h.status.counterhit && h.block > 0 && e && !e.dead && e.hp > 0){
 const v = Math.round(h.block * h.status.counterhit / 100);
 if(!PREVIEW) try { glCounterhitFx(h, e); } catch(er){}
 const a0 = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'counterhit'), () => dealDamage(e, v)); S.actor = a0;
-if(e.hp <= 0) killEnemy(e);
+if(e.hp <= 0){ killEnemy(e); glOnKill(h); }
 }
 }
 function glTurnStart(h){
@@ -10430,7 +10430,7 @@ if(x.lo50Block) L.push(cnd(!!H && krLo(H, 50), `Below 50% HP: gain ${v('lo50Bloc
 if(x.arenaGuard) L.push(`If an enemy attacks you before your next turn: gain ${v('arenaGuard')} more Block.`);
 if(x.arenaDom) L.push(`The first time an enemy attacks you each turn: gain ${v('arenaDom')} Energy.`);
 if(x.blkReq) L.push(cnd(blk >= x.blkReq, `If you have at least <b${x.blkReq < b('blkReq') ? ' class="up"' : ''}>${x.blkReq}</b> Block: gain ${v('blkE')} Energy${x.blkDraw ? ' and draw 1 card' : ''}.`));
-if(x.blk20Draw) L.push(cnd(false, `If you then have at least 20 Block: draw ${x.blk20Draw} cards.`));
+if(x.blk20Draw) L.push(cnd(!!H && blk + (s.block || 0) >= 20, `If you then have at least 20 Block: draw ${x.blk20Draw} cards.`));
 if(x.nextKillGold) L.push(cnd(false, `If ${x.nextUses > 1 ? 'one of them' : 'it'} kills an enemy: gain ${v('nextKillGold')} Gold.`));
 if(x.nextKillDraw) L.push(cnd(false, `If ${x.nextUses > 1 ? 'one of them' : 'it'} kills an enemy: draw ${v('nextKillDraw')} card${x.nextKillDraw > 1 ? 's' : ''}.`));
 if(x.nextHitDraw) L.push('If the first one hits: draw 1 card.');
@@ -17169,7 +17169,7 @@ el.classList.add('show');
 const me = (S.party || []).find(mine);
 const done = me && (S.biomeOk || {})[S.roles[me]], slots = playerSlots(), n = slots.filter(sl => (S.biomeOk || {})[sl]).length;
 const go = $('#biomeGo');
-if(go){ go.disabled = !!done; if(slots.length > 1) go.textContent = done ? `Waiting… (${n}/${slots.length})` : n ? `Continue (${n}/${slots.length})` : 'Continue'; }
+if(go){ go.disabled = !!done; if(slots.length < 2) go.textContent = 'Continue'; else go.textContent = done ? `Waiting… (${n}/${slots.length})` : n ? `Continue (${n}/${slots.length})` : 'Continue'; }
 go.onclick = () => { if(me && !done) dispatch({t:'biomego', h:me}); };
 }
 function hideBiomeIntro(){ const el = $('#biomeIntro'); if(el) el.classList.remove('show'); }
@@ -17640,7 +17640,7 @@ return `<div class="corfx"><svg viewBox="0 0 120 58" preserveAspectRatio="none">
 
 
 const SEEN_KEY = 'dc-seen';
-const storedSeen = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch(e){ return []; } };
+const storedSeen = () => { try { const o = JSON.parse(localStorage.getItem(SEEN_KEY)); return Array.isArray(o) ? o : []; } catch(e){ return []; } };
 const SEEN = new Set(storedSeen());
 try { if(!localStorage.getItem('dc-seen-fix1')){ const L = storedSeen().filter(k => !(CARDS[k] && CARDS[k].crafted)); localStorage.setItem(SEEN_KEY, JSON.stringify(L)); SEEN.clear(); L.forEach(k => SEEN.add(k)); localStorage.setItem('dc-seen-fix1', '1'); } } catch(e){}
 let seenTimer = null;
@@ -19047,7 +19047,7 @@ let paybackSpent = 0;
 if(s.consumePayback && h.status.payback){ paybackSpent = h.status.payback; delete h.status.payback; updateUnit(h); }
 if(s.style){ const OL = [...(DRUNK_OPTS[s.style] || []), ...DRUNK_OPTS.def, ...DRUNK_OPTS.off]; floatText(h, String(opt).split('|').map(id => (OL.find(o => o.id === id) || {name:id}).name).join(' + ') + '!', 'status-f'); }
 const invisAtk = s.dmg && h.status.invis;
-if(invisAtk && !(s.ax && s.ax.keepInvis)){ delete h.status.invis; updateUnit(h); floatText(h, 'Ambush!', 'dmg'); }
+if(invisAtk && !(s.ax && s.ax.keepInvis) && !pdShadeKeep(h)){ delete h.status.invis; updateUnit(h); floatText(h, 'Ambush!', 'dmg'); }
 let killed = false; const dreamTouched = new Set(), eyesTouched = new Set();
 const nmBefore = S.nmCount || 0, t7 = !!(target && !target.hero && (target.status.dream || 0) >= 7);
 let gemOn = false, gemDone = false; const gemSet = on => { if(!s.gh || gemOn === on) return; gemOn = on; gemFirstApply(s, on ? 1 : -1); };
@@ -19752,6 +19752,8 @@ await dmPendingStrikes();
 if(living().some(h => h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED)) await sleep(650);
 for(const h of living()) if(h.spec === 'knockout') await checkPunch(h);
 if(!alive().length){ S.phase = 'won'; await sleep(500); return victory(); }
+checkHeroDeaths(); for(const h of heroList()) if(h.dead) h.turnDone = true;
+if(allHeroesDead()){ await sleep(400); return defeat(); }
 if(heroList().every(x => x.turnDone)){ await sleep(600); return checkTeamDone(); }
 pickLocalHero();
 refreshUI();
@@ -22031,7 +22033,7 @@ const sn = GXS();
 if(o.id === 'stranger'){ const pay = Math.min(50, Math.max(0, h.gold)); h.gold -= pay; if(pay) floatText(h, `-${pay} Gold`, 'dmg'); updateCounters(); ev.saved = true; }
 if(o.id === 'rope'){ h.gold -= 30; floatText(h, '-30 Gold', 'dmg'); updateCounters(); }
 if(o.id === 'pull') evHurt(h, Math.round(h.maxHp * .15));
-if(o.id === 'sacrifice'){ const c = pick(h.deck.filter(x => !cardD(x).noRemove)); if(c) evRemoveCard(h, c.id); }
+if(o.id === 'sacrifice'){ const c = pick(h.deck.filter(x => !cardD(x).noRemove && !cardD(x).punchCard)); if(c) evRemoveCard(h, c.id); }
 updateUnit(h);
 GXE(sn, {title:{stranger:'A nomad throws a rope', rope:'A rope is thrown', pull:'Pulled with bare hands', sacrifice:'Lost to the sand'}[o.id] || 'The Quicksand', theme:'sand'});
 };
@@ -22483,7 +22485,7 @@ if(canUpgrade(c)){ el.classList.add('pickable'); el.onclick = () => showUpgradeP
 else w.insertAdjacentHTML('beforeend', `<div class="evbtns"><span class="keys">${c.upgraded ? 'Already upgraded' : 'Cannot be upgraded'}</span></div>`);
 }
 if(ev.type === 'anomaly' && mine(h.id)){
-const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost && !cardD(c).noRemove;
+const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost && !cardD(c).noRemove && !cardD(c).punchCard;
 w.insertAdjacentHTML('beforeend', `<div class="evbtns"><button class="evb" ${ok ? '' : 'disabled'}>Transform (${cost} Gold)</button></div>`);
 w.querySelector('.evb').onclick = () => { if(ok) dispatch({t:'ev', op:'transform', h:h.id, card:c.id}); };
 }
@@ -22657,7 +22659,7 @@ return startFight('smith');
 return;
 }
 if(a.op === 'transform' && ev.type === 'anomaly'){
-const cost = anomTries(ev, h.id) * 10; if(h.gold < cost || cardD(c).noRemove) return;
+const cost = anomTries(ev, h.id) * 10; if(h.gold < cost || cardD(c).noRemove || cardD(c).punchCard) return;
 h.gold -= cost; ev.triesBy = ev.triesBy || {}; ev.triesBy[h.id] = anomTries(ev, h.id) + 1;
 const old = cardName(c), oldCard = JSON.parse(JSON.stringify(c));
 let r = rollRarity(); let pool = cardPool(h.id, h.spec).filter(k => CARDS[k].rarity === r && k !== c.key);
@@ -27844,7 +27846,7 @@ sgplatinum: {name:'Platinum Record', rarity:'epic', cost:3, type:'buff', buff:{k
 sgriot: {name:'Riot Starter', rarity:'epic', cost:3, type:'buff', buff:{key:'sgRiot', n:2}, buffText:'Tumult hits deal +2 damage, and Tumult only uses up half of your stacks.', up:{buffN:1}, upText:'+3 damage'},
 sgfeature: {name:'Feature', rarity:'epic', cost:2, type:'skill', allyTarget:true, exhaust:true, ax:{sgFeature:1}, up:{exhaust:false}, upText:'No Vanish', txt:() => ["Double the hero's Strength and Might."]},
 sgcareerender:{name:'Career Ender', rarity:'epic', cost:3, type:'attack', dmg:14, ax:{sgCrit3:1, sgKillCheer:5}, up:{dmg:4}, upText:'18 damage',
-txt:() => [SGC(false, 'Crit if the target has 3 or more different debuffs.'), SGC(false, 'On kill: gain 5 Cheer.')]},
+txt:() => [SGC(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => sgEnemyDebuffKeys(e).length >= 3)), 'Crit if the target has 3 or more different debuffs.'), SGC(false, 'On kill: gain 5 Cheer.')]},
 sgcancel: {name:'Cancel Culture', rarity:'epic', cost:3, type:'skill', ax:{needT:1, sgCancel:1}, up:{cost:-1}, upText:'Costs 2', txt:() => ['Copy all debuffs of the enemy to ALL other enemies.']},
 sgdencore: {name:'Encore!', rarity:'legendary', basic:true, token:true, noPool:true, cost:2, type:'skill', ax:{sgEncoreLast:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Trigger the last Ovation, Shutdown or Tumult of this fight again.']},
 sgcurtain: {name:'Curtain Call', rarity:'legendary', cost:2, type:'buff', buff:{key:'sgCurtain', n:1}, buffText:'After each Ovation, Shutdown or Tumult, add an Encore! with Vanish to your hand next turn.', up:{}, upText:'The Encore is upgraded and has no Vanish'},
@@ -28037,7 +28039,6 @@ h.hand.unshift({...newCard('sgchangemel'), tmp:true, sgTok:true});
 }
 function sgHealOut(h, t, n, multi){
 if(!t || t.dead || n <= 0) return 0;
-n += (multi ? 1 : 2) * sgMelLv(h, 'lament');
 const miss = t.maxHp - t.hp, over = Math.max(0, n - miss);
 const got = m2Heal(h, t, n);
 if(over > 0 && h.status.sgSustain){ const b = Math.min(over, bcpm(h, 'sgSustain', h.status.sgSustain)); if(b > 0) gainBlock(t, b, true); }
@@ -28273,7 +28274,7 @@ if(!(S.sgSpot || []).length){ const o = formationLiving().filter(u => u !== h &&
 const _sgStats = stats;
 stats = function(c){
 const s = _sgStats(c), d = cardD(c);
-if(c.sgZero && c.sgZero === (S.round || 0)) s.cost = 0;
+if(c.sgZero && c.sgZero === S.fight + ':' + S.round) s.cost = 0;
 if(c.sgTax && !c.tmp) s.cost += c.sgTax;
 if(d && d.char === 'singer' && d.spec === 'melody' && !c.tmp && inCombat()){ const h = heroOfCard(c); if(h) sgMelCostAdj(h, d, s); }
 if(c.sgFreeEnc) s.cost = 0;
@@ -28293,7 +28294,6 @@ const K = _sgPre(h, c, s, d, target, recipient);
 if(!sgOn(h) && !(s.ax && (s.ax.sgCheerAny || s.ax.sgGiftHype))) return K;
 K.sgSnap = h.spec === 'dissrapper' && d.type !== 'buff' ? sgSnap() : null;
 K.sgTarget = target; K.sgOpt = S.playOpt; K.sgT2 = S.sgT2 ? (S.enemies.find(e => e.id === S.sgT2) || S.heroes[S.sgT2] || null) : null;
-if(h.spec === 'melody' && sgMelLv(h, 'drive') && s.buff){ s.buff = {...s.buff, n:s.buff.n + sgMelLv(h, 'drive')}; }
 if(h.spec === 'popidol' && s.ax && s.ax.sgEarworm && d.dmg){ const id = c.sgOrig || c.id; const n = (sgS(h).ear[id] || 0); s.dmg += n * s.ax.sgEarworm; }
 if(h.spec === 'popidol' && s.ax && s.ax.sgLaser && s.dmg){ s.hits = Math.max(1, Math.floor(sgS(h).cheer / 5)); }
 if(s.ax && s.ax.sgCrit3 && s.dmg) K.sgCrit3 = true;
@@ -28360,12 +28360,12 @@ if(x.sgCleanse) sgCleanse(rec, x.sgCleanse);
 if(x.sgCleanseSelf) sgCleanse(h, 1);
 if(x.sgMelCleanse && sgMelLv(h, 'melancholy')) sgCleanse(rec, sgMelLv(h, 'melancholy'));
 if(x.sgWeakAll){ alive().forEach(e => applyStatus(e, 'weak', x.sgWeakAll)); sgFx(() => alive().forEach(e => sgSoundWaveFx(h, e, '#a08ac8'))); }
-if(x.sgPower) applyStatus(rec, 'power', x.sgPower + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0));
+if(x.sgPower) applyStatus(rec, 'power', x.sgPower);
 if(x.sgPowerOther){ const r2 = rec !== h ? rec : (living().filter(u => u !== h).sort((a, b) => b.hp - a.hp)[0] || h); applyStatus(r2, 'power', x.sgPowerOther); }
 if(x.sgPowerAll) living().forEach(u => applyStatus(u, 'power', x.sgPowerAll));
-if(x.sgMightAll) living().forEach(u => applyStatus(u, 'strength', x.sgMightAll + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0)));
+if(x.sgMightAll) living().forEach(u => applyStatus(u, 'strength', x.sgMightAll));
 if(x.sgMarkAll) alive().forEach(e => applyStatus(e, 'mark', x.sgMarkAll));
-if(x.sgDrawNext) applyStatus(rec, 'sgDrawNext', x.sgDrawNext + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0));
+if(x.sgDrawNext) applyStatus(rec, 'sgDrawNext', x.sgDrawNext);
 if(x.sgFirstDraw && !(h.sgCardsTurn > 0)) drawCards(h, 1);
 if(x.sgStun && eT){ mindStunEnemy(eT); sgFx(() => sgStunFx(h, eT)); }
 if(x.sgVuln && eT){ applyStatus(eT, 'vulnerable', x.sgVuln); if(x.sgMelWeak && sgMelLv(h, 'melancholy')) applyStatus(eT, 'weak', sgMelLv(h, 'melancholy')); sgFx(() => sgSoundWaveFx(h, eT, '#ff7a3a')); }
@@ -28379,7 +28379,7 @@ if(x.sgDuett && rec){ h.sgDuett = rec.id; if(!PREVIEW) living().forEach(updateUn
 if(x.sgRising && rec){ h.sgRising = rec.id; if(!PREVIEW) living().forEach(updateUnit); }
 if(x.sgDrawSelf) drawCards(h, x.sgDrawSelf);
 if(x.sgEnergy && rec && rec.spec !== 'melody'){ rec.energy = Math.min(MAX_SAVED_ENERGY, rec.energy + x.sgEnergy); sgFloat(rec, `+${x.sgEnergy} Energy`, 'blk'); }
-if(x.sgCresc && rec) applyStatus(rec, 'power', Math.min(x.sgCresc, (h.sgCardsTurn || 0)) + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0));
+if(x.sgCresc && rec) applyStatus(rec, 'power', Math.min(x.sgCresc, (h.sgCardsTurn || 0)));
 if(x.sgRequiem){ S.sgRequiem = {round:S.round, n:x.sgRequiem}; if(!PREVIEW) living().forEach(updateUnit); }
 if(x.sgRefrain){ const L = (h.sgPlayedTurn || []).filter(p => p.c !== c && cardD(p.c).type !== 'buff' && h.discard.includes(p.c)); const p = L[L.length - 1];
 if(p){ h.discard = h.discard.filter(y => y !== p.c); h.hand.push(p.c); if(!x.sgRefrainFree) p.c.sgTax = (p.c.sgTax || 0) + 1; sgFloat(h, `${cardD(p.c).name} returns`, 'status-f'); } }
@@ -28434,7 +28434,7 @@ if(x.sgCollab) sgSpotEach(s).forEach(u => { if(u && !u.dead){ if(u.spec !== 'mel
 if(x.sgSRO){ const n = alive().filter(e => e.intent && e.intent.dmg > 0).length; if(n) sgIdolCheer(h, n); }
 if(x.sgMeet){ if(sgS(h).cheer >= 5){ sgIdolCheer(h, -5); living().forEach(u => m2Heal(h, u, x.sgMeet)); sgFx(() => sgCrowdFx(h)); } }
 if(x.sgGrand && eT){ const g = sgS(h), n = g.cheer; g.cheer = 0; if(!PREVIEW) updateUnit(h); sgSnd('sgfinale'); sgFx(() => sgFinaleFx(h, eT)); await sleep(PREVIEW ? 0 : 420); if(n) sgStrike(h, eT, n * x.sgGrand, {buffs:true}); else sgFloat(h, 'No Cheer', 'status-f'); }
-if(x.sgEncAll){ const L = h.discard.filter(y => { const sy = stats(y); return sy.ax && sy.ax.sgEncore; }); h.discard = h.discard.filter(y => !L.includes(y)); L.forEach(y => { y.sgZero = S.round; h.hand.push(y); }); if(L.length) sgFloat(h, `${L.length} Encore card${L.length > 1 ? 's' : ''} return`, 'status-f'); }
+if(x.sgEncAll){ const L = h.discard.filter(y => { const sy = stats(y); return sy.ax && sy.ax.sgEncore; }); h.discard = h.discard.filter(y => !L.includes(y)); L.forEach(y => { y.sgZero = S.fight + ':' + S.round; h.hand.push(y); }); if(L.length) sgFloat(h, `${L.length} Encore card${L.length > 1 ? 's' : ''} return`, 'status-f'); }
 if(x.sgBlind){ S.sgBlind = {round:S.round, n:x.sgBlind}; if(!PREVIEW) living().forEach(updateUnit); sgFx(() => alive().forEach(e => sgSoundWaveFx(h, e, '#ffffff'))); }
 if(x.sgOMT) K.sgOMT = true;
 if(s.ax && s.ax.sgEarworm){ const id = c.sgOrig || c.id; sgS(h).ear[id] = (sgS(h).ear[id] || 0) + 1; }
@@ -30499,7 +30499,6 @@ try { const st = stats({...c, gems:[]}); return !!(gemFlexHas(st, 'dmg') && !st.
 }
 function c3CarryOk(c, g){
 if(!g || !C3_CARRY_GEMS.includes(g.type) || !c3IsCarrier(c)) return false;
-const T = GEM_TYPES[g.type]; if(T.spec && !(c.gems || []).length && false) return false;
 return true;
 }
 function c3CrAdd(a, b){ if(!b) return a; const r = {...(a || {})}; for(const k in b) if(b[k]) r[k] = (r[k] || 0) + b[k]; return Object.keys(r).length ? r : null; }
@@ -31089,7 +31088,7 @@ c3txt:() => ["Then double the target's Bleed."]},
 C3H.tearopen = {post:async (h, c, s, d, K) => { for(const t of K.c3hits) if(!t.dead && t.status.bleed){ t.status.bleed *= 2; if(!PREVIEW){ floatText(t, `Bleed ×2 → ${t.status.bleed}`, 'bleed-f'); updateUnit(t); } } }};
 c3Add({
 c3_mendbulwark:{name:'Mending Bulwark', rarity:'common', cost:1, type:'skill', heal:4, allyTarget:true, ax:{c3:'mendbulwark', c3n:3}, up:{heal:2, ax:{c3n:1}}, upText:'Heal 6, +4',
-c3txt:(s, x, b) => [C3K(null, `If the target has Block: heal ${C3V(x, b, 'c3n')} more.`)]},
+c3txt:(s, x, b) => [C3K(!!(CND_CTX && CND_CTX.live && living().some(u => u.block > 0)), `If the target has Block: heal ${C3V(x, b, 'c3n')} more.`)]},
 c3_sanctshield:{name:'Sanctified Shield', rarity:'uncommon', cost:2, type:'block', block:9, allyTarget:true, ax:{c3:'sanctshield', c3q:8}, up:{block:3, ax:{c3q:2}}, upText:'12 Block, max 10',
 c3txt:(s, x, b) => [`At the start of your next turn: heal it 1 HP for every 2 Block it still has (max ${C3V(x, b, 'c3q')}).`]},
 c3_shieldmercy:{name:'Shield of Mercy', rarity:'rare', cost:2, type:'skill', ax:{c3:'shieldmercy', c3q:12}, up:{ax:{c3q:4}}, upText:'Up to 16',
@@ -31240,7 +31239,7 @@ if(!PREVIEW) floatText(h, `${SERVANTS[sv.key].name} devours ${rest.length}! +${a
 
 CARDS.sleepparalysis.rarity = 'epic';
 
-{ const _fs = krFightStart; krFightStart = function(h){ try { if(h){ delete h.c3sanct; delete h.c3day; } if(S){ delete S.c3heat; delete S.c3tight; delete S.sgRequiem; delete S.sgBlind; } } catch(e){} return _fs.apply(this, arguments); }; }
+{ const _fs = krFightStart; krFightStart = function(h){ try { if(h){ for(const k of ['c3sanct', 'c3day', 'c3guard', 'c3feintR', 'c3feintCrit', 'mcCt', 'mfxOv', 'mfxLb', 'c3ovl', 'rfFold', 'kxEndure', 'kxMoc', '_mcInv']) delete h[k]; } if(S){ delete S.c3heat; delete S.c3tight; delete S.sgRequiem; delete S.sgBlind; delete S.c3sealed; delete S.c3grove; } } catch(e){} return _fs.apply(this, arguments); }; }
 
 
 {
@@ -31641,7 +31640,7 @@ koAMIcon: KRI('<text x="20" y="27" text-anchor="middle" font-size="16" font-weig
 koLastIcon: KRI('<path d="M20 4Q30 14 26 22Q32 22 30 14Q38 24 32 32Q26 38 18 36Q8 34 8 24Q8 16 14 12Q14 20 18 20Q14 12 20 4Z" fill="#8a1a1a" stroke="#ff7a3a" stroke-width="2"/>'),
 });
 Object.assign(STATUS, {
-koSplash:{icon:'koSplashIcon', flag:true, tip:() => 'Your Mate Too!: your Counter Punch is a Splash Attack (neighbors take 50%).'},
+koSplash:{icon:'koSplashIcon', flag:true, tip:(n, u) => `Your Mate Too!: your Counter Punch is a Splash Attack (neighbors take ${u && c3Cps(u, 'koSplash') > 1 ? 100 : 50}%).`},
 koDown:{icon:'koDownIcon', flag:true, tip:() => 'Down With All of You: your next Counter Punch hits ALL enemies.'},
 koAoe:{icon:'koDownIcon', flag:true, tip:() => 'Your Counter Punch hits ALL enemies for the rest of the fight.'},
 koTricked:{icon:'koTrickIcon', tip:n => `Tricked You: double Fury for every hit you take${n >= 2 ? ', and +1 Might' : ''}.`},
@@ -31689,7 +31688,6 @@ return L.slice().sort((a, b) => b.hp - a.hp)[0];
 
 const KO_BONUS_AT = 15, KO_BONUS_AT2 = 20;
 const koBonusFrac = f => (f || 0) >= KO_BONUS_AT2 ? 1.2 : (f || 0) >= KO_BONUS_AT ? .6 : 0;
-const koBonusAmt = (a, fr) => Math.max(1, Math.round(a * fr));
 knockoutPunch = async function(h){
 const c = punchCardOf(h); if(!c || h.dead) return;
 const s = stats(c); const main = koTarget(h); if(!main) return;
@@ -31701,7 +31699,7 @@ let list = aoe ? A.slice() : [main]; const half = new Set();
 if(splash) [A[i - 1], A[i + 1]].filter(Boolean).forEach(e => { list.push(e); half.add(e); });
 koSplSet(h, main, half);
 if(!aoe && (s.punchExtra || h.status.reach)){ const more = A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (h.status.reach || 0)); list.push(...more); }
-const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury), log = [];
+const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury);
 const over = h.koOver ? Math.max(0, (h.koOverFury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h), feint = h.koFeint;
 delete h.status.reach; delete h.status.combo;
 retrigger(h.el, 'lunge'); await sleep(250);
@@ -31710,7 +31708,6 @@ let total = 0, toHp = 0, leeched = 0, pw = h.status.power || 0;
 let pause = 240, owe = false;
 const hitOnce = async (t, amount, m) => {
 if(owe && !half.has(t)){ owe = false; await sleep(pause); }
-log.push({t, amount, m});
 const hp0 = Math.max(0, t.hp); let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
 total += dealt; toHp += Math.max(0, Math.min(dealt, hp0));
 if(s.punchLeech && amount > 0 && !t.status.intangible && leeched < s.punchLeechCap){ const x = Math.min(s.punchLeech, s.punchLeechCap - leeched); leeched += x; heal(h, x); }
@@ -31751,12 +31748,6 @@ await hitOnce(t, f.amount, f.m);
 }
 }
 if(owe){ owe = false; await sleep(pause); }
-if(false && bonusF && !h.dead && alive().length){
-const src = log.slice(), pct = Math.round(bonusF * 100), bh = histBegin(h, `Counter Punch (bonus ${pct}%)`, true);
-try { retrigger(h.el, 'lunge'); await sleep(120); pause = 130; h._atkN = 0; h._gxHitsTotal = src.length;
-for(const f of src){ if(h.dead || !alive().length) break; let t = f.t; if(t.dead || t.hp <= 0) t = c3NextTgt(t); if(!t) break; await hitOnce(t, koBonusAmt(f.amount, bonusF), f.m); } }
-finally { histEnd(bh); } }
-if(owe){ owe = false; await sleep(pause); }
 h._gxCard = gxP; h._gxAtkType = gxT;
 if(toHp > 0 && !h.dead) heal(h, Math.floor(toHp * PUNCH_HEAL));
 if(nHits && !h.dead){ if(!h.koHpG || h.koHpG.f !== S.fight) h.koHpG = {f:S.fight, n:0};
@@ -31783,8 +31774,7 @@ Object.assign(P, {list, hits, reps, times});
 const over = h.koOver ? Math.max(0, (st.fury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h);
 const V = new Map(S.enemies.map(e => [e, {hp:Math.max(0, e.hp), block:e.block || 0, aegis:e.status.aegis || 0}])), owed = new Set();
 let maxHp = h.maxHp, pw = st.power || 0;
-const log = []; let bon = false;
-const hit = (t, a, m) => { const v = V.get(t); if(!v || v.hp <= 0) return; if(m) P.strikes++; if(!bon) log.push({t, a, m});
+const hit = (t, a, m) => { const v = V.get(t); if(!v || v.hp <= 0) return; if(m) P.strikes++;
 if(st.overgrown) a = Math.round(a * (1 + AFX().overgrown / 100));
 if(t.status.bulwark) a = Math.round(a * (1 - t.status.bulwark / 100));
 if(t.status.vulnerable) a = Math.round(a * VULN_MULT);
@@ -31809,7 +31799,7 @@ if(!owed.has(t)){ owed.add(t); a += t.status.owed || 0; }
 if(t.status.mark) a = Math.round(a * (1 + Math.min(MARK_CAP, t.status.mark) / 100));
 a = Math.round(a * mult);
 if(koBonusFrac(st.fury)) a = Math.round(a * (1 + koBonusFrac(st.fury)));
-if(half.has(t)) a = Math.max(1, Math.round(a * .5));
+if(half.has(t)) a = Math.max(1, Math.round(a * Math.min(1, .5 * c3Cps(h, 'koSplash'))));
 if(st.weak) a = Math.round(a * WEAK_MULT);
 const mm = flx || t === list[0]; first.push({t, a, m:mm}); hit(t, a, mm);
 }
@@ -31817,7 +31807,6 @@ for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).h
 }
 P.bonus = koBonusFrac(st.fury);
 P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp + r.blk]));
-if(false && P.bonus){ bon = true; for(const f of log.slice()){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, koBonusAmt(f.a, P.bonus), f.m); } }
 P.heal = Math.floor(P.toHp * PUNCH_HEAL) + P.leech;
 return P;
 }
@@ -31856,7 +31845,8 @@ if(lo.reps > 1) Hh.push(row('Thousand Cuts <i>(whole punch)</i>', `${lo.reps}×`
 if(lo.bonus) Hh.push(row('Fury bonus (per hit)', `+${Math.round(lo.bonus * 100)}%`, 'hot'));
 if(h.koFeint) Hh.push(row('Feint', 'ignores Block'));
 for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) E.push(row(`${STATUS_LABEL[k]} <i>(per hit)</i>`, `${n}`));
-Hl.push(row('10% of the damage that gets through Block', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
+const hp = typeof mcHas === 'function' && mcHas(h, 'VC') ? .15 : PUNCH_HEAL;
+Hl.push(row(`${Math.round(hp * 100)}% of the damage that gets through Block`, `${rng(Math.floor(lo.toHp * hp), Math.floor(hi.toHp * hp))}`));
 if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
 if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
 const koGot = h.koHpG && h.koHpG.f === S.fight ? h.koHpG.n : 0, koNext = Math.max(0, Math.min(lo.strikes || 0, KO_HP_CAP - koGot));
@@ -32994,7 +32984,7 @@ c3Add({
 c3_gauntlet:{name:'Throw the Gauntlet', rarity:'common', cost:1, type:'skill', ax:{c3:'gduel', c3n:2, c3blk:5, needT:1}, up:{ax:{c3n:1, c3blk:3}}, upText:'Duel 3, 8 Block', c3kw:C3_DUELKW,
 c3txt:(s, x, b) => [`<b>Duel</b> ${C3V(x, b, 'c3n')} an enemy. Gain ${C3V(x, b, 'c3blk')} Block.`]},
 c3_lunge:{name:'Lunge', rarity:'common', cost:1, type:'attack', dmg:7, ax:{c3:'glunge'}, up:{dmg:3}, upText:'10 damage', c3kw:C3_DUELKW,
-c3txt:() => [C3K(null, 'If the target is your <b>Duel</b> opponent: draw 1 card.')]},
+c3txt:() => [C3K(!!(CND_CTX && CND_CTX.live && c3DuelOf(CND_CTX.h) && cndTargets().includes(c3DuelOf(CND_CTX.h))), 'If the target is your <b>Duel</b> opponent: draw 1 card.')]},
 c3_feint:{name:'Feint', rarity:'uncommon', cost:1, type:'block', selfOnly:true, block:8, ax:{c3:'gfeint'}, up:{block:4}, upText:'12 Block', c3kw:C3_DUELKW,
 c3txt:() => [C3K(null, 'If your <b>Duel</b> opponent attacks you before your next turn: your next Attack against it gains Crit.')]},
 c3_press:{name:'Press the Advantage', rarity:'uncommon', cost:2, type:'attack', dmg:6, hits:2, ax:{c3press:1}, up:{dmg:2}, upText:'8 damage twice', c3kw:C3_DUELKW,
@@ -33020,7 +33010,9 @@ C3H.gfeint = {post:async (h) => { h.c3feintR = S.round; }};
 C3H.gthumbs = {need:(h) => c3DuelOf(h) ? '' : 'No Duel opponent',
 post:async (h, c, s, d, K) => { const e = c3DuelOf(h); if(!e) return;
 if(e.hp / e.maxHp * 100 < s.ax.c3n){ if(!PREVIEW) try { c3ThumbsFx(e); } catch(x){} if(!PREVIEW) await sleep(380);
-if(e.boss) c3OwnerHit(h, e, s.ax.c3m); else { e.block = 0; c3OwnerHit(h, e, e.hp); } c3Gold(h, s.ax.c3g || 15); } }};
+if(e.boss) c3OwnerHit(h, e, s.ax.c3m); else { e.block = 0; c3OwnerHit(h, e, e.hp); }
+if(e.hp <= 0 && !((K.killedSet = K.killedSet || new Set()).has(e))){ K.killedSet.add(e); K.killed = true; glOnKill(h); }
+c3Gold(h, s.ax.c3g || 15); } }};
 
 
 const C3_DUEL_SW = (sz) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}"><g stroke="#1a1208" stroke-width="1.6" stroke-linejoin="round">
@@ -33135,7 +33127,8 @@ const hi = histBegin(h, `Melody – ${SG_MEL_NAME[m]}`, true);
 try {
 if(m === 'melancholy') for(const u of living()){
 let got = 0;
-for(let k = 0; k < n; k++){ const L = HERO_DEBUFF_KEYS.filter(q => (u.status[q] || 0) > 0); if(!L.length) break;
+const nx = n + (typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0);
+for(let k = 0; k < nx; k++){ const L = HERO_DEBUFF_KEYS.filter(q => (u.status[q] || 0) > 0); if(!L.length) break;
 const key = L[Math.floor(rng() * L.length)]; u.status[key]--; if(!u.status[key]) delete u.status[key]; got++; }
 if(got){ sgFx(() => sgMelPulse(h, 'melancholy', u)); if(!PREVIEW) updateUnit(u); }
 }
@@ -34188,6 +34181,8 @@ const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) &
 var CEL_BON = 0;
 let celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));
+const celBHNow = u => ((u.status && u.status.bened) || 0) * (1 + Math.floor((u.m2bt || 0) / 2));
+STATUS.bened = {...STATUS.bened, show:(n, u) => (u ? celBHNow(u) : n) + '%', tip:(n, u) => `Astral Benediction: heals ${u ? celBHNow(u) : n}% max HP at the start of each turn, and the percentage grows by ${n}% every 2nd turn. Lasts until the end of the fight.`};
 SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
 STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
 STATUS_LABEL.benedBurn = 'Benediction Burn'; STATUS_CLS.benedBurn = 'crit-f';
@@ -34204,7 +34199,7 @@ try { if(s.ax && s.ax.bened && d.char === 'mage' && (S && S.heroes || CEL_PREV) 
 return r; }; }
 CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
 ? [`<b class="buffline">Until the end of the fight:</b> Benediction Burn <b>${x.bened}%</b> of enemy max HP each turn, <b>+${x.bened}%</b> every 2nd turn.`]
-: [`<b class="buffline">Until the end of the fight:</b> heal the hero <b>${x.bened}%</b> max HP each turn, <b>+${x.bened}%</b> every 2nd tick. At full HP: next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
+: [`<b class="buffline">Until the end of the fight:</b> heal the hero <b>${x.bened}%</b> max HP each turn, <b>+${x.bened}%</b> every 2nd turn. At full HP: next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
 { const _mk = m2Keywords; m2Keywords = function(c, s, d, add){
 const x = s.ax || {}, wr = s.wrathConv && x.benedWrath;
 return _mk.call(this, c, s, d, wr ? n => { if(n !== 'Heal over Time') add(n); } : add), wr && add('Benediction Burn'); }; }
@@ -38982,6 +38977,7 @@ moves:[{name:'Shield Wall', w:2, block:7, bulwark:20}, {name:'Over Here!', w:2, 
 const MIRAGE_T = {key:'b_miragedjinn', name:'Mirage Djinn', hp:112, passive:{shimmer:1}, flyer:true, elk:'miragedjinn', desc:BE.miragedjinn.desc, ai:e => ({name:'Sandstorm Curse'})};
 const PHYL_T = {key:'b_phylactery', name:'Phylactery', hp:20, passive:{armor:2, phylactery:1}, elk:'phylactery', desc:"Holds the Lich King's soul. Armored. Break it to lift his curses.", ai:e => ({name:'Holding the soul'})};
 const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}, elk:'egg', minion:true, desc:'Hatches into a Scarab in 2 turns. Break it first.', ai:e => ({name:'Incubating'})};
+window.elPhylAI = PHYL_T.ai; window.elMirageAI = MIRAGE_T.ai; window.elEggAI = EGG_T.ai;
 { const R = {mult:1}; }
 
 
@@ -39198,7 +39194,8 @@ updateUnit = function(u){
 if(PREVIEW) return _uu.apply(this, arguments);
 try { if(u && !u.hero && u.elk){ sync(u);
 if(u.elk === 'miragedjinn' && !guard){ const real = S.enemies.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead);
-if(u.mirage && real){ u.hp = u.dead ? 0 : real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; }
+if(u.mirage && real && !u.dead){ u.hp = real.hp;
+u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; }
 if(u.el){ u.el.classList.toggle('mj-mirage', !!u.mirage); u.el.classList.toggle('mj-real', !u.mirage); } } } } catch(x){}
 const r = _uu.apply(this, arguments);
 try { if(u && u.elk === 'miragedjinn' && !u.mirage && !guard){ guard = true; try { S.enemies.filter(o => o.mirage && !o.dead).forEach(m => updateUnit(m)); } finally { guard = false; } } } catch(x){}
@@ -39247,6 +39244,7 @@ const els = (S.enemies || []).filter(x => x.elk === 'miragedjinn' && !x.dead && 
 els.forEach(el => { el.style.opacity = ''; el.classList.remove('mdPuff'); void el.offsetWidth; el.classList.add('mdPuff'); });
 requestAnimationFrame(() => els.forEach(el => { try { el.getAnimations({subtree:true}).forEach(a => { if(a.animationName !== 'mdPuff') a.currentTime = 0; }); } catch(x){} }));
 } catch(x){} }
+window.mdSync = mdSync;
 const doShimmer = async e => {
 const olds = S.enemies.filter(o => o.mirage && !o.dead); olds.forEach(m => { m.hp = 0; killEnemy(m); });
 
@@ -39255,7 +39253,7 @@ const els = olds.map(m => m.el).filter(Boolean); els.forEach(el => { el.classLis
 const t0 = performance.now(); while(performance.now() - t0 < 1400 && els.some(el => el.isConnected && !el.classList.contains('c3gone'))) await sleep(40);
 } catch(x){} }
 const n = Math.min(1 + Math.floor(NH() / 2) + (hardOn() ? 1 : 0), Math.max(0, MAX_ENEMIES - alive().length));
-for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; addUnit(m, e); }
+for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; if(typeof nmShamCopy === 'function') nmShamCopy(m, e); addUnit(m, e); }
 const grp = S.enemies.filter(x => x.elk === 'miragedjinn' && !x.dead), slots = grp.map(x => S.enemies.indexOf(x)), sh = shuffle(grp.slice());
 if(!PREVIEW) grp.forEach(x => { if(x.el) x.el.style.opacity = '0'; });
 slots.forEach((i, j) => { S.enemies[i] = sh[j]; });
@@ -39768,9 +39766,11 @@ if(e.key === 'aegis'){
 if(it.charge){
 const L = e.aegisL;
 if(L && L.length && L.length < (e.aegisTot || 0)){ L.push(e.aegisPts); e.status.aegis = L[0]; retrigger(e.el, 'shield'); }
+if(it.brittle){ living().forEach(h => applyStatus(h, 'brittle', it.brittle)); await sleep(200); }
 e.status.charging = 1; updateUnit(e); vaSyncBeam(e); await sleep(450); return; }
+if(it.layers) e.aegisL = null;
 const r = await _ea.apply(this, arguments);
-if(it.layers){ const pts = it.aegis; e.aegisL = Array(it.layers).fill(pts); e.aegisTot = it.layers; e.aegisPts = pts; e.staggered = false; delete e.status.charging; updateUnit(e); }
+if(it.layers && !e.dead){ const pts = it.aegis; e.status.aegis = pts; e.aegisL = Array(it.layers).fill(pts); e.aegisTot = it.layers; e.aegisPts = pts; e.staggered = false; delete e.status.charging; updateUnit(e); }
 if(it.needsAegis){ delete e.status.charging; updateUnit(e); }
 return r;
 }
@@ -39839,7 +39839,7 @@ try { KW_SCAN = null; } catch(e){}
 { const _bu = buildUnit; buildUnit = function(g){ try { if(g && g.key === 'imp' && !g.herald && g.summoner){ const m = malBoss(); if(m && m.id === g.summoner){ g.herald = true; g.name = 'Herald of the Crown'; } } } catch(x){} return _bu.apply(this, arguments); }; }
 
 c3BossCapAt = function(t, hp){ const T = c3BossThr(t); if(!T || t.dead) return null;
-for(const x of T){ if(t._bsUsed && t._bsUsed[x]) continue; const v = Math.floor(t.maxHp * x / 100); if(hp > v) return v; if(!PREVIEW && hp === t.hp) (t._bsUsed = t._bsUsed || {})[x] = 1; }
+for(const x of T){ if(t._bsUsed && t._bsUsed[x]) continue; const v = Math.floor(t.maxHp * x / 100); if(hp > v) return v; if(!PREVIEW && hp === t.hp && !t._bsCapping) (t._bsUsed = t._bsUsed || {})[x] = 1; }
 return null; };
 
 
@@ -39910,6 +39910,7 @@ SMITH.ai = e => e.turn === 1 ? {strength:3, block:8, name:'Stoke the Forge'}
 : e.turn % 3 === 2 ? {atk:'splash', dmg:24 * 0.95, strength:2, name:'Hammer Blow'}
 : e.turn % 3 === 0 ? {dmg:5, burn:3, strength:2, name:'Molten Spray'}
 : {block:12, strength:2, name:'Temper'};
+window.evSmithAI = SMITH.ai;
 SMITH.desc = 'He caught you at his anvil. The hero who upgraded the most is the Thief: his hammer blows go there. Heats up more every round (+2 Strength, stacking).'; }
 EV_DEMON.passive = {hunger:'0'};
 EV_DEMON.desc = 'You refused his bargain. He only strikes the front, and he is always hungry. Hunger grows every turn. Burst him down to starve it.';
@@ -40762,7 +40763,7 @@ glorygem: {nm:'Glory', when:'turn', sc:1, t:n => `Gain ${n} ${STATUS_LABEL.power
 countergem: {nm:'Counter', when:'turn', sc:1, t:n => `Gain ${2 * n} Guard at the start of each of your turns`, run:(h, n) => applyStatus(h, 'guard', 2 * n)},
 goldgem: {nm:'Greed', when:'win', sc:1, t:n => `After each fight, gain ${10 * n} Gold`, run:(h, n) => pdGold(h, 10 * n)},
 fencegem: {nm:'Fence', when:'hook', sc:1, t:n => `Your first Kill each fight gives +${15 * n} Gold`},
-shadowgem: {nm:'Shadow', when:'fight', sc:0, t:() => `Gain Invisible on the first turn of each fight`, run:h => { h.status.invis = 1; }},
+shadowgem: {nm:'Shadow', when:'hook', sc:1, t:n => n > 1 ? `The first ${n} Attacks you play while Invisible each fight do not use it up` : `The first Attack you play while Invisible each fight does not use it up`},
 toxingem: {nm:'Toxin', when:'fight', sc:1, t:n => `Apply ${2 * n} Poison to ALL enemies at the start of each fight`, run:(h, n) => pdAll(e => applyStatus(e, 'poison', 2 * n))},
 pyregem: {nm:'Pyre', when:'fight', sc:1, t:n => `Apply ${2 * n} Burn to ALL enemies at the start of each fight`, run:(h, n) => pdAll(e => applyStatus(e, 'burn', 2 * n))},
 glaciergem: {nm:'Glacier', when:'fight', sc:1, t:n => `Apply ${n} Ice to ALL enemies at the start of each fight`, run:(h, n) => pdAll(e => applyStatus(e, 'ice', n))},
@@ -40808,17 +40809,25 @@ try { LOCKED_BUFFS.add('pd' + k); } catch(e){}
 try { if(typeof RADIUS_NO_BUFF !== 'undefined') RADIUS_NO_BUFF.add('pd' + k); } catch(e){} }
 
 
+const pdShadeKeep = h => { if(!h || (h.pdShade || 0) >= pdN(h, 'shadowgem')) return false; h.pdShade = (h.pdShade || 0) + 1; return true; };
+{ const T = STATUS.pdshadowgem, _tip = T.tip; T.tip = (n, u) => _tip(n, u) + (u ? ` ${Math.max(0, n - (u.pdShade || 0))} left this fight.` : ''); }
+
+
 { const _ks = krTurnStart; krTurnStart = function(h){
 const r = _ks.apply(this, arguments);
 try { if(h && h.hero !== false && !h.dead && !PREVIEW){
 const first = S.round === 1;
 for(const k of pdKinds){ const d = PD[k]; if(d.when === 'own') continue;
-if(first){ const n = pdCopies(h, k); if(n) h.status['pd' + k] = n; else delete h.status['pd' + k]; if(k === 'fencegem') h.pdFence = 0; }
+if(first){ const n = pdCopies(h, k); if(n) h.status['pd' + k] = n; else delete h.status['pd' + k]; if(k === 'fencegem') h.pdFence = 0; if(k === 'shadowgem') h.pdShade = 0; }
 const n = pdN(h, k); if(!n) continue;
+if(k === 'holygem') continue;
 if(d.when === 'turn' || (d.when === 'fight' && first)){ d.run(h, n); }
 }
 updateUnit(h);
 } } catch(e){ console.error(e); }
+return r; }; }
+{ const _pt = plTurnStart; plTurnStart = function(h){ const r = _pt.apply(this, arguments);
+try { if(h && h.hero !== false && !h.dead && !PREVIEW){ const n = pdN(h, 'holygem'); if(n) PD.holygem.run(h, n); } } catch(e){ console.error(e); }
 return r; }; }
 
 { const _v = victory; victory = async function(){
@@ -41334,7 +41343,7 @@ donall:s(`<ellipse cx="32" cy="56" rx="26" ry="5" fill="#000" opacity=".3"/><pat
 
 ev2GuildHTML = function(ev){
 const tiers = guildTiers(), names = ['Hearth', 'Armory', 'Vault', 'Throne'];
-const fx = ['All heroes heal 30%.', 'Every hero chooses 1 of 3 Rare cards.', 'Every hero gets an Epic gem.', 'Every hero gets a Legendary gem and removes a card for free.'];
+const fx = ['All heroes heal 30%.', 'Every hero chooses 1 of 3 cards, Rare or better.', 'Every hero gets an Epic gem.', 'Every hero gets a Legendary gem and removes a card for free.'];
 const bars = tiers.map((x, i) => { const prev = i ? tiers[i - 1] : 0, p = Math.max(0, Math.min(1, (ev.pot - prev) / (x - prev)));
 return `<div class="gt ${ev.pot >= x ? 'on' : ''}"><div class="gt-h"><b>${i + 1} – ${names[i]}</b><span>${x} gold</span></div><div class="gt-bar"><i style="width:${(p * 100).toFixed(0)}%"></i></div><small>${fx[i]}</small></div>`; }).join('');
 const my = evMyHeroes().filter(h => !h.dead);
@@ -44450,7 +44459,7 @@ if(!ts.length) return _inc.apply(this, arguments);
 const hold = ts.map(e => [e, e.intent]); ts.forEach(e => { const L = mrTgList(e, e.intent); e.intent = {...e.intent, hits:mrAllSame(L) ? L.length : 1}; });
 try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); } }; }
 
-const mrCcVal = (e, s, k) => { let v = sc(e, 6, true) * k; if(s.status.weak) v = Math.max(1, Math.round(v * WEAK_MULT)); return v; };
+const mrCcVal = (e, s, k) => { let v = sc(e, hardOn() ? 8 : 6, true) * k; if(s.status.weak) v = Math.max(1, Math.round(v * WEAK_MULT)); return v; };
 const mrCcHits = e => { const out = [];
 for(const [a, b] of (e.intent.cc || [])){ const s = S.heroes[a], t = S.heroes[b]; if(!s || !t || s.dead || t.dead || !(s.status.strings > 0)) continue; out.push([t, mrCcVal(e, s, s.status.strings)]); }
 return out; };
@@ -44925,7 +44934,7 @@ if(NH() > 1 && h.id !== 'golem'){ const L = formationOrder().filter(id => id !==
 if(NH() === 1 || mk) applyStatus(h, 'weak', 1);
 applyStatus(h, 'rust', 1); } }
 if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2 + enemyDotBonus());
-const self = Math.max(0, Math.min(Math.round(e.maxHp * .2), e.hp - 1)); if(self > 0){ loseHP(e, self, 'dmg'); }
+const self = Math.max(0, Math.min(Math.round(e.maxHp * .2), e.hp - 1)); if(self > 0){ loseHP(e, self, 'dmg'); if(!e.dead && e.hp < 1) e.hp = 1; }
 EV(e).md = 3; e.status.meltdown = 3;
 if(gfx()){ p3Sfx('boom'); try { EATK_LIB.shake(8, 500); const c = core(); if(c){ AX.flash(c, '#ffd060', {b:1.8}); } AX.flash(e, '#ff5a2a', {b:1.6}); } catch(x){} await sleep(400); }
 updateUnit(e); }
@@ -46752,7 +46761,7 @@ const rc = evRemoveCard(h, c.id); if(!rc) return; h.gold += 25; floatText(h, '+2
 ev.pend[h.id] = []; GXE(sn, {title:'Recycled', theme:'gold', col:'#b890ff'});
 updateUnit(h); return ev2HeroCheck(ev);
 }
-const careful = q.kind === 'citRepC';
+const careful = q.kind === 'citRepC'; if(!repOkAny(c)) return;
 if(q.kind !== 'citRepR' && (cardD(c) || {}).noCopy) return;
 if(careful && (h.gold < 60 || !repOkC(c))) return;
 if(!careful && c3DeckLen(h) <= MIN_DECK) return;
@@ -46769,12 +46778,14 @@ updateUnit(h); return ev2HeroCheck(ev);
 };
 
 
+function repOkAny(c){ const d = cardD(c); return !d.punchCard && !d.noRemove; }
+
 const CLAIM = {
 citPawnCard:{title:h => `${h.name}: pawn a card`, hint:'Click a card to leave it with the pawnbroker. Its gems return to your bag. Cards that are already upgraded cannot be pawned.', ok:pawnCardOk, off:'Already upgraded', op:'pawnCard'},
 citPawnGem:{title:h => `${h.name}: pawn a gem`, hint:'Click a gem to leave it with the pawnbroker. Gems socketed in a card leave the card. Prismatic gems cannot be pawned.', gems:true},
 citRepC:{title:h => `${h.name}: careful copy (60 gold)`, hint:'Click a Common, Uncommon or Rare card to copy it. The copy has no gems and is not Foil.', ok:repOkC, off:'Epic or Legendary', op:'repCard'},
-citRepO:{title:h => `${h.name}: overclocked copy`, hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:c => !(cardD(c) || {}).noCopy, off:'Cannot be copied', op:'repCard'},
-citRepR:{title:h => `${h.name}: recycle a card`, hint:'Click a card to remove it from your deck. Its gems return to your bag. You gain 25 gold.', ok:() => true, op:'repCard'},
+citRepO:{title:h => `${h.name}: overclocked copy`, hint:'Click any card to copy it, upgrades and Foil included. 25% chance the machine jams and eats the original.', ok:c => !(cardD(c) || {}).noCopy && repOkAny(c), off:'Cannot be copied', op:'repCard'},
+citRepR:{title:h => `${h.name}: recycle a card`, hint:'Click a card to remove it from your deck. Its gems return to your bag. You gain 25 gold.', ok:repOkAny, off:'Cannot be removed', op:'repCard'},
 };
 const _claimHTML = ev2ClaimHTML;
 ev2ClaimHTML = function(ev){
@@ -46976,7 +46987,7 @@ playCard = async function(h, i){
 const c = h && h.hand ? h.hand[i] : null;
 const bridge = !PREVIEW && c && h.status && h.status.lowBridge && cardD(c).type === 'attack' && cond();
 const r = await _pc.apply(this, arguments);
-try { if(bridge && !h.dead && !h.hand.includes(c)){
+try { if(bridge && S.phase === 'hero' && !h.dead && !h.hand.includes(c)){
 const e = cond() || cdE(), x = BRIDGE_X(e);
 if(gfx()){ try { const b = EATK_LIB.box(h); if(b) EATK_LIB.fx(900, p => CONDUCTOR_FX.bridgeHit(p, b.cx, b.y + b.h * .12)); } catch(y){} p3Sfx('klonk'); try { EATK_LIB.shake(4, 260); } catch(y){} await sleep(380); }
 S.actor = null; const hbr = histBegin(e || h, 'Low Bridge', true); try { loseHP(h, x, 'dmg'); } finally { histEnd(hbr); } checkHeroDeaths(); updateUnit(h);
@@ -49619,7 +49630,6 @@ if(k === 'dmg' && s.backstab && !(s.dmg > 0)){ s.backstab = s.backstab.map(v => 
 for(const f of E.names) if(Number.isInteger(s[f]) && s[f] > 0 && !E.top.has(f)){ s[f] = f2f(f, s[f]); any = true; }
 for(const o of ['ax', 'kx']){ if(!s[o]) continue; let c = null;
 for(const f of E.names) if(Number.isInteger(s[o][f]) && s[o][f] > 0){ c = c || {...s[o]}; c[f] = f2f(f, c[f]); }
-if(k === 'debuff' && o === 'ax' && s.wrathConv && typeof s.ax.hot === 'number' && s.ax.hot > 0 && false){ }
 if(c){ s[o] = c; any = true; } }
 if(k === 'hot' && s.wrathConv){ }
 if(k === 'pct' && s.sacAll && s.sacAll.dmgPct > 0){ s.sacAll = {...s.sacAll, dmgPct:fn(s.sacAll.dmgPct, k)}; any = true; }
@@ -49860,7 +49870,9 @@ const before = h ? (h.cardsTurn || 0) : 0;
 const r = await _pc.apply(this, arguments);
 try { const n = gm3Deck(h, 'bloodpactgem');
 if(n && h && !h.dead && (h.cardsTurn || 0) > before && (PREVIEW || S.phase === 'hero')){
-loseHP(h, n, 'dmg'); if(!PREVIEW) await sleep(200); checkHeroDeaths(); }
+loseHP(h, n, 'dmg'); if(!PREVIEW) await sleep(200); checkHeroDeaths();
+if(!PREVIEW && !S.c3depth && h.dead){
+if(allHeroesDead()){ await sleep(500); await defeat(); } else { h.turnDone = true; await checkTeamDone(); } } }
 } catch(e){ console.error(e); }
 return r; }; }
 
@@ -50870,7 +50882,7 @@ rules:'The group votes. Silencing the bell starts a fight.',
 storyNow:ev => ev.resolved ? '<p class="evx-rules"><b>The bell rings louder.</b> Everyone takes their reward.</p>' : ''},
 });
 EV2_VOTES.sleeplessbell = ev => ev.resolved ? [] : [
-{id:'silence', icon:'bellSilence', name:'Silence the Bell', lines:['Fight the Bell Warden.', `Every hero gains ${evL([60, 75, 90, 105])} gold and chooses 1 of 3 Rare cards.`]},
+{id:'silence', icon:'bellSilence', name:'Silence the Bell', lines:['Fight the Bell Warden.', `Every hero gains ${evL([60, 75, 90, 105])} gold and chooses 1 of 3 cards, Rare or better.`]},
 {id:'ring', icon:'bellRing', name:'Ring it Louder', lines:['Every hero takes damage equal to 10% of max HP and chooses 1 of 3 Epic cards.', 'The next fight has 1 extra enemy.']},
 {id:'pray', icon:'bellPray', name:'Pray for the Dead', lines:['All heroes heal 40% of max HP.', 'Every hero gets 1 Hex in the deck.']},
 {id:'leave', name:'Slip past', btn:true}];
@@ -52135,7 +52147,7 @@ daSp(u, [{filter:'brightness(1)'}, {filter:'brightness(.7)', offset:.4}, {filter
 if(DBF_FX.paralyze && !DBF_FX.corruptedMind) DBF_FX.corruptedMind = DBF_FX.paralyze;
 
 
-const daAud = () => { try { const A = AUDIO.state; return A && A.ctx && A.g && A.g.sfx ? A : null; } catch(e){ return null; } };
+var daAud = () => { try { const A = AUDIO.state; return A && A.ctx && A.g && A.g.sfx ? A : null; } catch(e){ return null; } };
 function daSfx(k){
 const A = daAud(); if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
 const env = (t0, a, pk, dec) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(pk, t0 + a); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + dec); return g; };
@@ -52168,7 +52180,7 @@ return _sfx.call(this, n, o); }; }
 
 
 const DA_SKIP = new Set(['bleed']);
-const daLast = new WeakMap(), daSndT = {};
+const daLast = new WeakMap(); var daSndT = {};
 { const _as = applyStatus; applyStatus = function(u, key, n){
 const before = u && u.status ? (u.status[key] || 0) : 0;
 const r = _as.apply(this, arguments);
@@ -57926,7 +57938,7 @@ const w = document.createElement('div'); w.className = 'anf-cw'; w.style.setProp
 const el = makeCard(c); w.appendChild(el);
 el.oncontextmenu = e => { e.preventDefault(); e.stopPropagation(); showCardDetail(c); };
 if(t === 'anomaly'){
-const lock = !!cardD(c).noRemove, ok = act && !lock && cur.gold >= cost;
+const lock = !!(cardD(c).noRemove || cardD(c).punchCard), ok = act && !lock && cur.gold >= cost;
 if(ok){ el.classList.add('pickable'); w.classList.add('can');
 
 w.insertAdjacentHTML('beforeend', `<button class="anf-tag b-no" tabindex="-1">${ANF_RIFT}Transform${cost ? ` <em>${cost} Gold</em>` : ' <em class="anf-free">Free</em>'}</button>`);
@@ -57955,7 +57967,7 @@ roomScreen.className = `show event evs-on anf-on anf-on-${t}`;
 roomScreen.style.setProperty('--ac', E.ac);
 if(!roomScreen.querySelector(':scope > .evx-bg')){
 const f = (typeof EVBG2 !== 'undefined' && EVBG2[t]) || EVBG[t]; let svg = ''; try { svg = f ? f() : ''; } catch(e){}
-roomScreen.insertAdjacentHTML('afterbegin', `<div class="evx-bg evs-back" data-t="${t}">${svg}</div><div class="evs-shade"></div>`);
+roomScreen.insertAdjacentHTML('afterbegin', `<div class="evx-bg evs-back" data-t="anf-${t}">${svg}</div><div class="evs-shade"></div>`);
 }
 if(!root){
 roomScreen.insertAdjacentHTML('beforeend', `<div class="anf anf-${t}" data-t="${t}"><div class="anf-head"></div><div class="anf-tabs"></div>
@@ -58001,7 +58013,7 @@ return _anfEa.apply(this, arguments);
 
 function anfOtherCan(ev){
 try { if(!ev || ev.type !== 'anomaly') return false;
-return heroList().some(h => anfCanAct(ev, h) && h.gold >= anomTries(ev, h.id) * 10 && (h.deck || []).some(c => !cardD(c).noRemove)); } catch(e){ return false; } }
+return heroList().some(h => anfCanAct(ev, h) && h.gold >= anomTries(ev, h.id) * 10 && (h.deck || []).some(c => !cardD(c).noRemove && !cardD(c).punchCard)); } catch(e){ return false; } }
 
 
 (() => {
@@ -59038,7 +59050,7 @@ c3txt:() => ["Until your next turn: hits don't remove your Guard and give you 1 
 ko_jumprope: {name:'Jump Rope', rarity:'common', cost:1, type:'skill', selfOnly:true, guard:1, draw:1, up:{draw:1}, upText:'Draw 2 cards'},
 ko_showboat: {name:'Showboat', rarity:'uncommon', cost:2, type:'skill', selfOnly:true, guard:2, combo:1, up:{power:1}, upText:'Gain 1 Might'},
 ko_bigtalk: {name:'Big Talk', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, power:1, ax:{c3:'kobigtalk'}, up:{power:1}, upText:'Gain 2 Might', c3kw:['Fury (Knockout Champion)'],
-c3txt:() => [cnd(cndOn('koFury', 10), 'If you have 10 or more Fury: gain 1 Energy.')]},
+c3txt:() => [cnd(cndOn('koFuryAfter', 10), 'If you have 10 or more Fury: gain 1 Energy.')]},
 ko_crowd: {name:'Roaring Crowd', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:2, reach:1, up:{guard:1}, upText:'Gain 1 Guard'},
 ko_round2: {name:'Second Round', rarity:'epic', cost:3, type:'skill', selfOnly:true, power:2, guard:2, ax:{c3:'koround2', c3k:4}, up:{ax:{c3u:1}}, upText:'Keep 6 Fury', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
 c3txt:(s, x, b) => [`After your next Counter Punch, keep ${koN(x.c3k, b('c3k'))} Fury.`]},
@@ -64141,7 +64153,7 @@ return r; }; }
 { const _cb = checkBossPhase;
 checkBossPhase = async function(e){
 if(!isB(e)) return _cb.apply(this, arguments);
-if(PREVIEW || e.dead) return;
+if(PREVIEW || e.dead) return; const ph0 = e.phase;
 const LK = C3_BOSS_THR[KEY], want = 1 + LK.filter(x => e.hp <= Math.floor(e.maxHp * x / 100)).length;
 while(e.phase < want && !e.dead){
 const to = ++e.phase, ph = BOSS_PHASES[KEY][to], sh = shardsOf().map(s => s.el).filter(Boolean);
@@ -64154,7 +64166,13 @@ let learned = []; try { learned = to <= 3 ? OMMEM.learnAtLock(e, to - 1) : (OMME
 if(learned.length && !fast()){ try { await ommaLearn(e, learned); } catch(x){ console.warn(x); } }
 await ph.enter(e);
 e.turn = 0;
-rollIntent(e); e.intentDone = false; updateUnit(e); } }; }
+rollIntent(e); e.intentDone = false; updateUnit(e); }
+if(OM_ET && !e.dead && e.phase > ph0){ e.omFresh = 1; e.intentDone = true; } }; }
+
+let OM_ET = false;
+{ const _et = enemyTurn; enemyTurn = async function(){ if(PREVIEW) return _et.apply(this, arguments); OM_ET = true; try { return await _et.apply(this, arguments); } finally { OM_ET = false; } }; }
+{ const _sr = startRound; startRound = async function(){ OM_ET = false; return _sr.apply(this, arguments); }; }
+{ const _ri = rollIntent; rollIntent = function(e){ if(e && e.omFresh && !PREVIEW){ delete e.omFresh; e.intentDone = false; updateUnit(e); return; } return _ri.apply(this, arguments); }; }
 
 
 { const _ih = intentHTML;
@@ -65613,7 +65631,9 @@ if(document.fonts){ document.fonts.ready.then(refit); document.fonts.addEventLis
 
 const RUN_RESET_KEYS = ['totems', 'embraced', 'hydrated', 'hydraNow', 'markedForest', 'stagBlessing', 'allyGolem',
 'bossHp', 'swift', 'swiftVuln', 'protect', 'djinnFire', 'scoutLeft', 'scoutElite', 'mapThree', 'forcedElite', 'hiredBlades',
-'dmCurse', 'efUp', 'efUpUse', 'efPreyN', 'c30Perm'];
+'dmCurse', 'efUp', 'efUpUse', 'efPreyN', 'c30Perm',
+
+'onceFound', 'ferry', 'mapForced', 'citAid', 'restless', 'shiftCount', 'pendingFx', 'c3life', 'c3sealed', 'c3grove', 'piShare', 'dmParty', 'rb', 'rbImp', 'teamEnding'];
 
 
 function runResetState(){ for(const k of RUN_RESET_KEYS) delete S[k]; S.round = 0; }
@@ -65636,7 +65656,7 @@ function runResetState(){ for(const k of RUN_RESET_KEYS) delete S[k]; S.round = 
 (() => {
 const LK = {st:'idle', t:0, ev:null, rend:0, disp:false};
 const now = () => performance.now();
-const EXN = new WeakMap(), ACC = new WeakMap(), RUN = new Map();
+const ACC = new WeakMap(), RUN = new Map();
 const slotOf = a => { try { return a && a.h && S.roles ? S.roles[a.h] : null; } catch(e){ return null; } };
 const keyOf = a => { try { const o = {...a}; delete o.n; delete o.ts; delete o.rg; return JSON.stringify(o); } catch(e){ return ''; } };
 const SEL = 'button, [role="button"], .ev2-obj, .pickable, .ar-item, .evx-fight, .evx-avote, .evx-opt, .door, .fdg, .gdon, .buddyopt, .buddyhero, .cit-gbtn';
@@ -65675,7 +65695,7 @@ if(a && a.t === 'ev' && !FASTFWD && !PREVIEW){
 tryRelease();
 if(LK.st === 'flight') return;
 const sl = slotOf(a), ev = S.event;
-if(sl && ev){ const m = EXN.get(ev); a.n = m && m[sl] || 0; }
+if(sl && ev){ a.n = (ev.lkN || {})[sl] || 0; }
 LK.st = 'flight'; LK.t = now(); LK.ev = ev; LK.disp = true;
 }
 } catch(x){}
@@ -65684,7 +65704,7 @@ return _dp.apply(this, arguments); }; }
 
 { const _ea = eventAction; eventAction = async function(a){
 let k = null;
-try { const ev = S.event, sl = slotOf(a); if(ev && sl && a.t === 'ev'){ let m = EXN.get(ev); if(!m) EXN.set(ev, m = {}); m[sl] = (m[sl] || 0) + 1; } k = keyOf(a); RUN.set(k, (RUN.get(k) || 0) + 1); } catch(x){}
+try { const ev = S.event, sl = slotOf(a); if(ev && sl && a.t === 'ev'){ const m = ev.lkN || (ev.lkN = {}); m[sl] = (m[sl] || 0) + 1; } k = keyOf(a); RUN.set(k, (RUN.get(k) || 0) + 1); } catch(x){}
 try { return await _ea.apply(this, arguments); }
 finally { if(k != null){ const c = (RUN.get(k) || 1) - 1; if(c > 0) RUN.set(k, c); else RUN.delete(k); } } }; }
 
@@ -65704,6 +65724,15 @@ return _hc.apply(this, arguments); }; }
 
 { const _se = showEvent; showEvent = function(){ const r = _se.apply(this, arguments); LK.rend = now(); return r; }; }
 { const _s2 = ev2Show; ev2Show = function(){ const r = _s2.apply(this, arguments); LK.rend = now(); return r; }; }
+
+
+
+{ const _ex = execute; execute = async function(a){ const r = await _ex.apply(this, arguments);
+if(a && a.t === 'assign') try {
+S.biomeOk = {}; S.deeperVote = {}; S.mapVote = {}; if(S.event) S.event.leaveOk = {}; if(S.fin && S.fin.ready) S.fin.ready = {};
+if(!PREVIEW){ if(!FASTFWD) refreshUI(); if(S.mfx && S.mfx.rf) mfxRfRender(); }
+} catch(x){ console.error('assign', x); }
+return r; }; }
 
 window.EVLK = {LK, free, tryRelease, state:() => LK.st};
 })();
@@ -66125,6 +66154,7 @@ s.upgraded = v === 'U' || v === 'FU'; s.cost = 0; s.exhaust = true; return s; };
 try { if(c && c.sfGift){ el.classList.add('sfgift'); if(c.tempered) el.classList.add('sftempered'); } } catch(e){} return el; }; }
 
 
+const sfRK = () => S.fight + ':' + S.round;
 function sfRoundResolve(){
 const need = heroList().some(h => h.spec === SF_SPEC && !h.dead || (h.sfPrep || []).length);
 S.sfSnap = need ? sfSnapTake() : null;
@@ -66135,11 +66165,11 @@ for(const h of heroList()){ if(h.dead){ if((h.sfPrep || []).length){ h.sfPrep = 
 }
 { const _t = m2TeamTurnStart; m2TeamTurnStart = function(){
 const r = _t.apply(this, arguments);
-try { if(S.sfResR !== S.round) sfRoundResolve(); } catch(e){ console.error('sforge2', e); }
+try { if(S.sfResR !== sfRK()) sfRoundResolve(); } catch(e){ console.error('sforge2', e); }
 return r; }; }
 
 { const _ar = affixRoundStart; affixRoundStart = async function(){
-try { if(S.affix === 'rockslide' && S.round % 3 === 0 && alive().length && S.sfResR !== S.round){ S.sfResR = S.round; sfRoundResolve(); } } catch(e){ console.error('sforge2 rock', e); }
+try { if(S.affix === 'rockslide' && S.round % 3 === 0 && alive().length && S.sfResR !== sfRK()){ S.sfResR = sfRK(); sfRoundResolve(); } } catch(e){ console.error('sforge2 rock', e); }
 return _ar.apply(this, arguments); }; }
 
 function sfPrepBlockNext(h){
@@ -66323,7 +66353,7 @@ let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
 const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi] + va[+i]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
 t = sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
 const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
-if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const m = sfThreat((CND_CTX.h || {}).id); return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
+if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const t = cndDragTgt(), L = living(), u = t ? t : L.length === 1 ? L[0] : null, m = u && u.hero ? sfThreat(u.id) : null; return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
 out.push(t);
 }
 if(key === 'sf_soulaegis' && st && st.extra > 0){
@@ -66735,7 +66765,7 @@ GF('sf_gift_mel_off', 'Rousing Verse', 'melody', 'off', {type:'skill', tgt:'ally
 txt:(s, x, b) => [`The hero gains ${V(x, b, 'sgPower')} ${MT}.`, `Gain ${V(x, b, 'sgCheer')} Cheer.`]});
 GF('sf_gift_mel_def', 'Soothing Coda', 'melody', 'def', {type:'block', tgt:'ally', f:{block:[5, 7, 8, 11, 8], heal:[3, 3, 3, 3, 5]}, ax:{sgMelCleanse:[1, 1, 1, 1, 2]}, kw:['Melancholy'],
 fix:(s, x, L) => { const i = L.findIndex(t => /Block/.test(t)), j = L.findIndex(t => /Heal/.test(t)); if(i < 0 || j < 0) return; const d = CARDS['sf_gift_mel_def'], u = (a, k) => `<b${a > d[k] ? ' class="up"' : ''}>${a}</b>`; L[i] = `The hero gains ${u(s.block, 'block')} Block and heals ${u(s.heal, 'heal')} HP.`; L.splice(j, 1); },
-txt:(s, x, b) => [cnd(!!(live() && live().status.sgMelancholy), `In Melancholy: also remove ${V(x, b, 'sgMelCleanse')} debuff${x.sgMelCleanse > 1 ? 's' : ''} from the hero.`)]});
+txt:(s, x, b) => [cnd(!!(live() && sgMelLv(live(), 'melancholy') > 0), `In Melancholy: also remove ${V(x, b, 'sgMelCleanse')} debuff${x.sgMelCleanse > 1 ? 's' : ''} from the hero.`)]});
 
 
 GF('sf_gift_dr_off', 'Sixteen Bars', 'dissrapper', 'off', {type:'skill', tgt:'choose', ax:{sgChoose:1, sgHPower:[2, 3, 3, 5, 3], sgDVuln:[2, 3, 3, 5, 3], sgGiftHype:[1, 1, 1, 1, 2]}, kw:['Cheer', 'Boo'],
@@ -66945,7 +66975,7 @@ return r; }; }
 const sfuGiftSig = (R) => R && R.gifts ? Object.keys(R.gifts).sort().map(k => k + ':' + R.gifts[k].join('-')).join(',') : '';
 
 
-let SF_AIM = null, saTok = 0, SA_RES = null, SA_FOCUS = null, SA_CARD = null, SA_TICK = null;
+let SF_AIM = null, saTok = 0, SA_RES = null, SA_FOCUS = null, SA_HOV = null, SA_CARD = null, SA_TICK = null;
 const saSleep = ms => new Promise(r => setTimeout(r, ms));
 function saIsPrep(c){
 try { const d = cardD(c); if(!d) return false; const s = stats(c);
@@ -67022,9 +67052,9 @@ const n = g.lo === g.hi ? (g.hi > 1 ? `x${g.hi}` : '') : (g.hi > 1 ? `${g.lo}–
 function sfvParts(g){ const d = cardD(g.c) || {}; let art = '', desc = '', cost = '';
 try { const mc = makeCard(g.c), a = mc.querySelector('.cart-base svg'), ds = mc.querySelector('.cdesc'), co = mc.querySelector('.cost'); if(a) art = a.outerHTML; if(ds) desc = ds.innerHTML; if(co) cost = co.textContent.trim(); } catch(e){}
 return {d, art, desc, cost, name:(d.name || g.c.key) + (g.c.upgraded ? '+' : '')}; }
-function sfvChip(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvchip t-' + (P.d.type || 'skill'), tg = sfvTags(g);
+function sfvChip(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvchip t-' + (P.d.type || 'skill'); const tg = sfvTags(g);
 el.innerHTML = `<span class="ga">${P.art}</span><span class="gt">${P.name}${tg ? `<small>${tg}</small>` : ''}</span>`; return el; }
-function sfvTile(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvtile t-' + (P.d.type || 'skill'), tg = sfvTags(g);
+function sfvTile(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvtile t-' + (P.d.type || 'skill'); const tg = sfvTags(g);
 el.innerHTML = `<span class="ga">${P.art}${P.cost !== '' ? `<i>${P.cost}</i>` : ''}</span><span class="gb"><span class="gn">${P.name}${tg ? `<small>${tg}</small>` : ''}</span><div class="gd">${P.desc}</div></span>`; return el; }
 
 function sfvTop(u){ let t = 1e9; u.el.querySelectorAll('*').forEach(x => { if(x.closest('.sprite') || x.closest('.uname')) return; const r = x.getBoundingClientRect(); if(r.width > 1 && r.height > 1 && r.top < t) t = r.top; }); return t; }
@@ -67563,7 +67593,7 @@ if(phase === 'ren' && (o.noRenew)) break;
 let prog = true;
 while(out.length < (o.n || 1) && prog && guard++ < 200){ prog = false;
 for(const g of cand){ if(out.length >= (o.n || 1)) break; if((taken[g.u.id] || 0) >= per) continue;
-const L = g[phase].filter(c => !out.includes(c) && !(o.pasSkip && c.rbPasR === S.round)); if(!L.length) continue;
+const L = g[phase].filter(c => !out.includes(c) && !(o.pasSkip && c.rbPasR === S.fight + ':' + S.round)); if(!L.length) continue;
 out.push(L[0]); taken[g.u.id] = (taken[g.u.id] || 0) + 1; prog = true; } }
 }
 return out;
@@ -67575,7 +67605,7 @@ const R = rbS(); if(R.pasRound === S.round) return; R.pasRound = S.round;
 for(const h of heroList()){ if(h.spec !== 'runebinder' || h.dead) continue;
 const n = 2 + (h.status.rbMaster || 0), v = rbPassiveV(h);
 const L = rbAutoCards('edge', h, {n, v, pasSkip:true});
-for(const c of L){ const m = rbGive(c, 'edge', {v, ch:2, by:h.id, auto:true, pas:S.round}); if(m) c.rbPasR = S.round; }
+for(const c of L){ const m = rbGive(c, 'edge', {v, ch:2, by:h.id, auto:true, pas:S.round}); if(m) c.rbPasR = S.fight + ':' + S.round; }
 if(L.length && !PREVIEW) { try { rbPassiveFx(h, L); } catch(e){} } }
 }
 { const _a = m2AfterDraw; m2AfterDraw = function(){ const r = _a.apply(this, arguments); try { rbPassive(); } catch(e){ console.error('rbpassive', e); } return r; }; }
@@ -68799,7 +68829,7 @@ try {
 if(!c || c.id == null) return s;
 let b = 0;
 if(sbOn()){
-if(c.cwCut && c.cwCut.r === S.round && s.cost > 0) s.cost = Math.max(0, s.cost - c.cwCut.n);
+if(c.cwCut && c.cwCut.f === S.fight && c.cwCut.r === S.round && s.cost > 0) s.cost = Math.max(0, s.cost - c.cwCut.n);
 if(window.__cwNoRes) b = 0;
 else if(S.sbCtx && S.sbCtx.card === c.id) b = S.sbCtx.bonus;
 else { const raw = sbResonanceRaw(c.id); if(raw && (PREVIEW || cwHandOf(c.id))) b = raw; }
@@ -69035,7 +69065,7 @@ cw_wovenretort:{im:v => ({dmg:v[0]}), main:{0:'dmg'}},
 cw_steadyweave:{stk:{0:1}, now:x => buffApply(x.h, 'cwSteady', x.r(x.v[0]))},
 cw_sparethread:{im:(v, vi) => vi % 2 ? {draw:1} : {}, now:x => cwGainEssence(x.h, x.v[0])},
 cw_threadneedle:{pick:'needle', now:x => { const id = x.pick && x.pick[0]; const l = id != null ? cwSbLoc(id) : null;
-if(l){ const y = l.h.hand.find(z => z.id === id) || l.h[l.p].find(z => z.id === id); if(y) y.cwCut = {r:S.round, n:1}; if(FOILV(x.vi)) drawCards(l.h, 1); if(!PREVIEW) cwFxPick(x.h, id); } }},
+if(l){ const y = l.h.hand.find(z => z.id === id) || l.h[l.p].find(z => z.id === id); if(y) y.cwCut = {f:S.fight, r:S.round, n:1}; if(FOILV(x.vi)) drawCards(l.h, 1); if(!PREVIEW) cwFxPick(x.h, id); } }},
 cw_networkpulse:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, ext:{1:'dmg'}, mod:(s, X) => X.add('dmg', X.v[1] * X.done)},
 cw_tautweave:{now:x => buffApply(x.h, 'cwTaut', x.v[0])},
 cw_sharedbulwark:{im:v => ({block:v[0]}), main:{0:'block'}, ext:{1:'block'}, now:x => { if(x.res > 0) for(const u of living()) if(u !== x.rec) gainBlock(u, x.r(x.v[1]), true); }},
@@ -69083,7 +69113,13 @@ K.mod(s, X);
 const cwValSkip = r => { const K = CWK[r.key] || {}, m = {...(K.main || {}), ...(K.show || {})}; try { if(K.im){ const o = K.im(r.slots.map((x, i) => 1000 + i), 0); for(const k of ['dmg', 'block', 'heal']) if(o[k] >= 1000 && o[k] < 1100) m[o[k] - 1000] = k; } } catch(e){} return m; };
 
 const bold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
+const liveRec = () => { try { if(!(CND_CTX && CND_CTX.live)) return null; const t = cndDragTgt(); if(t) return t.hero ? t : null; const L = living(); return L.length === 1 ? L[0] : null; } catch(e){ return null; } };
 const liveOn = (line, X) => {
+if(/^If the hero /.test(line)){ const u = liveRec(); if(!u) return false;
+if(/is below 50% HP/.test(line)) return u.hp < u.maxHp / 2;
+if(/has a Resonating card in hand/.test(line)) return handHas(u, resHand);
+if(/has a Soulbound card in hand/.test(line)) return handHas(u, sbSoulbound);
+return false; }
 if(/Soulbind completed this round/.test(line)) return X.done > 0;
 if(/this card is Resonating/.test(line)) return X.res > 0;
 if(/this card is Soulbound/.test(line)) return X.soul;
@@ -70445,7 +70481,9 @@ const NM_CHANCE = [0.2, 0.3, 0.4, 0.5];
 const NM_KEY2ID = {}; NM_AFX_IDS.forEach(id => NM_KEY2ID[NM_AFX_D[id].key] = id);
 const nmIdx = () => Math.max(0, Math.min(3, (S.biomeIdx | 0)));
 const nmIsOmma = e => !!(e && !e.hero && (e.omma === true || e.key === 'ommathra' || e.key === 'b_ommathra'));
-const nmHas = (e, id) => !!(e && e.nmAfx && e.nmAfx.includes(id) && !e.dead);
+const nmHas = (e, id) => !!(e && e.nmAfx && !e.nmSham && e.nmAfx.includes(id) && !e.dead);
+
+function nmShamCopy(m, real){ if(!m || !real || !real.nmAfx || !real.nmAfx.length) return; m.nmAfx = real.nmAfx.slice(); m.nmV = {...(real.nmV || {})}; m.nmSt = {...(real.nmSt || {})}; m.nmSham = true; m.passive = m.passive || {}; for(const id of m.nmAfx) m.passive[NM_AFX_D[id].key] = 1; }
 function nmVal(e, id){
 const a = NM_AFX_D[id], i = nmIdx();
 if(nmIsOmma(e) && a.om != null) return a.om;
@@ -70563,7 +70601,7 @@ function nmAssign(list, kind){
 if(!nmOn() || PREVIEW) return;
 const idx = nmIdx(), used = new Set(), grp = {}, force = nmTestMode() && window.__NM_FORCE;
 for(const e of list){
-if(e.minion || e.echo || e.summoner || e.objOnly) continue;
+if(e.minion || e.echo || e.summoner || e.objOnly || e.mirage) continue;
 const always = e.boss || e.elite || nmIsOmma(e);
 if(force){ for(const id of [].concat(force)) if(NM_AFX_D[id]) nmGive(e, id); (e.nmAfx || []).forEach(id => used.add(id)); continue; }
 const roll = rng();
@@ -70575,6 +70613,7 @@ if(first && always && nmMod('twinTerrors')){ const sec = nmPick(e, list, used, [
 got.forEach(id => { nmGive(e, id); used.add(id); });
 if(e.group) grp[e.group] = got.slice();
 }
+for(const m of list) if(m.mirage) nmShamCopy(m, list.find(x => x.elk === m.elk && !x.mirage));
 }
 { const _f = evFightStart2; evFightStart2 = function(list, kind){ const r = _f.apply(this, arguments); try { nmAssign(list, kind); } catch(x){ console.error('nm assign', x); } return r; }; }
 
@@ -70606,7 +70645,7 @@ if(nmHas(A.e, 'venomous')) applyStatus(t, 'poison', A.e.nmV.venomous);
 if(nmHas(A.e, 'vampiric')) nmHeal(A.e, nmPct(r, A.e.nmV.vampiric));
 }
 if(t && !t.hero && !t.dead && S.actor && S.actor.hero && !S.dotTick){
-if(t.nmAfx && t.nmAfx.includes('thorned') && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){
+if(t.nmAfx && !t.nmSham && t.nmAfx.includes('thorned') && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){
 const h = S.actor, v = t.nmV.thorned; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorned!', 'status-f'); dealDamage(h, v); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){}
 }
 if(nmHas(t, 'undying') && t.boss && t.hp > 0 && !t.nmSt.undyingUsed && t.hp < t.maxHp / 2){
@@ -70631,7 +70670,7 @@ return r; }; }
 
 { const _as = applyStatus; applyStatus = function(u, key, n){
 try {
-if(n > 0 && u && !u.hero && !u.dead && u.nmAfx && u.nmAfx.includes('warded') && S.actor && S.actor.hero && !S.dotTick && (DEBUFF_SET.has(key) || ENEMY_DEBUFFS.includes(key))){
+if(n > 0 && u && !u.hero && !u.dead && u.nmAfx && !u.nmSham && u.nmAfx.includes('warded') && S.actor && S.actor.hero && !S.dotTick && (DEBUFF_SET.has(key) || ENEMY_DEBUFFS.includes(key))){
 const st = u.nmSt || (u.nmSt = {});
 if(st.wardR !== S.round){ st.wardR = S.round; st.wardN = 0; }
 if(st.wardN < (u.nmV.warded || 1)){ st.wardN++; floatText(u, 'Immune', 'blk'); if(!PREVIEW) updateUnit(u); return; }
@@ -70641,6 +70680,7 @@ return _as.apply(this, arguments); }; }
 
 
 { const _ke = killEnemy; killEnemy = function(e){
+if(e && e.nmSham) return _ke.apply(this, arguments);
 try { if(e && !e.dead && !PREVIEW && e.nmAfx && e.nmAfx.length) e.nmAfxK = e.nmAfx.slice(); } catch(err){}
 if(e && !e.dead && PREVIEW && nmOn()){
 if(e.nmAfx && e.nmAfx.includes('undying') && !e.boss && !(e.nmSt && e.nmSt.undyingUsed)){ e.nmSt = e.nmSt || {}; e.nmSt.undyingUsed = 1; e.hp = nmPct(e.maxHp, e.nmV.undying); e.block = 0; return; }
@@ -70724,6 +70764,21 @@ const pct = (n, p) => Math.max(1, Math.round(n * p / 100));
 const SINGLE = new Set(['normal', 'pierce', 'splash']);
 const typeOf = it => (it && (atkOf(it) || 'normal')) || 'normal';
 
+const markedHero = k => living().some(h => h.status && h.status[k] > 0);
+const HUNT_MARK = {smith:'thief', wolf:'prey', poach:'quarry'};
+const fixedTgt = (e, it) => {
+if(!e || !it) return false;
+const ev = e.elv || {}, up = id => !!(id && S.heroes[id] && !S.heroes[id].dead), x = it.elx;
+if(x === 'tangle' || x === 'punch') return !!(it.tg && it.tg.some(up));
+if(x === 'devour') return up(ev.tremor);
+if(x === 'crush') return !!(ev.grip && up(ev.grip.h));
+if(x === 'harvest') return markedHero('bloodroot');
+if(x === 'crossfire') return S.enemies.some(o => o !== e && !o.dead && (o.elk === 'tick' || o.elk === 'tock'));
+if(e.elk === 'phantomduel') return !(e.status && e.status.intangible) && living().some(h => ((ev.dmgBy || {})[S.round + ':' + h.id] || 0) > 0);
+if(e.key === 'b_sprout' && e.summoner) return markedHero('bloodroot') && S.enemies.some(o => o.id === e.summoner && o.elk === 'bloodbloom');
+return !!(e.efk && HUNT_MARK[e.efk] && markedHero(HUNT_MARK[e.efk])); };
+const hunts = (e, it) => has(e, 'hunting') && SINGLE.has(typeOf(it)) && !fixedTgt(e, it);
+
 
 const nmSplitOk = e => { const k = String(e.key || ''); const p = e.passive || {};
 return k.startsWith('b_') && !!BT[k.slice(2)] && !e.boss && !e.elite && !e.group && !e.minion && !e.summoner && !e.echo && !p.regrow && !p.hpReassemble && !/burrower/.test(k) && k !== 'b_slimeking'; };
@@ -70749,10 +70804,10 @@ const nmTaunted = e => { try { return !!(dmTauntedBy(e) || tauntHero() || (e.c3d
 { const _am = c3AtkMod; c3AtkMod = function(e, v){
 v = _am.apply(this, arguments);
 try {
-if(e && !e.hero && e.nmAfx && v > 0){
+if(e && !e.hero && e.nmAfx && !e.nmSham && v > 0){
 let m = 1;
 if(has(e, 'frenzied') && e.hp > 0 && e.hp < e.maxHp / 2) m *= 1 + (e.nmV.frenzied || 0) / 100;
-if(has(e, 'hunting') && e.intent && SINGLE.has(typeOf(e.intent)) && nmHunted(e) && !nmTaunted(e)) m *= 1 + (e.nmV.hunting || 0) / 100;
+if(e.intent && hunts(e, e.intent) && nmHunted(e) && !nmTaunted(e)) m *= 1 + (e.nmV.hunting || 0) / 100;
 if(m !== 1) v = Math.max(1, Math.round(v * m));
 }
 } catch(x){}
@@ -70761,7 +70816,7 @@ return v; }; }
 { const _at = atkTargets; atkTargets = function(e, it){
 let r = _at.apply(this, arguments);
 try {
-if(e && has(e, 'hunting') && SINGLE.has(typeOf(it)) && !nmTaunted(e)){
+if(e && hunts(e, it) && !nmTaunted(e)){
 const g = nmHunted(e), L = formationLiving();
 if(g && L.includes(g)){ const j = L.indexOf(g), type = typeOf(it);
 if(type === 'pierce') r = [[g, 1], ...(L[j + 1] ? [[L[j + 1], 0.5]] : [])];
@@ -70774,7 +70829,7 @@ return r; }; }
 { const _ih = intentHTML; intentHTML = function(e){
 const r = _ih.apply(this, arguments);
 try {
-if(r && e && has(e, 'hunting') && e.intent && e.intent.dmg && SINGLE.has(typeOf(e.intent))){
+if(r && e && e.intent && e.intent.dmg && hunts(e, e.intent)){
 const g = nmHunted(e);
 if(g){ const txt = nmTaunted(e) ? `Hunting <b>${heroLabel(g.id)}</b> (Taunt overrides the hunt)` : `Hunting: focuses <b>${heroLabel(g.id)}</b> (+${e.nmV.hunting}% damage)`;
 const ic = `<span class="ti">${SVG.nmHunting || ''}</span>`;
@@ -70912,7 +70967,7 @@ return _as.apply(this, arguments); }; }
 
 { const _dd = dealDamage; dealDamage = function(t, amount){
 const r = _dd.apply(this, arguments);
-try { if(t && !t.hero && !t.echo && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !NMX.mute && amount > 0){
+try { if(t && !t.hero && !t.echo && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){
 const th = sxSum(t, 'thorn');
 if(th > 0){ const h = S.actor; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorns!', 'status-f'); dealDamage(h, th); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){} } } } catch(x){ console.error('nm sx thorns', x); }
 return r; }; }
@@ -74453,7 +74508,7 @@ prev[a.id] = now;
 if(was !== true || now || !optOn('autoHero')) return;
 clearTimeout(autoT); const id = a.id;
 autoT = setTimeout(() => {
-try { if(S.phase !== 'hero' || S.active !== id || S.selected !== null || (window.DRAG && DRAG.active) || canAct(S.heroes[id])) return;
+try { if(S.phase !== 'hero' || S.active !== id || S.selected !== null || DRAG.active || canAct(S.heroes[id])) return;
 const l = ownList(); if(l.length < 2) return;
 const i = l.findIndex(x => x.id === id);
 for(let k = 1; k < l.length; k++){ const n = l[(i + k) % l.length]; if(canAct(n)){ switchHero(n.id); return; } }
@@ -74464,11 +74519,11 @@ const w = function(){ const r = f.apply(this, arguments); soon(); return r; };
 eval(nm + ' = w'); } catch(e){} });
 
 
-const blocked = () => { try { return menuOpen() || viewerOpen() || $('#confirm').classList.contains('show') || $('#gemScreen').classList.contains('show') || $('#overlay').classList.contains('show') || (window.DRAG && DRAG.active) || document.getElementById('mhDlg'); } catch(e){ return true; } };
+const blocked = () => { try { return menuOpen() || viewerOpen() || $('#confirm').classList.contains('show') || $('#gemScreen').classList.contains('show') || $('#overlay').classList.contains('show') || DRAG.active || document.getElementById('mhDlg'); } catch(e){ return true; } };
 const typing = t => t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || (t && t.isContentEditable);
 addEventListener('keydown', ev => {
 if(!live() || S.phase !== 'hero') return;
-if(ev.key === 'Tab'){ if(typing(ev.target) || (window.DRAG && DRAG.active)) ev.stopImmediatePropagation(); return; }
+if(ev.key === 'Tab'){ if(typing(ev.target) || DRAG.active) ev.stopImmediatePropagation(); return; }
 const m = /^Digit([1-4])$/.exec(ev.code || '');
 if(!m || !ev.shiftKey || ev.ctrlKey || ev.altKey || ev.metaKey) return;
 if(typing(ev.target) || blocked()) return;
@@ -74603,7 +74658,7 @@ return r; }; }
 const TUT_ENABLED = true;
 const avail = () => TUT_ENABLED || window.TUT_FORCE === true;
 const TIPS_KEY = 'dc-tips';
-const LS = window.localStorage;
+const LS = (() => { try { return window.localStorage; } catch(e){ return null; } })() || {length:0, key:() => null, getItem:() => null, setItem(){}, removeItem(){}};
 const _lsSet = Storage.prototype.setItem, _lsRem = Storage.prototype.removeItem;
 const G = window.TUTG = {on:false, step:-1, pressed:false, won:false, ended:false, hov:{}, lastAct:0, calmAt:0, started:0};
 
@@ -75474,8 +75529,8 @@ window.tipsDebug = {TIPS, INTRO, pump, get cur(){ return cur; }, state};
 
 (function(){
 const ST = window.ST_TRANS = {active:null};
-const K = () => { try { return Math.max(.6, Math.min(1, 1 / ((window.OPT && OPT.speed) || 1))); } catch(e){ return 1; } };
-const off = () => { try { return (typeof gxOff === 'function' && gxOff()) || (window.OPT && OPT.noFx); } catch(e){ return false; } };
+const K = () => { try { return Math.max(.6, Math.min(1, 1 / (OPT.speed || 1))); } catch(e){ return 1; } };
+const off = () => { try { return (typeof gxOff === 'function' && gxOff()) || OPT.noFx; } catch(e){ return false; } };
 
 const PRESET = {room:[170, .92, 30, 230], menu:[150, .85, 0, 200], big:[220, 1, 70, 260]};
 const presetOf = k => (k === 'boss' || k === 'biome') ? PRESET.big : k === 'menu' ? PRESET.menu : PRESET.room;
@@ -75760,7 +75815,7 @@ try { for(const k of ['massfling', 'ac2_swallow', 'bb_openveins', 'db2_feverbrea
 
 const META_NODES = [["start","start",0,"","Start","",800,820,"#b08ae8",-1],["V1","s",1,"Vitality","+1 Max HP","+1 max HP.",800,708,"#4fc46a",-1],["VH1","s",1,"Vitality","+1 Max HP","+1 max HP.",742,618,"#4fc46a",-1],["VB1","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",858,618,"#4fc46a",-1],["VC","c",2,"Vitality","Class Talent","",800,501,"#4fc46a",0],["VHN","n",2,"Vitality","Toughness","+4 max HP.",670,528,"#4fc46a",-1],["VH2","s",1,"Vitality","+1 Max HP","+1 max HP.",660,436,"#4fc46a",-1],["VHN2","n",2,"Vitality","Vigor","Resting at a campfire heals 10% more.",631,357,"#4fc46a",-1],["VH3","s",1,"Vitality","+1 Max HP","+1 max HP.",603,278,"#4fc46a",-1],["VHK","k",3,"Vitality","Hardy","At the start of each biome: +3 max HP for the rest of the run.",570,189,"#4fc46a",-1],["VBN","n",2,"Vitality","Drilled","At run start, 1 random Block card in your starting deck is upgraded.",930,528,"#4fc46a",-1],["VB2","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",940,436,"#4fc46a",-1],["VBN2","n",2,"Vitality","Bulwark","Block cards give +1 Block per target. Block on a single hero: +2 (like gems).",969,357,"#4fc46a",-1],["VB3","s",1,"Vitality","Brace","Round 1 of each fight: +1 Block.",997,278,"#4fc46a",-1],["VBK","k",3,"Vitality","Steadfast","At the end of your turn, up to 5 Block is kept.",1030,189,"#4fc46a",-1],["M1","s",1,"Strength","Bloodletting","When the hero kills an enemy, heal 1 HP.",907,785,"#e0503a",-1],["M2L","s",1,"Strength","+1 Max HP","+1 max HP.",978,709,"#e0503a",-1],["M2R","s",1,"Strength","+1 Max HP","+1 max HP.",1009,805,"#e0503a",-1],["MNL","n",2,"Strength","Sharpen","Damage cards deal +1 damage per hit. Single-hit damage: +2 (like gems).",1045,615,"#e0503a",-1],["MM3","n",2,"Strength","Battle-Tested","At run start, 1 random Attack in your starting deck is upgraded.",1104,721,"#e0503a",-1],["MCR","c",2,"Strength","Class Talent","",1118,842,"#e0503a",1],["M4","s",1,"Strength","+1 Max HP","+1 max HP.",1189,694,"#e0503a",-1],["MN2","n",2,"Strength","Executioner","Enemies below 25% HP take +1 damage per hit from damage cards, +2 from single-hit damage.",1269,668,"#e0503a",-1],["M5","s",1,"Strength","+1 Max HP","+1 max HP.",1349,642,"#e0503a",-1],["MK","k",3,"Strength","Ambush","Round 1 of each fight: +2 Energy and draw 1 card.",1439,612,"#e0503a",-1],["F1","s",1,"Fortune","+10 Gold","+10 starting gold.",866,911,"#e8b83a",-1],["F2L","s",1,"Fortune","+10 Gold","+10 starting gold.",961,955,"#e8b83a",-1],["F2R","s",1,"Fortune","Bounty","+5 gold after each Elite fight.",879,1015,"#e8b83a",-1],["FNL","n",2,"Fortune","Prospector","Once per biome: the next gem you find is one tier higher.",1071,989,"#e8b83a",-1],["FM3","n",2,"Fortune","Keen Eye","Card rewards have slightly better rarity (+3% chance for Rare or higher).",988,1078,"#e8b83a",-1],["FCR","n",2,"Fortune","Gem Sense","Found gems have slightly better tiers (+5% chance for a higher tier).",877,1130,"#e8b83a",-1],["F4","s",1,"Fortune","+10 Gold","+10 starting gold.",1040,1151,"#e8b83a",-1],["FN2","n",2,"Fortune","Haggler","All shop prices -10%.",1090,1219,"#e8b83a",-1],["F5","s",1,"Fortune","+10 Gold","+10 starting gold.",1139,1287,"#e8b83a",-1],["FK","k",3,"Fortune","Spoils of War","The first Elite of each biome drops one additional gem.",1195,1364,"#e8b83a",-1],["C1","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",734,911,"#5a8ae8",-1],["C2L","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",721,1015,"#5a8ae8",-1],["C2R","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",639,955,"#5a8ae8",-1],["CNL","n",2,"Artifice","Thrift","Each further Card Remove costs only 15 gold more instead of 25.",723,1130,"#5a8ae8",-1],["CM3","n",2,"Artifice","Reforge","At run start: transform 1 starting card (choose 1 of 3, Uncommon at most).",612,1078,"#5a8ae8",-1],["CCR","c",2,"Artifice","Class Talent","",529,989,"#5a8ae8",2],["C4","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",560,1151,"#5a8ae8",-1],["CN2","n",2,"Artifice","Greater Reforge","At run start: transform 2 more starting cards, same rules as Reforge.",510,1219,"#5a8ae8",-1],["C5","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",461,1287,"#5a8ae8",-1],["CK","k",3,"Artifice","Purge","1 free Card Remove per biome.",405,1364,"#5a8ae8",-1],["CCF","n",2,"Artifice","Cleansing Fire","Campfires offer an extra button, Remove a card (instead of Rest or Upgrade).",406,1117,"#5a8ae8",-1],["S1","s",1,"Support","+1 Max HP","+1 max HP.",693,785,"#3fc9c0",-1],["S2L","s",1,"Support","+1 Max HP","+1 max HP.",591,805,"#3fc9c0",-1],["S2R","s",1,"Support","+1 Max HP","+1 max HP.",622,709,"#3fc9c0",-1],["SNL","n",2,"Support","Campfire Tales","When the hero rests at a campfire, all other heroes heal 10%.",482,842,"#3fc9c0",-1],["SM3","n",2,"Support","Practiced","At run start, 1 random Skill in your starting deck is upgraded.",496,721,"#3fc9c0",-1],["SCR","c",2,"Support","Class Talent","",555,615,"#3fc9c0",3],["S4","s",1,"Support","+1 Max HP","+1 max HP.",411,694,"#3fc9c0",-1],["SN2","n",2,"Support","Soothe","Healing gives +1 HP per target. Healing a single hero: +2 (like gems).",331,668,"#3fc9c0",-1],["S5","s",1,"Support","+1 Max HP","+1 max HP.",251,642,"#3fc9c0",-1],["SK","k",3,"Support","Overflow","Overheal on a hero becomes Block (up to 5 per turn).",161,612,"#3fc9c0",-1],["JVMa","s",1,"","+1 Max HP","+1 max HP.",1004,453,"#b08ae8",-1],["JVM","j",2,"","Vanguard","When the hero kills an enemy, gain 2 Block.",1086,426,"#b08ae8",-1],["JVMb","s",1,"","+1 Max HP","+1 max HP.",1086,513,"#b08ae8",-1],["JMFa","s",1,"","+1 Max HP","+1 max HP.",1212,900,"#b08ae8",-1],["JMF","j",2,"","Plunder","+15 gold after each Elite fight.",1263,971,"#b08ae8",-1],["JMFb","s",1,"","+5 Gold","+5 starting gold.",1181,997,"#b08ae8",-1],["JFCa","s",1,"","+5 Gold","+5 starting gold.",851,1237,"#b08ae8",-1],["JFC","j",2,"","Layaway","Freeze 1 card or gem in a shop: it returns in the next shop.",800,1307,"#b08ae8",-1],["JFCb","s",1,"","+1 Max HP","+1 max HP.",749,1237,"#b08ae8",-1],["JCSa","s",1,"","+1 Max HP","+1 max HP.",419,997,"#b08ae8",-1],["JCS","j",2,"","Second Wind","When the hero upgrades a card at a campfire, heal 8 HP.",337,971,"#b08ae8",-1],["JCSb","s",1,"","+1 Max HP","+1 max HP.",388,900,"#b08ae8",-1],["JSVa","s",1,"","+1 Max HP","+1 max HP.",514,513,"#b08ae8",-1],["JSV","j",2,"","Lifebond","+2 max HP. Healing the hero receives is increased by 2. Overheal on the hero heals the hero with the lowest HP (up to 3 per turn).",514,426,"#b08ae8",-1],["JSVb","s",1,"","+1 Max HP","+1 max HP.",596,453,"#b08ae8",-1]];
 const META_EDGES = [["start","V1"],["V1","VH1"],["VH1","VHN"],["VHN","VH2"],["VH2","VHN2"],["VHN2","VH3"],["VH3","VHK"],["V1","VB1"],["VB1","VBN"],["VBN","VB2"],["VB2","VBN2"],["VBN2","VB3"],["VB3","VBK"],["VH1","VC"],["VB1","VC"],["start","M1"],["M1","M2L"],["M2L","MNL"],["M1","M2R"],["M2R","MCR"],["M2L","MM3"],["MM3","M4"],["M4","MN2"],["MN2","M5"],["M5","MK"],["M2R","MM3"],["start","F1"],["F1","F2L"],["F2L","FNL"],["F1","F2R"],["F2R","FCR"],["F2L","FM3"],["FM3","F4"],["F4","FN2"],["FN2","F5"],["F5","FK"],["F2R","FM3"],["start","C1"],["C1","C2L"],["C2L","CNL"],["C1","C2R"],["C2R","CCR"],["C2L","CM3"],["CM3","C4"],["C4","CN2"],["CN2","C5"],["C5","CK"],["C2R","CM3"],["C4","CCF"],["start","S1"],["S1","S2L"],["S2L","SNL"],["S1","S2R"],["S2R","SCR"],["S2L","SM3"],["SM3","S4"],["S4","SN2"],["SN2","S5"],["S5","SK"],["S2R","SM3"],["VBN","JVMa"],["JVMa","JVM"],["JVM","JVMb"],["JVMb","MNL"],["MCR","JMFa"],["JMFa","JMF"],["JMF","JMFb"],["JMFb","FNL"],["FCR","JFCa"],["JFCa","JFC"],["JFC","JFCb"],["JFCb","CNL"],["CCR","JCSa"],["JCSa","JCS"],["JCS","JCSb"],["JCSb","SNL"],["SCR","JSVa"],["JSVa","JSV"],["JSV","JSVb"],["JSVb","VHN"]];
-const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: damage cards deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Counterstrike uses 40% instead of 33% of the Gladiator's Block.","At run start, 1 starting card gets a fitting Uncommon gem.","The Gladiator's Block cards on other heroes give +1 Block."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2. In Wrath: the same bonus as damage on enemies below 50% / 25% HP."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Damage cards played while Invisible: +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Damage cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Damage cards deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that deal damage deal +2 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
+const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: damage cards deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Counterstrike uses 40% instead of 33% of the Gladiator's Block.","At run start, 1 starting card gets a fitting Uncommon gem.","The Gladiator's Block cards on other heroes give +1 Block."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2. In Wrath: the same bonus as damage on enemies below 50% / 25% HP."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Damage cards played while Invisible: +3 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Damage cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Damage cards deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that deal damage deal +2 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
 const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Strength",1439,560,"#e0503a"],["Fortune",1248,1444,"#e8b83a"],["Artifice",352,1444,"#5a8ae8"],["Support",161,560,"#3fc9c0"]];
 
 
@@ -76059,7 +76114,8 @@ if(L.length) pick(L).upgraded = true; }
 updateUnit(h); }
 }
 const mfxReforgeN = h => (metaHas(h, 'CM3') ? 1 : 0) + (metaHas(h, 'CN2') ? 2 : 0);
-{ const _as = afterSpecs; afterSpecs = function(){
+{ const _as = afterSpecs; META_FX.dflt = () => { try { mfxStartRng(); } catch(e){ console.error(e); } return _as(); };
+afterSpecs = function(){
 try { mfxSetMeta(); mfxStartFlat(); } catch(e){ console.error(e); }
 S.mfx = {hb:-1, el:{}, rf:null, vf:-1, shopN:0};
 const rf = {}; let any = false;
@@ -76083,7 +76139,7 @@ else if(a.k === 'rfsel' && q.step === 0){ const c = h.deck.find(x => x.id === a.
 else if(a.k === 'rfopt' && q.step === 1){ const key = q.opt[a.i | 0]; if(!key) return; const i = h.deck.findIndex(x => x.id === q.old); if(i < 0) return;
 h.deck[i] = newCard(key); q.left--; q.step = 0; q.old = null; q.opt = []; if(q.left <= 0) q.done = true; }
 else return;
-if(Object.values(st).every(x => x.done)){ S.mfx.rf = null; try { hideOverlay(); } catch(e){} const f = META_FX.after; META_FX.after = null; if(f){ f(); try { refreshUI(); } catch(e){} } }
+if(Object.values(st).every(x => x.done)){ S.mfx.rf = null; try { hideOverlay(); } catch(e){} const f = META_FX.after || META_FX.dflt; META_FX.after = null; if(f){ f(); try { refreshUI(); } catch(e){} } }
 else mfxRfRender();
 }
 function mfxRfRender(){
@@ -76256,6 +76312,8 @@ if(sp === 'stormweaver' && has('MCR') && k === 'sparkarrow' && s.dmg > 0) s.dmg 
 if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
 if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
 if(sp === 'nightfighter' && has('MCR') && s.consumePayback > 0 && s.dmg > 0) s.dmg += 4;
+if(sp === 'elemental' && d.el === 'fire' && has('MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; }
+if(sp === 'elemental' && d.el === 'ice' && has('SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; }
 if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
@@ -76264,15 +76322,19 @@ try { if(c && s && mfxOn() && mcAnyCls()){ const h = heroOfCard(c); if(h && h.he
 return s; }; }
 
 
+{ const _pi = playCardInner; playCardInner = async function(h){ const nb = h && h.spec === 'assassin'; if(nb) h._mcInv = !!h.status.invis;
+try { return await _pi.apply(this, arguments); } finally { if(nb) delete h._mcInv; } }; }
+
+
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
 try { if(K && (K.atk || K.dmgc) && mcOn(h) && mcAnyCls()){ const sp = h.spec;
 if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
-if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
+if(sp === 'assassin' && metaHas(h, 'MCR') && (h.status.invis || h._mcInv)) amount += 3;
 if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
 if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
-if(sp === 'drunkmaster' && !PREVIEW && t && !t.hero){
+if(sp === 'drunkmaster' && t && !t.hero){
 if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round) amount += 1; t.mcHit[h.id] = S.round; }
-if(metaHas(h, 'VC') || metaHas(h, 'SCR')){ if(h.mcHn && h.mcHn.r === S.round) h.mcHn.n++; else h.mcHn = {r:S.round, n:1};
+if(!PREVIEW && (metaHas(h, 'VC') || metaHas(h, 'SCR'))){ if(h.mcHn && h.mcHn.r === S.round && h.mcHn.f === S.fight) h.mcHn.n++; else h.mcHn = {f:S.fight, r:S.round, n:1};
 if(h.mcHn.n % 5 === 0){ if(metaHas(h, 'VC')) gainBlock(h, 2, true); if(metaHas(h, 'SCR')){ const l = mcLowest(); if(l) gainBlock(l, 2, true); } } } } } } catch(e){ console.error(e); }
 let out = _kh.apply(this, [h, s, t, K, amount]);
 try { if(K && (K.atk || K.dmgc) && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}
@@ -76374,9 +76436,7 @@ return r; }; }
 
 { const _p = m2Pre; m2Pre = function(h, c, s, d, target, recipient){ const MX = _p.apply(this, arguments);
 try { if(h && h.spec === 'elemental' && mfxOn() && d && d.el){
-if(d.el === 'fire' && mcHas(h, 'MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; }
-if(d.el === 'light' && mcHas(h, 'MCR') && MX && (s.dmg > 0 || s.dmgMax > 0 || MX.lnMax > 0)){ MX.lnMin += 1; MX.lnMax += 1; }
-if(d.el === 'ice' && mcHas(h, 'SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; } } } catch(e){ console.error(e); }
+if(d.el === 'light' && mcHas(h, 'MCR') && MX && (s.dmg > 0 || s.dmgMax > 0 || MX.lnMax > 0)){ MX.lnMin += 1; MX.lnMax += 1; } } } catch(e){ console.error(e); }
 return MX; }; }
 
 
@@ -76440,7 +76500,7 @@ if(m && m.inDanger && metaHas(s, 'SCR')){ const pa = S.actor; S.actor = s; try {
 try { if(n && !PREVIEW && mcHas(h, 'SCR')) heal(h, 5); } catch(e){} return r; }; }
 { const _nm = nightmare; nightmare = function(e){
 const live = !!(e && !e.dead);
-try { if(live && !PREVIEW && mfxOn() && mcFind('dreamweaver', 'MCR') && typeof NIGHTMARE_PCT !== 'undefined'){
+try { if(live && mfxOn() && mcFind('dreamweaver', 'MCR') && typeof NIGHTMARE_PCT !== 'undefined'){
 const base = e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * c3DEMult() * (e.nmBoost || 1); if(base > 0) e.nmBoost = (e.nmBoost || 1) * (base + 3) / base; } } catch(x){}
 const r = _nm.apply(this, arguments);
 try { if(live && !PREVIEW && mfxOn()){ const d = mcFind('dreamweaver', 'VC'); if(d) gainBlock(d, 4); } } catch(x){}
@@ -76459,10 +76519,6 @@ if(!r || r === h || r.spec === 'melody'){ const L = living().filter(u => u !== h
 const out = await _kp.apply(this, arguments);
 try { if(r && !r.dead) applyStatus(r, 'strength', 1); } catch(e){}
 return out; }; }
-{ const _ap = sgAllyPlayed; sgAllyPlayed = function(h){ _ap.apply(this, arguments);
-try { if(!PREVIEW) for(const m of living()){ if(m === h || m.spec !== 'melody' || !mcHas(m, 'SCR') || !sgMelLv(m, 'melancholy')) continue;
-const L = []; for(const x of living()) for(const key of HERO_DEBUFF_KEYS) if((x.status[key] || 0) > 0) L.push([x, key]);
-if(!L.length) continue; const [x, key] = pick(L); x.status[key]--; if(!x.status[key]) delete x.status[key]; sgFloat(x, `${STATUS_LABEL[key] || key} −1`, 'heal-f'); updateUnit(x); } } catch(e){ console.error(e); } }; }
 { const _sd = sgShutdown; sgShutdown = async function(h){ await _sd.apply(this, arguments); try { if(!PREVIEW && h && h.spec === 'dissrapper' && !h.dead && mcHas(h, 'VC')) gainBlock(h, 5); } catch(e){} }; }
 { const _tu = sgTumult; sgTumult = async function(h){ const on = h && h.spec === 'dissrapper' && mcHas(h, 'MCR'); if(on) h.mcTum = 1; try { return await _tu.apply(this, arguments); } finally { if(on) delete h.mcTum; } }; }
 { const _sk = sgStrike; sgStrike = function(a, e, amount, o){ try { if(o && o.credit && o.credit.mcTum && o.buffs) amount += 1; } catch(x){} return _sk.call(this, a, e, amount, o); }; }
@@ -81389,7 +81445,7 @@ return; }
 if(RAD_CEL3.has(c.key)){ await sleep(120); const u = P.u, d0 = [(u.status.hymn || 0) - P.k0[0], (u.status.bened || 0) - P.k0[1], (u.status.constel || 0) - P.k0[2]];
 for(const e of L){ if(e.dead) continue;
 if(d0[0] > 0) applyStatus(e, 'hymn', d0[0]);
-if(d0[1] > 0){ e.status.bened = (e.status.bened || 0) + d0[1]; updateUnit(e); }
+if(d0[1] > 0){ if(!e.status.bened) e.m2bt = 0; e.status.bened = (e.status.bened || 0) + d0[1]; updateUnit(e); }
 if(d0[2] > 0 && x.constel){ const had = e.m2constel > 0; e.m2constel = had ? Math.min(e.m2constel, x.constel) : x.constel; if(!had) e.m2cbase = e.m2tick || 0; e.status.constel = (e.status.constel || 0) + d0[2]; updateUnit(e); } }
 return; }
 const u = P.u, hots = (u.m2hot || []).slice(P.hn).map(q => ({...q})), laters = (u.m2later || []).slice(P.ln).map(q => ({...q}));
@@ -89153,7 +89209,7 @@ if(x.swCS){ if(x.swCSadd) swCloudAdd(h, x.swCSadd); swCloudAdd(h, swCloud(h)); }
 if(x.swSp) swGive(h, x.swSp);
 if(s.swGS) swGive(h, 1);
 if(s.swHV) swGive(h, 3);
-if(x.swLR && s.swMomSpent) swGive(h, 1);
+if(x.swLR && s.swMomSpent) swGive(h, s.swMomSpent);
 if(x.swLC && T.sparks >= 2) c3Energy(h, x.swLC);
 if(x.swSiphon && swCloud(h) >= x.swSiphon){ swCloudSet(h, swCloud(h) - x.swSiphon); c3Energy(h, 1); drawCards(h, x.swSiphonD || 1); }
 if(x.swSuper) applyStatus(h, 'swSuper', x.swSuper);
@@ -89238,7 +89294,7 @@ swGS:() => cnd(cndOn('swMom', 2), 'Spend 2 Momentum: add 1 Spark Arrow to your h
 swGF:(s, x, b, V) => cnd(cndOn('swMom', 2), `Spend 2 Momentum: +${V('swGF')} damage.`),
 swHV:() => cnd(cndOn('swMom', 3), 'Spend 3 Momentum: add 3 Spark Arrows to your hand.'),
 swRT:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: gain ${V('swRT')} Thundercloud per Momentum.`),
-swLR:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: add 1 Spark Arrow and gain ${V('swLR')} Thundercloud per Momentum.`),
+swLR:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum. For each Momentum spent: add 1 Spark Arrow and gain ${V('swLR')} Thundercloud.`),
 swLC:(s, x) => cnd(cndOn('swSpark', 2), `If you played 2+ Spark Arrows this turn: gain ${x.swLC} Energy.`),
 swSiphon:(s, x, b, V) => cnd(cndOn('swCloud', x.swSiphon), `Spend ${V('swSiphon')} Thundercloud: gain 1 Energy and draw ${V('swSiphonD')} ${swPl(x.swSiphonD, 'card')}.`),
 };
@@ -89815,7 +89871,7 @@ if(dd.rfFoil) dd.rfFoil(s, o); }; }
 
 Object.assign(GEM_TYPES, {
 relaygem:{name:'Mercy Gate', spec:'rift', minTier:2, color:'#8fd6b4', adj:'Merciful', fx:t => t >= 6 ? 'When played: every hero with Portal heals 5 HP. Only on Self cards' : `When played: every hero with Portal heals ${t - 1} HP. Only on Self cards`},
-gategem:{name:'Gateway', spec:'rift', minTier:3, color:'#a070ff', adj:'Gated', fx:t => t >= 6 ? 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)' : 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)'},
+gategem:{name:'Gateway', spec:'rift', minTier:3, color:'#a070ff', adj:'Gated', fx:() => 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)'},
 });
 { const L = SPEC_GEMS.rift = SPEC_GEMS.rift || []; ['relaygem', 'gategem'].forEach(k => { if(!L.includes(k)) L.push(k); }); L.sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); }
 try { ['relaygem', 'gategem'].forEach(k => { if(!PRISM_TYPES.includes(k)) PRISM_TYPES.push(k); GEM_TYPES[k].prism = true; }); } catch(e){}
@@ -89827,7 +89883,7 @@ try { if(c && c.gems && c.gems.length){
 const x = {...(s.ax || {})}; let ch = false;
 for(const g of c.gems){ if(g.rune) continue; const f = g.fleeting ? FLEET_MULT : 1;
 if(g.type === 'relaygem' && g.tier >= 2){ x.rfMercy = (x.rfMercy || 0) + (g.tier - 1) * f; ch = true; }
-if(g.type === 'gategem' && g.tier >= 3){ const single = cardD(c).type === 'attack' && s.dmg > 0 && !s.aoe && !s.random && (s.hits || 1) <= 1; x.rfGate = (x.rfGate || 0) + (single && g.tier < 6 ? 2 : 1); ch = true; } }
+if(g.type === 'gategem' && g.tier >= 3){ const single = cardD(c).type === 'attack' && s.dmg > 0 && !s.aoe && !s.random && (s.hits || 1) <= 1; x.rfGate = (x.rfGate || 0) + (single ? 2 : 1); ch = true; } }
 if(ch){ s.ax = x; if(!x.c3) x.c3 = 'rf'; } } } catch(e){ console.error(e); }
 return s; }; }
 { const _dp = krDescPost; krDescPost = function(c, s, d, L){
@@ -89974,7 +90030,7 @@ const lost = Object.keys(UP).filter(k => !D[k]); if(lost.length) console.warn('r
 
 D.ra_prismcitadel.c3fix = (s, x, L) => { const i = L.findIndex(l => /^ALL heroes gain <b[^>]*>\d+<\/b> Portal/.test(l)); const j = L.findIndex(l => /Block\.?$/.test(l) && /^ALL heroes/.test(l)); if(i >= 0 && j >= 0){ L[j] = L[j].replace(/\.$/, '') + ' and ' + L[i].replace(/^ALL heroes gain /, '').replace(/\.$/, '') + '.'; L.splice(i, 1); } };
 D.ra_openportal.c3fix = (s, x, L) => { const i = L.findIndex(l => /Portal\.$/.test(l)); if(i > 0) L.unshift(L.splice(i, 1)[0]); };
-D.ra_wormhole.c3fix = D.ra_openportal.c3fix = D.ra_openportal.c3fix;
+D.ra_wormhole.c3fix = D.ra_openportal.c3fix;
 Object.assign(C3_FOILCOST, {});
 try { C3_FOILCOST.add('raLiving'); } catch(e){}
 c3Add(D, 'ranger', 'rift');
@@ -90029,9 +90085,9 @@ if(x.rfFewest) rfPortalAdd(rfFewest(), x.rfFewest);
 if(x.rfAnchor) living().forEach(u => { if(portalOf(u) > 0){ if(s.rfMend) rfHealU(u, rfSc(x.rfAnchor, s.rfCF), h); else gainBlock(u, x.rfAnchor, true); } });
 if(x.rfMirror && rec !== h){ if(s.rfMend){ if(s.rfMendB) rfHealU(h, s.rfMendB, h); } else if(s.block) gainBlock(h, s.block, true); }
 if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:s.rfMend ? rfSc(x.rfPhase, s.rfCF) : x.rfPhase, ...(s.rfMend ? {heal:1} : {})}); }
-if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, rfSc(x.rfBreach, s.rfCF || 1), true); rfLose(u); rfFx(u, 4); } }
+if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, rfSc(x.rfBreach, s.rfCF || 1), true); rfLose(u); rfFx(u, 4); } }
 else if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
-for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; { const pa = S.actor; S.actor = u; try { dealDamage(t, x.rfBreach); } finally { S.actor = pa; } } rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
+for(const u of living()){ if(portalOf(u) <= 0 || !t || t.dead) continue; { const pa = S.actor; S.actor = u; try { dealDamage(t, x.rfBreach); } finally { S.actor = pa; } } rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
 if(x.rfHorizon) living().forEach(u => { if(portalOf(u) > 0) applyStatus(u, 'raHorizon', 1); });
 if(x.rfCleanse) living().forEach(rfCleanse1);
 if(x.rfAllEnergy) living().forEach(u => c3Energy(u, x.rfAllEnergy));
@@ -90171,7 +90227,6 @@ if(D.s.random) return 'Random targets';
 const hero = D.block || D.heal || D.portal;
 if(!D.singleEnemy && !hero) return D.s.pull || D.mode === 'pierce' || D.mode === 'front' || D.mode === 'back' ? 'Positional attack' : D.blockAll || D.healAll ? 'Already hits ALL' : 'No single target';
 if(D.relay && (D.block || D.heal)) return 'Relay would be useless';
-if(D.selfGem === false && false) return '';
 return '';
 },
 apply(s, c, D){
@@ -90192,7 +90247,7 @@ rn_focus:{
 fits(D){
 if(D.power) return 'Not on Power cards';
 const all = D.blockAll || D.healAll || D.portalAll;
-if(D.mode === 'aoe' || D.mode === 'random') return D.selfGem && false ? '' : '';
+if(D.mode === 'aoe' || D.mode === 'random') return '';
 if(D.mode === 'single' || D.mode === 'pierce' || D.mode === 'front' || D.mode === 'back' || D.mode === 'splash') { if(!all && !(D.s.weakAll || D.s.vulnAll || D.s.markAll)) return 'Already single target'; }
 if(all) return '';
 if(D.s.weakAll || D.s.vulnAll || D.s.poisonAll || D.s.burnAll || D.s.iceAll || D.s.markAll) return '';
@@ -90334,7 +90389,6 @@ function rfSame(a, b){ if(RF_CMP.some(k => a[k] !== b[k])) return false; const x
 function rfApplyRune(s, c){
 const k = rfRuneKey(c.rune); if(!k) return;
 const D = rfDesc(c);
-if(RUNE_FX[k].fits(D) && !c.rune.temp && !c.wormFrom && false) return;
 RUNE_FX[k].apply(s, c, D); s.rfRune = k;
 }
 { const _st = stats; stats = function(c){
