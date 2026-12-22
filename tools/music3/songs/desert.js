@@ -403,7 +403,7 @@ M3.layer('desert_boss', 'desert_boss3', {
 const CAMP = 'e3:1 b3:1 c#4:1.5 a3:.5 | b3:4 | g#3:1 f#3:1 e3:1.5 d#3:.5 | e3:4 | g#3:1 b3:1 e4:1.5 d#4:.5 | c#4:2 e4:1 c#4:1 | a3:2 f#3:1 d#3:1 | e3:4 |';
 const C_A = 'E:2 A/C#:2 | E | E:2 B:2 | E | E/G# | A | F#m7:2 B:2 | E';
 M3.defSong('desert_camp', {
-  bpm: 60, meter: 4, room: 'open', wet: 0.36, gain: 1.9,
+  bpm: 60, meter: 4, room: 'open', wet: 0.36, gain: 2.1,
   tracks: {
     oud:   {inst: 'oud_d', vol: 1.1, pan: -0.2, rev: 0.4},
     ney:   {inst: 'ney_d', vol: 0.7, pan: 0.15, rev: 0.55, legato: 1, attack: 0.12},

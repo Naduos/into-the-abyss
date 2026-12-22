@@ -19,11 +19,11 @@ const fix = (o) => Object.assign({pitched: false, roots: [60]}, o);
 
 /* ---------- Ney ---------- */
 const NEY_F = [[700, 500, 0.5], [1500, 900, 0.25]];
-M3.defInst('ney_d', {type: 'sus', roots: span(50, 86, 6), sr: 22050, stereo: false, L: 2.5, A: 0.7, attack: 0.07, release: 0.32, gain: 0.95, range: [50, 88],
+M3.defInst('ney_d', {type: 'sus', roots: span(50, 86, 6), sr: 22050, stereo: false, L: 2.5, A: 0.7, attack: 0.07, release: 0.32, gain: 0.88, range: [50, 88],
   voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [5.4, 18, 0.45], drift: 7, atk: 0.11, scoop: [-28, 0.12],
     harm: (k, f) => [1, 0.18, 0.2, 0.06, 0.07, 0.02, 0.025][k - 1] * formantGain(k * f, NEY_F, 0.6) * lpw(k * f, 3200, 2) || 0,
     onset: (k, f) => (k === 1 ? 0.6 : 0.4 / k) * lpw(k * f, 4000, 2), onsetT: 0.1}],
-  noise: (m) => ({amp: 0.3, filt: [['bp', mtof(m) * 1.5, 0.45], ['lp', 4200, 0.7], ['hp', 280, 0.7]], am: [0.7, 0.25]}),
+  noise: (m) => ({amp: 0.05, filt: [['bp', mtof(m) * 1.5, 0.9], ['lp', 3200, 0.7], ['hp', 280, 0.7]], am: [0.7, 0.25]}),   // Atem dezent (war 0,3 = so laut wie der Ton)
   chiff: (m) => ({amp: 0.35, t: 0.035, filt: [['bp', Math.min(3500, mtof(m) * 2.5), 0.9]]})});
 
 /* ---------- Zupfinstrumente ---------- */
@@ -46,16 +46,16 @@ M3.defInst('bordun', {type: 'sus', roots: span(28, 52, 6), sr: 16000, L: 3.2, A:
 M3.defInst('mirage', {type: 'sus', roots: span(60, 84, 6), sr: 22050, L: 3.0, A: 0.4, attack: 1.4, release: 2.0, gain: 0.5, range: [58, 86],
   voices: (m, l, r) => [-1, 1].map(s => ({f: mtof(m) + s * (1.3 + r() * 0.6), amp: 0.7, pan: s * 0.6, vib: [0.4, 3, 0], drift: 4, atk: 0.8,
     trem: [5.5 + r() * 2, 7.5, 0.35], harm: (k, f) => [1, 0.12, 0.18, 0, 0.05][k - 1] || 0}))});
-M3.defInst('wind_d', {type: 'sus', roots: [48, 60, 72], sr: 16000, L: 6, A: 0.5, attack: 2.5, release: 3, gain: 0.6, range: [44, 78],
+M3.defInst('wind_d', {type: 'sus', roots: [48, 60, 72], sr: 16000, L: 6, A: 0.5, attack: 2.5, release: 3, gain: 0.36, range: [44, 78],
   voices: (m, l, r) => [{f: mtof(m), amp: 0.0001, harm: () => 0}],
-  noise: (m) => ({amp: 1, filt: [['bp', mtof(m) * 2, 1.6], ['lp', 2600, 0.7], ['hp', 120, 0.7]], am: [1 / 6, 0.85], atk: 1})});
+  noise: (m) => ({amp: 1, filt: [['bp', mtof(m) * 2, 3], ['lp', 2000, 0.7], ['hp', 150, 0.7]], am: [1 / 6, 0.96], atk: 1})});
 
 /* ---------- Feuer ---------- */
 M3.defInst('fire', fix({poly: 3, type: 'fn', rr: 3, sr: 22050, gain: 0.5, stereo: true,
   gen: (sr, r) => { const N = Math.round(4 * sr), L = new Float32Array(N), R = new Float32Array(N);
     const rum = noiseArr(N, r), hiss = noiseArr(N, r); filterChain(rum, [['lp', 180, 0.7], ['hp', 40, 0.7]], sr); filterChain(hiss, [['bp', 1400, 0.5], ['lp', 3500, 0.7]], sr);
     for(let i = 0; i < N; i++){ const w = 0.5 - 0.5 * Math.cos(TAU * i / N), fl = 0.75 + 0.25 * Math.sin(TAU * 0.7 * i / sr + 1.3) * Math.sin(TAU * 0.23 * i / sr);
-      const a = rum[i] * 0.5 * fl * w, b = hiss[i] * 0.05 * fl * w; L[i] = a + b; R[i] = a * 0.9 + b; }
+      const a = rum[i] * 0.32 * fl * w, b = hiss[i] * 0.02 * fl * w; L[i] = a + b; R[i] = a * 0.9 + b; }   // Brausen leiser, Knacken bleibt
     let t = 0.05; while(t < 3.9){ t += -Math.log(1 - r()) / 7; if(t > 3.95) break;   // Knacken (Poisson, ~7/s)
       const n0 = Math.round(t * sr), len = Math.round((0.002 + r() * 0.006) * sr), fc = 900 + r() * 2600, amp = Math.pow(r(), 2.2) * 0.9 + 0.05, pan = r();
       const b = noiseArr(len * 3, r); filterChain(b, [['bp', fc, 1.1]], sr);

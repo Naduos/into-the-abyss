@@ -45,7 +45,7 @@ M3.defInst('mt_hardanger', {type: 'sus', roots: span(55, 91, 6), sr: 24000, ster
     // Resonanzsaiten: reine Teiltöne 1, 2, 3, leicht verstimmt (Schweben), ohne Vibrato, schwellen langsam an
     const sym = [1, 2, 3].map(h => ({f: f * h + 0.4 + 0.4 * r(), amp: 0.075 / h, vib: [5, 0, 0], drift: 0.3, atk: 0.45 + 0.2 * r(), harm: k => k === 1 ? 1 : 0}));
     return [main, ...sym]; },
-  noise: () => ({amp: 0.02, filt: [['hp', 1300, 0.7], ['bp', 3100, 0.8], ['lp', 6200, 0.7]]}),
+  noise: () => ({amp: 0.012, filt: [['hp', 1300, 0.7], ['bp', 3100, 0.8], ['lp', 6200, 0.7]]}),
   chiff: () => ({amp: 0.06, t: 0.03, filt: [['bp', 2600, 0.9]]})});
 
 /* ---------- Kantele/Leier ---------- */
@@ -78,9 +78,9 @@ M3.defInst('mt_lur', {type: 'sus', roots: span(40, 76, 6), layers: [0.6, 1], sr:
   noise: (m, l) => ({amp: l ? 0.03 : 0.024, filt: [['bp', 1200, 0.9], ['lp', 4000, 0.7]]})});
 
 /* ---------- Wind ---------- */
-M3.defInst('mt_wind', {type: 'sus', roots: [52, 68], sr: 12000, L: 8, A: 1.0, attack: 1.6, release: 2.6, gain: 0.8, range: [40, 80],
+M3.defInst('mt_wind', {type: 'sus', roots: [52, 68], sr: 12000, L: 8, A: 1.0, attack: 1.6, release: 2.6, gain: 0.5, range: [40, 80],
   voices: () => [],
-  noise: (m) => ({amp: 0.3, filt: [['bp', mtof(m) * 1.6, 1.6], ['lp', 2600, 0.7], ['hp', 120, 0.7]], am: [0.125, 0.75], atk: 0.8})});
+  noise: (m) => ({amp: 0.3, filt: [['bp', mtof(m) * 1.6, 3], ['lp', 2000, 0.7], ['hp', 150, 0.7]], am: [0.125, 0.94], atk: 0.8})});
 
 /* ---------- Schlagwerk ---------- */
 M3.defInst('mt_drum', fix({poly: 3, type: 'modal', layers: [0.6, 1], rr: 3, sr: 22050, gain: 1.15, len: 2.4,
@@ -99,7 +99,7 @@ M3.defInst('mt_crystal', {poly: 5, type: 'modal', roots: span(60, 84, 12), sr: 2
 M3.defInst('mt_fire', fix({poly: 2, type: 'fn', rr: 3, gain: 0.3, stereo: true, sr: 22050,
   gen: (sr, r) => { const N = Math.round(2.6 * sr), L = new Float32Array(N), R = new Float32Array(N);
     for(const ch of [L, R]){ const nz = noiseArr(N, r); filterChain(nz, [['lp', 500, 0.7], ['hp', 60, 0.7]], sr);   // leises Brausen
-      for(let i = 0; i < N; i++){ const t = i / sr; ch[i] = nz[i] * 0.35 * Math.min(1, t / 0.6) * Math.min(1, (N - i) / sr / 0.6); } }
+      for(let i = 0; i < N; i++){ const t = i / sr; ch[i] = nz[i] * 0.22 * Math.min(1, t / 0.6) * Math.min(1, (N - i) / sr / 0.6); } }
     const pops = 14 + Math.floor(r() * 8);
     for(let p = 0; p < pops; p++){ const at = Math.floor((0.2 + r() * 2.2) * sr), n = Math.floor((0.006 + r() * 0.016) * sr), x = noiseArr(n, r), fc = 600 + r() * 1100;
       filterChain(x, [['bp', fc, 1.2]], sr); const a = (0.25 + r() * 0.75) * (r() < 0.15 ? 1.6 : 1), pan = r();

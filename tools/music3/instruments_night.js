@@ -67,7 +67,7 @@ M3.defInst('owl', fx({poly: 1, type: 'fn', sr: 22050, gain: 0.5,
       ph += TAU * (fr || 395) / sr; x[n] = (Math.sin(ph) + 0.12 * Math.sin(2 * ph)) * e * 0.8 + nz[n] * e * 0.9; }
     return x; }}));
 /* Nachtwind: dunkles Rauschen, Bandpass wandert langsam, An-/Abschwellen über 8 s (überlappend gespielt = durchgehend) */
-M3.defInst('wind', fx({poly: 2, type: 'fn', stereo: true, sr: 16000, gain: 0.45,
+M3.defInst('wind', fx({poly: 2, type: 'fn', stereo: true, sr: 16000, gain: 0.26,
   gen: (sr, r) => { const N = Math.round(8 * sr), out = [];
     for(let c = 0; c < 2; c++){ const x = noiseArr(N, r), y = new Float32Array(N); let lp1 = 0, lp2 = 0, bp1 = 0, bp2 = 0; const ph = r() * TAU;
       for(let n = 0; n < N; n++){ const t = n / sr, fc = 380 + 260 * Math.sin(TAU * 0.11 * t + ph) + 120 * Math.sin(TAU * 0.37 * t + c), w = TAU * fc / sr, q = 0.35;

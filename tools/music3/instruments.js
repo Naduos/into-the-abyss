@@ -35,11 +35,11 @@ const strHarm = (cut, tilt) => (k, f) => { const fk = k * f; return Math.pow(k, 
 M3.defInst('strings', {type: 'sus', roots: span(36, 96, 6), sr: 24000, L: 2.5, A: 0.5, attack: 0.05, release: 0.55, gain: 1, range: [36, 96],
   voices: (m, l, r) => { const f = mtof(m); return ensemble(7, f, r, {spread: 9, width: 0.75, vib: [4.6, 6.2], vdep: [5, 11], drift: 3, stagger: 0.03, atk: 0.09,
     harm: strHarm(4300, 1.0), onset: strHarm(6500, 0.85), onsetT: 0.14}); },
-  noise: (m, l) => ({amp: 0.018, filt: [['hp', 1200, 0.7], ['bp', 2800, 0.8], ['lp', 6000, 0.7]]}),
+  noise: (m, l) => ({amp: 0.012, filt: [['hp', 1200, 0.7], ['bp', 2800, 0.8], ['lp', 6000, 0.7]]}),
   chiff: (m, l) => ({amp: 0.05, t: 0.04, filt: [['bp', 2200, 0.8]]})});
 M3.defInst('strings_trem', {type: 'sus', roots: span(36, 96, 6), sr: 22050, L: 2.5, A: 0.3, attack: 0.04, release: 0.4, gain: 1, range: [36, 96],
   voices: (m, l, r) => ensemble(7, mtof(m), r, {spread: 10, width: 0.8, vib: [4.6, 6], vdep: [3, 7], drift: 3, atk: 0.04, trem: [11, 14.5, 0.75], harm: strHarm(5000, 0.95)}),
-  noise: () => ({amp: 0.03, filt: [['hp', 1300, 0.7], ['bp', 3000, 0.8], ['lp', 6000, 0.7]], am: [12.8, 0.7]})});
+  noise: () => ({amp: 0.02, filt: [['hp', 1300, 0.7], ['bp', 3000, 0.8], ['lp', 6000, 0.7]], am: [12.8, 0.7]})});
 M3.defInst('spic', {poly: 3, type: 'sus', roots: span(36, 96, 6), oneShot: {len: 0.5, env: t => (t < 0.006 ? t / 0.006 : 1) * (0.8 * Math.exp(-t / 0.075) + 0.2 * Math.exp(-t / 0.22))},
   attack: 0, release: 0.12, gain: 2.4, range: [36, 96], rr: 2,
   voices: (m, l, r) => ensemble(5, mtof(m), r, {spread: 8, width: 0.7, vdep: [0, 2], drift: 2, atk: 0.004, stagger: 0.012, harm: strHarm(4500, 0.9)}),
@@ -51,14 +51,14 @@ M3.defInst('cello', {type: 'sus', roots: span(36, 76, 5), sr: 24000, stereo: fal
     harm: (k, f) => Math.pow(k, -1) * formantGain(k * f, CELLO_BODY, 0.12) * lpw(k * f, 4600, 3),
     onset: (k, f) => Math.pow(k, -0.8) * formantGain(k * f, CELLO_BODY, 0.2) * lpw(k * f, 6500, 3), onsetT: 0.15},
     {f: mtof(m) * Math.pow(2, 4 / 1200), amp: 0.25, vib: [5.2, 10, 0.2], drift: 3, atk: 0.15, harm: (k, f) => Math.pow(k, -1.2) * lpw(k * f, 3000, 3)}],
-  noise: () => ({amp: 0.016, filt: [['hp', 800, 0.7], ['bp', 2200, 0.8], ['lp', 5000, 0.7]]}),
+  noise: () => ({amp: 0.01, filt: [['hp', 800, 0.7], ['bp', 2200, 0.8], ['lp', 5000, 0.7]]}),
   chiff: () => ({amp: 0.05, t: 0.05, filt: [['bp', 1600, 0.9]]})});
 const FID_BODY = [[290, 200, 0.8], [560, 300, 0.7], [1250, 700, 0.5], [2800, 1400, 0.9], [4600, 2000, 0.4]];
 const soloStr = (cut, vib) => ({type: 'sus', roots: span(55, 91, 6), stereo: false, L: 2.5, A: 0.75, attack: 0.05, release: 0.4, gain: 0.95, range: [55, 93],
   voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [vib[0], vib[1], 0.16], drift: 4, atk: 0.07,
     harm: (k, f) => Math.pow(k, -0.9) * formantGain(k * f, FID_BODY, 0.12) * lpw(k * f, cut, 3),
     onset: (k, f) => Math.pow(k, -0.7) * formantGain(k * f, FID_BODY, 0.2) * lpw(k * f, cut * 1.3, 3), onsetT: 0.12}],
-  noise: () => ({amp: 0.02, filt: [['hp', 1300, 0.7], ['bp', 3200, 0.8], ['lp', 6500, 0.7]]}),
+  noise: () => ({amp: 0.012, filt: [['hp', 1300, 0.7], ['bp', 3200, 0.8], ['lp', 6500, 0.7]]}),
   chiff: () => ({amp: 0.06, t: 0.035, filt: [['bp', 2600, 0.9]]})});
 M3.defInst('violin', soloStr(5000, [5.8, 15]));
 M3.defInst('fiddle', Object.assign(soloStr(6500, [6.3, 11]), {attack: 0.02}));       // keltische Fiedel: heller, weniger Vibrato
@@ -123,7 +123,7 @@ const choir = (vow, o = {}) => ({type: 'sus', roots: span(o.lo || 40, o.hi || 84
     const tilt = o.tilt || 1.32;
     return ensemble(o.n || 8, f, r, {spread: 13, width: 0.85, vib: [4.4, 5.8], vdep: [8, 20], drift: 6, stagger: 0.08, atk: 0.2,
       harm: (k, fv) => Math.pow(k, -tilt) * formantGain(k * fv, fm, 0.012) * lpw(k * fv, 5200, 3)}); },
-  noise: (m) => { const fm = fmBlend(vow, mtof(m)); return {amp: 0.035, filt: [['bp', fm[1][0], 1.2], ['hp', 300, 0.7]], atk: 0.3}; }});
+  noise: (m) => { const fm = fmBlend(vow, mtof(m)); return {amp: 0.022, filt: [['bp', fm[1][0], 1.2], ['hp', 300, 0.7]], atk: 0.3}; }});
 M3.defInst('choir_ah', choir('a'));
 M3.defInst('choir_oo', choir('u', {gain: 1.05}));
 M3.defInst('choir_oh', choir('o'));
@@ -172,7 +172,7 @@ M3.defInst('horn_solo', {type: 'sus', roots: span(41, 77, 6), sr: 22050, stereo:
 /* ---------- Holzbläser ---------- */
 const wind = (h, o) => ({type: 'sus', roots: span(o.lo, o.hi, 6), stereo: false, L: 2.5, A: 0.7, attack: o.attack || 0.04, release: o.release || 0.25, gain: o.gain || 0.9, range: [o.lo, o.hi + 3],
   voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [o.vib[0], o.vib[1], o.vib[2]], drift: o.drift || 4, atk: o.atk || 0.05, harm: (k, f) => h[k - 1] || 0}],
-  noise: (m) => ({amp: o.breath, filt: [['bp', mtof(m) * (o.nb || 2), 0.6], ['lp', 6000, 0.7], ['hp', 250, 0.7]]}),
+  noise: (m) => ({amp: o.breath * 0.45, filt: [['bp', mtof(m) * (o.nb || 2), 0.9], ['lp', 4500, 0.7], ['hp', 250, 0.7]]}),   // Atem dezent
   chiff: (m) => ({amp: o.chiff || 0.15, t: 0.025, filt: [['bp', Math.min(6000, mtof(m) * 3), 1.2]]})});
 M3.defInst('flute', wind([1, 0.22, 0.08, 0.04, 0.015], {lo: 60, hi: 96, vib: [5.2, 12, 0.25], breath: 0.05, chiff: 0.12}));
 M3.defInst('low_whistle', wind([1, 0.12, 0.08, 0.025, 0.012], {lo: 55, hi: 86, vib: [5.0, 10, 0.3], breath: 0.09, chiff: 0.22, nb: 2.2, gain: 0.95}));

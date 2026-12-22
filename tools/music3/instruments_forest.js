@@ -13,7 +13,7 @@
      bones      Holzklappern ("bones"), kurzer Doppelschlag
      leaves     Laubrascheln (Schlagwerk-Ersatz, sehr leise)
      f_wind     Wind in den Kronen (Rauschen, langsam atmend, beliebig lang)
-     fire       Lagerfeuer-Knistern (4 s, 3 Varianten)
+     f_fire     Lagerfeuer-Knistern (4 s, 3 Varianten)
      owl        Waldkauz, zwei weiche Rufe (tief, kein greller Ton)
    Speicher: Varianten nur mit den Stützton-Bereichen, die die Wald-Lieder brauchen. */
 (function(M3){
@@ -70,14 +70,14 @@ M3.defInst('leaves', fix({poly: 2, type: 'fn', rr: 3, sr: 22050, gain: 0.25,
 
 /* ---------- Natur (Lagerfeuer) ---------- */
 /* Wind: nur Rauschen, langsam atmend; Schleife 6,4 s (Atem 2 × je Schleife) */
-M3.defInst('f_wind', fix({type: 'sus', sr: 16000, L: 6.4, A: 0.3, attack: 1.5, release: 2.5, gain: 0.7,
+M3.defInst('f_wind', fix({type: 'sus', sr: 16000, L: 6.4, A: 0.3, attack: 1.5, release: 2.5, gain: 0.4,
   voices: () => [],
-  noise: () => ({amp: 0.2, filt: [['hp', 180, 0.7], ['bp', 620, 0.45], ['lp', 1600, 0.7]], am: [0.3125, 0.65], atk: 0.3})}));
+  noise: () => ({amp: 0.2, filt: [['hp', 220, 0.7], ['bp', 560, 1.2], ['lp', 1300, 0.7]], am: [0.3125, 0.9], atk: 0.3})}));   // schmaler, atmet mit Lücken
 /* Feuer: dumpfes Flammenrauschen + vereinzelte Knackser (tief gefiltert), 4 s mit weichem Ein-/Ausblenden */
-M3.defInst('fire', fix({poly: 3, type: 'fn', rr: 3, sr: 22050, stereo: true, gain: 0.5,
+M3.defInst('f_fire', fix({poly: 3, type: 'fn', rr: 3, sr: 22050, stereo: true, gain: 0.5,
   gen: (sr, r) => { const N = Math.round(4.2 * sr), L = new Float32Array(N), R = new Float32Array(N);
     for(const ch of [L, R]){ const nz = noiseArr(N, r); filterChain(nz, [['lp', 420, 0.7], ['hp', 60, 0.7]], sr);
-      for(let i = 0; i < N; i++) ch[i] = nz[i] * 0.22 * (0.8 + 0.2 * Math.sin(TAU * 0.7 * i / sr + r()));
+      for(let i = 0; i < N; i++) ch[i] = nz[i] * 0.14 * (0.8 + 0.2 * Math.sin(TAU * 0.7 * i / sr + r()));
       const np = 10 + Math.floor(r() * 8);
       for(let j = 0; j < np; j++){ const t0 = Math.floor((0.25 + r() * 3.6) * sr), n = Math.round((0.004 + r() * 0.012) * sr), b = noiseArr(n, r);
         filterChain(b, [['bp', 900 + r() * 1700, 1.2], ['lp', 3500, 0.7]], sr); const a = (0.25 + r() * 0.75) * (r() < 0.2 ? 1.6 : 1);

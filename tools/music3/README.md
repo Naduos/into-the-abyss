@@ -167,6 +167,10 @@ Ausklänge je Spur (CPU). Speicher: `sr` so niedrig wie klanglich möglich (2205
 - CPU: dichte Lieder (Boss Phase 3) bei ≤ ~12 % Offline-Faktor halten (`render.py cpu <name>`): `pad n` klein, kurze
   Schläge mit `poly`, keine unnötigen Wirbel.
 - Keine grellen hohen Töne (Regel "Klänge dezent"): Melodien selten über c6, Becken sparsam, Tick/Shaker leise.
+- **Kein Rauschteppich (22.12.)**: Atem-/Bogenrauschen (`noise.amp`) deutlich unter dem Ton halten (Holz ≤ ~0,05, Streicher ≤ ~0,02),
+  Wind-/Feuer-Ebenen leise, schmalbandig und mit Böen-Lücken (`am`-Tiefe ≥ 0,9), Rauschen nie als lauter Dauerteppich.
+  Instrumentnamen sind global: nie denselben Namen in zwei Biomen (sonst überschreibt das zuletzt geladene, z. B. `fire` → Wald nutzt `f_fire`).
+  Messung vorher/nachher: `bilder/musik/rauschen/messung.md`.
 
 ## Messwerte (21.12., `render.py all` / `cpu`, Chromium headless, 44,1 kHz)
 
