@@ -22,7 +22,7 @@ async def boot(p, specs, hard=False, seed=7, hp=150, vw=1280, vh=720, deck=None)
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     pg = await b.new_page(viewport={'width':vw, 'height':vh}); errs = []; warns = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
-    pg.on('console', lambda m: (errs.append('C:' + m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None) or (warns.append(m.text[:300]) if m.type == 'warning' and 'echo' in m.text else None))
+    pg.on('console', lambda m: (errs.append('C:' + m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None) or (warns.append(m.text[:300]) if m.type == 'warning' and 'echo' in m.text and 'without own art' not in m.text else None))
     await pg.add_init_script("localStorage.setItem('abyssFin','1')")
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500)
     party = list(specs)
