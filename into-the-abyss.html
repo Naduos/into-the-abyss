@@ -56037,10 +56037,10 @@ return `<defs>${czLG(u + 'h', '#c08a54', '#6a4020')}</defs><g transform="transla
 }},
 celestial:{name:'Eclipse', c:['#3a3a8e', '#0a0620'], r:'#ffe8a0', g:'#ffd060', art:u => {
 let ry = ''; for(let i = 0; i < 12; i++) ry += `<path d="M-2.4 -14.6L0 ${i % 2 ? -19 : -22.6}L2.4 -14.6Z" transform="rotate(${i * 30})"/>`;
-const moon = 'M34.5 19.4A14 14 0 1 0 45.4 39.6A11.6 11.6 0 0 1 34.5 19.4Z';
+const moon = 'M2.43 -13.79A14 14 0 1 0 12.12 7A11.6 11.6 0 0 1 2.43 -13.79Z';
 return `<defs>${czLG(u + 'y', '#fff2b0', '#f09a28')}${czLG(u + 'm', '#f4f6ff', '#8f9bd0')}</defs>` + ncG(32, 32, 'nc-spin', `<g fill="url(#${u}y)" stroke="${CZ_O}" stroke-width="1.3" stroke-linejoin="round">${ry}</g>`)
 + czC(32, 32, 14, `url(#${u}y)`, 1.8) + `<circle cx="32" cy="32" r="11" fill="none" stroke="#fff8d8" stroke-width=".8" opacity=".6"/>`
-+ ncG(0, 0, 'nc-moon', czSh(u, 1, moon, `url(#${u}m)`, 'M10 34C20 48 36 50 48 38V60H8Z', '#5560a0', 1.7, .55) + `<circle cx="23.6" cy="28.6" r="1.7" fill="#7f8ac0" opacity=".55"/><circle cx="26" cy="37.4" r="2.2" fill="#7f8ac0" opacity=".5"/><circle cx="33" cy="41.6" r="1.2" fill="#7f8ac0" opacity=".5"/>`)
++ ncG(32, 32, 'nc-moon', czSh(u, 1, moon, `url(#${u}m)`, 'M-22 2C-12 16 4 18 16 6V28H-24Z', '#5560a0', 1.8, .55) + `<circle cx="-8.4" cy="-3.4" r="1.7" fill="#7f8ac0" opacity=".55"/><circle cx="-6" cy="5.4" r="2.2" fill="#7f8ac0" opacity=".5"/><circle cx="1" cy="9.6" r="1.2" fill="#7f8ac0" opacity=".5"/>`)
 + ncTwk([[39.6, 29, 3.6, 0], [12.6, 16.6, 2.4, 1.1], [52, 15, 2.2, 2.2], [51.6, 50, 2.4, .6]], '#fffbe0');
 }},
 thief:{name:'Lucky Haul', c:['#7a5426', '#160c04'], r:'#ffd884', g:'#ffc04a', art:u => {
@@ -56206,7 +56206,7 @@ return `<defs>${czLG(u + 's', '#fff2a0', '#ff9a3a')}${czLG(u + 'h', '#ff8ac8', '
 @keyframes ncSoul{0%,100%{transform:translateY(.8px) scale(1,.97)}50%{transform:translateY(-1px) scale(.97,1.05)}}
 @keyframes ncSway{from{transform:rotate(calc(var(--a,4deg)*-1))}to{transform:rotate(var(--a,4deg))}}
 @keyframes ncPlume{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
-@keyframes ncMoon{from{transform:translate(-.6px,.3px)}to{transform:translate(1px,-.4px)}}
+@keyframes ncMoon{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes ncRise{0%{transform:translateY(2px);opacity:0}18%{opacity:.9}70%{opacity:.55}100%{transform:translateY(var(--up,-14px));opacity:0}}
 @keyframes ncTwk{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:.9}}
 @keyframes ncDrip{0%,12%{transform:scale(.2);opacity:0}30%{transform:scale(1);opacity:1}52%{transform:translateY(0);opacity:1}88%{transform:translateY(12px);opacity:.9}94%,100%{transform:translateY(13px);opacity:0}}
@@ -56236,6 +56236,71 @@ return `<defs>${czLG(u + 's', '#fff2a0', '#ff9a3a')}${czLG(u + 'h', '#ff8ac8', '
 @media (prefers-reduced-motion:reduce){[class^="nc-"]{animation:none!important}}
 `; document.head.appendChild(st); }
 for(const k in COSM_CLS){ const I = COSM_CLS[k]; COSM_ICONS['cls_' + k] = {name:I.name, lvl:0, cls:k, c:I.c, bg:u => ncBg(u, I.r, I.g), art:I.art}; }
+
+
+
+
+Object.assign(COSM_FRAMES, {
+abyssal:{name:'Hellforged', tier:'Abyssal', lvl:0, ach:'aby_win', g:['#a03028', '#4a1018', '#1a060c'], hi:'#ff9a6a', lo:'#0e0206', acc:'#ff5a1a'},
+eternal:{name:'Eternal Throne', tier:'Eternal', lvl:0, ach:'et_win', g:['#fff2b0', '#e8a830', '#7a4208'], hi:'#fff8d8', lo:'#12062c', acc:'#c08aff'}
+});
+const cfG = (x, y, rot, cls, inner, st = '') => `<g transform="translate(${czF(x)} ${czF(y)}) rotate(${czF(rot)})"><g class="${cls}"${st ? ` style="${st}"` : ''}>${inner}</g></g>`;
+const cfHalo = (id, c) => `<radialGradient id="${id}"><stop offset=".55" stop-color="${c}" stop-opacity="0"/><stop offset=".74" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+const cfRing = (r, col, w, x = '') => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="${w}"${x ? ' ' + x : ''}/>`;
+
+const cfTongue = (a, h, k, f, o, d) => { const [x, y] = czPol(50, 50, 43, a), w = 7.4;
+return cfG(x, y, a + 90, 'cf-fl', `<path transform="scale(${k || 1} 1)" d="M${-w} 4C-9.4 ${czF(-h * .42)} -2.4 ${czF(-h * .46)} .2 ${czF(-h * .62)}C2.4 ${czF(-h * .74)} 4.4 ${czF(-h * .86)} 5.4 ${czF(-h * 1.04)}C8 ${czF(-h * .66)} 9.6 ${czF(-h * .3)} ${w} 4Z" fill="${f}"${o ? ` stroke="${CZ_O}" stroke-width="1.7" stroke-linejoin="round"` : ''}/>`, `animation-delay:-${czF(d)}s`); };
+const cfFire = (A, hs, c1, c2) => { let b = '', f = ''; const m = (A[0] + A[A.length - 1]) / 2;
+A.forEach((a, i) => { const k = a < m ? -1 : a > m ? 1 : 0, h = hs[i % hs.length]; b += cfTongue(a, h, k, c1, 1, i * .37); f += cfTongue(a, h * .56, k, c2, 0, i * .37 + .2); }); return b + f; };
+const cfHorn = (sg, fill, line, d, rid) => `<g transform="translate(50 0) scale(${sg} 1)"><path d="${d}" fill="${fill}" stroke="${CZ_O}" stroke-width="1.8" stroke-linejoin="round"/>${czL(rid, line, 1, .6)}</g>`;
+function cfAbyssal(u, n){
+const fl = cfFire(Array.from({length:15}, (_, i) => -22 + i * 16), [15, 11, 13.4, 10], '#c4200f', '#ff9a2c');
+let ck = ''; for(let k = 0; k < 8; k++){ const p = []; for(let i = 0; i < 6; i++) p.push(czPol(50, 50, 39.5 + [-2.6, 1.4, -1, 2.6, -.6, 2][(i + k) % 6], k * 45 + 9 + i * 5.6)); const d = 'M' + p.map(q => `${czF(q[0])} ${czF(q[1])}`).join('L');
+ck += `<g class="cf-lava" style="animation-delay:-${czF(k * .55)}s">${czL(d, '#ff4a14', 2.2)}${czL(d, '#ffd68a', .9)}</g>`; }
+const pen = []; for(let i = 0; i < 5; i++) pen.push(czPol(0, 0, 5.2, 90 + i * 144)); const pd = 'M' + pen.map(q => `${czF(q[0])} ${czF(q[1])}`).join('L') + 'Z';
+const horn = 'M12.6 11.6C20 10.6 27.6 4.6 28 -10.6C37 .6 36.4 16.4 24.6 21.6Z';
+return {defs:cfHalo(u + 'hb', '#ff4a14') + czLG(u + 'hn', '#f0cfa0', '#2c1420') ,
+back:cfG(50, 50, 0, 'cf-halo', `<circle r="58" fill="url(#${u}hb)"/>`) + fl + [1, -1].map(s => cfHorn(s, `url(#${u}hn)`, '#1a0a10', horn, 'M18 10.8Q23 13.6 28.6 18.4M22.6 7.6Q28 10 33 13.4M26 2.6Q30.4 5 34.6 7')).join(''),
+ring:cfRing(39.5, CZ_O, 13) + cfRing(39.5, `url(#${u}rg)`, 8.6) + ck + cfRing(43, '#ff9a6a', .9, 'opacity=".5"') + cfRing(36.2, '#0e0206', 1.6, 'opacity=".7"') + cfRing(35.6, CZ_O, 1.6) + cfRing(44.2, CZ_O, 1.6) + czGl('M22.6 27.4A35 35 0 0 1 37.6 16.6', .2, 1.2),
+front:cfG(50, 8.6, 0, 'cf-med', `<circle r="8" fill="#2a060a" stroke="${CZ_O}" stroke-width="2"/><circle r="6.5" fill="none" stroke="#c83020" stroke-width="1.1"/><g class="cf-lava"><path d="${pd}" fill="none" stroke="#ff5a1a" stroke-width="1.7" stroke-linejoin="round"/><path d="${pd}" fill="none" stroke="#ffe0a0" stroke-width=".6" stroke-linejoin="round"/></g>`)
++ (n ? '' : czP('M50 83.6L56.8 91.8L50 100L43.2 91.8Z', '#e8281a', 1.8) + `<path d="M50 83.6L56.8 91.8H50Z" fill="#ff9a6a" opacity=".6"/><circle class="cz-gem" cx="50" cy="91.8" r="1.9" fill="#ffe0b0"/>`)
++ [[4, 60, 0], [97, 64, 1.1], [14, 82, 2], [86, 84, 2.9], [-1, 40, 3.4], [101, 38, .5]].map(([x, y, d]) => cfG(x, y, 0, 'cf-em', '<circle r="1.2" fill="#ffc060"/>', `animation-delay:-${d}s`)).join('')};
+}
+function cfEternal(u, n){
+const fl = cfFire(Array.from({length:13}, (_, i) => -6 + i * 16), [14.4, 10.4, 12.6, 9.6], '#5a1ec4', '#e05ad0');
+let st = ''; for(let i = 0; i < 26; i++){ const [x, y] = czPol(0, 0, 36.8 + (i * 7 % 6) * 1.05, i * 13.85); st += i % 4 ? `<circle cx="${czF(x)}" cy="${czF(y)}" r="${i % 3 ? .55 : .8}" fill="#fff" opacity="${i % 3 ? .75 : 1}"/>` : `<g transform="translate(${czF(x)} ${czF(y)})"><path class="cf-tw" style="animation-delay:-${czF(i * .31)}s" d="${czStar(0, 0, 2.7, .55, 4)}" fill="${i % 8 ? '#ffe6a0' : '#fff'}"/></g>`; }
+const horn = 'M12.8 10.4C19.6 9.6 27 3.4 26.4 -11.4C37.4 -1.4 37 14.8 24.6 21Z', wing = 'M30.6 24.6C38 22.6 45.6 15.4 46.4 3.6C52.4 15.4 48.6 30 36.6 34.6Z';
+const pl = (a, x) => { const [px, py] = czPol(0, 0, 52.4, a); return `<g transform="translate(${czF(px)} ${czF(py)})">${x}</g>`; };
+return {defs:cfHalo(u + 'eb', '#a050ff') + czRG(u + 'p1', '#ffd0f0', '#c02a90', .35, .3, .8) + czRG(u + 'p2', '#d8f4ff', '#2a6ad8', .35, .3, .8) + czLG(u + 'eh', '#fff6c0', '#a85e10') + `<linearGradient id="${u}nb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3ab8"/><stop offset=".35" stop-color="#3a1690"/><stop offset=".62" stop-color="#8a24b0"/><stop offset="1" stop-color="#e0409a"/></linearGradient><linearGradient id="${u}nc" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8af0"/><stop offset=".4" stop-color="#3a8af0" stop-opacity="0"/><stop offset=".75" stop-color="#7a2af0" stop-opacity="0"/><stop offset="1" stop-color="#a03aff"/></linearGradient>`,
+back:cfG(50, 50, 0, 'cf-halo', `<circle r="59" fill="url(#${u}eb)"/>`) + fl
++ cfG(50, 50, 0, 'cf-orb', pl(14, `<ellipse rx="5.4" ry="1.5" fill="none" stroke="#ffe08a" stroke-width="1.1" transform="rotate(-20)"/><circle r="3" fill="url(#${u}p1)" stroke="${CZ_O}" stroke-width="1.1"/>`) + pl(194, `<circle r="2.4" fill="url(#${u}p2)" stroke="${CZ_O}" stroke-width="1.1"/>`)) + [1, -1].map(s => cfHorn(s, `url(#${u}eh)`, '#7a4208', wing, 'M37 24.6Q40.6 26 44.4 27.4M42 19Q45.4 20 48.6 20.4') + cfHorn(s, `url(#${u}eh)`, '#7a4208', horn, 'M18 9.8Q23 12.4 28.4 17.4M22.4 6.6Q27.6 8.8 32.6 12M25.4 1.4Q29.6 3.4 34 5.4')).join(''),
+ring:cfRing(39.5, CZ_O, 14.4) + cfRing(39.5, '#1a0a48', 9)
++ cfG(50, 50, 0, 'cf-neb', `<circle r="39.5" fill="none" stroke="url(#${u}nb)" stroke-width="8.6"/><g opacity=".55"><circle r="39.5" fill="none" stroke="url(#${u}nc)" stroke-width="8.6"/></g>${st}`)
++ cfRing(44.2, `url(#${u}rg)`, 2.6) + cfRing(35, `url(#${u}rg)`, 2) + cfRing(42.6, CZ_O, .9, 'opacity=".8"') + cfRing(36.3, CZ_O, .9, 'opacity=".8"')
++ `<g class="cz-sheen cz-sheen-g"><circle cx="50" cy="50" r="44.2" fill="none"/>${cfRing(44.2, '#fff', 1.7, 'stroke-dasharray="24 300" stroke-linecap="round" opacity=".75"')}</g>`,
+front:cfG(50, 7.4, 0, 'cf-med', `<path d="${czStar(0, 0, 10.8, 6.4, 8)}" fill="url(#${u}rg)" stroke="${CZ_O}" stroke-width="1.7" stroke-linejoin="round"/><circle r="4.3" fill="#3a1290" stroke="${CZ_O}" stroke-width="1.4"/><path class="cf-tw2" d="${czStar(0, 0, 3.7, .9, 4)}" fill="#fff"/>`)
++ (n ? '' : czP('M50 82.6L57.4 91.6L50 100.6L42.6 91.6Z', `url(#${u}rg)`, 1.7) + czP('M50 86.6L54.2 91.6L50 96.6L45.8 91.6Z', '#9a4aff', 1.1) + `<circle class="cz-gem" cx="50" cy="91.6" r="1.5" fill="#fff"/>`)
++ [[2, 74, 0], [98, 72, 1.6], [-6, 48, 2.6], [106, 50, .7]].map(([x, y, d]) => cfG(x, y, 0, 'cf-em', `<path d="${czStar(0, 0, 2.6, .6, 4)}" fill="#ffe6b0"/>`, `animation-delay:-${d}s`)).join('')};
+}
+const CF_DRAW = {abyssal:cfAbyssal, eternal:cfEternal};
+{ const _f = cosmFrame; cosmFrame = function(tier, stars = 0, size = 120, opts = {}){
+if(!CF_DRAW[tier]) return _f.apply(this, arguments);
+const u = czU(), n = Math.max(0, Math.min(5, stars | 0)), P = CF_DRAW[tier](u, n);
+return `<svg class="cz-frame" viewBox="-12 -14 124 124" width="${size}" height="${size}" style="overflow:visible"><defs><clipPath id="${u}cp"><circle cx="50" cy="50" r="34"/></clipPath>${czFrameGrad(u, tier)}${P.defs}</defs>${P.back}${opts.inner ? `<g clip-path="url(#${u}cp)">${opts.inner}</g>` : ''}${P.ring}${P.front}${n ? czStars(n, CZ_STAR_ANG[n - 1].map(d => czPol(50, 50, 49, d))) : ''}</svg>`; }; }
+{ const st = document.createElement('style'); st.textContent = `
+[class^="cf-"]{transform-origin:0 0}
+.cf-fl{animation:cfFl 1.9s ease-in-out infinite}.cf-lava{animation:cfLava 3.2s ease-in-out infinite}.cf-halo{animation:cfHalo 4.2s ease-in-out infinite}
+.cf-em{animation:cfEm 3.8s linear infinite}.cf-neb{animation:cfTurn 48s linear infinite}.cf-orb{animation:cfTurn 34s linear infinite}
+.cf-tw{animation:cfTw 3.4s ease-in-out infinite}.cf-tw2{animation:cfTw2 3.6s ease-in-out infinite}
+@keyframes cfFl{0%,100%{transform:scale(1,.9) skewX(-3deg)}35%{transform:scale(.95,1.12) skewX(3deg)}65%{transform:scale(1.03,.97) skewX(-1deg)}}
+@keyframes cfLava{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes cfHalo{0%,100%{opacity:.2;transform:scale(.95)}50%{opacity:.42;transform:scale(1.02)}}
+@keyframes cfEm{0%{transform:translateY(3px) scale(.6);opacity:0}20%{opacity:.95}70%{opacity:.6}100%{transform:translateY(-17px) scale(.7);opacity:0}}
+@keyframes cfTurn{to{transform:rotate(360deg)}}
+@keyframes cfTw{0%,100%{transform:scale(.45);opacity:.4}50%{transform:scale(1);opacity:1}}
+@keyframes cfTw2{0%,100%{transform:scale(.7);opacity:.8}50%{transform:scale(1.1);opacity:1}}
+@media (prefers-reduced-motion:reduce){[class^="cf-"]{animation:none!important}}
+`; document.head.appendChild(st); }
 
 
 
@@ -77596,7 +77661,7 @@ return '<br><span style="color:#9fd8a0">Unlocked:</span> ' + R.slice(0, 6).map(r
 
 function cosmAvail(kind, id, lv = cosmLvl()){
 if(kind === 'icon') return id === 'abyss_eye' || (typeof COSM_ICONS !== 'undefined' && !!COSM_ICONS[id] && COSM_ICONS[id].lvl <= lv);
-if(kind === 'frame') return id === 'none' || (typeof COSM_FRAMES !== 'undefined' && !!COSM_FRAMES[id] && COSM_FRAMES[id].lvl <= lv);
+if(kind === 'frame') return id === 'none' || (typeof COSM_FRAMES !== 'undefined' && !!COSM_FRAMES[id] && (COSM_FRAMES[id].ach ? !!achGot(COSM_FRAMES[id].ach) : COSM_FRAMES[id].lvl <= lv));
 if(kind === 'title'){ const t = cosmTitleDef(id); return !!t && t.lvl <= lv; }
 if(kind === 'camp'){ return typeof CAMP_DECO !== 'undefined' && !!CAMP_DECO[id] && CAMP_DECO[id].lvl <= lv; }
 return false;
@@ -77702,7 +77767,7 @@ return `<svg viewBox="0 0 520 300" width="${w}" height="${Math.round(w * 300 / 5
 #muLvl:not(.cz-rw) .mu-grid{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
 #muLvl .cz-nx{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;border:1.5px solid #6a4a30;background:linear-gradient(#2a2030,#171020)}
 #muLvl .cz-nx .cz-nv{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
-#muLvl .cz-nx div{min-width:0;flex:1;font:600 12px Inter,sans-serif;color:#a898c0}
+#muLvl .cz-nx>div{min-width:0;flex:1;font:600 12px Inter,sans-serif;color:#a898c0}
 #muLvl .cz-nx b{display:block;font:400 15px Cinzel,serif;color:#ffd870;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #muLvl .cz-pp{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid #2a2038;font:600 11.5px Inter,sans-serif;color:#a898c0}
 #muLvl .cz-pp .cz-dots{display:flex;gap:2px;flex:1;min-width:0}
@@ -77747,12 +77812,12 @@ const CZ_SUBS = [['icon', 'Profile icon'], ['title', 'Title'], ['frame', 'Frame'
 function czItems(kind){
 const lv = cosmLvl(), L = [];
 if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0, cls:COSM_ICONS[k].cls}); }
-else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier}); }
+else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0 || COSM_FRAMES[k].ach) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier, ach:COSM_FRAMES[k].ach}); }
 else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); }
 else if(kind === 'camp'){ L.push({id:'', name:'No decoration', lvl:0}); if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) L.push({id:k, name:CAMP_DECO[k].name, lvl:CAMP_DECO[k].lvl | 0, desc:CAMP_DECO[k].desc}); }
-return L.sort((a, b) => (a.cls ? 1 : 0) - (b.cls ? 1 : 0) || a.lvl - b.lvl);
+return L.sort((a, b) => (a.cls || a.ach ? 1 : 0) - (b.cls || b.ach ? 1 : 0) || a.lvl - b.lvl);
 }
-const czOwn = (x, lv) => x.cls ? cosmClsOwn(x.id) : x.lvl <= lv;
+const czOwn = (x, lv) => x.cls ? cosmClsOwn(x.id) : x.ach ? !!achGot(x.ach) : x.lvl <= lv;
 function czTabsEl(tab, nOwn, nAll){
 const bar = document.createElement('div'); bar.className = 'cz-tabs';
 const i = document.createElement('i'); i.style.transform = `translateX(${(CZ.lastTab === 'cosm' ? 1 : 0) * 100}%)`; bar.appendChild(i);
@@ -77771,16 +77836,16 @@ const st = body.scrollTop, look = cosmLook(), lv = look.lvl;
 w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${C.cz[0]} / ${C.cz[1]}</b> cosmetics unlocked</div><div class="ach-bar"><i style="width:${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%"></i></div><div class="ach-pct">${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%</div>`;
 body.innerHTML = ''; body.appendChild(czTabsEl('cosm', C.cb, C.cz));
 const pane = document.createElement('div'); pane.className = 'cz-pane cz-wrap';
-const sub = CZ.sub, items = czItems(sub), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
+const sub = CZ.sub, items = czItems(sub).sort((a, b) => czOwn(b, lv) - czOwn(a, lv)), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
 pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main"><div class="cz-sub">${CZ_SUBS.map(([k, n]) => `<button type="button" class="b-no${k === sub ? ' on' : ''}" data-k="${k}">${n}<span>${czItems(k).filter(x => x.id && czOwn(x, lv)).length}/${czItems(k).filter(x => x.id).length}</span></button>`).join('')}</div><div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
 const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' : sub];
-items.forEach((x, xi) => { if(x.cls && !(items[xi - 1] || {}).cls) grid.insertAdjacentHTML('beforeend', '<div class="cz-hd">Nightmare victories</div>');
+items.forEach(x => {
 const own = czOwn(x, lv), eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
-const sm = eq ? 'Equipped' : x.cls ? achSpecName(x.cls) : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
+const sm = eq ? 'Equipped' : x.cls ? achSpecName(x.cls) : x.ach ? x.sub : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
 if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
 else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : cosmCampPrev(x.id, 128);
 b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
-b.dataset.tip = own ? (x.desc || x.name) : x.cls ? `${x.name}: win a run on Nightmare as ${achSpecName(x.cls)}` : `${x.name}: reach player level ${x.lvl}`;
+b.dataset.tip = own ? (x.desc || x.name) : x.cls ? `${x.name}: win a run on Nightmare as ${achSpecName(x.cls)}` : x.ach ? `${x.name}: ${achDef(x.ach).desc.replace(/^W/, 'w').replace(/\.$/, '')}` : `${x.name}: reach player level ${x.lvl}`;
 b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
 b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; }
 if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scrollTop; ACHW._czKeep = sc; CZ.hov = null; cbuRenderBodyKeep(); } });
@@ -77893,10 +77958,11 @@ Object.defineProperty(ACH_ICONS, clsAchId(k), {enumerable:true, configurable:tru
 const cosmClsOwn = id => { const I = COSM_ICONS[id]; return !!(I && I.cls) && !!achGot(clsAchId(I.cls)); };
 { const _av = cosmAvail; cosmAvail = function(kind, id){ return kind === 'icon' && COSM_ICONS[id] && COSM_ICONS[id].cls ? cosmClsOwn(id) : _av.apply(this, arguments); }; }
 function clsAchRetro(){ try { if(achOff()) return; const s = achLoad(), L = achGot('nm_specs') ? Object.keys(COSM_CLS) : ((s.sets || {}).nm_specs || []); for(const k of L) if(COSM_CLS[k] && !achGot(clsAchId(k))) achUnlock(clsAchId(k)); } catch(e){ console.warn('cls ach retro', e); } }
+
+for(const k in COSM_FRAMES){ const d = COSM_FRAMES[k].ach && achDef(COSM_FRAMES[k].ach); if(d) d.reward = `${COSM_FRAMES[k].name}, animated profile frame`; }
 addEventListener('load', () => setTimeout(clsAchRetro, 160));
 { const st = document.createElement('style'); st.textContent = `
 .nc-st{display:inline-grid;line-height:0}.ach-tile:not(:hover) .nc-st *,.ach-sr:not(:hover) .nc-st *{animation:none!important}
-.cz-hd{grid-column:1/-1;margin:8px 2px 0;font:600 13px Nunito,Inter,sans-serif;color:#cdbfe4;display:flex;align-items:center;gap:10px}.cz-hd::after{content:'';flex:1;height:1px;background:#3a2f4c}
 .cz-it.lock:not(:hover) .cz-ico *,.cz-it.lock:not(:hover) .cz-frame *{animation:none!important}`; document.head.appendChild(st); }
 
 
