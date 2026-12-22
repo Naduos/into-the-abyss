@@ -26,9 +26,10 @@ async def main():
                 for n, o in pages.items():
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
             await pg.expose_function('relay', relay)
-            await pg.add_init_script(INIT + f"window.__peer='{name}'; localStorage.setItem('abyssFin','1');")
+            await pg.add_init_script(INIT + f"window.__peer='{name}';")
             await pg.route('**/unpkg.com/**', lambda r: r.abort())
-            await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500); pages[name] = pg; return pg
+            await pg.goto('file://' + GAME); await pg.evaluate("localStorage.setItem('abyssFin','1')"); await pg.reload(); await pg.wait_for_timeout(1500)   # nie per Init-Skript (siehe tests/runner/sitecustomize.py)
+            pages[name] = pg; return pg
         async def idle(*pgs):
             for pg in pgs:
                 for i in range(200):
@@ -47,6 +48,7 @@ async def main():
                 for k, v in kw.items(): await pg.evaluate(f"window.__{k}={json.dumps(v)}")
         async def resume(pg):
             await pg.reload(timeout=90000); await pg.wait_for_timeout(1800)
+            await pg.add_style_tag(content='#tipLayer,#tutLayer{display:none!important}')   # Hinweisblasen verdecken sonst die Knoepfe
             await pg.click('#tiCont'); await pg.wait_for_timeout(400); await pg.click('.c3slot[data-n="1"]')
             for i in range(600):
                 if await pg.evaluate("!document.getElementById('c3Load') && !C3SV.resuming"): break

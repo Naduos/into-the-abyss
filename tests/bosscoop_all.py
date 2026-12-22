@@ -63,10 +63,10 @@ async def main():
             kind, key = item.split(':')
             await both("(()=>{ heroList().forEach(h=>{h.dead=false; h.hp=h.maxHp;}); S.biomeFor=null; S.evFight=null; S.event={hunted:[]}; })()")
             if kind == 'boss':
-                await both("(()=>{ S.biome='%s'; BIOMES[S.biome].boss='%s'; S.biomeIdx=0; S.room=8; })()" % (BOSSES[key], key))
+                await both("(()=>{ S.biome='%s'; BIOMES[S.biome].boss='%s'; S.biomeIdx=0; S.room=8; S.phase='map'; S.mapVote={}; S.mapOpts=['boss']; })()" % (BOSSES[key], key))
                 await H.evaluate("dispatch({t:'room', type:'boss'})")
             elif kind == 'elite':
-                await both("(()=>{ S.biome='%s'; S.biomeIdx=0; S.room=4; S.eliteBag=['%s']; })()" % (ELITES[key], key))
+                await both("(()=>{ S.biome='%s'; S.biomeIdx=0; S.room=4; S.eliteBag=['%s']; S.phase='map'; S.mapVote={}; S.mapOpts=['elite']; })()" % (ELITES[key], key))
                 await H.evaluate("dispatch({t:'room', type:'elite'})")
             else:
                 await both("(async()=>{ " + EVJS[key].strip()[len("(async()=>{"):-len("})()")] + " })()")
@@ -94,6 +94,7 @@ async def main():
                         if os.environ.get('REJOIN') and kind == 'boss' and rounds == 3:
                             await G.evaluate(f"joinGame('{code}')"); await G.wait_for_timeout(6000); await idle()
                             hs, gs = await H.evaluate("stateHash()"), await G.evaluate("stateHash()"); rj = 'rejoin ' + ('SAME' if hs == gs else 'DIFF')
+            if not rounds: print('   FAIL', item, 'Kampf ist nicht gestartet', flush=True)
             res[item] = {'rounds': rounds, 'diff': diffs, 'phase': await H.evaluate("S.phase"), 'rejoin': rj}
             print(item, res[item], flush=True)
             await both("(()=>{ S.phase='map'; S.enemies=[]; })()")

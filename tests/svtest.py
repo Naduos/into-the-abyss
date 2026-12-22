@@ -17,13 +17,15 @@ async def main():
       await pg.wait_for_timeout(100)
     await pg.wait_for_timeout(1200)
     before=await pg.evaluate("({s:stateStr(), h:stateHash(), room:S.room, ph:S.phase, n:NET.seq, decks:heroList().map(h=>h.deck.map(c=>c.key+(c.upgraded?'+':'')+(c.gems||[]).map(g=>g.type).join('')).join(',')).join('|'), gold:heroList().map(h=>h.gold)})")
-    sv=await pg.evaluate("(()=>{const s=c3SaveRead(); return s?{n:s.n,room:s.room,h:s.hash,size:localStorage.getItem(C3_SAVE_KEY).length}:null})()")
+    sv=await pg.evaluate("(()=>{const s=c3SaveRead(); return s?{n:s.n,room:s.room,h:s.hash,size:(localStorage.getItem(c3SlotKey(1))||'').length}:null})()")
     print('before', before['room'], before['ph'], before['n'], 'save', sv)
     # neu laden (wie Spiel neu starten)
     await pg.reload(); await pg.wait_for_timeout(1800)
     print('continue btn', await pg.evaluate("document.querySelector('#tiCont')?.innerText"))
     t0=await pg.evaluate("performance.now()")
     await pg.click('#tiCont')
+    await pg.wait_for_timeout(400)
+    if await pg.evaluate("!!document.querySelector('.c3slot[data-n=\"1\"]')"): await pg.click('.c3slot[data-n="1"]')
     for i in range(400):
       if await pg.evaluate("!document.getElementById('c3Load') && !C3SV.resuming"): break
       await pg.wait_for_timeout(100)

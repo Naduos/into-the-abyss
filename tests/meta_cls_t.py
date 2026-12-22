@@ -42,7 +42,7 @@ T['elemental'] = """
  const h = H(), e = E();
  const cs = k => ({id:uid++, key:k, gems:[]}); const pool = cardPool(h.id, h.spec);
  const byEl = el => pool.find(k => cardD(cs(k)).el === el && (el !== 'fire' || stats(cs(k)).burn || stats(cs(k)).burnAll) && (el !== 'ice' || stats(cs(k)).ice || stats(cs(k)).iceAll) && (el !== 'light' || stats(cs(k)).dmg > 0));
- const mk = el => { const c = cs(byEl(el)), s = stats(c), MX = m2Pre(h, c, s, cardD(c), e, null); return [s.burn || 0, s.burnAll || 0, s.ice || 0, s.iceAll || 0, MX ? MX.lnMax : 0]; };
+ const mk = el => { const c = cs(byEl(el)); h.deck.push(c); const s = stats(c), MX = m2Pre(h, c, s, cardD(c), e, null); return [s.burn || 0, s.burnAll || 0, s.ice || 0, s.iceAll || 0, MX ? MX.lnMax : 0]; };
  m0(); const f0 = mk('fire'), i0 = mk('ice'), l0 = mk('light'); m1(); const f1 = mk('fire'), i1 = mk('ice'), l1 = mk('light');
  R.push(['MCR Fire +1 Burn', (f1[0] + f1[1]) - (f0[0] + f0[1]), 1]); R.push(['MCR Lightning +1 Schaden', l1[4] - l0[4], 1]); R.push(['SCR Ice +1 Ice', (i1[2] + i1[3]) - (i0[2] + i0[3]), 1]);
  R.push(['MCR Ice unveraendert', (i1[0] + i1[1]), (i0[0] + i0[1])]);

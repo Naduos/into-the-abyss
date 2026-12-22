@@ -34,9 +34,9 @@ async def newpage(br, errs, name='h', vid=None, init=True):
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:300]))
     pg.on('console', lambda m: errs.append(name + ' C: ' + m.text[:200]) if m.type == 'error' and 'ERR_FAILED' not in m.text and 'Failed to load' not in m.text else None)
-    await pg.add_init_script(INIT + f"window.__peer='{name}'; localStorage.setItem('abyssFin','1');")
+    await pg.add_init_script(INIT + f"window.__peer='{name}';")
     await pg.route('**/unpkg.com/**', lambda r: r.abort())
-    await pg.goto('file://' + GAME, timeout=90000); await pg.wait_for_timeout(1500)
+    await pg.goto('file://' + GAME, timeout=90000); await pg.evaluate("localStorage.setItem('abyssFin','1')"); await pg.reload(); await pg.wait_for_timeout(1500)
     return ctx, pg
 async def arrive(pg, key, hard=False, hp=140, seed=7, sanct_ops=True, bonus=0):
     """echter Ablauf: Start -> Raum 40 Boss (Khepri) -> Abstimmung Descend Further -> Sanctum (up/rm je Held, Ready) -> Ommathra-Kampf."""

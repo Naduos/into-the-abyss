@@ -9,7 +9,7 @@ ROW22 = {'names':['Ribi','Nadu'],'classes':['Knockout Champion','Nightblade','Dr
 REQ = []
 async def top(r):
     q = parse_qs(urlparse(r.request.url).query); p, d = q['players'][0], q['difficulty'][0]; REQ.append((p, d))
-    rows = [dict(x, rank=1) for x in {'hard':[ROW22],'normal':[ROWN],'easy':[ROWE]}[d]] if p == '4' else []
+    rows = [dict(x, rank=1) for x in {'hard':[ROW22],'normal':[ROWN],'easy':[ROWE]}.get(d, [])] if p == '4' else []
     await r.fulfill(status=200, body=json.dumps({'ok':True,'players':int(p),'difficulty':d,'rows':rows}), headers={'Access-Control-Allow-Origin':'*'})
 async def main():
     errs = []; res = {}

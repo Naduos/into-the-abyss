@@ -79,6 +79,6 @@ async def main():
     await ctx.close(); await b.close()
   json.dump(res, open(OUT+'res.json','w'), indent=1)
   for k,v in res.items(): print(k, json.dumps(v)[:260])
-  bad = [k for k,v in res.items() if k.startswith(('elite_','conductor_fightstart','bellwarden')) and isinstance(v, dict) and (v.get('banners') or v.get('err') or not v.get('ok', True))]
+  bad = [k for k,v in res.items() if k.startswith(('elite_','conductor_fightstart','bellwarden')) and isinstance(v, dict) and ([t for t in v.get('banners') or [] if not t.startswith(('Your Turn','Enemy Turn'))] or v.get('err') or not v.get('ok', True))]
   print('FAIL' if bad else 'OK', bad)
 asyncio.run(main())

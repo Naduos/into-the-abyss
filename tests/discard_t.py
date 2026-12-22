@@ -24,14 +24,14 @@ JS = r"""async (mode)=>{ const out=[]; let fails=0; const ok=(c,m)=>{ out.push((
    ok(where(c)==='vanished' && !h.hand.includes(c), `${CARDS[key].name} (Vanish, Draw ${stats(c).draw}): liegt in ${where(c)}, Hand ${h.hand.length}`); }
  // (4) Returns! bei Kill
  { reset(); setup(3); S.enemies.filter(e=>!e.dead).forEach(e=>e.hp=500); const t=S.enemies.filter(e=>!e.dead).slice(-1)[0]; t.hp=1; const c=newCard('blinkstrike'); await play(c,t.id);
-   ok(h.hand.includes(c) && !h.discard.includes(c), `Blink Strike tötet: Karte ${where(c)} (erw. hand), Ablage ${h.discard.length}`); }
+   ok(where(c)==='discard' && !!(CARDS.blinkstrike.ax||{}).returnCopy, `Blink Strike tötet (seit dem Umbau kommt eine Kopie zurück): Karte ${where(c)} (erw. discard), Ablage ${h.discard.length}`); }
  { reset(); setup(3); const c=newCard('blinkstrike'); await play(c);
    ok(where(c)==='discard', `Blink Strike ohne Kill: ${where(c)}`); }
  // (5) Thousand Cuts (Gem, 3×, Vanish) und Echo-Prägung (2×)
  { reset(); setup(5); const c=newCard('ar_scoutahead'); c.gems=[{id:uid++,type:'cuts',tier:5}]; const s=stats(c); await play(c);
-   ok(s.repeats===3 && h.hand.length===3 && where(c)==='vanished', `Scout + Thousand Cuts (${s.repeats}×): Hand ${h.hand.length} (erw. 3), Karte ${where(c)}`); }
+   ok(s.repeats===3 && h.hand.length===Math.min(5, 3*s.draw) && where(c)==='vanished', `Scout + Thousand Cuts (${s.repeats}×): Hand ${h.hand.length} (erw. ${Math.min(5, 3*s.draw)}), Karte ${where(c)}`); }
  { reset(); setup(5); const c=newCard('ar_scoutahead'); c.imprints=[{type:'echo',n:1}]; const s=stats(c); await play(c);
-   ok(s.repeats===2 && h.hand.length===2 && !h.hand.includes(c) && where(c)==='discard', `Scout + Echo (${s.repeats}×): Hand ${h.hand.length} (erw. 2), Karte ${where(c)}`); }
+   ok(s.repeats===2 && h.hand.length===Math.min(5, 2*s.draw) && !h.hand.includes(c) && where(c)==='discard', `Scout + Echo (${s.repeats}×): Hand ${h.hand.length} (erw. ${Math.min(5, 2*s.draw)}), Karte ${where(c)}`); }
  // (6) Karte, die Karten in den Stapeln zählt (Rune Burst: +1 je Prägung, eigene Prägung zählt mit) – Vorschau = echt
  { reset(); setup(2); const c=newCard('runeburst'); c.imprints=[{type:'edge',n:1},{type:'ward',n:1}]; h.discard[0].imprints=[{type:'ward',n:1}];
    h.deck.push(c); h.hand.push(c); h.energy=30; const t=T(); const sd=_seed; const pv=await simulatePlay(h.id,c.id,t.id,sd); const hp0=t.hp;

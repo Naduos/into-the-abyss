@@ -15,7 +15,7 @@ JS = r"""(async () => {
   await run('combo2 (3 hits)', () => { h.status.combo = 2; }, 3);
   await run('koTimes 2', () => { h.koTimes = 2; }, 2);
   await run('combo1 x koTimes2 = 4 -> cap 3', () => { h.status.combo = 1; h.koTimes = 2; }, 3);
-  await run('bonus punch (15 Fury)', () => { h.status.fury = 15; h.koOverFury = 15; }, 2);
+  await run('bonus punch (15 Fury)', () => { h.status.fury = 15; h.koOverFury = 15; }, 1);   // seit 19.12. mehr Schaden pro Treffer statt Bonus-Schlag
   await run('splash = 1', () => { h.status.koSplash = 1; }, 1);
   await run('reach 2 = 1', () => { h.status.reach = 2; }, 1);
   h.koHpG = {f:S.fight, n:2}; h.status.fury = 10; h.status.combo = 2; const m0 = h.maxHp; await knockoutPunch(h);

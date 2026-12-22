@@ -91,7 +91,7 @@ async def main():
         await H.wait_for_timeout(8000)
         hs = await H.evaluate('window.__ss||{}'); gs = await G.evaluate('window.__ss||{}')
         for q in sorted(set(hs)&set(gs), key=int):
-            if hs[q]!=gs[q]: print('DIFF2', q, '\n H', hs[q], '\n G', gs[q]); break
+            if hs[q]!=gs[q]: print('erster Unterschied nach dem kuenstlichen Desync (gewollt)', q, '\n H', hs[q], '\n G', gs[q]); break
         print('keys', sorted(map(int,hs))[-3:], sorted(map(int,gs))[-3:]); hq=str(max(map(int,hs))); print('LAST H', hs.get(hq)); print('LAST G', gs.get(hq)); print('hashes', await H.evaluate('STATE_HASH[NET.done]'), await G.evaluate(f'STATE_HASH[{hq}]'), await G.evaluate(f'hashStr(window.__ss[{hq}]||"")'))
         a = await snap(H); c = await snap(G); print('H2', a['hp'], a['enemies'], 'G2', c['hp'], c['enemies'])
         print('nach künstlichem Desync:', 'SYNC OK' if (a['hp']==c['hp'] and a['enemies']==c['enemies'] and a['deck']==c['deck']) else 'DESYNC')

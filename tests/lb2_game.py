@@ -45,9 +45,9 @@ async def main():
         st = run['stats']; assert len(st['h']) == 2 and st['own'] == [0, 0] and run['names'] == ['Kaelen'], run['names']
         assert len(st['h'][0]['d']) >= 8 and st['h'][0]['d'][0][3] or any(c[3] for c in st['h'][0]['d']) and any(c[1] for c in st['h'][0]['d']), 'Deck/Gems/Upgrades'
         print('stats bytes', len(json.dumps(st)))
-        await pg.click('#rsLb'); await pg.wait_for_timeout(300)
+        await pg.click('#rsLb, #rcLb'); await pg.wait_for_timeout(300)
         assert await pg.evaluate("!!document.querySelector('#lbWin')")
-        await pg.click('#lbClose'); await pg.click('#rsGo'); await pg.wait_for_timeout(500)
+        await pg.click('#lbClose'); await pg.click('#rsGo, #rcMenu'); await pg.wait_for_timeout(500)
         print('ERRS', errs)
         await b.close()
 asyncio.run(main())

@@ -58,9 +58,9 @@ async def main():
                 for n, o in list(pages.items()):
                     if n != peer and not o.is_closed(): asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
             await pg.expose_function('relay', relay)
-            await pg.add_init_script(INIT.replace('FASTHP', str(FAST)) + f"window.__peer='{peer}'; try{{ localStorage.setItem('abyssMe','{name}'); }}catch(e){{}}")
+            await pg.add_init_script(INIT.replace('FASTHP', str(FAST)) + f"window.__peer='{peer}';")
             await pg.route('**/unpkg.com/**', lambda r: r.abort())
-            await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
+            await pg.goto('file://' + GAME); await pg.evaluate(f"localStorage.setItem('abyssMe','{name}')"); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)   # nicht per Init-Skript: Chrome verliert sonst beim Neuladen den Speicher
             await pg.evaluate(HOOK + "; OPT.speed=4")
             pages[peer] = pg; return pg
         async def drive(pgs, n):

@@ -74,6 +74,8 @@ async def main():
         await H.reload(); await H.wait_for_timeout(1800)
         print('  Continue:', (await H.evaluate("document.querySelector('#tiCont')?.innerText")).replace(chr(10),' | '))
         await H.click('#tiCont')
+        await H.wait_for_timeout(400)
+        if await H.evaluate("!!document.querySelector('.c3slot[data-n=\"1\"]')"): await H.click('.c3slot[data-n="1"]')
         for i in range(400):
             if await H.evaluate("!document.getElementById('c3Load') && !C3SV.resuming"): break
             await H.wait_for_timeout(100)

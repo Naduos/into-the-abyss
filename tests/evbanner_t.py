@@ -19,7 +19,7 @@ async def main():
     await pg.evaluate("(()=>{ S.eventsSeen=[...EVENT_TYPES, ...Object.values(BIOME_EVENTS).flat()].filter(t=>t!=='hunt'); S.biome='forest'; S.mapOpts=['event']; dispatch({t:'room', type:'event'}); })()")
     await pg.wait_for_timeout(2000)
     await pg.click('#roomScreen [data-v="wolf"]', timeout=5000); await pg.wait_for_timeout(250)
-    r = await pg.evaluate("(()=>{ const bn=document.getElementById('banner'), rs=document.getElementById('roomScreen'); return {room:rs.classList.contains('show'), show:bn.classList.contains('show'), zb:+getComputedStyle(bn).zIndex, zr:+getComputedStyle(rs).zIndex, txt:bn.textContent}; })()")
-    ok = r['show'] and 'Wolf' in r['txt'] and (not r['room'] or r['zb'] > r['zr']) and not errs
+    r = await pg.evaluate("(()=>{ const bn=document.getElementById('banner'), rs=document.getElementById('roomScreen'); return {room:rs.classList.contains('show'), show:bn.classList.contains('show') && +getComputedStyle(bn).opacity > 0.05, zb:+getComputedStyle(bn).zIndex, zr:+getComputedStyle(rs).zIndex, txt:bn.textContent}; })()")
+    ok = not (r['show'] and 'Wolf' in r['txt']) and not errs   # Regel 17c (08.12.): vor Event-Kaempfen kein Banner
     print('evbanner', 'ok' if ok else 'FAIL', r, errs[:2]); await b.close(); sys.exit(0 if ok else 1)
 asyncio.run(main())

@@ -81,11 +81,11 @@ async def main():
     print('overlap(gx+banner frames)', len(overlap), 'banners', [(x['txt'], x['gx'], x['gxLeft']) for x in blog])
     for r in rounds: print('R', r['round'], 'tt', r['tt'], 'lb', r['lb'], r['intent'], [(x['card'], x['decke']) for x in r['plays']])
     print('bridgeHit', res['bh'], 'band rounds', res['band'], 'errs', errs[:3])
-    # Pruefungen: (1) Banner "The Conductor" erst, wenn das Ergebnisfenster weg ist; (2) Decke nur bei Attack in der Brueckenrunde; (3) Brueckenband nur um die Brueckenrunde
+    # Pruefungen: (1) kein Banner "The Conductor"; (2) Decke nur bei Attack in der Brueckenrunde; (3) Brueckenband nur um die Brueckenrunde
     first = next((x for x in tl if x[2].startswith('The Conductor')), None)
-    ok1 = bool(first) and not first[1]
+    ok1 = first is None   # Regel 17c (08.12.): Elites haben kein Namensbanner mehr
     ok2 = all((x['decke'] == 1) == (any(r['lb']) and x['card'].endswith(':attack')) for r in rounds for x in r['plays']) and any(any(r['lb']) for r in rounds)
     ok3 = all(r % 4 in (0, 3) for r in res['band'])
     ok = ok1 and ok2 and ok3 and not errs
-    print('conductor', 'ok' if ok else 'FAIL', {'banner_nach_hp':ok1, 'decke_regel':ok2, 'band_nur_bruecke':ok3}); sys.exit(0 if ok else 1)
+    print('conductor', 'ok' if ok else 'FAIL', {'kein_namensbanner':ok1, 'decke_regel':ok2, 'band_nur_bruecke':ok3}); sys.exit(0 if ok else 1)
 asyncio.run(main())

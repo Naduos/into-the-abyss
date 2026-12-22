@@ -26,9 +26,11 @@ async def main():
                 for n, o in pages.items():
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
             await pg.expose_function('relay', relay)
-            await pg.add_init_script(INIT + f"window.__peer='{name}'; localStorage.setItem('abyssFin','1');")
+            await pg.add_init_script(INIT + f"window.__peer='{name}';")
             await pg.route('**/unpkg.com/**', lambda r: r.abort())
-            await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500); pages[name] = pg; return pg
+            await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500);
+            await pg.evaluate("localStorage.setItem('abyssFin','1'); localStorage.setItem('dc-tips', JSON.stringify({v:1, seen:[], intro:[], tutAsked:true, tutDone:true}))"); await pg.reload(); await pg.wait_for_timeout(1500)   # nie per Init-Skript: dann verliert Chrome beim Neuladen manchmal den ganzen Speicher
+            pages[name] = pg; return pg
         async def idle(*pgs):
             for pg in pgs:
                 for i in range(200):
@@ -46,7 +48,10 @@ async def main():
             for pg in pgs:
                 for k, v in kw.items(): await pg.evaluate(f"window.__{k}={json.dumps(v)}")
         async def resume(pg):
+            print('VOR NEULADEN', await pg.evaluate("JSON.stringify([Object.keys(localStorage).map(k=>k+':'+localStorage[k].length), C3SV.slot, S.phase])"))
             await pg.reload(timeout=90000); await pg.wait_for_timeout(1800)
+            await pg.add_style_tag(content='#tipLayer,#tutLayer{display:none!important}')   # Hinweisblasen verdecken sonst die Knoepfe
+            if not await pg.evaluate("!!document.querySelector('#tiCont')"): print('KEIN CONTINUE', await pg.evaluate("JSON.stringify({k:Object.keys(localStorage).map(k=>k+':'+localStorage[k].length), note:C3SV.note, slots:c3SlotList().map(x=>[x.n,!!x.sv]), title:(document.querySelector('#title,#titleScreen')||{}).innerText, log:(localStorage.abyssLog||'').slice(-1600), keep:window.__before})"))
             await pg.click('#tiCont'); await pg.wait_for_timeout(400); await pg.click('.c3slot[data-n="1"]')
             for i in range(600):
                 if await pg.evaluate("!document.getElementById('c3Load') && !C3SV.resuming"): break
@@ -123,12 +128,13 @@ async def main():
         gem0 = await H.evaluate(f"S.heroes['{me}'].gems.length")
         await H.evaluate(f"(()=>{{ const p=S.post['{me}']; const sh=p.shop; for(let i=0;i<3;i++) sh.gems.push({{gem:{{id:uid++,type:'damage',tier:1,fleeting:false}},price:1,sold:false}}); }})()") if False else None
         # drei gleiche Gems kaufen: Angebot direkt im Zustand praeparieren (Gleichschritt: Aktion kaufen ist echt)
+        await H.evaluate(f"S.heroes['{me}'].gold=120")
         await H.evaluate(f"(()=>{{ const sh=S.post['{me}'].shop; sh.gems=[0,1,2].map(()=>({{gem:{{id:uid++,type:'damage',tier:1,fleeting:false}},price:20,sold:false}})); }})()")
         if G: await G.evaluate(f"(()=>{{ const sh=S.post['{me}'].shop; }})()")
         for i in range(3): await H.evaluate(f"dispatch({{t:'buy', h:'{me}', kind:'gem', idx:{i}}})"); await H.wait_for_timeout(300)
         await H.wait_for_timeout(600); await shot(H, 'shop_bought')
         gem1 = await H.evaluate(f"S.heroes['{me}'].gems.length")
-        chk('Shop: 3 Gems gekauft', gem1 == gem0 + 3 and await H.evaluate(f"S.heroes['{me}'].gold") <= g1 - 60, f'{gem0}->{gem1}')
+        chk('Shop: 3 Gems gekauft', gem1 == gem0 + 3 and await H.evaluate(f"S.heroes['{me}'].gold") == 60, f'{gem0}->{gem1}')
         await H.click('#shopLeave'); await H.wait_for_timeout(1000)
         chk('Shop verlassen: zurueck im Sanctum', await H.evaluate("S.phase==='finsanctum' && !!document.querySelector('#sncReady')"))
         # Gem Bench: fusen
