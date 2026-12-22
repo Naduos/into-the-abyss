@@ -84,7 +84,9 @@ function cosmPrev(kind, id, size){   // kleine Vorschau fuer Belohnungskacheln u
   return '';
 }
 function cosmCampPrev(id, w){
-  try { if(typeof cosmCampDecoPreview === 'function' && id) return cosmCampDecoPreview(id, w); } catch(e){}
+  try { if(typeof cosmCampDecoPreview === 'function' && id) return cosmCampDecoPreview(id, w);
+    if(typeof cosmCampDecoPreview === 'function' && typeof CAMP_DECO !== 'undefined'){   // ohne Deko: gleiche Szene mit leerer Deko-Ebene
+      CAMP_DECO.__none = {name:'', lvl:0, svg: () => ''}; try { return cosmCampDecoPreview('__none', w); } finally { delete CAMP_DECO.__none; } } } catch(e){}
   return `<svg viewBox="0 0 520 300" width="${w}" height="${Math.round(w * 300 / 520)}"><rect width="520" height="300" fill="#16101f"/><path d="M260 190Q276 214 273 232Q270 248 260 252Q250 248 247 232Q244 214 260 190Z" fill="#ff8a2a" stroke="#140b1c" stroke-width="4"/></svg>`;
 }
 /* ---------- CSS ---------- */
@@ -95,6 +97,14 @@ function cosmCampPrev(id, w){
 .cz-tabs .cz-tb:hover{color:#e6d8f4}.cz-tabs .cz-tb.on{color:#ffe7a8}
 .cz-tabs .cz-tb small{margin-left:6px;font:600 11px Georgia,serif;color:#8a7ea0}
 .cz-tabs i{position:absolute;left:2px;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:9px;background:linear-gradient(#4a3866,#2c2040);box-shadow:0 0 0 1px #6a4a86,inset 0 -2px 0 #e2b23a;transition:transform .28s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+#achWin > .cz-tabs,#achWin .ach-box > .cz-tabs{position:relative;top:auto;margin:0 6px 8px 2px;flex:none}
+#achWin .ach-body.cz-fx,#achWin .ach-body.cz-fxb{padding-top:0;-webkit-mask-image:linear-gradient(#0000,#000 7px);mask-image:linear-gradient(#0000,#000 7px)}
+#achWin .ach-body.cz-fx{overflow:hidden;display:flex;flex-direction:column}
+#achWin .ach-body.cz-fx .cz-wrap{flex:1;min-height:0;align-items:stretch;padding-top:2px}
+#achWin .ach-body.cz-fx .cz-prev{position:static;align-self:flex-start}
+#achWin .ach-body.cz-fx .cz-main{display:flex;flex-direction:column;min-height:0}
+#achWin .ach-body.cz-fx .cz-grid{flex:1;min-height:0;overflow-y:auto;align-content:start;padding:3px 4px 6px 0;-webkit-mask-image:linear-gradient(#0000,#000 8px);mask-image:linear-gradient(#0000,#000 8px)}
+#achWin .ach-body.cz-fx .cz-note{flex:none}
 .cz-pane{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes czIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cz-wrap{display:flex;gap:14px;align-items:flex-start}
@@ -219,7 +229,7 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
     items.forEach(x => { const own = x.lvl <= lv, eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
       const sm = eq ? 'Equipped' : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
       if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
-      else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : (x.id ? cosmCampPrev(x.id, 128) : cosmPrev('camp', x.id, 52));
+      else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : cosmCampPrev(x.id, 128);
         b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
       b.dataset.tip = own ? (x.desc || x.name) : `${x.name}: reach player level ${x.lvl}`;
       b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
@@ -228,7 +238,7 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
       grid.appendChild(b); });
     pane.querySelector('.cz-sub').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(!b || b.dataset.k === CZ.sub) return; CZ.sub = b.dataset.k; CZ.hov = null; cbuRenderBodyKeep(true); });
     body.appendChild(pane); czPrevPaint(pane, look); body.scrollTop = st; } }
-function cbuRenderBodyKeep(anim){ const w = document.getElementById('achWin'), b = w && w.querySelector('.ach-body'), st = b ? b.scrollTop : 0; cbuRenderBody(); const b2 = w && w.querySelector('.ach-body'); if(b2){ b2.scrollTop = st; if(!anim){ const p = b2.querySelector('.cz-pane'); if(p) p.style.animation = 'none'; } } try { cbuBtn(); } catch(e){} }
+function cbuRenderBodyKeep(anim){ const w = document.getElementById('achWin'), b = w && w.querySelector('.ach-body'), gq = e => e && (e.querySelector('.cz-grid') || e), st = b ? gq(b).scrollTop : 0; cbuRenderBody(); const b2 = w && w.querySelector('.ach-body'); if(b2){ gq(b2).scrollTop = st; if(!anim){ const p = b2.querySelector('.cz-pane'); if(p) p.style.animation = 'none'; } } try { cbuBtn(); } catch(e){} }
 function czPrevPaint(pane, look){
   const p = pane.querySelector('.cz-prev'); if(!p) return; const L = Object.assign({}, look);
   if(CZ.hov){ const [k, id] = CZ.hov; if(k === 'icon') L.icon = id || 'abyss_eye'; else if(k === 'frame'){ L.frame = id || 'none'; L.stars = id !== 'none' ? cosmStars(look.lvl) : 0; } else if(k === 'title') L.title = id; else if(k === 'camp') L.camp = id; }
@@ -276,7 +286,7 @@ function cosmOpen(){ if(typeof muClose === 'function') try { muClose(); } catch(
 function cosmBadge(){
   try { const bd = document.getElementById('mm2Badge'); if(!bd) return; const b = bd.querySelector('.mm2-back'); if(!b) return; const L = cosmLook(), key = [L.icon, L.frame, L.stars, L.title].join('|');
     b.classList.add('cz-av'); b.setAttribute('aria-label', 'Cosmetics'); b.dataset.tip = 'Your profile: click to change icon, frame, title and card back';
-    if(b.dataset.cz !== key || !b.firstChild){ b.dataset.cz = key; b.innerHTML = `<span class="cz-in">${cosmAvatar(L, 72)}</span>`; }
+    if(b.dataset.cz !== key || !b.querySelector('.cz-in')){ b.dataset.cz = key; b.innerHTML = `<span class="cz-in">${cosmAvatar(L, 72)}</span>`; }
     let t = bd.querySelector('.mm2-title'); if(!t){ t = document.createElement('em'); t.className = 'mm2-title'; const nm = bd.querySelector('.mm2-nm'); if(nm) nm.appendChild(t); }
     const td = cosmTitleDef(L.title); t.textContent = td ? td.name : ''; cosmFitName(); } catch(e){ console.warn('cosm badge', e); }
 }
@@ -295,6 +305,17 @@ function cosmFitName(){
   } catch(e){}
 }
 { const _b = mm2BadgeBack; mm2BadgeBack = function(){ const r = _b.apply(this, arguments); cosmBadge(); return r; }; }
+/* Reiterleiste steht fest ueber dem Scrollbereich (kein Durchscheinen); Cosmetics: nur das Raster scrollt, Unterreiter + Vorschau stehen fest */
+{ const _fx = cbuRenderBody; cbuRenderBody = function(){ const r = _fx.apply(this, arguments); try {
+    const w = document.getElementById('achWin'); if(!w) return r; w.querySelectorAll(':scope > .cz-tabs, .ach-box > .cz-tabs').forEach(e => e.remove());
+    const body = w.querySelector('.ach-body'); if(!body) return r; body.classList.remove('cz-fx', 'cz-fxb');
+    const t = body.querySelector(':scope > .cz-tabs'); if(!t) return r; body.parentNode.insertBefore(t, body);
+    body.classList.add(body.querySelector('.cz-wrap') ? 'cz-fx' : 'cz-fxb'); } catch(e){ console.warn('cosm fix', e); } return r; }; }
+/* Knopf oben rechts im Achievements-Fenster: "Cosmetics" mit Summe aus Kartenruecken + Cosmetics */
+{ const _bt = cbuBtn; cbuBtn = function(){ const r = _bt.apply(this, arguments); try {
+    const b = document.querySelector('#achWin .cbu-open'); if(!b) return r; const C = czCounts(), n = C.cb[0] + C.cz[0], t = C.cb[1] + C.cz[1];
+    const u = b.querySelector('u'), sp = b.querySelector('span'); if(u) u.textContent = 'Cosmetics'; if(sp) sp.textContent = n + '/' + t;
+    const i = b.querySelector('i'); if(i){ i.innerHTML = cosmPrev('icon', cosmLook().icon, 18); i.style.borderRadius = '50%'; } } catch(e){ console.warn('cosm btn', e); } return r; }; }
 function cosmChanged(){ try { cosmBadge(); cosmCamp(); } catch(e){} }
 addEventListener('load', () => setTimeout(() => { try { cosmBadge(); } catch(e){} }, 400));
 /* ---------- Lagerfeuer-Deko: nur lokal, jeder Spieler sieht seine eigene ---------- */

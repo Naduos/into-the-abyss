@@ -144,7 +144,8 @@ const css = document.createElement('style'); css.id = 'nmCss'; css.textContent =
 .dbtn.d-nightmare.on .dico{animation:nmIco 2.6s ease-in-out infinite}
 @keyframes nmIco{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(255,60,200,.6))}50%{transform:scale(1.08);filter:drop-shadow(0 0 5px rgba(255,40,120,.95))}}
 .dseg:has(.d-nightmare.on){overflow:visible}
-.dbtn .nm-bglow{position:absolute;inset:-3px;border-radius:7px;pointer-events:none;opacity:0;box-shadow:0 0 10px 2px rgba(200,40,255,.65),0 0 22px 4px rgba(255,30,90,.35);transition:opacity .5s}
+#heroSelect .hs-diff .dbtn.d-nightmare{border-radius:0 7px 7px 0!important}
+.dbtn .nm-bglow{position:absolute;inset:-2px;border-radius:0 11px 11px 0;pointer-events:none;opacity:0;box-shadow:0 0 10px 2px rgba(200,40,255,.65),0 0 22px 4px rgba(255,30,90,.35);transition:opacity .5s}
 .dbtn.d-nightmare.on .nm-bglow{animation:nmAura 2.6s ease-in-out infinite}
 @keyframes nmAura{0%,100%{opacity:.35}50%{opacity:1}}
 .dbtn.nm-lock{cursor:not-allowed!important;color:#5e5470!important}
