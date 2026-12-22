@@ -51,7 +51,7 @@ function cosmGained(l0, l1){   // Run-Ende: neu freigeschaltete Belohnungen (Lev
 /* ---------- Auswahl ---------- */
 function cosmAvail(kind, id, lv = cosmLvl()){
   if(kind === 'icon') return id === 'abyss_eye' || (typeof COSM_ICONS !== 'undefined' && !!COSM_ICONS[id] && COSM_ICONS[id].lvl <= lv);
-  if(kind === 'frame') return id === 'none' || (typeof COSM_FRAMES !== 'undefined' && !!COSM_FRAMES[id] && COSM_FRAMES[id].lvl <= lv);
+  if(kind === 'frame') return id === 'none' || (typeof COSM_FRAMES !== 'undefined' && !!COSM_FRAMES[id] && (COSM_FRAMES[id].ach ? !!achGot(COSM_FRAMES[id].ach) : COSM_FRAMES[id].lvl <= lv));
   if(kind === 'title'){ const t = cosmTitleDef(id); return !!t && t.lvl <= lv; }
   if(kind === 'camp'){ return typeof CAMP_DECO !== 'undefined' && !!CAMP_DECO[id] && CAMP_DECO[id].lvl <= lv; }
   return false;
@@ -157,7 +157,7 @@ function cosmCampPrev(id, w){
 #muLvl:not(.cz-rw) .mu-grid{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
 #muLvl .cz-nx{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;border:1.5px solid #6a4a30;background:linear-gradient(#2a2030,#171020)}
 #muLvl .cz-nx .cz-nv{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
-#muLvl .cz-nx div{min-width:0;flex:1;font:600 12px Inter,sans-serif;color:#a898c0}
+#muLvl .cz-nx>div{min-width:0;flex:1;font:600 12px Inter,sans-serif;color:#a898c0}
 #muLvl .cz-nx b{display:block;font:400 15px Cinzel,serif;color:#ffd870;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #muLvl .cz-pp{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid #2a2038;font:600 11.5px Inter,sans-serif;color:#a898c0}
 #muLvl .cz-pp .cz-dots{display:flex;gap:2px;flex:1;min-width:0}
@@ -202,12 +202,12 @@ const CZ_SUBS = [['icon', 'Profile icon'], ['title', 'Title'], ['frame', 'Frame'
 function czItems(kind){
   const lv = cosmLvl(), L = [];
   if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0, cls:COSM_ICONS[k].cls}); }
-  else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier}); }
+  else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0 || COSM_FRAMES[k].ach) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier, ach:COSM_FRAMES[k].ach}); }
   else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); }
   else if(kind === 'camp'){ L.push({id:'', name:'No decoration', lvl:0}); if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) L.push({id:k, name:CAMP_DECO[k].name, lvl:CAMP_DECO[k].lvl | 0, desc:CAMP_DECO[k].desc}); }
-  return L.sort((a, b) => (a.cls ? 1 : 0) - (b.cls ? 1 : 0) || a.lvl - b.lvl);
+  return L.sort((a, b) => (a.cls || a.ach ? 1 : 0) - (b.cls || b.ach ? 1 : 0) || a.lvl - b.lvl);
 }
-const czOwn = (x, lv) => x.cls ? cosmClsOwn(x.id) : x.lvl <= lv;   // Klassen-Icons haengen am Nightmare-Achievement (cosm_cls.js), alles andere am Level
+const czOwn = (x, lv) => x.cls ? cosmClsOwn(x.id) : x.ach ? !!achGot(x.ach) : x.lvl <= lv;   // Klassen-Icons haengen am Nightmare-Achievement (cosm_cls.js), alles andere am Level
 function czTabsEl(tab, nOwn, nAll){
   const bar = document.createElement('div'); bar.className = 'cz-tabs';
   const i = document.createElement('i'); i.style.transform = `translateX(${(CZ.lastTab === 'cosm' ? 1 : 0) * 100}%)`; bar.appendChild(i);
@@ -226,16 +226,16 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
     w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${C.cz[0]} / ${C.cz[1]}</b> cosmetics unlocked</div><div class="ach-bar"><i style="width:${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%"></i></div><div class="ach-pct">${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%</div>`;
     body.innerHTML = ''; body.appendChild(czTabsEl('cosm', C.cb, C.cz));
     const pane = document.createElement('div'); pane.className = 'cz-pane cz-wrap';
-    const sub = CZ.sub, items = czItems(sub), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
+    const sub = CZ.sub, items = czItems(sub).sort((a, b) => czOwn(b, lv) - czOwn(a, lv)), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
     pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main"><div class="cz-sub">${CZ_SUBS.map(([k, n]) => `<button type="button" class="b-no${k === sub ? ' on' : ''}" data-k="${k}">${n}<span>${czItems(k).filter(x => x.id && czOwn(x, lv)).length}/${czItems(k).filter(x => x.id).length}</span></button>`).join('')}</div><div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
     const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' : sub];
-    items.forEach((x, xi) => { if(x.cls && !(items[xi - 1] || {}).cls) grid.insertAdjacentHTML('beforeend', '<div class="cz-hd">Nightmare victories</div>');
+    items.forEach(x => {
       const own = czOwn(x, lv), eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
-      const sm = eq ? 'Equipped' : x.cls ? achSpecName(x.cls) : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
+      const sm = eq ? 'Equipped' : x.cls ? achSpecName(x.cls) : x.ach ? x.sub : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
       if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
       else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : cosmCampPrev(x.id, 128);
         b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
-      b.dataset.tip = own ? (x.desc || x.name) : x.cls ? `${x.name}: win a run on Nightmare as ${achSpecName(x.cls)}` : `${x.name}: reach player level ${x.lvl}`;
+      b.dataset.tip = own ? (x.desc || x.name) : x.cls ? `${x.name}: win a run on Nightmare as ${achSpecName(x.cls)}` : x.ach ? `${x.name}: ${achDef(x.ach).desc.replace(/^W/, 'w').replace(/\.$/, '')}` : `${x.name}: reach player level ${x.lvl}`;
       b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
       b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; }
         if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scrollTop; ACHW._czKeep = sc; CZ.hov = null; cbuRenderBodyKeep(); } });

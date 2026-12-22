@@ -67,10 +67,10 @@ const COSM_CLS = {
   }},
   celestial:{name:'Eclipse', c:['#3a3a8e', '#0a0620'], r:'#ffe8a0', g:'#ffd060', art:u => {
     let ry = ''; for(let i = 0; i < 12; i++) ry += `<path d="M-2.4 -14.6L0 ${i % 2 ? -19 : -22.6}L2.4 -14.6Z" transform="rotate(${i * 30})"/>`;
-    const moon = 'M34.5 19.4A14 14 0 1 0 45.4 39.6A11.6 11.6 0 0 1 34.5 19.4Z';
+    const moon = 'M2.43 -13.79A14 14 0 1 0 12.12 7A11.6 11.6 0 0 1 2.43 -13.79Z';   // Aussenbogen = Umriss der Sonne (r 14 um die Mitte), dreht sich nur leicht um dieselbe Mitte
     return `<defs>${czLG(u + 'y', '#fff2b0', '#f09a28')}${czLG(u + 'm', '#f4f6ff', '#8f9bd0')}</defs>` + ncG(32, 32, 'nc-spin', `<g fill="url(#${u}y)" stroke="${CZ_O}" stroke-width="1.3" stroke-linejoin="round">${ry}</g>`)
       + czC(32, 32, 14, `url(#${u}y)`, 1.8) + `<circle cx="32" cy="32" r="11" fill="none" stroke="#fff8d8" stroke-width=".8" opacity=".6"/>`
-      + ncG(0, 0, 'nc-moon', czSh(u, 1, moon, `url(#${u}m)`, 'M10 34C20 48 36 50 48 38V60H8Z', '#5560a0', 1.7, .55) + `<circle cx="23.6" cy="28.6" r="1.7" fill="#7f8ac0" opacity=".55"/><circle cx="26" cy="37.4" r="2.2" fill="#7f8ac0" opacity=".5"/><circle cx="33" cy="41.6" r="1.2" fill="#7f8ac0" opacity=".5"/>`)
+      + ncG(32, 32, 'nc-moon', czSh(u, 1, moon, `url(#${u}m)`, 'M-22 2C-12 16 4 18 16 6V28H-24Z', '#5560a0', 1.8, .55) + `<circle cx="-8.4" cy="-3.4" r="1.7" fill="#7f8ac0" opacity=".55"/><circle cx="-6" cy="5.4" r="2.2" fill="#7f8ac0" opacity=".5"/><circle cx="1" cy="9.6" r="1.2" fill="#7f8ac0" opacity=".5"/>`)
       + ncTwk([[39.6, 29, 3.6, 0], [12.6, 16.6, 2.4, 1.1], [52, 15, 2.2, 2.2], [51.6, 50, 2.4, .6]], '#fffbe0');
   }},
   thief:{name:'Lucky Haul', c:['#7a5426', '#160c04'], r:'#ffd884', g:'#ffc04a', art:u => {
@@ -236,7 +236,7 @@ const COSM_CLS = {
 @keyframes ncSoul{0%,100%{transform:translateY(.8px) scale(1,.97)}50%{transform:translateY(-1px) scale(.97,1.05)}}
 @keyframes ncSway{from{transform:rotate(calc(var(--a,4deg)*-1))}to{transform:rotate(var(--a,4deg))}}
 @keyframes ncPlume{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
-@keyframes ncMoon{from{transform:translate(-.6px,.3px)}to{transform:translate(1px,-.4px)}}
+@keyframes ncMoon{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes ncRise{0%{transform:translateY(2px);opacity:0}18%{opacity:.9}70%{opacity:.55}100%{transform:translateY(var(--up,-14px));opacity:0}}
 @keyframes ncTwk{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:.9}}
 @keyframes ncDrip{0%,12%{transform:scale(.2);opacity:0}30%{transform:scale(1);opacity:1}52%{transform:translateY(0);opacity:1}88%{transform:translateY(12px);opacity:.9}94%,100%{transform:translateY(13px);opacity:0}}
