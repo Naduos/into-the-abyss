@@ -119,7 +119,8 @@ C3H.sfp = {
     const x = {h, t, K:K0, s, vi, v:c3ValSlots(r, vi, c, sfImMap(r)), gv:r.gv[vi], c};
     if(K.now) K.now(x);
     if(K.now && typeof sfGemNow === 'function') sfGemNow(x);        // Gilding auf Undying Forge (sforge_gems.js)
-    if(K.pk) for(const op of (typeof sfGemOps === 'function' ? sfGemOps(K.pk(x), c, d) : K.pk(x))){
+    const PK = K.pk ? K.pk(x) : s.ax.sfGb > 0 ? [P('self', {})] : null;      // 22.12.: Protection auf Karten ohne eigene Vorbereitung (Quenching Blow, Strike While Hot): Block fuer den Soulforger selbst
+    if(PK) for(const op of (typeof sfGemOps === 'function' ? sfGemOps(PK, c, d) : PK)){
       const L = op.to === 'all' ? living() : op.to === 'rad' ? radiusHeroes(t, (x.s && x.s.extra) || 0) : [op.to === 'self' ? h : t];
       for(const u of L) for(const rd of (op.rounds || [1])) sfPrepare(u.id, op.p, {by:h.id, due:(S.round || 0) + rd});
     }

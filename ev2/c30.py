@@ -222,6 +222,7 @@ s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
 _js += '\n' + open(_D + 'cardart_rev2.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 2 (486)
 _js += "\n" + open(_D + "eart/rework_1222.js").read()   # 22.12.: Gegnerfiguren neu gezeichnet (vom Nutzer freigegeben); muss vor den Boss-Dateien stehen (nach bossart5.js)
+_js += "\n" + open(_D + "eart/poach_rev.js").read()   # 22.12.: Wilderer (Brute, Marksman, Cutthroat, Hedge-Witch) neu
 _js += "\n" + open(_D + "eart/boss_rev_mk.js").read()   # 22.12.: Bosse Malgrath, Khepri neu
 _js += "\n" + open(_D + "eart/boss_rev_go.js").read()   # 22.12.: Bosse Gearheart (Arme, Reactor Core), Ommathra (Memory Shard) neu
 _js += "\n" + open(_D + "kontur_fix.js").read()   # 22.12.: von Schatten uebermalte Umrisslinien nachziehen (erzeugt von tools/kontur_fix.py); bleibt hinter allen Bildmodulen
