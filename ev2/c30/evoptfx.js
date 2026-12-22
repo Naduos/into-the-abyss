@@ -38,7 +38,8 @@ function frame(dt){
   E.waits = E.waits.filter(w => !w.done);
   if(!E.items.length && !E.cues.length && !E.waits.length) teardown();
 }
-const speed = () => Math.min(2, Math.max(1, (typeof OPT !== 'undefined' && +OPT.speed) || 1)) / (typeof gxK === 'function' ? gxK() : 1);   // Spieltempo 1/1,5/2, gxK nur zum Debuggen
+const EVTEMPO = .92;   // 23.12.: alle Event-Animationen knapp 9 % ruhiger (Nutzerwunsch)
+const speed = () => EVTEMPO * Math.min(2, Math.max(1, (typeof OPT !== 'undefined' && +OPT.speed) || 1)) / (typeof gxK === 'function' ? gxK() : 1);   // Spieltempo 1/1,5/2, gxK nur zum Debuggen
 const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(x){ return false; } };
 function loop(now){ if(E.manual){ E.raf = 0; return; } const dt = Math.min(100, now - (E.last || now)) * speed(); E.last = now; frame(dt); if(E.L || E.waits.length) E.raf = requestAnimationFrame(loop); else E.raf = 0; }
 function kick(){ if(!E.manual && !E.raf){ E.last = 0; E.raf = requestAnimationFrame(loop); } }

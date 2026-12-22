@@ -1,17 +1,17 @@
 /* ===== 22.12. (Grafiker): Gewinn-/Verlust-Anzeige der Events, ein Bausteinset fuer alles =====
    Was ein Held durch eine Event-Option bekommt oder verliert, laeuft ueber DIESE Bausteine, alle in derselben Bewegungssprache und zur selben Zeit (nicht nacheinander):
-     Karte, Edelstein  Plopp 0,6 -> 1,06 -> 1 mit leisem Schein in Seltenheitsfarbe, kurzer Halt, Bogenflug zum Inventar-Knopf, Knopf tippt an (zusammen 0,86 s, je weiteres Stueck 60 ms versetzt)
+     Karte, Edelstein  Plopp 0,6 -> 1,06 -> 1 mit leisem Schein in Seltenheitsfarbe, kurzer Halt, Bogenflug zum Inventar-Knopf, Knopf tippt an (zusammen 1,1 s, je weiteres Stueck 70 ms versetzt; 23.12. auf Nutzerwunsch etwas laenger sichtbar)
      Gold              derselbe Plopp, dann Muenzen zum Goldzaehler; Ausgaben fallen nach unten weg
      Upgrade, Foil     Karte ploppt, ein Hammerschlag bzw. ein Schimmer, neue Fassung, Flug zum Inventar
      Verlust           Karte zerfaellt zu Asche (oder wird weggegeben: lost:'give')
-     HP                alle Helden nebeneinander, Wert laeuft zuegig, nach 0,68 s wieder weg
+     HP                alle Helden nebeneinander, Wert laeuft zuegig, nach 0,93 s wieder weg
      Hinweise          schmale Leiste unten, blockiert nichts und verlaengert nichts
    Eingang: gxEvShow(Schnappschuss, {title, col, theme, notes, lost, rocks}) ueber GXE(GXS(), ...); Aktionen ohne eigenes GXE vergleicht ev2HeroCheck automatisch.
    Zeitleiste und Partikel: Motor aus evoptfx.js (EVOFX; Spieltempo, reduzierte Bewegung, Aufnahme-Uhr). Nur Optik: nur eigene Helden, kein Spielzustand, kein rng(). */
 const EVGAIN = (() => {
 const DK = '#140b1c', X = () => EVOFX, {ease, cl, seg} = EVOFX;
 const RARC = r => (RARITY[r] || RARITY.common).color;
-const POP = 170, HOLD = 520, FLY = 300, GAP = 60, HPD = 680, TOT = HOLD + FLY;   // ms bei Spieltempo 1
+const POP = 200, HOLD = 740, FLY = 360, GAP = 70, HPD = 930, TOT = HOLD + FLY;   // ms bei Spieltempo 1
 let until = 0, pre = null, click = null, relic = null;
 
 /* ---------------------------------------------------------------- Schnappschuss: merkt sich auch Upgrade/Foil je Karte */
@@ -63,7 +63,7 @@ function place(c, it, el, at, x, y, s, o = {}){
   if(fly && !still){ c.at(at + hold, () => X().snd('fly')); c.at(at + d - 20, () => { if(!it.to) tap(it.k); X().snd('tap'); }); c.burst(tg.x, tg.y, {s:at + d - 30, n:6, shape:'spark', cols:[it.col, '#fff'], spd:110 * c.z, size:3.5 * c.z, life:240, front:true}); }
   return at + d;
 }
-const shine = (c, x, y, col, s, r, d = 430) => { c.glow(x, y, r * c.z, col, s, d, .5); };
+const shine = (c, x, y, col, s, r, d = 640) => { c.glow(x, y, r * c.z, col, s, d, .5); };
 
 /* Karte / Edelstein / Gold / Fundstueck */
 const wrapEl = (...ch) => { const w = div('position:absolute;left:0;top:0;width:0;height:0'); ch.forEach(x => x && w.appendChild(x)); return w; };
@@ -80,7 +80,7 @@ const MAKE = {
   gold(c, it, at, x, y, s, o){ const up = it.v > 0; it.col = '#ffd35a';
     const w = wrapEl(box(56, 56, `<div style="display:grid;place-items:center;width:56px;height:56px">${coinIcon.replace(/width="[\d.]+"/, 'width="56"').replace(/height="[\d.]+"/, 'height="56"')}</div>`)); w.appendChild(w.lab = label(`<span style="font-size:28px;color:${up ? '#ffd770' : '#ff8a7a'}">${up ? '+' : '−'}${Math.abs(it.v)}</span>${tagHTML(it.tag)}`, 32));
     if(up) shine(c, x, y, it.col, at, 110 * s); c.snd(at, up ? 'sfx:coin' : 'sfx:coinloss');
-    if(!up || X().calm()){ const h = 380; place(c, it, w, at, x, y, s, {hold:h, fly:false}); if(!up && !X().calm()) c.burst(x, y, {s:at + h - 60, n:5, shape:'coin', cols:['#ffc83a'], spd:120, dir:Math.PI / 2, spread:1.6, size:7 * c.z, life:300, grav:900, front:true}); return at + h + 120; }
+    if(!up || X().calm()){ const h = 560; place(c, it, w, at, x, y, s, {hold:h, fly:false}); if(!up && !X().calm()) c.burst(x, y, {s:at + h - 60, n:5, shape:'coin', cols:['#ffc83a'], spd:120, dir:Math.PI / 2, spread:1.6, size:7 * c.z, life:300, grav:900, front:true}); return at + h + 120; }
     const h = HOLD - 60, tg = it.to || TGT('gold'); place(c, it, w, at, x, y, s, {hold:h, fly:false});
     for(let j = 0; j < 6; j++){ const ox = (j - 2.5) * 9 * c.z, oy = (j % 2 ? 8 : -8) * c.z; c.draw(at + h - 40 + j * 24, FLY - 20, (g, p, t) => { const u = p * p * (2.2 - 1.2 * p), P = arc({x:x + ox, y:y + oy}, tg, u, (60 + j * 8) * c.z); g.translate(P.x, P.y); g.globalAlpha = Math.min(cl(p / .08), 1 - seg(p, .9, 1)); SH_coin(g, (9 - 3 * u) * c.z, j, t); }, true); }
     c.at(at + h + 30, () => X().snd('fly')); const e = at + h - 40 + FLY; c.at(e, () => { if(!it.to) tap('gold'); X().snd('sfx:coinclink'); }); c.burst(tg.x, tg.y, {s:e, n:6, shape:'spark', cols:['#ffd35a', '#fff'], spd:110 * c.z, size:3.5 * c.z, life:240, front:true});
@@ -93,20 +93,20 @@ const MAKE = {
 };
 /* weggegeben (Pfandleiher, Feen): ploppt auf und zieht nach oben davon */
 function give(c, w, at, x, y, s){
-  c.domEl(w, at, 640, (e, p, t) => { const q = ease.in(seg(t, 300, 640)); if(w.lab) w.lab.style.opacity = String(1 - seg(t, 260, 360)); e.style.opacity = String(Math.min(cl(t / 70), 1 - seg(q, .6, 1))); e.style.transform = `translate(${x}px,${(y - 260 * c.z * q).toFixed(1)}px) rotate(${(-8 * q).toFixed(1)}deg) scale(${(s * popS(t) * (1 - .5 * q)).toFixed(3)})`; });
-  c.snd(at + 320, 'fly'); return at + 640; }
+  c.domEl(w, at, 860, (e, p, t) => { const q = ease.in(seg(t, 480, 860)); if(w.lab) w.lab.style.opacity = String(1 - seg(t, 430, 550)); e.style.opacity = String(Math.min(cl(t / 70), 1 - seg(q, .6, 1))); e.style.transform = `translate(${x}px,${(y - 260 * c.z * q).toFixed(1)}px) rotate(${(-8 * q).toFixed(1)}deg) scale(${(s * popS(t) * (1 - .5 * q)).toFixed(3)})`; });
+  c.snd(at + 500, 'fly'); return at + 860; }
 const SH_coin = (g, s, j, t) => EVOFX.SH.coin(g, s, '', {ph:j, sp:.02}, t);
 
 /* Karte zerfaellt: verkohlt, sinkt, Flocken */
 function ash(c, w, b, at, x, y, s, pop, sand){
-  const ov = div(`position:absolute;inset:0;border-radius:10px;background:${sand ? '#c89a50' : '#1a0e0a'};opacity:0`); b.appendChild(ov); const t0 = pop ? 210 : 30, D = t0 + 330, cols = sand ? ['#e8c070', '#b88a40', '#8a6a30'] : ['#3a2414', '#140a04', '#ff7a2a', '#6a5a4a'];
+  const ov = div(`position:absolute;inset:0;border-radius:10px;background:${sand ? '#c89a50' : '#1a0e0a'};opacity:0`); b.appendChild(ov); const t0 = pop ? 400 : 30, D = t0 + 380, cols = sand ? ['#e8c070', '#b88a40', '#8a6a30'] : ['#3a2414', '#140a04', '#ff7a2a', '#6a5a4a'];
   c.domEl(w, at, D, (e, p, t) => { const q = seg(t, t0, D); ov.style.opacity = String(.85 * cl(q * 2)); e.style.opacity = String((pop ? cl(t / 70) : 1) * (1 - ease.in(q))); e.style.transform = `translate(${x}px,${(y + (sand ? 54 : 22) * c.z * ease.in(q)).toFixed(1)}px) scale(${(s * (pop ? popS(t) : 1) * (1 - .06 * q)).toFixed(3)})`; });
   c.burst(x, y, {s:at + t0 + 50, n:26, shape:'grain', cols, spd:120 * c.z, jx:62 * s, jy:96 * s, size:5 * c.z, life:360, stagger:90, dir:sand ? Math.PI / 2 : -Math.PI / 2, spread:2.4, grav:sand ? 420 : -60, front:true});
   c.snd(at + t0, 'ash'); return at + D;
 }
 /* Upgrade (Hammerschlag) / Foil (Schimmer) / Anomalie (Farbwirbel): alte Fassung -> neue Fassung -> Inventar */
 function change(c, it, at, x, y, s, o, kind){
-  const HIT = kind === 'rift' ? 600 : 230, hold = o.hold || HIT + (kind === 'rift' ? 520 : 400), b = box(140, 214), old = it.oldEl || null; it.col = kind === 'up' ? '#ffcf4a' : kind === 'foil' ? '#ff9ad8' : RARC(it.rar);
+  const HIT = kind === 'rift' ? 600 : 230, hold = o.hold || HIT + (kind === 'rift' ? 680 : 580), b = box(140, 214), old = it.oldEl || null; it.col = kind === 'up' ? '#ffcf4a' : kind === 'foil' ? '#ff9ad8' : RARC(it.rar);
   if(old){ old.style.margin = '0'; old.style.position = 'absolute'; old.style.left = old.style.top = '0'; b.appendChild(old); } else cardIn(b, it.old);
   const nb = div('position:absolute;inset:0;opacity:0'); b.appendChild(nb); if(it.c) cardIn(nb, it.c);
   const fl = div('position:absolute;inset:-3px;border-radius:12px;background:#fff6dc;opacity:0'); b.appendChild(fl);
@@ -136,10 +136,10 @@ function bars(c, L, at, y, cfg){
       <div style="position:absolute;left:62px;top:6px;right:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="${TXT};font-size:15px;color:#f4e8d0;overflow:hidden;text-overflow:ellipsis">${q.h.name}</b><b class="dl" style="${TXT};font-size:16px;color:${col}">${txt}</b></div>
       <div style="position:absolute;left:62px;right:10px;bottom:8px;height:20px;border-radius:8px;background:#120a12;border:2px solid ${DK};overflow:hidden"><i class="ch" style="position:absolute;inset:0;transform-origin:0 50%;background:${up ? 'rgba(141,255,154,.55)' : '#ffd9a0'}"></i><i class="fi" style="position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(#ff7a68,#c22c34)"></i><span style="position:absolute;inset:0;display:grid;place-items:center;font:800 13px Inter,sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000"></span></div>`)), F = e.querySelector('.fi'), C = e.querySelector('.ch'), T = e.querySelector('span:last-child'), dl = e.querySelector('.dl');
     const f0 = cl(q.a / q.ma), f1 = cl(q.b / q.mb); let shown = '';
-    c.domEl(e, at, HPD, (el, p, t) => { const v = still ? 1 : ease.out(seg(t, 90, 380)), lag = still ? 1 : ease.sm(seg(t, 260, 480)), hp = Math.round(q.a + d * v), mx = Math.round(q.ma + dm * v), a = Math.min(cl(t / 90), cl((HPD - t) / 110)), sh = !still && !up && t > 90 && t < 230 ? Math.sin(t * .14) * 3 * (1 - (t - 90) / 140) : 0;
+    c.domEl(e, at, HPD, (el, p, t) => { const v = still ? 1 : ease.sm(seg(t, 110, 520)), lag = still ? 1 : ease.sm(seg(t, 330, 680)), hp = Math.round(q.a + d * v), mx = Math.round(q.ma + dm * v), a = Math.min(cl(t / 110), cl((HPD - t) / 160)), sh = !still && !up && t > 90 && t < 230 ? Math.sin(t * .14) * 3 * (1 - (t - 90) / 140) : 0;
       F.style.transform = `scaleX(${(f0 + (f1 - f0) * v).toFixed(4)})`; C.style.transform = `scaleX(${(up ? f1 : f0 + (f1 - f0) * lag).toFixed(4)})`; const tx = `${hp} / ${mx}`; if(tx !== shown) T.textContent = shown = tx;
       dl.style.transform = `scale(${still ? 1 : (t < 90 ? .7 : .7 + .3 * ease.back(cl((t - 90) / 130))).toFixed(3)})`; dl.style.opacity = String(cl((t - 70) / 60));
-      el.style.opacity = String(a); el.style.transform = `translate(${(x + sh * s).toFixed(1)}px,${(y + (still ? 0 : 12 * (1 - ease.out(cl(t / 120))) - 8 * cl((t - HPD + 110) / 110)) * s).toFixed(1)}px) scale(${(s * (.94 + .06 * ease.out(cl(t / 120)))).toFixed(3)})`; });
+      el.style.opacity = String(a); el.style.transform = `translate(${(x + sh * s).toFixed(1)}px,${(y + (still ? 0 : 12 * (1 - ease.out(cl(t / 120))) - 8 * cl((t - HPD + 160) / 160)) * s).toFixed(1)}px) scale(${(s * (.94 + .06 * ease.out(cl(t / 120)))).toFixed(3)})`; });
     if(!still){ const bx = x + (-w / 2 + 62 + (w - 72) * f1) * s, by = y + 22 * s;
       if(cfg.rocks) for(let j = 0; j < 3; j++){ const rx = x + (j - 1) * 66 * s, pts = [0, 1, 2, 3, 4, 5].map(k => [k * 1.05 + j, .75 + ((k * 7 + j * 3 + i) % 5) * .06]); c.draw(at + j * 50, 190, (g, p) => { g.translate(rx + p * 10, y - 190 * s * (1 - ease.in(p)) - 26 * s); g.rotate(p * 2 + j); g.globalAlpha = Math.min(cl(p * 6), 1); EVOFX.SH.rock(g, (13 + (j === 1 ? 6 : 0)) * s, ['#8a7a6a', '#6e6258', '#9a8a76'][j], {pts}); }, true);
         c.burst(rx, y - 24 * s, {s:at + 180 + j * 50, n:5, shape:'rock', cols:['#8a7a6a', '#6e6258'], spd:190 * s, size:4 * s, life:320, dir:-Math.PI / 2, spread:2.6, grav:800, front:true}); }
@@ -178,7 +178,7 @@ function show(D, cfg = {}){
   const one = L.length === 1 ? 1.16 : L.length <= 3 ? 1.04 : .92, rs = rows.length > 1 ? .62 : 1;
   rows.forEach((R, ri) => { const tw = R.reduce((a, i) => a + W0[i.k], 0), s = Math.min(one * rs * c.z, c.W * .92 / tw); let x = c.W / 2 - tw * s / 2; const y = cy + (ri - (rows.length - 1) / 2) * 236 * s;
     for(const it of R){ const w = W0[it.k] * s, o = {}; 
-      if(it.k === 'card' && ck && ck.key === it.c.key && L.filter(q => q.k === 'card').length === 1){ o.from = ck; o.stay = true; o.hold = 230; }
+      if(it.k === 'card' && ck && ck.key === it.c.key && L.filter(q => q.k === 'card').length === 1){ o.from = ck; o.stay = true; o.hold = 380; }
       else if(spot && ['card', 'gem', 'gold'].includes(it.k)) o.from = spot; else if(it.from) o.from = it.from;
       if(it.k === 'lost'){ o.give = cfg.lost === 'give'; o.sand = cfg.theme === 'sand'; }
       const px = o.stay ? ck.x : x + w / 2, py = o.stay ? ck.y : y, ps = o.stay ? ck.s : s;

@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 GAME = os.environ.get('GAME', '/tmp/evgain/g.html')
 ONLY = sys.argv[1].split(',') if len(sys.argv) > 1 else None
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
-MAX_FX, MAX_BARS = 1900, 750     # ms: Klick bis letzte Anzeige weg; HP-Leisten allein
+MAX_FX, MAX_BARS = 2450, 1050     # ms: Klick bis letzte Anzeige weg; HP-Leisten allein
 OK, BAD = [], []
 def chk(n, c, info=''):
     (OK if c else BAD).append(n)
@@ -59,7 +59,7 @@ async def main():
                         await pg.clock.run_for(50); ms += 50
                         if await pg.evaluate(REST): quiet = 0; last = ms
                         else: quiet += 50
-                    T[f'{t}.{names[k]}'] = last; lim = 2200 if t in ('fortune',) or names[k] == 'tunnel' else MAX_FX
+                    T[f'{t}.{names[k]}'] = last; lim = 2750 if t in ('fortune',) or names[k] == 'tunnel' else MAX_FX
                     chk(f'{t}.{names[k]} Zeit', last <= lim, f'{last} ms')
                     chk(f'{t}.{names[k]} Rest', not await pg.evaluate(REST))
                 except Exception as e: chk(f'{t}.{k}', False, str(e)[:200]); await ctx.close(); ctx, pg = await fresh(b, errs)
@@ -67,7 +67,7 @@ async def main():
         # 2) HP-Leisten allein und Karte/Gem allein
         await ctx.close(); ctx, pg = await fresh(b, errs)
         r = await pg.evaluate("(() => { const s = GXS(); heroList().forEach(h => { h.hp -= 9; }); return GXE(s, {theme:'snow'}); })()"); chk('HP-Leisten kurz', 0 < r <= MAX_BARS, r); await idle(pg)
-        r = await pg.evaluate("(() => { const s = GXS(), h = S.heroes.knight; h.gems.push(evGem(3)); h.deck.push(newCard(h.deck[0].key)); return GXE(s, {}); })()"); chk('Karte+Gem kurz', 0 < r <= 950, r); await idle(pg)
+        r = await pg.evaluate("(() => { const s = GXS(), h = S.heroes.knight; h.gems.push(evGem(3)); h.deck.push(newCard(h.deck[0].key)); return GXE(s, {}); })()"); chk('Karte+Gem kurz', 0 < r <= 1300, r); await idle(pg)
         r = await pg.evaluate("GXE(GXS(), {title:'x', notes:['nur ein Hinweis']})"); chk('nur Hinweis zeigt etwas', r > 0, r); await pg.clock.run_for(4000); chk('Hinweis weg', not await pg.evaluate("document.querySelectorAll('.evg-note').length"))
         chk('nichts geaendert -> 0', await pg.evaluate("GXE(GXS(), {})") == 0)
         # 3) Doppelklick: genau eine Wirkung

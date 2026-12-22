@@ -138,7 +138,7 @@ function fsSync(ev){
 async function fsAnim(ev, h, f, syms, kind, rustBefore){
   if(!fx() || !(ev2Sel.id === h.id) || !mine(h.id)) return;
   const bg = roomScreen.querySelector('.evx-bg[data-t="fortune"]'); const g = bg && bg.querySelector('.fs-mach'); if(!g) return;
-  const R = FS_RES()[kind], K = spd() * 2.8, V = .5, tok = bg._tok = {};   // Walzen stehen nach 0,39 / 0,55 / 0,71 s, Ergebnis nach 0,76 s; V = Versatz der Zeiten nach dem letzten Halt
+  const R = FS_RES()[kind], K = spd() * 2.55, V = .5, tok = bg._tok = {};   // Walzen stehen nach 0,43 / 0,60 / 0,78 s, Ergebnis nach 0,83 s; V = Versatz der Zeiten nach dem letzten Halt
   bg._anim = true;
   const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a)), ease = x => x * x * (3 - 2 * x);
   const STOP = [1.1, 1.55, 2.0], from = f.reels.slice();
