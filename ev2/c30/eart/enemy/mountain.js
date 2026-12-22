@@ -22,7 +22,7 @@ const DWARF_HEAD = (() => {
     const SK = `url(#${q}s)`, BD = `url(#${q}b)`, HM = `url(#${q}h)`, RG = `url(#${q}r)`;
     let g = '';
     /* ---- Ohren (nur ohne geschlossenen Helm sichtbar) ---- */
-    const ears = ['cap', 'mohawk', 'nasal', 'miner', 'winged', 'bald'].includes(o.helm);
+    const ears = ['cap', 'mohawk', 'nasal', 'miner', 'winged', 'bald', 'shaved'].includes(o.helm);
     if(ears) g += [-1, 1].map(k => P(`M${k * (W - 1)} -6 Q${k * (W + 6)} -9 ${k * (W + 5)} -1 Q${k * (W + 4)} 4 ${k * (W - 1)} 3Z`, k < 0 ? lt(sk, .05) : skD, 1.5) + line(`M${k * (W + 1)} -4 Q${k * (W + 3.5)} -4 ${k * (W + 3)} 0`, skD, 1, .8)).join('');
     /* ---- Gesicht ---- */
     const jw = o.jaw === 'square' ? 2 : o.jaw === 'long' ? -2 : 0, cy = o.jaw === 'long' ? 20 : 17;
@@ -125,6 +125,7 @@ const DWARF_HEAD = (() => {
                     + line(`M${-W - 1} -6 Q${-W} -20 0 -29 M6 -30 Q${W + 2} -22 ${W + 1} -8`, hcD, 1.2, .6),
       bald:   () => hl(`M-10 -22 Q-4 -26 2 -25`, .35, 1.2) + P(`M${-W + .6} -15 Q0 -18.6 ${W - .6} -15 L${W - .2} -11.4 Q0 -15 ${-W + .2} -11.4Z`, '#3a2a1a', 1.2)
                     + [-1, 1].map(k => C(k * 7.4, -15.6, 4.8, '#c89030', 1.6) + C(k * 7.4, -15.6, 3, '#7ad0e0', 1) + C(k * 7.4 - 1.2, -16.6, .9, '#fff', 0, ' opacity=".8"')).join('') + line('M-2.6 -15.6 H2.6', OL, 1.6),
+      shaved: () => '',
       mohawk: () => P(`M${-W + .4} -10 Q${-W} -27 0 -28 Q${W} -27 ${W - .4} -10`, 'none', 0) + [-14, -9, -4, 1, 6].map((a, i) => P(`M${a - 3} ${-26 + Math.abs(i - 2) * 1.6} L${a - 1 - i * .8} ${-44 + Math.abs(i - 2) * 3} L${a + 3.4} ${-27 + Math.abs(i - 2) * 1.6}Z`, o.crest || '#ff7a1a', 1.5)).join('')
                     + P(`M-15 -24 Q0 -33 12 -24 Q0 -28 -15 -24Z`, o.crest || '#ff7a1a', 1.4) + line('M-9 -40 L-8 -30 M-1 -42 L0 -30', '#ffe0a0', 1, .5),
       mitre:  () => P(`M${-W - 2} -6 Q${-W - 2} -24 -8 -34 L0 -46 L8 -34 Q${W + 2} -24 ${W + 2} -6Z`, HM, 2.1) + brim(-10, -5, RG) + P('M0 -40 L5 -32 L0 -20 L-5 -32Z', mix(hc, '#000', .25), 1.3)

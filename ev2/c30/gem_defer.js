@@ -26,3 +26,5 @@ const GDF_COST = {ko_lastresort:'c3n', ko_round1:'c3l'};
     const s = _st.apply(this, arguments);
     try { const f = c && GDF_COST[c.key]; if(f && c.gems && c.gems.length && s.ax && s.ax[f] > 0){ const s0 = _st.call(this, {...c, gems:c.gems.filter(g => g && g.type === 'foilgem')}); if(s0.ax && s.ax[f] > s0.ax[f]) s.ax = {...s.ax, [f]:s0.ax[f]}; } } catch(e){}
     return s; }; }
+/* Everyone Has a Price setzt nur den naechsten Zug aus (kein Debuff): Radius waere wirkungslos */
+try { C3_RADIUS_NONE.add('sfg_price'); } catch(e){}
