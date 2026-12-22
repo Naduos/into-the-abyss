@@ -23,7 +23,7 @@ PARTIES = [
   ({'knight':'gladiator','assassin':'assassin','singer':'dissrapper','brawler':'knockout'}, 26),
 ]
 ENC = "JSON.stringify(c3SnapTake())"
-VOLATILE = set(os.environ.get('SNAP_IGNORE', '_h5r,_svFl,_fxLast,_fxN,history').split(',')) - {''}   # reine Anzeige: Ruhe-Animation, Schwebetext-Zaehler, Kampfprotokoll
+VOLATILE = set(os.environ.get('SNAP_IGNORE', '_h5r,_svFl,_fxLast,_fxN,_axH,_bigHit,history').split(',')) - {''}   # reine Anzeige: Ruhe-Animation, Schwebetext-Zaehler, Kampfprotokoll
 def canon(v, p, defs):
     """$i/$r durch Pfade ersetzen (Nummern verschieben sich sonst bei jeder Abweichung)"""
     if isinstance(v, dict):

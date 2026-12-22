@@ -57,7 +57,7 @@ async function radXPost(h, P){
   if(RAD_CEL3.has(c.key)){ await sleep(120); const u = P.u, d0 = [(u.status.hymn || 0) - P.k0[0], (u.status.bened || 0) - P.k0[1], (u.status.constel || 0) - P.k0[2]];
     for(const e of L){ if(e.dead) continue;
       if(d0[0] > 0) applyStatus(e, 'hymn', d0[0]);
-      if(d0[1] > 0){ e.status.bened = (e.status.bened || 0) + d0[1]; updateUnit(e); }
+      if(d0[1] > 0){ if(!e.status.bened) e.m2bt = 0; e.status.bened = (e.status.bened || 0) + d0[1]; updateUnit(e); }
       if(d0[2] > 0 && x.constel){ const had = e.m2constel > 0; e.m2constel = had ? Math.min(e.m2constel, x.constel) : x.constel; if(!had) e.m2cbase = e.m2tick || 0; e.status.constel = (e.status.constel || 0) + d0[2]; updateUnit(e); } }
     return; }
   const u = P.u, hots = (u.m2hot || []).slice(P.hn).map(q => ({...q})), laters = (u.m2later || []).slice(P.ln).map(q => ({...q}));

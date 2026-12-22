@@ -300,7 +300,7 @@ const SWH = {
     if(x.swSp) swGive(h, x.swSp);                                                  // Spark Arrows hinzufuegen
     if(s.swGS) swGive(h, 1);                                                       // Gale Shot
     if(s.swHV) swGive(h, 3);                                                       // Hurricane Volley
-    if(x.swLR && s.swMomSpent) swGive(h, 1);                                       // Lightning Rider
+    if(x.swLR && s.swMomSpent) swGive(h, s.swMomSpent);                            // Lightning Rider: 1 Pfeil je Momentum (Nutzer 22.12.)
     if(x.swLC && T.sparks >= 2) c3Energy(h, x.swLC);                               // Live Current
     if(x.swSiphon && swCloud(h) >= x.swSiphon){ swCloudSet(h, swCloud(h) - x.swSiphon); c3Energy(h, 1); drawCards(h, x.swSiphonD || 1); }   // Siphon Storm
     if(x.swSuper) applyStatus(h, 'swSuper', x.swSuper);                            // Supercharge

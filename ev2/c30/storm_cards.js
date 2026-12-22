@@ -39,7 +39,7 @@ const SWL = {
   swGF:(s, x, b, V) => cnd(cndOn('swMom', 2), `Spend 2 Momentum: +${V('swGF')} damage.`),
   swHV:() => cnd(cndOn('swMom', 3), 'Spend 3 Momentum: add 3 Spark Arrows to your hand.'),
   swRT:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: gain ${V('swRT')} Thundercloud per Momentum.`),
-  swLR:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: add 1 Spark Arrow and gain ${V('swLR')} Thundercloud per Momentum.`),
+  swLR:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum. For each Momentum spent: add 1 Spark Arrow and gain ${V('swLR')} Thundercloud.`),
   swLC:(s, x) => cnd(cndOn('swSpark', 2), `If you played 2+ Spark Arrows this turn: gain ${x.swLC} Energy.`),
   swSiphon:(s, x, b, V) => cnd(cndOn('swCloud', x.swSiphon), `Spend ${V('swSiphon')} Thundercloud: gain 1 Energy and draw ${V('swSiphonD')} ${swPl(x.swSiphonD, 'card')}.`),
 };

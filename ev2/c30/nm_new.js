@@ -6,6 +6,21 @@ const has = (e, id) => typeof nmHas === 'function' && nmHas(e, id);
 const pct = (n, p) => Math.max(1, Math.round(n * p / 100));
 const SINGLE = new Set(['normal', 'pierce', 'splash']);                       // Angriffsarten, die Hunting auf die Beute lenkt
 const typeOf = it => (it && (atkOf(it) || 'normal')) || 'normal';
+/* 22.12. (Nutzer): Gibt eine Mechanik des Gegners das Ziel vor (Tremor, Strings, Griff, Markierung ...), lenkt Hunting diesen Angriff nicht um und verstaerkt ihn nicht. */
+const markedHero = k => living().some(h => h.status && h.status[k] > 0);
+const HUNT_MARK = {smith:'thief', wolf:'prey', poach:'quarry'};                // Event-Gegner, wie markKey in eventfoes2.js
+const fixedTgt = (e, it) => {
+  if(!e || !it) return false;
+  const ev = e.elv || {}, up = id => !!(id && S.heroes[id] && !S.heroes[id].dead), x = it.elx;
+  if(x === 'tangle' || x === 'punch') return !!(it.tg && it.tg.some(up));       // Marionettist, Conductor: Ziele stehen in der Absicht
+  if(x === 'devour') return up(ev.tremor);                                      // Colossal Sandworm
+  if(x === 'crush') return !!(ev.grip && up(ev.grip.h));                        // Bramble Golem
+  if(x === 'harvest') return markedHero('bloodroot');                           // Bloodbloom
+  if(x === 'crossfire') return S.enemies.some(o => o !== e && !o.dead && (o.elk === 'tick' || o.elk === 'tock'));   // Tick & Tock treffen denselben Helden
+  if(e.elk === 'phantomduel') return !(e.status && e.status.intangible) && living().some(h => ((ev.dmgBy || {})[S.round + ':' + h.id] || 0) > 0);   // Challenge
+  if(e.key === 'b_sprout' && e.summoner) return markedHero('bloodroot') && S.enemies.some(o => o.id === e.summoner && o.elk === 'bloodbloom');
+  return !!(e.efk && HUNT_MARK[e.efk] && markedHero(HUNT_MARK[e.efk])); };
+const hunts = (e, it) => has(e, 'hunting') && SINGLE.has(typeOf(it)) && !fixedTgt(e, it);
 
 /* ---------- Zuteilung ---------- */
 const nmSplitOk = e => { const k = String(e.key || ''); const p = e.passive || {};
@@ -35,7 +50,7 @@ const nmTaunted = e => { try { return !!(dmTauntedBy(e) || tauntHero() || (e.c3d
       if(e && !e.hero && e.nmAfx && !e.nmSham && v > 0){
         let m = 1;
         if(has(e, 'frenzied') && e.hp > 0 && e.hp < e.maxHp / 2) m *= 1 + (e.nmV.frenzied || 0) / 100;
-        if(has(e, 'hunting') && e.intent && SINGLE.has(typeOf(e.intent)) && nmHunted(e) && !nmTaunted(e)) m *= 1 + (e.nmV.hunting || 0) / 100;
+        if(e.intent && hunts(e, e.intent) && nmHunted(e) && !nmTaunted(e)) m *= 1 + (e.nmV.hunting || 0) / 100;
         if(m !== 1) v = Math.max(1, Math.round(v * m));
       }
     } catch(x){}
@@ -44,7 +59,7 @@ const nmTaunted = e => { try { return !!(dmTauntedBy(e) || tauntHero() || (e.c3d
 { const _at = atkTargets; atkTargets = function(e, it){
     let r = _at.apply(this, arguments);
     try {
-      if(e && has(e, 'hunting') && SINGLE.has(typeOf(it)) && !nmTaunted(e)){
+      if(e && hunts(e, it) && !nmTaunted(e)){
         const g = nmHunted(e), L = formationLiving();
         if(g && L.includes(g)){ const j = L.indexOf(g), type = typeOf(it);
           if(type === 'pierce') r = [[g, 1], ...(L[j + 1] ? [[L[j + 1], 0.5]] : [])];
@@ -57,7 +72,7 @@ const nmTaunted = e => { try { return !!(dmTauntedBy(e) || tauntHero() || (e.c3d
 { const _ih = intentHTML; intentHTML = function(e){
     const r = _ih.apply(this, arguments);
     try {
-      if(r && e && has(e, 'hunting') && e.intent && e.intent.dmg && SINGLE.has(typeOf(e.intent))){
+      if(r && e && e.intent && e.intent.dmg && hunts(e, e.intent)){
         const g = nmHunted(e);
         if(g){ const txt = nmTaunted(e) ? `Hunting <b>${heroLabel(g.id)}</b> (Taunt overrides the hunt)` : `Hunting: focuses <b>${heroLabel(g.id)}</b> (+${e.nmV.hunting}% damage)`;
           const ic = `<span class="ti">${SVG.nmHunting || ''}</span>`;

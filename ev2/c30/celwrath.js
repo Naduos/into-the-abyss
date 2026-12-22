@@ -20,6 +20,8 @@ const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) &
 var CEL_BON = 0;
 let celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;       // nur feste Werte, nie Prozent-von-Max-HP
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));                                  // X, X, 2X, 2X, 3X, 3X …
+const celBHNow = u => ((u.status && u.status.bened) || 0) * (1 + Math.floor((u.m2bt || 0) / 2));   // Heilung: gleicher Zuwachs, status.bened bleibt der Grundwert
+STATUS.bened = {...STATUS.bened, show:(n, u) => (u ? celBHNow(u) : n) + '%', tip:(n, u) => `Astral Benediction: heals ${u ? celBHNow(u) : n}% max HP at the start of each turn, and the percentage grows by ${n}% every 2nd turn. Lasts until the end of the fight.`};
 SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
 STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
 STATUS_LABEL.benedBurn = 'Benediction Burn'; STATUS_CLS.benedBurn = 'crit-f';
@@ -36,7 +38,7 @@ KW_TERMS['Radiant Burn'] = ['Radiant Burn'];
     return r; }; }
 CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
   ? [`<b class="buffline">Until the end of the fight:</b> Benediction Burn <b>${x.bened}%</b> of enemy max HP each turn, <b>+${x.bened}%</b> every 2nd turn.`]
-  : [`<b class="buffline">Until the end of the fight:</b> heal the hero <b>${x.bened}%</b> max HP each turn, <b>+${x.bened}%</b> every 2nd tick. At full HP: next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
+  : [`<b class="buffline">Until the end of the fight:</b> heal the hero <b>${x.bened}%</b> max HP each turn, <b>+${x.bened}%</b> every 2nd turn. At full HP: next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
 { const _mk = m2Keywords; m2Keywords = function(c, s, d, add){
     const x = s.ax || {}, wr = s.wrathConv && x.benedWrath;
     return _mk.call(this, c, s, d, wr ? n => { if(n !== 'Heal over Time') add(n); } : add), wr && add('Benediction Burn'); }; }
