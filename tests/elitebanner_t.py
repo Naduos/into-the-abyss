@@ -13,11 +13,11 @@ async def newgame(p, rec):
   await pg.add_init_script("try{ localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],tutAsked:true,tutDone:true})); }catch(e){}")
   await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
   await pg.add_script_tag(path='/home/claude/dev/tools/sim_bot.js')
-  await pg.evaluate("OPT.speed=8; dispatch({t:'start', seed:5, roles:Object.fromEntries(%s.map(i=>[i,'host'])), party:%s, specs:Object.fromEntries(%s.map(i=>[i,SPECS[i][0].id])), mode:'solo'})" % (json.dumps(PARTY), json.dumps(PARTY), json.dumps(PARTY)))
+  await pg.evaluate("OPT.tips=0; OPT.speed=8; dispatch({t:'start', seed:5, roles:Object.fromEntries(%s.map(i=>[i,'host'])), party:%s, specs:Object.fromEntries(%s.map(i=>[i,SPECS[i][0].id])), mode:'solo'})" % (json.dumps(PARTY), json.dumps(PARTY), json.dumps(PARTY)))
   for k in range(300):
     if await pg.evaluate("S.phase==='map'"): break
     await pg.evaluate("(()=>{ const a = botStep(0); if(a) botApply(a); })()"); await pg.wait_for_timeout(100)
-  await pg.evaluate("OPT.speed=1"); await pg.wait_for_timeout(800); await pg.evaluate(OBS)
+  await pg.evaluate("OPT.tips=0; OPT.speed=1"); await pg.wait_for_timeout(800); await pg.evaluate(OBS)
   return b, ctx, pg, errs
 async def waitfight(pg):
   for i in range(150):

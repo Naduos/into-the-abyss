@@ -27,6 +27,7 @@ async def main():
         k = await C.evaluate("""()=>{ const c={id:9001,key:'cw_barbedknot',gems:[{type:'poison',tier:3,id:1},{type:'damage',tier:3,id:2}]}; const s=stats(c), e=alive()[0]; e.maxHp=5000; e.hp=3000; e.block=0; e.status={}; const h=S.heroes.soulbinder; window.sbOnComplete({by:h.id,burst:7,cr:s.carry},h,null); return [s.carry, 3000-e.hp, e.status.poison||0]; }"""); print(k)
         ck(k[1] == 10 and k[2] > 0, 'Barbed Knot: Knoten platzt mit Damage und Poison')
         z = await C.evaluate("['guardianoath','sfg_take','rb_greaterinscription','cw_soulretribution'].map(k=>['poison','burn','ice','lightning','vampire'].filter(g=>!canSocket({id:1,key:k,gems:[]},{type:g,tier:3})))"); ck(all(not x for x in z), f'wirkungslose Gems gesperrt {z}')
+        m = await C.evaluate("['ko_lastresort','ko_round1'].map(k=>{const f=k==='ko_lastresort'?'c3n':'c3l',v=g=>stats({id:1,key:k,gems:g}).ax[f];return [v([]),v([{type:'bloodpactgem',tier:3,id:1}])]})"); ck(all(x[0] == x[1] > 0 for x in m), f'Max-HP-Verlust waechst nicht durch Blood Pact {m}')
         errs = [x for x in e1 + e2 if 'ERR_FAILED' not in str(x)]; ck(not errs, f'keine Seitenfehler {errs[:3]}'); await b.close(); await bb.close()
     raise SystemExit(1 if FAIL else 0)
 asyncio.run(main())

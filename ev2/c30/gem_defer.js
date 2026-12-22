@@ -20,3 +20,9 @@ for(const k of [...Object.keys(GDF_NEXT), ...GDF_OFF]) C3_DIRECT_CACHE[k] = fals
     const r = await _pc.apply(this, arguments);
     try { if(s && s.carry && (h.kxNext || []).length > n0){ const R = h.c3cr = h.c3cr || {}; if((R.next || []).length <= q0) (R.next = R.next || []).push({p:s.carry, n:GDF_NEXT[key], kx:true}); } } catch(e){}
     return r; }; }
+/* Nachteile einer Karte ("Lose X Max HP permanently") wachsen nie durch Edelsteine (Blood Pact machte aus 6 Max HP 8) */
+const GDF_COST = {ko_lastresort:'c3n', ko_round1:'c3l'};
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try { const f = c && GDF_COST[c.key]; if(f && c.gems && c.gems.length && s.ax && s.ax[f] > 0){ const s0 = _st.call(this, {...c, gems:c.gems.filter(g => g && g.type === 'foilgem')}); if(s0.ax && s.ax[f] > s0.ax[f]) s.ax = {...s.ax, [f]:s0.ax[f]}; } } catch(e){}
+    return s; }; }
