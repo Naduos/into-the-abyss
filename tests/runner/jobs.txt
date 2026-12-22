@@ -186,3 +186,4 @@ whisper_coop_t.py
 wolfcards_t.py
 wolfcards_t2.py
 nm_hunt_fixed_t.py
+shadow_prism_t.py

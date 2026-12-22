@@ -31,7 +31,7 @@ const PD = {
   countergem: {nm:'Counter',     when:'turn',  sc:1, t:n => `Gain ${2 * n} Guard at the start of each of your turns`, run:(h, n) => applyStatus(h, 'guard', 2 * n)},
   goldgem:    {nm:'Greed',       when:'win',   sc:1, t:n => `After each fight, gain ${10 * n} Gold`, run:(h, n) => pdGold(h, 10 * n)},
   fencegem:   {nm:'Fence',       when:'hook',  sc:1, t:n => `Your first Kill each fight gives +${15 * n} Gold`},
-  shadowgem:  {nm:'Shadow',      when:'fight', sc:0, t:() => `Gain Invisible on the first turn of each fight`, run:h => { h.status.invis = 1; }},
+  shadowgem:  {nm:'Shadow',      when:'hook',  sc:1, t:n => n > 1 ? `The first ${n} Attacks you play while Invisible each fight do not use it up` : `The first Attack you play while Invisible each fight does not use it up`},
   toxingem:   {nm:'Toxin',       when:'fight', sc:1, t:n => `Apply ${2 * n} Poison to ALL enemies at the start of each fight`, run:(h, n) => pdAll(e => applyStatus(e, 'poison', 2 * n))},
   pyregem:    {nm:'Pyre',        when:'fight', sc:1, t:n => `Apply ${2 * n} Burn to ALL enemies at the start of each fight`, run:(h, n) => pdAll(e => applyStatus(e, 'burn', 2 * n))},
   glaciergem: {nm:'Glacier',     when:'fight', sc:1, t:n => `Apply ${n} Ice to ALL enemies at the start of each fight`, run:(h, n) => pdAll(e => applyStatus(e, 'ice', n))},
@@ -76,13 +76,17 @@ for(const k of pdKinds){ const d = PD[k]; if(d.when === 'own') continue;
   try { LOCKED_BUFFS.add('pd' + k); } catch(e){}
   try { if(typeof RADIUS_NO_BUFF !== 'undefined') RADIUS_NO_BUFF.add('pd' + k); } catch(e){} }
 
+/* Shadow (Nutzer 22.12.): die ersten n Angriffe je Kampf verbrauchen Invisible nicht (Aufruf im Verbrauch, Quell-Patch in c30.py) */
+const pdShadeKeep = h => { if(!h || (h.pdShade || 0) >= pdN(h, 'shadowgem')) return false; h.pdShade = (h.pdShade || 0) + 1; return true; };
+{ const T = STATUS.pdshadowgem, _tip = T.tip; T.tip = (n, u) => _tip(n, u) + (u ? ` ${Math.max(0, n - (u.pdShade || 0))} left this fight.` : ''); }
+
 /* Haken: Kampfbeginn, Zugbeginn */
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
     try { if(h && h.hero !== false && !h.dead && !PREVIEW){
       const first = S.round === 1;
       for(const k of pdKinds){ const d = PD[k]; if(d.when === 'own') continue;
-        if(first){ const n = pdCopies(h, k); if(n) h.status['pd' + k] = n; else delete h.status['pd' + k]; if(k === 'fencegem') h.pdFence = 0; }
+        if(first){ const n = pdCopies(h, k); if(n) h.status['pd' + k] = n; else delete h.status['pd' + k]; if(k === 'fencegem') h.pdFence = 0; if(k === 'shadowgem') h.pdShade = 0; }
         const n = pdN(h, k); if(!n) continue;
         if(k === 'holygem') continue;   // Thorns: erst nach plTurnStart (loescht die alten Thorns)
         if(d.when === 'turn' || (d.when === 'fight' && first)){ d.run(h, n); }

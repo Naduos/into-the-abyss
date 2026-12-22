@@ -849,6 +849,8 @@ R("""    const type = tauntH && atkOf(it) !== 'pierce' ? 'normal' : atkOf(it), v
 # Heilung über Zeit stapelt: Astral Benediction addiert sich (vorher nur der höhere Wert)
 R("""  if(x.bened){ recipient.status.bened = Math.max(recipient.status.bened || 0, x.bened); updateUnit(recipient); }""",
 """  if(x.bened){ if(!recipient.status.bened) recipient.m2bt = 0; recipient.status.bened = (recipient.status.bened || 0) + x.bened; updateUnit(recipient); }""")
+# 22.12.: Prismatic Shadow (prismdeck.js): die ersten Angriffe je Kampf verbrauchen Invisible nicht
+R("""if(invisAtk && !(s.ax && s.ax.keepInvis)){ delete h.status.invis;""", """if(invisAtk && !(s.ax && s.ax.keepInvis) && !pdShadeKeep(h)){ delete h.status.invis;""")
 # 22.12.: Astral Benediction: die Heilung waechst wie der Schaden im Wrath alle 2 Zuege (m2bt = bisherige Ticks); vorher kam der Zuwachs nur mit einem zweiten Heal over Time an
 R("""m2Heal(by, t, Math.max(1, Math.round(t.maxHp * t.status.bened / 100))); m2HealCount(by); }""", """m2Heal(by, t, Math.max(1, Math.round(t.maxHp * celBHNow(t) / 100))); t.m2bt = (t.m2bt || 0) + 1; m2HealCount(by); updateUnit(t); }""")
 R("""      if(t.status.bened && t.m2tick % 2 === 0) v += Math.round(t.maxHp * t.status.bened / 100);\n""", "")
