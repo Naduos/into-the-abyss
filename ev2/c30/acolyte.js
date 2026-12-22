@@ -196,27 +196,30 @@ function acWhFx(h, c){
     return; }
   try {                                                                   // Handkarte sichtbar (z. B. Recitation): die echte Karte hebt sich
     const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect();
-    if(el && r && r.width && r.bottom <= innerHeight + 4){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100 * K); return; }
+    if(el && r && r.width && r.top < innerHeight - 50 && !$('#hand').classList.contains('hidden')){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100 * K); return; }
   } catch(e){}
   try {                                                                   // Geisterkarte
     const L = acWhLayer(), w = document.createElement('div'); w.className = 'whghost';
     const inner = document.createElement('div'); inner.style.cssText = 'position:relative'; const ce = makeCard(c); ce.classList.remove('playable', 'selected');
     const aura = document.createElement('div'); aura.className = 'whaura'; inner.appendChild(aura); inner.appendChild(ce); w.appendChild(inner); L.appendChild(w);
     const cw = ce.offsetWidth || 120, chh = ce.offsetHeight || 170;
-    let sc, x, y;
-    if(mine(h.id)){                                                      // eigene Karte: steigt dort auf, wo die Hand war (links nach rechts wie in der Hand)
+    let sc, x, y, own = false;
+    if((own = mine(h.id))){                                              // eigene Karte: steigt dort auf, wo die Hand war (links nach rechts wie in der Hand)
       const list = acWhList(h), n = Math.max(1, list.length), k = Math.max(0, list.indexOf(c));
       sc = .66; const gap = Math.min(cw * sc * 1.12, (innerWidth * .5) / n);
       x = innerWidth / 2 + (k - (n - 1) / 2) * gap; y = innerHeight - 14 - chh * sc / 2;
-    } else { const m = AX.mid(h); sc = .4; x = m.x; y = Math.max(chh * sc / 2 + 40, m.r.top - chh * sc / 2 - 8); }
+    } else {                                                              // Mitspieler: klein über dem Helden, oberhalb von Lebensleiste und Statussymbolen
+      const m = AX.mid(h); let top = m.r.top; for(const e of h.el.querySelectorAll('*')){ const q = e.getBoundingClientRect(); if(q.width && q.height && q.top < top && q.bottom > top - 160 && Math.abs(q.left + q.width / 2 - m.x) < 110) top = q.top; }
+      sc = .4; x = m.x; y = Math.max(chh * sc / 2 + 44, top - chh * sc / 2 - 10); }
     const tx = x - cw / 2, ty = y - chh / 2, rot = (Math.random() - .5) * 4;
     w.style.width = cw + 'px';
-    w.animate([{transform:`translate(${tx}px,${ty + 46}px) scale(${sc * .9}) rotate(${rot}deg)`, opacity:0},
-               {transform:`translate(${tx}px,${ty - 4}px) scale(${sc}) rotate(${rot * .4}deg)`, opacity:1, offset:.7},
+    const dy = own ? 46 : -6;                                         // Mitspieler: blendet an Ort und Stelle ein (nie über die Lebensleiste)
+    w.animate([{transform:`translate(${tx}px,${ty + dy}px) scale(${sc * .9}) rotate(${rot}deg)`, opacity:0},
+               {transform:`translate(${tx}px,${ty - (own ? 4 : 2)}px) scale(${sc}) rotate(${rot * .4}deg)`, opacity:1, offset:.7},
                {transform:`translate(${tx}px,${ty}px) scale(${sc}) rotate(0deg)`, opacity:1}], {duration:300 * K, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
     aura.animate([{opacity:0}, {opacity:1, offset:.45}, {opacity:.55}], {duration:520 * K, delay:120 * K, easing:'ease-out', fill:'forwards'});
     inner.animate([{transform:'translateY(0)'}, {transform:'translateY(-3px)'}, {transform:'translateY(0)'}], {duration:900 * K, delay:300 * K, iterations:4, easing:'ease-in-out'});
-    const g = {el:w, inner, aura, x, y, tx, ty, sc}; AC_WHGHOST.set(c, g);
+    const g = {el:w, inner, aura, x, y, tx, ty, sc, own}; AC_WHGHOST.set(c, g);
     setTimeout(() => { if(w.isConnected) acWhEnd(c); }, 6000);
   } catch(e){ console.error(e); }
   try { const sp = h.el && h.el.querySelector('.sprite'); if(sp) sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 9px #8a5cff) brightness(1.12)', offset:.35}, {filter:'none'}], {duration:700 * K, easing:'ease-out'}); } catch(e){}
@@ -224,7 +227,7 @@ function acWhFx(h, c){
 function acWhEnd(c){                                                      // Geisterkarte sinkt zurück und verblasst (nicht blockierend)
   const g = AC_WHGHOST.get(c); AC_WHGHOST.delete(c); if(!g || !g.el || !g.el.isConnected) return;
   const K = acWhK();
-  try { const a = g.el.animate([{transform:`translate(${g.tx}px,${g.ty}px) scale(${g.sc})`, opacity:1}, {transform:`translate(${g.tx}px,${g.ty + 30}px) scale(${g.sc * .92})`, opacity:0}], {duration:260 * K, easing:'ease-in', fill:'forwards'});
+  try { const a = g.el.animate([{transform:`translate(${g.tx}px,${g.ty}px) scale(${g.sc})`, opacity:1}, {transform:`translate(${g.tx}px,${g.ty + (g.own ? 30 : -8)}px) scale(${g.sc * .92})`, opacity:0}], {duration:260 * K, easing:'ease-in', fill:'forwards'});
     a.onfinish = () => g.el.remove(); setTimeout(() => g.el.remove(), 600 * K + 200); } catch(e){ g.el.remove(); }
 }
 function acWhImpact(p, col, big){                                         // kleiner Einschlag am Ziel
