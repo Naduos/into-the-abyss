@@ -37194,16 +37194,117 @@ CARDS[key] = {name:'Whisper', cost:0, type:V.type, [V.f]:base, char:'eldritch', 
 try { return stats({id:-1, key, upgraded:!!c.upgraded, foil:isFoil(c), gems:(c.gems || []).filter(g => g && !g.rune && AC_WH_GEMS.has(g.type)).map(g => ({...g}))}); }
 finally { delete CARDS[key]; }
 }
+
+
+
+const AC_WHG = ['M2 8Q8 2 14 8Q8 14 2 8Z', 'M4 14C4 8 12 10 11 5C10 2 6 3 7 6', 'M8 2V14M4 4Q8 9 12 4', 'M3 13L13 3M6 3Q3 6 6 9', 'M8 14V8M8 8Q3 6 4 2M8 8Q13 6 12 2'];
+const acWhGlyph = (i, col) => `<svg viewBox="0 0 16 16" width="22" height="22"><path d="${AC_WHG[i % AC_WHG.length]}" fill="none" stroke="#170a26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="${AC_WHG[i % AC_WHG.length]}" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>${i % AC_WHG.length === 0 ? `<circle cx="8" cy="8" r="1.6" fill="#170a26"/>` : ''}</svg>`;
+const AC_WHGHOST = new WeakMap();
+const acWhK = () => 1 / Math.max(.25, (typeof OPT !== 'undefined' && +OPT.speed) || 1);
+function acWhLayer(){ let L = document.getElementById('whfxL');
+if(!L){ L = document.createElement('div'); L.id = 'whfxL'; L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden'; document.body.appendChild(L); }
+return L; }
+{ const st = document.createElement('style');
+st.textContent = `#whfxL .whghost{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;transform-origin:50% 50%}
+#whfxL .whghost .card{pointer-events:none;margin:0;position:relative}
+#whfxL .whaura{position:absolute;inset:-9px;border-radius:15px;pointer-events:none;opacity:0;border:2px solid #9be8c2;background:radial-gradient(closest-side,#8a5cff00 62%,#8a5cff40 86%,#5aff9a30);box-shadow:0 0 14px #5aff9a99,0 0 26px #8a5cff77,inset 0 0 18px #8a5cff66}
+#whfxL .whg{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;will-change:transform,opacity}
+#whfxL .whtrail{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(closest-side,#b98cffaa,#7a48e055 55%,#5aff9a00);will-change:transform,opacity}
+#whfxL .whg svg{display:block}
+#whfxL .whring{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2.5px solid #b48cff;box-shadow:0 0 10px #5aff9a,inset 0 0 10px #8a5cff88}
+#whfxL .whmist{position:absolute;left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(closest-side,#c9a8ff88,#6a3cd044 55%,#5aff9a00)}`;
+document.head.appendChild(st); }
+function acWhSrc(h, c){
+const g = AC_WHGHOST.get(c);
+if(g && g.el && g.el.isConnected) return {x:g.x, y:g.y};
+try { const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect(); if(r && r.width) return {x:r.left + r.width / 2, y:r.top + r.height / 2}; } catch(e){}
+try { return AX.mid(h); } catch(e){ return {x:innerWidth / 2, y:innerHeight * .7}; }
+}
 function acWhFx(h, c){
 if(!acFx()) return;
-try { const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i]; if(el){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100); } } catch(e){}
+const K = acWhK();
 try { AUDIO.sfx('acwhisper'); } catch(e){}
-try { const sp = h.el && h.el.querySelector('.sprite'), r = sp && sp.getBoundingClientRect();
-if(r && r.width){ sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 12px #5aff9a) brightness(1.25)', offset:.35}, {filter:'none'}], {duration:800, easing:'ease-out'});
-const L = document.createElement('div'); L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60'; document.body.appendChild(L);
-for(let i = 0; i < 6; i++){ const w = document.createElement('i'); w.className = 'aco-spark'; w.style.left = (r.left + r.width * (.2 + Math.random() * .6)) + 'px'; w.style.top = (r.top + r.height * (.3 + Math.random() * .5)) + 'px'; L.appendChild(w);
-w.animate([{opacity:0, transform:'translate(0,0) scale(.5)'}, {opacity:.9, offset:.25}, {opacity:0, transform:`translate(${(Math.random() - .5) * 30}px,-${35 + Math.random() * 35}px) scale(1.1)`}], {duration:900, delay:i * 60, easing:'ease-out', fill:'forwards'}); }
-setTimeout(() => L.remove(), 1500); } } catch(e){}
+const old = AC_WHGHOST.get(c);
+if(old && old.el && old.el.isConnected){
+try { old.aura.animate([{opacity:.35}, {opacity:1, offset:.3}, {opacity:.55}], {duration:520 * K, easing:'ease-out', fill:'forwards'});
+old.inner.animate([{transform:'scale(1)'}, {transform:'scale(1.05)', offset:.3}, {transform:'scale(1)'}], {duration:480 * K, easing:'ease-out'}); } catch(e){}
+return; }
+try {
+const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect();
+if(el && r && r.width && r.top < innerHeight - 50 && !$('#hand').classList.contains('hidden')){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100 * K); return; }
+} catch(e){}
+try {
+const L = acWhLayer(), w = document.createElement('div'); w.className = 'whghost';
+const inner = document.createElement('div'); inner.style.cssText = 'position:relative'; const ce = makeCard(c); ce.classList.remove('playable', 'selected');
+const aura = document.createElement('div'); aura.className = 'whaura'; inner.appendChild(aura); inner.appendChild(ce); w.appendChild(inner); L.appendChild(w);
+const cw = ce.offsetWidth || 120, chh = ce.offsetHeight || 170;
+let sc, x, y, own = false;
+if((own = mine(h.id))){
+const list = acWhList(h), n = Math.max(1, list.length), k = Math.max(0, list.indexOf(c));
+sc = .66; const gap = Math.min(cw * sc * 1.12, (innerWidth * .5) / n);
+x = innerWidth / 2 + (k - (n - 1) / 2) * gap; y = innerHeight - 14 - chh * sc / 2;
+} else {
+const m = AX.mid(h); let top = m.r.top; for(const e of h.el.querySelectorAll('*')){ const q = e.getBoundingClientRect(); if(q.width && q.height && q.top < top && q.bottom > top - 160 && Math.abs(q.left + q.width / 2 - m.x) < 110) top = q.top; }
+sc = .4; x = m.x; y = Math.max(chh * sc / 2 + 44, top - chh * sc / 2 - 10); }
+const tx = x - cw / 2, ty = y - chh / 2, rot = (Math.random() - .5) * 4;
+w.style.width = cw + 'px';
+const dy = own ? 46 : -6;
+w.animate([{transform:`translate(${tx}px,${ty + dy}px) scale(${sc * .9}) rotate(${rot}deg)`, opacity:0},
+{transform:`translate(${tx}px,${ty - (own ? 4 : 2)}px) scale(${sc}) rotate(${rot * .4}deg)`, opacity:1, offset:.7},
+{transform:`translate(${tx}px,${ty}px) scale(${sc}) rotate(0deg)`, opacity:1}], {duration:300 * K, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
+aura.animate([{opacity:0}, {opacity:1, offset:.45}, {opacity:.55}], {duration:520 * K, delay:120 * K, easing:'ease-out', fill:'forwards'});
+inner.animate([{transform:'translateY(0)'}, {transform:'translateY(-3px)'}, {transform:'translateY(0)'}], {duration:900 * K, delay:300 * K, iterations:4, easing:'ease-in-out'});
+const g = {el:w, inner, aura, x, y, tx, ty, sc, own}; AC_WHGHOST.set(c, g);
+setTimeout(() => { if(w.isConnected) acWhEnd(c); }, 6000);
+} catch(e){ console.error(e); }
+try { const sp = h.el && h.el.querySelector('.sprite'); if(sp) sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 9px #8a5cff) brightness(1.12)', offset:.35}, {filter:'none'}], {duration:700 * K, easing:'ease-out'}); } catch(e){}
+}
+function acWhEnd(c){
+const g = AC_WHGHOST.get(c); AC_WHGHOST.delete(c); if(!g || !g.el || !g.el.isConnected) return;
+const K = acWhK();
+try { const a = g.el.animate([{transform:`translate(${g.tx}px,${g.ty}px) scale(${g.sc})`, opacity:1}, {transform:`translate(${g.tx}px,${g.ty + (g.own ? 30 : -8)}px) scale(${g.sc * .92})`, opacity:0}], {duration:260 * K, easing:'ease-in', fill:'forwards'});
+a.onfinish = () => g.el.remove(); setTimeout(() => g.el.remove(), 600 * K + 200); } catch(e){ g.el.remove(); }
+}
+function acWhImpact(p, col, big){
+const K = acWhK(), L = acWhLayer();
+const m = document.createElement('i'); m.className = 'whmist'; m.style.transform = `translate(${p.x}px,${p.y}px)`; L.appendChild(m);
+m.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.3)`, opacity:0}, {transform:`translate(${p.x}px,${p.y}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${p.x}px,${p.y}px) scale(1.35)`, opacity:0}], {duration:520 * K, easing:'ease-out', fill:'forwards'}).onfinish = () => m.remove();
+const r = document.createElement('i'); r.className = 'whring'; if(col) r.style.borderColor = col; L.appendChild(r);
+r.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.25)`, opacity:1}, {transform:`translate(${p.x}px,${p.y}px) scale(${big ? 1.5 : 1.2})`, opacity:0}], {duration:440 * K, easing:'ease-out', fill:'forwards'}).onfinish = () => r.remove();
+for(let i = 0; i < 5; i++){ const a = (i / 5) * Math.PI * 2 + Math.random() * .6, d = 26 + Math.random() * 14, s = document.createElement('i'); s.className = 'whg';
+s.innerHTML = acWhGlyph(i + 2, i % 2 ? '#7dffb4' : '#c4a2ff'); L.appendChild(s);
+s.animate([{transform:`translate(${p.x}px,${p.y}px) scale(.5) rotate(0deg)`, opacity:0}, {transform:`translate(${p.x + Math.cos(a) * d * .45}px,${p.y + Math.sin(a) * d * .45}px) scale(.85)`, opacity:1, offset:.3},
+{transform:`translate(${p.x + Math.cos(a) * d}px,${p.y + Math.sin(a) * d - 8}px) scale(.6) rotate(${(Math.random() - .5) * 80}deg)`, opacity:0}], {duration:520 * K, easing:'ease-out', fill:'forwards'}).onfinish = () => s.remove(); }
+setTimeout(() => { for(const x of L.querySelectorAll('.whring,.whmist')) if(!x.getAnimations().length) x.remove(); }, 1200 * K);
+}
+async function acWhBolt(h, c, targets, mode){
+if(!acFx()) return;
+const K = acWhK(), L = acWhLayer(), src = acWhSrc(h, c), self = mode === 'self';
+const T = self ? [null] : (targets || []).filter(Boolean).slice(0, 5); if(!T.length) return;
+const per = self ? 7 : T.length > 2 ? 4 : 6, dur = 400, col = mode === 'block' ? ['#5dffa0', '#9dffd0'] : ['#b98cff', '#5dffa0'];
+const dests = [];
+T.forEach((t, ti) => {
+let dst; try { dst = self ? src : AX.mid(t); } catch(e){ return; } dests.push(dst);
+for(let i = 0; i < per; i++){
+const s = document.createElement('i'); s.className = 'whg'; s.innerHTML = acWhGlyph(i + ti, col[i % 2]); L.appendChild(s);
+const kf = [], N = 9;
+if(self){ const a0 = (i / per) * Math.PI * 2, r0 = 70;
+for(let k = 0; k <= N; k++){ const f = k / N, a = a0 + f * 2.4, r = r0 * (1 - f); kf.push({transform:`translate(${src.x + Math.cos(a) * r}px,${src.y + Math.sin(a) * r * .8}px) scale(${.6 + .5 * Math.sin(f * Math.PI)})`, opacity:f < .12 ? f / .12 : f > .85 ? (1 - f) / .15 : 1}); } }
+else { const dx = dst.x - src.x, dy = dst.y - src.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, arc = Math.min(140, len * .32) * (ny < 0 ? 1 : -1) * (.75 + (i % 3) * .2), wob = 6 + (i % 2) * 5;
+for(let k = 0; k <= N; k++){ const f = k / N, b = 4 * f * (1 - f), wv = Math.sin(f * Math.PI * 3 + i) * wob * b;
+kf.push({transform:`translate(${src.x + dx * f + nx * (arc * b + wv)}px,${src.y + dy * f + ny * (arc * b + wv)}px) scale(${.55 + .45 * Math.sin(f * Math.PI)}) rotate(${f * 160 * (i % 2 ? 1 : -1)}deg)`, opacity:f < .1 ? f / .1 : f > .9 ? (1 - f) / .1 : 1}); } }
+s.animate(kf, {duration:dur * K, delay:i * 32 * K, easing:'cubic-bezier(.35,.1,.55,1)', fill:'both'}).onfinish = () => s.remove();
+if(i % 2 === 0){ const m = document.createElement('i'); m.className = 'whtrail'; if(mode === 'block') m.style.filter = 'hue-rotate(-120deg)'; L.appendChild(m);
+m.animate(kf.map(k => ({transform:k.transform.replace(/rotate\([^)]*\)/, ''), opacity:k.opacity * .7})), {duration:dur * K, delay:(i * 32 + 40) * K, easing:'cubic-bezier(.35,.1,.55,1)', fill:'both'}).onfinish = () => m.remove();
+setTimeout(() => m.remove(), (dur + i * 32 + 400) * K + 300); }
+setTimeout(() => s.remove(), (dur + i * 32 + 300) * K + 300);
+}
+});
+await sleep(dur * .92 + 40);
+if(!acFx()) return;
+try { AUDIO.sfx('acwhisper', {hit:1}); } catch(e){}
+if(self){ const g = AC_WHGHOST.get(c); if(g && g.inner) g.inner.animate([{transform:'scale(1)'}, {transform:'scale(1.07)', offset:.3}, {transform:'scale(1)'}], {duration:380 * K, easing:'ease-out'}); acWhImpact(src, '#7dffb4', false); }
+else dests.forEach((d, i) => acWhImpact(d, mode === 'block' ? '#7dffb4' : null, i === 0 && T.length === 1));
 }
 async function acPlayFree(h, c, opts){
 const i = h.hand.indexOf(c); if(i < 0 || h.dead) return false;
@@ -37224,7 +37325,7 @@ if(acFx()) await sleep(180);
 }
 async function acWhEffect(h, c){
 const d = cardD(c), x = d.ax || {}, sx = c.upgraded && d.up && d.up.ax || {};
-const prev = S.actor; S.actor = h;
+const prev = S.actor; S.actor = h; let fx = 0;
 try {
 for(const kind of ['whDmg', 'whLow', 'whAll']){
 if(!x[kind]) continue;
@@ -37233,6 +37334,7 @@ if(kind === 'whDmg' && w.dmg > 0 && alive().length){
 const e = pick(alive());
 let amt = w.dmg + (h.status.strength || 0); if(w.bonusRange) amt += rand(0, w.bonusRange);
 const L = w.extra > 0 ? withNeighbors(e, w.extra) : [e];
+await acWhBolt(h, c, L, 'dmg'); fx = 1;
 for(const t of L){ if(t.dead) continue; const dealt = dealDamage(t, amt);
 if(t.hp <= 0){ killEnemy(t); continue; }
 if(w.poison) applyStatus(t, 'poison', w.poison); if(w.burn) applyStatus(t, 'burn', w.burn); if(w.ice) applyStatus(t, 'ice', w.ice);
@@ -37240,14 +37342,15 @@ if(w.weak) applyStatus(t, 'weak', w.weak); if(w.vuln) applyStatus(t, 'vulnerable
 if(w.leech && dealt > 0) heal(h, Math.min(w.leech, w.leechCap || 10)); }
 }
 if(w.block > 0){
-if(kind === 'whLow'){ const t = living().slice().sort((a, b) => a.block - b.block)[0]; if(t) gainBlock(t, w.block, true); }
+if(kind === 'whLow'){ const t = living().slice().sort((a, b) => a.block - b.block)[0]; if(t){ await acWhBolt(h, c, [t], 'block'); fx = 1; gainBlock(t, w.block, true); } }
 else gainBlock(h, w.block, true);
 }
-if(w.blockAll > 0) for(const u of living()) gainBlock(u, w.blockAll, true);
+if(w.blockAll > 0){ await acWhBolt(h, c, living(), 'block'); fx = 1; for(const u of living()) gainBlock(u, w.blockAll, true); }
 if(w.sanity > 0){ h.sanity = Math.min(SANITY_MAX, sanityOf(h) + w.sanity); if(acFx()) floatText(h, `+${w.sanity} Sanity`, 'heal-f'); }
 if(w.corrupt) addCorruption(h, w.corrupt);
 }
 if(x.whAtk && alive().length && !h.dead) await acWhAtk(h, c);
+if((x.whGrow || x.whCD) && !fx && !h.dead) await acWhBolt(h, c, null, 'self');
 if(x.whGrow){ const up = acWhGrowVal(c); c.whGrow = Math.min(x.whCap || 1e9, (c.whGrow || 0) + up); }
 if(x.whCD) c.whCD = (c.whCD || 0) + 1;
 } finally { S.actor = prev; }
@@ -37271,6 +37374,7 @@ if(c.whLit && h.hand.includes(c) && !h.dead && alive().length){ if(acFx()) await
 if(!alive().length || h.dead) break;
 if(acFx()) await sleep(200);
 }
+acWhEnd(c);
 }
 async function acWhisperAll(h){
 const list = acWhList(h);
@@ -37343,13 +37447,26 @@ return; }
 return _pd.apply(this, arguments); }; }
 
 
+
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
 if(n !== 'acwhisper') return _sfx.apply(this, arguments);
 try { if(FASTFWD) return; const A = AUDIO.state, c = A && A.ctx, g = A && A.g; if(!c || !g || !g.sfx) return;
-const t = c.currentTime + .01, len = Math.floor(c.sampleRate * .7), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-[[2600, 5200], [1700, 3300]].forEach(([f0, f1], i) => { const ns = c.createBufferSource(); ns.buffer = buf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + .45);
-const e = c.createGain(); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05 - i * .02, t + .14); e.gain.exponentialRampToValueAtTime(.0001, t + .6);
-ns.connect(bp); bp.connect(e); e.connect(g.sfx); if(g.sfxRev) e.connect(g.sfxRev); ns.start(t); ns.stop(t + .65); });
+const t = c.currentTime + .01, hit = !!(o && o.hit), D = hit ? .5 : .75, len = Math.floor(c.sampleRate * D), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+const out = c.createBiquadFilter(); out.type = 'lowpass'; out.frequency.value = hit ? 1400 : 3200; out.Q.value = .5; out.connect(g.sfx); if(g.sfxRev) out.connect(g.sfxRev);
+if(!hit){
+[[1500, 2300, .05], [820, 1250, .04]].forEach(([f0, f1, v]) => { const ns = c.createBufferSource(); ns.buffer = buf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 4; bp.frequency.setValueAtTime(f0, t); bp.frequency.linearRampToValueAtTime(f1, t + .3); bp.frequency.linearRampToValueAtTime(f0 * 1.1, t + .65);
+const e = c.createGain(); e.gain.setValueAtTime(0, t);
+[[.0, .12, .2], [.22, .32, .4], [.42, .52, .7]].forEach(([a0, a1, a2], k) => { const pk = v * [1, .8, .6][k]; e.gain.linearRampToValueAtTime(pk * .15, t + a0 + .01); e.gain.linearRampToValueAtTime(pk, t + a1); e.gain.linearRampToValueAtTime(pk * .12, t + a2); });
+e.gain.linearRampToValueAtTime(0, t + .72);
+ns.connect(bp); bp.connect(e); e.connect(out); ns.start(t); ns.stop(t + .74); });
+} else {
+const ns = c.createBufferSource(); ns.buffer = buf; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6; bp.frequency.setValueAtTime(700, t); bp.frequency.exponentialRampToValueAtTime(260, t + .4);
+const e = c.createGain(); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05, t + .03); e.gain.exponentialRampToValueAtTime(.0001, t + .45);
+ns.connect(bp); bp.connect(e); e.connect(out); ns.start(t); ns.stop(t + .48);
+const os = c.createOscillator(); os.type = 'sine'; os.frequency.setValueAtTime(196, t); os.frequency.exponentialRampToValueAtTime(147, t + .35);
+const oe = c.createGain(); oe.gain.setValueAtTime(0, t); oe.gain.linearRampToValueAtTime(.018, t + .02); oe.gain.exponentialRampToValueAtTime(.0001, t + .38);
+os.connect(oe); oe.connect(out); os.start(t); os.stop(t + .4);
+}
 } catch(e){} }; }
 
 
@@ -54059,6 +54176,21 @@ out += `<path d="M${O[i].map(v => v.toFixed(2))}L${O[j].map(v => v.toFixed(2))}L
 return {out, T};
 };
 
+
+let CB_KNOT = null;
+function cbKnotPaths(){
+if(CB_KNOT) return CB_KNOT;
+const N = 540, P = [];
+for(let i = 0; i < N; i++){ const t = i / N * Math.PI * 2; P.push([50 + 8.3 * (Math.sin(t) + 2 * Math.sin(2 * t)), 80.6 - 8.3 * (Math.cos(t) - 2 * Math.cos(2 * t))]); }
+const q = i => P[(i + N) % N], X = [];
+for(let i = 0; i < N; i++) for(let j = i + 3; j < N; j++){ if(i === 0 && j === N - 1) continue;
+const [a, b] = [q(i), q(i + 1)], [c, d] = [q(j), q(j + 1)], den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]); if(!den) continue;
+const s = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / den, r = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / den;
+if(s >= 0 && s < 1 && r >= 0 && r < 1) X.push(i, j); }
+X.sort((a, b) => a - b);
+const f = p => p[0].toFixed(2) + ' ' + p[1].toFixed(2), seg = (k, h) => { let d = 'M' + f(q(k - h)); for(let m = -h + 1; m <= h; m++) d += 'L' + f(q(k + m)); return d; };
+return CB_KNOT = {main:'M' + P.map(f).join('L') + 'Z', over:X.filter((_, i) => i % 2 === 0).map(k => seg(k, 16))};
+}
 const CARD_BACKS = {
 abyss:{name:'Abyssal Sigil', glow:'#b88cff', edge:'#2a1046',
 svg:u => `<defs>${cbBase(u, '#3a1462', '#12061f')}
@@ -54349,6 +54481,68 @@ return `<defs>${cbBase(u, '#4a1a44', '#07030a', true)}
       ${cbCorners('#d8ccb0', '#050307')}${cbGloss()}
       <rect class="cb-frshim cbo-shim" x="7" y="7" width="86" height="139" rx="4.5" fill="none" stroke="#fff4d8" stroke-width="1.2" stroke-dasharray="20 431" stroke-linecap="round"/>`; }},
 
+knot:{name:"Wayfarer's Knot", lvl:15, glow:'#e8c890', edge:'#0e2a20',
+svg:u => { const K = cbKnotPaths(), cord = (d, w, x = '') => `<path d="${d}" fill="none" stroke="#0b0612" stroke-width="${w + 3}" stroke-linejoin="round"${x}/>`
++ `<path d="${d}" fill="none" stroke="url(#${u}cd)" stroke-width="${w}" stroke-linejoin="round"${x}/><path d="${d}" fill="none" stroke="#7a5a2a" stroke-width="${w * .8}" stroke-dasharray=".9 2.1" opacity=".55"${x}/>`;
+const over = K.over.map(d => cord(d, 4.8, ' stroke-linecap="butt"')).join('');
+return `<defs>${cbBase(u, '#1e5a44', '#06140e')}
+      <radialGradient id="${u}gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient>
+<linearGradient id="${u}cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset=".5" stop-color="#e0c088"/><stop offset="1" stop-color="#a8844a"/></linearGradient>
+<pattern id="${u}wv" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#8ae0b0" stroke-width=".5" opacity=".14"/></pattern>
+      ${cbFrame(u, '#6a5a3a', '#e8d4a0')}
+      <g clip-path="url(#${u}in)">
+<rect x="8" y="8" width="84" height="137" fill="url(#${u}wv)"/>
+<rect x="14" y="14" width="72" height="125" rx="3" fill="none" stroke="#e8d4a0" stroke-width=".6" stroke-dasharray="2 2" opacity=".35"/>
+<circle class="cb-pulse" style="animation-duration:6.4s" cx="50" cy="78" r="38" fill="url(#${u}gw)"/>
+<circle cx="50" cy="78" r="31" fill="#0a2018" stroke="#0b0612" stroke-width="2.6"/><circle cx="50" cy="78" r="31" fill="none" stroke="#c8a868" stroke-width="1.2"/>
+<circle cx="50" cy="78" r="27.6" fill="none" stroke="#c8a868" stroke-width=".5" opacity=".5"/>
+        ${cord(K.main, 4.8)}${over}
+        <path class="cb-glim" style="animation-duration:5.6s" d="${K.main}" fill="none" stroke="#fff8e0" stroke-width="1" opacity=".5" stroke-linejoin="round"/>
+        ${[[50, 30], [50, 126]].map(([x, y]) => `<path d="M${x} ${y - 5}L${x + 4} ${y}L${x} ${y + 5}L${x - 4} ${y}Z" fill="#e8d4a0" stroke="#0b0612" stroke-width="1.1"/>`).join('')}
+        <path d="M24 30H42M58 30H76M24 126H42M58 126H76" stroke="#c8a868" stroke-width=".8" opacity=".6"/>
+        ${[[20, 52, 0], [80, 60, 1.7], [24, 108, 3.1], [78, 112, 2.3]].map(([x, y, d]) => `<circle class="cb-fly" style="animation-delay:-${d}s;animation-duration:${(5.4 + d * .4).toFixed(1)}s" cx="${x}" cy="${y}" r="1.1" fill="#ffe8a8"/>`).join('')}
+      </g>${cbCorners('#e8d4a0')}${cbGloss()}`; }},
+fox:{name:'Sleeping Fox', lvl:25, glow:'#ffa860', edge:'#140c26',
+svg:u => { const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(19); let st = '';
+for(let i = 0; i < 18; i++) st += `<circle class="${i % 3 ? '' : 'cb-twk'}" style="animation-delay:-${(i * .7).toFixed(1)}s" cx="${(12 + R() * 76).toFixed(1)}" cy="${(12 + R() * 48).toFixed(1)}" r="${(.35 + R() * .7).toFixed(2)}" fill="#f0e8ff" opacity="${(.5 + R() * .5).toFixed(2)}"/>`;
+const pine = (x, y, h) => `<path d="M${x} ${y - h}L${x + h * .32} ${y - h * .45}L${x + h * .18} ${y - h * .45}L${x + h * .42} ${y}H${x - h * .42}L${x - h * .18} ${y - h * .45}L${x - h * .32} ${y - h * .45}Z" fill="#120c2a"/>`;
+return `<defs>${cbBase(u, '#2e2468', '#08061a')}
+      <linearGradient id="${u}fx" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffb86a"/><stop offset=".55" stop-color="#e8702a"/><stop offset="1" stop-color="#a8401a"/></linearGradient>
+<linearGradient id="${u}tl" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8581e"/><stop offset=".6" stop-color="#f08a3a"/><stop offset="1" stop-color="#ffb070"/></linearGradient>
+<linearGradient id="${u}cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ec"/><stop offset="1" stop-color="#e8d4bc"/></linearGradient>
+<linearGradient id="${u}gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4a3a"/><stop offset="1" stop-color="#0e1e18"/></linearGradient>
+<radialGradient id="${u}ff" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffd860" stop-opacity="0"/></radialGradient>
+      ${cbFrame(u, '#8a4a1a', '#ffc890')}
+      <g clip-path="url(#${u}in)">
+        ${st}
+        <g transform="translate(0 -17)">
+        ${pine(18, 92, 30)}${pine(28, 94, 22)}${pine(80, 90, 34)}${pine(70, 95, 20)}${pine(90, 96, 24)}
+        <path d="M8 104Q30 92 52 98Q74 92 92 102V180H8Z" fill="url(#${u}gr)" stroke="#0b0612" stroke-width="1.6"/>
+<path d="M16 102Q18 98 20 102M78 100Q80 96 82 100M60 99Q61 96 63 99" stroke="#4a7a5a" stroke-width="1" fill="none" opacity=".8"/>
+<ellipse cx="50" cy="126" rx="34" ry="5" fill="#000" opacity=".4"/>
+<g class="cbf-breathe">
+<path d="M74 112C86 110 92 100 88 90C86 86 82 86 82 90C84 98 80 104 72 104Z" fill="url(#${u}tl)" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M22 108C22 94 36 86 52 86C68 86 80 94 80 106C80 118 68 124 50 124C34 124 22 120 22 108Z" fill="url(#${u}fx)" stroke="#0b0612" stroke-width="2" stroke-linejoin="round"/>
+<path d="M52 86C68 86 80 94 80 106C80 112 77 116 72 119C76 108 70 94 52 90Z" fill="#a8401a" opacity=".45"/>
+<path d="M34 98Q44 92 56 93M60 95Q70 96 74 102" stroke="#ffd0a0" stroke-width="1" fill="none" opacity=".3"/>
+<path d="M84 104C90 112 86 126 70 130C52 134 30 132 20 124C14 119 16 112 22 112C30 118 44 122 58 120C70 118 78 112 84 104Z" fill="url(#${u}tl)" stroke="#0b0612" stroke-width="2" stroke-linejoin="round"/>
+<path d="M22 112C16 112 14 119 20 124C24 127 30 129 36 130C30 126 28 120 31 116C27 115 24 114 22 112Z" fill="url(#${u}cr)" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M40 124Q56 126 72 122" stroke="#ffd0a0" stroke-width="1" fill="none" opacity=".35"/><path d="M76 120Q82 116 84 110" stroke="#7a2a0a" stroke-width="1" fill="none" opacity=".6"/>
+<g class="cbf-ear"><path d="M30 92L25 78L36 87Z" fill="#c8581e" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/><path d="M29.4 89L27 82L32.4 86.6Z" fill="#3a1a10"/></g>
+<path d="M40 89L42 76L48 88Z" fill="#e8702a" stroke="#0b0612" stroke-width="1.6" stroke-linejoin="round"/><path d="M41.6 87L42.6 80L45.6 86.6Z" fill="#3a1a10"/>
+<path d="M26 100C26 92 32 87 39 87C46 87 50 92 50 98C50 102 54 106 58 110C60 112 59 114 56 114C48 115 40 114 34 112C29 110 26 106 26 100Z" fill="url(#${u}fx)" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M36 106C42 108 50 110 58 110C60 112 59 114 56 114C48 115 40 114 34 112C31 111 30 108 36 106Z" fill="url(#${u}cr)"/>
+<path d="M26 100C26 92 32 87 39 87C46 87 50 92 50 98C50 102 54 106 58 110C60 112 59 114 56 114C48 115 40 114 34 112C29 110 26 106 26 100Z" fill="none" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="57.6" cy="111.6" r="1.6" fill="#1a0e0a"/>
+<path d="M33 98Q35.6 100 38.4 98.4M42 99.4Q44.6 101.4 47 99.6" stroke="#2a1008" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path d="M30 94Q32 89 37 88.4" stroke="#fff" stroke-width=".8" fill="none" opacity=".22"/>
+</g>
+</g>
+        ${[[18, 132], [34, 140], [62, 136], [82, 128], [48, 128]].map(([x, y], i) => `<path d="M${x - 3} ${y}Q${x - 2} ${y - 4} ${x - 3.6} ${y - 7}M${x} ${y}Q${x} ${y - 5} ${x + .6} ${y - 9}M${x + 3} ${y}Q${x + 2.4} ${y - 4} ${x + 4} ${y - 6.4}" stroke="${i % 2 ? '#3a6a4a' : '#4a7a5a'}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".85"/>`).join('')}
+        <path d="M70 140C72 137 76 137 77 139C75 141 72 141 70 140Z" fill="#c8682a" stroke="#0b0612" stroke-width=".8"/><path d="M26 122C28 119 31 119 32 121C30 123 28 123 26 122Z" fill="#a8501e" stroke="#0b0612" stroke-width=".8"/>
+        ${[[58, 52, 0], [24, 60, 1.9], [78, 48, 3.2], [70, 66, 4.4]].map(([x, y, d]) => `<g class="cb-fly" style="animation-delay:-${d}s;animation-duration:${(5.6 + d * .3).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="4.6" fill="url(#${u}ff)"/><circle cx="${x}" cy="${y}" r="1" fill="#fff4c0"/></g>`).join('')}
+      </g>${cbCorners('#ffc890')}${cbGloss()}`; }},
+
 sunken:{name:'Sunken Lantern', lvl:28, glow:'#ffc860', edge:'#062a30',
 svg:u => { const bub = [[26, 128, 2.2, 0], [31, 136, 1.4, 1.6], [70, 132, 1.8, .8], [74, 140, 1.2, 2.6], [62, 120, 1.1, 3.4], [36, 112, 1, 2.1]];
 return `<defs>${cbBase(u, '#13707a', '#021418')}
@@ -54593,6 +54787,10 @@ return d;
 .cback .cbt-glyph{opacity:0;animation:cbtGlyph 4.6s ease-out infinite}
 .cback .cbt-vine{transform-origin:0 0;animation:cbtVine 6.5s ease-in-out infinite alternate}
 .cback .cbt-vine2{transform-origin:100% 100%;animation:cbtVine 7.5s ease-in-out infinite alternate-reverse}
+.cback .cbf-breathe{transform-origin:50% 100%;animation:cbfBreathe 4.8s ease-in-out infinite}
+.cback .cbf-ear{transform-origin:80% 90%;animation:cbfEar 9s ease-in-out infinite}
+@keyframes cbfBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.035)}}
+@keyframes cbfEar{0%,80%,100%{transform:rotate(0)}83%{transform:rotate(-9deg)}86%{transform:rotate(2deg)}89%{transform:rotate(0)}}
 @container (max-width:44px){.cback .cbg-in,.cback .cbt-glyph{display:none}.cback .cbg-neb{animation:none}}
 @keyframes cbgTun{0%{transform:scale(1);opacity:0}15%{opacity:.55}75%{opacity:.4}100%{transform:scale(.12);opacity:0}}
 @keyframes cbgIn{0%{transform:translateY(-27px) scale(1);opacity:0}18%{opacity:1}80%{opacity:.85}100%{transform:translateY(0) scale(.25);opacity:0}}
@@ -54907,6 +55105,8 @@ go(); })();
 
 
 
+
+
 let CZ_UID = 0;
 const CZ_O = '#140b1c';
 const czU = () => 'cz' + (++CZ_UID) + '_';
@@ -55210,12 +55410,193 @@ return `<defs>${czLG(u + 'fr', '#5a6a9a', '#1e2440', 1, 1)}${czLG(u + 'mz', '#8a
 + czGl('M21.6 8.6L18.4 21', .3, .8) + czGl('M12.6 32L15.6 24.8', .25, .8);
 }}
 };
+
+Object.assign(COSM_ICONS, {
+leaf:{name:'Oak Leaf', lvl:2, c:['#3e7a2c', '#0a1c08'],
+bg:u => czRays(14, 2, 9, '#eaffb8', .07, 70, 6) + `<path d="M-2 50Q18 44 34 50Q48 55 66 47V66H-2Z" fill="#071405" opacity=".75"/>`
++ [[11, 20, 30], [52, 14, -40], [50, 44, 70], [9, 44, -20]].map(([x, y, r]) => `<path d="M${x - 4} ${y}Q${x} ${y - 3} ${x + 4} ${y}Q${x} ${y + 3} ${x - 4} ${y}Z" fill="#a8d870" opacity=".22" transform="rotate(${r} ${x} ${y})"/>`).join('') + czDots(13, 8, '#eaffb8', .3, .8, .5, [6, 4, 58, 40]),
+art:u => {
+const L = czCR(czMir([[32, 5], [29, 8.6], [24.4, 10.6], [27.2, 15.4], [19.2, 17], [24.8, 22.4], [15.6, 26], [23.4, 31], [16.4, 36.2], [25, 39.4], [21.6, 45], [29, 46.4], [32, 48.4]]), true, .85);
+const veins = 'M32 9.4Q32.6 28 32 48M32 15.6L26.4 13M32 21.4L21.6 18.6M32 28L18.6 27.2M32 34.6L19.6 36.4M32 40.6L24.4 44.2M32 15.6L37.6 13M32 21.4L42.4 18.6M32 28L45.4 27.2M32 34.6L44.4 36.4M32 40.6L39.6 44.2';
+return `<defs>${czLG(u + 'lf', '#b4ec6a', '#3c8c2a', .3, 1)}${czRG(u + 'au', '#ffb43a', '#ff8a1a', .5, .1, .5, .55, 0)}</defs><g transform="translate(0 4) rotate(-24 32 30)">`
++ czShadow(36, 52, 12, 2.2, .35)
++ czL('M32 47Q32.6 53 30 58', CZ_O, 4) + czL('M32 47Q32.6 53 30 58', '#7a5228', 2)
++ czSh(u, 1, L, `url(#${u}lf)`, 'M32.4 0H64V64H32.4Z', '#2a7020', 1.8, .5)
++ `<clipPath id="${u}lc"><path d="${L}"/></clipPath><circle cx="32" cy="7" r="14" fill="url(#${u}au)" clip-path="url(#${u}lc)"/>`
++ czL(veins, '#235a16', 1, .85) + czL('M32 9.4Q32.6 28 32 48', '#e8ffc0', .6, .35)
++ czC(24.6, 31.6, 1.6, '#c8f4ff', .8) + `<circle cx="24.1" cy="31.1" r=".55" fill="#fff"/>`
++ czGl('M21 19.4Q23.4 13.6 27.4 11.2', .3) + `</g>`;
+}},
+flask:{name:'Red Tonic', lvl:4, c:['#7a1a2a', '#18040a'],
+bg:u => `<defs>${czRG(u + 'wg', '#ff9a7a', '#ff6a4a', .5, .5, .5, .4, 0)}</defs><circle cx="32" cy="38" r="24" fill="url(#${u}wg)"/>`
++ `<path d="M-2 12H66M-2 24H66M14 0V12M40 0V12M26 12V24M52 12V24" stroke="#2a0810" stroke-width="1" opacity=".45"/>`
++ `<path d="M-2 52H66V66H-2Z" fill="#2a140c"/><path d="M-2 52H66" stroke="${CZ_O}" stroke-width="1.6"/><path d="M-2 53.4H66" stroke="#7a4424" stroke-width="1" opacity=".8"/>`,
+art:u => {
+const body = 'M28.2 13H35.8V25.6C42.4 27.6 47.4 33.6 47.4 40.6C47.4 49 40.4 55 32 55C23.6 55 16.6 49 16.6 40.6C16.6 33.6 21.6 27.6 28.2 25.6Z';
+return `<defs>${czLG(u + 'lq', '#ff6a6a', '#a8102a', .3, 1)}${czLG(u + 'ck', '#c89060', '#6a3e1c', 1, 0)}${czLG(u + 'tg', '#f6ead0', '#c8b48a', 0, 1)}<clipPath id="${u}fc"><path d="${body}"/></clipPath></defs>`
++ czShadow(32, 55.4, 15, 2.2, .45)
++ `<path d="${body}" fill="#3a1420"/><g clip-path="url(#${u}fc)">`
++ `<path d="M8 36.6Q20 34.2 32 36.6T56 36.6V60H8Z" fill="url(#${u}lq)"/><path d="M33 30H60V60H33Z" fill="#6a0818" opacity=".35"/>`
++ `<ellipse cx="32" cy="36.6" rx="15" ry="1.8" fill="#ffa0a8" opacity=".55"/>`
++ [[26, 47, 1.4], [30, 43, .9], [36, 49, 1.1], [38.4, 42, .7], [24.4, 41, .6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd0d4" opacity=".55"/>`).join('')
++ `<path d="M23.4 36Q21.6 44 25 50" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".18"/></g>`
++ `<path d="${body}" fill="none" stroke="${CZ_O}" stroke-width="1.8" stroke-linejoin="round"/>`
++ czL('M30 15V25.4', '#fff', 1, .25)
++ czP('M26.4 10.6H37.6V14H26.4Z', '#c8d4e0', 1.4)
++ czSh(u, 2, 'M28.6 4.2H35.4L34.8 11H29.2Z', `url(#${u}ck)`, 'M32.6 0H40V14H32.6Z', '#4a2a10', 1.5, .5) + czL('M29.4 6.6H34.6M29.6 8.8H34.4', '#4a2a10', .6, .7)
++ czL('M35.8 21Q40 21 43 24.2', CZ_O, 2.2) + czL('M35.8 21Q40 21 43 24.2', '#d8c09a', 1)
++ `<g transform="rotate(16 45 28)">` + czSh(u, 3, 'M41 24H50V32H41Z', `url(#${u}tg)`, 'M41 29.6H50V32H41Z', '#a8946a', 1.3, .6) + czL('M43.2 27H47.8M43.2 29.2H46.6', '#7a3a2a', .7, .8) + `</g>`
++ czGl('M20.4 34.4Q22 30.4 25.4 28.6', .35);
+}},
+shield:{name:'Oakwood Shield', lvl:6, c:['#2e4a6a', '#070d18'],
+bg:u => czRing(26, '#9ab8e0', .7, .14, '1.4 2.6') + `<path d="M6 58L58 6M6 6L58 58" stroke="#0a1424" stroke-width="5" opacity=".55"/><path d="M-2 54Q32 48 66 54V66H-2Z" fill="#050a12" opacity=".7"/>` + czDots(23, 8, '#c8dcff', .3, .7, .4),
+art:u => {
+const studs = Array.from({length:10}, (_, i) => { const [x, y] = czPol(32, 32.6, 20.2, i * 36 - 72); return `<circle cx="${czF(x)}" cy="${czF(y)}" r="1.3" fill="#c8d0dc" stroke="${CZ_O}" stroke-width=".7"/>`; }).join('');
+return `<defs>${czLG3(u + 'rm', '#e4ecf4', '#8a96a8', '#3a4252', 1, 1)}${czLG(u + 'wd', '#c8884a', '#7a4620', 1, 1)}${czRG(u + 'bs', '#ffffff', '#7a8698', .35, .3, .75)}<clipPath id="${u}wc"><circle cx="32" cy="32.6" r="18.2"/></clipPath></defs>`
++ czShadow(32, 57.4, 18, 2.4, .45)
++ czSh(u, 1, 'M32 10.4A22.2 22.2 0 1 1 31.99 10.4Z', `url(#${u}rm)`, 'M0 40Q30 50 60 22V64H0Z', '#3a4456', 1.9, .45)
++ `<circle cx="32" cy="32.6" r="18.2" fill="url(#${u}wd)" stroke="${CZ_O}" stroke-width="1.5"/><g clip-path="url(#${u}wc)">`
++ czL('M23.2 12V54M32 12V54M40.8 12V54', '#4a2610', 1.1, .85) + czL('M18 22Q20 26 19.4 31M27 16Q29 22 27.4 28M36 38Q38 44 36.4 50M45 20Q46.6 26 45 30', '#9a5a2a', .7, .7)
++ `<path d="M14 40Q32 54 52 22V56H14Z" fill="#4a2410" opacity=".45"/></g>`
++ czL('M43.6 16.6L46.4 19.4M45 15.6L47.6 18.2', '#c8d0dc', .8, .6)
++ studs
++ czC(32, 32.6, 6.4, `url(#${u}bs)`, 1.6) + `<path d="M36.4 34.6A5 5 0 0 1 28 36.4" stroke="#5a6478" stroke-width="1.4" fill="none" opacity=".7"/><circle cx="29.8" cy="30.4" r="1.4" fill="#fff" opacity=".75"/>`
++ czL('M20 24Q22.4 20.4 26 18.6', '#5a2c10', .9, .6) + czGl('M14 26Q17 16.4 26 12.6', .3, 1.1);
+}},
+compass:{name:'Brass Compass', lvl:9, c:['#1c5a68', '#031418'],
+bg:u => czRing(27, '#8ae0e0', .6, .14) + czRing(22, '#8ae0e0', .5, .1)
++ `<path d="M4 54Q16 44 26 50T48 38T64 22" stroke="#bff4f0" stroke-width="1.1" fill="none" stroke-dasharray="1.6 2.4" opacity=".35"/><path d="M48 10l3 3M51 10l-3 3" stroke="#ff9a8a" stroke-width="1.2" opacity=".45"/>` + czDots(29, 10, '#d8fff8', .3, .7, .45),
+art:u => {
+const ticks = Array.from({length:16}, (_, i) => { const [x1, y1] = czPol(32, 35, 13.6, i * 22.5), [x2, y2] = czPol(32, 35, i % 4 ? 15 : 15.8, i * 22.5); return `M${czF(x1)} ${czF(y1)}L${czF(x2)} ${czF(y2)}`; }).join('');
+const rose = (r, ri, rot, a, b) => { const P = Array.from({length:4}, (_, i) => czPol(32, 35, r, rot + i * 90)), Q = Array.from({length:4}, (_, i) => czPol(32, 35, ri, rot + 45 + i * 90));
+return P.map((p, i) => { const q0 = Q[(i + 3) % 4], q1 = Q[i]; return `<path d="M32 35L${czF(q0[0])} ${czF(q0[1])}L${czF(p[0])} ${czF(p[1])}Z" fill="${a}"/><path d="M32 35L${czF(p[0])} ${czF(p[1])}L${czF(q1[0])} ${czF(q1[1])}Z" fill="${b}"/>`; }).join('')
++ `<path d="${czPoly(P.flatMap((p, i) => [p, Q[i]]))}" fill="none" stroke="${CZ_O}" stroke-width=".9" stroke-linejoin="round"/>`; };
+return `<defs>${czLG3(u + 'br', '#ffe8a0', '#c8902e', '#6a4010', 1, 1)}${czRG(u + 'fc', '#fff8e4', '#d8c8a0', .4, .35, .7)}</defs>`
++ czShadow(33, 58, 16, 2.2, .45)
++ `<circle cx="32" cy="9.6" r="3.6" fill="none" stroke="${CZ_O}" stroke-width="3.6"/><circle cx="32" cy="9.6" r="3.6" fill="none" stroke="url(#${u}br)" stroke-width="1.8"/>`
++ czSh(u, 1, 'M28.6 12.4H35.4L36.4 15.4H27.6Z', `url(#${u}br)`, '', '', 1.3)
++ czSh(u, 2, 'M32 14A21 21 0 1 1 31.99 14Z', `url(#${u}br)`, 'M0 44Q32 60 60 24V64H0Z', '#6a4010', 1.9, .45)
++ `<circle cx="32" cy="35" r="17.4" fill="#2a1a0c" stroke="${CZ_O}" stroke-width="1.2"/><circle cx="32" cy="35" r="16.2" fill="url(#${u}fc)"/>`
++ czL(ticks, '#6a4a2a', .8) + `<path d="M32 18.2L33.6 20.8H30.4Z" fill="#c0303a"/>`
++ rose(12.4, 3.4, -90, '#f4ead4', '#8a7a5e') + rose(8, 2.2, -45, '#c8b896', '#6a5a40')
++ `<g transform="rotate(24 32 35)">${czP('M32 22.6L34.6 35H29.4Z', '#d83a3a', 1.1)}${czP('M32 47.4L34.6 35H29.4Z', '#4a5468', 1.1)}<path d="M32 22.6L32 35H29.4Z" fill="#ff8a8a" opacity=".55"/></g>`
++ czC(32, 35, 1.8, `url(#${u}br)`, .9)
++ `<path d="M20.4 28Q24 21.4 31 20" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".28"/>` + czGl('M13.6 28Q16 18.6 24.6 15.4', .3);
+}},
+glowcap:{name:'Glowcap', lvl:12, c:['#14545a', '#021012'],
+bg:u => `<defs>${czRG(u + 'gg', '#7affe8', '#2ad0c8', .5, .5, .5, .5, 0)}</defs><circle class="czi-glow" style="animation-duration:5.4s" cx="30" cy="28" r="24" fill="url(#${u}gg)"/>`
++ `<path d="M-2-2H24Q16 6 8 6Q2 10-2 18Z" fill="#031416" opacity=".85"/><path d="M66-2H42Q50 4 56 4Q62 10 66 16Z" fill="#031416" opacity=".85"/>`
++ czDots(43, 12, '#c8fff4', .35, .9, .8, [6, 6, 58, 40]),
+art:u => {
+const cap = 'M13 32.6C13 20.4 21.4 11.4 32 11.4C42.6 11.4 51 20.4 51 32.6C51 35 49 35.8 46 35C40 33.6 24 33.6 18 35C15 35.8 13 35 13 32.6Z';
+const stem = 'M27.4 34.6C28.4 41 27.6 47 26.4 53.4H38.4C36.8 47 36 41 37 34.6Z';
+const small = 'M5.6 44.6C5.6 39.8 9 36.4 13 36.4C17 36.4 20.4 39.8 20.4 44.6C20.4 45.6 19.6 46 18.4 45.6C15.4 44.8 10.6 44.8 7.6 45.6C6.4 46 5.6 45.6 5.6 44.6Z';
+return `<defs>${czLG(u + 'cp', '#c8fff0', '#18a0a0', .3, 1)}${czLG(u + 'st', '#f4f0e0', '#a8a490', 1, 0)}${czLG(u + 'rk', '#3a4a52', '#141c22', 0, 1)}</defs>`
++ czSh(u, 1, 'M2 66V56Q10 50 22 52Q34 48 46 53Q56 50 64 56V66Z', `url(#${u}rk)`, '', '', 1.8) + czL('M8 55.6Q14 53 20 54.4M44 54.4Q50 52.6 56 55', '#5ab86a', 1.6, .7)
++ czSh(u, 2, stem, `url(#${u}st)`, 'M33.6 30H44V60H33.6Z', '#8a8674', 1.7, .5) + czL('M29.4 38Q29.8 44 29 50', '#fff', .7, .3)
++ czP('M18.6 34.8C24 33.4 40 33.4 45.4 34.8L44.4 37.4C38 36 26 36 19.6 37.4Z', '#0e5a5a', 1.2) + czL('M23 35.4L23.6 36.6M28 34.8V36.2M32 34.6V36M36 34.8V36.2M41 35.4L40.4 36.6', '#063030', .7)
++ czSh(u, 3, cap, `url(#${u}cp)`, 'M36 8C46 16 50 24 48 36H64V0Z', '#0e7a7a', 1.9, .5)
++ [[22, 22, 3, 2.2], [31, 16.6, 2.4, 1.6], [40.6, 21, 2.6, 1.8], [27, 28, 1.8, 1.2], [44.6, 29, 1.6, 1.1]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#f0fff8" stroke="#0e5a5a" stroke-width=".7" opacity=".92"/>`).join('')
++ czSh(u, 4, 'M11 45.4C11.6 48.4 11 51 10.4 54H15.6C15 51 14.4 48.4 15 45.4Z', `url(#${u}st)`, '', '', 1.3)
++ czSh(u, 5, small, `url(#${u}cp)`, 'M14 34H24V48H14Z', '#0e7a7a', 1.5, .5) + `<ellipse cx="10.4" cy="40.6" rx="1.6" ry="1.1" fill="#f0fff8" opacity=".9"/>`
++ czGl('M16.6 24Q19 16.6 25.4 13.4', .35);
+}},
+helm:{name:'Iron Helm', lvl:14, c:['#6a2a24', '#160606'],
+bg:u => czRays(32, 30, 10, '#ffb8a0', .06, 44, 10) + `<path d="M-2 56Q32 50 66 56V66H-2Z" fill="#0e0404" opacity=".75"/>` + czDots(53, 6, '#ffd8c8', .3, .7, .4, [6, 6, 58, 30]),
+art:u => {
+const sil = 'M12.6 38C12.6 20.4 21 8.6 32 8.6C43 8.6 51.4 20.4 51.4 38V52C51.4 54 49.8 55.2 47.8 54.4L41.2 51.2V39H22.8V51.2L16.2 54.4C14.2 55.2 12.6 54 12.6 52Z';
+const rv = (x, y) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#e8eef6" stroke="${CZ_O}" stroke-width=".6"/>`;
+return `<defs>${czLG3(u + 'st', '#f0f4fa', '#98a4b8', '#3e4658', 1, 1)}${czLG(u + 'bd', '#a8b0c0', '#4a5266', 1, 1)}</defs>`
++ czShadow(32, 57, 18, 2.4, .5)
++ `<path d="M22 37H42V55Q32 58.6 22 55Z" fill="#0c0608" stroke="${CZ_O}" stroke-width="1.4"/>`
++ czSh(u, 1, sil, `url(#${u}st)`, 'M34 0H64V64H41V38H34Z', '#3a4254', 1.9, .5)
++ czSh(u, 2, 'M30.2 9Q32 8.4 33.8 9L34.6 33H29.4Z', `url(#${u}bd)`, 'M32 0H40V40H32Z', '#3a4254', 1.4, .5)
++ czSh(u, 3, 'M12.8 33.2Q32 28.4 51.2 33.2V39Q32 34.4 12.8 39Z', `url(#${u}bd)`, 'M34 20H64V50H34Z', '#3a4254', 1.6, .5)
++ czSh(u, 4, 'M29.6 34.6H34.4V50.6L32 53.4L29.6 50.6Z', `url(#${u}st)`, 'M32 30H40V56H32Z', '#4a5266', 1.4, .55)
++ rv(16.6, 35.8) + rv(23, 33.6) + rv(41, 33.6) + rv(47.4, 35.8) + rv(32, 13.4) + rv(32, 20.4) + rv(32, 27.4)
++ czL('M16 44Q16.4 48 17.4 51M47.4 41L44.4 44', '#5a6478', .8, .7)
++ `<path d="M24.6 40.4Q26.6 44 27.4 50" stroke="#fff" stroke-width=".8" fill="none" opacity=".12"/>`
++ czGl('M16.4 27Q19 16 26.6 11.4', .35, 1.1);
+}},
+coin:{name:'Lucky Coin', lvl:17, c:['#4a2a6a', '#0e0618'],
+bg:u => `<defs>${czRG(u + 'cg', '#ffe08a', '#ffb43a', .5, .5, .5, .35, 0)}</defs><circle cx="30" cy="30" r="24" fill="url(#${u}cg)"/>` + czDots(61, 14, '#ffe8b0', .3, .8, .6) + `<path d="M-2 56Q32 51 66 56V66H-2Z" fill="#0a0412" opacity=".7"/>`,
+art:u => {
+const heart = 'M0 0C-1.4 -3.4 -6.8 -4.4 -7.4 -8.2C-7.8 -11 -4.4 -12.6 -2.4 -10.6C-1.4 -9.6 0 -8.4 0 -8.4C0 -8.4 1.4 -9.6 2.4 -10.6C4.4 -12.6 7.8 -11 7.4 -8.2C6.8 -4.4 1.4 -3.4 0 0Z';
+const clover = [0, 90, 180, 270].map(a => `<path d="${heart}" transform="translate(29 29.6) rotate(${a + 45}) scale(1.02)" fill="url(#${u}em)" stroke="#5a3406" stroke-width="1.3" stroke-linejoin="round"/>`).join('');
+const rim = Array.from({length:28}, (_, i) => { const [x, y] = czPol(29, 29.6, 14.8, i * 360 / 28); return `<circle cx="${czF(x)}" cy="${czF(y)}" r=".55" fill="#7a4a10" opacity=".8"/>`; }).join('');
+return `<defs>${czLG3(u + 'gd', '#fff4b8', '#eab238', '#8a5410', 1, 1)}${czLG(u + 'ed', '#b07a1a', '#5a3408', 0, 1)}${czLG(u + 'em', '#8ae890', '#2a8a3a', 1, 1)}</defs>`
++ czShadow(38, 56, 16, 2.6, .5)
++ [[44, 52.6], [44, 49.4], [44, 46.2]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y + 1.6}" rx="12" ry="4" fill="url(#${u}ed)" stroke="${CZ_O}" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="12" ry="4" fill="url(#${u}gd)" stroke="${CZ_O}" stroke-width="1.4"/>`).join('')
++ `<circle cx="30.6" cy="31.4" r="18.6" fill="url(#${u}ed)" stroke="${CZ_O}" stroke-width="1.8"/>`
++ czSh(u, 1, 'M29 11A18.6 18.6 0 1 1 28.99 11Z', `url(#${u}gd)`, 'M0 40Q28 52 56 18V64H0Z', '#a86a14', 1.8, .4)
++ `<circle cx="29" cy="29.6" r="15.6" fill="none" stroke="#8a5410" stroke-width="1" opacity=".8"/>` + rim
++ czL('M29 31Q30.4 37 34 40.6', '#7a4a10', 2.6) + czL('M29 31Q30.4 37 34 40.6', '#4ab85a', 1.2)
++ clover + `<circle cx="29" cy="29.6" r="1.4" fill="#fff0b0" stroke="#7a4a10" stroke-width=".7"/>`
++ czGl('M14.4 24Q17 15.6 25 12.4', .38, 1.1) + czGlint(41.6, 16.4, 4, 1.2);
+}},
+owl:{name:'Night Owl', lvl:21, c:['#28346a', '#050818'],
+bg:u => czDots(67, 22, '#e8ecff', .25, .9, .9, [4, 4, 60, 34]) + `<path d="M40 8Q48 6 54 10Q48 12 40 8Z" fill="#8a9ad8" opacity=".2"/>`
++ `<path d="M-2 47Q10 44 18 48L14 42M66 46Q56 43 48 47L52 41" stroke="#0a0c1a" stroke-width="2" fill="none" opacity=".8"/>`,
+art:u => {
+const body = czCR([[32, 13], [42, 15], [47.6, 26], [47.4, 39], [43, 49], [32, 53.4], [21, 49], [16.6, 39], [16.4, 26], [22, 15]]);
+const tuft = 'M22.6 17.4L16 6.4L28 13.6Z';
+const eye = x => `<circle cx="${x}" cy="29" r="6.2" fill="url(#${u}ey)" stroke="${CZ_O}" stroke-width="1.5"/><circle cx="${x}" cy="29.4" r="3.1" fill="#1a0e04"/><circle cx="${x - 1.6}" cy="27.4" r="1.2" fill="#fff" opacity=".9"/>`;
+const chev = [[27, 40], [32, 42], [37, 40], [29.4, 45.4], [34.6, 45.4]].map(([x, y]) => `M${x - 1.8} ${y - 1}L${x} ${y + .8}L${x + 1.8} ${y - 1}`).join('');
+return `<defs>${czLG(u + 'fe', '#a8845a', '#5a3e26', .3, 1)}${czLG(u + 'ch', '#f0dcb4', '#bca07a', 0, 1)}${czLG(u + 'wg', '#7a5a3a', '#3a2614', 1, 1)}${czRG(u + 'ey', '#fff0a0', '#ffa020', .4, .4, .7)}${czLG(u + 'br', '#6a4a30', '#2a1a10', 0, 1)}</defs>`
++ czP(tuft, '#7a5a3a', 1.5) + `<g transform="translate(64 0) scale(-1 1)">${czP(tuft, '#5a3e26', 1.5)}</g>`
++ czSh(u, 1, body, `url(#${u}fe)`, 'M34 0H64V64H34Z', '#3e2a18', 1.9, .45)
++ czSh(u, 2, 'M32 34C38 34 41.6 38.6 41.4 44C41 49 37 52 32 52C27 52 23 49 22.6 44C22.4 38.6 26 34 32 34Z', `url(#${u}ch)`, 'M33 30H50V56H33Z', '#a08460', 1.3, .5)
++ czL(chev, '#7a5a3a', 1, .9)
++ czP('M17 30C14.4 36 15 44 20 50C22 44 22.6 38 21.6 31Z', `url(#${u}wg)`, 1.4) + czP('M47 30C49.6 36 49 44 44 50C42 44 41.4 38 42.4 31Z', `url(#${u}wg)`, 1.4)
++ czP('M32 20.6C29 18.6 24 18.6 21 21.4C18.4 24.2 18.4 33 22 35.6C25 37.6 29.4 36.4 32 33.8C34.6 36.4 39 37.6 42 35.6C45.6 33 45.6 24.2 43 21.4C40 18.6 35 18.6 32 20.6Z', '#d8bc90', 1.4)
++ `<g class="czi-blink" style="animation-duration:7.4s">${eye(25.6)}${eye(38.4)}</g>`
++ czP('M30.4 32.4H33.6L32 37Z', '#e8a83a', 1.1)
++ czL('M-2 55.4Q20 51 40 54.6T66 52.6', CZ_O, 6.4) + czL('M-2 55.4Q20 51 40 54.6T66 52.6', `url(#${u}br)`, 3.6)
++ czL('M26 52.6V56.6M29 53V57M35 53V57M38 52.6V56.6', CZ_O, 2) + czL('M26 52.6V56.6M29 53V57M35 53V57M38 52.6V56.6', '#e8a83a', .9)
++ czGl('M19.6 22Q21.4 17 26 15.4', .3);
+}},
+scarab:{name:'Jade Scarab', lvl:23, c:['#7a4a16', '#180c02'],
+bg:u => `<defs>${czRG(u + 'sn', '#ffd88a', '#ffb43a', .5, .5, .5, .45, 0)}</defs><circle cx="32" cy="30" r="25" fill="url(#${u}sn)"/>` + czRays(32, 30, 12, '#ffe8b0', .07, 40, 8)
++ `<path d="M-2 52Q14 46 30 51Q46 56 66 49V66H-2Z" fill="#2a1604" opacity=".75"/>`,
+art:u => {
+const leg = d => czL(d, CZ_O, 3.6) + czL(d, '#2a3a32', 1.6);
+const legs = ['M22 22L13 15.4L10 17.6', 'M20 34L9.4 32L6.6 37.6', 'M22 45L13.4 51L11.6 57'].map(d => leg(d) + `<g transform="translate(64 0) scale(-1 1)">${leg(d)}</g>`).join('');
+const ely = 'M32 27.4V54.4C24 54.4 18.4 46.6 18.4 37.6C18.4 31.4 22.6 27.4 32 27.4Z';
+return `<defs>${czLG(u + 'jd', '#9affc8', '#0e6a58', .3, 1)}${czLG(u + 'jd2', '#6ae8b4', '#0a5a4a', .7, 1)}${czLG(u + 'ir', '#c89aff', '#5ad0ff', 0, 1)}</defs>`
++ czShadow(32, 57.6, 14, 2.2, .45) + legs
++ czL('M29 11.6Q26 6 22 5.4M35 11.6Q38 6 42 5.4', CZ_O, 2.6) + czL('M29 11.6Q26 6 22 5.4M35 11.6Q38 6 42 5.4', '#2a3a32', 1)
++ czSh(u, 1, 'M25.6 16.4L26.6 11.6L29 13.2L32 9.8L35 13.2L37.4 11.6L38.4 16.4Z', `url(#${u}jd2)`, '', '', 1.4)
++ czSh(u, 2, 'M19.6 24C19.6 17.6 25 15.6 32 15.6C39 15.6 44.4 17.6 44.4 24C44.4 26.6 41.6 27.6 32 27.6C22.4 27.6 19.6 26.6 19.6 24Z', `url(#${u}jd)`, 'M34 10H50V30H34Z', '#0a4a3e', 1.6, .5)
++ czSh(u, 3, ely, `url(#${u}jd)`, 'M0 44Q20 50 32 40V64H0Z', '#0a4a3e', 1.7, .45)
++ `<g transform="translate(64 0) scale(-1 1)">` + czSh(u, 4, ely, `url(#${u}jd2)`, 'M0 30H64V64H0Z', '#0a4a3e', 1.7, .5) + `</g>`
++ `<path d="M21 38Q22 46 28 51.4M43 38Q42 46 36 51.4" stroke="url(#${u}ir)" stroke-width="1.4" fill="none" opacity=".55"/>`
++ czL('M32 27.6V54.4', CZ_O, 1.4) + czL('M25 32V44M39 32V44', '#0a4a3e', .8, .7)
++ czC(27.6, 21.4, 1.2, '#e8fff4', .6) + czC(36.4, 21.4, 1.2, '#e8fff4', .6)
++ czGl('M22.6 33Q23.4 29.4 27 28.4', .35) + czGl('M23 21Q24.6 17.6 28.6 17', .3);
+}}
+});
 const cosmIconSvg = (id, size = 64) => { const I = COSM_ICONS[id] || COSM_ICONS.abyss_eye, u = czU();
 return `<svg class="cz-ico" viewBox="0 0 64 64" width="${size}" height="${size}" style="overflow:visible">${czDisk(u, I.c[0], I.c[1], I.bg ? I.bg(u) : '', I.art(u))}</svg>`; };
 
 
+const COSM_EARLY_TITLES = [
+{lvl:3, name:'Wanderer', desc:'Took the first steps into the dark.'},
+{lvl:5, name:'Firekeeper', desc:'Keeps the campfire burning through the night.'},
+{lvl:7, name:'Pathfinder', desc:'Finds a way where there is none.'},
+{lvl:11, name:'Delver', desc:'Goes a little deeper with every run.'},
+{lvl:13, name:'Shieldmate', desc:'Never leaves a friend behind.'},
+{lvl:16, name:'Relic Hunter', desc:'Picks up what the deep leaves behind.'},
+{lvl:19, name:'Nightwatch', desc:'Stands guard while the others sleep.'},
+{lvl:22, name:'Battle-Scarred', desc:'Every scar is a lesson.'},
+{lvl:24, name:'Beastslayer', desc:'Has felled what lurks below.'}
+];
+
+
 const COSM_FRAMES = {
 none:{name:'No frame', lvl:0},
+
+iron:{name:'Ironbound', tier:'Iron', lvl:10, early:1, g:['#dfe4ea', '#7e8794', '#2c313a'], hi:'#eef2f6', lo:'#1c2026', acc:'#aab4c0'},
+copper:{name:'Verdigris', tier:'Copper', lvl:20, early:1, g:['#ffcaa0', '#c2683a', '#5a2410'], hi:'#ffdcc4', lo:'#3a1406', acc:'#5ac8a8'},
 bronze:{name:'Ember-Sworn', tier:'Bronze', lvl:30, g:['#ffd09a', '#c0743a', '#5a2a0e'], hi:'#ffe0b8', lo:'#3a1606', acc:'#ff8a2a'},
 silver:{name:'Moon-Sworn', tier:'Silver', lvl:40, g:['#ffffff', '#aeb8cc', '#4a5470'], hi:'#ffffff', lo:'#2a3046', acc:'#9ad0ff'},
 gold:{name:'Abyss-Sworn', tier:'Gold', lvl:50, g:['#fff4b0', '#e8b030', '#7a4a0c'], hi:'#fffadc', lo:'#4a2a04', acc:'#b06aff'},
@@ -55230,6 +55611,10 @@ return `<linearGradient id="${u}rg" x1=".15" y1="0" x2=".85" y2="1"><stop offset
 
 function czTopOrn(tier, cx, y){
 const P = (d, f, w = 1.6) => czP(d, f, w), dx = (x, yy) => `${czF(cx - 50 + x)} ${czF(y - 9 + yy)}`;
+if(tier === 'iron') return P(`M${dx(43.6, -1)}L${dx(56.4, -1)}L${dx(55.4, 6)}L${dx(44.6, 6)}Z`, '#8a93a0', 1.5) + czL(`M${dx(45, 1.2)}L${dx(55, 1.2)}`, '#eef2f6', .7, .4)
++ czC(czF(cx - 3.4), czF(y - 7.2), 1, '#dfe4ea', .6) + czC(czF(cx + 3.4), czF(y - 7.2), 1, '#dfe4ea', .6);
+if(tier === 'copper'){ const lf = 'M0 0C-2.4 -3 -2.4 -7.4 0 -10.4C2.4 -7.4 2.4 -3 0 0Z';
+return [-1, 1].map(sg => `<g transform="translate(${czF(cx + sg * 1.4)} ${czF(y - 3.6)}) rotate(${sg * 38})">${P(lf, sg < 0 ? '#5ac8a8' : '#3aa088', 1.3)}${czL('M0 -1V-8.4', '#1e6a5a', .6, .8)}</g>`).join('') + czC(czF(cx), czF(y - 3.4), 2.2, '#d27a4a', 1.2); }
 if(tier === 'bronze') return P(`M${dx(50, -12)}C${dx(55.6, -5.6)} ${dx(58, -1.6)} ${dx(58, 2)}A8 8 0 0 1 ${dx(42, 2)}C${dx(42, -1.6)} ${dx(44.4, -5.6)} ${dx(50, -12)}Z`, '#ff7a2a', 1.8)
 + P(`M${dx(50, -3)}C${dx(52, -.6)} ${dx(53, 1)} ${dx(53, 2.6)}A3 3 0 0 1 ${dx(47, 2.6)}C${dx(47, 1)} ${dx(48, -.6)} ${dx(50, -3)}Z`, '#ffe08a', 1.1);
 if(tier === 'silver') return P(`M${dx(46, -13)}A10.6 10.6 0 1 0 ${dx(57.6, 2)}A8.4 8.4 0 1 1 ${dx(46, -13)}Z`, '#eef4ff', 1.8) + czC(czF(cx + 7), czF(y - 19), 1.6, '#9ad0ff', 1)
@@ -55250,7 +55635,8 @@ const u = czU(), F = COSM_FRAMES[tier] || COSM_FRAMES.none, n = Math.max(0, Math
 const clip = `<clipPath id="${u}cp"><circle cx="50" cy="50" r="34"/></clipPath>`, img = opts.inner ? `<g clip-path="url(#${u}cp)">${opts.inner}</g>` : '';
 const vb = 'viewBox="-12 -14 124 124"', sz = `width="${size}" height="${size}"`;
 if(!F.g) return `<svg class="cz-frame" ${vb} ${sz} style="overflow:visible"><defs>${clip}</defs>${img}<circle cx="50" cy="50" r="34.6" fill="none" stroke="${CZ_O}" stroke-width="3"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="#4a3a5e" stroke-width="2"/></svg>`;
-let ring = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${CZ_O}" stroke-width="13"/>`;
+const E = !!F.early;
+let ring = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${CZ_O}" stroke-width="${E ? 10.2 : 13}"/>`;
 
 const sheen = (cls, col, len, o, d = 0) => `<g class="${cls}" style="animation-delay:-${d}s"><circle cx="50" cy="50" r="39.5" fill="none"/>`
 + `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${col}" stroke-width="6.4" stroke-linecap="round" stroke-dasharray="${len} 260" opacity="${o * .45}"/>`
@@ -55258,12 +55644,22 @@ const sheen = (cls, col, len, o, d = 0) => `<g class="${cls}" style="animation-d
 if(tier === 'prism') ring += `<g class="cz-spin"><circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/></g>`
 + `<g class="cz-spin2"><circle class="cz-flow" cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg2)" stroke-width="8.6"/></g>`
 + sheen('cz-sheen', '#ffffff', 26, .7) + sheen('cz-sheen', '#ffe8ff', 18, .5, 3.1);
-else ring += `<circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="8.6"/>` + (tier === 'gold' ? sheen('cz-sheen cz-sheen-g', '#fff6c8', 24, .62) : '');
-ring += `<circle cx="50" cy="50" r="43" fill="none" stroke="${F.hi}" stroke-width=".9" opacity=".45"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="${F.lo}" stroke-width="1.4" opacity=".55"/>`
+else ring += `<circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${u}rg)" stroke-width="${E ? 6.2 : 8.6}"/>` + (tier === 'gold' ? sheen('cz-sheen cz-sheen-g', '#fff6c8', 24, .62) : '');
+if(E) ring += `<circle cx="50" cy="50" r="41.9" fill="none" stroke="${F.hi}" stroke-width=".7" opacity=".4"/><circle cx="50" cy="50" r="37.3" fill="none" stroke="${F.lo}" stroke-width="1.1" opacity=".5"/>`
++ `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.4"/><circle cx="50" cy="50" r="43.4" fill="none" stroke="${CZ_O}" stroke-width="1.4"/>` + czGl('M23.6 28A34 34 0 0 1 37.6 18', .22, 1.1);
+else ring += `<circle cx="50" cy="50" r="43" fill="none" stroke="${F.hi}" stroke-width=".9" opacity=".45"/><circle cx="50" cy="50" r="36.4" fill="none" stroke="${F.lo}" stroke-width="1.4" opacity=".55"/>`
 + `<circle cx="50" cy="50" r="35.6" fill="none" stroke="${CZ_O}" stroke-width="1.6"/><circle cx="50" cy="50" r="44.2" fill="none" stroke="${CZ_O}" stroke-width="1.6"/>`
 + czGl('M22.6 27.4A35 35 0 0 1 37.6 16.6', .28, 1.3);
 let orn = '';
-if(tier === 'bronze'){
+if(tier === 'iron'){
+orn += [0, 90, 180, 270].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return `<g transform="translate(${czF(x)} ${czF(y)}) rotate(${d + 45})">${czP('M-2.4 -2.4H2.4V2.4H-2.4Z', '#b8c0cc', 1.1)}<path d="M-2.4-2.4H2.4L-2.4 2.4Z" fill="#fff" opacity=".25"/></g>`; }).join('')
++ [45, 135, 225, 315].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.1, '#4a525e', .6); }).join('')
++ czL('M71 22.6L74.4 19.8M27.4 77.6L24.6 80.4', '#1c2026', .8, .55);
+} else if(tier === 'copper'){
+orn += [[30, 44], [118, 26], [205, 38], [292, 30]].map(([d, l]) => `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#5ac8a8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${czF(l * .2)} 260" transform="rotate(${d} 50 50)" opacity=".55"/>`).join('')
++ [60, 120, 240, 300].map(d => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), 1.8, '#ffb486', 1) + `<circle cx="${czF(x - .5)}" cy="${czF(y - .5)}" r=".5" fill="#fff" opacity=".7"/>`; }).join('')
++ czP('M50 85.6L53.4 89.4L50 93.2L46.6 89.4Z', '#d27a4a', 1.4);
+} else if(tier === 'bronze'){
 orn += [45, 135, 225, 315].map(d => { const [x2, y2] = czPol(50, 50, 54, d), [l1, m1] = czPol(50, 50, 44, d - 7), [l2, m2] = czPol(50, 50, 44, d + 7);
 return czP(`M${czF(l1)} ${czF(m1)}L${czF(x2)} ${czF(y2)}L${czF(l2)} ${czF(m2)}Z`, '#c0743a', 1.6) + czL(`M${czF((l1 + l2) / 2)} ${czF((m1 + m2) / 2)}L${czF(x2)} ${czF(y2)}`, '#5a2a0e', .8, .7); }).join('')
 + [0, 90, 180, 270].concat([22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]).map((d, i) => { const [x, y] = czPol(50, 50, 39.5, d); return czC(czF(x), czF(y), i < 4 ? 2.2 : 1, i < 4 ? '#ffd09a' : '#7a3a14', i < 4 ? 1.2 : .6); }).join('');
@@ -55419,6 +55815,38 @@ const pal = [['#a8fff0', '#2ab8b0', '#7affd8'], ['#e0c8ff', '#7a4ad8', '#c8a8ff'
 return `<defs>${pal.map((p, k) => czdGlow(u, 'g' + k, p[2], .5) + czLG(u + 'f' + k, '#ffffff', p[2], 0, 1)).join('')}</defs>`
 + W(A, 432, pal[0][0], pal[0][1], 0, 1.15) + W(Z, 426, pal[1][0], pal[1][1], 1, 1.1) + W(F, 418, pal[2][0], pal[2][1], 2, 1);
 }},
+
+woodpile:{name:'Woodpile', lvl:8, desc:'A neat stack of split logs and a chopping block with an old axe. The fire will not run out tonight.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30;
+const log = (x, y, r, k) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}bk)" stroke="${CZD_O}" stroke-width="2.2"/>`
++ `<circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .72)}" fill="url(#${u}rg)"/><circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .44)}" fill="none" stroke="#a8743c" stroke-width=".9" opacity=".8"/>`
++ `<circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .18)}" fill="#8a5a2a"/>` + (k % 2 ? `<path d="M${x + .6} ${y + .4}L${czF(x + r * .7)} ${czF(y - r * .2)}" stroke="#6a3e1a" stroke-width=".9"/>` : '');
+const pile = [[-14, 549, 7.4], [0, 549.6, 7.6], [14, 549, 7.2], [-7, 536.4, 7.2], [7.4, 536.6, 7.4], [0, 524.2, 7]].map(([dx, y, r], k) => log(A + dx, y, r, k)).join('');
+return `<defs>${czLG(u + 'bk', '#6a4426', '#2e1a0c', 1, 0)}${czRG(u + 'rg', '#f0c890', '#c08a50', .4, .4, .7)}${czLG(u + 'st', '#8a5e36', '#3a2210', 1, 0)}${czLG3(u + 'ax', '#e8eef4', '#8a94a4', '#3a4252', 1, 1)}${czLG(u + 'hd', '#a87444', '#5a361a', 1, 0)}</defs>`
++ `<g transform="translate(${A} 558) scale(1.3) translate(${-A} -558)"><ellipse cx="${A}" cy="558" rx="26" ry="4.6" fill="#000" opacity=".45"/>` + pile
++ czdRim(`M${A + 21} 552Q${A + 22} 540 ${A + 14} 529`, 1.6, .45) + `</g>`
++ `<g transform="translate(${Z} 558) scale(1.3) translate(0 -558)"><ellipse cx="0" cy="559" rx="22" ry="4.4" fill="#000" opacity=".45"/>`
++ czdP('M-16 558V532Q0 526 16 532V558Q0 563 -16 558Z', `url(#${u}st)`, 2.4)
++ `<ellipse cx="0" cy="532" rx="16" ry="5" fill="url(#${u}rg)" stroke="${CZD_O}" stroke-width="2.2"/><ellipse cx="0" cy="532" rx="9.6" ry="2.8" fill="none" stroke="#a8743c" stroke-width=".9" opacity=".8"/>`
++ `<path d="M-9 538V556M6 537V557" stroke="#2a160a" stroke-width="1.2" opacity=".7"/>` + czdRim('M-14.6 534V555', 1.6, .4)
++ czdStick('M3 531L14 492', `url(#${u}hd)`, 3.6, 2) + czdP('M-4.6 530L1.6 520Q8 523 11 530L7 534Q2 531 -4.6 530Z', `url(#${u}ax)`, 2)
++ czGl('M-2.6 527.6L1.4 522.4', .3, 1) + czdRim('M12 498L4 528', 1.2, .35) + `</g>`;
+}},
+cairns:{name:'Rune Cairns', lvl:18, desc:'Two stacked stone cairns. A faint rune glows on each top stone and fades again.', layer:'back',
+svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30;
+const S = [[0, 548, 19, 8.6], [1.6, 532.6, 15.6, 7.4], [-1.4, 519, 13, 6.6], [.8, 507, 10.4, 5.8], [0, 496.6, 7.4, 5]];
+const cairn = (x, k, rim) => `<g transform="translate(${x} 558) scale(1.18) translate(0 -558)"><ellipse cx="0" cy="558" rx="24" ry="4.6" fill="#000" opacity=".45"/>`
++ S.map(([dx, y, rx, ry], i) => `<ellipse cx="${dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${u}sn${i % 2})" stroke="${CZD_O}" stroke-width="2.2"/>`
++ `<path d="M${czF(dx - rx * .8)} ${czF(y + ry * .45)}Q${dx} ${czF(y + ry * 1.05)} ${czF(dx + rx * .8)} ${czF(y + ry * .45)}" stroke="#14161e" stroke-width="2" fill="none" opacity=".55"/>`
++ czdRim(`M${czF(dx + rim * rx * .55)} ${czF(y - ry * .62)}Q${czF(dx + rim * rx * .98)} ${czF(y - ry * .1)} ${czF(dx + rim * rx * .7)} ${czF(y + ry * .5)}`, 1.4, .4)).join('')
++ `<path d="M-14 549Q-10 544-5 546M9 534Q13 530 15 533M-10 520Q-7 517-4 519" stroke="#5a8a4a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>`
++ `<circle class="czd-rune" style="animation-delay:-${k * 2.2}s" cx="0" cy="496" r="16" fill="url(#${u}rg)"/>`
++ `<path d="M-2.4 492.6V499.4M-2.4 494.4L2.6 492.4M-2.4 496.6L2.6 498.8" stroke="#1a1e2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
++ `<path class="czd-rune" style="animation-delay:-${k * 2.2}s" d="M-2.4 492.6V499.4M-2.4 494.4L2.6 492.4M-2.4 496.6L2.6 498.8" stroke="#b8e4ff" stroke-width="1.1" fill="none" stroke-linecap="round"/>`
++ czGl(`M${-5.4 * rim} 493Q${-3 * rim} 491.6 0 491.6`, .22, 1) + `</g>`;
+return `<defs>${czLG(u + 'sn0', '#9aa0b2', '#3e4252', .3, 1)}${czLG(u + 'sn1', '#8a8e9e', '#34384a', .7, 1)}${czdGlow(u, 'rg', '#8ac8ff', .55)}</defs>`
++ cairn(A, 0, 1) + cairn(Z, 1, -1);
+}},
 standard:{name:'Company Standard', lvl:37, desc:'A tall war banner planted beside the fire. The cloth stirs in the night wind.', layer:'back',
 svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
 const cloth = 'M0 0H64V92L52 82L42 100L32 86L22 100L12 82L0 92Z';
@@ -55510,6 +55938,7 @@ return `<svg class="czd-prev" viewBox="380 300 520 300" width="${w}" height="${M
 .czd-layer .czd-swing{transform-box:view-box;animation:czdSwing 5s ease-in-out infinite alternate}
 .czd-layer .czd-sway{transform-box:view-box;animation:czdSwing 3.6s ease-in-out infinite alternate}
 .czd-layer .czd-flick{animation:czdFlick 2.6s linear infinite}
+.czd-layer .czd-rune{animation:czdRune 6.4s ease-in-out infinite}
 .czd-layer .czd-wisp{animation:czdWisp 7s ease-in-out infinite}
 .czd-layer .czd-flag{transform-box:view-box;animation:czdFlag 4.2s ease-in-out infinite alternate}
 .czd-layer .czd-tilt{transform-box:view-box;animation:czdTilt 9s ease-in-out infinite}
@@ -55518,6 +55947,7 @@ return `<svg class="czd-prev" viewBox="380 300 520 300" width="${w}" height="${M
 @keyframes czSpin{to{transform:rotate(360deg)}}
 @keyframes czGlow{0%,100%{opacity:.18}50%{opacity:.45}}
 @keyframes czdSwing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes czdRune{0%,100%{opacity:.15}45%,60%{opacity:.95}}
 @keyframes czdFlick{0%,100%{opacity:.75}12%{opacity:.95}20%{opacity:.6}38%{opacity:.9}55%{opacity:.7}70%{opacity:1}85%{opacity:.65}}
 @keyframes czdWisp{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,-6px)}50%{transform:translate(0,-9px)}75%{transform:translate(-5px,-4px)}}
 @keyframes czdFlag{from{transform:skewY(-1.4deg) scaleX(.985)}to{transform:skewY(1.4deg) scaleX(1)}}
@@ -70929,7 +71359,8 @@ const css = document.createElement('style'); css.id = 'nmCss'; css.textContent =
 .dbtn.d-nightmare.on .dico{animation:nmIco 2.6s ease-in-out infinite}
 @keyframes nmIco{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(255,60,200,.6))}50%{transform:scale(1.08);filter:drop-shadow(0 0 5px rgba(255,40,120,.95))}}
 .dseg:has(.d-nightmare.on){overflow:visible}
-.dbtn .nm-bglow{position:absolute;inset:-3px;border-radius:7px;pointer-events:none;opacity:0;box-shadow:0 0 10px 2px rgba(200,40,255,.65),0 0 22px 4px rgba(255,30,90,.35);transition:opacity .5s}
+#heroSelect .hs-diff .dbtn.d-nightmare{border-radius:0 7px 7px 0!important}
+.dbtn .nm-bglow{position:absolute;inset:-2px;border-radius:0 11px 11px 0;pointer-events:none;opacity:0;box-shadow:0 0 10px 2px rgba(200,40,255,.65),0 0 22px 4px rgba(255,30,90,.35);transition:opacity .5s}
 .dbtn.d-nightmare.on .nm-bglow{animation:nmAura 2.6s ease-in-out infinite}
 @keyframes nmAura{0%,100%{opacity:.35}50%{opacity:1}}
 .dbtn.nm-lock{cursor:not-allowed!important;color:#5e5470!important}
@@ -76344,14 +76775,15 @@ ACH_ICONS.meta_lvl25 = frame('mla25', hex('mla25', 16.5, '#ffd24a') + num(25, 15
 #heroSelect .mu-hsbtn b{font:700 11px Inter,sans-serif;color:#ffd870;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.4)}
 #heroSelect .mu-hsbtn .mu-new{top:-6px;right:-6px}
 /* Run-Ende */
-.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.mu-rx{position:relative;z-index:3;flex:none;width:236px;min-height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .mu-rx.on{opacity:1;transform:none}
-.mu-rx.l{left:30px}.mu-rx.r{right:30px;cursor:pointer}
+.mu-rx.l{justify-self:start}.mu-rx.r{justify-self:end;cursor:pointer}
+.rc-btns.has-rx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px}.rc-btns.has-rx .mu-rxm{display:flex;justify-content:center;gap:14px;align-items:center}
 .mu-rx > div:not(.mu-bdg){flex:1;min-width:0}
 .mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
 .mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}
 .mu-rx .mu-bar{--h:9px;margin:5px 0 3px}
-.mu-rx .mu-rxx{display:block;margin-top:2px;font:600 10px Inter,sans-serif;color:#d8c8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mu-rx .mu-rxx b{color:#ffd870}
+.mu-rx .mu-rxx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:2px;font:600 10px/1.2 Inter,sans-serif;color:#d8c8f0;overflow:hidden}.mu-rx .mu-rxx b{color:#ffd870}
 .mu-rx .mu-rxn{display:block;font:700 10.5px Inter,sans-serif;color:#a898c0;white-space:nowrap}
 .mu-rx.r .mu-stones{margin-top:9px;gap:0;justify-content:space-between}
 .mu-rx small span{display:inline-flex;align-items:center;gap:4px}
@@ -76735,7 +77167,8 @@ L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></s
 const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
 R.innerHTML = `<i class="mu-rg"></i><div><small><span>${muIco('tp', 12)}Talent points</span><em>${G.ptsBefore} / ${max}</em></small>${muStones(G.ptsBefore)}</div>`;
 R.onclick = ev => { ev.stopPropagation(); let sp = null; try { const H = heroList(), me = S.mode === 'guest' ? H.find(h => h.owner === NET.me) : H[0]; sp = (me || H[0]).spec; } catch(e){} muOpenTree(sp); };
-host.appendChild(L); host.appendChild(R);
+const bt = host.querySelector('.rc-btns');
+if(bt){ const mid = document.createElement('div'); mid.className = 'mu-rxm'; while(bt.firstChild) mid.appendChild(bt.firstChild); bt.append(L, mid, R); bt.classList.add('has-rx'); } else { host.appendChild(L); host.appendChild(R); }
 const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), nxx = L.querySelector('.mu-rxx'), bdg = L.querySelector('.mu-bdg');
 const ptsEm = R.querySelector('small em'), stones = R.querySelectorAll('.mu-stones i');
 const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; nxx.innerHTML = `Next: <b>Level ${lvl + 1}</b>, ${typeof cosmNextTxt === 'function' ? muEsc(cosmNextTxt(lvl + 1)) : lvl + 1 <= max ? '+1 talent point' : '+1 level'}`; return p; };
@@ -76793,9 +77226,10 @@ const COSM_ROMAN = n => { const R = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], 
 const COSM_KIND = {icon:'Profile icon', title:'Title', frame:'Frame', camp:'Campfire', back:'Card back', star:'Frame star'};
 const COSM_KIND_ORDER = ['frame', 'title', 'icon', 'back', 'camp', 'star'];
 
+const cosmTitleTab = () => COSM_TITLES.concat((typeof COSM_EARLY_TITLES !== 'undefined' ? COSM_EARLY_TITLES : []).map(e => [e.lvl, e.name, e.desc]));
 function cosmTitleDef(id){
 if(typeof id !== 'string') return null; const m = /^([te])(\d+)$/.exec(id); if(!m) return null; const l = +m[2];
-if(m[1] === 't'){ const t = COSM_TITLES.find(x => x[0] === l); return t ? {id, lvl:l, name:t[1], desc:t[2]} : null; }
+if(m[1] === 't'){ const t = cosmTitleTab().find(x => x[0] === l); return t ? {id, lvl:l, name:t[1], desc:t[2]} : null; }
 if(l >= 115 && (l - 115) % 10 === 0 && l <= 2000){ const k = (l - 115) / 10; return {id, lvl:l, name:k ? 'the Eternal ' + COSM_ROMAN(k + 1) : 'the Eternal', desc:'Past the end of the descent.'}; }
 return null;
 }
@@ -76805,7 +77239,7 @@ const cosmStars = lv => lv >= 70 ? Math.min(5, Math.floor((lv - 60) / 10)) : 0;
 
 function cosmRewards(maxLvl = 125){
 const L = [];
-for(const t of COSM_TITLES) if(t[0] > 25 && t[0] <= maxLvl) L.push({lvl:t[0], kind:'title', id:'t' + t[0], name:t[1], desc:t[2]});
+for(const t of cosmTitleTab()) if(t[0] > 1 && t[0] <= maxLvl) L.push({lvl:t[0], kind:'title', id:'t' + t[0], name:t[1], desc:t[2]});
 for(let l = 115; l <= maxLvl; l += 10) L.push({lvl:l, kind:'title', id:'e' + l, name:cosmTitleDef('e' + l).name, desc:'Past the end of the descent.'});
 try { if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) if(COSM_ICONS[k].lvl > 0) L.push({lvl:COSM_ICONS[k].lvl, kind:'icon', id:k, name:COSM_ICONS[k].name, desc:'Profile icon'}); } catch(e){}
 try { if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({lvl:COSM_FRAMES[k].lvl, kind:'frame', id:k, name:COSM_FRAMES[k].name, desc:(COSM_FRAMES[k].tier || '') + ' frame'}); } catch(e){}
@@ -76817,9 +77251,9 @@ return L.sort((a, b) => a.lvl - b.lvl || COSM_KIND_ORDER.indexOf(a.kind) - COSM_
 const COSM_REWARDS = { get all(){ return cosmRewards(); } };
 function cosmNext(lv){ const L = cosmRewards(Math.max(125, lv + 60)).filter(r => r.lvl > lv); if(!L.length) return null; return L.filter(r => r.lvl === L[0].lvl); }
 function cosmNextTxt(l){
-if(l <= META_MAX_PTS) return '+1 talent point';
-const R = cosmRewards(Math.max(125, l)).filter(r => r.lvl === l); if(!R.length) return 'level only';
-return R.map(r => (COSM_KIND[r.kind] || '').toLowerCase() + ' ' + r.name).join(', ');
+const R = cosmRewards(Math.max(125, l)).filter(r => r.lvl === l), T = R.map(r => (COSM_KIND[r.kind] || '').toLowerCase() + ' ' + r.name).join(', ');
+if(l <= META_MAX_PTS) return '+1 talent point' + (T ? ', ' + T : '');
+return T || 'level only';
 }
 function cosmGained(l0, l1){
 if(!(l1 > l0)) return '';
@@ -76863,7 +77297,9 @@ if(kind === 'camp') return `<svg viewBox="0 0 40 40" width="${S}" height="${S}">
 return '';
 }
 function cosmCampPrev(id, w){
-try { if(typeof cosmCampDecoPreview === 'function' && id) return cosmCampDecoPreview(id, w); } catch(e){}
+try { if(typeof cosmCampDecoPreview === 'function' && id) return cosmCampDecoPreview(id, w);
+if(typeof cosmCampDecoPreview === 'function' && typeof CAMP_DECO !== 'undefined'){
+CAMP_DECO.__none = {name:'', lvl:0, svg: () => ''}; try { return cosmCampDecoPreview('__none', w); } finally { delete CAMP_DECO.__none; } } } catch(e){}
 return `<svg viewBox="0 0 520 300" width="${w}" height="${Math.round(w * 300 / 520)}"><rect width="520" height="300" fill="#16101f"/><path d="M260 190Q276 214 273 232Q270 248 260 252Q250 248 247 232Q244 214 260 190Z" fill="#ff8a2a" stroke="#140b1c" stroke-width="4"/></svg>`;
 }
 
@@ -76874,6 +77310,15 @@ return `<svg viewBox="0 0 520 300" width="${w}" height="${Math.round(w * 300 / 5
 .cz-tabs .cz-tb:hover{color:#e6d8f4}.cz-tabs .cz-tb.on{color:#ffe7a8}
 .cz-tabs .cz-tb small{margin-left:6px;font:600 11px Georgia,serif;color:#8a7ea0}
 .cz-tabs i{position:absolute;left:2px;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:9px;background:linear-gradient(#4a3866,#2c2040);box-shadow:0 0 0 1px #6a4a86,inset 0 -2px 0 #e2b23a;transition:transform .28s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+#achWin > .cz-tabs,#achWin .ach-box > .cz-tabs{position:relative;top:auto;margin:0 6px 8px 2px;flex:none}
+#achWin .ach-body.cz-fx,#achWin .ach-body.cz-fxb{padding-top:0;-webkit-mask-image:linear-gradient(#0000,#000 7px);mask-image:linear-gradient(#0000,#000 7px)}
+#achWin .ach-body.cz-fx{overflow:hidden;display:flex;flex-direction:column}
+#achWin .ach-body.cz-fx .cz-wrap{flex:1;min-height:0;align-items:stretch;padding-top:2px}
+#achWin .ach-body.cz-fx .cz-prev{position:static;align-self:flex-start}
+#achWin .ach-body.cz-fx .cz-main{display:flex;flex-direction:column;min-height:0}
+#achWin .ach-body.cz-fx .cz-grid{flex:1;min-height:0;overflow-y:auto;align-content:start;padding:3px 4px 6px 0;-webkit-mask-image:linear-gradient(#0000,#000 8px);mask-image:linear-gradient(#0000,#000 8px)}
+#achWin .ach-body.cz-fx .cz-note{flex:none}
+.cz-rt .cz-rl{position:relative}.cz-rt .cz-tpm{display:inline-block;width:5px;height:5px;margin-left:3px;vertical-align:middle;border-radius:50%;background:#7ad8ff;box-shadow:0 0 3px #7ad8ff;text-decoration:none}
 .cz-pane{animation:czIn .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes czIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .cz-wrap{display:flex;gap:14px;align-items:flex-start}
@@ -76970,7 +77415,7 @@ function czItems(kind){
 const lv = cosmLvl(), L = [];
 if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0}); }
 else if(kind === 'frame'){ L.push({id:'none', name:'No frame', lvl:0}); if(typeof COSM_FRAMES !== 'undefined') for(const k in COSM_FRAMES) if(COSM_FRAMES[k].lvl > 0) L.push({id:k, name:COSM_FRAMES[k].name, lvl:COSM_FRAMES[k].lvl, sub:COSM_FRAMES[k].tier}); }
-else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); L.splice(1, 0, {id:'t25', name:'Abyss-Touched', lvl:25, desc:COSM_TITLES[0][2]}); }
+else if(kind === 'title'){ L.push({id:'', name:'No title', lvl:0}); const mx = Math.max(125, lv + 20); for(const r of cosmRewards(mx)) if(r.kind === 'title') L.push({id:r.id, name:r.name, lvl:r.lvl, desc:r.desc}); }
 else if(kind === 'camp'){ L.push({id:'', name:'No decoration', lvl:0}); if(typeof CAMP_DECO !== 'undefined') for(const k in CAMP_DECO) L.push({id:k, name:CAMP_DECO[k].name, lvl:CAMP_DECO[k].lvl | 0, desc:CAMP_DECO[k].desc}); }
 return L.sort((a, b) => a.lvl - b.lvl);
 }
@@ -76998,7 +77443,7 @@ const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' 
 items.forEach(x => { const own = x.lvl <= lv, eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
 const sm = eq ? 'Equipped' : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
 if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
-else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : (x.id ? cosmCampPrev(x.id, 128) : cosmPrev('camp', x.id, 52));
+else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : cosmCampPrev(x.id, 128);
 b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
 b.dataset.tip = own ? (x.desc || x.name) : `${x.name}: reach player level ${x.lvl}`;
 b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
@@ -77007,7 +77452,7 @@ if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scro
 grid.appendChild(b); });
 pane.querySelector('.cz-sub').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(!b || b.dataset.k === CZ.sub) return; CZ.sub = b.dataset.k; CZ.hov = null; cbuRenderBodyKeep(true); });
 body.appendChild(pane); czPrevPaint(pane, look); body.scrollTop = st; } }
-function cbuRenderBodyKeep(anim){ const w = document.getElementById('achWin'), b = w && w.querySelector('.ach-body'), st = b ? b.scrollTop : 0; cbuRenderBody(); const b2 = w && w.querySelector('.ach-body'); if(b2){ b2.scrollTop = st; if(!anim){ const p = b2.querySelector('.cz-pane'); if(p) p.style.animation = 'none'; } } try { cbuBtn(); } catch(e){} }
+function cbuRenderBodyKeep(anim){ const w = document.getElementById('achWin'), b = w && w.querySelector('.ach-body'), gq = e => e && (e.querySelector('.cz-grid') || e), st = b ? gq(b).scrollTop : 0; cbuRenderBody(); const b2 = w && w.querySelector('.ach-body'); if(b2){ gq(b2).scrollTop = st; if(!anim){ const p = b2.querySelector('.cz-pane'); if(p) p.style.animation = 'none'; } } try { cbuBtn(); } catch(e){} }
 function czPrevPaint(pane, look){
 const p = pane.querySelector('.cz-prev'); if(!p) return; const L = Object.assign({}, look);
 if(CZ.hov){ const [k, id] = CZ.hov; if(k === 'icon') L.icon = id || 'abyss_eye'; else if(k === 'frame'){ L.frame = id || 'none'; L.stars = id !== 'none' ? cosmStars(look.lvl) : 0; } else if(k === 'title') L.title = id; else if(k === 'camp') L.camp = id; }
@@ -77018,17 +77463,17 @@ p.innerHTML = nmk === 'camp' ? `<div class="cz-pcamp">${cosmCampPrev(L.camp, 186
 }
 
 function czRewardTile(r, lv, nxtL){
-const got = r.lvl <= lv; return `<div class="cz-rt${got ? ' got' : ''}${r.lvl === nxtL ? ' nxt' : ''}" data-tip="${muEsc(`Level ${r.lvl}: ${COSM_KIND[r.kind]}, ${r.name}`)}"><span class="cz-rl">${r.lvl}</span><div class="cz-rv2">${cosmPrev(r.kind, r.id, 40)}</div><span class="cz-rn">${muEsc(r.name)}</span></div>`;
+const got = r.lvl <= lv; return `<div class="cz-rt${got ? ' got' : ''}${r.lvl === nxtL ? ' nxt' : ''}" data-tip="${muEsc(`Level ${r.lvl}: ${r.lvl <= META_MAX_PTS ? '+1 talent point, ' : ''}${COSM_KIND[r.kind]}, ${r.name}`)}"><span class="cz-rl">${r.lvl}${r.lvl <= META_MAX_PTS ? '<u class="cz-tpm"></u>' : ''}</span><div class="cz-rv2">${cosmPrev(r.kind, r.id, 40)}</div><span class="cz-rn">${muEsc(r.name)}</span></div>`;
 }
 function czRewardView(lv){
 const R = cosmRewards(60).filter(r => r.lvl <= 60), nx = cosmNext(lv), nxL = nx ? nx[0].lvl : 0, pts = Math.min(META_MAX_PTS, lv), byL = {};
 R.forEach(r => (byL[r.lvl] = byL[r.lvl] || []).push(r));
 const tiles = []; for(const l of Object.keys(byL).map(Number).sort((a, b) => a - b)) byL[l].forEach(r => tiles.push(czRewardTile(r, lv, nxL)));
-const nxHtml = lv < 25 ? `<div class="cz-nv">${muIco('tp', 30)}</div><div>Next reward at level ${lv + 1}<b>+1 talent point</b></div>`
+const e1 = lv < 25 ? cosmRewards(125).filter(r => r.lvl === lv + 1) : [], nxHtml = lv < 25 ? `<div class="cz-nv">${e1.length ? cosmPrev(e1[0].kind, e1[0].id, 40) : muIco('tp', 30)}</div><div>Next reward at level ${lv + 1}<b>+1 talent point${e1.map(r => ', ' + muEsc(r.name) + ' (' + (COSM_KIND[r.kind] || '').toLowerCase() + ')').join('')}</b></div>`
 : nx ? `<div class="cz-nv">${cosmPrev(nx[0].kind, nx[0].id, 40)}</div><div>Next reward at level ${nxL}${nxL > lv + 1 ? ` (${nxL - lv} more)` : ''}<b>${nx.map(r => `${muEsc(r.name)} (${(COSM_KIND[r.kind] || '').toLowerCase()})`).join(', ')}</b></div>` : `<div>All rewards unlocked.</div>`;
 const big = cosmRewards(125).find(r => r.lvl > lv && (r.kind === 'frame' || r.kind === 'back') && r.lvl >= 30);
 return `<div class="cz-nx">${nxHtml}</div>
-    <div class="cz-pp"><span>Levels 1 to 25: one talent point each</span><div class="cz-dots">${Array.from({length:25}, (_, i) => `<i class="${i < pts ? 'on' : ''}"></i>`).join('')}</div><span>${pts} / 25</span></div>
+    <div class="cz-pp"><span>Levels 1 to 25: one talent point each, plus a cosmetic at most levels</span><div class="cz-dots">${Array.from({length:25}, (_, i) => `<i class="${i < pts ? 'on' : ''}"></i>`).join('')}</div><span>${pts} / 25</span></div>
     <div class="cz-rg">${tiles.join('')}</div>
     <div class="cz-pp"><span>After level 60: a gold star on your frame every 10 levels (max 5, from level 70), a new title every 10 levels (from level 65).</span></div>`;
 }
@@ -77055,7 +77500,7 @@ function cosmOpen(){ if(typeof muClose === 'function') try { muClose(); } catch(
 function cosmBadge(){
 try { const bd = document.getElementById('mm2Badge'); if(!bd) return; const b = bd.querySelector('.mm2-back'); if(!b) return; const L = cosmLook(), key = [L.icon, L.frame, L.stars, L.title].join('|');
 b.classList.add('cz-av'); b.setAttribute('aria-label', 'Cosmetics'); b.dataset.tip = 'Your profile: click to change icon, frame, title and card back';
-if(b.dataset.cz !== key || !b.firstChild){ b.dataset.cz = key; b.innerHTML = `<span class="cz-in">${cosmAvatar(L, 72)}</span>`; }
+if(b.dataset.cz !== key || !b.querySelector('.cz-in')){ b.dataset.cz = key; b.innerHTML = `<span class="cz-in">${cosmAvatar(L, 72)}</span>`; }
 let t = bd.querySelector('.mm2-title'); if(!t){ t = document.createElement('em'); t.className = 'mm2-title'; const nm = bd.querySelector('.mm2-nm'); if(nm) nm.appendChild(t); }
 const td = cosmTitleDef(L.title); t.textContent = td ? td.name : ''; cosmFitName(); } catch(e){ console.warn('cosm badge', e); }
 }
@@ -77074,6 +77519,17 @@ const t = document.querySelector('#mm2Badge .mm2-title'); if(t) t.style.maxWidth
 } catch(e){}
 }
 { const _b = mm2BadgeBack; mm2BadgeBack = function(){ const r = _b.apply(this, arguments); cosmBadge(); return r; }; }
+
+{ const _fx = cbuRenderBody; cbuRenderBody = function(){ const r = _fx.apply(this, arguments); try {
+const w = document.getElementById('achWin'); if(!w) return r; w.querySelectorAll(':scope > .cz-tabs, .ach-box > .cz-tabs').forEach(e => e.remove());
+const body = w.querySelector('.ach-body'); if(!body) return r; body.classList.remove('cz-fx', 'cz-fxb');
+const t = body.querySelector(':scope > .cz-tabs'); if(!t) return r; body.parentNode.insertBefore(t, body);
+body.classList.add(body.querySelector('.cz-wrap') ? 'cz-fx' : 'cz-fxb'); } catch(e){ console.warn('cosm fix', e); } return r; }; }
+
+{ const _bt = cbuBtn; cbuBtn = function(){ const r = _bt.apply(this, arguments); try {
+const b = document.querySelector('#achWin .cbu-open'); if(!b) return r; const C = czCounts(), n = C.cb[0] + C.cz[0], t = C.cb[1] + C.cz[1];
+const u = b.querySelector('u'), sp = b.querySelector('span'); if(u) u.textContent = 'Cosmetics'; if(sp) sp.textContent = n + '/' + t;
+const i = b.querySelector('i'); if(i){ i.innerHTML = cosmPrev('icon', cosmLook().icon, 18); i.style.borderRadius = '50%'; } } catch(e){ console.warn('cosm btn', e); } return r; }; }
 function cosmChanged(){ try { cosmBadge(); cosmCamp(); } catch(e){} }
 addEventListener('load', () => setTimeout(() => { try { cosmBadge(); } catch(e){} }, 400));
 
@@ -77879,11 +78335,11 @@ const strHarm = (cut, tilt) => (k, f) => { const fk = k * f; return Math.pow(k, 
 M3.defInst('strings', {type: 'sus', roots: span(36, 96, 6), sr: 24000, L: 2.5, A: 0.5, attack: 0.05, release: 0.55, gain: 1, range: [36, 96],
 voices: (m, l, r) => { const f = mtof(m); return ensemble(7, f, r, {spread: 9, width: 0.75, vib: [4.6, 6.2], vdep: [5, 11], drift: 3, stagger: 0.03, atk: 0.09,
 harm: strHarm(4300, 1.0), onset: strHarm(6500, 0.85), onsetT: 0.14}); },
-noise: (m, l) => ({amp: 0.018, filt: [['hp', 1200, 0.7], ['bp', 2800, 0.8], ['lp', 6000, 0.7]]}),
+noise: (m, l) => ({amp: 0.012, filt: [['hp', 1200, 0.7], ['bp', 2800, 0.8], ['lp', 6000, 0.7]]}),
 chiff: (m, l) => ({amp: 0.05, t: 0.04, filt: [['bp', 2200, 0.8]]})});
 M3.defInst('strings_trem', {type: 'sus', roots: span(36, 96, 6), sr: 22050, L: 2.5, A: 0.3, attack: 0.04, release: 0.4, gain: 1, range: [36, 96],
 voices: (m, l, r) => ensemble(7, mtof(m), r, {spread: 10, width: 0.8, vib: [4.6, 6], vdep: [3, 7], drift: 3, atk: 0.04, trem: [11, 14.5, 0.75], harm: strHarm(5000, 0.95)}),
-noise: () => ({amp: 0.03, filt: [['hp', 1300, 0.7], ['bp', 3000, 0.8], ['lp', 6000, 0.7]], am: [12.8, 0.7]})});
+noise: () => ({amp: 0.02, filt: [['hp', 1300, 0.7], ['bp', 3000, 0.8], ['lp', 6000, 0.7]], am: [12.8, 0.7]})});
 M3.defInst('spic', {poly: 3, type: 'sus', roots: span(36, 96, 6), oneShot: {len: 0.5, env: t => (t < 0.006 ? t / 0.006 : 1) * (0.8 * Math.exp(-t / 0.075) + 0.2 * Math.exp(-t / 0.22))},
 attack: 0, release: 0.12, gain: 2.4, range: [36, 96], rr: 2,
 voices: (m, l, r) => ensemble(5, mtof(m), r, {spread: 8, width: 0.7, vdep: [0, 2], drift: 2, atk: 0.004, stagger: 0.012, harm: strHarm(4500, 0.9)}),
@@ -77895,14 +78351,14 @@ voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [5.6, 14, 0.18], drift: 4, atk: 
 harm: (k, f) => Math.pow(k, -1) * formantGain(k * f, CELLO_BODY, 0.12) * lpw(k * f, 4600, 3),
 onset: (k, f) => Math.pow(k, -0.8) * formantGain(k * f, CELLO_BODY, 0.2) * lpw(k * f, 6500, 3), onsetT: 0.15},
 {f: mtof(m) * Math.pow(2, 4 / 1200), amp: 0.25, vib: [5.2, 10, 0.2], drift: 3, atk: 0.15, harm: (k, f) => Math.pow(k, -1.2) * lpw(k * f, 3000, 3)}],
-noise: () => ({amp: 0.016, filt: [['hp', 800, 0.7], ['bp', 2200, 0.8], ['lp', 5000, 0.7]]}),
+noise: () => ({amp: 0.01, filt: [['hp', 800, 0.7], ['bp', 2200, 0.8], ['lp', 5000, 0.7]]}),
 chiff: () => ({amp: 0.05, t: 0.05, filt: [['bp', 1600, 0.9]]})});
 const FID_BODY = [[290, 200, 0.8], [560, 300, 0.7], [1250, 700, 0.5], [2800, 1400, 0.9], [4600, 2000, 0.4]];
 const soloStr = (cut, vib) => ({type: 'sus', roots: span(55, 91, 6), stereo: false, L: 2.5, A: 0.75, attack: 0.05, release: 0.4, gain: 0.95, range: [55, 93],
 voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [vib[0], vib[1], 0.16], drift: 4, atk: 0.07,
 harm: (k, f) => Math.pow(k, -0.9) * formantGain(k * f, FID_BODY, 0.12) * lpw(k * f, cut, 3),
 onset: (k, f) => Math.pow(k, -0.7) * formantGain(k * f, FID_BODY, 0.2) * lpw(k * f, cut * 1.3, 3), onsetT: 0.12}],
-noise: () => ({amp: 0.02, filt: [['hp', 1300, 0.7], ['bp', 3200, 0.8], ['lp', 6500, 0.7]]}),
+noise: () => ({amp: 0.012, filt: [['hp', 1300, 0.7], ['bp', 3200, 0.8], ['lp', 6500, 0.7]]}),
 chiff: () => ({amp: 0.06, t: 0.035, filt: [['bp', 2600, 0.9]]})});
 M3.defInst('violin', soloStr(5000, [5.8, 15]));
 M3.defInst('fiddle', Object.assign(soloStr(6500, [6.3, 11]), {attack: 0.02}));
@@ -77967,7 +78423,7 @@ if(o.dark) fm.forEach(x => { x[0] *= 0.94; });
 const tilt = o.tilt || 1.32;
 return ensemble(o.n || 8, f, r, {spread: 13, width: 0.85, vib: [4.4, 5.8], vdep: [8, 20], drift: 6, stagger: 0.08, atk: 0.2,
 harm: (k, fv) => Math.pow(k, -tilt) * formantGain(k * fv, fm, 0.012) * lpw(k * fv, 5200, 3)}); },
-noise: (m) => { const fm = fmBlend(vow, mtof(m)); return {amp: 0.035, filt: [['bp', fm[1][0], 1.2], ['hp', 300, 0.7]], atk: 0.3}; }});
+noise: (m) => { const fm = fmBlend(vow, mtof(m)); return {amp: 0.022, filt: [['bp', fm[1][0], 1.2], ['hp', 300, 0.7]], atk: 0.3}; }});
 M3.defInst('choir_ah', choir('a'));
 M3.defInst('choir_oo', choir('u', {gain: 1.05}));
 M3.defInst('choir_oh', choir('o'));
@@ -78016,7 +78472,7 @@ noise: () => ({amp: 0.012, filt: [['bp', 1300, 0.8]]})});
 
 const wind = (h, o) => ({type: 'sus', roots: span(o.lo, o.hi, 6), stereo: false, L: 2.5, A: 0.7, attack: o.attack || 0.04, release: o.release || 0.25, gain: o.gain || 0.9, range: [o.lo, o.hi + 3],
 voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [o.vib[0], o.vib[1], o.vib[2]], drift: o.drift || 4, atk: o.atk || 0.05, harm: (k, f) => h[k - 1] || 0}],
-noise: (m) => ({amp: o.breath, filt: [['bp', mtof(m) * (o.nb || 2), 0.6], ['lp', 6000, 0.7], ['hp', 250, 0.7]]}),
+noise: (m) => ({amp: o.breath * 0.45, filt: [['bp', mtof(m) * (o.nb || 2), 0.9], ['lp', 4500, 0.7], ['hp', 250, 0.7]]}),
 chiff: (m) => ({amp: o.chiff || 0.15, t: 0.025, filt: [['bp', Math.min(6000, mtof(m) * 3), 1.2]]})});
 M3.defInst('flute', wind([1, 0.22, 0.08, 0.04, 0.015], {lo: 60, hi: 96, vib: [5.2, 12, 0.25], breath: 0.05, chiff: 0.12}));
 M3.defInst('low_whistle', wind([1, 0.12, 0.08, 0.025, 0.012], {lo: 55, hi: 86, vib: [5.0, 10, 0.3], breath: 0.09, chiff: 0.22, nb: 2.2, gain: 0.95}));
@@ -78161,14 +78617,14 @@ for(let i = 0; i < N; i++){ const t = i / sr; x[i] *= (0.35 + g[i]) * Math.min(1
 
 
 
-M3.defInst('f_wind', fix({type: 'sus', sr: 16000, L: 6.4, A: 0.3, attack: 1.5, release: 2.5, gain: 0.7,
+M3.defInst('f_wind', fix({type: 'sus', sr: 16000, L: 6.4, A: 0.3, attack: 1.5, release: 2.5, gain: 0.4,
 voices: () => [],
-noise: () => ({amp: 0.2, filt: [['hp', 180, 0.7], ['bp', 620, 0.45], ['lp', 1600, 0.7]], am: [0.3125, 0.65], atk: 0.3})}));
+noise: () => ({amp: 0.2, filt: [['hp', 220, 0.7], ['bp', 560, 1.2], ['lp', 1300, 0.7]], am: [0.3125, 0.9], atk: 0.3})}));
 
-M3.defInst('fire', fix({poly: 3, type: 'fn', rr: 3, sr: 22050, stereo: true, gain: 0.5,
+M3.defInst('f_fire', fix({poly: 3, type: 'fn', rr: 3, sr: 22050, stereo: true, gain: 0.5,
 gen: (sr, r) => { const N = Math.round(4.2 * sr), L = new Float32Array(N), R = new Float32Array(N);
 for(const ch of [L, R]){ const nz = noiseArr(N, r); filterChain(nz, [['lp', 420, 0.7], ['hp', 60, 0.7]], sr);
-for(let i = 0; i < N; i++) ch[i] = nz[i] * 0.22 * (0.8 + 0.2 * Math.sin(TAU * 0.7 * i / sr + r()));
+for(let i = 0; i < N; i++) ch[i] = nz[i] * 0.14 * (0.8 + 0.2 * Math.sin(TAU * 0.7 * i / sr + r()));
 const np = 10 + Math.floor(r() * 8);
 for(let j = 0; j < np; j++){ const t0 = Math.floor((0.25 + r() * 3.6) * sr), n = Math.round((0.004 + r() * 0.012) * sr), b = noiseArr(n, r);
 filterChain(b, [['bp', 900 + r() * 1700, 1.2], ['lp', 3500, 0.7]], sr); const a = (0.25 + r() * 0.75) * (r() < 0.2 ? 1.6 : 1);
@@ -78254,7 +78710,7 @@ for(const [st, d, a] of calls){ if(t >= st && t < st + d){ const u = (t - st) / 
 ph += TAU * (fr || 395) / sr; x[n] = (Math.sin(ph) + 0.12 * Math.sin(2 * ph)) * e * 0.8 + nz[n] * e * 0.9; }
 return x; }}));
 
-M3.defInst('wind', fx({poly: 2, type: 'fn', stereo: true, sr: 16000, gain: 0.45,
+M3.defInst('wind', fx({poly: 2, type: 'fn', stereo: true, sr: 16000, gain: 0.26,
 gen: (sr, r) => { const N = Math.round(8 * sr), out = [];
 for(let c = 0; c < 2; c++){ const x = noiseArr(N, r), y = new Float32Array(N); let lp1 = 0, lp2 = 0, bp1 = 0, bp2 = 0; const ph = r() * TAU;
 for(let n = 0; n < N; n++){ const t = n / sr, fc = 380 + 260 * Math.sin(TAU * 0.11 * t + ph) + 120 * Math.sin(TAU * 0.37 * t + c), w = TAU * fc / sr, q = 0.35;
@@ -78312,7 +78768,7 @@ onset: (k, fv) => Math.pow(k, -0.7) * formantGain(k * fv, HB_BODY, 0.2) * lpw(k 
 
 const sym = [1, 2, 3].map(h => ({f: f * h + 0.4 + 0.4 * r(), amp: 0.075 / h, vib: [5, 0, 0], drift: 0.3, atk: 0.45 + 0.2 * r(), harm: k => k === 1 ? 1 : 0}));
 return [main, ...sym]; },
-noise: () => ({amp: 0.02, filt: [['hp', 1300, 0.7], ['bp', 3100, 0.8], ['lp', 6200, 0.7]]}),
+noise: () => ({amp: 0.012, filt: [['hp', 1300, 0.7], ['bp', 3100, 0.8], ['lp', 6200, 0.7]]}),
 chiff: () => ({amp: 0.06, t: 0.03, filt: [['bp', 2600, 0.9]]})});
 
 
@@ -78345,9 +78801,9 @@ harm: l ? lurHarm(1800, 0.85, 0.9) : lurHarm(950, 1.05, 0.6), onset: lurHarm(l ?
 noise: (m, l) => ({amp: l ? 0.03 : 0.024, filt: [['bp', 1200, 0.9], ['lp', 4000, 0.7]]})});
 
 
-M3.defInst('mt_wind', {type: 'sus', roots: [52, 68], sr: 12000, L: 8, A: 1.0, attack: 1.6, release: 2.6, gain: 0.8, range: [40, 80],
+M3.defInst('mt_wind', {type: 'sus', roots: [52, 68], sr: 12000, L: 8, A: 1.0, attack: 1.6, release: 2.6, gain: 0.5, range: [40, 80],
 voices: () => [],
-noise: (m) => ({amp: 0.3, filt: [['bp', mtof(m) * 1.6, 1.6], ['lp', 2600, 0.7], ['hp', 120, 0.7]], am: [0.125, 0.75], atk: 0.8})});
+noise: (m) => ({amp: 0.3, filt: [['bp', mtof(m) * 1.6, 3], ['lp', 2000, 0.7], ['hp', 150, 0.7]], am: [0.125, 0.94], atk: 0.8})});
 
 
 M3.defInst('mt_drum', fix({poly: 3, type: 'modal', layers: [0.6, 1], rr: 3, sr: 22050, gain: 1.15, len: 2.4,
@@ -78366,7 +78822,7 @@ exc: () => ({amp: 0.02, t: 0.002, filt: [['bp', 2500, 1]]})});
 M3.defInst('mt_fire', fix({poly: 2, type: 'fn', rr: 3, gain: 0.3, stereo: true, sr: 22050,
 gen: (sr, r) => { const N = Math.round(2.6 * sr), L = new Float32Array(N), R = new Float32Array(N);
 for(const ch of [L, R]){ const nz = noiseArr(N, r); filterChain(nz, [['lp', 500, 0.7], ['hp', 60, 0.7]], sr);
-for(let i = 0; i < N; i++){ const t = i / sr; ch[i] = nz[i] * 0.35 * Math.min(1, t / 0.6) * Math.min(1, (N - i) / sr / 0.6); } }
+for(let i = 0; i < N; i++){ const t = i / sr; ch[i] = nz[i] * 0.22 * Math.min(1, t / 0.6) * Math.min(1, (N - i) / sr / 0.6); } }
 const pops = 14 + Math.floor(r() * 8);
 for(let p = 0; p < pops; p++){ const at = Math.floor((0.2 + r() * 2.2) * sr), n = Math.floor((0.006 + r() * 0.016) * sr), x = noiseArr(n, r), fc = 600 + r() * 1100;
 filterChain(x, [['bp', fc, 1.2]], sr); const a = (0.25 + r() * 0.75) * (r() < 0.15 ? 1.6 : 1), pan = r();
@@ -78395,11 +78851,11 @@ const fix = (o) => Object.assign({pitched: false, roots: [60]}, o);
 
 
 const NEY_F = [[700, 500, 0.5], [1500, 900, 0.25]];
-M3.defInst('ney_d', {type: 'sus', roots: span(50, 86, 6), sr: 22050, stereo: false, L: 2.5, A: 0.7, attack: 0.07, release: 0.32, gain: 0.95, range: [50, 88],
+M3.defInst('ney_d', {type: 'sus', roots: span(50, 86, 6), sr: 22050, stereo: false, L: 2.5, A: 0.7, attack: 0.07, release: 0.32, gain: 0.88, range: [50, 88],
 voices: (m, l, r) => [{f: mtof(m), amp: 1, vib: [5.4, 18, 0.45], drift: 7, atk: 0.11, scoop: [-28, 0.12],
 harm: (k, f) => [1, 0.18, 0.2, 0.06, 0.07, 0.02, 0.025][k - 1] * formantGain(k * f, NEY_F, 0.6) * lpw(k * f, 3200, 2) || 0,
 onset: (k, f) => (k === 1 ? 0.6 : 0.4 / k) * lpw(k * f, 4000, 2), onsetT: 0.1}],
-noise: (m) => ({amp: 0.3, filt: [['bp', mtof(m) * 1.5, 0.45], ['lp', 4200, 0.7], ['hp', 280, 0.7]], am: [0.7, 0.25]}),
+noise: (m) => ({amp: 0.05, filt: [['bp', mtof(m) * 1.5, 0.9], ['lp', 3200, 0.7], ['hp', 280, 0.7]], am: [0.7, 0.25]}),
 chiff: (m) => ({amp: 0.35, t: 0.035, filt: [['bp', Math.min(3500, mtof(m) * 2.5), 0.9]]})});
 
 
@@ -78422,16 +78878,16 @@ noise: (m) => ({amp: 0.02, filt: [['bp', 900, 0.8], ['lp', 2500, 0.7]], am: [0.5
 M3.defInst('mirage', {type: 'sus', roots: span(60, 84, 6), sr: 22050, L: 3.0, A: 0.4, attack: 1.4, release: 2.0, gain: 0.5, range: [58, 86],
 voices: (m, l, r) => [-1, 1].map(s => ({f: mtof(m) + s * (1.3 + r() * 0.6), amp: 0.7, pan: s * 0.6, vib: [0.4, 3, 0], drift: 4, atk: 0.8,
 trem: [5.5 + r() * 2, 7.5, 0.35], harm: (k, f) => [1, 0.12, 0.18, 0, 0.05][k - 1] || 0}))});
-M3.defInst('wind_d', {type: 'sus', roots: [48, 60, 72], sr: 16000, L: 6, A: 0.5, attack: 2.5, release: 3, gain: 0.6, range: [44, 78],
+M3.defInst('wind_d', {type: 'sus', roots: [48, 60, 72], sr: 16000, L: 6, A: 0.5, attack: 2.5, release: 3, gain: 0.36, range: [44, 78],
 voices: (m, l, r) => [{f: mtof(m), amp: 0.0001, harm: () => 0}],
-noise: (m) => ({amp: 1, filt: [['bp', mtof(m) * 2, 1.6], ['lp', 2600, 0.7], ['hp', 120, 0.7]], am: [1 / 6, 0.85], atk: 1})});
+noise: (m) => ({amp: 1, filt: [['bp', mtof(m) * 2, 3], ['lp', 2000, 0.7], ['hp', 150, 0.7]], am: [1 / 6, 0.96], atk: 1})});
 
 
 M3.defInst('fire', fix({poly: 3, type: 'fn', rr: 3, sr: 22050, gain: 0.5, stereo: true,
 gen: (sr, r) => { const N = Math.round(4 * sr), L = new Float32Array(N), R = new Float32Array(N);
 const rum = noiseArr(N, r), hiss = noiseArr(N, r); filterChain(rum, [['lp', 180, 0.7], ['hp', 40, 0.7]], sr); filterChain(hiss, [['bp', 1400, 0.5], ['lp', 3500, 0.7]], sr);
 for(let i = 0; i < N; i++){ const w = 0.5 - 0.5 * Math.cos(TAU * i / N), fl = 0.75 + 0.25 * Math.sin(TAU * 0.7 * i / sr + 1.3) * Math.sin(TAU * 0.23 * i / sr);
-const a = rum[i] * 0.5 * fl * w, b = hiss[i] * 0.05 * fl * w; L[i] = a + b; R[i] = a * 0.9 + b; }
+const a = rum[i] * 0.32 * fl * w, b = hiss[i] * 0.02 * fl * w; L[i] = a + b; R[i] = a * 0.9 + b; }
 let t = 0.05; while(t < 3.9){ t += -Math.log(1 - r()) / 7; if(t > 3.95) break;
 const n0 = Math.round(t * sr), len = Math.round((0.002 + r() * 0.006) * sr), fc = 900 + r() * 2600, amp = Math.pow(r(), 2.2) * 0.9 + 0.05, pan = r();
 const b = noiseArr(len * 3, r); filterChain(b, [['bp', fc, 1.1]], sr);
@@ -79334,13 +79790,13 @@ cello: {inst: 'f_cello', vol: 0.68, pan: -0.25, rev: 0.45, legato: 1, attack: 0.
 str: {inst: 'f_strings', vol: 0.26, rev: 0.55, attack: 1.0, release: 1.6},
 hurdy: {inst: 'hurdy', vol: 0.2, rev: 0.4, attack: 2, release: 2.5},
 wind: {inst: 'f_wind', vol: 0.42, rev: 0.15, attack: 3, release: 3},
-fire: {inst: 'fire', vol: 0.55, rev: 0.05, pan: 0.05},
+fire: {inst: 'f_fire', vol: 0.55, rev: 0.05, pan: 0.05},
 owl: {inst: 'owl', vol: 0.32, rev: 0.6, pan: -0.45},
 },
 sections: {
 I: {bars: 2, chords: 'E | E',
 parts: {
-fire: {grid: {fire: 'x.....'}, step: 0.5},
+fire: {grid: {f_fire: 'x.....'}, step: 0.5},
 wind: 'p c4:6',
 harp: 'r:3 pp e3+b3+g#4:3',
 }},
@@ -79350,7 +79806,7 @@ harpM: 'mp ' + CM,
 harp: {arp: {pat: 'b 0 1 2 1 0', step: 0.5, n: 3, range: [52, 66], vel: 0.3, blo: 40}},
 str: {pad: {n: 3, range: [56, 68], vel: 0.26}},
 hurdy: 'pp e2+b2:24',
-fire: {grid: {fire: 'x.....'}, step: 0.5},
+fire: {grid: {f_fire: 'x.....'}, step: 0.5},
 wind: 'pp c4:24',
 owl: 'r:15 p c4:9',
 }},
@@ -79360,7 +79816,7 @@ whistle: 'mp g#4:1.5 e4:.5 c#5:1 | b4:1 a4:1 e4:1 | g#4:1.5 f#4:.5 e4:1 | f#4:3 
 harp: {arp: {pat: 'b 0 1 2 1 0', step: 0.5, n: 3, range: [52, 68], vel: 0.28, blo: 40}},
 cello: {bass: {pat: '1:3', lo: 37, vel: 0.36}},
 str: {pad: {n: 3, range: [56, 69], vel: 0.24}},
-fire: {grid: {fire: 'x.....'}, step: 0.5},
+fire: {grid: {f_fire: 'x.....'}, step: 0.5},
 }},
 A2: {bars: 8, chords: C_A,
 parts: {
@@ -79370,7 +79826,7 @@ harp: {bass: {pat: '1:3', lo: 40, vel: 0.3}},
 whistle:'r:3 | r:3 | r:3 | r:3 | pp e5:3 | c#5:1.5 d#5:1.5 | e5:1.5 d#5:1.5 | e5:3 |',
 str: {pad: {n: 3, range: [56, 68], vel: 0.24}},
 hurdy: 'pp e2+b2:24',
-fire: {grid: {fire: 'x.....'}, step: 0.5},
+fire: {grid: {f_fire: 'x.....'}, step: 0.5},
 wind: 'pp c4:24',
 }},
 C: {bars: 8, chords: 'A | E/G# | F#m | C#m | D | A/C# | Bsus4:2 B:1 | B7',
@@ -79379,7 +79835,7 @@ fiddle: 'p c#5:2 e5:1 | b4:2 g#4:1 | a4:1 c#5:1 f#5:1 | e5:2 c#5:1 | f#5:2 d5:1 
 cello: 'p a2:3 | g#2:3 | f#2:3 | c#3:3 | d3:3 | c#3:3 | b2:3 | b2:3 |',
 harp: {arp: {pat: '0 1 2 1 2 1', step: 0.5, n: 3, range: [57, 71], vel: 0.26}},
 str: {pad: {n: 3, range: [55, 67], vel: 0.24}},
-fire: {grid: {fire: 'x.....'}, step: 0.5},
+fire: {grid: {f_fire: 'x.....'}, step: 0.5},
 owl: 'r:12 p c4:12',
 }},
 E: {bars: 6, chords: 'E | A/E | E | A/E | E | E', vol: {str: [1, 0.5]},
@@ -79388,7 +79844,7 @@ harpM: 'p e4:1 b4:.5 c#5:1 a4:.5 | b4:3 | r:3 | r:3 | r:3 | r:3 |',
 harp: {arp: {pat: '0 r 1 r 2 r', step: 0.5, n: 3, range: [52, 68], vel: 0.24}},
 str: {pad: {n: 3, range: [52, 66], vel: 0.24}},
 hurdy: 'pp e2+b2:18',
-fire: {grid: {fire: 'x.....'}, step: 0.5},
+fire: {grid: {f_fire: 'x.....'}, step: 0.5},
 wind: 'pp c4:18',
 }},
 },
@@ -80710,7 +81166,7 @@ boom2: k === 'H' ? null : {notes: 'mp e4:9', rep: Math.max(1, sec.bars / 2)},
 const CAMP = 'e3:1 b3:1 c#4:1.5 a3:.5 | b3:4 | g#3:1 f#3:1 e3:1.5 d#3:.5 | e3:4 | g#3:1 b3:1 e4:1.5 d#4:.5 | c#4:2 e4:1 c#4:1 | a3:2 f#3:1 d#3:1 | e3:4 |';
 const C_A = 'E:2 A/C#:2 | E | E:2 B:2 | E | E/G# | A | F#m7:2 B:2 | E';
 M3.defSong('desert_camp', {
-bpm: 60, meter: 4, room: 'open', wet: 0.36, gain: 1.9,
+bpm: 60, meter: 4, room: 'open', wet: 0.36, gain: 2.1,
 tracks: {
 oud: {inst: 'oud_d', vol: 1.1, pan: -0.2, rev: 0.4},
 ney: {inst: 'ney_d', vol: 0.7, pan: 0.15, rev: 0.55, legato: 1, attack: 0.12},
