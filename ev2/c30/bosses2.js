@@ -295,9 +295,11 @@ try { SHIFTER_BOSS.desc = BIOME_BOSSES.morrgan.desc = SHIFTER_BOSS.desc.replace(
       if(it.charge){                                                      // Charging: eine gebrochene Schicht kommt zurueck (nicht, wenn alle gebrochen)
         const L = e.aegisL;
         if(L && L.length && L.length < (e.aegisTot || 0)){ L.push(e.aegisPts); e.status.aegis = L[0]; retrigger(e.el, 'shield'); }
+        if(it.brittle){ living().forEach(h => applyStatus(h, 'brittle', it.brittle)); await sleep(200); }   // Hard, unter 50 % HP (hardmode.js): dieser Zweig ruft die Grundaktion nicht auf
         e.status.charging = 1; updateUnit(e); vaSyncBeam(e); await sleep(450); return; }
+      if(it.layers) e.aegisL = null;                                       // Restschicht verfaellt vor dem Angriff, sonst bricht der Rueckschlag (Thorns) sie und die neue Aegis ginge verloren
       const r = await _ea.apply(this, arguments);
-      if(it.layers){ const pts = it.aegis; e.aegisL = Array(it.layers).fill(pts); e.aegisTot = it.layers; e.aegisPts = pts; e.staggered = false; delete e.status.charging; updateUnit(e); }
+      if(it.layers && !e.dead){ const pts = it.aegis; e.status.aegis = pts; e.aegisL = Array(it.layers).fill(pts); e.aegisTot = it.layers; e.aegisPts = pts; e.staggered = false; delete e.status.charging; updateUnit(e); }
       if(it.needsAegis){ delete e.status.charging; updateUnit(e); }
       return r;
     }
@@ -366,5 +368,5 @@ try { KW_SCAN = null; } catch(e){}
 { const _bu = buildUnit; buildUnit = function(g){ try { if(g && g.key === 'imp' && !g.herald && g.summoner){ const m = malBoss(); if(m && m.id === g.summoner){ g.herald = true; g.name = 'Herald of the Crown'; } } } catch(x){} return _bu.apply(this, arguments); }; }
 /* Nutzer 05.12.: jede Boss-Schwelle (HP-Lock) greift nur einmal; heilt sich der Boss darueber, kommt kein neues Lock */
 c3BossCapAt = function(t, hp){ const T = c3BossThr(t); if(!T || t.dead) return null;
-  for(const x of T){ if(t._bsUsed && t._bsUsed[x]) continue; const v = Math.floor(t.maxHp * x / 100); if(hp > v) return v; if(!PREVIEW && hp === t.hp) (t._bsUsed = t._bsUsed || {})[x] = 1; }
+  for(const x of T){ if(t._bsUsed && t._bsUsed[x]) continue; const v = Math.floor(t.maxHp * x / 100); if(hp > v) return v; if(!PREVIEW && hp === t.hp && !t._bsCapping) (t._bsUsed = t._bsUsed || {})[x] = 1; }
   return null; };

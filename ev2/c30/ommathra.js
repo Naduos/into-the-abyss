@@ -193,7 +193,7 @@ function omRecollect(e){ const n = shardsOf().length; if(n) e.status.omRecollect
 { const _cb = checkBossPhase;
   checkBossPhase = async function(e){
     if(!isB(e)) return _cb.apply(this, arguments);
-    if(PREVIEW || e.dead) return;
+    if(PREVIEW || e.dead) return; const ph0 = e.phase;
     const LK = C3_BOSS_THR[KEY], want = 1 + LK.filter(x => e.hp <= Math.floor(e.maxHp * x / 100)).length;
     while(e.phase < want && !e.dead){
       const to = ++e.phase, ph = BOSS_PHASES[KEY][to], sh = shardsOf().map(s => s.el).filter(Boolean);
@@ -206,7 +206,13 @@ function omRecollect(e){ const n = shardsOf().length; if(n) e.status.omRecollect
       if(learned.length && !fast()){ try { await ommaLearn(e, learned); } catch(x){ console.warn(x); } }
       await ph.enter(e);
       e.turn = 0;
-      rollIntent(e); e.intentDone = false; updateUnit(e); } }; }
+      rollIntent(e); e.intentDone = false; updateUnit(e); }
+    if(OM_ET && !e.dead && e.phase > ph0){ e.omFresh = 1; e.intentDone = true; } }; }
+/* Phasenwechsel durch DoT im Gegnerzug: die neue Absicht wird erst gezeigt und im naechsten Zug ausgefuehrt (kein ungezeigter Angriff, kein uebersprungener erster Zug) */
+let OM_ET = false;
+{ const _et = enemyTurn; enemyTurn = async function(){ if(PREVIEW) return _et.apply(this, arguments); OM_ET = true; try { return await _et.apply(this, arguments); } finally { OM_ET = false; } }; }
+{ const _sr = startRound; startRound = async function(){ OM_ET = false; return _sr.apply(this, arguments); }; }
+{ const _ri = rollIntent; rollIntent = function(e){ if(e && e.omFresh && !PREVIEW){ delete e.omFresh; e.intentDone = false; updateUnit(e); return; } return _ri.apply(this, arguments); }; }
 
 /* ---------------------------------------------------------------- Absichts-Anzeige (Zusaetze) */
 { const _ih = intentHTML;

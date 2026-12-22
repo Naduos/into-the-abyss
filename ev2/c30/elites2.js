@@ -434,6 +434,7 @@ function mdSync(){ if(PREVIEW) return; try {
   els.forEach(el => { el.style.opacity = ''; el.classList.remove('mdPuff'); void el.offsetWidth; el.classList.add('mdPuff'); });
   requestAnimationFrame(() => els.forEach(el => { try { el.getAnimations({subtree:true}).forEach(a => { if(a.animationName !== 'mdPuff') a.currentTime = 0; }); } catch(x){} }));
 } catch(x){} }
+window.mdSync = mdSync;   // auch vom startFight-Aufsatz unten (ausserhalb dieser Huelle) genutzt
 const doShimmer = async e => {
   const olds = S.enemies.filter(o => o.mirage && !o.dead); olds.forEach(m => { m.hp = 0; killEnemy(m); });
   /* Nutzer 10.12.: erst alte Mirages ganz weg (Reihe schliesst sich), dann neue hin, damit die Reihe nicht kurz auf 7 Einheiten schrumpft (nur Darstellung) */
@@ -442,7 +443,7 @@ const doShimmer = async e => {
     const t0 = performance.now(); while(performance.now() - t0 < 1400 && els.some(el => el.isConnected && !el.classList.contains('c3gone'))) await sleep(40);
   } catch(x){} }
   const n = Math.min(1 + Math.floor(NH() / 2) + (hardOn() ? 1 : 0), Math.max(0, MAX_ENEMIES - alive().length));
-  for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; addUnit(m, e); }
+  for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; if(typeof nmShamCopy === 'function') nmShamCopy(m, e); addUnit(m, e); }
   const grp = S.enemies.filter(x => x.elk === 'miragedjinn' && !x.dead), slots = grp.map(x => S.enemies.indexOf(x)), sh = shuffle(grp.slice());
   if(!PREVIEW) grp.forEach(x => { if(x.el) x.el.style.opacity = '0'; });   // Nutzer 05.12.: kein sichtbares Umziehen des echten Djinn
   slots.forEach((i, j) => { S.enemies[i] = sh[j]; });

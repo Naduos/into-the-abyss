@@ -1,0 +1,170 @@
+absorb_cap_t.py
+ach_core_t.py
+ach_new_t.py
+ach_spec_t.py
+ach_real_a.py
+ach_real_b.py
+ach_real_c1.py
+ach_real_c2.py
+ach_real_c3.py
+ach_real_c4.py
+ach_real_d.py
+ach_spec_coop_t.py
+ach_robust_t.py
+alltest.py knight
+alltest.py ranger
+alltest.py mage
+alltest.py brawler
+alltest.py eldritch
+alltest.py singer
+allcards_check.py
+arch_pull_t.py 4 0 2
+art_nan_t.py
+bosscoop_all.py
+bottlesmash_t.py
+buddy_coop_det_t.py
+card_audit_t.py
+cardback_persist_t.py
+cards_0912_save_t.py
+cards_0912_t.py
+cardsize_all.py
+celcalm2_t.py
+celcalm_t.py
+celhot_t.py
+celwrath_hand_t.py
+celwrath_txt.py
+cit_noarms_t.py
+cit_taunt_t.py
+cleanse_all_t.py
+cndtgt_t.py
+collectgem_t.py
+conductor_t.py @G
+coop2h.py 2x2 6
+coop_ach_t.py
+coop_desync.py
+coop_event_decks.py
+coop_flicker.py
+coop_prerun_t.py
+coop_wait_flicker.py
+cosm_coop_t.py
+cosm_ui_t.py
+cover_preview_t.py
+crash_t.py
+cull_bellow_t.py
+defeat_recap.py @G base
+defeat_recap_coop.py @G base
+desync_avrage.py
+detlive.py 1 2 3 4
+detlive.py 5 6 7 8
+discard_t.py @G
+djinn_bot_t.py
+druidstart_coop.py
+druidstart_save.py
+duel_t.py
+duel_taunt_t.py @G
+elitebanner_t.py @G
+enemy_slide_t.py
+evbanner_t.py @G
+evlock_spam.py
+evstale_t.py
+fin12_flow.py solo
+fin12_flow.py coop
+fin3_flow.py solo
+fin3_flow.py coop
+fin4_t.py 2
+fin4_t.py 4 hard
+fin5_memory_t.py
+fin_omglitch_t.py novid
+focus_t.py
+followup_preview.py
+gem_ally_t.py
+gem_audit_t.py static
+gem_dup_keep.py
+gem_encore_t.py
+gem_energy_infinite_t.py
+gem_exec_t.py
+gem_finale_dup.py
+gem_halo_plunder_t.py
+gem_plunder_t.py
+gem_spirit_t.py
+gem_text_all.py
+gems5_t.py
+gems5_t2.py
+golem_bob_t.py
+hero_debuffs_t.py
+hover_hand.py
+hover_jitter.py
+hy_t.py
+inv_scroll.py
+khepri_sunless_t.py
+ko_heal_t.py @G
+ko_hp_multi_t.py @G
+kohover_t.py @G
+lb2_game.py
+lb_queue.py
+lb_view.py
+links_scale_t.py
+litany_heal_t.py @G
+load_into_room.py
+lvgem_t.py @G
+memo_ctx_t.py
+meta_cls_t.py /tmp/bt/shots
+meta_core_t.py
+meta_nodes_t.py /tmp/bt/shots
+meta_ui_t.py
+music3_t.py
+nathealdot_t.py
+necro_layout.py
+needt_tgt_t.py @G
+nighthag_t.py
+nm_new_t.py
+nm_prev_t.py
+notoken_t.py
+om_uiskip_t.py
+options_fit_t.py
+overcharge_bolster_t.py
+overcharge_t.py
+p7_echo_mech_t.py
+p7_echo_specs_t.py
+p7c_echo_coop_t.py
+p7c_echo_t.py specs hard side
+p7c_echo_t.py mech mirror2 cap lock intent
+perf_memo_t.py
+phantom_riposte_t.py @G
+pile_root_t.py
+rejoin_reload.py
+rejoin_t.py
+replay_coop.py 500 11
+resume_hand_coop.py
+runreset_t.py
+sforge2_t.py
+sforge2_t2.py
+sforge2_t3.py
+sforge_ach_t.py
+sforge_cards_play.py
+sforge_cards_round.py
+sforge_cards_t.py
+sforge_cards_tiers.py
+sforge_gems_play.py
+sforge_gems_t.py
+sforge_saveload_t.py
+sing_t.py
+snap_test.py
+soulaegis_radius_t.py
+soulcrafted_hover.py @G
+spiritbear_hp_t.py
+stfit_measure.py @G /tmp/bt/stfit.json /tmp/bt/stfit.png
+str_t.py
+strings_cleanse_t.py
+svcoop.py
+svcoop2.py
+svtest.py
+tutorial_l1.py
+tutorial_tips.py
+ub_update0921_t.py
+val_t.py
+valcards_fx_t.py
+valcards_t.py
+whisper_coop_t.py
+wolfcards_t.py
+wolfcards_t2.py

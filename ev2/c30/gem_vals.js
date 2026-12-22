@@ -73,7 +73,6 @@ function gmvMap(s, kinds, fn){
     for(const f of E.names) if(Number.isInteger(s[f]) && s[f] > 0 && !E.top.has(f)){ s[f] = f2f(f, s[f]); any = true; }   // Namen, die direkt auf stats() liegen (depthGain, sanity, feed, perServant ...)
     for(const o of ['ax', 'kx']){ if(!s[o]) continue; let c = null;
       for(const f of E.names) if(Number.isInteger(s[o][f]) && s[o][f] > 0){ c = c || {...s[o]}; c[f] = f2f(f, c[f]); }
-      if(k === 'debuff' && o === 'ax' && s.wrathConv && typeof s.ax.hot === 'number' && s.ax.hot > 0 && false){ /* Wrath: Radiant Burn gehoert zur Art hot (siehe unten) */ }
       if(c){ s[o] = c; any = true; } }
     if(k === 'hot' && s.wrathConv){ /* Wrath: HoT wird Radiant Burn, bleibt Art hot (gleiches Feld ax.hot) */ }
     if(k === 'pct' && s.sacAll && s.sacAll.dmgPct > 0){ s.sacAll = {...s.sacAll, dmgPct:fn(s.sacAll.dmgPct, k)}; any = true; }   // Abyssacrifice: % der Diener-Angriffe als Schaden

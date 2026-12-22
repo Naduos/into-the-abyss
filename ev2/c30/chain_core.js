@@ -182,7 +182,7 @@ window.sbStatusScale = sbStatusScale;
       if(!c || c.id == null) return s;
       let b = 0;
       if(sbOn()){
-        if(c.cwCut && c.cwCut.r === S.round && s.cost > 0) s.cost = Math.max(0, s.cost - c.cwCut.n);   // Thread the Needle
+        if(c.cwCut && c.cwCut.f === S.fight && c.cwCut.r === S.round && s.cost > 0) s.cost = Math.max(0, s.cost - c.cwCut.n);   // Thread the Needle
         if(window.__cwNoRes) b = 0;                                                  // Textvergleich ohne Resonating (chain_resup.js)
         else if(S.sbCtx && S.sbCtx.card === c.id) b = S.sbCtx.bonus;
         else { const raw = sbResonanceRaw(c.id); if(raw && (PREVIEW || cwHandOf(c.id))) b = raw; }

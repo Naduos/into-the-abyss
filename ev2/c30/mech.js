@@ -620,7 +620,6 @@ function c3IsCarrier(c){
 }
 function c3CarryOk(c, g){
   if(!g || !C3_CARRY_GEMS.includes(g.type) || !c3IsCarrier(c)) return false;
-  const T = GEM_TYPES[g.type]; if(T.spec && !(c.gems || []).length && false) return false;
   return true;
 }
 function c3CrAdd(a, b){ if(!b) return a; const r = {...(a || {})}; for(const k in b) if(b[k]) r[k] = (r[k] || 0) + b[k]; return Object.keys(r).length ? r : null; }

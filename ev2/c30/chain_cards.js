@@ -33,7 +33,7 @@ const CWK = {
   cw_steadyweave:{stk:{0:1}, now:x => buffApply(x.h, 'cwSteady', x.r(x.v[0]))},
   cw_sparethread:{im:(v, vi) => vi % 2 ? {draw:1} : {}, now:x => cwGainEssence(x.h, x.v[0])},
   cw_threadneedle:{pick:'needle', now:x => { const id = x.pick && x.pick[0]; const l = id != null ? cwSbLoc(id) : null;
-      if(l){ const y = l.h.hand.find(z => z.id === id) || l.h[l.p].find(z => z.id === id); if(y) y.cwCut = {r:S.round, n:1}; if(FOILV(x.vi)) drawCards(l.h, 1); if(!PREVIEW) cwFxPick(x.h, id); } }},
+      if(l){ const y = l.h.hand.find(z => z.id === id) || l.h[l.p].find(z => z.id === id); if(y) y.cwCut = {f:S.fight, r:S.round, n:1}; if(FOILV(x.vi)) drawCards(l.h, 1); if(!PREVIEW) cwFxPick(x.h, id); } }},
   cw_networkpulse:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, ext:{1:'dmg'}, mod:(s, X) => X.add('dmg', X.v[1] * X.done)},
   cw_tautweave:{now:x => buffApply(x.h, 'cwTaut', x.v[0])},
   cw_sharedbulwark:{im:v => ({block:v[0]}), main:{0:'block'}, ext:{1:'block'}, now:x => { if(x.res > 0) for(const u of living()) if(u !== x.rec) gainBlock(u, x.r(x.v[1]), true); }},
@@ -81,7 +81,13 @@ window.cwStatsMod = function(c, s, b){
 const cwValSkip = r => { const K = CWK[r.key] || {}, m = {...(K.main || {}), ...(K.show || {})}; try { if(K.im){ const o = K.im(r.slots.map((x, i) => 1000 + i), 0); for(const k of ['dmg', 'block', 'heal']) if(o[k] >= 1000 && o[k] < 1100) m[o[k] - 1000] = k; } } catch(e){} return m; };
 /* ---------- Texte ---------- */
 const bold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
+const liveRec = () => { try { if(!(CND_CTX && CND_CTX.live)) return null; const t = cndDragTgt(); if(t) return t.hero ? t : null; const L = living(); return L.length === 1 ? L[0] : null; } catch(e){ return null; } };   // gewaehlter Held (allein: er selbst)
 const liveOn = (line, X) => {
+  if(/^If the hero /.test(line)){ const u = liveRec(); if(!u) return false;
+    if(/is below 50% HP/.test(line)) return u.hp < u.maxHp / 2;
+    if(/has a Resonating card in hand/.test(line)) return handHas(u, resHand);
+    if(/has a Soulbound card in hand/.test(line)) return handHas(u, sbSoulbound);
+    return false; }
   if(/Soulbind completed this round/.test(line)) return X.done > 0;
   if(/this card is Resonating/.test(line)) return X.res > 0;
   if(/this card is Soulbound/.test(line)) return X.soul;

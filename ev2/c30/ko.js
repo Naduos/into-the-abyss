@@ -91,7 +91,7 @@ Object.assign(SVG, {
   koLastIcon: KRI('<path d="M20 4 Q30 14 26 22 Q32 22 30 14 Q38 24 32 32 Q26 38 18 36 Q8 34 8 24 Q8 16 14 12 Q14 20 18 20 Q14 12 20 4Z" fill="#8a1a1a" stroke="#ff7a3a" stroke-width="2"/>'),
 });
 Object.assign(STATUS, {
-  koSplash:{icon:'koSplashIcon', flag:true, tip:() => 'Your Mate Too!: your Counter Punch is a Splash Attack (neighbors take 50%).'},
+  koSplash:{icon:'koSplashIcon', flag:true, tip:(n, u) => `Your Mate Too!: your Counter Punch is a Splash Attack (neighbors take ${u && c3Cps(u, 'koSplash') > 1 ? 100 : 50}%).`},
   koDown:{icon:'koDownIcon', flag:true, tip:() => 'Down With All of You: your next Counter Punch hits ALL enemies.'},
   koAoe:{icon:'koDownIcon', flag:true, tip:() => 'Your Counter Punch hits ALL enemies for the rest of the fight.'},
   koTricked:{icon:'koTrickIcon', tip:n => `Tricked You: double Fury for every hit you take${n >= 2 ? ', and +1 Power' : ''}.`},
@@ -139,7 +139,6 @@ function koTarget(h){
 /* 01.12.: Overcharged – bei >=15 Fury im Moment des Schlags feuert ein zusätzlicher Schlag (15-19: 60 %, ab 20: 120 % des Schadens) */
 const KO_BONUS_AT = 15, KO_BONUS_AT2 = 20;
 const koBonusFrac = f => (f || 0) >= KO_BONUS_AT2 ? 1.2 : (f || 0) >= KO_BONUS_AT ? .6 : 0;
-const koBonusAmt = (a, fr) => Math.max(1, Math.round(a * fr));
 knockoutPunch = async function(h){                                      // Counter Punch
   const c = punchCardOf(h); if(!c || h.dead) return;
   const s = stats(c); const main = koTarget(h); if(!main) return;
@@ -151,7 +150,7 @@ knockoutPunch = async function(h){                                      // Count
   if(splash) [A[i - 1], A[i + 1]].filter(Boolean).forEach(e => { list.push(e); half.add(e); });
   koSplSet(h, main, half);                                             // 09.12.: nur Animation – Splash-Nachbarn bekommen keinen eigenen Schlag, sondern die Druckwelle
   if(!aoe && (s.punchExtra || h.status.reach)){ const more = A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (h.status.reach || 0)); list.push(...more); }   // Radius-Edelstein / Reach: weitere Ziele
-  const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury), log = [];
+  const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury);
   const over = h.koOver ? Math.max(0, (h.koOverFury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h), feint = h.koFeint;
   delete h.status.reach; delete h.status.combo;
   retrigger(h.el, 'lunge'); await sleep(250);                         // keine Texte/Banner: der Flammenschlag zeigt es
@@ -160,7 +159,6 @@ knockoutPunch = async function(h){                                      // Count
   let pause = 240, owe = false;                                       // owe: Splash-Nachbarn eines Schlags ohne Pause dazwischen (gleiche Reihenfolge, nur gemeinsame Druckwelle)
   const hitOnce = async (t, amount, m) => {
     if(owe && !half.has(t)){ owe = false; await sleep(pause); }
-    log.push({t, amount, m});
     const hp0 = Math.max(0, t.hp); let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
     total += dealt; toHp += Math.max(0, Math.min(dealt, hp0));                                                              // Champion's Blood: nur Schaden aufs Leben (ohne Overkill/Block)
     if(s.punchLeech && amount > 0 && !t.status.intangible && leeched < s.punchLeechCap){ const x = Math.min(s.punchLeech, s.punchLeechCap - leeched); leeched += x; heal(h, x); }   // Vampir-Edelstein
@@ -201,12 +199,6 @@ knockoutPunch = async function(h){                                      // Count
     }
   }
   if(owe){ owe = false; await sleep(pause); }
-  if(false && bonusF && !h.dead && alive().length){                              // 19.12.: kein Bonus-Schlag mehr; Overcharged: zusätzlicher Schlag, gleiche Ziele/Treffer, Schaden × 60 % bzw. 120 %
-    const src = log.slice(), pct = Math.round(bonusF * 100), bh = histBegin(h, `Counter Punch (bonus ${pct}%)`, true);
-    try { retrigger(h.el, 'lunge'); await sleep(120); pause = 130; h._atkN = 0; h._gxHitsTotal = src.length;
-      for(const f of src){ if(h.dead || !alive().length) break; let t = f.t; if(t.dead || t.hp <= 0) t = c3NextTgt(t); if(!t) break; await hitOnce(t, koBonusAmt(f.amount, bonusF), f.m); } }
-    finally { histEnd(bh); } }
-  if(owe){ owe = false; await sleep(pause); }
   h._gxCard = gxP; h._gxAtkType = gxT;
   if(toHp > 0 && !h.dead) heal(h, Math.floor(toHp * PUNCH_HEAL));          // Champion's Blood: heilt 10 % des Schadens aufs Leben (fehlte seit dem Umbau 30.11.)
   if(nHits && !h.dead){ if(!h.koHpG || h.koHpG.f !== S.fight) h.koHpG = {f:S.fight, n:0};   // 08.12. (Nutzer): hoechstens +3 Max HP pro Kampf
@@ -233,8 +225,7 @@ function koPunchPlan(h, hiRoll){
   const over = h.koOver ? Math.max(0, (st.fury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h);
   const V = new Map(S.enemies.map(e => [e, {hp:Math.max(0, e.hp), block:e.block || 0, aegis:e.status.aegis || 0}])), owed = new Set();
   let maxHp = h.maxHp, pw = st.power || 0;
-  const log = []; let bon = false;
-  const hit = (t, a, m) => { const v = V.get(t); if(!v || v.hp <= 0) return; if(m) P.strikes++; if(!bon) log.push({t, a, m});
+  const hit = (t, a, m) => { const v = V.get(t); if(!v || v.hp <= 0) return; if(m) P.strikes++;
     if(st.overgrown) a = Math.round(a * (1 + AFX().overgrown / 100));   // 08.12.: Biom-Affix Overgrowth – wie affixDmg im echten Schlag: erst NACH Marke/Weak, der Bonus-Schlag rechnet vom Wert davor
     if(t.status.bulwark) a = Math.round(a * (1 - t.status.bulwark / 100));
     if(t.status.vulnerable) a = Math.round(a * VULN_MULT);
@@ -259,7 +250,7 @@ function koPunchPlan(h, hiRoll){
       if(t.status.mark) a = Math.round(a * (1 + Math.min(MARK_CAP, t.status.mark) / 100));
       a = Math.round(a * mult);
       if(koBonusFrac(st.fury)) a = Math.round(a * (1 + koBonusFrac(st.fury)));
-      if(half.has(t)) a = Math.max(1, Math.round(a * .5));
+      if(half.has(t)) a = Math.max(1, Math.round(a * Math.min(1, .5 * c3Cps(h, 'koSplash'))));
       if(st.weak) a = Math.round(a * WEAK_MULT);
       const mm = flx || t === list[0]; first.push({t, a, m:mm}); hit(t, a, mm);
     }
@@ -267,7 +258,6 @@ function koPunchPlan(h, hiRoll){
   }
   P.bonus = koBonusFrac(st.fury);
   P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp + r.blk]));
-  if(false && P.bonus){ bon = true; for(const f of log.slice()){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, koBonusAmt(f.a, P.bonus), f.m); } }
   P.heal = Math.floor(P.toHp * PUNCH_HEAL) + P.leech;
   return P;
 }
@@ -306,7 +296,8 @@ furyTipHTML = function(h){                                               // 07.1
   if(lo.bonus) Hh.push(row('Fury bonus (per hit)', `+${Math.round(lo.bonus * 100)}%`, 'hot'));
   if(h.koFeint) Hh.push(row('Feint', 'ignores Block'));
   for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) E.push(row(`${STATUS_LABEL[k]} <i>(per hit)</i>`, `${n}`));
-  Hl.push(row('10% of the damage that gets through Block', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
+  const hp = typeof mcHas === 'function' && mcHas(h, 'VC') ? .15 : PUNCH_HEAL;   // Talent VC: 15 %
+  Hl.push(row(`${Math.round(hp * 100)}% of the damage that gets through Block`, `${rng(Math.floor(lo.toHp * hp), Math.floor(hi.toHp * hp))}`));
   if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
   if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
   const koGot = h.koHpG && h.koHpG.f === S.fight ? h.koHpG.n : 0, koNext = Math.max(0, Math.min(lo.strikes || 0, KO_HP_CAP - koGot));   // 09.12. (Nutzer): x / 3 Max HP in diesem Kampf

@@ -36,9 +36,9 @@ function mcStats(h, c, s){
     if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
     if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
     if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
-    if(sp === 'drunkmaster' && !PREVIEW && t && !t.hero){
+    if(sp === 'drunkmaster' && t && !t.hero){
       if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round) amount += 1; t.mcHit[h.id] = S.round; }
-      if(metaHas(h, 'VC') || metaHas(h, 'SCR')){ if(h.mcHn && h.mcHn.r === S.round) h.mcHn.n++; else h.mcHn = {r:S.round, n:1};
+      if(!PREVIEW && (metaHas(h, 'VC') || metaHas(h, 'SCR'))){ if(h.mcHn && h.mcHn.r === S.round && h.mcHn.f === S.fight) h.mcHn.n++; else h.mcHn = {f:S.fight, r:S.round, n:1};
         if(h.mcHn.n % 5 === 0){ if(metaHas(h, 'VC')) gainBlock(h, 2, true); if(metaHas(h, 'SCR')){ const l = mcLowest(); if(l) gainBlock(l, 2, true); } } } } } } catch(e){ console.error(e); }
   let out = _kh.apply(this, [h, s, t, K, amount]);
   try { if(K && (K.atk || K.dmgc) && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}   // nach dem Crit: genau +1 / +2
@@ -206,7 +206,7 @@ const mcCelBon = (h, t) => { try { if(h && h.spec === 'celestial' && t && !t.her
   try { if(n && !PREVIEW && mcHas(h, 'SCR')) heal(h, 5); } catch(e){} return r; }; }
 { const _nm = nightmare; nightmare = function(e){
   const live = !!(e && !e.dead);
-  try { if(live && !PREVIEW && mfxOn() && mcFind('dreamweaver', 'MCR') && typeof NIGHTMARE_PCT !== 'undefined'){
+  try { if(live && mfxOn() && mcFind('dreamweaver', 'MCR') && typeof NIGHTMARE_PCT !== 'undefined'){
     const base = e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * c3DEMult() * (e.nmBoost || 1); if(base > 0) e.nmBoost = (e.nmBoost || 1) * (base + 3) / base; } } catch(x){}
   const r = _nm.apply(this, arguments);
   try { if(live && !PREVIEW && mfxOn()){ const d = mcFind('dreamweaver', 'VC'); if(d) gainBlock(d, 4); } } catch(x){}
@@ -225,10 +225,6 @@ const mcCelBon = (h, t) => { try { if(h && h.spec === 'celestial' && t && !t.her
   const out = await _kp.apply(this, arguments);
   try { if(r && !r.dead) applyStatus(r, 'strength', 1); } catch(e){}
   return out; }; }
-{ const _ap = sgAllyPlayed; sgAllyPlayed = function(h){ _ap.apply(this, arguments);
-  try { if(!PREVIEW) for(const m of living()){ if(m === h || m.spec !== 'melody' || !mcHas(m, 'SCR') || !sgMelLv(m, 'melancholy')) continue;
-    const L = []; for(const x of living()) for(const key of HERO_DEBUFF_KEYS) if((x.status[key] || 0) > 0) L.push([x, key]);
-    if(!L.length) continue; const [x, key] = pick(L); x.status[key]--; if(!x.status[key]) delete x.status[key]; sgFloat(x, `${STATUS_LABEL[key] || key} −1`, 'heal-f'); updateUnit(x); } } catch(e){ console.error(e); } }; }
 { const _sd = sgShutdown; sgShutdown = async function(h){ await _sd.apply(this, arguments); try { if(!PREVIEW && h && h.spec === 'dissrapper' && !h.dead && mcHas(h, 'VC')) gainBlock(h, 5); } catch(e){} }; }
 { const _tu = sgTumult; sgTumult = async function(h){ const on = h && h.spec === 'dissrapper' && mcHas(h, 'MCR'); if(on) h.mcTum = 1; try { return await _tu.apply(this, arguments); } finally { if(on) delete h.mcTum; } }; }
 { const _sk = sgStrike; sgStrike = function(a, e, amount, o){ try { if(o && o.credit && o.credit.mcTum && o.buffs) amount += 1; } catch(x){} return _sk.call(this, a, e, amount, o); }; }

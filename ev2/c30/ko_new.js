@@ -91,7 +91,7 @@ c3Add({
   ko_jumprope: {name:'Jump Rope', rarity:'common', cost:1, type:'skill', selfOnly:true, guard:1, draw:1, up:{draw:1}, upText:'Draw 2 cards'},
   ko_showboat: {name:'Showboat', rarity:'uncommon', cost:2, type:'skill', selfOnly:true, guard:2, combo:1, up:{power:1}, upText:'Gain 1 Power'},
   ko_bigtalk:  {name:'Big Talk', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, power:1, ax:{c3:'kobigtalk'}, up:{power:1}, upText:'Gain 2 Power', c3kw:['Fury (Knockout Champion)'],
-    c3txt:() => [cnd(cndOn('koFury', 10), 'If you have 10 or more Fury: gain 1 Energy.')]},
+    c3txt:() => [cnd(cndOn('koFuryAfter', 10), 'If you have 10 or more Fury: gain 1 Energy.')]},
   ko_crowd:    {name:'Roaring Crowd', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:2, reach:1, up:{guard:1}, upText:'Gain 1 Guard'},
   ko_round2:   {name:'Second Round', rarity:'epic', cost:3, type:'skill', selfOnly:true, power:2, guard:2, ax:{c3:'koround2', c3k:4}, up:{ax:{c3u:1}}, upText:'Keep 6 Fury', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
     c3txt:(s, x, b) => [`After your next Counter Punch, keep ${koN(x.c3k, b('c3k'))} Fury.`]},

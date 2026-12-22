@@ -151,7 +151,7 @@ T['knockout'] = """
  const pc = h.deck.find(c => cardD(c).punchCard); const pd = () => stats(pc).punchDmg; m0(); const a = pd(); m1(); const b = pd(); R.push(['MCR Counter Punch +3', b - a, 3]);
  const pl = () => { h.status.fury = 10; h.maxHp = 100; h.hp = 100; e.hp = e.maxHp = 400; return koPunchPlan(h, false).heal; }; m0(); const h0 = pl(); m1(); const h1 = pl();
  R.push(['VC heilt 15% statt 10% (Plan)', [h1 > h0, Math.floor(koPunchPlan(h, false).toHp * .15) + (koPunchPlan(h, false).leech || 0) === h1], [true, true]]);
- const fire = async () => { h.status.fury = 10; o.block = 0; o.hp = o.maxHp; E(); await knockoutPunch(h); return o.block; }; m0(); const f0 = await fire(); m1(); const f1 = await fire(); R.push(['SCR Counter Punch: andere +3 Block', f1 - f0, 3]);
+ const fire = async () => { for(let i = 0; i < 200 && busy(); i++) await new Promise(r => setTimeout(r, 25)); h.status.fury = 10; o.block = 0; o.hp = o.maxHp; E(); await knockoutPunch(h); return o.block; }; m0(); const f0 = await fire(); m1(); const f1 = await fire(); R.push(['SCR Counter Punch: andere +3 Block', f1 - f0, 3]);
  R.push(['VC PUNCH_HEAL danach wieder 10%', PUNCH_HEAL, 0.1]);
 """
 T['drunkmaster'] = """
@@ -227,7 +227,7 @@ T['melody'] = """
  const h = H(), o = O();
  const cue = async () => { o.status.strength = 0; h.sgMel = []; const s = stats(C('sgcue')); const K0 = {sgTarget:o}; try { await krPost(h, {id:uid++, key:'sgcue', gems:[]}, s, cardD({key:'sgcue'}), K0); } catch(e){ return ['ERR ' + e.message]; } return o.status.strength || 0; };
  m0(); const a = await cue(); m1(); const b = await cue(); R.push(['MCR Cue gibt 1 Strength', b - a, 1]);
- const me = () => { h.sgMel = ['melancholy']; o.status = {poison:6}; h.status = {}; sgAllyPlayed(o); return 6 - (o.status.poison || 0); };
+ const me = () => { h.sgMel = ['melancholy']; o.status = {poison:6}; h.status = {}; sgMelFire(h, 'melancholy'); return 6 - (o.status.poison || 0); };
  m0(); const m0v = me(); m1(); const m1v = me(); R.push(['SCR Melancholy entfernt 1 Stack mehr', m1v - m0v, 1]);
  const la = () => { h.sgMel = ['lament']; for(const u of heroList()) u.block = 0; sgMelFire(h, 'lament'); return heroList().map(u => u.block); };
  m0(); const l0 = la(); m1(); const l1 = la(); R.push(['VC Lament 5 statt 4 Block fuer alle', [l0, l1], [l0.map(() => 4), l1.map(() => 5)]]);

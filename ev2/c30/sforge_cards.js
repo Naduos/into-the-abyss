@@ -78,7 +78,7 @@ function sfLines(key, vi, st){
     const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi] + va[+i]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
     t = sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
-    if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const m = sfThreat((CND_CTX.h || {}).id); return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
+    if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const t = cndDragTgt(), L = living(), u = t ? t : L.length === 1 ? L[0] : null, m = u && u.hero ? sfThreat(u.id) : null; return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
     out.push(t);
   }
   if(key === 'sf_soulaegis' && st && st.extra > 0){           // Radius: Nachbarn bekommen beide Bloecke

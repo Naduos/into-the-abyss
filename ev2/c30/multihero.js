@@ -53,7 +53,7 @@ function autoCheck(){
   if(was !== true || now || !optOn('autoHero')) return;
   clearTimeout(autoT); const id = a.id;
   autoT = setTimeout(() => {
-    try { if(S.phase !== 'hero' || S.active !== id || S.selected !== null || (window.DRAG && DRAG.active) || canAct(S.heroes[id])) return;
+    try { if(S.phase !== 'hero' || S.active !== id || S.selected !== null || DRAG.active || canAct(S.heroes[id])) return;
       const l = ownList(); if(l.length < 2) return;
       const i = l.findIndex(x => x.id === id);
       for(let k = 1; k < l.length; k++){ const n = l[(i + k) % l.length]; if(canAct(n)){ switchHero(n.id); return; } }
@@ -64,11 +64,11 @@ function autoCheck(){
   eval(nm + ' = w'); } catch(e){} });
 
 /* Tasten: Shift+1 bis Shift+4 waehlt den eigenen Helden (1-4 ohne Shift bleiben Kartentasten). Tab nicht in Textfeldern/waehrend Ziehen. */
-const blocked = () => { try { return menuOpen() || viewerOpen() || $('#confirm').classList.contains('show') || $('#gemScreen').classList.contains('show') || $('#overlay').classList.contains('show') || (window.DRAG && DRAG.active) || document.getElementById('mhDlg'); } catch(e){ return true; } };
+const blocked = () => { try { return menuOpen() || viewerOpen() || $('#confirm').classList.contains('show') || $('#gemScreen').classList.contains('show') || $('#overlay').classList.contains('show') || DRAG.active || document.getElementById('mhDlg'); } catch(e){ return true; } };
 const typing = t => t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || (t && t.isContentEditable);
 addEventListener('keydown', ev => {
   if(!live() || S.phase !== 'hero') return;
-  if(ev.key === 'Tab'){ if(typing(ev.target) || (window.DRAG && DRAG.active)) ev.stopImmediatePropagation(); return; }
+  if(ev.key === 'Tab'){ if(typing(ev.target) || DRAG.active) ev.stopImmediatePropagation(); return; }
   const m = /^Digit([1-4])$/.exec(ev.code || '');
   if(!m || !ev.shiftKey || ev.ctrlKey || ev.altKey || ev.metaKey) return;
   if(typing(ev.target) || blocked()) return;

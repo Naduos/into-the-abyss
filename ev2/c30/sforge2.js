@@ -295,6 +295,7 @@ const sfTScale = (n0, cur, tv) => n0 > 0 ? Math.ceil(cur * 1.5 - 1e-9) : Math.ma
     try { if(c && c.sfGift){ el.classList.add('sfgift'); if(c.tempered) el.classList.add('sftempered'); } } catch(e){} return el; }; }
 
 /* ---------- Einhaengen in den Rundenablauf ---------- */
+const sfRK = () => S.fight + ':' + S.round;   // Kampf + Runde: Marke darf nicht in den naechsten Kampf reichen
 function sfRoundResolve(){
   const need = heroList().some(h => h.spec === SF_SPEC && !h.dead || (h.sfPrep || []).length);
   S.sfSnap = need ? sfSnapTake() : null;
@@ -305,11 +306,11 @@ function sfRoundResolve(){
 }
 { const _t = m2TeamTurnStart; m2TeamTurnStart = function(){
     const r = _t.apply(this, arguments);
-    try { if(S.sfResR !== S.round) sfRoundResolve(); } catch(e){ console.error('sforge2', e); }
+    try { if(S.sfResR !== sfRK()) sfRoundResolve(); } catch(e){ console.error('sforge2', e); }
     return r; }; }
 /* 17.12. (Nutzer): In einer Rockslide-Runde kommen die vorbereiteten Wirkungen (v. a. Block) VOR dem Felssturz an, damit vorbereiteter Block ihn abfaengt. */
 { const _ar = affixRoundStart; affixRoundStart = async function(){
-    try { if(S.affix === 'rockslide' && S.round % 3 === 0 && alive().length && S.sfResR !== S.round){ S.sfResR = S.round; sfRoundResolve(); } } catch(e){ console.error('sforge2 rock', e); }
+    try { if(S.affix === 'rockslide' && S.round % 3 === 0 && alive().length && S.sfResR !== sfRK()){ S.sfResR = sfRK(); sfRoundResolve(); } } catch(e){ console.error('sforge2 rock', e); }
     return _ar.apply(this, arguments); }; }
 /* Vorschau: vorbereiteter Block, der zu Beginn der naechsten Runde ankommt (rein, ohne Seiteneffekte) */
 function sfPrepBlockNext(h){

@@ -72,7 +72,9 @@ const NM_CHANCE = [0.2, 0.3, 0.4, 0.5];                                    // no
 const NM_KEY2ID = {}; NM_AFX_IDS.forEach(id => NM_KEY2ID[NM_AFX_D[id].key] = id);
 const nmIdx = () => Math.max(0, Math.min(3, (S.biomeIdx | 0)));
 const nmIsOmma = e => !!(e && !e.hero && (e.omma === true || e.key === 'ommathra' || e.key === 'b_ommathra'));
-const nmHas = (e, id) => !!(e && e.nmAfx && e.nmAfx.includes(id) && !e.dead);
+const nmHas = (e, id) => !!(e && e.nmAfx && !e.nmSham && e.nmAfx.includes(id) && !e.dead);
+/* Mirage Djinn: Trugbilder zeigen denselben Affix wie der echte (sonst verraten sie sich), er wirkt bei ihnen aber nicht */
+function nmShamCopy(m, real){ if(!m || !real || !real.nmAfx || !real.nmAfx.length) return; m.nmAfx = real.nmAfx.slice(); m.nmV = {...(real.nmV || {})}; m.nmSt = {...(real.nmSt || {})}; m.nmSham = true; m.passive = m.passive || {}; for(const id of m.nmAfx) m.passive[NM_AFX_D[id].key] = 1; }
 function nmVal(e, id){
   const a = NM_AFX_D[id], i = nmIdx();
   if(nmIsOmma(e) && a.om != null) return a.om;
@@ -190,7 +192,7 @@ function nmAssign(list, kind){
   if(!nmOn() || PREVIEW) return;
   const idx = nmIdx(), used = new Set(), grp = {}, force = nmTestMode() && window.__NM_FORCE;
   for(const e of list){
-    if(e.minion || e.echo || e.summoner || e.objOnly) continue;
+    if(e.minion || e.echo || e.summoner || e.objOnly || e.mirage) continue;
     const always = e.boss || e.elite || nmIsOmma(e);
     if(force){ for(const id of [].concat(force)) if(NM_AFX_D[id]) nmGive(e, id); (e.nmAfx || []).forEach(id => used.add(id)); continue; }
     const roll = rng();                                                                   // immer genau ein rng() je Gegner (stabile Folge)
@@ -202,6 +204,7 @@ function nmAssign(list, kind){
     got.forEach(id => { nmGive(e, id); used.add(id); });
     if(e.group) grp[e.group] = got.slice();
   }
+  for(const m of list) if(m.mirage) nmShamCopy(m, list.find(x => x.elk === m.elk && !x.mirage));
 }
 { const _f = evFightStart2; evFightStart2 = function(list, kind){ const r = _f.apply(this, arguments); try { nmAssign(list, kind); } catch(x){ console.error('nm assign', x); } return r; }; }
 
@@ -233,7 +236,7 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
         if(nmHas(A.e, 'vampiric')) nmHeal(A.e, nmPct(r, A.e.nmV.vampiric));
       }
       if(t && !t.hero && !t.dead && S.actor && S.actor.hero && !S.dotTick){                              // auch in PREVIEW (Kartenvorschau: Rueckschaden/Block), dort ohne Anzeige
-        if(t.nmAfx && t.nmAfx.includes('thorned') && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){           // Thorned: Schaden zurueck je Treffer (20.12.: nur Angriffe, nicht Thorns-Rueckschlag der Helden, wie Text)
+        if(t.nmAfx && !t.nmSham && t.nmAfx.includes('thorned') && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){           // Thorned: Schaden zurueck je Treffer (20.12.: nur Angriffe, nicht Thorns-Rueckschlag der Helden, wie Text)
           const h = S.actor, v = t.nmV.thorned; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorned!', 'status-f'); dealDamage(h, v); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){}
         }
         if(nmHas(t, 'undying') && t.boss && t.hp > 0 && !t.nmSt.undyingUsed && t.hp < t.maxHp / 2){          // Boss-Undying: Block statt Ueberleben
@@ -258,7 +261,7 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
 /* Warded: der erste Debuff je Runde verpufft */
 { const _as = applyStatus; applyStatus = function(u, key, n){
     try {
-      if(n > 0 && u && !u.hero && !u.dead && u.nmAfx && u.nmAfx.includes('warded') && S.actor && S.actor.hero && !S.dotTick && (DEBUFF_SET.has(key) || ENEMY_DEBUFFS.includes(key))){
+      if(n > 0 && u && !u.hero && !u.dead && u.nmAfx && !u.nmSham && u.nmAfx.includes('warded') && S.actor && S.actor.hero && !S.dotTick && (DEBUFF_SET.has(key) || ENEMY_DEBUFFS.includes(key))){
         const st = u.nmSt || (u.nmSt = {});
         if(st.wardR !== S.round){ st.wardR = S.round; st.wardN = 0; }
         if(st.wardN < (u.nmV.warded || 1)){ st.wardN++; floatText(u, 'Immune', 'blk'); if(!PREVIEW) updateUnit(u); return; }
@@ -268,6 +271,7 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
 
 /* Tod: Undying (Ueberleben), Rallying, Volatile, Lingering Dread */
 { const _ke = killEnemy; killEnemy = function(e){
+    if(e && e.nmSham) return _ke.apply(this, arguments);
     try { if(e && !e.dead && !PREVIEW && e.nmAfx && e.nmAfx.length) e.nmAfxK = e.nmAfx.slice(); } catch(err){}   // Achievements (Know Your Fears, Double Dread): Affixe zum Todeszeitpunkt merken
     if(e && !e.dead && PREVIEW && nmOn()){                                                                 // Kartenvorschau (geklonter Zustand): Undying ueberlebt, Volatile trifft die Helden
       if(e.nmAfx && e.nmAfx.includes('undying') && !e.boss && !(e.nmSt && e.nmSt.undyingUsed)){ e.nmSt = e.nmSt || {}; e.nmSt.undyingUsed = 1; e.hp = nmPct(e.maxHp, e.nmV.undying); e.block = 0; return; }

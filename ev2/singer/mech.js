@@ -78,7 +78,6 @@ function sgGiveChangeCard(h){                                            // jede
 }
 function sgHealOut(h, t, n, multi){                                      // Melody-Heilung (Lament +2 Einzelziel / +1 pro Ziel bei mehreren, Favourite verdoppelt; Sustain)
   if(!t || t.dead || n <= 0) return 0;
-  n += (multi ? 1 : 2) * sgMelLv(h, 'lament');
   const miss = t.maxHp - t.hp, over = Math.max(0, n - miss);
   const got = m2Heal(h, t, n);
   if(over > 0 && h.status.sgSustain){ const b = Math.min(over, bcpm(h, 'sgSustain', h.status.sgSustain)); if(b > 0) gainBlock(t, b, true); }
@@ -314,7 +313,7 @@ krTurnStart = function(h){
 const _sgStats = stats;
 stats = function(c){
   const s = _sgStats(c), d = CARDS[c.key];
-  if(c.sgZero && c.sgZero === (S.round || 0)) s.cost = 0;
+  if(c.sgZero && c.sgZero === S.fight + ':' + S.round) s.cost = 0;
   if(c.sgTax && !c.tmp) s.cost += c.sgTax;
   if(d && d.char === 'singer' && d.spec === 'melody' && !c.tmp && inCombat()){ const h = heroOfCard(c); if(h) sgMelCostAdj(h, d, s); }
   if(c.sgFreeEnc) s.cost = 0;
@@ -334,7 +333,6 @@ krPre = function(h, c, s, d, target, recipient){
   if(!sgOn(h) && !(s.ax && (s.ax.sgCheerAny || s.ax.sgGiftHype))) return K;
   K.sgSnap = h.spec === 'dissrapper' && d.type !== 'buff' ? sgSnap() : null;
   K.sgTarget = target; K.sgOpt = S.playOpt; K.sgT2 = S.sgT2 ? (S.enemies.find(e => e.id === S.sgT2) || S.heroes[S.sgT2] || null) : null;
-  if(h.spec === 'melody' && sgMelLv(h, 'drive') && s.buff){ s.buff = {...s.buff, n:s.buff.n + sgMelLv(h, 'drive')}; }
   if(h.spec === 'popidol' && s.ax && s.ax.sgEarworm && d.dmg){ const id = c.sgOrig || c.id; const n = (sgS(h).ear[id] || 0); s.dmg += n * s.ax.sgEarworm; }
   if(h.spec === 'popidol' && s.ax && s.ax.sgLaser && s.dmg){ s.hits = Math.max(1, Math.floor(sgS(h).cheer / 5)); }
   if(s.ax && s.ax.sgCrit3 && s.dmg) K.sgCrit3 = true;
@@ -401,12 +399,12 @@ krPost = async function(h, c, s, d, K){
   if(x.sgCleanseSelf) sgCleanse(h, 1);
   if(x.sgMelCleanse && sgMelLv(h, 'melancholy')) sgCleanse(rec, sgMelLv(h, 'melancholy'));
   if(x.sgWeakAll){ alive().forEach(e => applyStatus(e, 'weak', x.sgWeakAll)); sgFx(() => alive().forEach(e => sgSoundWaveFx(h, e, '#a08ac8'))); }
-  if(x.sgPower) applyStatus(rec, 'power', x.sgPower + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0));
+  if(x.sgPower) applyStatus(rec, 'power', x.sgPower);
   if(x.sgPowerOther){ const r2 = rec !== h ? rec : (living().filter(u => u !== h).sort((a, b) => b.hp - a.hp)[0] || h); applyStatus(r2, 'power', x.sgPowerOther); }
   if(x.sgPowerAll) living().forEach(u => applyStatus(u, 'power', x.sgPowerAll));
-  if(x.sgMightAll) living().forEach(u => applyStatus(u, 'might', x.sgMightAll + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0)));
+  if(x.sgMightAll) living().forEach(u => applyStatus(u, 'might', x.sgMightAll));
   if(x.sgMarkAll) alive().forEach(e => applyStatus(e, 'mark', x.sgMarkAll));
-  if(x.sgDrawNext) applyStatus(rec, 'sgDrawNext', x.sgDrawNext + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0));
+  if(x.sgDrawNext) applyStatus(rec, 'sgDrawNext', x.sgDrawNext);
   if(x.sgFirstDraw && !(h.sgCardsTurn > 0)) drawCards(h, 1);
   if(x.sgStun && eT){ mindStunEnemy(eT); sgFx(() => sgStunFx(h, eT)); }
   if(x.sgVuln && eT){ applyStatus(eT, 'vulnerable', x.sgVuln); if(x.sgMelWeak && sgMelLv(h, 'melancholy')) applyStatus(eT, 'weak', sgMelLv(h, 'melancholy')); sgFx(() => sgSoundWaveFx(h, eT, '#ff7a3a')); }
@@ -420,7 +418,7 @@ krPost = async function(h, c, s, d, K){
   if(x.sgRising && rec){ h.sgRising = rec.id; if(!PREVIEW) living().forEach(updateUnit); }
   if(x.sgDrawSelf) drawCards(h, x.sgDrawSelf);
   if(x.sgEnergy && rec && rec.spec !== 'melody'){ rec.energy = Math.min(MAX_SAVED_ENERGY, rec.energy + x.sgEnergy); sgFloat(rec, `+${x.sgEnergy} Energy`, 'blk'); }
-  if(x.sgCresc && rec) applyStatus(rec, 'power', Math.min(x.sgCresc, (h.sgCardsTurn || 0)) + (h.spec === 'melody' ? sgMelLv(h, 'drive') : 0));
+  if(x.sgCresc && rec) applyStatus(rec, 'power', Math.min(x.sgCresc, (h.sgCardsTurn || 0)));
   if(x.sgRequiem){ S.sgRequiem = {round:S.round, n:x.sgRequiem}; if(!PREVIEW) living().forEach(updateUnit); }
   if(x.sgRefrain){ const L = (h.sgPlayedTurn || []).filter(p => p.c !== c && CARDS[p.c.key].type !== 'buff' && h.discard.includes(p.c)); const p = L[L.length - 1];
     if(p){ h.discard = h.discard.filter(y => y !== p.c); h.hand.push(p.c); if(!x.sgRefrainFree) p.c.sgTax = (p.c.sgTax || 0) + 1; sgFloat(h, `${CARDS[p.c.key].name} returns`, 'status-f'); } }
@@ -475,7 +473,7 @@ krPost = async function(h, c, s, d, K){
     if(x.sgSRO){ const n = alive().filter(e => e.intent && e.intent.dmg > 0).length; if(n) sgIdolCheer(h, n); }
     if(x.sgMeet){ if(sgS(h).cheer >= 5){ sgIdolCheer(h, -5); living().forEach(u => m2Heal(h, u, x.sgMeet)); sgFx(() => sgCrowdFx(h)); } }
     if(x.sgGrand && eT){ const g = sgS(h), n = g.cheer; g.cheer = 0; if(!PREVIEW) updateUnit(h); sgSnd('sgfinale'); sgFx(() => sgFinaleFx(h, eT)); await sleep(PREVIEW ? 0 : 420); if(n) sgStrike(h, eT, n * x.sgGrand, {buffs:true}); else sgFloat(h, 'No Cheer', 'status-f'); }
-    if(x.sgEncAll){ const L = h.discard.filter(y => { const sy = stats(y); return sy.ax && sy.ax.sgEncore; }); h.discard = h.discard.filter(y => !L.includes(y)); L.forEach(y => { y.sgZero = S.round; h.hand.push(y); }); if(L.length) sgFloat(h, `${L.length} Encore card${L.length > 1 ? 's' : ''} return`, 'status-f'); }
+    if(x.sgEncAll){ const L = h.discard.filter(y => { const sy = stats(y); return sy.ax && sy.ax.sgEncore; }); h.discard = h.discard.filter(y => !L.includes(y)); L.forEach(y => { y.sgZero = S.fight + ':' + S.round; h.hand.push(y); }); if(L.length) sgFloat(h, `${L.length} Encore card${L.length > 1 ? 's' : ''} return`, 'status-f'); }
     if(x.sgBlind){ S.sgBlind = {round:S.round, n:x.sgBlind}; if(!PREVIEW) living().forEach(updateUnit); sgFx(() => alive().forEach(e => sgSoundWaveFx(h, e, '#ffffff'))); }
     if(x.sgOMT) K.sgOMT = true;
     if(s.ax && s.ax.sgEarworm){ const id = c.sgOrig || c.id; sgS(h).ear[id] = (sgS(h).ear[id] || 0) + 1; }

@@ -55,7 +55,8 @@ function sgMelFire(h, m){                                               // Wirku
   try {
     if(m === 'melancholy') for(const u of living()){
       let got = 0;
-      for(let k = 0; k < n; k++){ const L = HERO_DEBUFF_KEYS.filter(q => (u.status[q] || 0) > 0); if(!L.length) break;
+      const nx = n + (typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0);   // Talent SCR: 2 statt 1
+      for(let k = 0; k < nx; k++){ const L = HERO_DEBUFF_KEYS.filter(q => (u.status[q] || 0) > 0); if(!L.length) break;
         const key = L[Math.floor(rng() * L.length)]; u.status[key]--; if(!u.status[key]) delete u.status[key]; got++; }
       if(got){ sgFx(() => sgMelPulse(h, 'melancholy', u)); if(!PREVIEW) updateUnit(u); }
     }

@@ -168,7 +168,7 @@ function sfGiftTip(el){
 const sfuGiftSig = (R) => R && R.gifts ? Object.keys(R.gifts).sort().map(k => k + ':' + R.gifts[k].join('-')).join(',') : '';
 
 /* ---------- 3. Zielvorschau (Ziehen oder Auswaehlen einer Prepare-Karte) ---------- */
-let SF_AIM = null, saTok = 0, SA_RES = null, SA_FOCUS = null, SA_CARD = null, SA_TICK = null;
+let SF_AIM = null, saTok = 0, SA_RES = null, SA_FOCUS = null, SA_HOV = null, SA_CARD = null, SA_TICK = null;
 const saSleep = ms => new Promise(r => setTimeout(r, ms));
 function saIsPrep(c){
   try { const d = CARDS[c.key]; if(!d) return false; const s = stats(c);
@@ -245,9 +245,9 @@ function sfvTags(g){ const c = g.c, t = [];
 function sfvParts(g){ const d = CARDS[g.c.key] || {}; let art = '', desc = '', cost = '';
   try { const mc = makeCard(g.c), a = mc.querySelector('.cart-base svg'), ds = mc.querySelector('.cdesc'), co = mc.querySelector('.cost'); if(a) art = a.outerHTML; if(ds) desc = ds.innerHTML; if(co) cost = co.textContent.trim(); } catch(e){}
   return {d, art, desc, cost, name:(d.name || g.c.key) + (g.c.upgraded ? '+' : '')}; }
-function sfvChip(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvchip t-' + (P.d.type || 'skill'), tg = sfvTags(g);
+function sfvChip(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvchip t-' + (P.d.type || 'skill'); const tg = sfvTags(g);
   el.innerHTML = `<span class="ga">${P.art}</span><span class="gt">${P.name}${tg ? `<small>${tg}</small>` : ''}</span>`; return el; }
-function sfvTile(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvtile t-' + (P.d.type || 'skill'), tg = sfvTags(g);
+function sfvTile(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvtile t-' + (P.d.type || 'skill'); const tg = sfvTags(g);
   el.innerHTML = `<span class="ga">${P.art}${P.cost !== '' ? `<i>${P.cost}</i>` : ''}</span><span class="gb"><span class="gn">${P.name}${tg ? `<small>${tg}</small>` : ''}</span><div class="gd">${P.desc}</div></span>`; return el; }
 /* oberste Kante aller HUD-Teile eines Helden (Statusreihen, Leisten, Marken, Fähnchen), ohne Sprite und Name */
 function sfvTop(u){ let t = 1e9; u.el.querySelectorAll('*').forEach(x => { if(x.closest('.sprite') || x.closest('.uname')) return; const r = x.getBoundingClientRect(); if(r.width > 1 && r.height > 1 && r.top < t) t = r.top; }); return t; }

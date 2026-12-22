@@ -157,7 +157,7 @@ const mrAllSame = L => L.length > 1 && L.every(x => x === L[0]);
     const hold = ts.map(e => [e, e.intent]); ts.forEach(e => { const L = mrTgList(e, e.intent); e.intent = {...e.intent, hits:mrAllSame(L) ? L.length : 1}; });
     try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); } }; }
 /* Curtain Call: Schlaege der Strings-Helden als rohe Treffer in der Helden-Schadensvorschau (Hook incExtraHits in c30.py) */
-const mrCcVal = (e, s, k) => { let v = sc(e, 6, true) * k; if(s.status.weak) v = Math.max(1, Math.round(v * WEAK_MULT)); return v; };
+const mrCcVal = (e, s, k) => { let v = sc(e, hardOn() ? 8 : 6, true) * k; if(s.status.weak) v = Math.max(1, Math.round(v * WEAK_MULT)); return v; };
 const mrCcHits = e => { const out = [];
   for(const [a, b] of (e.intent.cc || [])){ const s = S.heroes[a], t = S.heroes[b]; if(!s || !t || s.dead || t.dead || !(s.status.strings > 0)) continue; out.push([t, mrCcVal(e, s, s.status.strings)]); }
   return out; };

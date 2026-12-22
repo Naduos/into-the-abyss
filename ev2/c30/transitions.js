@@ -14,8 +14,8 @@
 */
 (function(){
 const ST = window.ST_TRANS = {active:null};
-const K = () => { try { return Math.max(.6, Math.min(1, 1 / ((window.OPT && OPT.speed) || 1))); } catch(e){ return 1; } };
-const off = () => { try { return (typeof gxOff === 'function' && gxOff()) || (window.OPT && OPT.noFx); } catch(e){ return false; } };
+const K = () => { try { return Math.max(.6, Math.min(1, 1 / (OPT.speed || 1))); } catch(e){ return 1; } };
+const off = () => { try { return (typeof gxOff === 'function' && gxOff()) || OPT.noFx; } catch(e){ return false; } };
 // Stufen: [ab ms, Deckkraft, halten ms, auf ms]
 const PRESET = {room:[170, .92, 30, 230], menu:[150, .85, 0, 200], big:[220, 1, 70, 260]};
 const presetOf = k => (k === 'boss' || k === 'biome') ? PRESET.big : k === 'menu' ? PRESET.menu : PRESET.room;

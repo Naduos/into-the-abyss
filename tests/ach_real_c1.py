@@ -80,7 +80,7 @@ J['sp_elemental_1'] = (['mage'], ['elemental'], """
   const kk = el => Object.keys(CARDS).filter(x => CARDS[x].spec === 'elemental' && CARDS[x].el === el && CARDS[x].type === 'attack' && CARDS[x].cost <= 1)[0];
   const ks = [kk('fire'), kk('ice'), kk('light')]; const got = []; const dbl = [];
   for(let r = 0; r < 4; r++){ R.fullhp(); await R.turn(h, ks.concat([kk('fire')]), e, {each: async () => { await sleep(30); }}); dbl.push(!!(h.m2 && h.m2.dblUsed)); got.push(achGot('sp_elemental_1')); await sleep(450); if(r < 3){ await R.endTurn(); R.big(); } }
-  return {ks, dbl, got, want:true, gotF:achGot('sp_elemental_1')};""")
+  return {ks, dbl, seq:got, want:true, got:!got[1] && got[2] && achGot("sp_elemental_1")};""")
 async def main():
     only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
     p, b, pg, errs = await rlaunch(); await pg.evaluate(OV); await pg.evaluate(CJ); res = {}

@@ -117,7 +117,7 @@ DBF_FX.bwSilenced = (u, c, d) => {
 if(DBF_FX.paralyze && !DBF_FX.corruptedMind) DBF_FX.corruptedMind = DBF_FX.paralyze;
 
 /* ---------- Klaenge: kurz, tief bis mittel, leise (Pegel wie dbf in SFX_DB_K) ---------- */
-const daAud = () => { try { const A = AUDIO.state; return A && A.ctx && A.g && A.g.sfx ? A : null; } catch(e){ return null; } };
+var daAud = () => { try { const A = AUDIO.state; return A && A.ctx && A.g && A.g.sfx ? A : null; } catch(e){ return null; } };
 function daSfx(k){
   const A = daAud(); if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
   const env = (t0, a, pk, dec) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(pk, t0 + a); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + dec); return g; };
@@ -150,7 +150,7 @@ const DA_SND = new Set(['shaken', 'fear', 'taunted', 'sgShut', 'c3sigil', 'c3sea
 
 /* ---------- 3) Debuffs auf Helden (von Gegnern, Fallen, Events): DBF_FX + Klang am Helden ---------- */
 const DA_SKIP = new Set(['bleed']);   // eigene Huelle (hardart.js)
-const daLast = new WeakMap(), daSndT = {};
+const daLast = new WeakMap(); var daSndT = {};   // var: auch im Taunted-Waechter unten (ausserhalb dieses Blocks) sichtbar
 { const _as = applyStatus; applyStatus = function(u, key, n){
     const before = u && u.status ? (u.status[key] || 0) : 0;
     const r = _as.apply(this, arguments);

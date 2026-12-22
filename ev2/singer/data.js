@@ -112,7 +112,7 @@ sgAdd({
   sgriot:       {name:'Riot Starter', rarity:'epic', cost:3, type:'buff', buff:{key:'sgRiot', n:2}, buffText:'Tumult hits deal +2 damage, and Tumult only uses up half of your stacks.', up:{buffN:1}, upText:'+3 damage'},
   sgfeature:    {name:'Feature', rarity:'epic', cost:2, type:'skill', allyTarget:true, exhaust:true, ax:{sgFeature:1}, up:{exhaust:false}, upText:'No Vanish', txt:() => ["Double the hero's Might and Power."]},
   sgcareerender:{name:'Career Ender', rarity:'epic', cost:3, type:'attack', dmg:14, ax:{sgCrit3:1, sgKillCheer:5}, up:{dmg:4}, upText:'18 damage',
-    txt:() => [SGC(false, 'Crit if the target has 3 or more different debuffs.'), SGC(false, 'On kill: gain 5 Cheer.')]},
+    txt:() => [SGC(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => sgEnemyDebuffKeys(e).length >= 3)), 'Crit if the target has 3 or more different debuffs.'), SGC(false, 'On kill: gain 5 Cheer.')]},
   sgcancel:     {name:'Cancel Culture', rarity:'epic', cost:3, type:'skill', ax:{needT:1, sgCancel:1}, up:{cost:-1}, upText:'Costs 2', txt:() => ['Copy all debuffs of the enemy to ALL other enemies.']},
   sgdencore:    {name:'Encore!', rarity:'legendary', basic:true, token:true, noPool:true, cost:2, type:'skill', ax:{sgEncoreLast:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Trigger the last Ovation, Shutdown or Tumult of this fight again.']},
   sgcurtain:    {name:'Curtain Call', rarity:'legendary', cost:2, type:'buff', buff:{key:'sgCurtain', n:1}, buffText:'After each Ovation, Shutdown or Tumult, add an Encore! with Vanish to your hand next turn.', up:{}, upText:'The Encore is upgraded and has no Vanish'},

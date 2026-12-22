@@ -82,7 +82,6 @@ const RUNE_FX = {
       const hero = D.block || D.heal || D.portal;
       if(!D.singleEnemy && !hero) return D.s.pull || D.mode === 'pierce' || D.mode === 'front' || D.mode === 'back' ? 'Positional attack' : D.blockAll || D.healAll ? 'Already hits ALL' : 'No single target';
       if(D.relay && (D.block || D.heal)) return 'Relay would be useless';
-      if(D.selfGem === false && false) return '';
       return '';
     },
     apply(s, c, D){
@@ -103,7 +102,7 @@ const RUNE_FX = {
     fits(D){
       if(D.power) return 'Not on Power cards';
       const all = D.blockAll || D.healAll || D.portalAll;
-      if(D.mode === 'aoe' || D.mode === 'random') return D.selfGem && false ? '' : '';
+      if(D.mode === 'aoe' || D.mode === 'random') return '';
       if(D.mode === 'single' || D.mode === 'pierce' || D.mode === 'front' || D.mode === 'back' || D.mode === 'splash') { if(!all && !(D.s.weakAll || D.s.vulnAll || D.s.markAll)) return 'Already single target'; }
       if(all) return '';
       if(D.s.weakAll || D.s.vulnAll || D.s.poisonAll || D.s.burnAll || D.s.iceAll || D.s.markAll) return '';
@@ -245,7 +244,6 @@ function rfSame(a, b){ if(RF_CMP.some(k => a[k] !== b[k])) return false; const x
 function rfApplyRune(s, c){
   const k = rfRuneKey(c.rune); if(!k) return;
   const D = rfDesc(c);
-  if(RUNE_FX[k].fits(D) && !c.rune.temp && !c.wormFrom && false) return;
   RUNE_FX[k].apply(s, c, D); s.rfRune = k;
 }
 { const _st = stats; stats = function(c){

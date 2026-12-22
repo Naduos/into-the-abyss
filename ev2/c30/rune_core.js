@@ -216,7 +216,7 @@ function rbAutoCards(t, by, o){
     let prog = true;
     while(out.length < (o.n || 1) && prog && guard++ < 200){ prog = false;
       for(const g of cand){ if(out.length >= (o.n || 1)) break; if((taken[g.u.id] || 0) >= per) continue;
-        const L = g[phase].filter(c => !out.includes(c) && !(o.pasSkip && c.rbPasR === S.round)); if(!L.length) continue;
+        const L = g[phase].filter(c => !out.includes(c) && !(o.pasSkip && c.rbPasR === S.fight + ':' + S.round)); if(!L.length) continue;
         out.push(L[0]); taken[g.u.id] = (taken[g.u.id] || 0) + 1; prog = true; } }
   }
   return out;
@@ -228,7 +228,7 @@ function rbPassive(){
   for(const h of heroList()){ if(h.spec !== 'runebinder' || h.dead) continue;
     const n = 2 + (h.status.rbMaster || 0), v = rbPassiveV(h);
     const L = rbAutoCards('edge', h, {n, v, pasSkip:true});
-    for(const c of L){ const m = rbGive(c, 'edge', {v, ch:2, by:h.id, auto:true, pas:S.round}); if(m) c.rbPasR = S.round; }
+    for(const c of L){ const m = rbGive(c, 'edge', {v, ch:2, by:h.id, auto:true, pas:S.round}); if(m) c.rbPasR = S.fight + ':' + S.round; }
     if(L.length && !PREVIEW) { try { rbPassiveFx(h, L); } catch(e){} } }
 }
 { const _a = m2AfterDraw; m2AfterDraw = function(){ const r = _a.apply(this, arguments); try { rbPassive(); } catch(e){ console.error('rbpassive', e); } return r; }; }

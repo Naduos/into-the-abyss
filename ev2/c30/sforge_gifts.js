@@ -227,7 +227,7 @@ GF('sf_gift_mel_off', 'Rousing Verse', 'melody', 'off', {type:'skill', tgt:'ally
   txt:(s, x, b) => [`The hero gains ${V(x, b, 'sgPower')} ${MT}.`, `Gain ${V(x, b, 'sgCheer')} Cheer.`]});
 GF('sf_gift_mel_def', 'Soothing Coda', 'melody', 'def', {type:'block', tgt:'ally', f:{block:[5, 7, 8, 11, 8], heal:[3, 3, 3, 3, 5]}, ax:{sgMelCleanse:[1, 1, 1, 1, 2]}, kw:['Melancholy'],
   fix:(s, x, L) => { const i = L.findIndex(t => /Block/.test(t)), j = L.findIndex(t => /Heal/.test(t)); if(i < 0 || j < 0) return; const d = CARDS['sf_gift_mel_def'], u = (a, k) => `<b${a > d[k] ? ' class="up"' : ''}>${a}</b>`; L[i] = `The hero gains ${u(s.block, 'block')} Block and heals ${u(s.heal, 'heal')} HP.`; L.splice(j, 1); },
-  txt:(s, x, b) => [cnd(!!(live() && live().status.sgMelancholy), `In Melancholy: also remove ${V(x, b, 'sgMelCleanse')} debuff${x.sgMelCleanse > 1 ? 's' : ''} from the hero.`)]});
+  txt:(s, x, b) => [cnd(!!(live() && sgMelLv(live(), 'melancholy') > 0), `In Melancholy: also remove ${V(x, b, 'sgMelCleanse')} debuff${x.sgMelCleanse > 1 ? 's' : ''} from the hero.`)]});
 
 /* ---------- Singer: Diss Rapper ---------- */
 GF('sf_gift_dr_off', 'Sixteen Bars', 'dissrapper', 'off', {type:'skill', tgt:'choose', ax:{sgChoose:1, sgHPower:[2, 3, 3, 5, 3], sgDVuln:[2, 3, 3, 5, 3], sgGiftHype:[1, 1, 1, 1, 2]}, kw:['Cheer', 'Boo'],

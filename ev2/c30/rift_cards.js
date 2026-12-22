@@ -124,7 +124,7 @@ const D = {
 /* Kartenzeilen Prism Citadel: stock-Zeile "ALL heroes gain X Block." um Portal ergaenzen */
 D.ra_prismcitadel.c3fix = (s, x, L) => { const i = L.findIndex(l => /^ALL heroes gain <b[^>]*>\d+<\/b> Portal/.test(l)); const j = L.findIndex(l => /Block\.?$/.test(l) && /^ALL heroes/.test(l)); if(i >= 0 && j >= 0){ L[j] = L[j].replace(/\.$/, '') + ' and ' + L[i].replace(/^ALL heroes gain /, '').replace(/\.$/, '') + '.'; L.splice(i, 1); } };
 D.ra_openportal.c3fix = (s, x, L) => { const i = L.findIndex(l => /Portal\.$/.test(l)); if(i > 0) L.unshift(L.splice(i, 1)[0]); };
-D.ra_wormhole.c3fix = D.ra_openportal.c3fix = D.ra_openportal.c3fix;
+D.ra_wormhole.c3fix = D.ra_openportal.c3fix;
 Object.assign(C3_FOILCOST, {});
 try { C3_FOILCOST.add('raLiving'); } catch(e){}
 c3Add(D, 'ranger', 'rift');

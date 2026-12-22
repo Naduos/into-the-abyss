@@ -32,7 +32,7 @@ const nmTaunted = e => { try { return !!(dmTauntedBy(e) || tauntHero() || (e.c3d
 { const _am = c3AtkMod; c3AtkMod = function(e, v){
     v = _am.apply(this, arguments);
     try {
-      if(e && !e.hero && e.nmAfx && v > 0){
+      if(e && !e.hero && e.nmAfx && !e.nmSham && v > 0){
         let m = 1;
         if(has(e, 'frenzied') && e.hp > 0 && e.hp < e.maxHp / 2) m *= 1 + (e.nmV.frenzied || 0) / 100;
         if(has(e, 'hunting') && e.intent && SINGLE.has(typeOf(e.intent)) && nmHunted(e) && !nmTaunted(e)) m *= 1 + (e.nmV.hunting || 0) / 100;
@@ -195,7 +195,7 @@ window.nmSxTips = nmSxTips;
    20.12.: nicht bei Ommathra-Echos (t.echo) - deren gespiegelte Thorns wirken schon ueber passive.thorns (sonst doppelter Rueckschlag) */
 { const _dd = dealDamage; dealDamage = function(t, amount){
     const r = _dd.apply(this, arguments);
-    try { if(t && !t.hero && !t.echo && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !NMX.mute && amount > 0){
+    try { if(t && !t.hero && !t.echo && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){
       const th = sxSum(t, 'thorn');
       if(th > 0){ const h = S.actor; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorns!', 'status-f'); dealDamage(h, th); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){} } } } catch(x){ console.error('nm sx thorns', x); }
     return r; }; }
