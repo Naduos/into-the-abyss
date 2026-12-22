@@ -107,21 +107,21 @@ const CAMP_FIRE_CITADEL = () => {
 const CFM_O = '#120d14';
 const cfmP = (d, f, sw = 1.4, x = '') => `<path d="${d}" fill="${f}" stroke="${CFM_O}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
 const cfmC = (cx, cy, r, f, sw = 1.3, x = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${CFM_O}" stroke-width="${sw}" ${x}/>`;
-const cfmHl = d => `<path class="cfa-hl" d="${d}" fill="none" stroke="#fff3dc" stroke-opacity=".28" stroke-width="1" stroke-linecap="round"/>`;
 const cfmRiv = (pts, r = .9) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe08a" stroke="${CFM_O}" stroke-width=".5"/>`).join('');
 const cfmG = k => `url(#cfmG-${k})`;
 const cfmGearD = (r, n, th) => { let d = ''; for(let i = 0; i < n; i++){ const a = i / n * Math.PI * 2, w = Math.PI / n, p = (rr, aa) => `${(Math.cos(aa) * rr).toFixed(2)} ${(Math.sin(aa) * rr).toFixed(2)}`;
   d += `${i ? 'L' : 'M'}${p(r, a - w * .55)}L${p(r + th, a - w * .38)}L${p(r + th, a + w * .38)}L${p(r, a + w * .55)}`; } return d + 'Z'; };
 const cfmGear = (x, y, r, n, f, attr = '') => `<g transform="translate(${x} ${y})"><g ${attr}>${cfmP(cfmGearD(r, n, Math.max(1.2, r * .32)), f, 1)}<circle r="${(r * .35).toFixed(2)}" fill="${CFM_O}"/></g></g>`;
 /* Aufziehschlüssel (Seitenansicht), dreht sich um die senkrechte Achse bei x */
-const cfmKey = (x, y, s = 1) => `<g data-key><path d="M${x - .7 * s} ${y}V${y - 6 * s}H${x + .7 * s}V${y}Z" fill="#a8702c" stroke="${CFM_O}" stroke-width=".9"/>`
+const cfmKey = (x, y, s = 1) => `<path d="M${x - .7 * s} ${y}V${y - 6 * s}H${x + .7 * s}V${y}Z" fill="#a8702c" stroke="${CFM_O}" stroke-width=".9"/><g data-key>`
   + cfmP(`M${x} ${y - 5 * s}C${x - 6 * s} ${y - 8 * s} ${x - 7 * s} ${y - 13 * s} ${x - 1.5 * s} ${y - 10.5 * s}L${x} ${y - 9 * s}L${x + 1.5 * s} ${y - 10.5 * s}C${x + 7 * s} ${y - 13 * s} ${x + 6 * s} ${y - 8 * s} ${x} ${y - 5 * s}Z`, cfmG('br'), 1.1) + '</g>';
 const CFM_PAL = {br:['#ffd878', '#a8702c'], cu:['#f4a070', '#8a4224'], st:['#b8c0cc', '#525a6a'], dk:['#5e5058', '#22181e'], gl:['#fff0a0', '#ffb030']};
 function cfmDefs(){
   return `<defs class="cfm-defs">${Object.entries(CFM_PAL).map(([k, [a, b]]) => `<linearGradient id="cfmG-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}</defs>`;
 }
 const cfmSm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
-const cfmT = (el, v) => el && el.setAttribute('transform', v);
+const cfmT = (el, v) => el && el.setAttribute('transform', v), cfmA = (a, q, v) => a.qa(q).forEach(e => e.setAttribute('transform', v));   // Teile gibt es doppelt: Kontur und Flaeche (FAUNA.join)
+const cfmW = q => FAUNA.attr(q), cfmJ = L => FAUNA.join(L, CFM_O, 1.4);
 /* Zeitplan: Abschnitte {k, d, dx}; liefert aktuellen Abschnitt, Anteil u, Sekunden s, x-Start */
 function cfmPlan(a, segs){ let t = 0, x = a.x; for(const s of segs){ s.t0 = t; s.x0 = x; t += s.d; x += a.dir * (s.dx || 0); } a.segs = segs; a.T = t; }
 function cfmSeg(a){ for(const s of a.segs) if(a.t < s.t0 + s.d) return {s, u:(a.t - s.t0) / s.d, sec:a.t - s.t0}; const s = a.segs[a.segs.length - 1]; return {s, u:1, sec:s.d}; }
@@ -130,13 +130,10 @@ const cfmKeySpin = (a, speed) => { a.kp = (a.kp || 0) + a.dt * speed; a.q('[data
 const CFM = {
   /* 1) Aufzieh-Vogel: hüpft in kleinen Serien, pickt, Schlüssel am Rücken dreht sich (langsamer, wenn er steht) */
   windbird: {name:'Wind-up Bird', sc:1.25, shw:11,
-    svg:() => `<g data-bd>`
-      + cfmP('M-8 -15L-19 -22L-18.5 -12Z', cfmG('cu')) + `<path d="M-2 -7L-3 0M2 -7L3 0M-6 0h5M0 0h6" stroke="${CFM_O}" stroke-width="1.5" stroke-linecap="round"/>`
-      + cfmKey(-3, -20.5, 1)
-      + `<ellipse cx="0" cy="-14" rx="11" ry="8" fill="${cfmG('br')}" stroke="${CFM_O}" stroke-width="1.4"/>`
-      + cfmP('M-7 -16Q1 -21 6 -14Q0 -9 -7 -12Z', cfmG('cu'), 1.1) + cfmRiv([[-4, -9], [0, -8], [4, -9]], .8) + cfmHl('M-6 -19Q-2 -21.5 3 -21')
-      + `<g data-hd>` + cfmC(9, -23, 6.2, cfmG('br')) + cfmP('M14.5 -25L21 -22.5L14.5 -20.5Z', '#e0703a', 1.1)
-      + `<circle cx="10.6" cy="-24.6" r="1.6" fill="#1a0e08"/><circle class="cfa-hl" cx="11.1" cy="-25.1" r=".55" fill="#fff"/><path d="M5 -27.5L7 -29" stroke="${CFM_O}" stroke-width="1"/></g></g>`,
+    svg:() => { const leg = (x, c) => `<path d="M${x} -8L${x - .6} -1M${x - 3.4} -.4H${x + 3.6}" fill="none" stroke="${CFM_O}" stroke-width="3.6" stroke-linecap="round"/><path d="M${x} -8L${x - .6} -1M${x - 3.4} -.4H${x + 3.6}" fill="none" stroke="${c}" stroke-width="1.300" stroke-linecap="round"/>`, hd = cfmW('data-hd');
+      return `<g data-bd>${leg(3.4, '#a8702c')}${leg(-1.6, '#e0a845')}${cfmKey(-4, -20.500, 1)}` + cfmJ([{d:'M-7 -18L-20 -25Q-22 -23 -21 -20.500Q-23 -19 -22 -16.500Q-23 -14 -20.500 -12.500L-7 -10Z', c:cfmG('cu'), in:FAUNA.L('M-21 -20.500L-9 -16M-22 -16L-9 -13.500', CFM_O, .9, .6)}, {w:hd, d:'M15 -26Q20 -26 24 -22.500Q20 -20.500 15 -20Z', c:'#e0703a', in:FAUNA.L('M14 -23L24 -22.500', CFM_O, .9)},
+        {d:'M-12.500 -15Q-11 -22.500 0 -22.500Q11 -22.500 12 -14Q11.500 -5.500 0 -5.500Q-10.500 -6 -12.500 -15Z', c:cfmG('br'), in:FAUNA.F('M-14 -11Q0 -6 13 -12V-3H-14Z', '#7a4a1c', .4)}, {w:hd, d:'M2 -20Q1.500 -31 9.500 -31Q17 -30.500 17 -23Q16 -16 10.500 -11Q2 -12 2 -20Z', c:cfmG('br'), in:FAUNA.F('M8 -12Q15 -16 17 -23L18 -12Z', '#7a4a1c', .3), top:FAUNA.L('M7.500 -31.500Q5 -36 1.500 -35.500M9 -31.500Q8 -36.500 5.500 -38', CFM_O, 1.300) + FAUNA.C(11.4, -25, 2.600, '#7a4a1c') + FAUNA.eye(11.6, -25, 1.900, '#1a0e08')}])
+        + cfmJ([{d:'M-10 -13Q-7 -19 0 -19Q6 -18 5 -13.500Q0 -8.500 -6 -9.500L-13 -9Z', c:cfmG('cu'), in:FAUNA.L('M-11 -10.500Q-4 -11 2 -14.500M-6 -16Q-2 -16.500 1 -16', CFM_O, .9, .6)}]) + cfmRiv([[-4, -7.400], [0, -7], [4, -7.600]], .7) + '</g>'; },
     plan(a){ const H = (n) => ({k:'hop', d:n * .46, dx:n * 20, n}), P = d => ({k:'peck', d});
       cfmPlan(a, [H(3), P(1.1), H(2), {k:'look', d:.8}, P(1), H(2)]); },
     tick(a){ const {s, u, sec} = cfmSeg(a); let yo = 0, rot = 0, hd = 0, x = s.x0;
@@ -144,47 +141,46 @@ const CFM = {
         x = s.x0 + a.dir * 20 * (i + cfmSm(f)); yo = -Math.sin(Math.PI * f) * 8; rot = -8 * Math.sin(2 * Math.PI * f); hd = -6 * Math.sin(Math.PI * f); }
       else if(s.k === 'peck'){ const p = Math.max(0, Math.sin(sec * 9)); hd = 12 + 20 * Math.pow(p, 3) * (sec < s.d - .2 ? 1 : 0); rot = 6 * cfmSm(sec / .2) * (1 - cfmSm((sec - s.d + .2) / .2)); }
       else { hd = -14 * Math.sin(sec * 3.5); }
-      a.x = x; a.yo = yo; cfmT(a.q('[data-bd]'), `rotate(${rot.toFixed(1)} ${s.k === 'peck' ? 3 : 0} 0)`);
-      cfmT(a.q('[data-hd]'), `rotate(${hd.toFixed(1)} 6 -19)`); cfmKeySpin(a, s.k === 'hop' ? 9 : 3); } },
+      a.x = x; a.yo = yo; cfmA(a, '[data-bd]', `rotate(${rot.toFixed(1)} ${s.k === 'peck' ? 3 : 0} 0)`);
+      cfmA(a, '[data-hd]', `rotate(${hd.toFixed(1)} 6 -19)`); cfmKeySpin(a, s.k === 'hop' ? 9 : 3); } },
 
   /* 2) Mechanische Katze: schleicht, setzt sich, Gliederschwanz schwingt, Augen glimmen, Kopf dreht zum Feuer */
   cat: {name:'Clockwork Cat', sc:1.15, shw:22,
-    svg(){ const leg = (i, hx, far) => `<g data-leg="${i}" data-hx="${hx}"><g transform="translate(${hx} -16)">${cfmP('M-2 0L-1.8 15.4Q.3 16.4 2.4 15.4L2 0Z', far ? '#3e4450' : cfmG('st'), 1.2)}<circle cy="6.5" r="1.4" fill="#e0a845" stroke="${CFM_O}" stroke-width=".6"/></g></g>`;
-      let tail = ''; for(let i = 5; i >= 0; i--) tail = `<g data-ts="${i}">${cfmP('M0 -1.8L-6.5 -1.4L-6.5 1.4L0 1.8Z', i % 2 ? cfmG('br') : cfmG('st'), 1)}<circle cx="-6.5" r="1" fill="#e0a845"/>${tail}</g>`;
-      return `<g data-bd>${leg(0, 12, 1)}${leg(1, -12, 1)}<g data-tail transform="translate(-20 -23)">${tail}</g>`
-        + cfmP('M-22 -26Q-22 -31 -14 -31H10Q18 -31 19 -25L18 -16Q16 -13 10 -13H-16Q-22 -13 -22 -19Z', cfmG('st'))
-        + `<path d="M-8 -31V-13M6 -31V-13" stroke="#3a4050" stroke-width="1"/>` + cfmRiv([[-19, -17], [-11, -15.5], [2, -15.5], [14, -17]], .8) + cfmHl('M-18 -29.5H8')
-        + cfmGear(-1, -22, 4.2, 8, cfmG('br'), 'data-g')
-        + `<g data-hd>` + cfmP('M16 -37L17.5 -45L22 -38.5Z', cfmG('br'), 1.1) + cfmP('M24 -39L28.5 -45L29.5 -36.5Z', cfmG('br'), 1.1)
-        + cfmP('M13 -31Q13 -40 22 -40Q31 -40 31 -31Q31 -24 22 -24Q14 -24 13 -31Z', cfmG('st'))
-        + `<circle data-eye cx="26" cy="-32.5" r="2" fill="#ffd24a" stroke="${CFM_O}" stroke-width=".7"/><path d="M25.2 -34V-31" stroke="${CFM_O}" stroke-width=".8"/>`
-        + `<path d="M30.5 -29.5L29 -28.5" stroke="${CFM_O}" stroke-width="1.2"/><path d="M28 -28.5L35 -29.5M28 -27.5L35 -26.5" stroke="#d8d0c0" stroke-width=".5" opacity=".7"/></g>`
-        + leg(2, 14, 0) + leg(3, -10, 0) + `</g>`; },
+    svg(){ const hd = cfmW('data-hd'), leg = (i, hx, far) => { const X = x => +(hx + x).toFixed(2), c = far ? '#3e4450' : cfmG('st');
+        return {w:cfmW(`data-leg="${i}" data-hx="${hx}"`), c, top:cfmC(X(hx < 0 ? -1.200 : 0), -8, 1.300, '#e0a845', .7) + (far ? '' : FAUNA.L(hx < 0 ? `M${X(-3)} -25Q${X(6.500)} -28 ${X(6.500)} -18` : `M${X(-3.400)} -20Q${X(0)} -26 ${X(3.400)} -20`, CFM_O, 1, .7)), d:hx < 0 ? `M${X(-6.200)} -18Q${X(-6)} -26 ${X(0)} -26Q${X(6.500)} -25.500 ${X(6.500)} -18Q${X(5.500)} -13 ${X(1.200)} -8L${X(1.600)} -3Q${X(4)} -2 ${X(3.400)} 0H${X(-1.200)}Q${X(-2.600)} 0 ${X(-2.200)} -3L${X(-3.200)} -8Q${X(-6)} -13 ${X(-6.200)} -18Z` : `M${X(-3.400)} -21Q${X(-2.800)} -10 ${X(-1.900)} -3Q${X(-2.200)} 0 ${X(-1)} 0H${X(3.600)}Q${X(4.200)} -2 ${X(1.800)} -3Q${X(2)} -12 ${X(3.400)} -21Q${X(0)} -26 ${X(-3.400)} -21Z`}; };
+      let tail = ''; for(let i = 5; i >= 0; i--){ const w = 2.300 - i * .17; tail = `<g data-ts="${i}">${cfmP(`M1 ${-w}L-6.500 ${-w + .2}Q-8 0 -6.500 ${w - .2}L1 ${w}Z`, i % 2 ? cfmG('br') : cfmG('st'), 1.200)}${tail}</g>`; }
+      return `<g data-bd><g data-tail transform="translate(-19 -25)">${tail}</g>` + cfmJ([leg(0, 15.500, 1), leg(1, -8, 1)]) + cfmJ([{w:hd, d:'M23 -40Q24 -47 28 -49.500Q30.500 -44 29 -38Z', c:'#8a5c24'},
+          {d:'M-21.500 -24Q-22 -32.500 -12 -32Q0 -30.500 9 -33Q19 -33 19.500 -24Q18 -14.500 10 -14Q0 -17 -10 -15.500Q-20 -15 -21.500 -24Z', c:cfmG('st'), in:FAUNA.F('M-24 -19Q0 -20 21 -21V-10H-24Z', '#3a4254', .55) + FAUNA.L('M-7.500 -34V-12M7 -34Q4.500 -24 7 -12', CFM_O, 1, .75)},
+          {w:hd, d:'M4 -30Q10 -37 15 -40L28 -30Q25 -21 17 -18Q8 -19 4 -30Z', c:cfmG('st'), in:FAUNA.L('M4 -30Q8 -19 17 -18M8 -34Q15 -29 19 -20M11.500 -37Q19 -32 23 -23', CFM_O, .9, .55)}, leg(2, 11, 0), leg(3, -13.500, 0),
+          {w:hd, d:'M13.500 -38Q12 -47 14.500 -51.500Q21 -48 23.500 -41Z', c:cfmG('br'), in:FAUNA.F('M15.500 -41Q14.500 -46 15.500 -48.500Q19.500 -46 21 -41.500Z', '#7a4a1c', .6)},
+          {w:hd, d:'M12.500 -34Q12.500 -43.500 21.500 -44Q28.500 -44 31 -38L34.500 -35.500Q36 -32.500 33.500 -31L28 -28.500Q22 -26.500 16.500 -28.500Q12.500 -30.500 12.500 -34Z', c:cfmG('st'), in:FAUNA.F('M24 -26Q28 -33 39 -33.500V-26H22Z', '#e8dcc0', .75) + FAUNA.L('M13 -34Q13 -30 17 -28.200Q22 -26.500 28 -28.500', CFM_O, 1.600, .7) + FAUNA.L('M19 -45Q17 -36 19 -27', CFM_O, .9, .5),
+            top:`<ellipse data-eye cx="27" cy="-37" rx="2.400" ry="2.300" fill="#ffd24a" stroke="${CFM_O}" stroke-width=".9"/><ellipse cx="27.400" cy="-37" rx=".700" ry="1.800" fill="${CFM_O}"/>` + FAUNA.F('M32.600 -37L35.600 -35.400L33.400 -33.900Z', '#e0703a') + FAUNA.L('M33.800 -34Q32.500 -32 29.500 -32.300', CFM_O, .9) + FAUNA.L('M30.500 -34L40 -36M30.500 -33.200L40 -32', '#e8dcd0', .6, .8)}])
+        + cfmGear(-15 + 14.500, -23.500, 4, 8, cfmG('br'), 'data-g') + cfmRiv([[-17.500, -28.500], [-10.500, -29.500], [10.500, -29.500], [3.500, -18.500], [-4.500, -18.500]], .75) + `</g>`; },
     plan(a){ cfmPlan(a, [{k:'walk', d:1.7, dx:78}, {k:'sit', d:2.6}, {k:'walk', d:1.6, dx:72}]); },
     tick(a){ const {s, u, sec} = cfmSeg(a); let sit = 0, ph = 0;
       if(s.k === 'walk'){ a.x = s.x0 + a.dir * s.dx * u; a.wp = (a.wp || 0) + a.dt / .75; ph = a.wp; }
       else sit = cfmSm(sec / .6) * (1 - cfmSm((sec - s.d + .6) / .6));
       const mv = s.k === 'walk' ? 1 : 0;
-      a.qa('[data-leg]').forEach((l, i) => { const hx = +l.dataset.hx, back = hx < 0, off = [0, .5, .5, 0][i];
+      a.qa('[data-leg]').forEach(l => { const i = +l.dataset.leg, hx = +l.dataset.hx, back = hx < 0, off = [0, .5, .5, 0][i];
         let r = mv * 20 * Math.sin(2 * Math.PI * (ph + off)); if(back) r += sit * -38; else r += sit * 30;
         cfmT(l, `rotate(${r.toFixed(1)} ${hx} -16)` + (!back ? ` translate(${hx} -16) scale(1 ${(1 + .25 * sit).toFixed(3)}) translate(${-hx} 16)` : '')); });
       // Beinschwung hebt die Pfoten an -> Körper um genau diesen Betrag absenken, damit alle Pfoten am Boden bleiben
       a.yo = mv * 16 * (1 - Math.cos(20 * Math.abs(Math.sin(2 * Math.PI * ph)) * Math.PI / 180));
-      cfmT(a.q('[data-bd]'), `translate(0 ${(9 * sit).toFixed(2)}) rotate(${(-30 * sit).toFixed(1)} -12 -16)`);
+      cfmA(a, '[data-bd]', `translate(0 ${(9 * sit).toFixed(2)}) rotate(${(-30 * sit).toFixed(1)} -12 -16)`);
       // Schwanz: beim Gehen erhoben, im Sitzen liegt er auf dem Boden und nur die Spitze ringelt sich hoch (nie unter die Bodenlinie)
       const SIT_T = [-15, 30, 15, 12, 13, 15], w = mv ? 1.8 : 1.1;
       a.qa('[data-ts]').forEach((g, i) => { const wg = (6 + i * 1.5) * Math.sin(a.t * w * 2 - i * .7) * (1 - sit + sit * (i >= 3 ? (i - 2) / 4 : 0));
         const ang = (i ? -6 : 28) * (1 - sit) + SIT_T[i] * sit + wg;
         cfmT(g, (i ? 'translate(-6.5 0) ' : '') + `rotate(${ang.toFixed(1)})`); });
       const look = sit * (sec > 1 && sec < 2.4 ? cfmSm((sec - 1) / .4) * (1 - cfmSm((sec - 2) / .4)) : 0);
-      cfmT(a.q('[data-hd]'), `rotate(${(26 * sit - 10 * look + 2 * Math.sin(a.t * 3) * mv).toFixed(1)} 17 -28)`);
+      cfmA(a, '[data-hd]', `rotate(${(26 * sit - 10 * look + 2 * Math.sin(a.t * 3) * mv).toFixed(1)} 17 -28)`);
       const e = a.q('[data-eye]'); e && e.setAttribute('fill', `rgb(255,${(190 + 40 * Math.sin(a.t * 2.4)).toFixed(0)},${(60 + 30 * Math.sin(a.t * 2.4)).toFixed(0)})`);
       cfmT(a.q('[data-g]'), `rotate(${(a.t * (mv ? 180 : 40)).toFixed(1)})`); } },
 
   /* 3) Messing-Schmetterlinge: drei Stück, flattern mit Zahnradflügeln (Rädchen im Flügel drehen sich) */
   butterflies: {name:'Brass Butterflies', sc:1.3, air:true,
-    svg(){ const one = (i) => { const wing = `${cfmP('M0 -1C-5 -12 -16 -13 -15 -4C-14 1 -6 1 0 0Z', cfmG('br'), 1.1)}${cfmP('M0 1C-5 2 -11 6 -9 10C-6 12 -2 7 0 3Z', cfmG('cu'), 1.1)}${cfmGear(-8.5, -5.5, 2.6, 7, '#7a4a24', 'data-wg')}${cfmHl('M-4 -8Q-9 -11 -12 -8')}`;
-        return `<g data-bf="${i}"><g data-wl>${wing}</g><g data-wr transform="scale(-1 1)">${wing}</g><ellipse rx="1.7" ry="6" fill="#4a2e18" stroke="${CFM_O}" stroke-width="1"/><path d="M-.6 -5.5L-3 -10M.6 -5.5L3 -10" stroke="${CFM_O}" stroke-width=".8"/>${cfmRiv([[0, -3], [0, 0], [0, 3]], .6)}</g>`; };
+    svg(){ const one = i => { const wing = cfmJ([{d:'M0 0C-4 2 -11 5 -10 10C-7 13.500 -1.500 8 0 3Z', c:cfmG('cu'), in:FAUNA.L('M-1 2Q-5 5 -8 9M-1 3Q-3 6 -5 10.500', CFM_O, .8, .5)}, {d:'M0 1C-3 -13 -17 -17 -18 -7C-17.500 1 -7 3 0 1Z', c:cfmG('br'), in:FAUNA.F('M-20 -14L-13.500 -10Q-13 -3 -16 2H-22Z', '#6a3a1c', .75) + FAUNA.L('M-1 0Q-5 -7 -11 -12M-1 0Q-7 0 -13 -1', CFM_O, .8, .5) + FAUNA.C(-16, -8, .9, '#ffe08a') + FAUNA.C(-15.6, -4.600, .8, '#ffe08a')}]) + cfmGear(-8, -5, 2.700, 7, '#7a4a24', 'data-wg');
+        return `<g data-bf="${i}"><g data-wl>${wing}</g><g data-wr transform="scale(-1 1)">${wing}</g><path d="M-.5 -6Q-1.500 -11 -4 -12.500M.5 -6Q1.500 -11 4 -12.500" fill="none" stroke="${CFM_O}" stroke-width="1"/><circle cx="-4" cy="-12.500" r="1" fill="#e0a845"/><circle cx="4" cy="-12.500" r="1" fill="#e0a845"/>${cfmP('M-1.800 -5.500Q0 -8.500 1.800 -5.500L1.700 5Q0 9.500 -1.700 5Z', '#6a4424', 1.100)}${FAUNA.L('M-1.700 -2.500H1.700M-1.700 1H1.700M-1.500 4.500H1.500', '#e0a845', .9)}</g>`; };
       return one(0) + one(1) + one(2); },
     plan(a, o){ a.T = 5.4; a.y = o.y || 440; a.ph = [0, 2.1, 4.2]; a.span = 330; },
     tick(a){ const L = [[0, 0], [-34, 22], [26, 30]];
@@ -197,13 +193,12 @@ const CFM = {
 
   /* 4) Zahnrad-Maus: rollt auf Rädchen, huscht und hält zum Schnuppern, Schlüssel dreht, Drahtschwanz wippt */
   mouse: {name:'Cogwheel Mouse', sc:1.3, shw:13,
-    svg:() => `<g data-bd><path data-tl d="M-11 -5C-17 -4 -19 -9 -24 -7" fill="none" stroke="#c8903a" stroke-width="1.4" stroke-linecap="round"/>`
-      + cfmKey(-3, -10.5, .8)
-      + cfmP('M-11 -3C-12 -11 -4 -13 3 -11C8 -10 12 -7 14 -4L12 -2.5H-10Z', cfmG('st'))
-      + cfmRiv([[-6, -6], [0, -7.5]], .7) + cfmHl('M-7 -10.5Q-1 -12.5 4 -10.5')
-      + `<g data-hd>${cfmC(5, -11, 3, cfmG('cu'), 1)}<circle cx="13.6" cy="-4" r="1.1" fill="#e0603a" stroke="${CFM_O}" stroke-width=".6"/><circle cx="9.4" cy="-7.4" r="1" fill="#1a0e08"/>`
-      + `<path data-wh d="M12.5 -4.5L17 -6.5M12.5 -3.8L17.5 -3.5" stroke="#d8d0c0" stroke-width=".5"/></g>`
-      + `<g transform="translate(-6 -3.2)">${cfmGear(0, 0, 2, 6, cfmG('br'), 'data-wl')}</g><g transform="translate(7 -3.2)">${cfmGear(0, 0, 2, 6, cfmG('br'), 'data-wl')}</g></g>`,
+    svg:() => { const hd = cfmW('data-hd'), tl = 'M-10 -5C-17 -3.500 -18 -10 -23 -8.500C-26 -7.500 -25.500 -4 -28.500 -4', wh = x => `<g transform="translate(${x} -3.200)">${cfmGear(0, 0, 2.500, 7, cfmG('br'), 'data-wl')}</g>`;
+      return `<g data-bd><g data-tl>${FAUNA.L(tl, CFM_O, 3.600)}${FAUNA.L(tl, '#d89a48', 1.300)}</g>${cfmKey(-5, -12.500, .85)}` + cfmJ([{w:hd, d:'M7.500 -11Q6.500 -17 10.500 -18Q14.500 -17 13 -11Q10 -9 7.500 -11Z', c:'#8a4224'},
+          {d:'M-12.500 -4Q-13.500 -13.500 -3 -14.500Q5 -14.500 9 -10L9 -2.500H-10.500Q-12.500 -2.500 -12.500 -4Z', c:cfmG('st'), in:FAUNA.F('M-14 -6.500Q0 -6 12 -7V0H-14Z', '#3a4254', .55) + FAUNA.L('M-1 -16Q-3 -9 -1 -1', CFM_O, .9, .6)},
+          {w:hd, d:'M0 -12Q6 -15 11.500 -11.500L18.500 -6Q19.500 -3.500 16.500 -2.800L6 -2.500Q-1 -4 0 -12Z', c:cfmG('st'), in:FAUNA.F('M8 0Q12 -6 21 -6.500V0Z', '#e8dcc0', .7), top:FAUNA.eye(11.6, -8.4, 1.500, '#1a0e08') + FAUNA.C(18.4, -5.2, 1.500, '#e0603a') + FAUNA.L('M14 -3.800L17 -4', CFM_O, .8) + FAUNA.L('M15.500 -5.400L22 -8M15.500 -4.800L22.500 -4.500', '#e8dcd0', .6, .85)},
+          {w:hd, d:'M.5 -11Q-2 -18 3 -19Q9 -19 8.500 -13Q7.500 -8.500 4 -8.500Q1.500 -8.500 .5 -11Z', c:cfmG('cu'), in:FAUNA.F('M2.200 -11.500Q.8 -16.500 3.600 -17Q7 -17 6.600 -13Q6 -10.500 4 -10.300Z', '#6a3018', .55)}])
+        + cfmRiv([[-9, -8.500], [-6, -11.500]], .7) + wh(-6.500) + wh(7) + '</g>'; },
     plan(a){ cfmPlan(a, [{k:'run', d:.9, dx:70}, {k:'sniff', d:1.2}, {k:'run', d:.6, dx:40}, {k:'back', d:.9}, {k:'run', d:1.1, dx:120}]); },
     tick(a){ const {s, u, sec} = cfmSeg(a); const run = s.k === 'run';
       if(run) a.x = s.x0 + a.dir * s.dx * (.5 * u + .5 * cfmSm(u));
@@ -211,22 +206,19 @@ const CFM = {
       a.yo = 0;
       const sn = s.k === 'sniff' ? Math.sin(sec * 18) * 3 * cfmSm(sec / .2) : 0;
       a.flip = s.k === 'back' && sec > .2 && sec < s.d - .2 ? -1 : 1;
-      cfmT(a.q('[data-hd]'), `rotate(${(sn + (s.k === 'sniff' ? 8 : 0)).toFixed(1)} 4 -9)`);
-      cfmT(a.q('[data-tl]'), `rotate(${(8 * Math.sin(a.t * (run ? 14 : 4))).toFixed(1)} -11 -5)`);
+      cfmA(a, '[data-hd]', `rotate(${(sn + (s.k === 'sniff' ? 8 : 0)).toFixed(1)} 4 -9)`);
+      cfmA(a, '[data-tl]', `rotate(${(8 * Math.sin(a.t * (run ? 14 : 4))).toFixed(1)} -11 -5)`);
       cfmKeySpin(a, run ? 14 : 2.5); } },
 
   /* 5) Dampf-Eule: fliegt an, landet auf der Rohrkappe, dreht den Kopf, pustet Dampf aus den Ohrventilen, fliegt weiter */
   owl: {name:'Steam Owl', sc:1.35, air:true,
-    svg(){ const wing = (s) => `<g data-w="${s}">${cfmP(`M${-9 * s} -28C${-17 * s} -24 ${-18 * s} -12 ${-12 * s} -3C${-9 * s} -8 ${-8 * s} -18 ${-9 * s} -28Z`, cfmG('cu'), 1.3)}<path d="M${-12 * s} -22L${-15 * s} -14M${-11 * s} -16L${-13.5 * s} -8" stroke="${CFM_O}" stroke-width=".8"/></g>`;
-      return `<g data-steam>${[0, 1, 2, 3].map(i => `<circle data-p="${i}" r="3" fill="#e8dcd0" opacity="0"/>`).join('')}</g>` + wing(1) + wing(-1)
-        + `<ellipse cx="0" cy="-17" rx="10.5" ry="13.5" fill="${cfmG('cu')}" stroke="${CFM_O}" stroke-width="1.4"/>`
-        + cfmP('M-6 -24Q0 -27 6 -24L5 -7Q0 -4 -5 -7Z', cfmG('br'), 1) + `<path d="M-5 -19H5M-5 -14H5M-4.5 -9.5H4.5" stroke="#7a4a24" stroke-width=".8"/>`
-        + `<path d="M-4 -4L-5 0M-1.5 -4L-1.5 0M1.5 -4L1.5 0M4 -4L5 0" stroke="#e0a845" stroke-width="1.6" stroke-linecap="round"/>`
-        + `<g data-hd>` + cfmP('M-9 -40L-11 -50L-4 -43Z', cfmG('br'), 1.1) + cfmP('M9 -40L11 -50L4 -43Z', cfmG('br'), 1.1)
-        + cfmC(0, -35, 10.5, cfmG('br'), 1.4) + `<g data-face>` + cfmC(-4.3, -35.5, 4.2, '#3a2418', 1.2) + cfmC(4.3, -35.5, 4.2, '#3a2418', 1.2)
-        + `<circle data-eye cx="-4.3" cy="-35.5" r="2.7" fill="${cfmG('gl')}"/><circle data-eye cx="4.3" cy="-35.5" r="2.7" fill="${cfmG('gl')}"/>`
-        + `<circle cx="-4" cy="-35.5" r="1.1" fill="#1a0e08"/><circle cx="4.6" cy="-35.5" r="1.1" fill="#1a0e08"/>`
-        + cfmP('M-1.6 -31.5L0 -28.5L1.6 -31.5Z', '#e0703a', .9) + `</g>` + cfmHl('M-7 -41Q-3 -44 2 -44') + `</g>`; },
+    svg(){ const hd = cfmW('data-hd'), m = (d, s) => s > 0 ? d : d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${-x} ${y}`), wing = s => ({w:cfmW(`data-w="${s}"`), d:m('M-6 -29Q-16 -26 -17.5 -15Q-18 -7 -14.5 0Q-12.5 -1 -12 -4Q-10 -2 -9 -6Q-7 -5 -7 -10Q-4 -20 -6 -29Z', s), c:cfmG('cu'), in:FAUNA.L(m('M-14.5 -19Q-11 -17 -7 -18M-16 -13Q-12 -11 -7 -12M-13 -8L-12 -4', s), CFM_O, .9, .6)});
+      return `<g data-steam>${[0, 1, 2, 3].map(i => `<circle data-p="${i}" r="3" fill="#e8dcd0" opacity="0"/>`).join('')}</g>`
+        + cfmJ([{d:'M-4 -6L-5.5 1H-1L0 3L1 1H5.5L4 -6Z', c:'#8a4224'}, {d:'M-10.500 -17Q-11 -29 0 -30Q11 -29 10.500 -17Q9.500 -4 0 -3.500Q-9.500 -4 -10.500 -17Z', c:cfmG('cu'), in:FAUNA.F('M-6.500 -3Q-8 -24 0 -27Q8 -24 6.500 -3Z', '#e8b04c') + FAUNA.L('M-7 -20q2.300 2.600 4.700 0q2.300 2.600 4.700 0q2.300 2.600 4.700 0M-6.500 -14.500q2.200 2.600 4.300 0q2.200 2.600 4.300 0q2.200 2.600 4.300 0M-5 -9.500q2.500 2.400 5 0q2.500 2.400 5 0', '#7a4a24', 1)}, wing(1), wing(-1)])
+        + [-3.6, 3.6].map(x => FAUNA.L(`M${x - 1.700} -2V.6M${x} -2V1.200M${x + 1.700} -2V.6`, CFM_O, 2.600) + FAUNA.L(`M${x - 1.700} -2V.6M${x} -2V1.200M${x + 1.700} -2V.6`, '#ffd070', 1.200)).join('')
+        + cfmJ([{w:hd, d:'M-10 -41Q-12.500 -47 -12.500 -53Q-8 -50.500 -4.500 -46.500H4.500Q8 -50.500 12.500 -53Q12.500 -47 10 -41Q13 -31 7 -26Q0 -22.500 -7 -26Q-13 -31 -10 -41Z', c:cfmG('br'), in:FAUNA.F('M-14 -55L-5 -46L0 -38L5 -46L14 -55V-58H-14Z', '#7a4a1c', .45)}])
+        + `<g data-hd><g data-face>` + [-4.500, 4.500].map(x => cfmC(x, -35.500, 4.500, '#3a2418', 1.200) + `<circle data-eye cx="${x}" cy="-35.500" r="3.200" fill="${cfmG('gl')}"/><circle cx="${x + (x < 0 ? .3 : -.3)}" cy="-35.500" r="1.500" fill="#1a0e08"/>` + FAUNA.C(x + .7, -36.4, .55, '#fff', .9)).join('')
+        + cfmP('M-1.900 -32.500H1.900L0 -27.500Z', '#e0703a', .9) + `</g></g>`; },
     plan(a, o){ const [px, py] = o.perch || [188, 452]; a.P = [px, py]; a.A = [px - 260, py - 150]; a.B = [px + 340, py - 190]; a.T = 6.4; a.dir = 1; },
     tick(a){ const t = a.t, [px, py] = a.P, T = a.T; let x, y, fly = 0, hd = 0, face = 0;
       const bez = (p0, c, p1, u) => [(1 - u) * (1 - u) * p0[0] + 2 * (1 - u) * u * c[0] + u * u * p1[0], (1 - u) * (1 - u) * p0[1] + 2 * (1 - u) * u * c[1] + u * u * p1[1]];
@@ -237,8 +229,8 @@ const CFM = {
       else { const u = (t - (T - 1.6)) / 1.6; [x, y] = bez(a.P, [px + 60, py - 40], a.B, u * u); fly = cfmSm(u / .15); }
       a.x = x; a.y = y; a.yo = 0;
       const fp = Math.sin(t * 15), wa = fly ? (-30 - 70 * (fp * .5 + .5)) * fly : 0;
-      cfmT(a.q('[data-w="1"]'), `rotate(${(-wa).toFixed(1)} -9 -27)`); cfmT(a.q('[data-w="-1"]'), `rotate(${wa.toFixed(1)} 9 -27)`);
-      cfmT(a.q('[data-hd]'), `rotate(${(hd * .3).toFixed(1)} 0 -26)`); cfmT(a.q('[data-face]'), `translate(${(face * 3.2).toFixed(2)} 0) scale(${(1 - Math.abs(face) * .18).toFixed(3)} 1)`);
+      cfmA(a, '[data-w="1"]', `rotate(${(-wa).toFixed(1)} -9 -27)`); cfmA(a, '[data-w="-1"]', `rotate(${wa.toFixed(1)} 9 -27)`);
+      cfmA(a, '[data-hd]', `rotate(${(hd * .3).toFixed(1)} 0 -26)`); cfmT(a.q('[data-face]'), `translate(${(face * 3.2).toFixed(2)} 0) scale(${(1 - Math.abs(face) * .18).toFixed(3)} 1)`);
       // Dampf aus den Ohrventilen: zwei Stöße während des Sitzens
       const s = t - 1.8, pz = [[1.4, -1], [1.55, 1], [2.1, 1], [2.25, -1]];
       a.qa('[data-p]').forEach((c, i) => { const [b, sd] = pz[i], v = (s - b) / 1.1;
@@ -248,11 +240,11 @@ const CFM = {
   /* 6) Uhrwerk-Spinne: seilt sich an einer Kette vom Laternen-Ausleger ab, schaukelt, Beine zucken, zieht sich wieder hoch */
   spider: {name:'Clockwork Spider', sc:1.25, air:true,
     svg(){ let legs = ''; for(const s of [1, -1]) for(let i = 0; i < 4; i++){ const ry = -1 + i * 2.6;
-        legs += `<g data-l="${i}" data-s="${s}" data-ry="${ry}"><path d="M${3 * s} ${ry}L${(12 + i) * s} ${ry - 7 + i * 2.5}L${(17 + i * 1.5) * s} ${ry + 4 + i * 3.2}" fill="none" stroke="${CFM_O}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M${3 * s} ${ry}L${(12 + i) * s} ${ry - 7 + i * 2.5}L${(17 + i * 1.5) * s} ${ry + 4 + i * 3.2}" fill="none" stroke="${i % 2 ? '#a8702c' : '#c88a4a'}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g>`; }
-      return `<path data-th d="M0 -8V-100" stroke="#8a8a90" stroke-width="1" stroke-dasharray="2 1.5"/><g data-bd>${legs}`
-        + cfmC(0, -3, 8.5, cfmG('cu'), 1.4) + cfmGear(0, -4, 3.6, 8, cfmG('br'), 'data-g') + cfmHl('M-5 -8Q-2 -10.5 2 -10')
-        + cfmC(0, 7, 5.5, cfmG('dk'), 1.3) + `<g data-eyes>${[[-2.2, 7.5], [2.2, 7.5], [-1, 10], [1, 10]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i < 2 ? 1.2 : .8}" fill="#ff5a3a"/>`).join('')}</g>`
-        + `<path d="M-1.5 12L-1 14.5M1.5 12L1 14.5" stroke="${CFM_O}" stroke-width="1"/></g>`; },
+        const [kx, ky, ex, ey] = [[10, -15, 16, -23], [15.500, -9, 24, -5], [15.500, 0, 23, 9], [10.500, 7, 15, 18]][i].map((v, j) => j % 2 ? v : v * s), d = `M${2 * s} ${ry}L${kx} ${ky}`, e = `M${kx} ${ky}L${ex} ${ey}`;
+        legs += `<g data-l="${i}" data-s="${s}" data-ry="${ry}">${FAUNA.L(d, CFM_O, 4.400)}${FAUNA.L(e, CFM_O, 3.200)}${FAUNA.L(d, i % 2 ? '#b87a34' : '#e0a050', 2)}${FAUNA.L(e, i % 2 ? '#8a5424' : '#b87a38', 1.100)}${cfmC(kx, ky, 1.700, '#ffd878', .8)}</g>`; }
+      return `<path data-th d="M0 -8V-100" stroke="#8a8a90" stroke-width="1" stroke-dasharray="2 1.5"/><g data-bd>${legs}` + cfmP('M-1.800 -11V-14.500Q0 -16.500 1.800 -14.500V-11Z', '#e0a845', 1)
+        + cfmJ([{d:'M-9.500 -4Q-9 -13 0 -13Q9 -13 9.500 -4Q8.500 4 3.500 6H-3.500Q-8.500 4 -9.500 -4Z', c:cfmG('cu'), in:FAUNA.F('M-11 1Q0 5 11 0V9H-11Z', '#5a2414', .5) + FAUNA.L('M-9.500 -7Q-6 -9.500 -5 -13M9.500 -7Q6 -9.500 5 -13M-8.500 1.500Q-4.500 1 -4 6M8.500 1.500Q4.500 1 4 6', CFM_O, .9, .6)}, {d:'M-5.500 7Q-5.500 3 0 3Q5.500 3 5.500 7Q5.500 12 2.800 13L2.400 16.500L.900 13.500H-.900L-2.400 16.500L-2.800 13Q-5.500 12 -5.500 7Z', c:cfmG('dk')}]) + cfmGear(0, -4.500, 3.800, 8, cfmG('br'), 'data-g')
+        + `<g data-eyes>${[[-2.4, 8], [2.4, 8], [-1, 10.800], [1, 10.800]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i < 2 ? 1.500 : .85}" fill="#ff5a3a"/>`).join('')}</g></g>`; },
     plan(a, o){ const [sx, sy] = o.anchor || [1104, 404]; a.An = [sx, sy]; a.T = 5.6; a.dir = 1; },
     tick(a){ const t = a.t, T = a.T, [sx, sy] = a.An, drop = 78;
       const d = t < 2 ? cfmSm(t / 2) : t < T - 1.8 ? 1 + .04 * Math.sin((t - 2) * 3) : 1 - cfmSm((t - (T - 1.8)) / 1.6);
@@ -260,7 +252,7 @@ const CFM = {
       a.x = sx; a.y = sy + len; a.yo = 0; a.rot = sw;
       cfmT(a.q('[data-th]'), `scale(1 ${(len / 100 / a.sc).toFixed(3)})`);
       const turn = t > 2.1 && t < 3.7 ? Math.cos((t - 2.1) / 1.6 * Math.PI * 2) : 1;
-      cfmT(a.q('[data-bd]'), `scale(${(.55 + .45 * Math.abs(turn)).toFixed(3)} 1)`);
+      cfmA(a, '[data-bd]', `scale(${(.55 + .45 * Math.abs(turn)).toFixed(3)} 1)`);
       const climb = t > T - 1.8;
       a.qa('[data-l]').forEach(l => { const i = +l.dataset.l, s = +l.dataset.s, ry = +l.dataset.ry;
         const tw = climb ? 14 * Math.sin(t * 16 + i * 1.6) : 4 * Math.sin(t * 2.4 + i) + (Math.sin(t * 5 + i * 2) > .93 ? 10 : 0);
@@ -270,27 +262,24 @@ const CFM = {
 
   /* 7) Uhrwerk-Käfer: krabbelt im Dreifußgang, hält an, klappt den Panzer auf und surrt kurz mit den Zahnradflügeln */
   beetle: {name:'Clockwork Beetle', sc:1.35, shw:15,
-    svg(){ const leg = (i, hx, far) => `<g data-leg="${i}" data-hx="${hx}"><path d="M${hx} -7L${hx - 3} -3L${hx - 1.5} 0" fill="none" stroke="${far ? '#3a2a24' : CFM_O}" stroke-width="${far ? 1.6 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/></g>`;
-      return `<g data-bd>${leg(0, -7, 1)}${leg(1, 1, 1)}${leg(2, 8, 1)}`
-        + `<g data-ant><path d="M14 -11L20 -18L23 -18M13 -10L21 -15L24 -14" fill="none" stroke="${CFM_O}" stroke-width="1"/><circle cx="23" cy="-18" r="1" fill="#e0a845"/><circle cx="24" cy="-14" r="1" fill="#e0a845"/></g>`
-        + cfmP('M-14 -6Q-15 -10 -10 -11H10Q14 -10 13 -6Z', cfmG('dk'), 1.2)
-        + `<g data-wings opacity="0"><ellipse cx="-8" cy="-21" rx="11" ry="4.5" fill="#d8e8f0" fill-opacity=".45" stroke="#b8a070" stroke-width=".8" transform="rotate(-24 2 -14)"/><g transform="rotate(-24 2 -14)">${cfmGear(-8, -21, 2.4, 7, '#c8903a', 'data-wg')}</g></g>`
-        + cfmC(14, -8, 4.6, cfmG('dk'), 1.2) + `<circle cx="16" cy="-9" r="1.2" fill="#7affd0" opacity=".9"/><path d="M18 -6L21 -4.5L18.5 -3.5" fill="none" stroke="${CFM_O}" stroke-width="1"/>`
-        + `<g data-sh>` + cfmP('M11 -8C10 -21 -12 -21 -16 -7Z', cfmG('cu'), 1.4) + `<path d="M10.5 -8C6 -14 -6 -15 -15.5 -7.5" fill="none" stroke="#5a2a14" stroke-width="1"/>`
-        + cfmRiv([[-10, -11], [-4, -14.5], [3, -14.5], [8, -11]], .8) + cfmHl('M-8 -15Q-2 -18 4 -17') + `</g>`
-        + `${leg(3, -6, 0)}${leg(4, 2, 0)}${leg(5, 9, 0)}</g>`; },
+    svg(){ const leg = (i, hx, far) => { const d = `M${hx} -6.500L${hx - 4} -4L${hx - 2.500} -.2`; return `<g data-leg="${i}" data-hx="${hx}">${FAUNA.L(d, CFM_O, 3)}${FAUNA.L(d, far ? '#5a3a20' : '#d89a48', 1.200)}</g>`; }, an = 'M17 -11.500Q19 -17 24 -17.500M18.500 -10Q22 -14 26.500 -13';
+      return `<g data-bd>${leg(0, -7, 1)}${leg(1, 1, 1)}${leg(2, 9, 1)}<g data-ant>${FAUNA.L(an, CFM_O, 1.200)}<circle cx="24" cy="-17.500" r="1.200" fill="#e0a845"/><circle cx="26.500" cy="-13" r="1.200" fill="#e0a845"/></g>`
+        + `<g data-wings opacity="0"><path d="M7 -10Q-6 -22 -19 -21Q-16 -11 7 -9Z" fill="#d8e8f0" fill-opacity=".5" stroke="#b8a070" stroke-width=".9" transform="rotate(-9 7 -10)"/><g transform="rotate(-9 7 -10)">${cfmGear(-8, -16.500, 2.400, 7, '#c8903a', 'data-wg')}</g></g>`
+        + cfmJ([{d:'M12 -13Q18.500 -15 21 -9.500Q21.500 -5 15.500 -4L10 -4.500Z', c:cfmG('dk')}, {d:'M18 -6.500Q22.500 -7.500 24 -4.500Q21 -2.500 17 -3.500Z', c:'#b87a38'}, {d:'M-15 -6.500Q-14 -10 -6 -10.500H9Q12 -8 10 -4Q-2 -2.500 -13 -4Z', c:'#6a3a20'}, {d:'M4 -14.500Q13 -17 15 -9.500L13 -4.500H4Z', c:cfmG('br'), in:FAUNA.F('M2 -8Q9 -6.500 16 -9V-2H2Z', '#7a4a1c', .5)}])
+        + `<circle cx="17.500" cy="-9.500" r="1.900" fill="#7affd0"/><circle cx="17.900" cy="-9.500" r=".9" fill="#0c2a24"/>` + cfmW('data-sh')(cfmJ([{d:'M7 -6.500C8 -20 -13 -22 -17.500 -5.500Q-6 -4.500 7 -6.500Z', c:cfmG('cu'), in:FAUNA.F('M-19 -9Q-6 -6 8 -10V-3H-19Z', '#5a2414', .5) + FAUNA.L('M-17 -7Q-8 -14 7 -11', CFM_O, 1)}]) + cfmRiv([[-10.500, -12.500], [-5, -15.300], [1, -15]], .8))
+        + `${leg(3, -9, 0)}${leg(4, -1, 0)}${leg(5, 7, 0)}</g>`; },
     plan(a){ cfmPlan(a, [{k:'crawl', d:1.8, dx:50}, {k:'buzz', d:1.8}, {k:'crawl', d:1.7, dx:46}]); },
     tick(a){ const {s, u, sec} = cfmSeg(a); const mv = s.k === 'crawl';
       if(mv){ a.x = s.x0 + a.dir * s.dx * u; a.cp = (a.cp || 0) + a.dt / .42; }
-      a.qa('[data-leg]').forEach((l, i) => { const hx = +l.dataset.hx, grp = (i === 0 || i === 2 || i === 4) ? 0 : .5;
+      a.qa('[data-leg]').forEach(l => { const i = +l.dataset.leg, hx = +l.dataset.hx, grp = (i === 0 || i === 2 || i === 4) ? 0 : .5;
         cfmT(l, `rotate(${(mv ? 22 * Math.sin(2 * Math.PI * (a.cp + grp)) : 0).toFixed(1)} ${hx} -7)`); });
       const open = s.k === 'buzz' ? cfmSm((sec - .2) / .35) * (1 - cfmSm((sec - s.d + .5) / .35)) : 0;
-      cfmT(a.q('[data-sh]'), `rotate(${(34 * open).toFixed(1)} 10 -8)`);
+      cfmA(a, '[data-sh]', `rotate(${(34 * open).toFixed(1)} 10 -8)`);
       const w = a.q('[data-wings]'); w.setAttribute('opacity', open.toFixed(2));
       cfmT(w, `translate(0 ${(-.8 * Math.abs(Math.sin(a.t * 60)) * open).toFixed(2)})`);
       a.qa('[data-wg]').forEach(g => cfmT(g, `rotate(${(a.t * 600).toFixed(0)})`));
       a.yo = mv ? 3 * (1 - Math.cos(22 * Math.abs(Math.sin(2 * Math.PI * a.cp)) * Math.PI / 180)) : 0;   // Füße bleiben am Boden
-      cfmT(a.q('[data-ant]'), `rotate(${(4 * Math.sin(a.t * (mv ? 6 : 3))).toFixed(1)} 14 -10)`); } },
+      cfmA(a, '[data-ant]', `rotate(${(4 * Math.sin(a.t * (mv ? 6 : 3))).toFixed(1)} 14 -10)`); } },
 };
 
 /* Start eines mechanischen Tiers (gleiches Muster wie cfaSpawn).
@@ -337,7 +326,7 @@ function cfmSpawn(kind, o){
 
 /* ---------- Einbau ---------- */
 CFA_SETS.citadel = ['windbird', 'cat', 'butterflies', 'mouse', 'owl', 'spider', 'beetle'];
-{ const _sp = cfaSpawn; cfaSpawn = function(kind, shadow, o){ if(CFM[kind]) return !!cfmSpawn(kind, o || {}); return _sp.apply(this, arguments); }; }
+{ const _sp = cfaSpawn; cfaSpawn = function(kind, shadow, o){ if(CFM[kind] && S.biome === 'citadel') return !!cfmSpawn(kind, o || {}); return _sp.apply(this, arguments); }; }
 window.citCampTest = (kind, o) => { if(!kind) return Object.keys(CFM); if(!cfaActive()) return false; CFA_ST.on = true; CFA_ST.next = performance.now() + 60000; CFA_ST.layer = cfaLayer(); return !!cfmSpawn(kind, o || {}); };
 /* Ruhe-Moment der Szene: Funke springt aus dem Kohlebecken auf ein Zahnrad, das kurz anlaeuft und drei Spieluhr-Toene spielt */
 const CAMPBG = () => (typeof S !== 'undefined' && S.biome === 'citadel') ? CAMPBG_CITADEL() : CAMPBG_BASE();
