@@ -10,10 +10,10 @@ J['sp_ko_1'] = (['brawler'], ['knockout'], """
   return {cap:KO_HP_CAP, log, n:h.koHpG && h.koHpG.n, got:achGot('sp_ko_1'), want:!!(h.koHpG && h.koHpG.n >= KO_HP_CAP)};""")
 J['sp_ko_2'] = (['brawler'], ['knockout'], """
   R.fullhp(); const h = TT.hero(); h.maxHp = 60; h.hp = 10; R.big(); const e = R.live()[0];
-  await R.turn(h, ['ko_lastresort'], e); const hp = h.hp; await R.killAll(); await sleep(400); return {hp, got:achGot('sp_ko_2'), want:hp === 1};""")
+  await R.turn(h, ['ko_lastresort'], e); const hp = h.hp; h.status.fury = FURY_NEED; await checkPunch(h); await TT.idle(); await R.killAll();   /* der verstaerkte Schlag ist der naechste Counter Punch */ await sleep(400); return {hp, got:achGot('sp_ko_2'), want:hp === 1};""")
 J['sp_ko_2n'] = (['brawler'], ['knockout'], """
   R.fullhp(); const h = TT.hero(); h.maxHp = 60; h.hp = 40; R.big(); const e = R.live()[0];
-  await R.turn(h, ['ko_lastresort'], e); const hp = h.hp; await R.killAll(); await sleep(400); return {hp, got:achGot('sp_ko_2'), want:hp === 1};""")
+  await R.turn(h, ['ko_lastresort'], e); const hp = h.hp; h.status.fury = FURY_NEED; await checkPunch(h); await TT.idle(); await R.killAll();   /* der verstaerkte Schlag ist der naechste Counter Punch */ await sleep(400); return {hp, got:achGot('sp_ko_2'), want:hp === 1};""")
 J['sp_drunk_1'] = (['brawler'], ['drunkmaster'], """
   R.fullhp(); const h = TT.hero(); R.big(); const e = R.live()[0]; const out = [];
   const ks = ['swig','chaser','dmx_sober','dmx_jab','dmx_rinse','dmx_sober'];
@@ -37,10 +37,7 @@ J['sp_acolyte_1'] = (['eldritch'], ['acolyte'], """
   for(let t = 0; t < 14 && pk < 100; t++){ await R.turn(h, ['corruptstrike','corruptstrike','corruptstrike','tentacleguard','tentacleguard','voidgaze','voidgaze','deepmark'], e); pk = Math.max(pk, h.status.corruption | 0); log.push(pk); await sleep(80); await R.endTurn(); R.fullhp(); R.big(); h.status.sanity !== undefined && (h.status.sanity = 99); }
   await sleep(450); return {log, got:achGot('sp_acolyte_1'), want:pk >= 100};""")
 J['sp_acolyte_2'] = (['eldritch'], ['acolyte'], "R.fullhp(); const h = TT.hero(); await R.winRun(); await sleep(300); return {cor:h.status.corruption | 0, got:achGot('sp_acolyte_2'), want:true};")
-J['sp_acolyte_2n'] = (['eldritch'], ['acolyte'], """
-  R.fullhp(); const h = TT.hero(); R.big(); const e = R.live()[0]; let pk = 0;
-  for(let t = 0; t < 14 && pk < 50; t++){ await R.turn(h, ['corruptstrike','corruptstrike','corruptstrike','tentacleguard','tentacleguard','voidgaze','voidgaze','deepmark'], e); pk = Math.max(pk, h.status.corruption | 0); await sleep(80); await R.endTurn(); R.fullhp(); R.big(); h.status.sanity !== undefined && (h.status.sanity = 99); }
-  await sleep(450); await R.killAll(); await R.winRun(); await sleep(300); return {pk, got:achGot('sp_acolyte_2'), want:pk < 50};""")
+# sp_acolyte_2n: Gegenprobe in ach_real_c4.py (Corruption liegt an h.corruption)
 J['sp_dream_1'] = (['eldritch'], ['dreamweaver'], MULTI + """
   R.fullhp(); const h = TT.hero(); const n = await R.multi(3); R.fullhp(); R.big(); const E = R.live(); const o = nightmare; let nm = 0; nightmare = function(e){ nm++; return o.apply(this, arguments); };
   const log = [];

@@ -492,6 +492,7 @@ R('''  if(heroList().every(x => x.turnDone)){ await sleep(600); return checkTeam
   '''  checkHeroDeaths(); for(const h of heroList()) if(h.dead) h.turnDone = true;
   if(allHeroesDead()){ await sleep(400); return defeat(); }
   if(heroList().every(x => x.turnDone)){ await sleep(600); return checkTeamDone(); }   // niemand''')
+R('''go.disabled = !!done; if(slots.length > 1) go.textContent = done''', '''go.disabled = !!done; if(slots.length < 2) go.textContent = 'Continue'; else go.textContent = done''')
 R('''localStorage.getItem(SEEN_KEY)) || []; }''', '''localStorage.getItem(SEEN_KEY)); return Array.isArray(o) ? o : []; }''')
 R('''const storedSeen = () => { try { return JSON''', '''const storedSeen = () => { try { const o = JSON''')
 R("""    h.guardLock = false;                                               // Unbreakable Will+: endet mit dem nächsten eigenen Zug""",

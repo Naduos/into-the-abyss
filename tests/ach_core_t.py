@@ -16,7 +16,7 @@ ELS = "achListElites()"
 FALL = "const h2 = heroList()[1]; h2.hp = 0; checkHeroDeaths(); await TT.idle();"
 def rep(js): return js
 def abyss_boss(lst): return f"for(const b of {lst}){{ await TT.fight('normal',{{biome:b}}); S.special={{boss:true,name:'B'}}; await TT.killAll(); }}"
-def ev_all(skip): return f"""const L = achListEvents(); for(const t of L.slice(0, L.length - {skip})){{ const bio = Object.keys(BIOME_EVENTS).find(b => BIOME_EVENTS[b].includes(t)); if(bio){{ S.biome = bio; }} S.phase = 'map'; S.eventsSeen = achListEvents().filter(x => x !== t); await enterRoom('event'); await TT.idle(100); }}"""
+def ev_all(skip): return f"""const L = achListEvents(); for(const t of L.slice(0, L.length - {skip})){{ const bio = Object.keys(BIOME_EVENTS).find(b => BIOME_EVENTS[b].includes(t)); if(bio){{ S.biome = bio; }} S.biomeIdx = 1; /* Arena erst ab Biom 2 */ S.phase = 'map'; S.eventsSeen = achListEvents().filter(x => x !== t); await enterRoom('event'); await TT.idle(100); }}"""
 GEM = lambda tier, n=3: f"const h = TT.hero(); S.phase = 'post'; S.post = S.post || {{}}; S.post[h.id] = S.post[h.id] || {{kind:'reward', picked:true, gemsDone:true, ready:false, cards:[], foils:[], bonus:[]}}; const ids = []; for(let i=0;i<{n};i++){{ const g = {{id:uid++, type:GEM_ORDER[0], tier:{tier}}}; h.gems.push(g); ids.push(g.id); }} dispatch({{t:'fuse', h:h.id, gems:ids}}); await TT.idle();"
 HIT = "await TT.hit(e);"
 def el(id, js): return f"await TT.eliteFight('{id}'); const e0 = S.enemies.find(x => x.elk === '{id}') || S.enemies[0]; {js}"

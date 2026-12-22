@@ -4,7 +4,7 @@ import asyncio, json, os, shutil, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ach_spec_t as T
 from playwright.async_api import async_playwright
-G2 = '/tmp/b/g2.html'
+G2 = '/tmp/b/as2' + '.html'
 async def page(p, party, specs, roles, off=False):
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'])
     pg = await b.new_page(viewport={'width':1280, 'height':720}); errs = []

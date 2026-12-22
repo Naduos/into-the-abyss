@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     ids = p.evaluate("Object.keys(CARD_BACKS)")
     names = p.evaluate("Object.fromEntries(Object.keys(CARD_BACKS).map(k => [k, CARD_BACKS[k].name]))")
     # alle Ruecken freischalten wie im Spiel (Speicher der Achievement-Belohnungen)
-    p.evaluate("() => { localStorage.removeItem('abyssCbAll'); const s = achLoad(); s.cb = s.cb || {}; Object.keys(CARD_BACKS).forEach(k => { if(k !== 'abyss') s.cb[k] = Date.now(); }); achFlush(); }")
+    p.evaluate("() => { localStorage.removeItem('abyssCbAll'); const s = achLoad(); s.cb = s.cb || {}; { const m = metaLoad(); m.xp = metaXpForLevel(60); m.lvl = 60; metaFlush(); } Object.keys(CARD_BACKS).forEach(k => { if(k !== 'abyss') s.cb[k] = Date.now(); }); achFlush(); }")
     rows = []
     for cid in ids:
         ok_set = p.evaluate("id => setCardBack(id)", cid)

@@ -30,11 +30,11 @@ J['sec_nothing'] = (['knight'], None, """
 J['sec_jammed'] = (['knight'], None, """
   await R.evRoom('replicator', 'citadel'); const ev = S.event; return {t:ev && ev.type, ev:Object.keys(ev || {}).join(','), pend:JSON.stringify(ev && ev.pend).slice(0, 200), got:achGot('sec_jammed'), want:false};""")
 J['sp_gladiator_2'] = (['knight'], ['gladiator'], """
-  R.fullhp(); await R.evRoom('arena', 'forest'); const h = TT.hero(); const o = {t:S.event && S.event.type};
+  R.fullhp(); S.biomeIdx = 1; /* Arena erst ab Biom 2 */ await R.evRoom('arena', 'forest'); const h = TT.hero(); const o = {t:S.event && S.event.type};
   dispatch({t:'ev', op:'arena', h:h.id, tier:'hard'}); await TT.idle(); await sleep(1500); o.arena = S.arena; o.kind = S.fightKind; o.en = S.enemies.length; o.hard = S.difficulty;
   R.big && 0; await R.killAll(); await sleep(400); o.got = achGot('sp_gladiator_2'); return {o, got:o.got, want:true};""")
 J['sp_gladiator_2n'] = (['knight'], ['gladiator'], """
-  R.fullhp(); await R.evRoom('arena', 'forest'); const h = TT.hero(); dispatch({t:'ev', op:'arena', h:h.id, tier:'medium'}); await TT.idle(); await sleep(1500); const a = S.arena; await R.killAll(); await sleep(400); return {a, got:achGot('sp_gladiator_2'), want:false};""")
+  R.fullhp(); S.biomeIdx = 1; /* Arena erst ab Biom 2 */ await R.evRoom('arena', 'forest'); const h = TT.hero(); dispatch({t:'ev', op:'arena', h:h.id, tier:'medium'}); await TT.idle(); await sleep(1500); const a = S.arena; await R.killAll(); await sleep(400); return {a, got:achGot('sp_gladiator_2'), want:false};""")
 async def main():
     only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
     p, b, pg, errs = await rlaunch(); await pg.evaluate(OV); await pg.evaluate(CJ); res = {}

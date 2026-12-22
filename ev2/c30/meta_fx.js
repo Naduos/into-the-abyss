@@ -123,7 +123,8 @@ function mfxStartRng(){      // zufaellige Aufwertungen im Startdeck (Seed-RNG, 
     updateUnit(h); }
 }
 const mfxReforgeN = h => (metaHas(h, 'CM3') ? 1 : 0) + (metaHas(h, 'CN2') ? 2 : 0);
-{ const _as = afterSpecs; afterSpecs = function(){
+{ const _as = afterSpecs; META_FX.dflt = () => { try { mfxStartRng(); } catch(e){ console.error(e); } return _as(); };   // wer waehrend des Reforge beitritt, hat afterSpecs nie ausgefuehrt
+  afterSpecs = function(){
   try { mfxSetMeta(); mfxStartFlat(); } catch(e){ console.error(e); }
   S.mfx = {hb:-1, el:{}, rf:null, vf:-1, shopN:0};
   const rf = {}; let any = false;
@@ -147,7 +148,7 @@ function mfxRfAction(a){
   else if(a.k === 'rfopt' && q.step === 1){ const key = q.opt[a.i | 0]; if(!key) return; const i = h.deck.findIndex(x => x.id === q.old); if(i < 0) return;
     h.deck[i] = newCard(key); q.left--; q.step = 0; q.old = null; q.opt = []; if(q.left <= 0) q.done = true; }
   else return;
-  if(Object.values(st).every(x => x.done)){ S.mfx.rf = null; try { hideOverlay(); } catch(e){} const f = META_FX.after; META_FX.after = null; if(f){ f(); try { refreshUI(); } catch(e){} } }
+  if(Object.values(st).every(x => x.done)){ S.mfx.rf = null; try { hideOverlay(); } catch(e){} const f = META_FX.after || META_FX.dflt; META_FX.after = null; if(f){ f(); try { refreshUI(); } catch(e){} } }
   else mfxRfRender();
 }
 function mfxRfRender(){

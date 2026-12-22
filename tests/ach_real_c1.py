@@ -27,7 +27,7 @@ J['sp_templar_2'] = (['knight'], ['templar'], """
   /* Gegenprobe: bis hierher 15 Heilung + 25 Block */
   await R.turn(h, ['playonhands'], h, {energy:6}); ev.push([h.hp - hp0, h.block]); const g2 = achGot('sp_templar_2');
   await R.turn(h, ['holyrecovery','shieldfaith'], h, {energy:6}); ev.push([h.hp - hp0, h.block]); await sleep(300);
-  return {ev, g1, g2, got:achGot('sp_templar_2'), want:false};""")
+  return {ev, g1, g2, got:achGot('sp_templar_2'), want:ev[2][0] >= 30 && ev[2][1] >= 30};""")
 J['sp_barbarian_1'] = (['knight'], ['barbarian'], """
   R.fullhp(); const h = TT.hero(); h.hp = 3; await R.killAll(); await sleep(300); return {got:achGot('sp_barbarian_1'), want:true, hp:h.hp};""")
 J['sp_barbarian_1n'] = (['knight'], ['barbarian'], """

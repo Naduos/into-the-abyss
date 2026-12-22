@@ -11,7 +11,7 @@
 (() => {
   const LK = {st:'idle', t:0, ev:null, rend:0, disp:false};
   const now = () => performance.now();
-  const EXN = new WeakMap(), ACC = new WeakMap(), RUN = new Map();           // ausgefuehrt je Platz / zuletzt angenommene Marke je Platz / laufende Aktionen (Schluessel -> Anzahl)
+  const ACC = new WeakMap(), RUN = new Map();           // (ausgefuehrt je Platz steht in ev.lkN, damit Snapshots es mitnehmen)  zuletzt angenommene Marke je Platz / laufende Aktionen (Schluessel -> Anzahl)
   const slotOf = a => { try { return a && a.h && S.roles ? S.roles[a.h] : null; } catch(e){ return null; } };
   const keyOf = a => { try { const o = {...a}; delete o.n; delete o.ts; delete o.rg; return JSON.stringify(o); } catch(e){ return ''; } };
   const SEL = 'button, [role="button"], .ev2-obj, .pickable, .ar-item, .evx-fight, .evx-avote, .evx-opt, .door, .fdg, .gdon, .buddyopt, .buddyhero, .cit-gbtn';
@@ -50,7 +50,7 @@
           tryRelease();
           if(LK.st === 'flight') return;                                                               // verworfen: Aktion laeuft noch
           const sl = slotOf(a), ev = S.event;
-          if(sl && ev){ const m = EXN.get(ev); a.n = m && m[sl] || 0; }
+          if(sl && ev){ a.n = (ev.lkN || {})[sl] || 0; }
           LK.st = 'flight'; LK.t = now(); LK.ev = ev; LK.disp = true;
         }
       } catch(x){}
@@ -59,7 +59,7 @@
   /* 3. Ausfuehrung: zaehlen (auf allen Rechnern gleich) und laufende Aktionen merken */
   { const _ea = eventAction; eventAction = async function(a){
       let k = null;
-      try { const ev = S.event, sl = slotOf(a); if(ev && sl && a.t === 'ev'){ let m = EXN.get(ev); if(!m) EXN.set(ev, m = {}); m[sl] = (m[sl] || 0) + 1; } k = keyOf(a); RUN.set(k, (RUN.get(k) || 0) + 1); } catch(x){}
+      try { const ev = S.event, sl = slotOf(a); if(ev && sl && a.t === 'ev'){ const m = ev.lkN || (ev.lkN = {}); m[sl] = (m[sl] || 0) + 1; } k = keyOf(a); RUN.set(k, (RUN.get(k) || 0) + 1); } catch(x){}
       try { return await _ea.apply(this, arguments); }
       finally { if(k != null){ const c = (RUN.get(k) || 1) - 1; if(c > 0) RUN.set(k, c); else RUN.delete(k); } } }; }
 
@@ -79,6 +79,15 @@
   /* 5. "Bildschirm neu aufgebaut" */
   { const _se = showEvent; showEvent = function(){ const r = _se.apply(this, arguments); LK.rend = now(); return r; }; }
   { const _s2 = ev2Show; ev2Show = function(){ const r = _s2.apply(this, arguments); LK.rend = now(); return r; }; }
+
+  /* 6. Mitspieler geht (assign), waehrend auf ihn gewartet wird: offene Bestaetigungen neu einholen, sonst wartet das Spiel ewig auf den leeren Platz.
+     Laeuft auf allen Rechnern und beim Nachspielen eines Spielstands gleich. */
+  { const _ex = execute; execute = async function(a){ const r = await _ex.apply(this, arguments);
+      if(a && a.t === 'assign') try {
+        S.biomeOk = {}; S.deeperVote = {}; S.mapVote = {}; if(S.event) S.event.leaveOk = {}; if(S.fin && S.fin.ready) S.fin.ready = {};
+        if(!PREVIEW){ if(!FASTFWD) refreshUI(); if(S.mfx && S.mfx.rf) mfxRfRender(); }   // Reforge-Fenster auch beim Nachspielen, danach zeichnet es niemand mehr neu
+      } catch(x){ console.error('assign', x); }
+      return r; }; }
 
   window.EVLK = {LK, free, tryRelease, state:() => LK.st};
 })();
