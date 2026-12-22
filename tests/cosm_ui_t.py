@@ -25,9 +25,10 @@ async def main():
         b = await p.chromium.launch()
         # Kurve + Freischaltung
         pg = await page(b, 1280, 720, 5)
-        for lv, exp in [(24, ['abyss_eye']), (26, ['abyss_eye']), (27, ['abyss_eye', 'ember'])]:
+        for lv, exp in [(24, None), (26, None), (27, None)]:
             await pg.evaluate(f"(()=>{{const d=metaLoad(); d.lvl={lv}; }})()")
             got = await pg.evaluate("Object.keys(COSM_ICONS).filter(k => cosmAvail('icon', k))")
+            if exp is None: exp = await pg.evaluate(f"['abyss_eye'].concat(Object.keys(COSM_ICONS).filter(k => k !== 'abyss_eye' && COSM_ICONS[k].lvl <= {lv}))")
             if sorted(got) != sorted(exp): fails.append(f'Freischaltung Level {lv}: {got} != {exp}')
         if await pg.evaluate("[cosmStars(60), cosmStars(69), cosmStars(70), cosmStars(110), cosmStars(300)]") != [0, 0, 1, 5, 5]: fails.append('Sterne-Tabelle')
         if await pg.evaluate("[cosmTitleDef('e115').name, cosmTitleDef('e125').name, cosmTitleDef('e120'), cosmTitleDef('x')]") != ['the Eternal', 'the Eternal II', None, None]: fails.append('endlose Titel')

@@ -280,9 +280,10 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #heroSelect .mu-hsbtn b{font:700 11px Inter,sans-serif;color:#ffd870;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.4)}
 #heroSelect .mu-hsbtn .mu-new{top:-6px;right:-6px}
 /* Run-Ende */
-.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.mu-rx{position:relative;z-index:3;flex:none;width:236px;height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .mu-rx.on{opacity:1;transform:none}
-.mu-rx.l{left:30px}.mu-rx.r{right:30px;cursor:pointer}
+.mu-rx.l{justify-self:start}.mu-rx.r{justify-self:end;cursor:pointer}
+.rc-btns.has-rx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px}.rc-btns.has-rx .mu-rxm{display:flex;justify-content:center;gap:14px;align-items:center}
 .mu-rx > div:not(.mu-bdg){flex:1;min-width:0}
 .mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
 .mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}
@@ -671,7 +672,8 @@ function muRunEnd(won, instant){
   const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
   R.innerHTML = `<i class="mu-rg"></i><div><small><span>${muIco('tp', 12)}Talent points</span><em>${G.ptsBefore} / ${max}</em></small>${muStones(G.ptsBefore)}</div>`;
   R.onclick = ev => { ev.stopPropagation(); let sp = null; try { const H = heroList(), me = S.mode === 'guest' ? H.find(h => h.owner === NET.me) : H[0]; sp = (me || H[0]).spec; } catch(e){} muOpenTree(sp); };
-  host.appendChild(L); host.appendChild(R);
+  const bt = host.querySelector('.rc-btns');   // Kaesten sitzen in der Knopfleiste (links/rechts der Knoepfe), nichts liegt mehr ueber den Highlights
+  if(bt){ const mid = document.createElement('div'); mid.className = 'mu-rxm'; while(bt.firstChild) mid.appendChild(bt.firstChild); bt.append(L, mid, R); bt.classList.add('has-rx'); } else { host.appendChild(L); host.appendChild(R); }
   const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), nxx = L.querySelector('.mu-rxx'), bdg = L.querySelector('.mu-bdg');
   const ptsEm = R.querySelector('small em'), stones = R.querySelectorAll('.mu-stones i');
   const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; nxx.innerHTML = `Next: <b>Level ${lvl + 1}</b>, ${typeof cosmNextTxt === 'function' ? muEsc(cosmNextTxt(lvl + 1)) : lvl + 1 <= max ? '+1 talent point' : '+1 level'}`; return p; };

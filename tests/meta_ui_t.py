@@ -112,6 +112,10 @@ async def run_res(b, W, H):
         for i, t in enumerate([800, 450, 350, 300, 400, 1200]):
             await pg.wait_for_timeout(t); await pg.screenshot(path=f'{OUT}runend_{i}_{tag}.png')
     await pg.wait_for_function("!document.querySelector('#rcp .fxs') && document.querySelector('#rcp .mu-rx.l[data-done]') && [...document.querySelectorAll('#rcp .mu-rx *')].every(e => !e.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.getTiming().iterations !== Infinity))", timeout=20000)
+    ov = await pg.evaluate("""(()=>{ const q = s => [...document.querySelectorAll('#rcp ' + s)].map(e => [s, e.getBoundingClientRect()]); const A = [...q('.rc-head'), ...q('.rc-jr'), ...q('.rc-heroes'), ...q('.rc-hls'), ...q('.mu-rx'), ...q('.rc-btns button'), ...q('.rc-btns .rc-wait')], bad = [];
+      for(let i = 0; i < A.length; i++) for(let j = i + 1; j < A.length; j++){ const a = A[i][1], b = A[j][1]; if(!(a.right <= b.left + .5 || b.right <= a.left + .5 || a.bottom <= b.top + .5 || b.bottom <= a.top + .5)) bad.push(A[i][0] + ' x ' + A[j][0]); }
+      return bad; })()""")
+    if ov: fails.append(tag + ' Run-Ende: Kaesten ueberlappen ' + str(ov))
     chk(tag + ' Run-Ende', await pg.evaluate(PROBE, [RUN, '#rcp', None])); await shot('runend')
     st = await pg.evaluate("(()=>({lv:document.querySelector('.mu-rx.l .mu-bn span').textContent, xp:document.querySelector('.mu-rx.l small em').textContent, pts:document.querySelectorAll('.mu-rx.r .mu-stones i.on').length, glow:document.querySelector('.mu-rx.r').classList.contains('glow')}))()")
     if st['lv'] != '8' or st['xp'] != '+' + str(await pg.evaluate("META.lastGain.gained.toLocaleString('en-US')")) + ' XP' or st['pts'] != 8 or not st['glow']: fails.append(f'{tag} Run-Ende Endstand falsch {st}')
