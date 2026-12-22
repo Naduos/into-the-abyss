@@ -39,7 +39,7 @@ function mcStats(h, c, s){
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
   try { if(K && (K.atk || K.dmgc) && mcOn(h) && mcAnyCls()){ const sp = h.spec;
     if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
-    if(sp === 'assassin' && metaHas(h, 'MCR') && (h.status.invis || h._mcInv) && !(K.mcInvT = K.mcInvT || new Set()).has(t)){ K.mcInvT.add(t); amount += 3; }   // Text ohne "per hit": einmal je Karte und Ziel
+    if(sp === 'assassin' && metaHas(h, 'MCR') && (h.status.invis || h._mcInv)) amount += 3;   // pro Treffer (Nutzer 22.12.)
     if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
     if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
     if(sp === 'drunkmaster' && t && !t.hero){
