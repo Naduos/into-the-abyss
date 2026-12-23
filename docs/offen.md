@@ -2,6 +2,11 @@
 
 Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Neues ergänzen.
 
+## Kartenanimationen: Maßstab und zweiter Durchgang (Nutzer 23.12.)
+- Wörtlich: "Thornwarden Kartenanimation sind mega. Für mich eine 5/5 - nach diesem maßstab alle anderen Animationen nochmal prüfen, alles was unter 4,5 ist nochmal neu animieren an Kartenanimationen (für alle anderen Klassen) - erst, wenn du mit dem ersten Durchgang bei allen durch bist. So hochwertig sollen aber alle sein!"
+- Erster Durchgang: alle Klassen, jede Karte mindestens 4,7, einbauen, Video je Klasse.
+- Danach zweiter Durchgang: jede Karte aller anderen Klassen neben den Thornwarden-Karten gleicher Seltenheit ansehen und neu benoten (nicht vom selben Agenten, der sie gezeichnet hat). Auch die älteren eigenen Animationen (`CANIM.old`, `card()`-Einträge) mitprüfen. Unter 4,5 neu animieren.
+
 ## Auftrag nach den Heldenmodellen (Nutzer 23.12.)
 - Wörtlich: "Wenn du alle Charakter Avatare fertig hast, überarbeite nochmal alle Angriffsanimationen vom Spieler und von den Gegnern. Sie sollen alle mindestens mit 4,7 von 5 bewertet sein, so oft animierst du sie neu. Wie lange du dafür brauchst ist egal, aber du musst es erreichen."
 - Umfang: alle Subklassen (`ATK_DEFS`/`ATK_FX`, je Einzel/Multi/Area/Pierce) mit den neuen Heldenmodellen (Angriffspose des Körpers + Effekt), alle normalen Gegner, Elites, Event-Gegner und Bosse (`EATK`). Zuerst Bestand als Video sichten und benoten, dann klassen- bzw. biomweise neu.
