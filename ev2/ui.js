@@ -29,7 +29,7 @@ function ev2Show(){
      spielen ihre Einblend-Animation nicht erneut ab (nur neue Marken poppen). */
   /* 13.12.: Vergleich ohne SVG-Uid-Suffixe (heroPortrait/svgUid zählt bei jedem Aufruf hoch, sonst war das HTML nie gleich und alles wurde neu
      aufgebaut). Das eigene Auswahlfenster (ev2-claim) bleibt stehen, solange es sich nicht ändert – nur der Teil darüber wird ersetzt. */
-  const nU = x => x.replace(/_u\d+(?=[")])/g, '_u');
+  const nU = svgSig;
   const uiN = nU(uiHtml), clN = nU(claimHtml), oldClaim = ui.querySelector(':scope > .ev2-claim');
   const sameUi = ui._h === uiN && ui._tw === ev.tieWin && ui._ch === clN && !!ui.querySelector('.ev2-scroll');
   if(!sameUi){

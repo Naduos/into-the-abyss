@@ -369,7 +369,7 @@ function tplViewerDeco(){
    gleicher Held und unveränderter Inhalt -> das sichtbare Raster bleibt unangetastet (Scroll, Hover, keine Einblendung); sonst wird der neue
    Inhalt übernommen und die Scrollposition je Bereich wiederhergestellt. Reine Darstellung, kein Zustand. */
 const TPL_INV_SC = ['.tpl-deck', '.tpl-left', '.tpl-gems', '.tpl-pas'];
-const tplInvSig = g => g.innerHTML.replace(/_u\d+(?=[")#])/g, '_u').replace(/animation-delay:[^;"]*;?/g, '');
+const tplInvSig = g => svgSig(g.innerHTML).replace(/animation-delay:[^;"]*;?/g, '');
 { const _si = showInventory; showInventory = function(){
     const v = document.getElementById('viewer'), real = document.getElementById('vGrid'), was = !!(v && real && v.classList.contains('show') && v.classList.contains('tpl-inv'));
     let tmp = null;

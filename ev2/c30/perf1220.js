@@ -25,6 +25,9 @@
      Abschaltbar mit window.PF_NOMEMO = true (Vergleichstest tests/perf_memo_t.py).
    - Zaehler PF_RH_N: cwUiRefresh (chain_ui.js) laesst seinen Nachzuegler-Aufbau aus, wenn seitdem schon neu aufgebaut wurde.
    Beide Huellen erst nach dem Laden setzen, damit sie die aeussersten sind. */
+/* - renderHand (23.12.): vergleicht per svgSig ohne hochzaehlende SVG-IDs, unveraenderte Hand bleibt stehen. Eine ausgespielte Karte ist weggeflogen
+     (.playing, unsichtbar): kommt dieselbe Karte an dieselbe Stelle zurueck, muss sie neu gebaut werden. */
+{ const _li = c3LimboIn; c3LimboIn = function(h, c){ try { if(!PREVIEW) for(const el of $('#hand').children) if(el._card === c) el._out = true; } catch(e){} return _li.apply(this, arguments); }; }
 window.PF_RH_N = 0; window.PF_ST_HIT = 0;   /* PF_ST_HIT: Treffer im Zwischenspeicher (nur fuer die Messung) */
 setTimeout(() => {
   let SM = null;

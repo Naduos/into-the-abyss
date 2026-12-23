@@ -101,7 +101,7 @@ function dsPost(el, ctx){
   if(!isD || !h3){ if(blk) blk.remove(); return; }
   const html = dsBlockHtml(ctx);
   if(!blk){ blk = document.createElement('div'); blk.className = 'ds-box'; h3.appendChild(blk); }
-  if(blk._h !== html){ blk._h = html; blk.innerHTML = html; }
+  const hs = svgSig(html); if(blk._h !== hs){ blk._h = hs; blk.innerHTML = html; }
   { const ov = dsOwnerView(ctx); blk.classList.toggle('need', ov.mine && C3DS.mine.length < 2); }   // sanftes Blinken, solange nicht genau 2 gewaehlt
   if(C3DS.flash.length){                                              // neue Paket-Karten kurz hervorheben
     const uniq = [...new Set(dsDeck(C3DS.view))], grid = box.querySelector('.hs-cards');

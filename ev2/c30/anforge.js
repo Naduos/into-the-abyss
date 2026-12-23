@@ -12,7 +12,7 @@ const ANF_RIFT = `<svg viewBox="0 0 24 24"><path d="M12 1.8c2.6 3.4 3.8 6.8 3.8 
 /* Forge-Ansicht sichtbar? (gleiche Bedingung wie das alte Fenster: Entscheider immer, andere bis sie "Back" druecken) */
 function anfForgeOn(ev){ try { return !!(ev && ev.type === 'forge' && ev.view && (decider() || evUi.noView !== ev.viewN)); } catch(e){ return false; } }
 const anfOn = ev => !!ev && ((ev.type === 'anomaly' && ev.entered) || anfForgeOn(ev));
-const anfN = x => String(x).replace(/_u\d+(?=[")])/g, '_u');
+const anfN = svgSig;
 const anfEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
 const anfGold = n => `<span class="anf-gold">${coinIcon}<b>${n}</b></span>`;
 

@@ -9,7 +9,7 @@ CLASSES = ['knight', 'mage', 'assassin', 'ranger', 'brawler', 'soulbinder', 'eld
 JS = r"""async ([cls, spec, oth]) => {
   await TT.boot([cls, oth], {specs:[spec, SPECS[oth][0].id], seed:7}); await TT.fight('normal'); await TT.idle();
   const h = S.heroes[cls], o = S.heroes[oth], hand = document.getElementById('hand'); window.PF_CHECK = true; window.PF_BAD = [];
-  const pool = cardPool(h.id, h.spec).filter(k => CARDS[k]); const R = {n:0, html:[], bad:[]}; const norm = s => s.replace(/--(ph|wad): *[^;"]*;?/g, '').replace(/animation-delay: *[^;"]*;?/g, '');  // zeitabhaengige Animationsphasen
+  const pool = cardPool(h.id, h.spec).filter(k => CARDS[k]); const R = {n:0, html:[], bad:[]}; const norm = s => svgSig(s).replace(/ data-uq="\d+"/g, '').replace(/--(ph|wad): *[^;"]*;?/g, '').replace(/animation-delay: *[^;"]*;?/g, '');  // zeitabhaengige Animationsphasen
   const gemsFor = i => i % 3 === 0 ? [] : i % 3 === 1 ? [{type:'damage', tier:3}] : [{type:Object.keys(GEM_TYPES)[i % Object.keys(GEM_TYPES).length], tier:4}];
   const states = [['base', () => {}], ['sel', () => { S.selected = 0; S.selKind = 'enemy'; }]];
   if(spec === 'celestial') states.push(['wrath', () => { h.m2.wrath = 1; }]);

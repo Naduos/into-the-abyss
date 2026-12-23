@@ -310,7 +310,7 @@ for(const t of ['normal', 'elite', 'event', 'camp', 'shop', 'boss']){ const _i =
    starteten neu, Hover ging verloren. Ändert sich nur die Stimmverteilung (gleicher Raum, gleiche Türen, gleiche Tür-Infos), werden nur
    Pips und die Klassen voted/myvote der Türen angepasst; vorhandene Pips bleiben stehen (keine erneute Einblendung). Rein lokal, kein Zustand. */
 { const _smv = showMap;
-  const nU = x => String(x).replace(/_u\d+(?=\\*[")])/g, '_u');   // svgUid-Suffixe (auch JSON-maskiert) ignorieren
+  const nU = svgSig;   // hochzaehlende SVG-IDs (auch JSON-maskiert) ignorieren
   const sigOf = () => nU(JSON.stringify([S.room, S.mapOpts, decider(), S.biome, S.biomeIdx || 0, S.sinceElite, S.mode, (S.party || []).find(mine), S.mapOpts.length === 1 && S.mapOpts[0] === 'elite' && S.sinceElite >= 4, (S.mapOpts || []).map(t => doorInfo(t) + evDoorInfo(t) + ROOM_TYPES[t].icon())]));
   const patch = doors => {
     const votes = S.mapVote || {}, multi = S.mode !== 'solo', me = (S.party || []).find(mine), mySl = me && S.roles[me];

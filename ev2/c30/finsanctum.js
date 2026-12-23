@@ -101,7 +101,7 @@ function fin3Main(){
     <div class="ev2-heroes snc-strip">${strip}</div><div class="ev2-objs n4">${objs}</div>
     <div class="evx-btns"><button class="evx-btn pri bv-ready${myR ? ' mine' : ''}" id="sncReady">${myR ? 'Ready (click to undo)' : 'Ready'}<span class="ev2-bpips">${multi ? pips : ''}</span></button></div>
     <p class="evx-note">${multi ? `Everyone must be ready (${nR}/${slots.length}). ` : ''}${hint}</p></div></div>`;
-  if(ui._h !== html){ ui.innerHTML = html; ui._h = html; }
+  const hs = svgSig(html); if(ui._h !== hs){ ui.innerHTML = html; ui._h = hs; }
   ui.querySelectorAll('.snc-hero').forEach(b => b.onclick = () => { if(b.disabled) return; fin3Sel = b.dataset.h; fin3Last = null; ui._h = null; fin3Show(); });
   ui.querySelectorAll('.ev2-obj.snc-st').forEach(b => b.onclick = () => { if(!b.disabled) fin3Pick(b.dataset.v, b); });
   const rb = $('#sncReady'); if(rb) rb.onclick = () => {

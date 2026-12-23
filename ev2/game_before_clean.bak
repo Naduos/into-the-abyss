@@ -4670,6 +4670,11 @@ for(let i = 0; i <= 4; i++) SPEC_ART['acolyte_' + i] = acolyteArt(i);
 let SVG_UID = 0;
 function svgUid(svg){ if(!svg || svg.indexOf('id="') < 0) return svg || ''; const sfx = '_u' + (++SVG_UID);
   return svg.replace(/id="([^"]+)"/g, (m, id) => `id="${id}${sfx}"`).replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${id}${sfx})`).replace(/href="#([^"]+)"/g, (m, id) => `href="#${id}${sfx}"`); }
+/* Vergleichsform von erzeugtem HTML: hochzaehlende SVG-IDs (svgUid _uN, Kartenbilder r2vN_, Prisma pzN …) werden samt url(#…)/href der Reihe nach
+   durchnummeriert. Gleicher Inhalt = gleicher Text, auch wenn die IDs weitergezaehlt haben. Nur zum Vergleichen, nie einsetzen (IDs waeren doppelt). */
+function svgSig(html){ let h = String(html); if(h.indexOf(' id=') < 0) return h; const M = new Map();
+  h = h.replace(/(\sid=\\?")([^"\\]*\d[^"\\]*|eih[^"\\]*)/g, (m, a, id) => { let k = M.get(id); if(k === undefined) M.set(id, k = M.size); return a + '~' + k; });
+  return M.size ? h.replace(/(url\((?:\\?["']|&quot;)?#|\shref=\\?"#)([^)"'&\\]+)/g, (m, a, id) => { const k = M.get(id); return k === undefined ? m : a + '~' + k; }) : h; }
 SPEC_ART.acolyte = SPEC_ART.acolyte_0;
 SPEC_ART.dreamweaver = `<svg width="150" height="176" viewBox="-13 -8 150 176">
 <ellipse cx="62" cy="158" rx="42" ry="6" fill="#000" opacity=".4"/>
@@ -9283,14 +9288,16 @@ function renderHand(newIds = []){ if(PREVIEW) return;
     els.push(el);
   });
   // Unveränderte Hand nicht neu aufbauen (sonst wackeln/verschwinden Karten, wenn ein Mitspieler etwas tut)
-  const sig = els.map(e => e.outerHTML);
+  // Verglichen wird ohne hochzaehlende SVG-IDs und ohne Zieh-Animation; eine bereits ausgespielte Karte (_out) wird immer neu gebaut
+  const sig = els.map(e => svgSig(e.classList.contains('drawn') ? e.outerHTML.replace(' drawn', '').replace(/\s*animation-delay: ?[^;"]*;/, '') : e.outerHTML));
   const old = hand._sig, oldEls = [...hand.children];
-  if(!newIds.length && old && old.length === sig.length && sig.every((x, k) => x === old[k] && oldEls[k] && oldEls[k]._card === els[k]._card)) return;
+  if(!newIds.length && old && old.length === sig.length && sig.every((x, k) => x === old[k] && oldEls[k] && oldEls[k]._card === els[k]._card && !oldEls[k]._out)) return;
   hand.innerHTML = ''; hideLinkGhost();
   els.forEach(el => { hand.appendChild(el); if(handHover && el._card.id === handHover && !DRAG.active){ el.classList.add('keephov'); showKeywords(el, el._card); if(el._card.link) showLinkGhost(el, el._card); } });
   const kh = els.find(el => el.classList.contains('keephov'));
   if(!kh) hideKeywords();
   else requestAnimationFrame(() => requestAnimationFrame(() => { const at = document.elementFromPoint(LASTPTR.x, LASTPTR.y); if(kh.isConnected && !(at && at.closest('.card') === kh)){ kh.classList.remove('keephov'); if(handHover === kh._card.id) handHover = null; hideKeywords(); hideLinkGhost(); } }));
+  if(newIds.length) els.forEach(el => { if(el.classList.contains('drawn')) el.addEventListener('animationend', ev => { if(ev.animationName === 'drawIn'){ el.classList.remove('drawn'); el.style.animationDelay = ''; } }); });   // sonst startet drawIn nach jeder anderen Karten-Animation neu
   hand._sig = sig;
 }
 /* Chainweaver: Partnerkarte beim Drüberfahren transparent darüber zeigen, mit lila Kette verbunden */
