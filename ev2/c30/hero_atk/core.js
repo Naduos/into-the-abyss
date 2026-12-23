@@ -67,7 +67,7 @@ const HATK = window.HATK = (() => {
   /* von außen beendet (Ruhe-Moment, Tod, Treffer-Pose): Teile gehören sofort dem neuen Clip, die Figur gleitet heim */
   /* der Held fällt mitten im Schlag: Schwungspur, noch ausstehende Treffer und Klänge gehen mit ihm. Die Schadenszahl steht schon fest und kommt trotzdem */
   function kill(R){ (R.tms || []).forEach(clearTimeout); (R.nod || []).forEach(d => d.remove()); (R.aud || []).forEach(g => { try { g.disconnect(); } catch(x){} }); R.tms = []; R.nod = []; R.aud = []; }
-  let AUD = null; const rec1 = (R, f) => { const L = FX.L(), a = new Set(L.children), p = AUD; AUD = R.aud = (R.aud || []).slice(-40); try { return f(); } finally { AUD = p; R.nod = (R.nod || []).filter(d => d.isConnected).concat([...FX.L().children].filter(d => !a.has(d))); } };     // merkt sich, was zu diesem Helden gehört
+  let QUI = 1e9, AUD = null; const rec1 = (R, f) => { const L = FX.L(), a = new Set(L.children), p = AUD; AUD = R.aud = (R.aud || []).slice(-40); try { return f(); } finally { AUD = p; R.nod = (R.nod || []).filter(d => d.isConnected).concat([...FX.L().children].filter(d => !a.has(d))); } };     // merkt sich, was zu diesem Helden gehört
   function drop(R){ const g = R.g; if(R.h.dead) kill(R); end(R, 1); R.g = [0, 0]; if(R.sh) R.sh.style.transform = ''; if(Math.abs(g[0]) > 1) glide(R.svg, R.css, g); else rootOff(R); }
   function glide(svg, css, g){ const x = g[0] / css, y = g[1] / css, st = svg.style; st.transform = ''; st.transformOrigin = ''; cast(svg, 0, 0); const a = svg.animate([{transform:`translate(${n(x)}px,${n(y)}px)`}, {transform:`translate(${n(x * .5)}px,${n(y * .5 - 10)}px)`}, {transform:'translate(0,0)'}], {duration:T_(260), easing:'ease-in-out', composite:'add', id:'hatkHome'}); return a; }
 
@@ -77,8 +77,15 @@ const HATK = window.HATK = (() => {
   const TG = new WeakMap();                                 // Held -> gewähltes Ziel der laufenden Karte (nicht am Helden selbst: das läge im Spielstand und im Koop-Abgleich)
   const ATM = new WeakMap();                                // Ziel -> Schadenszeitpunkt (ms), für die Zahl über dem Gegner
   { const _fire = gxDqFire; gxDqFire = function(t, ms){ if(ATM.has(t)){ ms = ATM.get(t); ATM.delete(t); } return _fire.call(this, t, ms); }; }
-  /* Gegner federt zurück: dx/dy in px, r in Grad, um den Fußpunkt */
-  function react(u, o = {}){ const sp = u && u.el && u.el.querySelector('.sprite'); if(!sp) return; const z = 1, dx = (o.dx == null ? 12 : o.dx) * z, dy = o.dy || 0, r = o.r == null ? 5 : o.r, sq = o.sq || 0, org = getComputedStyle(sp).transformOrigin;
+  /* Fehlschlag ("Miss!", Sandsturm): der Schlag läuft trotzdem. Geschosse fliegen über das Ziel hinweg, ein Hieb geht ins Leere, Treffer und Aufprallklang entfallen, das Wort kommt erst zur Trefferzeit */
+  const MISS = new WeakSet(), away = (b, z) => b && {...b, x:b.x + b.w * .6 + 24 * z, cx:b.cx + b.w * .6 + 24 * z, front:b.front + b.w * .6 + 24 * z, back:b.back + b.w * .6 + 24 * z, y:b.y - b.h * .68, top:b.top - b.h * .68, cy:b.cy - b.h * .68};
+  { const _ad = affixDmg; affixDmg = function(t, amount){ const h = S.actor; if(!(amount > 0) || off() || !h || !h.hero || !t || t.hero || S.dotTick || !h._gxCard || !takes(h)) return _ad.apply(this, arguments);
+      const f = floatText, K = [], q = gxAtkQs.get(h), had = q && q.ts.includes(t) && !MISS.has(t); let r; floatText = function(u, x){ if(u === t && x === 'Miss!'){ K.push([...arguments]); return; } return f.apply(this, arguments); };
+      try { r = _ad.apply(this, arguments); } finally { floatText = f; }
+      if(!(r < 0)){ MISS.delete(t); return r; } const say = () => K.forEach(a => floatText(...a));
+      if(!had && gxAtk(h, t)){ MISS.add(t); (t._dq = t._dq || []).push({hp:t.hp, blk:t.block || 0, t0:performance.now(), fn:say}); } else say(); return r; }; }
+  /* Gegner federt zurück: dx/dy in px, r in Grad, um den Fußpunkt. Er kippt immer dorthin, wohin er geschoben wird (weg vom Treffer) */
+  function react(u, o = {}){ const sp = u && u.el && u.el.querySelector('.sprite'); if(!sp) return; const z = 1, dx = (o.dx == null ? 12 : o.dx) * z, dy = o.dy || 0, r0 = o.r == null ? 5 : o.r, r = Math.abs(dx) > 5 ? Math.abs(r0) * Math.sign(dx) : r0, sq = o.sq || 0, org = getComputedStyle(sp).transformOrigin;
     const pv = `translate(0,${n(sp.offsetHeight * .45)}px)`, pb = `translate(0,${n(-sp.offsetHeight * .45)}px)`, K = (f, s = f) => `translate(${n(dx * f)}px,${n(dy * f)}px) ${pv} rotate(${n(r * f)}deg) scale(${n(1 + sq * .7 * s)},${n(1 - sq * s)}) ${pb}`;
     sp.animate([{transform:K(0)}, {transform:K(1), offset:.16}, {transform:K(.92), offset:.3}, {transform:K(-.12), offset:.72}, {transform:K(0)}], {duration:T_(o.ms || 340), delay:T_(o.delay || 0), easing:'ease-out', composite:'add'}); }
   const shake = (px, delay = 0) => { const st = document.getElementById('stage') || document.body; st.animate([{transform:'translate(0,0)'}, {transform:`translate(${n(px * .3)}px,${n(px)}px)`}, {transform:`translate(${n(-px * .3)}px,${n(-px * .5)}px)`}, {transform:`translate(0,${n(px * .2)}px)`}, {transform:'translate(0,0)'}], {duration:T_(230), delay:T_(delay), composite:'add'}); };
@@ -101,29 +108,29 @@ const HATK = window.HATK = (() => {
     c.pts = (part, P, t = 0) => { const [T, q] = c.pose(t); return P.map(p => c.scr(T, q, H.on(T[part], p), t)); };
     c.foot = R.oy + FOOT[1] * R.k; return c; }
   /* Schadenszeitpunkte wie bisher: Fläche als wandernde Front (Band), Durchbohren mit Abstand */
-  function times(d, ts, mode, last){ if(mode === 'pierce') return ts.map((t, i) => i * (d.pierce || 190)); if(mode !== 'area') return [0]; const rs = ts.map(t => AX.sp(t).getBoundingClientRect()), sc = AX.sc(ts[0]), pad = (last ? 50 : 30) * sc, x0 = Math.min(...rs.map(r => r.left)) - pad, x1 = Math.max(...rs.map(r => r.right)) + pad; return rs.map(r => 50 + 230 * cl((r.left + r.width / 2 - x0) / (x1 - x0 || 1))); }
+  function times(d, ts, mode, last){ if(mode === 'pierce') return ts.map((t, i) => i * (d.pierce || 190)); if(mode !== 'area') return [0]; if(d.area) return ts.map((t, i) => d.area(i)); const rs = ts.map(t => AX.sp(t).getBoundingClientRect()), sc = AX.sc(ts[0]), pad = (last ? 50 : 30) * sc, x0 = Math.min(...rs.map(r => r.left)) - pad, x1 = Math.max(...rs.map(r => r.right)) + pad; return rs.map(r => 50 + 230 * cl((r.left + r.width / 2 - x0) / (x1 - x0 || 1))); }
   /* Weg, damit der reach-Punkt im Moment des Kontakts am Ziel sitzt */
   function goal(R, d, e, c){ const clip = e.clip; e.G = [0, 0]; e.G2 = 0; if(!clip.reach || !c.B[0]) return; const [T, q] = c.pose(0), w = rootXY(q, H.on(T[clip.reach[0]], [clip.reach[1], clip.reach[2]])), px = R.ox + w[0] * R.k, X = F => clip.at === 'mid' ? F.cx : clip.at === 'back' ? F.back : F.front, L = c.B[c.B.length - 1] || c.B[0];
     e.G = [X(clip.at === 'far' ? L : c.B[0]) - px + (clip.dx || 0) * c.z, (c.B[0].bot - c.foot) * .85 + (clip.dy || 0) * c.z]; if(c.B.length > 1) e.G2 = X(L) - X(c.B[0]);
     const st = clip.at === 'back' && document.getElementById('stage'); if(st){ const over = c.scr(T, q, [62, 100])[0] + 50 * R.k - st.getBoundingClientRect().right; if(over > 0) e.G[0] -= over; } }     // hinter dem letzten Gegner am Bildrand: nicht aus dem Bild treten
   const huge = (e, ts) => ts.some(t => t.boss) || e.x.B.some(b => b && b.h > e.x.R.r.h * 1.35);
-  function strike(h, ts, mode, nn, last){ if(mode === 'area'){ const X = new Map(ts.map(t => [t, AX.sp(t).getBoundingClientRect().left])); ts = [...ts].sort((a, b) => X.get(a) - X.get(b)); }     // Splash meldet das Hauptziel zuerst, die Bewegung läuft immer von links nach rechts
+  function strike(h, ts, mode, nn, last){ if(mode === 'area' && !(SPEC[h.spec] || {}).area){ const X = new Map(ts.map(t => [t, AX.sp(t).getBoundingClientRect().left])); ts = [...ts].sort((a, b) => X.get(a) - X.get(b)); }     // Splash meldet das Hauptziel zuerst, die Bewegung läuft immer von links nach rechts
     const d = takes(h), R = d && rec(h); if(!R) return false; const now = performance.now(), N = Math.max(nn, h._gxHitsTotal || 1), k = nn - 1, ty = h._gxAtkType || cardOf(h).atk, kind = mode === 'pierce' ? 'pierce' : mode === 'area' ? (ty === 'splash' ? 'splash' : 'area') : N > 1 ? 'multi' : 'single'; R.hs = d.hs;
     let e = R.q.find(x => x.open) || (R.cur && R.cur.open ? R.cur : null); const clip = pick(d, h, kind, k), tm = times(d, ts, mode, last), C = now + d.D; clearTimeout(R.tm);
     if(!R.cur || R.cur.idle) measure(R);
     if(e && e.clip === clip){ if(R.cur === e){ e.a2 = e.a2 || e.a; e.ta = tOf(e, now); e.a = now; } } else { if(e){ R.q = R.q.filter(x => x !== e); if(R.cur === e){ R.cur = {idle:1, a:now, from:{...R.v}, fg:[...R.g], bl:0, C:now}; R.rest = now; } } e = {clip}; R.q.push(e); }
-    e.open = 0; e.hit = 1; e.kind = kind; e.C = C; e.G0 = R.cur === e ? e.G : null; e.x = {tm, B:ts.map(box), R};
+    e.open = 0; e.hit = 1; e.kind = kind; e.C = C; e.G0 = R.cur === e ? e.G : null; const mi = ts.map(t => MISS.delete(t)); e.x = {tm, B:ts.map((t, i) => mi[i] && !clip.reach ? away(box(t), zz()) : box(t)), R};
     e.big = huge(e, ts);     // große Gegner würden den Helden sonst verdecken
-    const c = ctx(R, d, e, ts, k, N); c.tm = tm; c.mode = mode;
+    const c = ctx(R, d, e, ts, k, N); c.tm = tm; c.mode = mode; c.B = e.x.B; c.mi = mi; c.B0 = mi.some(Boolean) ? ts.map(box) : c.B; c.miss = mi.every(Boolean);     // c.miss: gar keiner getroffen, Geschosse der Klassendatei fliegen dann weiter. c.B0: wo die Gegner wirklich stehen (Zielkreuz)
     const old = e.G0; goal(R, d, e, c); if(old && R.cur === e && Math.hypot(old[0] - e.G[0], old[1] - e.G[1]) > 3){ e.from = {...R.v}; e.fg = [...R.g]; e.a2 = now; e.bl = T_(70); }
     RUN.add(R); kick(); step(R, now);
     ts.forEach((t, i) => ATM.set(t, d.D + tm[i]));
-    if(clip.fx) rec1(R, () => clip.fx(c)); ts.forEach((t, i) => { const f = clip.hit || d.hit; if(f) c.at(tm[i], () => { const b = box(t) || c.B[i]; if(b) f(c, i, b, t); }); }); if(clip.snd !== 0) try { rec1(R, () => (clip.snd || d.snd)(c)); } catch(x){}
+    if(clip.fx) rec1(R, () => clip.fx(c)); ts.forEach((t, i) => { const f = clip.hit || d.hit; if(f && !mi[i]) c.at(tm[i], () => { const b = box(t) || c.B[i]; if(b) f(c, i, b, t); }); }); if(clip.snd !== 0) try { if(c.miss) QUI = SND.at(c, -12); rec1(R, () => (clip.snd || d.snd)(c)); } catch(x){} finally { QUI = 1e9; }
     return true; }
 
   /* Ohne Bewegung (reduzierte Bewegung, gefallener Held): nur Treffer, Klang und Zahl, zur selben Zeit wie sonst */
   function plain(d, ts, m, h, k){ pick(d, h, m === 'area' || m === 'pierce' ? m : (h._gxHitsTotal || 1) > 1 ? 'multi' : 'single', Math.max(0, (k || 1) - 1));     // card() legt beim Nightblade D fest
-    const D = d.D, tm = times(d, ts, m, false); ts.forEach((t, i) => { ATM.set(t, D + tm[i]); setTimeout(() => { if(t.el && t.el.isConnected && !t.dead){ retrigger(t.el, 'hit'); slashFx(t); if(!i) AUDIO.sfx('hit', {}); } }, D + tm[i]); }); }
+    const D = d.D, tm = times(d, ts, m, false); ts.forEach((t, i) => { ATM.set(t, D + tm[i]); if(!MISS.delete(t)) setTimeout(() => { if(t.el && t.el.isConnected && !t.dead){ retrigger(t.el, 'hit'); slashFx(t); if(!i) AUDIO.sfx('hit', {}); } }, D + tm[i]); }); }
   /* Wird der Held getroffen, während er vorn steht: Zahl, Schlagspur und Effekte erscheinen dort, wo er gerade ist */
   const off0 = u => { const R = u && u.hero && RS.get(u); return R && RUN.has(R) && Math.hypot(R.g[0], R.g[1]) > 6 && R.css ? R : null; }, shift = (R, e) => { if(e && e.style) e.style.translate = `${n(R.g[0] / R.css)}px ${n(R.g[1] / R.css)}px`; };
   const follow = f => function(u){ const R = off0(u), a = R && u.el && u.el.childElementCount && u.el.lastElementChild, r = f.apply(this, arguments); if(R && u.el && u.el.lastElementChild !== a) shift(R, u.el.lastElementChild); return r; };
@@ -132,7 +139,7 @@ const HATK = window.HATK = (() => {
   { const _m = AX.mid; AX.mid = function(u){ const r = _m.apply(this, arguments), R = off0(u); if(R){ r.x += R.g[0]; r.y += R.g[1]; } return r; }; }
 
   /* ---------- Anmeldung ---------- */
-  /* def: {fig:Muster der HR6-Schlüssel, D:ms von der Wirkung bis zum Kontakt (alter Wert!), pierce:Abstand 2. Ziel, clips:{single, multi:[..], area, pierce, splash, <eigene>}, card(name, kind, karte, held) -> Clipname, hit, snd, hs:Muster von Schaltspuren} */
+  /* def: {fig:Muster der HR6-Schlüssel, D:ms von der Wirkung bis zum Kontakt (alter Wert!), pierce:Abstand 2. Ziel, area(i): fester Takt der Fläche statt des Bandes, clips:{single, multi:[..], area, pierce, splash, <eigene>}, card(name, kind, karte, held) -> Clipname, hit, snd, hs:Muster von Schaltspuren} */
   /* d.solve(T, c): Zusatz zur Haltung für eigene Spuren der Angriffe (z. B. Griff rutscht am Stiel). Die Figurdatei bleibt unberührt */
   function reg(spec, d){ SPEC[spec] = d; if(window.HRH && HRH.own) HRH.own.add(spec); if(d.solve) for(const f of Object.values(H.FIG)) if(d.fig.test(f.key) && !f._hs){ f._hs = f.solve; f.solve = c => { const T = f._hs(c); d.solve(T, c); return T; }; } const F = ATK_FX[spec] = ATK_FX[spec] || {}, wrap = (m, f) => { const o = F[m]; F[m] = function(h, t, k, last){ if(takes(h)){ try { if(f(h, t, k, last)) return; } catch(x){ console.error('hatk ' + spec, x); } } return o ? o.apply(this, arguments) : plain(d, [].concat(t), m, h, k); }; };
     wrap('hit', (h, t, k, l) => strike(h, [t], 'hit', k, l)); wrap('area', (h, ts, k, l) => strike(h, ts, 'area', k, l)); wrap('pierce', (h, ts, k, l) => strike(h, ts, 'pierce', k, l)); }
@@ -166,7 +173,8 @@ const HATK = window.HATK = (() => {
     const thud = (at, f0 = 110, f1 = 40, d = .3, v = .42) => go((c, o, r, t) => { t += at; const s = c.createOscillator(), g = env(c, t, .003, v, d); s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(f1, t + d * .6); s.connect(g); g.connect(o); s.start(t); s.stop(t + d + .1); });
     const grit = (at, f = 420, q = .8, d = .22, v = .22, rev) => go((c, o, r, t) => { t += at; const s = c.createBufferSource(), x = c.createBiquadFilter(), g = env(c, t, .002, v, d); s.buffer = noise(c); x.type = 'bandpass'; x.frequency.value = Math.min(f, 3200); x.Q.value = q; s.connect(x); x.connect(g); g.connect(o); if(rev) g.connect(r); s.start(t, .1); s.stop(t + d + .1); });
     const ring = (at, fs, d = .5, v = .06, type = 'triangle') => go((c, o, r, t) => { t += at; fs.forEach((f, i) => { const s = c.createOscillator(), g = env(c, t, .003, v / (i + 1), d * (1 - i * .15)); s.type = type; s.frequency.value = Math.min(f, 1500); s.connect(g); g.connect(o); g.connect(r); s.start(t); s.stop(t + d + .1); }); });
-    return {swing, thud, grit, ring, at:(c, ms) => T_(c.t(ms)) / 1000}; })();
+    const q = f => (at, ...a) => { if(at < QUI) f(at, ...a); };     // Fehlschlag: kein Aufprall
+    return {swing, thud:q(thud), grit:q(grit), ring:q(ring), at:(c, ms) => T_(c.t(ms)) / 1000}; })();
 
   /* Clips für die Prüfwerkzeuge (hero_rev_clip.py, hero_rev_view.py strip) als normale HR6-Clips anhängen: atk_<name>, Mehrfach als Kette mit Abstand gap ms */
   function toHR(spec, gap = 230){ const d = SPEC[spec]; for(const f of Object.values(H.FIG)) if(d.fig.test(f.key)) for(const nm in d.clips){ const L = seq(d.clips[nm]), w = L[0].w, D = w + (L.length - 1) * gap + L[L.length - 1].D, tr = {}, keys = new Set(L.flatMap(c => Object.keys(c.tr))); let cur = 0, from = null, at = 0, prev = {}; const dt = 1000 / 120;

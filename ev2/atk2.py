@@ -165,10 +165,7 @@ const AXS = {
   halo:`<svg viewBox="-40 -12 80 24" width="84" height="26"><ellipse rx="34" ry="8" fill="none" stroke="currentColor" stroke-width="4"/><ellipse rx="34" ry="8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>`,
   cross2:(c) => `<svg viewBox="-40 -40 80 80" width="74" height="74"><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   crosshair:(c) => `<svg viewBox="-30 -30 60 60" width="62" height="62"><circle r="19" fill="none" stroke="${c}" stroke-width="3"/><circle r="3" fill="${c}"/><path d="M0 -28 V-12 M0 12 V28 M-28 0 H-12 M12 0 H28" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`,
-  arrow:`<svg viewBox="-30 -6 60 12" width="56" height="12"><path d="M-28 0 H20" stroke="#fff" stroke-width="2.5"/><path d="M14 -5 L28 0 L14 5Z" fill="#fff"/><path d="M-28 -5 L-20 0 L-28 5" stroke="#ff9a9a" stroke-width="2" fill="none"/></svg>`,
   swirl:(c) => `<svg viewBox="-50 -50 100 100" width="104" height="104"><g fill="none" stroke-linecap="round"><path d="M-40 0 A40 22 0 0 1 30 -14" stroke="${c}" stroke-width="5"/><path d="M38 6 A40 22 0 0 1 -26 18" stroke="${c}" stroke-width="4" opacity=".8"/><path d="M-26 -10 A26 14 0 0 1 22 -6" stroke="#fff" stroke-width="2.2"/><path d="M24 4 A26 14 0 0 1 -18 10" stroke="#fff" stroke-width="1.6" opacity=".7"/></g></svg>`,
-  portal:`<i class="ax-portal"></i>`,
-  crescent:(c) => `<svg viewBox="-20 -30 40 60" width="34" height="52"><path d="M-6 -28 Q22 0 -6 28 Q8 0 -6 -28Z" fill="${c}"/><path d="M-3 -20 Q14 0 -3 20 Q6 0 -3 -20Z" fill="#fff"/></svg>`,
   chain:(L, hh) => `<svg width="${L}" height="${hh}"><line x1="0" y1="${hh / 2}" x2="${L}" y2="${hh / 2}" stroke="#2a5a58" stroke-width="${hh * .7}" stroke-dasharray="${hh * 1.1} ${hh * .45}" stroke-linecap="round"/><line x1="0" y1="${hh / 2}" x2="${L}" y2="${hh / 2}" stroke="#5ff0e0" stroke-width="${hh * .45}" stroke-dasharray="${hh * 1.1} ${hh * .45}" stroke-linecap="round"/><line x1="0" y1="${hh / 2}" x2="${L}" y2="${hh / 2}" stroke="#fff" stroke-width="${hh * .12}" stroke-dasharray="${hh * 1.1} ${hh * .45}" opacity=".8"/></svg>`,
   tracer:(c) => (L, hh) => `<i class="ax-tracer" style="--c:${c}"></i>`,
   rune:(c) => `<svg viewBox="-40 -40 80 80" width="76" height="76"><circle r="32" fill="rgba(40,10,70,.35)" stroke="${c}" stroke-width="3"/><circle r="25" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="${c}" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`,
@@ -182,7 +179,6 @@ const AXS = {
 Object.assign(AXS, {
   jaw:(c) => `<svg viewBox="-32 -14 64 28" width="66" height="29"><path d="M-30 4 Q0 -16 30 4" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-30 4 Q0 -16 30 4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-21 -2 L-17 10 L-13 -5Z M-6 -6 L-2 8 L2 -6Z M9 -5 L13 10 L17 -2Z" fill="#fff8f0" stroke="#3a0a0a" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
   web:`<svg viewBox="-40 -40 80 80" width="84" height="84"><g fill="none" stroke="#e0ffd8" stroke-width="1.3" opacity=".9">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M0 0 L${(Math.cos(i * Math.PI / 4) * 38).toFixed(1)} ${(Math.sin(i * Math.PI / 4) * 38).toFixed(1)}"/>`).join('')}${[12, 22, 32].map(r => `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7].map(i => (Math.cos(i * Math.PI / 4) * r).toFixed(1) + ',' + (Math.sin(i * Math.PI / 4) * r).toFixed(1)).join(' ')}"/>`).join('')}</g></svg>`,
-  zarrow:`<svg viewBox="-36 -9 72 18" width="70" height="18"><path d="M-34 0 L-24 -4 L-14 3 L-4 -3 L6 2 L14 0" stroke="#8ac8ff" stroke-width="2.4" fill="none" stroke-linejoin="round" opacity=".9"/><path d="M-30 0 H20" stroke="#fff" stroke-width="2.2"/><path d="M16 -6.5 L34 0 L16 6.5 L21 0Z" fill="#e8f8ff" stroke="#5aa0ff" stroke-width="1.4"/><path d="M-30 0 L-35 -5 M-30 0 L-35 5 M-25 0 L-30 -5 M-25 0 L-30 5" stroke="#bfe8ff" stroke-width="1.6"/></svg>`,
   zap:`<svg viewBox="-40 -40 80 80" width="78" height="78"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L10 -8 L6 -16 L18 -28" stroke="#bfe8ff" stroke-width="3"/><path d="M0 0 L-12 -4 L-14 -14 L-28 -18" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L4 12 L-4 20 L2 32" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L14 6 L22 2 L32 10" stroke="#bfe8ff" stroke-width="2.2"/><path d="M0 0 L10 -8 L6 -16 L18 -28 M0 0 L-12 -4 L-14 -14 L-28 -18 M0 0 L4 12 L-4 20 L2 32 M0 0 L14 6 L22 2 L32 10" stroke="#fff" stroke-width="1"/></g></svg>`,
 });
 let axTid = 0;
@@ -299,26 +295,7 @@ const ATK_DEFS = {
       AX.burst(t, c, 58 * s, {n:6, r0:9, delay:d + 120, core:'#fff'}); AX.sparks(t, [c, '#fff'], 7, {dir:-Math.PI / 2, spread:2, dist:50 * s, sz:4, shape:'glint', delay:d + 120, dur:460, grav:-10});
       AX.flash(t, c, {delay:d + 120, b:1.8}); AX.knock(t, 0, {y:5 * s, delay:d + 120}); } },
   /* thief, assassin, deathbringer: c30/hero_atk/assassin.js */
-  deadeye:{ cols:() => ['#ff5a5a', '#fff0f0'], snd:'arrow', travel:true, pierceDelay:210,
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, c = '#ff4a4a';
-      AX.icon(t, AXS.crosshair(c), [{transform:'scale(1.9) rotate(60deg)', opacity:0}, {transform:`scale(${s}) rotate(0deg)`, opacity:1, offset:.4}, {transform:`scale(${s}) rotate(0deg)`, opacity:1, offset:.75}, {transform:`scale(${1.5 * s})`, opacity:0}], o.fin ? 380 : 360, {delay:d, z:27});
-      if(!o.fin) AX.streak(o.from || h, t, AXS.tracer(c), {h:7, delay:d + (o.pierce ? 0 : 140), dur:180, c});
-      const hd = d + (o.fin ? 120 : o.pierce ? 110 : 250);
-      AX.burst(t, c, 52 * s, {delay:hd, n:5, r0:12}); AX.sparks(t, ['#fff', '#ffb0b0'], 6, {dir:Math.PI, spread:1.6, dist:36, sz:3, delay:hd, dur:260});
-      AX.flash(t, c, {delay:hd}); AX.knock(t, 8 * s, {delay:hd}); } },
-  stormweaver:{ cols:() => ['#5aa0ff', '#e0f4ff'], snd:'zaparrow', travel:true, pierceDelay:200, band:() => ({c1:'#3a7aff', c2:'#d8f0ff', h:30}),
-    core(h, t, o){ const s = o.big ? 1.35 : 1, d = o.delay;      // Blitzpfeil: fliegt mit Funkenspur, schlägt mit Entladung ein
-      const hd = o.fin ? d : AX.proj(o.from || h, t, AXS.zarrow, {delay:d, dur:190, arc:10, rot:true, trail:'#8ac8ff', cls:'ax-g', c:'#5aa0ff', ox:-10, oy:(o.n % 3 - 1) * 8});
-      AX.burst(t, '#8ac8ff', 58 * s, {delay:hd, n:10, r0:9, core:'#fff', dy:(o.n % 3 - 1) * 8});
-      AX.icon(t, AXS.zap, [{transform:`rotate(${Math.random() * 360}deg) scale(${.5 * s})`, opacity:1}, {transform:`rotate(${Math.random() * 360}deg) scale(${s})`, opacity:1, offset:.4}, {transform:`scale(${1.15 * s})`, opacity:0}], 260, {cls:'ax-g', c:'#5aa0ff', delay:hd, z:26});
-      AX.sparks(t, ['#fff', '#bfe8ff', '#5aa0ff'], 7, {dist:46 * s, sz:3, delay:hd, dur:240});
-      AX.flash(t, '#8ac8ff', {delay:hd, b:1.8}); AX.knock(t, 7 * s, {delay:hd}); } },
-  rift:{ cols:() => ['#b47cff', '#f0e0ff'], snd:'portal',
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, side = o.n % 2 ? 1 : -1, px = side * 58;
-      const p = AX.put(t, AXS.portal, {dx:px, z:24}); AX.go(p, [{transform:'scaleY(0) scaleX(.6)', opacity:0}, {transform:`scaleY(${s}) scaleX(1)`, opacity:1, offset:.25}, {transform:`scaleY(${s}) scaleX(1)`, opacity:1, offset:.7}, {transform:'scaleY(0) scaleX(.4)', opacity:0}], 560, {delay:d});
-      AX.icon(t, AXS.crescent('#c89aff'), [{transform:`translate(0,0) scaleX(${-side}) scale(${s * .6})`, opacity:0}, {transform:`translate(0,0) scaleX(${-side}) scale(${s})`, opacity:1, offset:.3}, {transform:`translate(${-px * .9}px,0) scaleX(${-side}) scale(${s})`, opacity:1, offset:.75}, {transform:`translate(${-px * 1.1}px,0) scaleX(${-side}) scale(${s * .8})`, opacity:0}], 300, {cls:'ax-g', c:'#b47cff', dx:px, delay:d + 120, z:26, ease:'cubic-bezier(.5,0,.7,1)'});
-      AX.burst(t, '#b47cff', 52 * s, {delay:d + 330, core:'#fff'}); AX.sparks(t, ['#d8b8ff', '#fff'], 6, {dir:side > 0 ? Math.PI : 0, spread:1.6, dist:40, sz:4, shape:'glint', delay:d + 330});
-      AX.flash(t, '#b47cff', {delay:d + 330}); AX.knock(t, -side * 7 * s, {delay:d + 330}); } },
+  /* deadeye, stormweaver, rift: c30/hero_atk/ranger.js */
   chainweaver:{ cols:() => ['#5ff0e0', '#e0fffb'], snd:'chain', travel:true, pierceDelay:200,
     core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
       if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:12, delay:d, dur:520, c:'#5ff0e0', kf:[{clipPath:'inset(-50% 100% -50% 0)', opacity:1}, {clipPath:'inset(-50% 0 -50% 0)', opacity:1, offset:.35}, {clipPath:'inset(-50% 0 -50% 0)', opacity:1, offset:.7}, {clipPath:'inset(-50% 0 -50% 0)', opacity:0}]});
@@ -415,9 +392,7 @@ rep("    nffinish(c, g, t){", r"""    atk(c, g, t, o = {}){
         dagger: () => { W(t, 2000, 6000, 0.08, 0.15, 2); W(t + 0.08, 2200, 6500, 0.08, 0.15, 2); RG(t + 0.17, [2093, 3136], 0.35, 0.035, 'triangle'); TH(t + 0.09, 170, 80, 0.08, 0.16); },
         shadow: () => { W(t, 300, 120, 0.22, 0.14, 0.6); W(t + 0.14, 1800, 7000, 0.1, 0.24, 2); TH(t + 0.22, 90, 38, 0.25, 0.34); },
         poison: () => { W(t, 1500, 4500, 0.12, 0.14, 1.5); TH(t + 0.11, 120, 50, 0.2, 0.28); for(let i = 0; i < 3; i++) TH(t + 0.16 + i * 0.07, 500 + i * 140, 950, 0.06, 0.06); },
-        arrow:  () => { NZ(t, 4000, 5, 0.02, 0.16); W(t + 0.14, 3000, 1200, 0.1, 0.13, 2); TH(t + 0.25, 180, 60, 0.12, 0.34); NZ(t + 0.25, 1000, 1, 0.06, 0.2); },
         wind:   () => { W(t, 300, 1500, 0.42, 0.14, 0.6); W(t + 0.1, 600, 2500, 0.36, 0.1, 1); TH(t + 0.14, 130, 70, 0.14, 0.16); },
-        portal: () => { TH(t, 220, 880, 0.22, 0.08, 'triangle'); W(t + 0.12, 1800, 6000, 0.12, 0.18, 2); TH(t + 0.33, 100, 45, 0.2, 0.3); RG(t, [330, 495], 0.5, 0.03, 'sine'); },
         chain:  () => { for(let i = 0; i < 5; i++) RG(t + i * 0.035, [1800 + rnd(0, 600), 2700 + rnd(0, 600)], 0.08, 0.05, 'square', false); TH(t + 0.19, 140, 60, 0.2, 0.34); NZ(t + 0.19, 1500, 2, 0.1, 0.2); },
         rune:   () => { TH(t, 300, 700, 0.26, 0.06, 'triangle'); NZ(t + 0.26, 900, 0.7, 0.3, 0.28, true); TH(t + 0.26, 160, 50, 0.3, 0.38); RG(t + 0.26, [660, 990], 0.4, 0.05); },
         hammer: () => { W(t, 250, 900, 0.2, 0.12, 0.8); RG(t + 0.21, [220, 331, 587, 880], 0.9, 0.1, 'triangle'); TH(t + 0.21, 100, 40, 0.3, 0.44); },
@@ -455,7 +430,6 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-streak{position:absolute;display:block;transform-origin:0 50%;pointer-events:none}
 .ax-tracer{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c) 40%,#fff 92%,#fff);filter:drop-shadow(0 0 6px var(--c))}
 .ax-beam{display:block;width:30px;height:300px;opacity:.8;transform-origin:50% 0;border-radius:22px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--c) 35%,var(--c2) 85%,#fff);filter:blur(1px) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 26px var(--c));mix-blend-mode:screen}
-.ax-portal{display:block;width:30px;height:88px;border-radius:50%;background:radial-gradient(ellipse,#12031f 28%,#7a3ad0 52%,#d8b0ff 64%,rgba(180,124,255,0) 74%);filter:drop-shadow(0 0 10px #b47cff) drop-shadow(0 0 20px #8a4aff)}
 .ax-line{display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px #ffe14a}
 .ax-tent{filter:drop-shadow(0 0 5px rgba(90,255,154,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .ax-ftrail{display:block;width:180px;height:34px;border-radius:17px;background:linear-gradient(90deg,rgba(255,60,0,0),rgba(255,74,26,.75) 40%,#ffb040 78%,#fff3c0);filter:blur(2px) drop-shadow(0 0 10px #ff6a1a);transform-origin:100% 50%}

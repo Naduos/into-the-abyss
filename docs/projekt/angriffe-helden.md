@@ -75,6 +75,41 @@ D ist beim Nightblade ein Getter, `card()` setzt ihn vor jeder Abfrage: Karten v
 Rücken-Clips brauchen `w:363` (153 Anlauf + 210), ein kürzerer Clip wird auf den Vorlauf gedehnt und der Rauch deckt das Verschwinden nicht mehr. Hinter dem letzten Gegner am Bildrand hält der Kern den Helden im Bild.
 Gelöscht: `ATK_DEFS` von thief, assassin, deathbringer, der Angriffsteil in `art4/assassin.js` samt `assassin.css`, `AXS.smoke`, CSS `.ax-smoke`. Bleibt: Klänge `atk:dagger`, `atk:shadow`, `atk:poison` (Gegnerangriffe).
 
+## Ranger (eingebaut 23.12.)
+Alt: gesehen. Neu: `ev2/c30/hero_atk/ranger.js` (eingehängt über `ev2/hero_atk.py`, alte Daten gelöscht). Video: `bilder/pruefung/angriffe/helden_ranger.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Deadeye | 250, Durchbohren +70 | Einzel | 3,0 | Spannt voll aus, hält kurz, der Pfeil löst sich von der Sehne und bleibt stecken, Griff in den Köcher, neuer Pfeil | 4,7 |
+| | | Headshot, Deadly Precision, Watcher's Verdict, Glancing Round, Piercing Round | 3,0 | Geht aufs Knie und zielt, Zielkreuz zieht sich am Rumpf zu | 4,8 |
+| | | Ballista | 2,8 | Schwerer Bolzen aus dem Knien, Rückstoß schiebt sie zurück | 4,8 |
+| | | Blast Arrow | 2,8 | Sprengpfeil steckt, dann platzt er | 4,7 |
+| | | Mehrfach | 2,8 | Schnellschüsse aus dem Anschlag, die Pfeile bleiben nebeneinander stecken | 4,7 |
+| | | Fläche | 2,6 | Drei Pfeile zugleich auf der Sehne, Fächer im Bogen, hintere Pfeile fliegen hinter den Figuren | 4,7 |
+| | | Grand Detonation | 2,6 | Derselbe Fächer mit Sprengköpfen | 4,7 |
+| | | Durchbohren | 2,7 | Stahlpfeil schlägt durch den ersten ins zweite Ziel | 4,7 |
+| Stormweaver | 190, Durchbohren +200 | Einzel (Spark Arrow) | 3,0 | Zieht den Pfeil aus dem Köcher, der Blitz springt vom Bogen auf die Spitze, Zacken im Ziel | 4,7 |
+| | | Skybreaker, Rolling Thunder | 2,8 | Schuss in den Himmel, Gewitterwolke zieht auf, Blitz schlägt hinter Anzeigen und Figur in den Boden | 4,8 |
+| | | Skyfall, Cloudburst, Crack of Thunder | 2,6 | Dasselbe mit einer Wolke je Gegner | 4,8 |
+| | | Lightning Spear, Forked Lightning | 2,8 | Formt einen Blitzspeer in der Hand und schießt ihn vom Bogen | 4,7 |
+| | | Gale Shot, Gale Force, Hurricane Volley | 2,6 | Windpfeil, die Böe schiebt die Gegner zurück | 4,7 |
+| | | Mehrfach | 2,8 | Erster Pfeil echt, danach Pfeile aus Blitz | 4,7 |
+| | | Fläche | 2,6 | Kettenblitz springt von Ziel zu Ziel | 4,7 |
+| | | Durchbohren | 2,7 | Blitz läuft durch den ersten weiter zum zweiten | 4,7 |
+| Rift Architect | 330, Durchbohren +190 | Einzel | 2,9 | Schießt in ein Portal vor sich, der Kristallpfeil kommt aus einem zweiten im Rücken des Gegners | 4,8 |
+| | | Rift Hook | 2,8 | Wie Einzel, der Treffer reißt den Gegner nach vorn | 4,7 |
+| | | Rift Lance, Through the Breach | 2,8 | Lange Kristalllanze durch das Portal | 4,7 |
+| | | Mehrfach | 2,7 | Das Portal bleibt offen, Ausgänge in wechselnden Richtungen | 4,7 |
+| | | Fläche | 2,5 | Portale im Boden, Kristalle brechen darunter hervor | 4,7 |
+| | | Singularity | 2,5 | Schwarzes Loch hinter der Reihe zieht alle heran und bricht zusammen | 4,7 |
+| | | Durchbohren | 2,7 | Die Lanze geht durch beide | 4,7 |
+
+Regeln
+- Deadeye und Rift treffen bei Fläche im festen Takt 30, 110, 190 ms nach D: `area: i => 30 + i * 80` in `reg()`, der Kern sortiert die Ziele dann nicht um. Stormweaver nutzt das Band.
+- Fehlschlag (`Miss!`): der Kern spielt den Schlag trotzdem. Geschosse fliegen über das Ziel hinweg (`c.miss`, `c.mi[i]`), Nahkampf geht daneben, Treffer und Aufprallklang entfallen, das Wort kommt zur Trefferzeit. Zielkreuze sitzen auf `c.B0` (echte Lage), Geschosse auf `c.B`. Test `python3 tests/hero_atk_t.py fehl <spec>`.
+- `react()` kippt den Gegner immer in Schubrichtung (`dx`), auch bei Treffern von hinten.
+- `c.at()` nur in `fx` rufen: in `hit` zählt es ab Schlagbeginn, der Effekt käme um D zu spät.
+
 ## Dreamweaver (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
 
