@@ -130,25 +130,7 @@ function c3CrowFx(h, e){ if(PREVIEW) return; AX.icon(e, `<svg viewBox="-14 -10 2
   [{transform:'translate(-80px,-60px) scale(.7)', opacity:0}, {transform:'translate(-10px,-6px) scale(1)', opacity:1, offset:.7}, {transform:'translate(20px,-30px) scale(.8)', opacity:0}], 460, {z:30}); }
 function c3PortalMark(e){ if(PREVIEW) return; AX.ring(e, '#b47cff', 60, {at:'feet', flat:true, dur:500}); }
 function c3PortalBoom(e){ if(PREVIEW) return; AX.ring(e, '#b47cff', 80, {dur:420}); AX.sparks(e, ['#b47cff', '#e0c8ff', '#fff'], 12, {dist:42, sz:3, shape:'glint', dur:520}); }
-function c3ChainFx(a, b){ if(PREVIEW || !b.el) return; AX.flash(b, '#9aa6b4', {b:1.2}); AX.sparks(b, ['#c8d0da', '#ff6a6a'], 5, {dist:20, sz:3, dur:380}); }
-let c3ChainRaf = 0;
-function c3ChainDraw(){
-  if(PREVIEW || c3ChainRaf) return;
-  c3ChainRaf = requestAnimationFrame(() => { c3ChainRaf = 0;
-    let svg = document.getElementById('c3chains');
-    const G = S.c3pcg && inCombat() ? Object.values(S.c3pcg) : [];
-    if(!G.length){ if(svg) svg.innerHTML = ''; return; }
-    if(!svg){ svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'c3chains'; document.body.appendChild(svg); }
-    svg.setAttribute('width', innerWidth); svg.setAttribute('height', innerHeight);
-    const pos = id => { const e = S.enemies.find(x => x.id === id); if(!e || e.dead || !e.el) return null; const sp = e.el.querySelector('.sprite'); if(!sp) return null; const r = sp.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .8]; };
-    const tight = S.c3tight && S.c3tight.r === S.round;
-    let out = '';
-    for(const g of G){ const P = g.ids.map(pos).filter(Boolean).sort((a, b) => a[0] - b[0]);
-      for(let i = 0; i + 1 < P.length; i++){ const [x1, y1] = P[i], [x2, y2] = P[i + 1];
-        out += `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 22} ${x2} ${y2}" class="c3chainln${tight ? ' tight' : ''}"/>`; } }
-    svg.innerHTML = out; });
-}
-addEventListener('resize', () => { try { c3ChainDraw(); } catch(e){} });
+/* Pain Chain: c3ChainFx und c3ChainDraw stehen in linkart.js */
 { const _uu = updateUnit; updateUnit = function(u){
     const r = _uu.apply(this, arguments);
     try { if(!PREVIEW && u && !u.hero && u.el){ if((u.c3traps && u.c3traps.length) || u.el.querySelector('.c3traps')) c3TrapRender(u); if(S.c3pcg && Object.keys(S.c3pcg).length) c3ChainDraw(); } } catch(e){}
@@ -241,7 +223,6 @@ function c3StatusSync(u){
 }
 { const _uu2 = updateUnit; updateUnit = function(u){ try { if(!PREVIEW) c3StatusSync(u); } catch(e){} return _uu2.apply(this, arguments); }; }
 /* Kette/Fallen ändern sich an mehreren Gegnern gleichzeitig: alle neu zeichnen */
-{ const _cd = c3ChainDraw; c3ChainDraw = function(){ const r = _cd.apply(this, arguments); try { if(!PREVIEW && !S._c3sy){ S._c3sy = true; (S.enemies || []).forEach(e => { if(e.el && !e.dead) updateUnit(e); }); S._c3sy = false; } } catch(e){ S._c3sy = false; } return r; }; }
 
 function c3SummonerOf(u){ if(!u || !u.minion) return null; const own = (S.enemies || []).find(o => o.id === u.summoner && !o.dead); if(own) return own; return (S.enemies || []).find(o => !o.dead && o !== u && o.passive && o.passive.summoner) || null; }
 /* Next Attack beim Gladiator: Dreizack statt Axt */

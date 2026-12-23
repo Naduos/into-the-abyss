@@ -1,4 +1,4 @@
-# 29.11. nachmittags: Tote ohne Energie, HUD über Effekten, Paladin-Ruhe neu, Eisblock, Sound-Mix + Limiter,
+# 29.11. nachmittags: Tote ohne Energie, HUD über Effekten, Paladin-Ruhe neu, Sound-Mix + Limiter,
 # Thief-Münzen, Chainweaver-Kettenglieder, Stormweaver gelb, Barbar rot, Barbar-Kartenbilder, Street-Fighter-Karten
 import re
 
@@ -6,39 +6,11 @@ import re
 s = s.replace('</head>', """<style>
 .unit.player.dead .energy{visibility:hidden}
 .unit.player .bars,.unit.player .statuses,.unit.player .energy{position:relative;z-index:30}   /* HUD liegt über Effekten */
-.frzshell{position:absolute;left:-7%;right:-7%;top:-5%;bottom:-3%;pointer-events:none;z-index:6;animation:frzGrow .55s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 0 6px rgba(143,232,255,.55))}
-.frzshell svg{width:100%;height:100%;animation:none!important;overflow:visible}
-.frzshell .frzglint{animation:frzGlint 3.2s ease-in-out .6s infinite}
-.frzshell.frzout{animation:frzOut .32s ease-in forwards}
-@keyframes frzGrow{0%{clip-path:inset(100% -10% -10% -10%);opacity:.4}100%{clip-path:inset(-10% -10% -10% -10%);opacity:1}}
-@keyframes frzOut{to{opacity:0;transform:scale(1.08);filter:brightness(2) drop-shadow(0 0 10px #bff4ff)}}
-@keyframes frzGlint{0%,70%{transform:translateX(-60px);opacity:0}78%{opacity:.85}92%,100%{transform:translateX(70px);opacity:0}}
 .gx-scoin{position:fixed;left:0;top:0;margin:-9px 0 0 -9px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,210,80,.85)) drop-shadow(0 1px 1px #000)}
 </style></head>""", 1)
-rep(".unit.enemy:has(.s-frozen) .sprite{filter:hue-rotate(160deg) saturate(.6) brightness(1.2) drop-shadow(0 0 8px #8fe8ff)}",
-    ".unit.enemy:has(.s-frozen) .sprite>svg{filter:saturate(.45) brightness(1.12) sepia(.15) hue-rotate(160deg) saturate(1.4)}")
-
-# ---------- Eisblock (Frozen): facettierter Kristall statt Kästchen, bleibt solange eingefroren, zerspringt beim Auftauen
-FRZ = r"""
-function frzSvg(){ const k = 'fz' + (++SVG_UID), ns = 'vector-effect="non-scaling-stroke"';
-  return `<svg viewBox="0 0 100 130" preserveAspectRatio="none"><defs><linearGradient id="${k}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#effdff" stop-opacity=".7"/><stop offset=".45" stop-color="#98e0f6" stop-opacity=".34"/><stop offset="1" stop-color="#4aa6d6" stop-opacity=".55"/></linearGradient><clipPath id="${k}c"><path d="M9 127 L4 60 L11 27 L25 31 L33 9 L49 19 L61 4 L74 21 L88 15 L96 49 L92 127Z"/></clipPath></defs>
-<path d="M9 127 L4 60 L11 27 L25 31 L33 9 L49 19 L61 4 L74 21 L88 15 L96 49 L92 127Z" fill="url(#${k})" stroke="#e4f9ff" stroke-width="1.6" stroke-linejoin="round" ${ns}/>
-<path d="M11 27 L25 31 L29 53 L4 60Z" fill="#fff" opacity=".2"/><path d="M61 4 L74 21 L52 65Z" fill="#fff" opacity=".16"/><path d="M52 65 L96 49 L92 127 L70 127Z" fill="#2a7ab0" opacity=".14"/>
-<path d="M4 60 L29 53 L33 9 M29 53 L52 65 L61 4 M52 65 L96 49 M52 65 L46 127 M29 53 L21 127 M74 21 L52 65 M88 15 L72 72 L92 127" stroke="#fff" stroke-opacity=".38" stroke-width="1" fill="none" ${ns}/>
-<path d="M15 40 L19 104" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55" ${ns}/><path d="M80 34 L84 62" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".45" ${ns}/>
-<g clip-path="url(#${k}c)"><path class="frzglint" d="M30 0 L44 0 L24 130 L10 130Z" fill="#fff" opacity="0"/></g>
-<path d="M1 127 Q14 117 28 124 Q40 114 54 123 Q68 115 82 123 Q92 118 99 127Z" fill="#f2fdff" opacity=".9"/></svg>`; }
-function syncFrozen(u){ if(PREVIEW || !u || u.hero || !u.el) return; const sp = u.el.querySelector('.sprite'); if(!sp) return;
-  const on = !!u.frozen && !u.dead, cur = sp.querySelector('.frzshell:not(.frzout)');
-  if(on && !cur){ const d = document.createElement('div'); d.className = 'frzshell'; d.innerHTML = frzSvg(); if(FASTFWD) d.style.animation = 'none'; sp.appendChild(d); }
-  else if(!on && cur){ if(FASTFWD || gxOff()){ cur.remove(); return; } cur.classList.add('frzout'); setTimeout(() => cur.remove(), 340);
-    try { AX.sparks(u, ['#e8fbff', '#bff4ff', '#8fe8ff'], 10, {dist:56, sz:5, shape:'shard', spin:5, grav:60, dur:520}); AUDIO.sfx('dbf', {k:'brittle'}); } catch(e){} } }
-"""
-s = s.replace("function floatText(u, text, cls){", FRZ + "function floatText(u, text, cls){", 1)
+# ---------- Frozen: Hülle und Effekt stehen in c30/frostice.js, hier nur der Aufruf in updateUnit und das Symbol
+rep(".unit.enemy:has(.s-frozen) .sprite{filter:hue-rotate(160deg) saturate(.6) brightness(1.2) drop-shadow(0 0 8px #8fe8ff)}", "")
 rep("  const el = u.el; if(!el) return;\n  queueIncoming();", "  const el = u.el; if(!el) return;\n  try { syncFrozen(u); } catch(e){}\n  queueIncoming();")
-old = s[s.index("  frozen(u, c, d){ const b = AX.box(u), el = AX.put(u, '<i class=\"ax-iceblock\"></i>'"):]
-old = old[:old.index("DBF_FX.ice(u, c, d + 140); },") + len("DBF_FX.ice(u, c, d + 140); },")]
-s = s.replace(old, "  frozen(u, c, d){ setTimeout(() => { try { syncFrozen(u); } catch(e){} }, d); AX.flash(u, '#bff4ff', {delay:d, b:1.4, r:12}); AX.ring(u, '#e8fbff', 90, {delay:d, dur:420, flat:true, at:'feet'}); DBF_FX.ice(u, c, d + 140); },", 1)
 s = s.replace("""frozenIcon:`<svg width="18" height="18" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="6" fill="#8fe8ff" stroke="#e8fbff" stroke-width="2.5"/><path d="M11 12 L18 10 M12 18 L16 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`""",
  """frozenIcon:`<svg width="18" height="18" viewBox="0 0 40 40"><path d="M7 35 L5 17 L12 6 L22 10 L30 4 L36 14 L35 35Z" fill="#8fe0f8" stroke="#e8fbff" stroke-width="2" stroke-linejoin="round"/><path d="M5 17 L18 19 L22 10 M18 19 L24 36 M18 19 L36 14" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" fill="none"/><path d="M10 14 L11 28" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4 36 H37" stroke="#f2fdff" stroke-width="3" stroke-linecap="round"/></svg>`""", 1)
 assert 'M7 35 L5 17 L12 6' in s

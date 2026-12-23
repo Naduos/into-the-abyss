@@ -3,7 +3,7 @@
    Einbau: in ev2/c30.py als LETZTE Zeile vor dem Einfügen des Blocks:  _js += '\n' + open(_D + 'eart/rework_1222.js').read()
    (nicht bei den anderen rework_*-Dateien: bossart5.js setzt Morrgan und Vaelor erst später und würde die neuen Bilder überschreiben).
    So auch getestet (tools/inj.py). Größe, viewBox, Fußpunkt, Blickrichtung, Gruppen (ewf/ewb/eww/ewo/edp, cwpn cw-…, eaP)
-   und Anker (ebaAnc) sind gleich wie bei den alten Figuren, enemyfx.js / citadel_fx.js / eliteatk.js / links.js brauchen keine Änderung.
+   und Anker (ebaAnc) sind gleich wie bei den alten Figuren, enemyfx.js / citadel_fx.js / eliteatk.js / linkart.js brauchen keine Änderung.
    Entwurfs-Noten: bilder/pruefung/gegner/noten.md. */
 const REWORK_1222 = {
   oakshield:1, thornhide:1, briarbrute:1, snapjaw:1, pinesniper:1, thistle:1, motherfern:1, sporeshaman:1, mossmender:1,

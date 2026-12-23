@@ -2,7 +2,7 @@
    Je Boss einzeln abschaltbar: Eintrag in BOSS_REV_GO auf 0 setzen -> altes Bild bleibt.
    Einbau: in ev2/c30.py als LETZTE _js-Zeile (nach eart/rework_1222.js):  _js += '\n' + open(_D + 'eart/boss_rev_go.js').read()
    Gleich wie vorher: Größe, viewBox, Fußpunkt, Teile (.eaP mit Drehpunkt), Anker (.ebaAnc), om-Klassen und data-Werte (pose()/idle()),
-   Augenmitte 150/128, Runenring 150/50 R19. citadel_p3atk.js, links.js, enemyart.js und die Ommathra-Effekte brauchen keine Änderung. */
+   Augenmitte 150/128, Runenring 150/50 R19. citadel_p3atk.js, linkart.js, enemyart.js und die Ommathra-Effekte brauchen keine Änderung. */
 const BOSS_REV_GO = {gearheart:1, gearArm:1, reactorcore:1, ommathra:1};
 const BRG = (() => {
   const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, shade, line, shadow, glow, spike, svg} = EBA;

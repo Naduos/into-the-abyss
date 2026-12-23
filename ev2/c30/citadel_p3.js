@@ -70,10 +70,6 @@ defST('hours', 'cit_hours4', n => { const m = (S.enemies || []).find(o => o.elk 
   {label:'Hours', iconFor:u => 'cit_hours' + Math.max(0, Math.min(4, (u && u.elv && u.elv.h != null) ? u.elv.h : 4)), show:(n, u) => (u && u.elv && u.elv.h != null) ? u.elv.h : n});
 DEBUFF_SET.add('strings'); HERO_DEBUFF_KEYS.push('strings');
 DBF_COL.strings = '#e8c050';
-DBF_FX.strings = (u, c, d) => { try {
-  AX.icon(u, `<svg viewBox="-30 -90 60 110" width="60" height="110"><path d="M-14 -86H14M0 -90V-70" stroke="#a8701a" stroke-width="7" stroke-linecap="round"/><path d="M-14 -86H14M0 -90V-70" stroke="#e8b440" stroke-width="4" stroke-linecap="round"/><path d="M-10 -84L-6 0M0 -70L0 2M10 -84L6 -4" stroke="#140d0a" stroke-width="3.4" stroke-linecap="round"/><path d="M-10 -84L-6 0M0 -70L0 2M10 -84L6 -4" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-    [{transform:'translate(0,-40px)', opacity:0}, {transform:'translate(0,0)', opacity:1, offset:.3}, {transform:'translate(0,0) scaleY(1.04)', opacity:1, offset:.7}, {transform:'translate(0,6px)', opacity:0}], 720, {delay:d, z:27, at:'top', dy:30}); } catch(x){}
-  try { AX.flash(u, c, {delay:d + 220, b:1.25}); AX.sparks(u, [c, '#fff2b0'], 6, {dist:30, sz:3.4, shape:'glint', delay:d + 260, dur:520}); } catch(x){} };
 GLOSS_STATUS.push(['cit_strings', 'Strings', 'Debuff from The Grand Marionettist: at his Curtain Call, you strike an ally for 6 damage per String (most HP first, spread out; blockable). Alone, you strike yourself. Cleanse cuts all Strings. Max 4.'],
   ['cit_puppetmaster', 'Puppet Master', 'The Grand Marionettist pulls your Strings at the Curtain Call. At 2/3 and 1/3 of his HP, every hero loses 1 String. Unremovable.'],
   ['cit_inSync', 'In Sync', 'Tick and Tock only act together. If one loses a turn (Frozen, Stun), the other skips too and both take 15% more damage. Unremovable.'],
@@ -305,31 +301,6 @@ async function curtainCall(e, it){
     } catch(x){}
     return r; }; }
 
-/* ---------- Faeden-Overlay (Kreuz -> Helden mit Strings, Curtain-Call-Linien) ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-let strTaut = false, strRaf = 0;
-window.citStringsTaut = on => { strTaut = !!on; citStringsDraw(); };
-function citStringsDraw(){
-  try {
-    const m = mrOf(), has = m && m.el && heroList().some(h => !h.dead && h.status.strings > 0);
-    let sv = document.getElementById('citStr');
-    if(!has || PREVIEW || !gfx()){ if(sv) sv.innerHTML = ''; return; }
-    if(!sv){ sv = document.createElementNS(NS, 'svg'); sv.id = 'citStr'; sv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;overflow:visible;z-index:3'; document.body.appendChild(sv); }
-    const sp = m.el.querySelector('.sprite > svg') || m.el.querySelector('.sprite svg'); if(!sp) return; const r = sp.getBoundingClientRect();
-    const from = [r.left + r.width * .14, r.top + r.height * .17];
-    let s = '';
-    for(const h of heroList()){ const k = Math.min(4, h.status.strings | 0); if(!(k > 0) || h.dead || !h.el) continue;
-      const q = (h.el.querySelector('.sprite svg') || h.el.querySelector('.sprite') || h.el).getBoundingClientRect();
-      const top = [q.left + q.width * .5, q.top - Math.max(30, r.top < q.top ? 0 : 0) - 26];
-      const pts = [[q.left + q.width * .5, q.top + q.height * .1], [q.left + q.width * .26, q.top + q.height * .5], [q.left + q.width * .74, q.top + q.height * .5], [q.left + q.width * .45, q.top + q.height * .78]];
-      if(window.MARIO_STRINGS) s += MARIO_STRINGS.overlay(from, [top[0], Math.max(8, q.top - 34)], pts, k, strTaut ? 'taut' : 'idle', 'all'); }
-    sv.innerHTML = s;
-  } catch(x){}
-}
-window.citStringsDraw = citStringsDraw;
-setInterval(() => { try { if(S.enemies && S.enemies.some(o => o.elk === 'marionettist' && !o.dead)) citStringsDraw(); else { const sv = document.getElementById('citStr'); if(sv && sv.firstChild) sv.innerHTML = ''; } } catch(x){} }, 120);
-{ const _vc = victory, _df = defeat; for(const [n, f] of [['victory', _vc], ['defeat', _df]]) window[n] = function(){ try { const sv = document.getElementById('citStr'); if(sv) sv.innerHTML = ''; } catch(x){} return f.apply(this, arguments); }; }
-
 /* ---------- Great Clock: Toll-Effekt ---------- */
 function citClockToll(e){
   if(!gfx()) return;
@@ -365,5 +336,5 @@ function p3Die(e){
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n === 'death' && DYING){ const k = DYING; DYING = null; p3Sfx(k); return; } return _sfx.apply(this, arguments); }; }
 
 /* ---------- Statussymbole am Marionettist sind Helden-Zustand, Sprites folgen ueber enemyart.js ---------- */
-return {NH, sc, EV, MVX, p3Sfx, p3Die, defST, ico, G, O, gfx, twins, mrOf, clockOf, citStringsDraw};
+return {NH, sc, EV, MVX, p3Sfx, p3Die, defST, ico, G, O, gfx, twins, mrOf, clockOf};
 })();

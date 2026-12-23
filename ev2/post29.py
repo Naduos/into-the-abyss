@@ -68,5 +68,6 @@ if __import__('os').environ.get('LAZY', '1') != '0': exec(open('/home/claude/ev2
 else: R("function ebaInstall(){", "function lazySvg(key, fn){ SVG[key] = fn(); }   // LAZY=0: sofort zeichnen\nfunction ebaInstall(){")
 exec(open('/home/claude/ev2/enemy_atk.py').read())      # 23.12.: Angriffe der Gegner (c30/enemy_atk/), nach allem anderen
 exec(open('/home/claude/ev2/hero_atk.py').read())      # 23.12.: Angriffe der Helden (c30/hero_atk/)
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claude/ev2/c30/' + _f, encoding='utf-8').read() for _f in ('frostice.js', 'linkart.js')) + '\n</script>' + s[_i:]      # 23.12.: Eis (Frozen) und Verbindungen (Ranke, Wurzel, Ketten, Marionettenseile); brauchen HATK und HR6, vor card_anim
 exec(open('/home/claude/ev2/card_anim.py').read())      # 23.12.: Kartenanimationen (c30/card_anim/), immer als Letztes
 open(P, 'w').write(s); print('post29 ok')

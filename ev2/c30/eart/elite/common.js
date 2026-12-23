@@ -38,7 +38,7 @@ const EBA = (() => {
   const svg = (w, h, body, vb) => `<svg width="${w}" height="${h}" viewBox="${vb || `0 0 ${w} ${h}`}" overflow="visible">${body}</svg>`;
   /* eindeutiger Präfix für Verläufe je Zustand (mehrere Figuren gleichzeitig im DOM) */
   const uid = (name, st) => 'eb' + name + Object.entries(st || {}).map(([k, v]) => String(k)[0] + String(v)).join('').replace(/[^a-zA-Z0-9]/g, '');
-  /* unsichtbarer Ankerpunkt für Laufzeit-Verbindungslinien (links.js) */
+  /* unsichtbarer Ankerpunkt für Laufzeit-Verbindungslinien (linkart.js) */
   /* herausgelöster Teil für Angriffs-Animationen (eliteatk.js): Gruppe ohne eigene Optik, Drehpunkt x,y */
   const pv = (k, x, y, body) => `<g class="eaP" data-p="${k}" data-o="${n(x)} ${n(y)}">${body}</g>`;
   const anc = (k, x, y) => `<circle class="ebaAnc" data-k="${k}" cx="${n(x)}" cy="${n(y)}" r=".6" fill="none"/>`;

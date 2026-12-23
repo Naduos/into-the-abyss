@@ -1,7 +1,7 @@
 /* ===== ENEMYART (05.12.): Laufzeit der neuen Gegnerfiguren (Figuren selbst: ev2/c30/eart, geladen über ev2/enemyart.py) =====
    - Zustandsbilder (EBA_ART[name](st)) folgen den echten Gimmick-Status aus elites2.js / bosses2.js; das Sprite-SVG wird nur bei
      geändertem Zustand getauscht (Signatur am SVG-Element, nie im Spielzustand S -> Koop-sicher).
-   - Verbindungslinien (links.js) mit den echten Schlüsseln; Thane-Diener erscheinen immer vor dem Thane.
+   - Verbindungen: Paarbildung (gezeichnet in linkart.js); Thane-Diener erscheinen immer vor dem Thane.
    - Event-Gegner (events.js): Schmied, Dämon, Kristallriese, Bärengeist, Wilderer, Master of the House, Candle Imp, Herald,
      Spirit-Hunt-Overlays (nur bei efk), Hired-Blades-Beutel (efpurse/desperate) an der jeweiligen Elite.
    - Platzhalter aus elites2.js (Phylactery) durch die neue Figur ersetzt, Scarab Egg in eart/rework_1223d.js. */
@@ -126,8 +126,8 @@ if(typeof malRename === 'function'){ const _mr = malRename;
 /* Heilung der Queen über Bloodroot: Blut läuft die Ranke entlang */
 { const _h = heal;
   heal = function(u){ const r = _h.apply(this, arguments); try { if(!PREVIEW && u && u.key === 'b_bloodbloom' && heroList().some(h => h.status && h.status.bloodroot)) ebaRootPulse(u); } catch(x){} return r; }; }
-/* Verbindungen mit den echten Schlüsseln (Ersatz für die Entwurfs-Zuordnung in links.js) */
-ebaPairs = function(){
+/* Welche Gegner und Helden verbunden sind (gezeichnet in linkart.js) */
+window.ebaPairs = function(){
   if(typeof S === 'undefined' || !S.enemies || PREVIEW) return [];
   const E = S.enemies.filter(e => !e.dead), H = heroList().filter(h => !h.dead), out = [];
   for(const n of E) if(n.key === 'necromancer') for(const b of E) if(b.key === 'bones') out.push([n, b, 'bone']);
@@ -137,7 +137,6 @@ ebaPairs = function(){
   for(const q of E) if(q.key === 'b_bloodbloom') for(const h of H) if(h.status && h.status.bloodroot) out.push([q, h, 'root']);
   return out;
 };
-ebaLinksStart();
 /* Wurm: Eingraben zeigt den Sandhügel der Figur statt des leeren Lochs; Mirage-Djinn: Schatten steckt schon in der Figur */
 { const st = document.createElement('style'); st.textContent = `
 .unit.burrowed.ea-burrowart .sprite>svg{opacity:1;transform:none}

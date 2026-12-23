@@ -1,8 +1,4 @@
 /* Pain Chain zwischen Gegnern */
-#c3chains{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
-#c3chains .c3chainln{fill:none;stroke:#9aa6b4;stroke-width:4;stroke-dasharray:7 4;stroke-linecap:round;filter:drop-shadow(0 1px 1px #000);opacity:.85;animation:c3ChainSway 2.4s ease-in-out infinite alternate}
-#c3chains .c3chainln.tight{stroke:#ff8a8a;stroke-width:5;stroke-dasharray:6 2}
-@keyframes c3ChainSway{from{stroke-dashoffset:0}to{stroke-dashoffset:22}}
 /* Siegel auf der HP-Leiste */
 .hp .hpdot.c3sig{background:repeating-linear-gradient(45deg,rgba(255,122,58,.85) 0 4px,rgba(255,208,160,.85) 4px 7px)}
 

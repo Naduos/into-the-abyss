@@ -29,14 +29,7 @@ hdbTip('owed', n => `Deserves a Beating ${n}: the next enemy hit on you cashes i
 hdbTip('dream', n => `Dream ${n}/${HDB.dreamMax}: ${n >= 7 ? 'you take 25% more damage and deal 25% less' : n >= 4 ? 'you deal 25% less damage' : 'harmless for now'}. At ${HDB.dreamMax}: Nightmare – you lose ${Math.round(HDB.nmPct * 100)}% of your max HP, ignoring Block. Cleansable.`);
 
 /* ---------- Eis auf Helden ---------- */
-// Frost-Huelle auch am Helden (syncFrozen ignorierte Helden)
-{ const _sf = syncFrozen; syncFrozen = function(u){
-  if(!u || !u.hero || PREVIEW || !u.el) return _sf.apply(this, arguments);
-  const sp = u.el.querySelector('.sprite'); if(!sp) return;
-  const on = !!u.frozen && !u.dead, cur = sp.querySelector('.frzshell:not(.frzout)');
-  if(on && !cur){ const d = document.createElement('div'); d.className = 'frzshell'; d.innerHTML = frzSvg(); if(FASTFWD) d.style.animation = 'none'; sp.appendChild(d); }
-  else if(!on && cur){ if(FASTFWD || gxOff()){ cur.remove(); return; } cur.classList.add('frzout'); setTimeout(() => cur.remove(), 340);
-    try { AX.sparks(u, ['#e8fbff', '#bff4ff', '#8fe8ff'], 10, {dist:56, sz:5, shape:'shard', spin:5, grav:60, dur:520}); AUDIO.sfx('dbf', {k:'brittle'}); } catch(e){} } }; }
+// Eishuelle: frostice.js (Gegner und Helden)
 // Zug aussetzen: Aufruf aus startTeamTurn (R-Ersatz in c30.py) fuer jeden Helden; true = dieser Held setzt aus
 function hdbTurnSkip(h){
   if(!h || h.dead || !h.frozen || h.hfSkipR === S.round) return false;

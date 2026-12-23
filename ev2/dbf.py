@@ -41,9 +41,6 @@ const DBF_FX = {
     AX.sparks(u, [c, '#ffd0a0', '#7a2a0a'], 8, {dy:-6, dist:46, sz:5, shape:'shard', spin:6, grav:24, delay:d + 340, dur:460}); },
   ice(u, c, d){ AX.icon(u, DBS.flake(c), [{transform:'scale(.2) rotate(-90deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.45}, {transform:'scale(1.15) rotate(20deg)', opacity:0}], 520, {cls:'ax-g', c, delay:d, z:27});
     AX.sparks(u, [c, '#fff'], 7, {dist:44, sz:4, shape:'shard', spin:4, delay:d + 160, dur:420}); AX.flash(u, c, {delay:d + 160, b:1.3}); },
-  frozen(u, c, d){ const b = AX.box(u), el = AX.put(u, '<i class="ax-iceblock"></i>', {z:27}); el.firstChild.style.width = b.w * .9 + 'px'; el.firstChild.style.height = b.h * .95 + 'px';
-    AX.go(el, [{clipPath:'inset(100% 0 0 0)', opacity:1, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:1, offset:.45, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:.9, offset:.8, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:0, transform:'scale(1.04)'}], 760, {delay:d});
-    DBF_FX.ice(u, c, d + 140); },
   mark(u, c, d){ AX.icon(u, AXS.crosshair(c), [{transform:'scale(2.2) rotate(90deg)', opacity:0}, {transform:'scale(.95) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.75}, {transform:'scale(.7)', opacity:0}], 520, {cls:'ax-g', c, delay:d, z:27, ease:'cubic-bezier(.2,.9,.3,1)'});
     AX.ring(u, c, 60, {delay:d + 200, dur:360}); },
   owed(u, c, d){ AX.icon(u, DBS.tally(c), [{transform:'scale(1.6) rotate(-14deg)', clipPath:'inset(-20% 100% -20% -20%)', opacity:1}, {transform:'scale(1) rotate(-8deg)', clipPath:'inset(-20% -20% -20% -20%)', opacity:1, offset:.45}, {transform:'scale(1) rotate(-8deg)', clipPath:'inset(-20% -20% -20% -20%)', opacity:1, offset:.8}, {transform:'scale(.8) rotate(-8deg)', clipPath:'inset(-20% -20% -20% -20%)', opacity:0}], 560, {cls:'ax-g', c, dy:-22, delay:d, z:27}); },
@@ -101,7 +98,7 @@ rep("    rumble(c, g, t){", r"""    dbf(c, g, t, o = {}){                       
         weak:      () => { TO(t, 420, 180, 0.4, 0.07, 'triangle', true); TO(t + 0.02, 630, 270, 0.4, 0.04, 'triangle'); },
         vulnerable:() => { TO(t, 900, 880, 0.15, 0.05, 'triangle'); W(t + 0.33, 3000, 1500, 0.1, 0.14, 2); TO(t + 0.33, 2200, 1400, 0.12, 0.05, 'square'); },
         ice:       () => { [2637, 3136, 3951].forEach((f, i) => TO(t + i * 0.05, f, f, 0.25, 0.04, 'triangle', true)); W(t, 4000, 6000, 0.2, 0.05, 3); },
-        frozen:    () => { W(t, 1500, 400, 0.35, 0.12, 1); [1568, 2093, 2637, 3136].forEach((f, i) => TO(t + 0.1 + i * 0.04, f, f, 0.4, 0.04, 'triangle', true)); },
+        frozen:    () => { W(t, 1000, 300, 0.4, 0.13, 0.9); [784, 1047, 1319, 1568].forEach((f, i) => TO(t + 0.1 + i * 0.045, f, f, 0.45, 0.037, 'triangle', true)); },
         mark:      () => { TO(t, 1200, 1200, 0.04, 0.06, 'square'); TO(t + 0.2, 1800, 1800, 0.05, 0.06, 'square'); TO(t + 0.2, 160, 80, 0.1, 0.12); },
         owed:      () => { for(let i = 0; i < 4; i++) W(t + i * 0.06, 2500, 4000, 0.04, 0.09, 3); W(t + 0.26, 2000, 5000, 0.08, 0.12, 2); },
         brittle:   () => { for(let i = 0; i < 4; i++) W(t + i * 0.05, 3500 - i * 300, 2500, 0.03, 0.12, 3); TO(t, 200, 120, 0.1, 0.08); },
@@ -124,8 +121,7 @@ rep("    rumble(c, g, t){", r"""    dbf(c, g, t, o = {}){                       
 
 rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-dbi{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(20,12,28,.92);border:2px solid var(--c);box-shadow:0 0 10px var(--c),0 0 22px var(--c)}
-.ax-dbi svg{width:28px;height:28px}
-.ax-iceblock{display:block;border-radius:8px;background:linear-gradient(160deg,rgba(220,250,255,.55),rgba(120,210,240,.35) 45%,rgba(160,230,255,.5));border:2px solid rgba(220,250,255,.85);box-shadow:inset 0 0 14px rgba(255,255,255,.6),0 0 14px rgba(143,232,255,.7)}""")
+.ax-dbi svg{width:28px;height:28px}""")
 
 # Verschiedene Status-Texte gleichzeitig am selben Ziel (z. B. „Poison“ + „Burn“) stapeln sich übereinander statt sich zu überdecken
 rep("  u.el.appendChild(f); setTimeout(() => f.remove(), 1000);",

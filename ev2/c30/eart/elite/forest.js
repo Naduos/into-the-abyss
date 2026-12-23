@@ -43,7 +43,7 @@ EBA_ART.bloodbloom = (st = {}) => { const id = uid('bq', st), on = st.root;
   const RD = '#c8203a', RDD = '#6a0a1c', RL = '#f05a6a', G = '#3a8a3a', GD = '#1a4a22';
   const d = defs(lg(id + 'p', RL, RD, true, RDD) + lg(id + 'pb', '#b01a30', '#4a0614') + lg(id + 'st', '#6ac04a', GD, false) + rg(id + 'f', '#fff0a8', '#e8a820', .4, .35, .8)
     + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'rt', '#8a1a2a', '#3a0610') + glowG(id + 'rg', '#ff2a4a', .7));
-  const RT = '#8a1a2a';   // Wurzelfarbe = Farbe der Laufzeit-Ranke (links.js), damit sie nahtlos aus ihr herauswächst
+  const RT = '#8a1a2a';   // Wurzelfarbe = Farbe der Laufzeit-Ranke (linkart.js), damit sie nahtlos aus ihr herauswächst
   const roots = (on ? glow(60, 212, 20, id + 'rg') : '') + limb('M90 212 Q70 220 44 220 L22 222', 2.6, `url(#${id}rt)`) + limb('M100 210 Q120 214 142 216', 3, `url(#${id}rt)`)
     + (on ? limb('M86 208 Q74 210 64 213 L56 214', 4, RT) + `<path d="M86 208 Q74 210 64 213 L56 214" stroke="#e8405a" stroke-width="1" fill="none" stroke-dasharray="3 5" opacity=".85"/>` : limb('M84 210 Q60 208 40 214 Q20 218 6 214', 3.4, `url(#${id}rt)`));
   const leaves = P('M90 170 Q60 156 44 170 Q62 182 90 178Z', `url(#${id}st)`, 2) + P('M96 186 Q124 168 144 180 Q124 194 96 192Z', `url(#${id}st)`, 2) + line('M88 174 Q66 168 50 170 M98 188 Q120 180 138 180', GD, 1.2);

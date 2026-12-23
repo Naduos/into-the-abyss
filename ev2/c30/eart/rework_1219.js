@@ -24,7 +24,7 @@ EBA_ART.lichking = (st = {}) => { const id = uid('lk', st), hol = st.hollow, fre
   const capeD = 'M60 74 Q40 110 34 160 Q30 190 36 206 L46 196 L52 208 L62 198 L72 206 L100 206 L110 198 L120 208 L128 196 L138 206 Q142 170 134 130 Q126 96 112 74Z';
   const cape = `<g>${an ? `<animateTransform attributeName="transform" type="skewX" ${spl('0;1.6;0;-1;0', 4.2)}/>` : ''}${P(capeD, `url(#${id}cp)`, 2.2)}`
     + line('M48 120 L42 196 M128 120 L132 196', '#3a3070', 1.4, .7) + '</g>';
-  /* Seelenstein an der Brust + Faden zum Phylactery (Linie selbst: links.js) */
+  /* Seelenstein an der Brust + Faden zum Phylactery (Linie selbst: linkart.js) */
   const soul = free
     ? P('M96 100 L100 96 L104 100 L100 108Z', '#2a3a2e', 1.4) + line('M98 99 L101 102 L99 105', '#0a140c', .9) + [[118, 98], [126, 106], [134, 96]].map(([x, y]) => C(x, y, 1.5, SG, 0, ' opacity=".45"')).join('')
       + `<path d="M104 104 Q114 110 122 104" stroke="${SG}" stroke-width="1.4" fill="none" opacity=".45" stroke-dasharray="3 4"/>`
@@ -167,7 +167,7 @@ EBA_ART.necromancer = (st = {}) => { const id = uid('nc', st), nb = st.bones == 
     + P('M84.6 54 L86.6 57.6 L88.6 54Z', '#0a0a0a', .8)
     + P('M77 60 L95 60 Q94 67 86 68 Q78 67 77 60Z', `url(#${id}b)`, 1.6) + `<path d="M79 60.6 L93 60.6 M81.6 59 v4 M84.4 59 v4.4 M87.2 59 v4.4 M90 59 v4" stroke="${OL}" stroke-width="1"/>`
     + line('M60 66 L56 74 M112 66 L116 74', HD[2], 1.4, .8);
-  /* vordere Knochenhand mit pulsierendem Zauber (Fäden zu den Bones: links.js) */
+  /* vordere Knochenhand mit pulsierendem Zauber (Fäden zu den Bones: linkart.js) */
   const cast = nb ? `<g>${an ? `<animate attributeName="opacity" ${spl('.55;1;.55', 1.5)}/>` : ''}${glow(42, 118, 16, id + 'gg')}</g>`
     + (an ? `<g transform="translate(42 118)"><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="3.2s" repeatCount="indefinite"/>${C(9, 0, 1.4, GR, 0)}${C(-6, 7, 1.1, '#d8ffc0', 0)}${C(-4, -8, 1.2, GR, 0)}</g></g>` : '') : '';
   const fing = 'M38 114 L46 112 M38 120 L46 118 M40 125 L47 121';

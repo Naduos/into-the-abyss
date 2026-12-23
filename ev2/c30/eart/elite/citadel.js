@@ -8,7 +8,7 @@
    - grimhorn (Mammut) st: {bellow}, {stampede}          · grimrider (Brann Frostbeard) st: {mounted} (klein, sitzt per Overlay im Sattel), {dismounted}
      Overlay: Ankerpunkt 'saddle' (Mammut) ↔ 'seat' (Reiter); Vorschau-Skript verschiebt das Reiter-Sprite auf den Sattel.
    - marionettist (The Grand Marionettist, ersetzt die verworfene Brass Hydra) st: {tangle}, {curtain}, {hurt:1|2}, {snap}, {used:[…]}
-     MARIO_STRINGS.icon() Status-Symbol „Strings“, MARIO_STRINGS.overlay(...) Fäden Kreuz → Held (Vorschau: marionettist_shot.py)
+     MARIO_STRINGS.icon() Status-Symbol „Strings“; Seile Kreuz → Held: linkart.js (Anker s0–s3)
    - ticktwin / tocktwin st: {sync (Standard), out (Out of Sync), offbeat}
    - greatclock st: {hours:1–6, toll, chime}
    - gearheart (Körper) st: {phase:1|2|3, dome:0–90, build:[Sockel…]}  · gearArm st: {kind:'saw'|'cannon'|'grabber'|'repair', dmg, mk2, weld}
@@ -123,7 +123,7 @@ EBA_STATES.grimrider = [['Brann (im Sattel)', {mounted:1}], ['Brann stehend', {}
        Fäden straff) · {hurt:1} unter 2/3 (1 Faden gerissen, Frack eingerissen) · {hurt:2} unter 1/3 (2 Fäden gerissen, Frack zerfetzt,
        Maske gesprungen, unterer Arm schlaff, Walze stottert) · {snap} Moment des Reißens (Funken) · {used:[i…]} Fadenösen, deren Faden
        gerade zu einem Helden läuft (Overlay), dort hängt kein eigener Faden.
-   Anker 's0'…'s3' = Fadenösen am Kreuz → MARIO_STRINGS.overlay zieht von dort die Fäden zu den Helden. */
+   Anker 's0'…'s3' = Fadenösen am Kreuz, dort knotet linkart.js die Seile zu den Helden an. */
 const MR_COAT = ['#ff6a64', '#d0202e', '#5a0812'], MR_STR = '#ffe48a';
 const mrPt = (cx, cy, rot, x, y) => { const r = rot * Math.PI / 180; return [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]; };
 const mrRot = ([x, y], deg, ox, oy) => { const r = deg * Math.PI / 180, dx = x - ox, dy = y - oy; return [ox + dx * Math.cos(r) - dy * Math.sin(r), oy + dx * Math.sin(r) + dy * Math.cos(r)]; };
@@ -175,7 +175,7 @@ EBA_ART.marionettist = (st = {}) => { const id = uid('mn', st), a = ani(st), tg 
   const armFrontUp = mrArm([78, 92], bot, tg ? 10 : cc ? -8 : 12, id);
   /* ---- Fäden am Kreuz: frei hängend (idle) / nach vorn geschossen (Tangle) / straff (Curtain Call) / gerissen */
   /* 06.12. (Nutzer): keine Faeden am Modell, die nirgends enden (frei haengend, nach vorn geschossen, straff, gerissen) -> entfernt, in allen Posen.
-     Es bleiben nur die Faeden zu Helden mit Strings (Overlay MARIO_STRINGS/citStringsDraw, Anker s0..s3); beim Reissen nur der Funke. */
+     Es bleiben nur die Faeden zu Helden mit Strings (linkart.js, Anker s0..s3); beim Reissen nur der Funke. */
   const strs = st.snap ? snapped.map(i => sparks(eyes[i][0], eyes[i][1] + 11, .55)).join('') : '';
   const cross = mrCross(kx, ky, kr, id, tg || cc);
   /* ---- Frack-Schwalbenschwänze (hinter den Beinen) */
@@ -234,7 +234,7 @@ EBA_ART.marionettist = (st = {}) => { const id = uid('mn', st), a = ani(st), tg 
 };
 EBA_STATES.marionettist = [['Idle', {}], ['Tangle', {tangle:1}], ['Curtain Call', {curtain:1}], ['unter 2/3 (1 Faden)', {hurt:1}], ['unter 1/3 (2 Fäden)', {hurt:2}], ['Snap (Moment)', {hurt:1, snap:1}]];
 
-/* Strings: Status-Symbol (Helden-Debuff, 40er-viewBox wie DE_ICON) + Faden-Overlay Kreuz → Held (Seitenkoordinaten, Laufzeit-SVG) */
+/* Strings: Status-Symbol (Helden-Debuff, 40er-viewBox wie DE_ICON); Seile Kreuz → Held: linkart.js */
 window.MARIO_STRINGS = {
   col:'#e8c050',
   icon:() => { const K = '#0a0614', S = MR_STR, bar = d => `<path d="${d}" stroke="${K}" stroke-width="7.6" stroke-linecap="round"/><path d="${d}" stroke="#e8b440" stroke-width="4.4" stroke-linecap="round"/>`,
@@ -242,22 +242,6 @@ window.MARIO_STRINGS = {
       ring = (x, y) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#e8b440" stroke="${K}" stroke-width="1.4"/>`;
     return `<svg width="18" height="18" viewBox="1 0 38 40">${str('M8 13 Q6 23 9 32')}${str('M20 24 L20 35')}${str('M32 13 Q34 20 31 27')}${ring(9, 33)}${ring(20, 36)}${ring(31, 28)}`
       + `${bar('M6 12 L34 12')}${bar('M20 4 L20 23')}<path d="M8 10.6 L32 10.6" stroke="#fff3b8" stroke-width="1.1" opacity=".8" stroke-linecap="round"/><circle cx="20" cy="12" r="2.4" fill="#a8701a" stroke="${K}" stroke-width="1.2"/></svg>`; },
-  /* from = Faden-Öse am Kreuz, top = Sammelpunkt über dem Helden, pts = Befestigungspunkte (Kopf, vordere Hand, hintere Hand, Knie) – n Fäden,
-     mode: 'idle' (leicht durchhängend, wiegt), 'shoot' (schießt aus dem Kreuz heraus), 'taut' (straff, leuchtet) */
-  overlay:(from, top, pts, k, mode = 'idle', part = 'all') => {   /* part 'back' = ganzer Faden (Ebene hinter den Einheiten), 'fan' = nur Aufspaltung + Ösen (vor dem Helden) */ const OLs = '#140d0a', taut = mode === 'taut', [fx, fy] = from, [tx, ty] = top;
-    const dx = tx - fx, dy = ty - fy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, sag = taut ? 0 : Math.min(60, L * .14);
-    let s = '';
-    pts.slice(0, k).forEach((p, i) => { const o = (i - (k - 1) / 2) * 2.2, a0 = [fx + nx * o * .4, fy + ny * o * .4], a1 = [tx + nx * o, ty + ny * o];
-      const cpx = (a0[0] + a1[0]) / 2, cpy = (a0[1] + a1[1]) / 2 + sag;
-      const fan = part === 'fan', d = fan ? `M${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}` : `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy)} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
-      const d2 = fan ? d : `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy + (taut ? 0 : 6))} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
-      const sw = mode === 'idle' ? `<animate attributeName="d" values="${d};${d2};${d}" dur="${3 + i * .25}s" repeatCount="indefinite"/>` : '';
-      const sh = mode === 'shoot' ? ` pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"` : '', shA = mode === 'shoot' ? `<animate attributeName="stroke-dashoffset" from="1" to="0" dur=".32s" begin="${(i * .05).toFixed(2)}s" fill="freeze"/>` : '';
-      s += `<path d="${d}" stroke="${OLs}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"${sh}>${sw}${shA}</path>`
-        + `<path d="${d}" stroke="${taut ? '#fff2b0' : MR_STR}" stroke-width="${taut ? 1.8 : 1.4}" fill="none" stroke-linecap="round"${sh}>${sw}${shA}</path>`
-        + (part === 'back' ? '' : `<circle cx="${n(p[0])}" cy="${n(p[1])}" r="2.6" fill="#e8b440" stroke="${OLs}" stroke-width="1.3"${mode === 'shoot' ? ` opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".05s" begin="${(.3 + i * .05).toFixed(2)}s" fill="freeze"/></circle>` : '/>'}`); });
-    if(taut) s = `<g style="filter:drop-shadow(0 0 3px #ffd860)">${s}</g>`;
-    return s; }
 };
 
 /* ====================================================================== Gearwork Twins */

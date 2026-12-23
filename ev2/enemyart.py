@@ -1,7 +1,7 @@
 # 05.12.: Neue Gegnerfiguren (art4-Stil) eingebaut – Normale Gegner, Elites, Bosse, Beschwörungen.
 # Quellen: ev2/c30/eart/enemy/*.js (aus tools/enemy_art_draft), ev2/c30/eart/elite/*.js (aus tools/elite_art_draft).
 # Weitere Figuren-Dateien (z. B. Event-Gegner events.js): einfach nach ev2/c30/eart/elite/ kopieren – jede dort liegende,
-# nicht in _EB_ORDER genannte .js-Datei wird automatisch nach den Biomen und vor links.js geladen.
+# nicht in _EB_ORDER genannte .js-Datei wird automatisch nach den Biomen geladen.
 # Laufzeit (Zustände, Verbindungslinien, Thane-Diener vorn): ev2/c30/enemyart.js (in c30.py nach eventfoes2.js).
 # Event-Gegner (events.js): alter Schmied hier gestrichen, alte Wilderer-/Dämon-Körper direkt in data.js entfernt.
 # Hier: alte Körper/Waffen/Elite-/Boss-Bilder streichen (nicht doppelt im Build), neue Figuren vor den ersten enemyArt-Aufrufen laden.
@@ -9,9 +9,9 @@ import re as _re, os as _os
 _EA = '/home/claude/ev2/c30/eart/'
 _EA_ORDER = ['common.js', 'forest.js', 'night.js', 'mountain.js', 'desert.js', 'citadel.js']
 _EB_ORDER = ['common.js', 'bosses.js', 'forest.js', 'night.js', 'mountain.js', 'desert.js', 'summons.js']
-_eb_extra = sorted(f for f in _os.listdir(_EA + 'elite') if f.endswith('.js') and f not in _EB_ORDER and f != 'links.js')
+_eb_extra = sorted(f for f in _os.listdir(_EA + 'elite') if f.endswith('.js') and f not in _EB_ORDER)
 _ea_js = '\n'.join(open(_EA + 'enemy/' + f).read() for f in _EA_ORDER)
-_eb_js = '\n'.join(open(_EA + 'elite/' + f).read() for f in _EB_ORDER + _eb_extra + ['links.js'])
+_eb_js = '\n'.join(open(_EA + 'elite/' + f).read() for f in _EB_ORDER + _eb_extra)
 _glue0 = r"""
 /* Einbau: art-Korrekturen der Entwürfe übernehmen, enemyArt -> enemyArt2 (Körper ohne neue Figur, z. B. Event-Wilderer, bleiben auf BODY) */
 for(const [k, f] of Object.entries(EA2_ART_FIX)) if(BIOME_ENEMIES[k]) Object.assign(BIOME_ENEMIES[k].art, f);
