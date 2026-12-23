@@ -2,7 +2,7 @@
 usage: GAME=/tmp/x/g.html python3 tests/ommathra_kampf_t.py [n=2] [coop] [calm] [tempo=2] [runden=2]
 n Helden (1..4); coop: Host und Gast ueber Relay, stateHash nach jedem Schritt; calm: prefers-reduced-motion.
 Prueft je Schritt: keine Effektreste (.omL, .enatk, om-gone ohne tote Figur), keine toten Anzeigen ohne Figur, keine Seitenfehler."""
-import asyncio, json, os, sys
+import re, asyncio, json, os, sys
 from playwright.async_api import async_playwright
 T = '/home/claude/dev/tests/'
 INIT = open(T + 'coop_desync.py').read().split('INIT = """')[1].split('"""')[0]
@@ -18,7 +18,7 @@ REST = """(()=>{ const vis=x=>{ if(!x) return false; for(let e=x;e&&e.nodeType==
   document.querySelectorAll('.unit.enemy').forEach(u=>{ const s=u.querySelector('.sprite'), fig=vis(s&&(s.querySelector('svg')||s)), hp=vis(u.querySelector('.hp')); if(hp&&!fig) out.push('Leiste ohne Figur: '+u.className); if(fig&&!hp) out.push('Figur ohne Leiste: '+u.className); }); return out; })()"""
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pages, errs, bad, omx = {}, [], [], set()
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); pages, errs, bad, omx = {}, [], [], set()
         async def mk(name):
             c = await b.new_context(viewport={'width':1280, 'height':720}, reduced_motion='reduce' if CALM else 'no-preference'); pg = await c.new_page()
             pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:200])); pg.on('console', lambda m: ('omma ' in m.text or 'enemy_atk' in m.text or 'ECHO' in m.text) and m.type in ('error', 'warning') and errs.append(name + ': ' + m.text[:200]))
@@ -26,7 +26,7 @@ async def main():
                 for n, o in list(pages.items()):
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
             await pg.expose_function('relay', relay); await pg.add_init_script(INIT + f"window.__me='{name}'; localStorage.setItem('abyssFin','1');")
-            await pg.route(lambda u: not u.startswith(('file:', 'data:', 'blob:')), lambda r: r.abort())
+            await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
             await pg.goto('file://' + GAME, timeout=180000); await pg.wait_for_timeout(1500); pages[name] = pg; return pg
         H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=8")
         await H.evaluate("o=>dispatch({t:'start', seed:11, roles:Object.fromEntries(o.p.map(k=>[k,'host'])), party:o.p, mode:'solo', specs:Object.fromEntries(o.p.map(k=>[k,o.s[k]]))})", dict(p=PARTY, s=SPECS))
