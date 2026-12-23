@@ -137,7 +137,7 @@ Haken in `citadel_fx.js`: `curseFx` wartet nur noch (320 ms, Rost 360 ms), wenn 
 ## Gruppe 6: Wilderer, Diener und Event-Gegner (neu, wartet auf Freigabe)
 Alt: Wilderer, Imp und Bones `enemyfx.js` Z. 444 bis 450, der Rest `eliteatk.js` Z. 596 bis 632, `ev_0812.js` Z. 201, `citadel_conductor.js` Z. 136. Neu: `enemy_atk/event.js` (Bausteine, Wilderer, Diener) und `event_cast.js` (Event-Elites, Weiche, Zustandsbilder). Ladereihenfolge: `event_pre.js` vor `core.js`, dann `fx.js`, Biome, `event.js`, `event_cast.js`. Schaden unverändert bei 330 und 680 ms. Noten nach eigener Durchsicht.
 Haken in `citadel_conductor.js`: Abbruchbedingung in `enemyAction` um `(window.ENATK && ENATK.takes(e, it))` ergänzen, sonst laufen beide Fassungen.
-Fehler im Bestand: Brute, Cutthroat und Hedge-Witch haben im Kampf ein leeres Bild (`SVG.b_poachbrute` usw.). Die Bilder aus `eart/poach_rev.js` stehen nur in `EBA_ART`. Behelf der Testkopie: `for(const k of POACHERS) lazySvg('b_' + k, () => EBA_ART[k]());`
+Haltungen mit eigenem Bild haben eigene Bewegungen und kehren dorthin zurück: Marksman mit Quarry (`poacharcher1`), Conductor geduckt in der Brückenrunde (`conductor1`), Bell Warden ohne Glocke (`bellwarden1`).
 
 | Gegner | Alt | Note alt | Züge neu (Note) |
 |---|---|---|---|
@@ -150,7 +150,7 @@ Fehler im Bestand: Brute, Cutthroat und Hedge-Witch haben im Kampf ein leeres Bi
 | Dwarf Shield-Bearer | kein eigener Angriff | offen | Shield Bash: Turmschild kippt wie eine Mauer auf das Ziel (4,7) |
 | Restless Dead | einfacher Baustein | 3,2 | Attack: rutscht mit dem Grabhügel heran, schlägt mit dem Grabkreuz (4,7) |
 | Furious Blacksmith | Schlag am Platz | 3,3 | Hammer Blow: glühender Hammer, Amboss bleibt stehen (4,8), Molten Spray: taucht den Hammer in die Glut, schleudert Schmelze (4,7) |
-| Hollow Crown Demon | Nahkampf-Baustein | 3,1 | Claw (4,7), Rend: reißt ein Loch auf (4,7), Crush: seine Krone fällt auf den Helden (4,8), Devour: großes Maul klappt zu (4,8), Unmake: Held zerspringt in Scherben und setzt sich zusammen (4,7) |
+| Hollow Crown Demon | Nahkampf-Baustein | 3,1 | Claw (4,7), Rend: reißt ein Loch auf (4,7), Crush: seine Krone fällt auf den Helden (4,8), Devour: großes Maul klappt zu (4,8), Unmake: schwarze Krone wächst vor der Klaue, bricht entzwei, die Hälften schließen sich von beiden Seiten um den Helden und zerspringen (4,8) |
 | Crystal Giant | Faust, Lichtfunktion | 3,3 | Crystal Fist: Haken, Kristalle wachsen (4,8), Refract: Prisma aus der Brust, bricht zum Zweiten (4,7) |
 | Spirit of the Bear | Nahkampf-Baustein | 3,1 | Crushing Paw: Pranke mit Tatzenabdruck (4,8), Maul: Biss (4,7) |
 | Bell Warden | Wellen aus der Glocke | 3,2 | Clapper Swing: Glocke über dem Helden, Hammer als Klöppel (4,8), Lantern Strike: dreht sich, Laterne am Stab trifft, Glut (4,7), Dirge Sweep: tiefer Rundschlag, Handglocken springen zum Nachbarn (4,7). Ohne Glocke holt er gebeugt von unten aus |
@@ -167,26 +167,28 @@ Alt: `eliteatk.js` Z. 340 bis 436. Neu: `enemy_atk/elite_fn.js` (Anschluss, Gele
 | Thornblade | Nahkampf-Baustein | 3,0 | Backstab: taucht in die Erde, bricht hinten auf (4,8), Whirling Thorns: Dornenräder (4,7), Venom Thorn: Giftsack platzt (4,7) |
 | Bramble Golem | Arm fegt, Umarmung fehlt | 3,0 | Thorn Hug: Ranken schnüren den Helden ein (4,8), Crush: Keule aus dem Sprung (4,8), Bramble Burst: wirft die Keule als Dornenball (4,8), Regrowth: Triebe und Pilze (4,7), dazu Griff-Schaden je Zug |
 | Vampire Lord | Kippt starr, Biss weit vom Hals | 2,8 | Drain Bite: Biss in den Hals, Blut fließt in den Kelch (4,7), Blood Feast: Blutspieße, Bluthand, Blutwelle (4,8), Drink Deep: Kralle, dann leert er den Kelch (4,8), Bat Swarm (4,7) |
-| Lich King | Geste schwach | 3,4 | Curse of Ages: Sanduhr läuft ab (4,7), Soul Burst: gekrönte Seele zerfällt in kleine (4,8), Frost Nova: Schneeflocke und Eiszapfen (4,8), Rising from death: Seelenflammen richten ihn auf (4,7) |
+| Lich King | Geste schwach | 3,4 | Curse of Ages: Knochenzeiger weben ein Spinnweben-Zifferblatt, Risse (4,7), Soul Burst: gekrönte Seele zerfällt in kleine (4,8), Frost Nova: Schneeflocke und Eiszapfen (4,8), Rising from death: Seelenflammen richten ihn auf (4,7) |
 | Necromancer | Fast still | 3,0 | Soul Drain: Stabschädel beißt, Seele fliegt heim (4,8), Dark Mending: Knochennadel, Kreuzstiche an allen Verbündeten (4,7), Raise Dead: Knochen setzen sich zusammen (4,8) |
-| Phantom Duelist | Bleibt am Platz | 2,9 | Lunge: Doppelgänger stößt bis zum Zweiten durch (4,7), Flurry: drei Stöße aus Nachbildern (4,7), Riposte: pariert, springt über die Reihe, Stich von hinten (4,8) |
+| Phantom Duelist | Bleibt am Platz | 2,9 | Lunge: Doppelgänger stößt bis zum Zweiten durch (4,7), Flurry: drei Stöße aus Nachbildern (4,7), Riposte: pariert, löst sich auf, Stich von hinten am Boden (4,8) |
 
 Beim Einhängen: `event_pre.js` muss vor `core.js` laden; in `eliteatk.js` die Abbruchbedingung zu `if(!cfg || (window.ENATK && ENATK.takes(e, it)))` ergänzen.
 
 ## Gruppe 8: Elites Berge und Wüste
-Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citadel_p3atk.js` Z. 306 und 325. Neue Datei: `enemy_atk/elites_b.js`.
+Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citadel_p3atk.js` Z. 306 und 325. Neu: `enemy_atk/elite_md.js` (Zerlegung, Nahkampf) und `enemy_atk/elite_md_cast.js` (Fernkampf, Zauber, Gimmick-Züge), beide in dieser Reihenfolge **nach** `elite_fn.js` laden. Noch nicht eingehängt. Alle 31 Züge, Schadenszeiten unverändert.
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Granite Titan (`granitetitan`) | Earthquake, Titan Fist | Faust groß und schwer, trifft in der Luft | 3,3 | gesehen |
-| Dwarf Thane (`dwarfthane`) | keine erfasst | Hammerfall, Schildwurf, Horn als eigene Bausteine | 3,3 | Code |
-| Storm Rune-Shaman (`runeshaman`) | Gather Storm (1/2), Static Charge (2/2), Lightning Storm! | Blitze gut, Körper steif | 3,4 | gesehen |
-| Grimhorn (`grimhorn`) | Trample, Tusk Sweep | Mammut stampft an, Rüssel lebt; Weg endet weit vor dem Helden | 3,5 | gesehen |
-| Colossal Sandworm (`colossalworm`) | Emerge & Devour, Sand Quake | Beugt sich herab, verschlingt niemanden | 3,3 | gesehen |
-| Scarab Queen (`scarabqueen`) | Acid Spray, Royal Mandible | Säure klein, Kiefer ohne Kontakt | 3,0 | gesehen |
-| Cactus Warlord (`cactuswarlord`) | Whirling Scimitars, Spine Lance, Desert Fury | Säbel und Lanze lesbar, Reichweite fehlt | 3,3 | gesehen |
-| Mirage Djinn (`miragedjinn`) | Sandstorm Curse, Sand Blast | Trugbilder stark, Sandbälle klein | 3,3 | gesehen |
-| Grimrider | Speerwurf, Axthieb | Eigene Bausteine | 3,3 | Code |
+| Gegner | Alt | Neue Darstellung je Zug | Note neu |
+|---|---|---|---|
+| Granite Titan (`granitetitan`) | 3,3 | Titan Fist: Schwinger mit der echten Faust, Felssplitter und Rune. Earthquake: beide Fäuste, Felskamm läuft durch die Reihe, Platten kippen hoch. Stone Skin: Platten reißen aus dem Boden auf den Körper. Alle Plattenstufen | 4,8 / 4,8 / 4,8 |
+| Dwarf Thane (`dwarfthane`) | 3,3 | Hammerfall: Sprung und Hammer, Rune. Shield Throw: echter Schild durch zwei Helden, kommt im Bogen auf den Arm zurück. War Horn: Hammer abgestellt, echtes Horn am Mund, Runensteine heben den Tank aus dem Boden | 4,8 / 4,8 / 4,7 |
+| Storm Rune-Shaman (`runeshaman`) | 3,4 | Gather Storm: Gewitterwolke, Runensteine kehren in den Ring zurück. Static Charge: geladener Stein hüpft durch zwei Helden. Lightning Storm!: je Schlag ein Runenstein aus dem Ring, letzter aus dem Stab | 4,7 / 4,7 / 4,8 |
+| Grimhorn (`grimhorn`) | 3,5 | Trample: Sprung über das Ziel, Fährten. Tusk Sweep: Stoßzähne, Schneewelle. Gore: Haken links, dann Aufwärtsstoß. Bellow: Frostfahne, Eisplatten. Der Reiter geht mit | 4,7 / 4,7 / 4,8 / 4,7 |
+| Grimrider (`grimrider`) | 3,3 | Spot Prey: Eissplitter stempelt die Fährte aufs Ziel. Spear Toss: Eisspeer durch zwei Helden. War Horn: Mammutgeist, Kriegsrunen. Axe Chop: Sprung und Axt. Shield Up: Schild im Boden, Eishauer | 4,7 / 4,8 / 4,7 / 4,8 / 4,7 |
+| Colossal Sandworm (`colossalworm`) | 3,3 | Burrow: taucht kopfüber ab. Emerge & Devour: Rückenplatten pflügen zum Ziel, Maul schnappt von oben und unten. Sand Quake: Leib schlägt auf, Sandwogen. Choking: würgt, spuckt den Schild aus | 4,7 / 4,8 / 4,8 / 4,7 |
+| Scarab Queen (`scarabqueen`) | 3,0 | Lay Eggs: Eier fliegen im Bogen in ihre Mulden. Acid Spray: Säure als Kobra, zerplatzt, tropft. Royal Mandible: Kiefer packt, Lapiszange | 4,7 / 4,8 / 4,7 |
+| Cactus Warlord (`cactuswarlord`) | 3,3 | Whirling Scimitars: Kreisel, je Held ein Säbelkreuz, Stacheln je nach Thorns. Spine Lance: Kaktuslanze durch zwei Helden, Blüte an der Wunde. Desert Fury: zwei Säbelhiebe | 4,7 / 4,8 / 4,7 |
+| Mirage Djinn (`miragedjinn`) | 3,3 | Sandstorm Curse: Sandkopf des Djinn rollt durch die Reihe, Sandringe. Mirage Strike: Trugbilder stürzen aufs Ziel, der echte schlägt zu. Sand Blast: Sandkugeln zu Glas, dann Sandhände | 4,8 / 4,7 / 4,7 |
+
+Hinweise: Wechselt ein Bild mitten im Zug ohne `updateUnit` (Schildwall des Thane), zieht ein Beobachter in `elite_md.js` die Bewegung ins neue Bild. Bei vier Helden steht der Djinn für Mirage Strike vor dem Nachbarn des Ziels (kein Platz am Rand).
 
 ## Gruppe 9: Elites Citadel
 Alt: `eliteatk.js`, `citadel_p3atk.js` Z. 112 bis 304. Neue Datei: `enemy_atk/elites_c.js`.
