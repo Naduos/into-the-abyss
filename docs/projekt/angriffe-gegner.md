@@ -134,38 +134,44 @@ Haken in `citadel_fx.js`: `curseFx` wartet nur noch (320 ms, Rost 360 ms), wenn 
 | Workmaster | Wurf ohne Arm | 3,0 | Wrench Throw: Schlüssel packt das Ziel wie eine Mutter und dreht (4,8) |
 | Drone (Diener) | Nadel und dünner Blitz | 2,7 | Zap: Sturzflug, große Blitzscheibe, starker Rückstoß (4,7), Needle Drop: fliegt hoch heran und wirft die Riesenspritze schräg durch beide (4,7) |
 
-## Gruppe 6: Wilderer, Diener und Event-Gegner
-Alt: Wilderer, Imp und Bones `enemyfx.js` Z. 444 bis 450, der Rest `eliteatk.js` Z. 596 bis 632, `ev_0812.js` Z. 201, `ev_art_0812.js` Z. 428, `citadel_conductor.js` Z. 136. Neue Datei: `enemy_atk/events.js`. In meiner Aufnahme fehlte bei drei Wilderern das Figurenbild (nur mit Prüfaufbau in fremdem Biom gesehen, nicht im echten Event geprüft).
+## Gruppe 6: Wilderer, Diener und Event-Gegner (neu, wartet auf Freigabe)
+Alt: Wilderer, Imp und Bones `enemyfx.js` Z. 444 bis 450, der Rest `eliteatk.js` Z. 596 bis 632, `ev_0812.js` Z. 201, `citadel_conductor.js` Z. 136. Neu: `enemy_atk/event.js` (Bausteine, Wilderer, Diener) und `event_cast.js` (Event-Elites, Weiche, Zustandsbilder). Ladereihenfolge: `event_pre.js` vor `core.js`, dann `fx.js`, Biome, `event.js`, `event_cast.js`. Schaden unverändert bei 330 und 680 ms. Noten nach eigener Durchsicht.
+Haken in `citadel_conductor.js`: Abbruchbedingung in `enemyAction` um `(window.ENATK && ENATK.takes(e, it))` ergänzen, sonst laufen beide Fassungen.
+Fehler im Bestand: Brute, Cutthroat und Hedge-Witch haben im Kampf ein leeres Bild (`SVG.b_poachbrute` usw.). Die Bilder aus `eart/poach_rev.js` stehen nur in `EBA_ART`. Behelf der Testkopie: `for(const k of POACHERS) lazySvg('b_' + k, () => EBA_ART[k]());`
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Poacher Brute (`poachbrute`) | Bash, Club Smash | Ruck am Platz, Waffe erreicht den Helden nicht | 2,2 | Code |
-| Poacher Marksman (`poacharcher`) | Arrow Rain, Barbed Arrow, Aimed Shot | Schießt ohne sichtbares Spannen, kleines Geschoss | 2,6 | gesehen |
-| Poacher Cutthroat (`poachknife`) | Skinning Knife, Flay, Dirty Cut | Ruck am Platz, Waffe erreicht den Helden nicht, hintere Reihe | 2,0 | Code |
-| Poacher Hedge-Witch (`poachhex`) | Bone Splash, Hex Bolt, Rotten Charm | Alles derselbe Schleimtropfen | 2,4 | Code |
-| Shadow Imp, Raised Bones | je Grundangriff | Ruck, kleines Feuer oder Hieb | 2,3 | Code |
-| Dwarf Shield-Bearer | Grundangriff | keine eigene Zeile in `CFG` gefunden, Zuordnung vorher klären | offen | Code |
-| Furious Blacksmith (`smith`) | Hammer Blow, Molten Spray | Körperteile bewegen sich, Schlag am Platz | 3,3 | Code |
-| Hollow Crown Demon | Grundangriff, Devour | Nahkampf-Baustein | 3,1 | Code |
-| Crystal Giant | Crystal Fist, Refract | Faust plus eigene Lichtfunktion | 3,3 | Code |
-| Spirit of the Bear | Crushing Paw, Maul | Nahkampf-Baustein | 3,1 | Code |
-| Bell Warden, Restless Dead | Glockenschlag; Grundangriff | Wellen aus der Glocke; Diener mit einfachem Baustein | 3,2 | Code |
-| The Conductor | Area, All Aboard | Stampfer mit Zug | 3,4 | Code |
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| Poacher Brute | Ruck am Platz | 2,2 | Club Smash: Sprung, Stachelkeule kracht herab, Klauenzeichen der Bande als Brandmarke (4,7), Bash: Schildstoß, die Bärenfalle vom Gürtel schnappt zu (4,8) |
+| Poacher Marksman | Schießt ohne Spannen | 2,6 | Aimed Shot: Jagdhabicht trägt den Pfeil (4,8), Barbed Arrow: Widerhaken durch zwei Helden (4,7), Arrow Rain: Bündel geht hoch, Pfeile bleiben stecken (4,7) |
+| Poacher Cutthroat | Ruck am Platz | 2,0 | Skinning Knife und Flay: rennt als Fuchs hinter die Reihe, Schnitt von hinten (4,8 und 4,7), Dirty Cut: Giftklinge aus der Hocke (4,7) |
+| Poacher Hedge-Witch | Immer derselbe Tropfen | 2,4 | Hex Bolt: Geisterhirsch (4,8), Bone Splash: Hexenbeutel platzt, Knochen und grüner Sud (4,7), Rotten Charm: fauler Talisman hängt sich um (4,7) |
+| Shadow Imp | Ruck, kleines Feuer | 2,3 | Fire Bolt: grinsender Feuerkomet mit Hörnern (4,7), Hellsparks: tanzende Hornflämmchen auf alle (4,7) |
+| Raised Bones | Ruck, kleiner Hieb | 2,3 | Bone Claw: wirft den eigenen Arm, er kommt zurück (4,8), Rattle Rush: zwei Bisse (4,7) |
+| Dwarf Shield-Bearer | kein eigener Angriff | offen | Shield Bash: Turmschild kippt wie eine Mauer auf das Ziel (4,7) |
+| Restless Dead | einfacher Baustein | 3,2 | Attack: rutscht mit dem Grabhügel heran, schlägt mit dem Grabkreuz (4,7) |
+| Furious Blacksmith | Schlag am Platz | 3,3 | Hammer Blow: glühender Hammer, Amboss bleibt stehen (4,8), Molten Spray: taucht den Hammer in die Glut, schleudert Schmelze (4,7) |
+| Hollow Crown Demon | Nahkampf-Baustein | 3,1 | Claw (4,7), Rend: reißt ein Loch auf (4,7), Crush: seine Krone fällt auf den Helden (4,8), Devour: großes Maul klappt zu (4,8), Unmake: Held zerspringt in Scherben und setzt sich zusammen (4,7) |
+| Crystal Giant | Faust, Lichtfunktion | 3,3 | Crystal Fist: Haken, Kristalle wachsen (4,8), Refract: Prisma aus der Brust, bricht zum Zweiten (4,7) |
+| Spirit of the Bear | Nahkampf-Baustein | 3,1 | Crushing Paw: Pranke mit Tatzenabdruck (4,8), Maul: Biss (4,7) |
+| Bell Warden | Wellen aus der Glocke | 3,2 | Clapper Swing: Glocke über dem Helden, Hammer als Klöppel (4,8), Lantern Strike: dreht sich, Laterne am Stab trifft, Glut (4,7), Dirge Sweep: tiefer Rundschlag, Handglocken springen zum Nachbarn (4,7). Ohne Glocke holt er gebeugt von unten aus |
+| The Conductor | Stampfer mit Zug | 3,4 | Ticket Punch: locht die Fahrkarte (4,8), Brake Lever: Hebel und Stoppschild (4,8), All Aboard!: Bahn fährt durch die Reihe (4,8) |
 
-## Gruppe 7: Elites Wald und Nacht
-Alt: `eliteatk.js` Z. 340 bis 436. Neue Datei: `enemy_atk/elites_a.js`. Bei Elites wurden höchstens drei Angriffsarten je Gegner angesehen, Beschwörungen und Machtzüge nicht.
+## Gruppe 7: Elites Wald und Nacht (neu, wartet auf Freigabe)
+Alt: `eliteatk.js` Z. 340 bis 436. Neu: `enemy_atk/elite_fn.js` (Anschluss, Gelenke, Nahkampf) und `elite_fn_cast.js` (Fernkampf, Zauber, Gimmick-Züge). Gimmick-Züge ohne Schaden laufen im selben Zeitraster wie Flüche. Wechselt die Figur mitten im Zug ihr Bild (Kelch, Griff, Jahresring, Phantomgestalt), läuft die Bewegung weiter. Noten nach eigener Durchsicht.
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Elder Thornwood (`thornwood`) | Root Smash, Thorn Barrage | Wurzeln brechen beim Helden hervor, Dornenregen dünn | 3,4 | gesehen |
-| Bloodbloom Queen (`bloodbloom`) | Blood Harvest, Pollen Burst | Rosenstab und Pollen, Stamm lebt mit | 3,4 | gesehen |
-| Briarblade (`briarblades`) | Thorn Lunge, Cross Cut | Körperteil schlägt aus, Kontakt fehlt, nur kleiner Ausfall | 3,0 | gesehen |
-| Bramble Golem (`bramblegolem`) | Thorn Hug, Bramble Burst | Arm fegt, "Thorn Hug" umarmt niemanden | 3,0 | gesehen |
-| Vampire Lord (`vampirelord`) | Drain Bite, Blood Feast, Drink Deep | Kippt starr nach vorn, Biss weit vom Hals | 2,8 | gesehen |
-| Lich King (`lichking`) | Curse of Ages, Soul Burst, Frost Nova | Frostzacken und Seelenball gut, Geste schwach | 3,4 | gesehen |
-| Necromancer (`necromancer`) | Soul Drain | Figur fast still | 3,0 | gesehen |
-| Phantom Duelist (`phantomduel`) | Riposte | Riposte bleibt am Platz | 2,9 | gesehen |
-| Thornblade (Partner der Briarblade) | wie Briarblade plus Doppelhieb | Nahkampf-Baustein | 3,0 | Code |
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| Elder Thornwood | Wurzeln beim Helden, dünner Dornenregen | 3,4 | Root Smash: springt hin, Riesenarm, je Jahresring eine Wurzel mehr (4,8), Thorn Barrage: Holzdornen aus der Krone, je Ring einer mehr (4,7), Barkskin: Rindenplatten wachsen (4,7) |
+| Bloodbloom Queen | Rosenstab und Pollen | 3,4 | Bloodroot: Erdhügel wandern, Dornenwurzeln packen zu (4,8), Blood Harvest: Rose schnappt zu und trinkt (4,8), Pollen Burst: Knospe platzt als Blüte (4,8), Royal Seedling: gekrönter Samen, Blütenkranz (4,7) |
+| Briarblade | Kein Kontakt | 3,0 | Cross Cut: zwei Hiebe über Kreuz (4,7), Thorn Lunge: Sprungstoß durch den Ersten (4,7), Vine Parry: geflochtener Rankenschild (4,8) |
+| Thornblade | Nahkampf-Baustein | 3,0 | Backstab: taucht in die Erde, bricht hinten auf (4,8), Whirling Thorns: Dornenräder (4,7), Venom Thorn: Giftsack platzt (4,7) |
+| Bramble Golem | Arm fegt, Umarmung fehlt | 3,0 | Thorn Hug: Ranken schnüren den Helden ein (4,8), Crush: Keule aus dem Sprung (4,8), Bramble Burst: wirft die Keule als Dornenball (4,8), Regrowth: Triebe und Pilze (4,7), dazu Griff-Schaden je Zug |
+| Vampire Lord | Kippt starr, Biss weit vom Hals | 2,8 | Drain Bite: Biss in den Hals, Blut fließt in den Kelch (4,7), Blood Feast: Blutspieße, Bluthand, Blutwelle (4,8), Drink Deep: Kralle, dann leert er den Kelch (4,8), Bat Swarm (4,7) |
+| Lich King | Geste schwach | 3,4 | Curse of Ages: Sanduhr läuft ab (4,7), Soul Burst: gekrönte Seele zerfällt in kleine (4,8), Frost Nova: Schneeflocke und Eiszapfen (4,8), Rising from death: Seelenflammen richten ihn auf (4,7) |
+| Necromancer | Fast still | 3,0 | Soul Drain: Stabschädel beißt, Seele fliegt heim (4,8), Dark Mending: Knochennadel, Kreuzstiche an allen Verbündeten (4,7), Raise Dead: Knochen setzen sich zusammen (4,8) |
+| Phantom Duelist | Bleibt am Platz | 2,9 | Lunge: Doppelgänger stößt bis zum Zweiten durch (4,7), Flurry: drei Stöße aus Nachbildern (4,7), Riposte: pariert, springt über die Reihe, Stich von hinten (4,8) |
+
+Beim Einhängen: `event_pre.js` muss vor `core.js` laden; in `eliteatk.js` die Abbruchbedingung zu `if(!cfg || (window.ENATK && ENATK.takes(e, it)))` ergänzen.
 
 ## Gruppe 8: Elites Berge und Wüste
 Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citadel_p3atk.js` Z. 306 und 325. Neue Datei: `enemy_atk/elites_b.js`.

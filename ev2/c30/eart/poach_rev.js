@@ -186,4 +186,6 @@ set('poachhex', () => { const u = uid(), PU = `url(#${u}p)`, SK = `url(#${u}s)`,
   const Q = [108, 78], armB = '' + sleeve('M78 58 Q95 66 101 84 L114 91 Q113 104 97 109 Q84 100 76 84Z', sd('M90 60 Q102 84 94 112 H118 V60Z', .22) + line('M86 74 Q95 84 98 96', '#2a1238', 1.3, .6));
   const palm = at(107.4, 88.4, 26, 1, E(0, 0, 7.4, 3, '#230f30', 1.6)) + flame(Q[0], 77, .74) + form('M104.4 84 L104 94 Q108 97 111.6 94.6 L111.4 84Z', skF, sd('M108 80 V98 H114 V80Z', .18), 1.9) + form('M99.4 77 Q100 73.6 102 74 L103.6 78 Q107 80 112 78 L114.6 73.6 Q117.4 73.6 116.6 78 Q115 86 110 88 H104.6 Q100 85 99.4 77Z', skF, line('M106 79.6 l.6 3 M109.6 79.4 l0 3', '#6a4428', 1.1, .7), 1.8);
   return wrap(d + floor(62, 42) + feet + cloak + skirt + fringe + sash + `<circle cx="108" cy="64" r="14" fill="url(#${u}g)"/>` + armB + palm + grp('ewf', grp('eww', staff) + armF, [46, 66]) + shawl + hairB + face + feat + hood); });
+/* Diese Datei lädt nach ebaInstall: Bilder selbst anmelden, sonst sind die Wilderer im Kampf unsichtbar */
+for(const k of ['poachbrute', 'poacharcher', 'poachknife', 'poachhex']) lazySvg(EBA_KEYS[k], () => EBA_ART[k]());
 })();
