@@ -1,0 +1,6 @@
+# 23.12.: Kartenanimationen beim Ausspielen (docs/projekt/kartenanimationen.md), Module in c30/card_anim/. Laeuft in post29.py direkt nach hero_atk.py: eigenes Skript hinter den
+# Heldenangriffen, liegt aussen um playCard, gxBlockFx und gxHealFx (die alten Einheitsbilder schweigen nur, solange eine Karte ihre eigene Animation zeigt).
+# Neue Subklasse: c30/card_anim/<subklasse>.js anlegen und hier eintragen.
+_CA = ['core', 'props']
+_CA += ['templar']   # Thornwarden, dazu die gemeinsamen Karten des Ritters fuer alle drei Subklassen
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claude/ev2/c30/card_anim/' + _f + '.js', encoding='utf-8').read() for _f in _CA) + '\n</script>' + s[_i:]

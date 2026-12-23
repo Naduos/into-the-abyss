@@ -67,5 +67,6 @@ exec(open('/home/claude/ev2/evgain_cut.py').read())      # 22.12.: alte Event-Er
 if __import__('os').environ.get('LAZY', '1') != '0': exec(open('/home/claude/ev2/lazyart.py').read())      # Ladezeit (08.12.): Gegnerbilder erst bei Bedarf
 else: R("function ebaInstall(){", "function lazySvg(key, fn){ SVG[key] = fn(); }   // LAZY=0: sofort zeichnen\nfunction ebaInstall(){")
 exec(open('/home/claude/ev2/enemy_atk.py').read())      # 23.12.: Angriffe der Gegner (c30/enemy_atk/), nach allem anderen
-exec(open('/home/claude/ev2/hero_atk.py').read())      # 23.12.: Angriffe der Helden (c30/hero_atk/), immer als Letztes
+exec(open('/home/claude/ev2/hero_atk.py').read())      # 23.12.: Angriffe der Helden (c30/hero_atk/)
+exec(open('/home/claude/ev2/card_anim.py').read())      # 23.12.: Kartenanimationen (c30/card_anim/), immer als Letztes
 open(P, 'w').write(s); print('post29 ok')

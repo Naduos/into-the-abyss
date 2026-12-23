@@ -1,0 +1,45 @@
+"""Kartenanimationen im Koop: zwei Fenster, jede Karte mit eigener Animation wird einmal gespielt. Beide Seiten muessen die Animation zeigen, stateHash muss gleich bleiben.
+usage: GAME=/tmp/x/g.html python3 tests/card_anim_coop_t.py <subklasse> <held> [host|gast] [karten,...]      (wer den Helden steuert)"""
+import asyncio, json, os, sys
+from playwright.async_api import async_playwright
+SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'coop_desync.py')).read(); INIT = SRC.split('INIT = """')[1].split('"""')[0]; STEP = SRC.split('STEP = """')[1].split('"""')[0]
+SPEC, HERO = sys.argv[1:3]; WHO = sys.argv[3] if len(sys.argv) > 3 else 'host'; O = 'mage' if HERO != 'mage' else 'knight'; PARTY = {HERO: SPEC, O: 'elemental' if O == 'mage' else 'templar'} if WHO == 'host' else {O: 'elemental' if O == 'mage' else 'templar', HERO: SPEC}
+WATCH = "()=>{ window.__see=0; const t=()=>{ if(document.querySelector('.ca-l,.ca-in')) window.__see=1; requestAnimationFrame(t); }; t(); }"
+SET = "([k,i,H])=>{ heroList().forEach(x=>{ x.hp=Math.round(x.maxHp*.7); x.block=0; x.energy=8; x.turnDone=false; for(const s in x.status) delete x.status[s]; }); const h=heroList().find(x=>x.id===H); h.status.thorns=6; h.block=12; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); h.hand.length=0; h.hand.push({key:k,id:'ct'+i,gems:[]}); heroList().concat(S.enemies).forEach(updateUnit); renderHand(); window.__see=0; }"
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); ctx = await b.new_context(viewport={'width': 1280, 'height': 720}); pages = {}; errs = []
+        async def mk(name):
+            pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and errs.append(name + ': ' + m.text[:300]))
+            async def relay(m):
+                for n, o in pages.items():
+                    if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
+            await pg.expose_function('relay', relay); await pg.add_init_script(INIT + f"window.__me='{name}';"); await pg.route('**/unpkg.com/**', lambda r: r.abort())
+            await pg.goto('file://' + os.environ['GAME']); await pg.wait_for_timeout(1500); pages[name] = pg; return pg
+        H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=2")
+        await H.evaluate("P=>dispatch({t:'start', seed:7, roles:Object.fromEntries(Object.keys(P).map(k=>[k,'host'])), party:Object.keys(P), mode:'solo', specs:P})", PARTY)
+        for i in range(80):
+            if await H.evaluate("S.phase==='hero' && !busy()"): break
+            await H.evaluate(STEP); await H.wait_for_timeout(200)
+        await H.evaluate("openMenu(); renderPlayersPage()"); await H.click('#mpOpen'); await H.wait_for_timeout(800)
+        G = await mk('guest'); await G.evaluate("OPT.name='Ben'; OPT.speed=2"); await G.evaluate(f"joinGame('{await H.evaluate('NET.code')}')"); await G.wait_for_timeout(5000)
+        await H.click(f'.mphero button[data-h="{list(PARTY)[1]}"][data-s="g1"]'); await H.wait_for_timeout(1500); await H.evaluate("closeMenu()"); A = H if WHO == 'host' else G
+        assert await H.evaluate("S.phase==='hero'") and await G.evaluate("S.phase==='hero'"), 'kein Kampf'
+        K = sys.argv[4].split(',') if len(sys.argv) > 4 else await H.evaluate("s=>Object.keys(CARDS).filter(k=>{const c=CARDS[k];return (CANIM.DEF[s]&&CANIM.DEF[s][k])||(c.char&&!c.spec&&CANIM.DEF[c.char]&&CANIM.DEF[c.char][k]);})", SPEC)
+        for pg in (H, G): await pg.evaluate(WATCH)
+        blind = []; diff = []; stuck = []; hid = await H.evaluate("HERO=>heroList().find(x=>x.char===HERO||x.id===HERO).id", HERO)
+        for i, k in enumerate(K):
+            for pg in (H, G): await pg.evaluate(SET, [k, i, hid])
+            await A.evaluate("([k,i,H])=>{ const d=CARDS[k], o=heroList().find(x=>x.id!==H), e=alive()[0]; dispatch({t:'play', h:H, card:'ct'+i, target:d.allyTarget?o.id:e.id}); }", [k, i, hid]); await H.wait_for_timeout(700)
+            for pg in (H, G):
+                for _ in range(60):
+                    if await pg.evaluate("!busy()"): break
+                    await pg.wait_for_timeout(100)
+            await H.wait_for_timeout(300); s = [await pg.evaluate("window.__see") for pg in (H, G)]; h = [await pg.evaluate("stateHash()") for pg in (H, G)]; left = await A.evaluate("([i,H])=>heroList().find(x=>x.id===H).hand.some(c=>c.id==='ct'+i)", [i, hid])
+            if s != [1, 1]: blind.append((k, s))
+            if h[0] != h[1]: diff.append(k)
+            if left: stuck.append(k)
+            if i == 6: [await pg.screenshot(path=f'/tmp/canim_coop_{n}.png') for n, pg in pages.items()]
+        await H.wait_for_timeout(3500); rest = [await pg.evaluate("document.querySelectorAll('.ca-l,.ca-in').length") for pg in (H, G)]
+        print(f'{SPEC} ({WHO} spielt): {len(K)} Karten, ohne Animation {blind}, Abweichungen {diff}, nicht gespielt {stuck}, Reste {rest}, Fehler {errs[:4]}'); print('koop', 'ok' if not (blind or diff or stuck or any(rest) or errs) else 'FEHLER'); await b.close()
+asyncio.run(main())

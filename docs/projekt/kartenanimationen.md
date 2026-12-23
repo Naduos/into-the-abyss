@@ -1,0 +1,1631 @@
+# Kartenanimationen beim Ausspielen
+
+Jede Karte bekommt beim Ausspielen ihre eigene Animation (Regel 8b), Mindestnote **4,7 von 5** je Animation, sonst neu machen.
+Eigen heißt: eigenes Motiv aus Name, Bild und Wirkung der Karte. Eine andere Farbe reicht nicht.
+
+## Was bisher geschah
+
+- **Angriffe:** `HATK` (`ev2/c30/hero_atk/`) bewegt den Helden. Je Subklasse ein Grundschlag für Einzel, Multi, Area und Pierce, dazu wenige Schläge für einzelne Karten (`card()` im Eintrag der Klasse).
+- **Skill, Block, Power:** keine Bewegung. Es erschien nur das Einheitsbild der Wirkung (Schild, Plus, Statussymbol).
+- **Ältere eigene Animationen** außerhalb davon sind in `CANIM.old` eingetragen (Ende von `card_anim/core.js`), zum Beispiel die Hinrichtungen des Nightblade. Klassengesten, die viele Karten teilen (Rufe des Barbaren, Gesten des Idols, Geisterblitz des Druiden), zählen nicht als eigen.
+
+## Konzept
+
+**Seltenheit steigert die Wucht, nie die Qualität.** Eine Common ist genauso sauber gezeichnet und bewegt wie eine Legendary, sie hat nur weniger dahinter.
+
+| Stufe | Bild |
+|---|---|
+| Common | eine Geste der Figur, ein feiner Akzent (Licht auf der Kante, Staub, ein Saum) |
+| Uncommon | Geste und ein kleiner zweiter Moment |
+| Rare | zwei Phasen, die aufeinander aufbauen |
+| Epic | große Kulisse oder großes Bild, kleines Beben |
+| Legendary | Szene um den Helden oder die ganze Gruppe, eigener Akkord |
+
+Common bis Rare:
+
+1. **Die Figur trägt die Karte:** Ausholen, Kontakt, Nachschwingen mit der echten Ausrüstung. Mindestens drei Haltungen, weiche Übergänge, nichts ploppt auf.
+2. **Keine schwebenden Symbole** vor der Figur (Herz, Kreuz, Zusatzschild). Gegenstände gibt es nur, wenn sie in der Welt stehen und berührt oder benutzt werden, gezeichnet wie die Figur selbst.
+3. **Der Effekt läuft an der Form entlang** (Plattenkante, Fuge, Klinge, Boden). Gesicht und Brust bleiben sichtbar.
+4. **Ohne Namen erkennbar:** jede Karte hat eine andere Geste. Bei Zielkarten geht sichtbar etwas vom Helden zum Ziel.
+
+Für alle Stufen:
+
+- **Keine Wartezeit:** Die Wirkung kommt zur selben Zeit wie vorher (160 ms ohne Schaden, Kontakt der Klasse bei Angriffen). Die Animation holt in dieser Zeit aus und klingt neben dem Spiel aus. Die nächste Karte ist sofort spielbar und räumt den Rest der vorigen weg.
+- **Nie drüber:** kein Vollbildblitz, Beben nur ab Epic oder bei schweren Schlägen, Glanz sehr dezent.
+
+### Ebenen und Sichtbarkeit (eigener Punkt der Note)
+
+- Je Effekt bewusst entscheiden: vorn, hinten oder beides. Umlaufendes (Ranke, Wind, Kette, Bodenring) immer teilen, `swirl` und `pool` machen das selbst.
+- Was hinten liegt, muss deutlich über die Silhouette ragen. Beim Ritter verdeckt rechts der Schild und links der Umhang. Ragt es nicht heraus, kommt ein Teil nach vorn.
+- Vorn nie vor Gesicht, Zahlen, HP-Leiste, Status oder Absicht.
+- `b:1` bei Helden liegt hinter allen Helden, verdeckt also keinen Nachbarn. Große Kulissen in die Lücke stellen (`gap()` in `templar.js`).
+- Mit 1, 2 und 4 Helden ansehen, in Wald und Nacht. Dunkle Kulissen brauchen nachts Licht dahinter.
+- Ist der Hauptmoment bei normaler Größe nicht auf einen Blick zu sehen, höchstens 4,4 und neu machen.
+- Hilfe: `python3 tools/card_anim_mess.py <subklasse> <held>` misst, wie viel Effektfläche im Höhepunkt zu sehen ist. Unter 0,5 ansehen.
+
+**Hiebbogen:** eigene Schwungspur nur über `F.trail({part, a, b, t0, t1, w, col, core})`, sie liegt hinter dem Helden und läuft nie über Helm oder Gesicht. Breite `w` nach Seltenheit: Common/Uncommon .26 bis .4 und kurz (`t0` etwa -80), ab Rare .55 bis .66. Die Grundschläge je Subklasse stehen in `CANIM.base(spec, {steel, up, exec, shield})`.
+
+### Drei gute Beispiele (`templar.js`)
+
+- **Lay on Hands** (Common, Ziel): Der Ritter stellt den Hammer ab, geht zum Ziel und legt die leere Hand auf. Erst bei der Berührung läuft ein grüner Saum um das Ziel. Kein Symbol, die Hand erzählt alles.
+- **Battle Rhythm** (Common, selbst): Der Hammer schlägt zweimal kurz und einmal kräftig an den eigenen Schild. Jeder Schlag bringt etwas mehr Licht auf den Schildrand und einen Ring am Boden. Die gemeinsame Karte bekommt je Subklasse eine eigene Geste (Barbar stößt die Axt auf, Gladiator den Dreizack).
+- **Retributive Aura** (Uncommon, selbst): Ranken laufen um die Figur, die hintere Hälfte dahinter, die vordere davor. Die Ringe liegen unter der Brust, das Gesicht bleibt frei.
+
+## Aufbau (`ev2/c30/card_anim/`)
+
+- `core.js` (`CANIM`): Anmeldung, Haltungen, Rahmen je Figur, Aufräumen. Reihenfolge beim Einhängen: nach `hero_atk`, dann `core`, `props`, danach die Klassen.
+- `props.js` (`CAP`): gemeinsame Requisiten (Schild, Schwert, Turm, Mauer, Dorn, Ranke, Kette, Flamme, Herz, Kreuz, Wolke, Hand, Flügel, Strahl).
+- `<subklasse>.js`: Haltungen, eigene Requisiten und ein Eintrag je Karte. Vorlage ist `templar.js`.
+
+```js
+CANIM.pose('templar', {guard:{w:160, D:640, tr:{…}}});          // Haltungen der Figur (Spuren wie in HATK, 0 = Wirkung)
+CANIM.reg('templar', {
+  karte:{p:'guard', fx(c){ c.to.drop(CAP.shield({c:'gold'}), 62, 110); c.to.ring(62, 110, 2); }, snd(c){ … }},   // ohne Schaden
+  hieb:{...TW.single, atk:1, fx(c){ … }, hit(c, i, b, t){ const F = c.fr(t); F.flash(62, 90, 2); }, snd(c){ … }}  // Angriff: Clip der Klasse, eigener Treffer
+});
+```
+
+- Rahmen `c.me` (Held), `c.to` (Ziel), `c.fr(figur)`, `c.party()` (ganze Gruppe). Maße in Figureinheiten: Mitte x = 62, Boden y = 157, Kopf bei etwa 45. Darüber liegen Leisten und Energie.
+- Bausteine: `mv` (freie Bewegung), `rise`, `drop`, `pop`, `fly`, `seq`, `flash`, `ring`, `debris`, `dust`, `cloud`, `cut`, `crack`. `t` = Start in ms, `b:1` = hinter der Figur.
+- Haltungen als Schlüsselbilder: `CANIM.keys(R0, S0)` liefert `K(dauer, [t, {hx, hy, tw, hd, R:[x, y, winkel], S:[…]}, kurve], …)`. Fehlende Werte bleiben wie im Bild davor. `p` darf eine Funktion `(held, ziel) => Clip` sein, `CANIM.dist` gibt den Abstand zum Ziel.
+- An der Figur: `gleam` (Licht über Kanten), `on` (Zeichnung am Körperteil), `grow` (Dornen aus Fugen), `creep` (Ranke oder Riss auf dem Körperteil), `rim` (Farbsaum, folgt der Haltung), `sweep` (Lichtband über die Figur), `relic` (Ausrüstungsteil als Lichtbild), `echo` (Abbild einer Figur).
+- Zwischen und um Figuren: `stream` (Strom vom Helden zum Ziel), `swirl` und `pool` (vorn und hinten geteilt). `c.then(ms, q => …)` startet später mit eigener Uhr. In `c.at()` keine Bausteine mit `t` benutzen, sonst zählt die Verzögerung doppelt.
+- In `hit()` beginnt die Uhr beim Treffer dieses Ziels, in `fx()` ist 0 der erste Kontakt, das Ziel i folgt nach `c.tm[i]`.
+- Kurzer Vorlauf einer Klasse: Bilder mit negativem `t` steigen mitten ein und enden trotzdem beim Kontakt.
+- `atk:1` heißt, der Eintrag bringt selbst einen Clip mit. Bei `atk:'up'` oder `atk:'shield'` nimmt jede Subklasse ihren eigenen Schlag (`CANIM.base`, sonst `HATK`, sonst `single`), die Karte liefert nur das Motiv. So müssen gemeinsame Angriffe aussehen.
+- Gemeinsame Karten einer Überklasse stehen unter `reg('knight', …)`. Requisiten müssen zu allen Subklassen passen, Haltungen fallen auf die allgemeinen zurück, wenn die Figur keine eigene hat.
+- Echo des Endbosses, erzeugte Karten, Edelsteine und Koop laufen über `playCard` und brauchen nichts Eigenes. Bei Mehrfachauslösung kommt das große Bild einmal, danach ein kurzer Nachhall.
+
+## Nächste Klasse anlegen
+
+1. `python3 tools/kartenanim.py check <subklasse>` zeigt, was fehlt. Bilder der Karten ansehen, je Karte ein Motiv in einem Satz festlegen, doppelte Motive streichen.
+2. Vier bis acht Haltungen für die Figur schreiben, dann die Karten nach Seltenheit.
+3. `python3 tools/card_anim_view.py plan.json out.png` zeigt den Bogen, vergrößert ansehen, benoten, unter 4,7 neu machen.
+4. `python3 tests/card_anim_t.py zeit|sonder|vier|last <subklasse> <held>`, danach `tools/card_anim_clip.py <subklasse> <hero_atk-Datei> --w … --arm …` für die Haltungen.
+5. Datei in `ev2/card_anim.py` eintragen (läuft in `post29.py` nach `hero_atk.py`), bauen, `python3 tools/kartenanim.py` laufen lassen.
+6. Im fertigen Spiel prüfen: `card_anim_t.py` erneut, `tests/card_anim_coop_t.py <subklasse> <held> host|gast` (zwei Fenster), `tests/card_anim_real_t.py <subklasse> <held>` (Bildrate, Licht 0/1/2, reduzierte Bewegung, 4 Helden).
+
+## Stand je Subklasse
+
+Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).
+
+| Subklasse | intern | Karten | eigen | geteilt | allgemein | erzeugt |
+|---|---|---|---|---|---|---|
+| Gemeinsame Karten Assassin | assassin | 8 | 0 | 0 | 8 | 0 |
+| Nightblade | assassin | 68 | 4 | 30 | 34 | 12 |
+| Plaguedoctor | deathbringer | 59 | 2 | 7 | 50 | 2 |
+| Thief | thief | 58 | 2 | 4 | 52 | 2 |
+| Gemeinsame Karten Brawler | brawler | 18 | 0 | 0 | 18 | 0 |
+| Drunk Kung Fu Master | drunkmaster | 43 | 8 | 3 | 32 | 2 |
+| Knockout Champion | knockout | 46 | 0 | 0 | 46 | 3 |
+| Street Fighter at Night | nightfighter | 45 | 3 | 10 | 32 | 2 |
+| Gemeinsame Karten Eldritch | eldritch | 4 | 0 | 0 | 4 | 0 |
+| Cthulhu's Acolyte | acolyte | 52 | 11 | 0 | 41 | 3 |
+| Cthulhu's Dreamweaver | dreamweaver | 60 | 2 | 15 | 43 | 5 |
+| Cthulhu's Tidecaller | tidecaller | 50 | 6 | 0 | 44 | 2 |
+| Gemeinsame Karten Knight | knight | 10 | 10 | 0 | 0 | 1 |
+| Barbarian | barbarian | 66 | 0 | 10 | 56 | 5 |
+| Gladiator | gladiator | 61 | 2 | 11 | 48 | 2 |
+| Thornwarden | templar | 44 | 44 | 0 | 0 | 2 |
+| Gemeinsame Karten Mage | mage | 9 | 0 | 0 | 9 | 0 |
+| Celestial Mage | celestial | 50 | 4 | 2 | 44 | 2 |
+| Druid | druid | 76 | 5 | 9 | 62 | 12 |
+| Elemental Mage | elemental | 46 | 6 | 16 | 24 | 5 |
+| Gemeinsame Karten Ranger | ranger | 9 | 0 | 0 | 9 | 1 |
+| Deadeye | deadeye | 57 | 3 | 7 | 47 | 2 |
+| Rift Architect | rift | 57 | 2 | 4 | 51 | 2 |
+| Stormweaver | stormweaver | 58 | 3 | 7 | 48 | 2 |
+| Diss Rapper | dissrapper | 42 | 4 | 0 | 38 | 3 |
+| Melody | melody | 47 | 0 | 0 | 47 | 7 |
+| Pop Idol | popidol | 48 | 3 | 7 | 38 | 2 |
+| Gemeinsame Karten Soulbinder | soulbinder | 7 | 0 | 0 | 7 | 1 |
+| Chainweaver | chainweaver | 50 | 8 | 0 | 42 | 2 |
+| Runebinder | runebinder | 46 | 6 | 0 | 40 | 2 |
+| Soulforger | soulforger | 51 | 5 | 0 | 46 | 2 |
+| Neutrale Karten | - | 1 | 0 | 0 | 1 | 0 |
+
+### Gemeinsame Karten Assassin (assassin)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Evade | evade | Block | Common | nein |
+| Precision | precision | Attack | Common | nein |
+| Stab | stab | Attack | Common | nein |
+| Vanish | vanish | Skill | Common | nein |
+| Cheap Shot | cheapshot | Attack | Uncommon | nein |
+| Dirty Trick | dirtytrick | Skill | Uncommon | nein |
+| Prepare | prepare | Skill | Rare | nein |
+| Smoke Bomb | smokebomb | Skill | Epic | nein |
+
+### Nightblade (assassin)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Ambush | ambush | Attack | Common | nein, teilt sich einen Schlag |
+| Combo: Feint and Stab | sq_feint | Block | Common | nein |
+| Cross Guard | sq_cross | Block | Common | nein |
+| Fade | fade | Skill | Common | nein |
+| Main-hand Cut | sq_main | Attack | Common | nein, teilt sich einen Schlag |
+| Mark the Weak | markweak | Skill | Common | nein |
+| Night Blade | nightblade | Attack | Common | nein |
+| Off-hand Stab | sq_t_stab | Attack | Common | nein, teilt sich einen Schlag |
+| Quick Execution | quickexec | Attack | Common | nein, teilt sich einen Schlag |
+| Shadow Step | shadowstep | Skill | Common | nein |
+| Silent Approach | silentapproach | Skill | Common | nein |
+| Throat Slit | throatslit | Attack | Common | nein |
+| Twist the Knife | c3_twistknife | Attack | Common | nein, teilt sich einen Schlag |
+| Bait the Guard | sq_false | Skill | Uncommon | nein |
+| Blink Strike | blinkstrike | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Combo: Open Wound | openwound | Attack | Uncommon | nein |
+| Combo: Scissor Strike | sq_scissor | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Combo: Shadow Dance | shadowdance | Skill | Uncommon | nein |
+| Expose | expose | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Fan of Blades | fanblades | Attack | Uncommon | nein |
+| Mark for Death | markdeath | Skill | Uncommon | nein |
+| Mercy Stroke | ex_mercystroke | Attack | Uncommon | ja |
+| Reverse Grip | sq_t_grip | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Shadow Jab | shadowjab | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Shroud of Dusk | sf_gift_nb_def | Skill | Uncommon | nein |
+| Silent Kill | silentkill | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Steel Cadence | sq_cadence | Power | Uncommon | nein |
+| Umbral Cloak | umbralcloak | Block | Uncommon | nein |
+| Whetted Shadow | sf_gift_nb_off | Skill | Uncommon | nein |
+| Assassination Window | assnwindow | Skill | Rare | nein |
+| Combo: Ghost Chain | ghostchain | Skill | Rare | nein |
+| Combo: Hidden Blades | sq_hidden | Skill | Rare | nein |
+| Combo: Strike and Fade | sq_strikefade | Attack | Rare | nein, teilt sich einen Schlag |
+| Combo: Twin Assassins | twinassassins | Attack | Rare | nein, teilt sich einen Schlag |
+| Death Blossom | deathblossom | Attack | Rare | nein |
+| Executioner's Mark | execmark | Attack | Rare | nein, teilt sich einen Schlag |
+| Exposed Throat | c3_exposedthroat | Attack | Rare | nein, teilt sich einen Schlag |
+| Hunter's Mark | huntersmark | Power | Rare | nein |
+| Phantom Form | phantomform | Skill | Rare | nein |
+| Phantom Strike | phantomstrike | Attack | Rare | nein, teilt sich einen Schlag |
+| Reaper's Chain | ex_reaperchain | Attack | Rare | ja |
+| Second Blade | sq_second | Attack | Rare | nein, teilt sich einen Schlag |
+| Serrated Edge | serrated | Attack | Rare | nein, teilt sich einen Schlag |
+| Slip into Shadow | sq_t_fade | Skill | Rare | nein |
+| Bleed Out | c3_bleedout | Attack | Epic | nein, teilt sich einen Schlag |
+| Combo: Blur of Steel | sq_blur | Attack | Epic | nein, teilt sich einen Schlag |
+| Combo: Killing Rhythm | killingrhythm | Skill | Epic | nein |
+| Contract Kill | contractkill | Attack | Epic | nein, teilt sich einen Schlag |
+| Death Sentence | deathsentence | Skill | Epic | nein |
+| Endless Edge | sq_endless | Power | Epic | nein |
+| Executioner's Finale | execfinale | Attack | Epic | nein, teilt sich einen Schlag |
+| Open Season | c3_openseason | Power | Epic | nein |
+| Rhythmic Strike | rhythmicstrike | Attack | Epic | nein, teilt sich einen Schlag |
+| Same Cut, Faster | sq_again | Skill | Epic | nein |
+| Shadow Clone | shadowclone | Attack | Epic | ja |
+| Silent Night | silentnight | Skill | Epic | nein |
+| Veil of Night | veilnight | Block | Epic | nein |
+| Assassinate | assassinate | Attack | Legendary | nein, teilt sich einen Schlag |
+| Combo: Two-Blade Verdict | sq_crosscut | Attack | Legendary | nein, teilt sich einen Schlag |
+| Dance of Death | danceofdeath | Skill | Legendary | nein |
+| Death Waltz | deathwaltz | Attack | Legendary | nein, teilt sich einen Schlag |
+| Final Execution | finalexec | Attack | Legendary | nein, teilt sich einen Schlag |
+| Flawless Sequence | sq_perfect | Power | Legendary | nein |
+| Headsman's Verdict | ex_headsman | Attack | Legendary | ja |
+| Killing Thrust | sq_t_thrust | Attack | Legendary | nein, teilt sich einen Schlag |
+| Phantom Reaper | phantomreaper | Attack | Legendary | nein, teilt sich einen Schlag |
+| The Final Cut | sq_final | Attack | Legendary | nein, teilt sich einen Schlag |
+| Thousand Cuts | thousandcuts | Attack | Legendary | nein |
+
+### Plaguedoctor (deathbringer)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Antidote | antidote | Skill | Common | nein |
+| Contaminated Blood | contamblood | Skill | Common | nein |
+| Incubate | db2_incubate | Skill | Common | nein |
+| Plague Bite | db2_plaguebite | Attack | Common | nein, teilt sich einen Schlag |
+| Pox Cloak | db2_poxcloak | Block | Common | nein |
+| Spreading Infection | spreadinfect | Skill | Common | nein |
+| Tainted Needle | taintneedle | Attack | Common | nein, teilt sich einen Schlag |
+| Toxic Cut | toxiccut | Attack | Common | nein, teilt sich einen Schlag |
+| Toxic Mist | toxicmist | Skill | Common | nein |
+| Venom Fang | venomfang | Attack | Common | nein, teilt sich einen Schlag |
+| Venomous Preparation | venomprep | Skill | Common | nein |
+| Blight | blight | Skill | Uncommon | nein |
+| Caustic Blade | causticblade | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Corrode | corrode | Attack | Uncommon | nein |
+| Fester | fester | Attack | Uncommon | nein |
+| Fever Spike | db2_feverspike | Skill | Uncommon | nein |
+| Fevered Tithe | sf_g_feveredtithe | Skill | Uncommon | nein |
+| Flea Swarm | db2_fleaswarm | Skill | Uncommon | nein |
+| Infected Lancet | db2_lancet | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Miasma Mantle | sf_g_miasmamantle | Block | Uncommon | nein |
+| Plague Rat | plaguerat | Skill | Uncommon | nein |
+| Sealed Veins | c3_sealedveins | Skill | Uncommon | nein |
+| Tainted Edge | db3_taintedge | Skill | Uncommon | nein |
+| Toxic Amplifier | toxicamp | Skill | Uncommon | nein |
+| Venom Carapace | venomcarapace | Block | Uncommon | nein |
+| Venom Sacrifice | venomsac | Skill | Uncommon | nein |
+| Venom Tolerance | venomtol | Power | Uncommon | nein |
+| Blood Catalyst | bloodcatalyst | Skill | Rare | nein |
+| Fever Break | db2_feverbreak | Skill | Rare | nein |
+| Grave Gas | gravegas | Skill | Rare | nein |
+| Necrotic Touch | necrotouch | Attack | Rare | nein, teilt sich einen Schlag |
+| Patient Zero | db2_patientzero | Skill | Rare | nein |
+| Pestilence | pestilence | Attack | Rare | nein |
+| Plague Pit | db3_plaguepit | Skill | Rare | nein |
+| Poison Extraction | poisonextract | Skill | Rare | nein |
+| Rot Ward | rotward | Block | Rare | nein |
+| Septic Bloom | db2_septic | Skill | Rare | nein |
+| Toxic Burst | toxicburst | Skill | Rare | nein |
+| Black Death | blackdeath | Skill | Epic | nein |
+| Carrion Swarm | carrionswarm | Attack | Epic | nein |
+| Corpse Spores | db3_corpsespores | Attack | Epic | nein |
+| Death's Door | deathsdoor | Skill | Epic | nein |
+| Epidemic | db2_epidemic | Skill | Epic | nein |
+| Fever Pitch | db2_feverpitch | Power | Epic | nein |
+| Lance the Boil | db2_lancetheboil | Attack | Epic | ja |
+| Miasma Shroud | miasmashroud | Block | Epic | nein |
+| Plague Engine | plagueengine | Power | Epic | nein |
+| Self-Inflicted Mutation | selfmutation | Power | Epic | nein |
+| Toxic Eruption | toxiceruption | Skill | Epic | nein |
+| Venom Lord | venomlord | Power | Epic | nein |
+| Endless Plague | db2_endless | Power | Legendary | nein |
+| Heart of Venom | heartvenom | Power | Legendary | nein |
+| Herald of Pestilence | db2_herald | Power | Legendary | nein |
+| Hollow Death | hollowdeath | Attack | Legendary | ja |
+| Pandemic | pandemic | Skill | Legendary | nein |
+| Plague Bell | db2_plaguebell | Skill | Legendary | nein |
+| Plague of Ages | plagueofages | Skill | Legendary | nein |
+| Plaguelord's Touch | plaguetouch | Skill | Legendary | nein |
+| Wasting Sickness | db3_wasting | Power | Legendary | nein |
+
+### Thief (thief)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Coin Toss | cointoss | Skill | Common | nein |
+| Distraction | distraction | Skill | Common | nein |
+| Duck and Roll | duckroll | Block | Common | nein |
+| Gilded Jab | tcheapshot | Attack | Common | nein |
+| Knucklebones | th2_knucklebones | Attack | Common | nein |
+| Light Fingers | lightfingers | Skill | Common | nein |
+| Lucky Dodge | th2_luckydodge | Block | Common | nein |
+| Pickpocket | pickpocket | Attack | Common | nein |
+| Quick Trade | quicktrade | Skill | Common | nein |
+| Rabbit's Foot | th2_rabbitsfoot | Skill | Common | nein |
+| Stolen Pouch | stolenpouch | Skill | Common | nein |
+| Tripwire | c3_tripwire | Skill | Common | nein |
+| Cutpurse | cutpurse | Attack | Uncommon | nein |
+| Gilded Edge | sf_gift_th_off | Skill | Uncommon | nein |
+| Gold Sack Swing | goldsack | Attack | Uncommon | ja |
+| Greedy Strike | greedystrike | Attack | Uncommon | nein |
+| Hot Hand | th2_hothand | Attack | Uncommon | nein |
+| Let It Ride | th2_letitride | Attack | Uncommon | nein |
+| Loaded Dice | loadeddice | Skill | Uncommon | nein |
+| Lucky Buckler | sf_gift_th_def | Block | Uncommon | nein |
+| Mug | mug | Attack | Uncommon | nein |
+| Shadow Investment | shadowinvest | Skill | Uncommon | nein |
+| Side Bet | th2_sidebet | Skill | Uncommon | nein |
+| Smokescreen Escape | smokeescape | Skill | Uncommon | nein |
+| Snare Purse | c3_snarepurse | Skill | Uncommon | nein |
+| Sticky Fingers | c3_stickyfingers | Skill | Uncommon | nein |
+| Dead Man's Treasure | deadmanstreasure | Skill | Rare | nein |
+| Dirty Money | dirtymoney | Attack | Rare | nein |
+| Fence the Goods | fence | Skill | Rare | nein |
+| Golden Dagger | goldendagger | Attack | Rare | nein, teilt sich einen Schlag |
+| Golden Opportunity | goldenopp | Skill | Rare | nein |
+| Payday | thiefpayday | Skill | Rare | nein |
+| Snake Eyes | th2_snakeeyes | Attack | Rare | nein |
+| Sore Loser | th2_soreloser | Power | Rare | nein |
+| Spring Blade | c3_springblade | Skill | Rare | nein |
+| Vault Door | vault | Block | Rare | nein |
+| Weighted Die | th2_weighteddie | Skill | Rare | nein |
+| All In | th2_allin | Skill | Epic | nein |
+| Black Market Deal | blackmarket | Skill | Epic | nein |
+| Decoy Chest | c3_decoychest | Skill | Epic | nein |
+| Fat Purse | fatpurse | Power | Epic | nein |
+| Gem Dealer | gemdealer | Skill | Epic | nein |
+| Grand Larceny | larceny | Attack | Epic | nein |
+| Grand Theft | c3_grandtheft | Skill | Epic | nein |
+| High Roller | highroller | Skill | Epic | nein |
+| Hot Dice | th2_hotdice | Power | Epic | nein |
+| Midas Touch | midas | Attack | Epic | nein, teilt sich einen Schlag |
+| Riches to Power | richespower | Power | Epic | nein |
+| Scatter the Dice | th2_scatterdice | Attack | Epic | ja |
+| Break the Bank | th2_breakbank | Attack | Legendary | nein, teilt sich einen Schlag |
+| Golden Contract | goldencontract | Skill | Legendary | nein |
+| House of Traps | c3_houseoftraps | Skill | Legendary | nein |
+| King's Ransom | kingsransom | Attack | Legendary | nein |
+| Lady Luck | th2_ladyluck | Power | Legendary | nein |
+| Millionaire's Gambit | millionaire | Attack | Legendary | nein, teilt sich einen Schlag |
+| Shared Fortune | th2_sharedfortune | Power | Legendary | nein |
+| The Golden Empire | goldenempire | Power | Legendary | nein |
+| The King's Vault | kingsvault | Skill | Legendary | nein |
+
+### Gemeinsame Karten Brawler (brawler)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Chokehold | chokehold | Skill | Common | nein |
+| Deep Breath | deepbreath | Skill | Common | nein |
+| Grit Teeth | grit | Skill | Common | nein |
+| Iron Jaw | ironjaw | Skill | Common | nein |
+| Planning Ahead | planahead | Skill | Common | nein |
+| Provoke | provoke | Skill | Common | nein |
+| Sturdy Body | sturdybody | Block | Common | nein |
+| Curfew | curfew | Block | Uncommon | nein |
+| Fire Escape | fireescape | Block | Uncommon | nein |
+| Ice Bath | icebath | Skill | Uncommon | nein |
+| Bring It | bringit | Skill | Rare | nein |
+| Chokeslam | chokeslam | Skill | Rare | nein |
+| Push Back | pushback | Skill | Rare | nein |
+| Safety Net | safetynet | Power | Rare | nein |
+| Come At Me | comeatme | Power | Epic | nein |
+| Get Up | getup | Skill | Epic | nein |
+| Immovable | immovable | Skill | Epic | nein |
+| Unbreakable Will | unbreakable | Skill | Legendary | nein |
+
+### Drunk Kung Fu Master (drunkmaster)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Chaser | chaser | Skill | Common | nein |
+| Drunken Fist | drunkenfist | Attack | Common | nein |
+| Firewater Rinse | dmx_rinse | Attack | Common | nein, teilt sich einen Schlag |
+| Fume Jab | dmx_jab | Attack | Common | nein |
+| Hiccup Burst | hiccupburst | Attack | Common | nein |
+| I Thrive in Sadness | dmthrive | Skill | Common | nein |
+| Oopsie Doopsie | dmoopsie | Attack | Common | ja |
+| Sobering Slap | dmx_sober | Attack | Common | ja |
+| Bottle Smash | bottlesmash | Attack | Uncommon | ja |
+| Ehh, He Touched Me | dmtouched | Power | Uncommon | nein |
+| Fever Sweat | dmx_fever | Attack | Uncommon | nein |
+| Firewater Flask | sf_gift_dm_off | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Fume Lure | dmx_lure | Skill | Uncommon | nein |
+| Hit Back | dmhitback | Skill | Uncommon | nein |
+| Liquor Breath | firebreath | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Morning Draught | sf_gift_dm_def | Attack | Uncommon | nein |
+| Prickly Drunk | dmx_prickly | Power | Uncommon | nein |
+| Swig | swig | Skill | Uncommon | nein |
+| Toxic Drink | dmtoxic | Skill | Uncommon | nein |
+| You Wanna Fight? | dmwannafight | Attack | Uncommon | nein |
+| Drunken Thief | dmthief | Power | Rare | nein |
+| Hiccup Combo | hiccup | Attack | Rare | nein |
+| Jug Toss | jugtoss | Attack | Rare | ja |
+| Lean Back | leanback | Skill | Rare | nein |
+| Pour One Out | dmx_pour | Skill | Rare | nein |
+| Rice Wine Spray | winespray | Attack | Rare | ja |
+| Stale Breath | dmx_stale | Skill | Rare | nein |
+| The Next Morning | dmnextmorning | Attack | Rare | nein |
+| Tipsy Insight | dmx_insight | Power | Rare | nein |
+| Afterparty Strike | dmafterstrike | Attack | Epic | nein |
+| Bottomless Gourd | bottomless | Power | Epic | nein |
+| Distill the Venom | dmx_distill | Skill | Epic | nein |
+| Drunken Haze | dmx_haze | Skill | Epic | nein |
+| Dual Edged Bottle | dmdual | Attack | Epic | ja |
+| Leeching Fumes | dmx_leech | Power | Epic | nein |
+| Rehab | dmrehab | Power | Epic | nein |
+| Wobbly Fortress | wobblyfort | Skill | Epic | nein |
+| Afterparty | dmafterparty | Skill | Legendary | nein |
+| Bottle Cap | dmbottlecap | Attack | Legendary | ja |
+| Fallback | dmfallback | Power | Legendary | nein |
+| Hangover Breakfast | dmhangover | Attack | Legendary | ja |
+| Iron Liver | dmx_liver | Power | Legendary | nein |
+| Thousand-Cup Sage | dmx_sage | Attack | Legendary | nein |
+
+### Knockout Champion (knockout)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Cover Up | ko_cover | Skill | Common | nein |
+| Drop the Guard | dropguard | Skill | Common | nein |
+| Flex | flexcard | Skill | Common | nein |
+| Hand Wraps | handwraps | Skill | Common | nein |
+| Jump Rope | ko_jumprope | Skill | Common | nein |
+| Mouthguard | mouthguard | Skill | Common | nein |
+| New Boxing-Gloves | ko_gloves | Skill | Common | nein |
+| Ring Entrance | ko_entrance | Skill | Common | nein |
+| Rope-a-Dope | ko_rope | Skill | Common | nein |
+| Again | ko_again | Skill | Uncommon | nein |
+| Big Talk | ko_bigtalk | Skill | Uncommon | nein |
+| Driven into a Corner | ko_corner | Skill | Uncommon | nein |
+| I Am Strong | ko_strong | Skill | Uncommon | nein |
+| Preparation | ko_prep | Skill | Uncommon | nein |
+| Ringside Roar | sf_gift_ko_off | Skill | Uncommon | nein |
+| Showboat | ko_showboat | Skill | Uncommon | nein |
+| Standing Strong | ko_standing | Skill | Uncommon | nein |
+| Stare Down | ko_focus | Skill | Uncommon | nein |
+| Taped Up | sf_gift_ko_def | Skill | Uncommon | nein |
+| Thick Skin | ko_skin | Power | Uncommon | nein |
+| Your Mate Too! | ko_mate | Power | Uncommon | nein |
+| Battle Tactics | ko_tactics | Skill | Rare | nein |
+| Feint | ko_feint | Skill | Rare | nein |
+| Hard Choice | ko_hard | Skill | Rare | nein |
+| Hit Me Baby | ko_hitme | Skill | Rare | nein |
+| Quick Jab | ko_jab | Skill | Rare | nein |
+| Roaring Crowd | ko_crowd | Skill | Rare | nein |
+| Tough as Nails | ko_nails | Power | Rare | nein |
+| Transfer | ko_transfer | Skill | Rare | nein |
+| Turtle Up | ko_turtle | Skill | Rare | nein |
+| Double, No Triple | ko_triple | Skill | Epic | nein |
+| Down With All of You | ko_down | Power | Epic | nein |
+| FURY FURY FURY | ko_fff | Skill | Epic | nein |
+| Granite Chin | ko_granite | Power | Epic | nein |
+| Muscle Memory | ko_muscle | Power | Epic | nein |
+| Overcharge | ko_overcharge | Skill | Epic | nein |
+| Second Round | ko_round2 | Skill | Epic | nein |
+| Tricked You | ko_tricked | Power | Epic | nein |
+| Unleash | ko_unleash | Skill | Epic | nein |
+| All Mighty | ko_mighty | Skill | Legendary | nein |
+| Come and Get It | ko_comeget | Skill | Legendary | nein |
+| Counter Punch | knockout | Attack | Legendary | nein |
+| I Knock You Out | ko_knockyou | Skill | Legendary | nein |
+| Last Resort | ko_lastresort | Skill | Legendary | nein |
+| Megaton Punch | ko_megaton | Skill | Legendary | nein |
+| Round One K.O. | ko_round1 | Skill | Legendary | nein |
+
+### Street Fighter at Night (nightfighter)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Boxing Strike | boxingstrike | Attack | Common | nein |
+| Brass Knuckles | brassknucks | Attack | Common | nein |
+| Elbow Flurry | elbowflurry | Attack | Common | nein |
+| Grease the Palm | sfg_grease | Skill | Common | nein |
+| Loosen the Tie | loosentie | Skill | Common | nein |
+| Pocket Sand | pocketsand | Skill | Common | nein |
+| Shakedown | sfg_shakedown | Attack | Common | nein, teilt sich einen Schlag |
+| Slip Away | slipaway | Block | Common | nein |
+| Velvet Rope | sfg_velvet | Block | Common | nein |
+| Briefcase Bonk | briefcasebonk | Attack | Uncommon | ja |
+| Call Them Out | callout | Skill | Uncommon | nein |
+| Collection Day | sfg_collection | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Generous Tip | sfg_tip | Skill | Uncommon | nein |
+| Hush Money | sfg_hush | Block | Uncommon | nein |
+| Nice Suit! | nicesuit | Power | Uncommon | nein |
+| On the House | sf_gift_sn_def | Block | Uncommon | nein |
+| Rabbit Punches | rabbitpunch | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Sucker Punch | suckerpunch | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Too Hard to Hit | toohard | Skill | Uncommon | nein |
+| Unpaid Tab | sf_gift_sn_off | Skill | Uncommon | nein |
+| You Are Paying My Provision | provision | Skill | Uncommon | nein |
+| Alley Ambush | alleyambush | Attack | Rare | nein, teilt sich einen Schlag |
+| Black Ledger | blackledger | Skill | Rare | nein |
+| Daypay | payday | Attack | Rare | nein, teilt sich einen Schlag |
+| Hired Muscle | sfg_hired | Skill | Rare | nein |
+| I See You All | iseeyou | Skill | Rare | nein |
+| Last Call | lastcall | Attack | Rare | nein |
+| Next Time | nexttime | Skill | Rare | nein |
+| On the Take | sfg_take | Power | Rare | nein |
+| Paid Off the Ref | sfg_paidref | Skill | Rare | nein |
+| Briefcase Swing | briefcaseswing | Attack | Epic | ja |
+| Compound Interest | interest | Skill | Epic | nein |
+| Everyone Has a Price | sfg_price | Skill | Epic | nein |
+| Last Warning | lastwarning | Attack | Epic | nein, teilt sich einen Schlag |
+| Make It Rain | sfg_rain | Attack | Epic | ja |
+| Overtime | overtime | Attack | Epic | nein |
+| Payroll | sfg_payroll | Power | Epic | nein |
+| Selling All Savings | sellsavings | Attack | Epic | nein, teilt sich einen Schlag |
+| Stock Market Genius | stockgenius | Power | Epic | nein |
+| Final Notice | finalnotice | Attack | Legendary | nein, teilt sich einen Schlag |
+| Hostile Takeover | sfg_takeover | Attack | Legendary | nein, teilt sich einen Schlag |
+| I Got Your Back | gotyourback | Skill | Legendary | nein |
+| Kingpin | sfg_kingpin | Power | Legendary | nein |
+| Pyramid Scheme | pyramid | Power | Legendary | nein |
+| Whole Block's Watching | wholeblock | Attack | Legendary | nein |
+
+### Gemeinsame Karten Eldritch (eldritch)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Abyssal Ward | abyssalward | Block | Common | nein |
+| Eldritch Bite | eldritchbite | Attack | Common | nein |
+| Forbidden Lore | forbiddenlore | Skill | Uncommon | nein |
+| Veil of Madness | madnessveil | Block | Rare | nein |
+
+### Cthulhu's Acolyte (acolyte)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Corrupted Strike | corruptstrike | Attack | Common | ja |
+| Droning Chant | ac2_drone | Attack | Common | nein |
+| Festering Thought | ac2_festering | Attack | Common | nein |
+| Lucid Terror | lucidterror | Attack | Common | ja |
+| Mark of the Deep | deepmark | Power | Common | nein |
+| Moment of Clarity | clarity | Skill | Common | nein |
+| Muttering Ward | ac2_mutterward | Block | Common | nein |
+| Restful Trance | trance | Skill | Common | nein |
+| Tentacle Guard | tentacleguard | Block | Common | nein |
+| Tentacle Lash | tentaclelash | Attack | Common | ja |
+| Whisper of Madness | madwhisper | Skill | Common | nein |
+| Black Tide | blacktide | Block | Uncommon | nein |
+| Choir of the Forge | sf_g_choirforge | Attack | Uncommon | nein |
+| Chorus of the Deep | ac2_chorus | Attack | Uncommon | nein |
+| Evil Thoughts | evilthoughts | Skill | Uncommon | nein |
+| Hollow Hymn | ac2_hollowhymn | Block | Uncommon | nein |
+| Isolation from Thoughts | isolation | Block | Uncommon | nein |
+| Lucid Bulwark | sf_g_lucidbulwark | Block | Uncommon | nein |
+| Recitation | ac2_recitation | Skill | Uncommon | nein |
+| Tentacle Pull | tentaclepull | Attack | Uncommon | ja |
+| Tentacle Smash | tentaclesmash | Attack | Uncommon | ja |
+| Tentacles of Order | tentaclesorder | Attack | Uncommon | ja |
+| Thousand Eyes | thousandeyes | Skill | Uncommon | nein |
+| Void Gaze | voidgaze | Skill | Uncommon | nein |
+| Abyssal Binding | abyssalbinding | Power | Rare | nein |
+| Ceaseless Whisper | ac2_ceaseless | Power | Rare | nein |
+| Eldritch Roar | eldritchroar | Attack | Rare | ja |
+| Flesh of the Forgotten | fleshforgotten | Skill | Rare | nein |
+| It Waits Beneath | ac2_waits | Attack | Rare | nein |
+| Mad Offering | madoffering | Skill | Rare | nein |
+| Piercing Tentacle | piercingtentacle | Attack | Rare | nein |
+| Shriek of Truth | ac2_shriek | Attack | Rare | nein |
+| Steadfast | steadfast | Skill | Rare | nein |
+| Unbroken Faith | unbrokenfaith | Attack | Rare | ja |
+| Anchor of Will | anchorwill | Skill | Epic | nein |
+| Eldritch Restraint | eldritchrestraint | Power | Epic | nein |
+| Gaze into the Abyss | gazeabyss | Skill | Epic | nein |
+| Harbinger of Ruin | harbinger | Attack | Epic | ja |
+| Many Mouths | ac2_manymouths | Power | Epic | nein |
+| Sanity Hold | sanityhold | Skill | Epic | nein |
+| Swallow the Words | ac2_swallow | Attack | Epic | nein |
+| The Silence | ac2_silence | Skill | Epic | nein |
+| Whispering Void | whisperingvoid | Skill | Epic | nein |
+| Whispers of R'lyeh | whispersrlyeh | Attack | Epic | nein |
+| Abyssal Devastation | abyssaldevastation | Attack | Legendary | ja |
+| Embrace the Void | embracevoid | Power | Legendary | nein |
+| Eternal Litany | ac2_litany | Skill | Legendary | nein |
+| Fhtagn | ac2_fhtagn | Attack | Legendary | nein |
+| Regain Control | regaincontrol | Power | Legendary | nein |
+| Seal of the Deep | sealdeep | Attack | Legendary | ja |
+| The Choir Assembles | ac2_choir | Power | Legendary | nein |
+| The Forbidden One | forbiddenone | Power | Legendary | nein |
+
+### Cthulhu's Dreamweaver (dreamweaver)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Afterimage | dw2_afterimage | Attack | Common | nein, teilt sich einen Schlag |
+| Dream Seed | dreamseed | Skill | Common | nein |
+| Déjà Vu | dw2_dejavu | Skill | Common | nein |
+| Hazy Shelter | dw2_hazyshelter | Block | Common | nein |
+| Lullaby | lullaby | Skill | Common | nein |
+| Night Whisper | nightwhisper | Skill | Common | nein |
+| Pillow Fort | pillowfort | Block | Common | nein |
+| Reality Is Bleeding | realitybleeds | Attack | Common | nein, teilt sich einen Schlag |
+| Sleepwalk | sleepwalk | Attack | Common | nein, teilt sich einen Schlag |
+| Sweet Dreams | c3_sweetdreams | Skill | Common | nein |
+| Whispers in the Dark | whispers | Attack | Common | nein |
+| Bleeding Dream | bleeddream | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Daydream | c3_daydream | Skill | Uncommon | nein |
+| Dream Shard | dreamshard | Attack | Uncommon | nein |
+| Dreamquilt | sf_gift_dw_def | Block | Uncommon | nein |
+| Echo Strike | echostrike | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Fade Out | fadeout | Skill | Uncommon | nein |
+| Lucid Dream | luciddream | Skill | Uncommon | nein |
+| Lucid Strike | dw2_lucidstrike | Attack | Uncommon | nein |
+| Nightmare Lance | sf_gift_dw_off | Attack | Uncommon | nein |
+| Phantom Blades | dw2_phantomblades | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Premonition | premonition | Skill | Uncommon | nein |
+| Remember This | dw2_rememberthis | Skill | Uncommon | nein |
+| Restful Sleep | restfulsleep | Skill | Uncommon | nein |
+| Sleepless Echo | sleeplessecho | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Deep Slumber | deepslumber | Skill | Rare | nein |
+| Dream Snare | dreamsnare | Skill | Rare | nein |
+| Dream Ward | dreamward | Block | Rare | nein |
+| Dream Within a Dream | dw2_dreamwithin | Power | Rare | nein |
+| Dreamcatcher | c3_dreamcatcher | Power | Rare | nein |
+| False Awakening | falseawakening | Attack | Rare | nein, teilt sich einen Schlag |
+| Lucid Nightmare | lucidnightmare | Attack | Rare | nein |
+| Night Terror | nightterror | Attack | Rare | nein, teilt sich einen Schlag |
+| Recurring Nightmare | dw2_recurring | Attack | Rare | nein, teilt sich einen Schlag |
+| Rude Awakening | dw2_rudeawakening | Attack | Rare | nein, teilt sich einen Schlag |
+| Shared Slumber | sharedslumber | Skill | Rare | nein |
+| Shared Vision | c3_sharedvision | Skill | Rare | nein |
+| Somnambulist | somnambulist | Attack | Rare | nein, teilt sich einen Schlag |
+| Between Two Worlds | betweenworlds | Skill | Epic | nein |
+| Collective Unconscious | unconscious | Skill | Epic | nein |
+| Devour Dreams | devourdreams | Skill | Epic | nein |
+| Dream Eater | dreameater | Power | Epic | nein |
+| Echoing Assault | echoingassault | Attack | Epic | nein |
+| Endless Dream | endlessdream | Skill | Epic | nein |
+| Guardian of Sleep | c3_guardsleep | Skill | Epic | nein |
+| Lucid Dreamer | dw2_luciddreamer | Power | Epic | nein |
+| Night Hag | nighthag | Attack | Epic | ja |
+| Nightmare Loop | dw2_nightmareloop | Attack | Epic | nein, teilt sich einen Schlag |
+| Relive the Moment | dw2_relive | Skill | Epic | nein |
+| Sleep Paralysis | sleepparalysis | Skill | Epic | nein |
+| Thousandfold Echo | thousandecho | Attack | Epic | nein, teilt sich einen Schlag |
+| A Thousand Sleeping Eyes | sleepingeyes | Power | Legendary | nein |
+| Awakened Mind | dw2_awakenedmind | Skill | Legendary | nein |
+| Dreamers' Pact | dw2_dreamerspact | Skill | Legendary | nein |
+| Dreams of the Sleeper | sleeperdreams | Skill | Legendary | nein |
+| Lord of Dreams | dreamlord | Skill | Legendary | nein |
+| Lucidity's Last Gift | lucidgift | Skill | Legendary | nein |
+| The Dreamer Must Die | dreamermustdie | Attack | Legendary | ja |
+| The Hour of Awakening | hourawakening | Power | Legendary | nein |
+| Waking Nightmare | wakingnight | Attack | Legendary | nein, teilt sich einen Schlag |
+
+### Cthulhu's Tidecaller (tidecaller)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Abyssal Healer | summonhealer | Skill | Common | nein |
+| Brine Shield | brineshield | Block | Common | nein |
+| Call from Below | callfrombelow | Skill | Common | nein |
+| Drowned Spawn | summonspawn | Skill | Common | nein |
+| Feed the Beast | feedbeast | Skill | Common | nein |
+| Fling | fling | Attack | Common | nein |
+| Ink Cloud | inkcloud | Skill | Common | nein |
+| Sacrificial Offering | offering | Skill | Common | nein |
+| Tentacle Wall | tentaclewall | Block | Common | nein |
+| Undertow | undertow | Attack | Common | ja |
+| Abyssal Assassin | summonassassin | Skill | Uncommon | nein |
+| Abyssal Fusion | abyssfusion | Skill | Uncommon | nein |
+| Abyssal Guardian | summonguardian | Skill | Uncommon | nein |
+| Call of the Abyss | callabyss | Skill | Uncommon | nein |
+| Call the Specialists | callspecialists | Skill | Uncommon | nein |
+| Command: Devour | cmddevour | Skill | Uncommon | nein |
+| Feeding Frenzy | feedfrenzy | Skill | Uncommon | nein |
+| Kelp Bulwark | sf_gift_tc_def | Block | Uncommon | nein |
+| Riptide | riptide | Attack | Uncommon | ja |
+| Spawn Brood | spawnbrood | Skill | Uncommon | nein |
+| Thick Hide | c3_thickhide | Skill | Uncommon | nein |
+| Tidal Hatchling | sf_gift_tc_off | Skill | Uncommon | nein |
+| Tribute of the Deep | deeptribute | Skill | Uncommon | nein |
+| Abyssal Exploder | summonexploder | Skill | Rare | nein |
+| Abyssal Instincts | abyssinstinct | Power | Rare | nein |
+| Abyssal Sacrifice | abyssacrifice | Skill | Rare | nein |
+| Apex Predator | c3_apex | Power | Rare | nein |
+| Blood in the Water | bloodwater | Skill | Rare | nein |
+| Command: Crush | cmdcrush | Skill | Rare | nein |
+| Deep Current | deepcurrent | Block | Rare | nein |
+| Last Offering | lastoffering | Skill | Rare | nein |
+| Leviathan | summonleviathan | Skill | Rare | nein |
+| Tidal Offering | tidaloffering | Skill | Rare | nein |
+| Tidal Surge | tidalsurge | Attack | Rare | ja |
+| Abyssal Commander | abysscommander | Power | Epic | nein |
+| Abyssal Mutation | abyssmutation | Power | Epic | nein |
+| Abyssal Pact | abyssalpact | Skill | Epic | nein |
+| Brood Mother | broodmother | Skill | Epic | nein |
+| Call the Endless Brood | endlessbrood | Skill | Epic | nein |
+| Consume the Brood | c3_consumebrood | Skill | Epic | nein |
+| Hive Fusion | hivefusion | Skill | Epic | nein |
+| Maelstrom | maelstrom | Attack | Epic | ja |
+| Mass Fling | massfling | Attack | Epic | nein |
+| Pressure Wave | pressurewave | Attack | Epic | ja |
+| The Awakening | awakening | Power | Epic | nein |
+| Ancient Command | ancientcommand | Skill | Legendary | nein |
+| Commander of the Sea | seacommander | Skill | Legendary | nein |
+| Heart of the Abyss | heartabyss | Power | Legendary | nein |
+| The Sleeping One | summonsleeper | Skill | Legendary | nein |
+| Tsunami | tsunami | Attack | Legendary | ja |
+
+### Gemeinsame Karten Knight (knight)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Battle Rhythm | battlerhythm | Skill | Common | ja |
+| Brace Yourself | braceyourself | Block | Common | ja |
+| Heavy Strike | heavystrike | Attack | Common | ja |
+| Mirror Strike | om_mirrorstrike | Attack | Common | ja |
+| Second Wind | wsecondwind | Skill | Common | ja |
+| Adrenaline Rush | wadrenaline | Skill | Uncommon | ja |
+| Cleaving Blow | cleavingblow | Attack | Uncommon | ja |
+| Unyielding Stance | unyielding | Block | Uncommon | ja |
+| Finishing Blow | wexecute | Attack | Rare | ja |
+| Indomitable | indomitable | Block | Rare | ja |
+
+### Barbarian (barbarian)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Axe Cleave | axecleave | Attack | Common | nein |
+| Blood Feast | bloodfeast | Skill | Common | nein |
+| Blood Rush | bloodrush | Skill | Common | nein |
+| Bloodied Advance | bloodiedadv | Attack | Common | nein, teilt sich einen Schlag |
+| Bloodletting | bloodletting | Skill | Common | nein |
+| Deep Wound | deepwound | Attack | Common | nein |
+| Open Veins | bb_openveins | Skill | Common | nein |
+| Reckless Swing | recklessswing | Attack | Common | nein |
+| Savage Roar | savageroar | Skill | Common | nein |
+| Thunderous Bellow | wc_bellow | Skill | Common | nein |
+| War Cry | bwarcry | Skill | Common | nein |
+| Wild Charge | wildcharge | Attack | Common | nein, teilt sich einen Schlag |
+| Berserker's Charge | berserkcharge | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Blood Pact | bbloodpact | Skill | Uncommon | nein |
+| Blood Recovery | bloodrecovery | Skill | Uncommon | nein |
+| Blood for Blood | bloodforblood | Skill | Uncommon | nein |
+| Bloodforged Fury | sf_gift_bb_off | Skill | Uncommon | nein |
+| Bloodforged Resolve | sf_gift_bb_def | Skill | Uncommon | nein |
+| Bloodletter | bloodletter | Attack | Uncommon | nein |
+| Bone Crusher | bonecrusher | Attack | Uncommon | nein |
+| Brutal Drag | brutaldrag | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Echoing Cleave | wc_echocleave | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Intimidating Presence | intimidating | Skill | Uncommon | nein |
+| Last Stand | blaststand | Skill | Uncommon | nein |
+| Rally the Warband | wc_rally | Skill | Uncommon | nein |
+| Scent of Blood | c3_scentblood | Power | Uncommon | nein |
+| Unrelenting Rage | unrelenting | Power | Uncommon | nein |
+| Blood Howl | wc_howl | Skill | Rare | nein |
+| Blood Rage | bloodrage | Power | Rare | nein |
+| Blood Tide | bb_bloodtide | Power | Rare | nein |
+| Blood Transfusion | transfusion | Skill | Rare | nein |
+| Blood-Crazed Charge | crazedcharge | Attack | Rare | nein, teilt sich einen Schlag |
+| Bloodlust | bbloodlust | Skill | Rare | nein |
+| Carnage | carnage | Attack | Rare | nein |
+| Executioner's Axe | execaxe | Attack | Rare | nein |
+| Fearless | fearless | Skill | Rare | nein |
+| Rampage | brampage | Attack | Rare | nein |
+| Rising Chorus | wc_chorus | Skill | Rare | nein |
+| Ruinous Cleave | ruinouscleave | Attack | Rare | nein, teilt sich einen Schlag |
+| Sanguine Cleave | bb_sanguine | Attack | Rare | nein, teilt sich einen Schlag |
+| Tear Open | c3_tearopen | Attack | Rare | nein |
+| Unstoppable | bunstoppable | Power | Rare | nein |
+| Berserker's Heart | berserkheart | Power | Epic | nein |
+| Blood Reaper | bloodreaper | Attack | Epic | nein, teilt sich einen Schlag |
+| Blood Reservoir | reservoir | Skill | Epic | nein |
+| Blood-Soaked Frenzy | soakedfrenzy | Power | Epic | nein |
+| Bloodstorm | bloodstorm | Attack | Epic | nein |
+| Butcher's March | butchermarch | Attack | Epic | nein |
+| Call of the Clans | wc_clans | Skill | Epic | nein |
+| Endless Fury | endlessfury | Power | Epic | nein |
+| Ironless Berserker | ironless | Power | Epic | nein |
+| Mountain Splitter | mountainsplit | Attack | Epic | nein |
+| Reclaim the Blood | reclaimblood | Skill | Epic | nein |
+| Rupture | rupture | Attack | Epic | nein |
+| Unquenchable Blood | unquenchable | Power | Epic | nein |
+| Warlord's Rhythm | wc_rhythm | Power | Epic | nein |
+| Warpath | warpath | Skill | Epic | nein |
+| Apocalypse | apocalypse | Attack | Legendary | nein |
+| Avatar of Rage | avatarrage | Power | Legendary | nein |
+| Blood Apocalypse | bloodapoc | Attack | Legendary | nein, teilt sich einen Schlag |
+| Feast of Blood | feastofblood | Skill | Legendary | nein |
+| Roar That Shakes the Mountain | wc_mountain | Skill | Legendary | nein |
+| The Last Drop | lastdrop | Power | Legendary | nein |
+| Thousand-Throat Echo | wc_thousand | Skill | Legendary | nein |
+| Unbound Berserker | unbound | Power | Legendary | nein |
+| Worldbreaker | worldbreaker | Attack | Legendary | nein |
+
+### Gladiator (gladiator)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Arena Guard | garenaguard | Block | Common | nein |
+| Arena Veteran | gveteran | Power | Common | nein |
+| Challenge the Crowd | gchallcrowd | Skill | Common | nein |
+| Counterattack | gcounterattack | Attack | Common | nein |
+| Crowd Favorite | gcrowdfav | Skill | Common | nein |
+| Crowd Pleaser | c3_crowdpleaser | Attack | Common | nein |
+| Defensive Stance | gdefstance | Block | Common | nein |
+| Finishing Move | gfinishing | Attack | Common | nein, teilt sich einen Schlag |
+| Lunge | c3_lunge | Attack | Common | nein |
+| Shield Slam | gshieldbash | Attack | Common | nein, teilt sich einen Schlag |
+| Shield Up | gshieldup | Block | Common | nein |
+| Throw the Gauntlet | c3_gauntlet | Skill | Common | nein |
+| Trident Jab | gquickjab | Attack | Common | nein |
+| Arena Bloodshed | gbloodshed | Attack | Uncommon | nein |
+| Combat Momentum | gcombatmom | Skill | Uncommon | nein |
+| Crowd's Verdict | sf_gift_gl_off | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Duelist's Rhythm | gduelist | Skill | Uncommon | nein |
+| False Opening | c3_feint | Block | Uncommon | nein |
+| Gilded Scutum | sf_gift_gl_def | Block | Uncommon | nein |
+| Gladiator's Challenge | gglchallenge | Skill | Uncommon | nein |
+| Momentum Breaker | gmombreaker | Attack | Uncommon | nein |
+| Press the Advantage | c3_press | Attack | Uncommon | nein |
+| Prize Fighter | c3_prizefighter | Power | Uncommon | nein |
+| Punishing Blow | gpunishing | Attack | Uncommon | nein |
+| Riposte | griposte | Attack | Uncommon | nein |
+| Sandstorm Tactics | gsandstorm | Block | Uncommon | nein |
+| Shieldstrike | gshieldstrike | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Tactical Opening | gtactical | Skill | Uncommon | nein |
+| Unshaken | gunshaken | Block | Uncommon | nein |
+| Arena Dominance | garenadom | Skill | Rare | nein |
+| Battle Adaptation | gadapt | Skill | Rare | nein |
+| Bloodied Champion | gbloodchamp | Attack | Rare | nein, teilt sich einen Schlag |
+| Champion's Strike | gchampstrike | Attack | Rare | nein, teilt sich einen Schlag |
+| Crushing Counter | gcrushcounter | Attack | Rare | nein |
+| Gladiator's Endurance | gendurance | Power | Rare | nein |
+| Iron Gladiator | gironglad | Power | Rare | nein |
+| Perfect Defense | gperfectdef | Block | Rare | nein |
+| Shield Explosion | gshieldexpl | Attack | Rare | nein, teilt sich einen Schlag |
+| Single Combat | c3_single | Skill | Rare | nein |
+| Sponsor's Favor | c3_sponsor | Skill | Rare | nein |
+| Testudo | gtestudo | Block | Rare | nein |
+| To the Death | c3_todeath | Power | Rare | nein |
+| Arena Execution | garenaexec | Attack | Epic | nein, teilt sich einen Schlag |
+| Colosseum Champion | gcolosseum | Power | Epic | nein |
+| Counterhit | gcounterhit | Power | Epic | nein |
+| Coup de Grâce | c3_coup | Attack | Epic | nein, teilt sich einen Schlag |
+| Crowd's Roar | gcrowdroar | Block | Epic | nein |
+| Endless Duel | gendlessduel | Attack | Epic | nein |
+| Grand Counter | ggrandcounter | Attack | Epic | nein |
+| Master of Combat | gmaster | Power | Epic | nein |
+| Shieldstrike Barrage | gbarrage | Attack | Epic | ja |
+| Thumbs Down | c3_thumbs | Skill | Epic | nein |
+| Unbreakable Champion | gunbchamp | Power | Epic | nein |
+| Aegis Cataclysm | gaegiscata | Attack | Legendary | ja |
+| Final Showdown | gshowdown | Attack | Legendary | nein, teilt sich einen Schlag |
+| King of the Arena | gking | Power | Legendary | nein |
+| Sudden Death | c3_sudden | Skill | Legendary | nein |
+| The People's Champion | gpeople | Block | Legendary | nein |
+| Titan's Shieldstrike | gtitanstrike | Attack | Legendary | nein, teilt sich einen Schlag |
+| Unbreachable | gunbreach | Power | Legendary | nein |
+| Undefeated | c3_undefeated | Power | Legendary | nein |
+
+### Thornwarden (templar)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Blessed Armor | blessedarmor | Block | Common | ja |
+| Holy Strike | pholystrike | Attack | Common | ja |
+| Lay on Hands | playonhands | Skill | Common | ja |
+| Mending Bulwark | c3_mendbulwark | Skill | Common | ja |
+| Protect the Weak | protectweak | Block | Common | ja |
+| Retribution | retribution | Skill | Common | ja |
+| Shield Bash | shieldbash | Attack | Common | ja |
+| Shield of Faith | shieldfaith | Block | Common | ja |
+| Smite | smite | Attack | Common | ja |
+| Taunting Presence | tauntpresence | Skill | Common | ja |
+| Vow of Protection | vowprotect | Skill | Common | ja |
+| Consecrated Ground | consecground | Block | Uncommon | ja |
+| Divine Shield | pdivineshield | Skill | Uncommon | ja |
+| Enduring Thorns | enduringthorns | Power | Uncommon | ja |
+| Exorcism | exorcism | Attack | Uncommon | ja |
+| Holy Chains | holychains | Skill | Uncommon | ja |
+| Holy Recovery | holyrecovery | Skill | Uncommon | ja |
+| Iron Shelter | sf_gift_tw_def | Block | Uncommon | ja |
+| Living Iron | sf_gift_tw_off | Skill | Uncommon | ja |
+| Retributive Aura | retribaura | Power | Uncommon | ja |
+| Sanctified Shield | c3_sanctshield | Block | Uncommon | ja |
+| Shield of the Faithful | shieldfaithful | Block | Uncommon | ja |
+| Spiked Fortress | spikedfortress | Block | Uncommon | ja |
+| Divine Protection | divineprotect | Block | Rare | ja |
+| Fortress of Faith | fortressfaith | Block | Rare | ja |
+| Guardian's Oath | guardianoath | Power | Rare | ja |
+| Holy Reversal | holyreversal | Attack | Rare | ja |
+| Judgment of the Divine | judgmentdivine | Attack | Rare | ja |
+| Radiant Exorcism | radiantexorc | Attack | Rare | ja |
+| Sacred Vow | sacredvow | Skill | Rare | ja |
+| Shield of Mercy | c3_shieldmercy | Skill | Rare | ja |
+| Thorned Halo | thornedhalo | Power | Rare | ja |
+| Aegis of the Crusader | aegiscrusader | Block | Epic | ja |
+| Divine Bastion | divinebastion | Power | Epic | ja |
+| Heaven's Wrath | pheavenwrath | Attack | Epic | ja |
+| Last Bastion | lastbastion | Skill | Epic | ja |
+| Sacred Sanctuary | sacredsanct | Skill | Epic | ja |
+| Thorns of Judgment | thornsjudg | Attack | Epic | ja |
+| Unbreakable Faith | unbreakfaith | Power | Epic | ja |
+| Avatar of the Guardian | avatarguard | Power | Legendary | ja |
+| Celestial Fortress | celestialfort | Power | Legendary | ja |
+| Divine Reckoning | divinereckon | Attack | Legendary | ja |
+| Hand of the Divine | handdivine | Block | Legendary | ja |
+| Retribution Incarnate | retribincarn | Power | Legendary | ja |
+
+### Gemeinsame Karten Mage (mage)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Arcane Focus | arcanefocus | Skill | Common | nein |
+| Arcane Pulse | arcanepulse | Attack | Common | nein |
+| Mana Barrier | manabarrier | Block | Common | nein |
+| Spell Recall | spellrecall | Skill | Common | nein |
+| Arcane Explosion | arcaneexplosion | Attack | Uncommon | nein |
+| Mana Flow | manaflow | Skill | Uncommon | nein |
+| Mystic Protection | mysticprot | Block | Uncommon | nein |
+| Arcane Overload | arcaneoverload | Skill | Rare | nein |
+| Spell Mastery | spellmastery | Skill | Epic | nein |
+
+### Celestial Mage (celestial)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Angelic Veil | angelicveil | Skill | Common | nein |
+| Astral Infusion | astralinfusion | Skill | Common | nein |
+| Astral Remedy | astralremedy | Skill | Common | nein |
+| Blessing of the Stars | starblessing | Skill | Common | nein |
+| Celestial Mend | celmend | Skill | Common | nein |
+| Guiding Light | guidinglight | Skill | Common | nein |
+| Holy Spark | holyspark | Attack | Common | ja |
+| Hymn of Dawn | hymndawn | Skill | Common | nein |
+| Quiet Vespers | quietvespers | Skill | Common | nein |
+| Sacred Flame | sacredflame | Attack | Common | ja |
+| Starlit Renewal | starlit | Skill | Common | nein |
+| Astral Convergence | astralconv | Skill | Uncommon | nein |
+| Cleansing Ray | cleansingray | Skill | Uncommon | nein |
+| Dawn's Embrace | dawnembrace | Skill | Uncommon | nein |
+| Eternal Radiance | eternalradiance | Skill | Uncommon | nein |
+| Fractured Halo | fracturedhalo | Skill | Uncommon | nein |
+| Greater Celestial Mend | greatermend | Skill | Uncommon | nein |
+| Light of Conviction | lightconviction | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Patient Light | c3_patientlight | Skill | Uncommon | nein |
+| Seraphic Protection | seraphicprot | Skill | Uncommon | nein |
+| Soulforged Halo | sf_g_soulforgedhalo | Skill | Uncommon | nein |
+| Starbound Promise | starbound | Skill | Uncommon | nein |
+| Starforged Aegis | sf_g_starforgedaegis | Skill | Uncommon | nein |
+| Twin Stars | twinstars | Skill | Uncommon | nein |
+| Astral Purification | astralpurif | Skill | Rare | nein |
+| Celestial Overgrowth | celoverg | Skill | Rare | nein |
+| Divine Intervention | divineinterv | Skill | Rare | nein |
+| Divine Restoration | divinerest | Skill | Rare | nein |
+| Litany of Light | litanylight | Skill | Rare | nein |
+| Reforged Halo | reforgedhalo | Skill | Rare | nein |
+| Seraph's Blessing | seraphblessing | Skill | Rare | nein |
+| Shattered Grace | shatteredgrace | Skill | Rare | nein |
+| Slow Sunrise | c3_slowsunrise | Skill | Rare | nein |
+| Starlight Constellation | constellation | Skill | Rare | nein |
+| Wrathful Judgment | wrathjudg | Attack | Rare | nein, teilt sich einen Schlag |
+| Aegis of the Seraphim | aegisseraph | Skill | Epic | nein |
+| Atonement | atonement | Skill | Epic | nein |
+| Celestial Bond | celestialbond | Skill | Epic | nein |
+| Harvest of Dawn | harvestdawn | Skill | Epic | nein |
+| Light of Absolution | lightabsol | Skill | Epic | nein |
+| Overflowing Light | c3_overflow | Skill | Epic | nein |
+| Seraphim's Grace | seraphgrace | Skill | Epic | nein |
+| Wings of the Firmament | wingsfirm | Skill | Epic | nein |
+| Wrath of Heaven | wrathheaven | Attack | Epic | ja |
+| A Thousand Years of Light | thousandyears | Skill | Legendary | nein |
+| Astral Benediction | astralbened | Skill | Legendary | nein |
+| Celestial Immortality | celimmortal | Skill | Legendary | nein |
+| Divine Rebirth | divinerebirth | Skill | Legendary | nein |
+| Eclipse | eclipse | Skill | Legendary | nein |
+| Starfall Judgment | starfall | Attack | Legendary | ja |
+
+### Druid (druid)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Barkskin | dbarkskin | Block | Common | nein |
+| Bear Spirit | sp_bear | Block | Common | nein |
+| Call of the Bear | callbear | Skill | Common | nein |
+| Call of the Deer | calldeer | Skill | Common | nein |
+| Call of the Raven | callraven | Skill | Common | nein |
+| Call of the Spider | callspider | Skill | Common | nein |
+| Call of the Wolf | callwolf | Skill | Common | nein |
+| Cleansing Spores | cleansespores | Skill | Common | nein |
+| Crippling Bite | thornwhip | Attack | Common | nein, teilt sich einen Schlag |
+| Deer Spirit | sp_deer | Skill | Common | nein |
+| Fawn's Blessing | c3_fawnbless | Skill | Common | nein |
+| Hoof Strike | c3_hoofstrike | Attack | Common | ja |
+| Ill Omen | c3_illomen | Skill | Common | nein |
+| Nature's Touch | naturestouch | Skill | Common | nein |
+| Raven Spirit | sp_raven | Skill | Common | nein |
+| Shroud of Feathers | c3_shroudfeath | Block | Common | nein |
+| Silk Snare | c3_silksnare | Skill | Common | nein |
+| Snapping Jaws | c3_snapjaws | Attack | Common | nein, teilt sich einen Schlag |
+| Spider Bite | spiderbite | Attack | Common | nein, teilt sich einen Schlag |
+| Spider Spirit | sp_spider | Skill | Common | nein |
+| Ursine Swipe | c3_ursswipe | Attack | Common | ja |
+| Wolf Spirit | sp_wolf | Attack | Common | nein, teilt sich einen Schlag |
+| Feathered Omen | c3_omen | Skill | Uncommon | nein |
+| Healing Rain | healingrain | Skill | Uncommon | nein |
+| Heartwood Aegis | sf_g_heartwoodaegis | Block | Uncommon | nein |
+| Nature's Balance | naturesbalance | Skill | Uncommon | nein |
+| Purging Venom | purgingvenom | Skill | Uncommon | nein |
+| Purifying Roots | purifyroots | Skill | Uncommon | nein |
+| Raven's Insight | raveninsight | Skill | Uncommon | nein |
+| Spirit Bond | spiritbond | Skill | Uncommon | nein |
+| Spirit Momentum | spiritmomentum | Skill | Uncommon | nein |
+| Spirit Shift | spiritshift | Skill | Uncommon | nein |
+| Toxic Web | toxicweb | Skill | Uncommon | nein |
+| Twin Fangs | c3_twinfangs | Attack | Uncommon | ja |
+| Wild Leap | c3_wildleap | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Wildsoul Calling | sf_g_wildsoulcalling | Skill | Uncommon | nein |
+| Ancient Forest | ancientforest | Block | Rare | nein |
+| Augury | c3_augury | Skill | Rare | nein |
+| Bloom of Renewal | bloomrenew | Skill | Rare | nein |
+| Circle of Life | circleoflife | Skill | Rare | nein |
+| Grove Attunement | c3_attune | Skill | Rare | nein |
+| Howling Rush | c3_howlrush | Attack | Rare | nein, teilt sich einen Schlag |
+| Mother Bear's Shelter | c3_grz_shelter | Block | Rare | nein |
+| Neurotoxin | neurotoxin | Skill | Rare | nein |
+| Sacred Grove | c3_grove | Skill | Rare | nein |
+| Shadow Talons | c3_talons | Attack | Rare | ja |
+| Silken Cocoon | c3_cocoon | Block | Rare | nein |
+| Spider Swarm | spiderswarm | Attack | Rare | ja |
+| Spirit Awakening | spiritawaken | Skill | Rare | nein |
+| Spirit Conduit | spiritconduit | Skill | Rare | nein |
+| Spirit Selection | spiritselect | Skill | Rare | nein |
+| Spirit Wolf | spiritwolf | Power | Rare | nein |
+| Alpha's Call | alphacall | Skill | Epic | nein |
+| Bloodmoon Fangs | c3_bloodfangs | Attack | Epic | nein, teilt sich einen Schlag |
+| Broodmother | c3_brood | Skill | Epic | nein |
+| Colossus Awakening | colossus | Skill | Epic | nein |
+| Eternal Spring | eternalspring | Skill | Epic | nein |
+| Great Bear's Roar | c3_bearroar | Block | Epic | nein |
+| Murder of Crows | c3_crows | Skill | Epic | nein |
+| Plague Garden | plaguegarden | Power | Epic | nein |
+| Primal Focus | c3_primal | Skill | Epic | nein |
+| Raven's Prophecy | ravenprophecy | Skill | Epic | nein |
+| Spirit Communion | spiritcommunion | Power | Epic | nein |
+| Venom Bloom | venombloom | Skill | Epic | nein |
+| White Hart | c3_whitehart | Power | Epic | nein |
+| Widow's Kiss | c3_widowkiss | Attack | Epic | nein, teilt sich einen Schlag |
+| Avatar of the Wild | avatarwild | Power | Legendary | nein |
+| Eternal Cycle | eternalcycle | Skill | Legendary | nein |
+| Heart of the Forest | heartforest | Power | Legendary | nein |
+| Pack Frenzy | c3_spw_frenzy | Attack | Legendary | nein, teilt sich einen Schlag |
+| Primal Calling | c3_primalcall | Skill | Legendary | nein |
+| Queen of Venom | c3_sps_venom | Skill | Legendary | nein |
+| Raven's Council | c3_spr_council | Skill | Legendary | nein |
+| Ursine Bulwark | c3_spb_bulwark | Block | Legendary | nein |
+| Verdant Grace | c3_spd_grace | Skill | Legendary | nein |
+| Web of Life | weboflife | Power | Legendary | nein |
+
+### Elemental Mage (elemental)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Arcane Circuit | arcanecircuit | Skill | Common | nein |
+| Chain Flicker | chainflicker | Attack | Common | nein, teilt sich einen Schlag |
+| Cinder Toss | cindertoss | Attack | Common | ja |
+| Ember Shot | embershot | Attack | Common | nein, teilt sich einen Schlag |
+| Fire Armor | efirearmor | Block | Common | nein |
+| Frost Armor | efrostarmor | Block | Common | nein |
+| Frost Needle | frostneedle | Attack | Common | nein, teilt sich einen Schlag |
+| Kindle | ekindle | Skill | Common | nein |
+| Spark Initiate | sparkinit | Attack | Common | ja |
+| Static Armor | estaticarmor | Block | Common | nein |
+| Blazing Heart | blazingheart | Block | Uncommon | nein |
+| Crystal Prison | crystalprison | Skill | Uncommon | nein |
+| Flame Detonation | flamedet | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Frozen Echo | frozenecho | Skill | Uncommon | nein |
+| Infernal Mark | infernalmark | Skill | Uncommon | nein |
+| Lightning Repeater | lightrepeater | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Prismatic Core | sf_g_prismaticcore | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Rimeforged Ward | sf_g_rimeforgedward | Block | Uncommon | nein |
+| Shatterpoint | shatterpoint | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Thunderstep | ethunderstep | Skill | Uncommon | nein |
+| Voltage Surge | voltagesurge | Skill | Uncommon | nein |
+| Elemental Resonance | eresonance | Skill | Rare | nein |
+| Glacial Bastion | glacialbastion | Block | Rare | nein |
+| Icebreaker | icebreaker | Attack | Rare | ja |
+| Inferno Spiral | infernospiral | Attack | Rare | ja |
+| Infinite Circuit | infcircuit | Power | Rare | nein |
+| Lightning Barrage | lightbarrage | Attack | Rare | nein, teilt sich einen Schlag |
+| Mana Surge | eoverclock | Skill | Rare | nein |
+| Storm Engine | stormengine | Power | Rare | nein |
+| Thermal Shock | thermalshock | Power | Rare | nein |
+| Absolute Zero | zeroabsolute | Attack | Epic | nein, teilt sich einen Schlag |
+| Elemental Fusion | efusion | Skill | Epic | nein |
+| Inferno | inferno | Skill | Epic | nein |
+| Magma Eruption | magmaeruption | Attack | Epic | ja |
+| Prismatic Ward | prismward | Block | Epic | nein |
+| Storm Collapse | stormcollapse | Attack | Epic | nein, teilt sich einen Schlag |
+| Thunderstorm | thunderstorm | Attack | Epic | nein, teilt sich einen Schlag |
+| Avatar of the Elements | avatarel | Power | Legendary | nein |
+| Elemental Cataclysm | ecataclysm | Attack | Legendary | nein, teilt sich einen Schlag |
+| Elemental Cataclysm | ecata_fire | Attack | Legendary | nein, teilt sich einen Schlag |
+| Elemental Cataclysm | ecata_light | Attack | Legendary | ja |
+| Elemental Cataclysm | ecata_ice | Attack | Legendary | nein, teilt sich einen Schlag |
+| Eternal Flame | eternalflame | Power | Legendary | nein |
+| Frozen Eternity | frozeneternity | Skill | Legendary | nein |
+| Storm of a Thousand | thousandstorm | Attack | Legendary | nein, teilt sich einen Schlag |
+| Sunfall | sunfall | Attack | Legendary | nein, teilt sich einen Schlag |
+
+### Gemeinsame Karten Ranger (ranger)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Hunter's Crouch | ar_crouch | Block | Common | nein |
+| Leather Guard | ar_leatherguard | Block | Common | nein |
+| Loose Arrow | ar_loosearrow | Attack | Common | nein |
+| Scout Ahead | ar_scoutahead | Skill | Common | nein |
+| Spark Arrow | sparkarrow | Attack | Common | nein |
+| Twin Arrows | ar_twinarrows | Attack | Common | nein |
+| Field Dressing | ar_fielddressing | Block | Uncommon | nein |
+| Heavy Draw | ar_heavydraw | Attack | Uncommon | nein |
+| Volley | ar_volley | Attack | Uncommon | nein |
+
+### Deadeye (deadeye)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Bell Wire | de_bellwire | Skill | Common | nein |
+| Double Nock | de_doublenock | Attack | Common | nein, teilt sich einen Schlag |
+| Finishing Shot | de_finishing | Attack | Common | nein |
+| Light Feet | de_lightfeet | Block | Common | nein |
+| Low Profile | de_lowprofile | Block | Common | nein |
+| Nock and Draw | de_nockdraw | Skill | Common | nein |
+| Overwatch | de_overwatch | Skill | Common | nein |
+| Sandbag Wall | de_sandbag | Block | Common | nein |
+| Sentry Shot | de_sentry | Attack | Common | nein |
+| Spotter's Glass | de_spotglass | Skill | Common | nein |
+| Steady Shot | de_steadyshot | Attack | Common | nein |
+| Tag Shot | de_tagshot | Attack | Common | nein |
+| Camouflage Net | de_camonet | Block | Uncommon | nein |
+| Covering Signal | de_signal | Skill | Uncommon | nein |
+| Defensive Precision | sf_g_defprecision | Block | Uncommon | nein |
+| Double Tap | de_doubletap | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Hunter's Volley | de_huntvolley | Attack | Uncommon | nein |
+| Paint Target | de_painttarget | Skill | Uncommon | nein |
+| Perfect Aim | sf_g_perfectaim | Skill | Uncommon | nein |
+| Piercing Round | de_piercinground | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Read the Field | de_readfield | Skill | Uncommon | nein |
+| Return Fire | de_returnfire | Attack | Uncommon | nein |
+| Spotter's Call | de_spottercall | Block | Uncommon | nein |
+| Spring Snare | de_springsnare | Skill | Uncommon | nein |
+| Watchtower | de_watchtower | Skill | Uncommon | nein |
+| Blast Arrow | de_blastarrow | Attack | Rare | ja |
+| Brothers in Arms | de_brothers | Power | Rare | nein |
+| Crossfire | de_crossfire | Power | Rare | nein |
+| Deadly Precision | de_deadlyprec | Attack | Rare | nein, teilt sich einen Schlag |
+| Fire Discipline | de_firedisc | Skill | Rare | nein |
+| Ghillie Suit | de_ghillie | Block | Rare | nein |
+| Hunter's Focus | de_huntfocus | Power | Rare | nein |
+| Hunter's Rhythm | de_huntrhythm | Power | Rare | nein |
+| Marked for Death | de_markeddeath | Skill | Rare | nein |
+| Rooftop Perch | de_rooftop | Block | Rare | nein |
+| Snare Field | de_snarefield | Skill | Rare | nein |
+| Suppressing Fire | de_suppress | Attack | Rare | nein |
+| Bear Trap | de_beartrap | Skill | Epic | nein |
+| Firing Line | de_firingline | Power | Epic | nein |
+| Glancing Round | de_glancing | Attack | Epic | nein, teilt sich einen Schlag |
+| Guardian Angel | de_guardian | Skill | Epic | nein |
+| Hunter's Bulwark | de_bulwark | Block | Epic | nein |
+| Lock On | de_lockon | Skill | Epic | nein |
+| Marked Pack | de_markedpack | Skill | Epic | nein |
+| Rhythm of the Hunt | de_rhythmhunt | Skill | Epic | nein |
+| Steady Vigil | de_steadyvigil | Power | Epic | nein |
+| Trapper's Instinct | de_trapinstinct | Power | Epic | nein |
+| Volley of Death | de_deathvolley | Attack | Epic | nein |
+| Ballista Shot | de_ballista | Attack | Legendary | ja |
+| Endless Hunt | de_endlesshunt | Power | Legendary | nein |
+| Eternal Vigil | de_eternalvigil | Power | Legendary | nein |
+| Grand Detonation | de_granddet | Attack | Legendary | ja |
+| Headshot | de_headshot | Attack | Legendary | nein, teilt sich einen Schlag |
+| Killing Ground | de_killground | Power | Legendary | nein |
+| No Man's Land | de_nomansland | Skill | Legendary | nein |
+| Overdrive | de_overdrive | Skill | Legendary | nein |
+| Watcher's Verdict | de_verdict | Attack | Legendary | nein, teilt sich einen Schlag |
+
+### Rift Architect (rift)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Blueprint | ra_blueprint | Skill | Common | nein |
+| Crystal Ward | ra_crystalward | Block | Common | nein |
+| Glint Arrow | ra_glintarrow | Attack | Common | nein |
+| Measure Twice | ra_measure | Skill | Common | nein |
+| Open Portal | ra_openportal | Skill | Common | nein |
+| Prism Screen | ra_prismscreen | Block | Common | nein |
+| Rift Shot | ra_riftshot | Attack | Common | nein |
+| Rune Forge | ra_runeforge | Skill | Common | nein |
+| Scaffold | ra_scaffold | Block | Common | nein |
+| Shard Volley | ra_shardvolley | Attack | Common | nein |
+| Shardfall | ra_shardfall | Attack | Common | nein |
+| Trace the Lines | ra_tracelines | Skill | Common | nein |
+| Waystone | ra_waystone | Block | Common | nein |
+| Anchor Point | ra_anchorpoint | Block | Uncommon | nein |
+| Chalk Rune | ra_chalkrune | Skill | Uncommon | nein |
+| Conduit | ra_conduit | Skill | Uncommon | nein |
+| Crystal Mend | ra_crystalmend | Skill | Uncommon | nein |
+| Gateway Arrow | ra_gatewayarrow | Attack | Uncommon | nein |
+| Glyph Barrage | ra_glyphbarrage | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Kinetic Transfer | ra_kinetictransfer | Skill | Uncommon | nein |
+| Relay Bulwark | sf_g_relaybulwark | Block | Uncommon | nein |
+| Rift Hook | ra_rifthook | Attack | Uncommon | ja |
+| Riftwalk | ra_riftwalk | Skill | Uncommon | nein |
+| Runic Resonance | ra_runicresonance | Power | Uncommon | nein |
+| Shatter Line | ra_shatterline | Attack | Uncommon | nein |
+| Soulscribed Rune | sf_g_soulscribedrune | Skill | Uncommon | nein |
+| Vector Shift | ra_vectorshift | Block | Uncommon | nein |
+| Displace | ra_displace | Skill | Rare | nein |
+| Inscribed Bolt | ra_inscribedbolt | Attack | Rare | nein |
+| Kinetic Insight | ra_kineticinsight | Power | Rare | nein |
+| Mirror Shard | ra_mirrorshard | Block | Rare | nein |
+| Perpetual Engine | ra_perpetual | Power | Rare | nein |
+| Phase Barrier | ra_phasebarrier | Block | Rare | nein |
+| Portal Network | ra_portalnetwork | Skill | Rare | nein |
+| Refraction Volley | ra_refraction | Attack | Rare | nein |
+| Rift Lance | ra_riftlance | Attack | Rare | nein, teilt sich einen Schlag |
+| Rift Sanctuary | ra_sanctuary | Skill | Rare | nein |
+| Second Forge | ra_secondforge | Skill | Rare | nein |
+| Bound Arrow | ra_boundarrow | Attack | Epic | nein |
+| Crystal Bastion | ra_crystalbastion | Block | Epic | nein |
+| Crystal Storm | ra_crystalstorm | Attack | Epic | nein |
+| Event Horizon | ra_eventhorizon | Block | Epic | nein |
+| Gravity Lock | ra_gravitylock | Skill | Epic | nein |
+| Harmonic Lattice | ra_harmonic | Skill | Epic | nein |
+| Living Runes | ra_livingrunes | Power | Epic | nein |
+| Open Rift | ra_openrift | Power | Epic | nein |
+| Relay Beacon | ra_relaybeacon | Skill | Epic | nein |
+| Through the Breach | ra_breach | Attack | Epic | nein, teilt sich einen Schlag |
+| Wormhole | ra_wormhole | Skill | Epic | nein |
+| Grand Design | ra_granddesign | Skill | Legendary | nein |
+| Grand Nexus | ra_grandnexus | Skill | Legendary | nein |
+| Infinite Corridor | ra_infinitecorridor | Power | Legendary | nein |
+| Keystone | ra_keystone | Power | Legendary | nein |
+| Kinetic Bulwark | ra_kineticbulwark | Power | Legendary | nein |
+| Prism Citadel | ra_prismcitadel | Block | Legendary | nein |
+| Runeheart Bow | ra_runeheart | Attack | Legendary | nein, teilt sich einen Schlag |
+| Singularity | ra_singularity | Attack | Legendary | ja |
+
+### Stormweaver (stormweaver)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Chain Volley | sw_chainvolley | Attack | Common | nein |
+| Crack of Thunder | sw_crackthunder | Attack | Common | nein, teilt sich einen Schlag |
+| Crackle Shot | sw_crackleshot | Attack | Common | nein |
+| Downdraft | sw_downdraft | Attack | Common | nein |
+| Gale Shot | sw_galeshot | Attack | Common | ja |
+| Gathering Clouds | sw_gatheringclouds | Skill | Common | nein |
+| Gust | sw_gust | Skill | Common | nein |
+| Nock Sparks | sw_nocksparks | Skill | Common | nein |
+| Rain Shield | sw_rainshield | Block | Common | nein |
+| Rapid Fire | sw_rapidfire | Attack | Common | nein |
+| Spark Screen | sw_sparkscreen | Block | Common | nein |
+| Weathered Stance | sw_weatheredstance | Block | Common | nein |
+| Charged Air | sw_chargedair | Block | Uncommon | nein |
+| Crackling Aura | sw_cracklingaura | Power | Uncommon | nein |
+| Echo Bolt | sw_echobolt | Attack | Uncommon | nein |
+| Forked Lightning | sw_forkedlightning | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Gale Force | sw_galeforce | Attack | Uncommon | ja |
+| Grounding Spike | sw_groundingspike | Skill | Uncommon | nein |
+| Overcharged Soul | sf_g_overchargedsoul | Skill | Uncommon | nein |
+| Quickening | sw_quickening | Skill | Uncommon | nein |
+| Siphon Storm | sw_siphonstorm | Skill | Uncommon | nein |
+| Splitting Arrow | sw_splittingarrow | Attack | Uncommon | nein |
+| Static Barrage | sw_staticbarrage | Attack | Uncommon | nein |
+| Static Barrier | sf_g_staticbarrier | Block | Uncommon | nein |
+| Stormwall | sw_stormwall | Block | Uncommon | nein |
+| Supercharge | sw_supercharge | Skill | Uncommon | nein |
+| Brewing Tempest | sw_brewingtempest | Power | Rare | nein |
+| Call Lightning | sw_calllightning | Skill | Rare | nein |
+| Cloudburst | sw_cloudburst | Attack | Rare | nein, teilt sich einen Schlag |
+| Humming Quiver | sw_hummingquiver | Attack | Rare | nein |
+| Ion Tips | sw_iontips | Power | Rare | nein |
+| Lingering Clouds | sw_lingeringclouds | Block | Rare | nein |
+| Live Current | sw_livecurrent | Skill | Rare | nein |
+| Pressure Drop | sw_pressuredrop | Skill | Rare | nein |
+| Rolling Thunder | sw_rollingthunder | Attack | Rare | nein, teilt sich einen Schlag |
+| Static Burst | sw_staticburst | Attack | Rare | nein |
+| Storm Rhythm | sw_stormrhythm | Power | Rare | nein |
+| Stormcoat | sw_stormcoat | Block | Rare | nein |
+| Arc Flood | sw_arcflood | Skill | Epic | nein |
+| Capacitor | sw_capacitor | Power | Epic | nein |
+| Cloud Fortress | sw_cloudfortress | Block | Epic | nein |
+| Cloud Surge | sw_cloudsurge | Skill | Epic | nein |
+| Galvanic Flurry | sw_galvanicflurry | Attack | Epic | nein |
+| High Voltage | sw_highvoltage | Power | Epic | nein |
+| Hurricane Volley | sw_hurricanevolley | Attack | Epic | ja |
+| Lightning Spear | sw_lightningspear | Attack | Epic | nein, teilt sich einen Schlag |
+| Lightning Speed | sw_lightningspeed | Skill | Epic | nein |
+| Skybreaker | sw_skybreaker | Attack | Epic | nein, teilt sich einen Schlag |
+| Static Ward | sw_staticward | Block | Epic | nein |
+| Endless Storm | sw_endlessstorm | Power | Legendary | nein |
+| Eye of the Hurricane | sw_eyehurricane | Block | Legendary | nein |
+| Grand Arc | sw_grandarc | Attack | Legendary | nein |
+| Lightning Rider | sw_lightningrider | Skill | Legendary | nein |
+| Living Lightning | sw_livinglightning | Power | Legendary | nein |
+| Perfect Storm | sw_perfectstorm | Power | Legendary | nein |
+| Shared Sky | sw_sharedsky | Power | Legendary | nein |
+| Skyfall | sw_skyfall | Attack | Legendary | nein, teilt sich einen Schlag |
+| Stormcaller's Brand | sw_stormbrand | Skill | Legendary | nein |
+
+### Diss Rapper (dissrapper)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Bounce | sgbounce | Block | Common | nein |
+| Crowd Work | sgcrowdwork | Skill | Common | nein |
+| Duck | sgduck | Block | Common | nein |
+| Heckle | sgheckle | Skill | Common | nein |
+| Hook | sghook | Skill | Common | nein |
+| Mic Check | sgmiccheck | Attack | Common | nein |
+| Name Drop | sgnamedrop | Skill | Common | nein |
+| Opening Bars | sgopeningbars | Skill | Common | nein |
+| Punchline | sgpunchline | Attack | Common | ja |
+| Shout-Out | sgshoutout | Skill | Common | nein |
+| Ad-Lib | sgadlib | Attack | Uncommon | nein |
+| Beef | sgbeef | Skill | Uncommon | nein |
+| Call and Response | sgcallresp | Skill | Uncommon | nein |
+| Clean Version | drcleanver | Skill | Uncommon | nein |
+| Crowd Cover | sf_gift_dr_def | Skill | Uncommon | nein |
+| Double Time | sgdoubletime | Skill | Uncommon | nein |
+| Freestyle | sgfreestyle | Skill | Uncommon | nein |
+| Roast | sgroast | Skill | Uncommon | nein |
+| Sixteen Bars | sf_gift_dr_off | Skill | Uncommon | nein |
+| Call Out | sgcallout | Skill | Rare | nein |
+| Crowd Surf | sgcrowdsurf | Block | Rare | nein |
+| Diss Track | sgdisstrack | Skill | Rare | nein |
+| Haters Gonna Hate | sghaters | Power | Rare | nein |
+| Hype Train | sghypetrain | Power | Rare | nein |
+| Mic Drop | sgmicdrop | Attack | Rare | nein |
+| Remix | sgremix | Skill | Rare | nein |
+| Shots Fired | drshots | Power | Rare | nein |
+| Triple Threat | drtriple | Skill | Rare | nein |
+| Cancel Culture | sgcancel | Skill | Epic | nein |
+| Career Ender | sgcareerender | Attack | Epic | ja |
+| Crew Love | drcrewlove | Skill | Epic | nein |
+| Feature | sgfeature | Skill | Epic | nein |
+| Platinum Record | sgplatinum | Power | Epic | nein |
+| Rap Sheet | drrapsheet | Attack | Epic | ja |
+| Riot Starter | sgriot | Power | Epic | nein |
+| Royalties | drroyal | Power | Epic | nein |
+| Curtain Call | sgcurtain | Power | Legendary | nein |
+| Encore! | sgdencore | Skill | Legendary | nein |
+| Exposed | drexposed | Attack | Legendary | ja |
+| G.O.A.T. | sggoat | Power | Legendary | nein |
+| Hype Man | drhypeman | Power | Legendary | nein |
+| World Tour | sgworldtour | Power | Legendary | nein |
+
+### Melody (melody)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Change Melody | sgchangemel | Skill | Common | nein |
+| Cleansing Sound | sgcleansing | Skill | Common | nein |
+| Clear Voice | sgclearvoice | Block | Common | nein |
+| Cradle Song | sglullaby | Block | Common | nein |
+| Cue | sgcue | Skill | Common | nein |
+| Drive | sgmel_drive | Power | Common | nein |
+| Grace Note | sggracenote | Skill | Common | nein |
+| Hum | sghum | Skill | Common | nein |
+| Lament | sgmel_lament | Power | Common | nein |
+| Lingering Note | sglinger | Skill | Common | nein |
+| Loud Noise | sgloudnoise | Skill | Common | nein |
+| Melancholy | sgmel_melancholy | Power | Common | nein |
+| Pep Talk | sgpeptalk | Skill | Common | nein |
+| Prelude | sgprelude | Block | Common | nein |
+| Soft Chord | sgsoftchord | Block | Common | nein |
+| Upbeat | sgtempo | Skill | Common | nein |
+| Warm Sound | sgwarmsound | Block | Common | nein |
+| Backing Vocals | sgbacking | Skill | Uncommon | nein |
+| Belt It Out | sgbelt | Skill | Uncommon | nein |
+| Counterpoint | sgcounterpoint | Skill | Uncommon | nein |
+| Listen | sglisten | Skill | Uncommon | nein |
+| Metronome | sgmetronome | Power | Uncommon | nein |
+| Refrain | sgrefrain | Skill | Uncommon | nein |
+| Rousing Verse | sf_gift_mel_off | Skill | Uncommon | nein |
+| Small Note | sgsmallnote | Skill | Uncommon | nein |
+| Soothing Coda | sf_gift_mel_def | Block | Uncommon | nein |
+| Anthem | sganthem | Power | Rare | nein |
+| Descant | sgdescant | Skill | Rare | nein |
+| Duett | sgduett | Skill | Rare | nein |
+| Headphones | sgheadphones | Power | Rare | nein |
+| Octave | sgoctave | Skill | Rare | nein |
+| Reverberation | sgreverb | Skill | Rare | nein |
+| Sustain | sgsustain | Power | Rare | nein |
+| Up-Tempo | sguptempo | Skill | Rare | nein |
+| Crescendo | sgcrescendo | Skill | Epic | nein |
+| Favourite Song | sgfavourite | Power | Epic | nein |
+| Fortissimo | sgfortissimo | Power | Epic | nein |
+| Polyphony | sgpolyphony | Power | Epic | nein |
+| Requiem | sgrequiem | Skill | Epic | nein |
+| Ripple Aria | sgripple | Skill | Epic | nein |
+| Sonata | sgsonata | Skill | Epic | nein |
+| Wall of Sound | sgwallsound | Power | Epic | nein |
+| Evergreen Ballad | sgevergreen | Skill | Legendary | nein |
+| Fermata | sgfermata | Skill | Legendary | nein |
+| Magnum Opus | sgmagnum | Power | Legendary | nein |
+| Rising Orchestra | sgrising | Skill | Legendary | nein |
+| Sing my Song | sgsingsong | Skill | Legendary | nein |
+
+### Pop Idol (popidol)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Blow a Kiss | sgblowkiss | Skill | Common | nein |
+| Catchy Hook | sgcatchyhook | Attack | Common | ja |
+| Dance Step | sgdancestep | Block | Common | nein |
+| Extended Set | sgextset | Skill | Common | nein |
+| Fan Service | sgfanservice | Block | Common | nein |
+| Fan Wall | sgfanwall | Block | Common | nein |
+| Glitter Burst | sgglitter | Attack | Common | nein, teilt sich einen Schlag |
+| Guest Spot | sgguestspot | Skill | Common | nein |
+| High Note | sghighnote | Attack | Common | nein, teilt sich einen Schlag |
+| Pop Beat | sgpopbeat | Attack | Common | nein, teilt sich einen Schlag |
+| Pose | sgpose | Block | Common | nein |
+| Step Into the Light | sgstepinto | Skill | Common | nein |
+| Warm-Up | sgwarmup | Skill | Common | nein |
+| Backstage Pass | sf_gift_pi_def | Block | Uncommon | nein |
+| Backup Dancers | sgbackup | Block | Uncommon | nein |
+| Chorus | sgchorus | Attack | Uncommon | ja |
+| Costume Change | sgcostume | Block | Uncommon | nein |
+| Diva Moment | sgdivamoment | Skill | Uncommon | nein |
+| Encore Burst | sf_gift_pi_off | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Glow Up | sgglowup | Skill | Uncommon | nein |
+| Light Show | sglightshow | Attack | Uncommon | nein, teilt sich einen Schlag |
+| Pass the Mic | sgpassmic | Skill | Uncommon | nein |
+| Spotlight Solo | sgsolo | Skill | Uncommon | nein |
+| Viral Hit | sgviral | Skill | Uncommon | nein |
+| Afterglow | sgafterglow | Power | Rare | nein |
+| Big Reveal | sgbigreveal | Skill | Rare | nein |
+| Collab | sgcollab | Skill | Rare | nein |
+| Earworm | sgearworm | Attack | Rare | ja |
+| Fan Favorite | sgfanfav | Power | Rare | nein |
+| Laser Finale | sglaser | Attack | Rare | nein, teilt sich einen Schlag |
+| Meet & Greet | sgmeetgreet | Skill | Rare | nein |
+| Shared Spotlight | sgmeetsplit | Skill | Rare | nein |
+| Stage Presence | sgstagepres | Power | Rare | nein |
+| Standing Room Only | sgsro | Block | Rare | nein |
+| The Show Must Go On | sgshowgoeson | Power | Rare | nein |
+| Blinding Lights | sgblinding | Skill | Epic | nein |
+| Chart Topper | sgcharttopper | Power | Epic | nein |
+| Encore, Encore! | sgencenc | Skill | Epic | nein |
+| Final Bow | sggrandfinale | Attack | Epic | nein, teilt sich einen Schlag |
+| Prismatic Stage | sgprismatic | Power | Epic | nein |
+| Residency | sgresidency | Power | Epic | nein |
+| Showstopper | sgshowstop | Skill | Epic | nein |
+| Stadium Lights | sgstadium | Skill | Epic | nein |
+| Crowd Goes Wild | sgcrowdwild | Power | Legendary | nein |
+| Legends Never Die | sglegends | Power | Legendary | nein |
+| One More Time | sgonemore | Skill | Legendary | nein |
+| Star Maker | sgstarmaker | Skill | Legendary | nein |
+| Superstar | sgsuperstar | Power | Legendary | nein |
+
+### Gemeinsame Karten Soulbinder (soulbinder)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Kindred Shield | sb_kindredshield | Block | Common | nein |
+| Shared Insight | sb_sharedinsight | Skill | Common | nein |
+| Soul Lash | sb_soullash | Attack | Common | nein |
+| Soul Siphon | sb_soulsiphon | Attack | Common | nein |
+| Soul Spark | soulspark | Attack | Common | nein |
+| Spirit Mend | sb_spiritmend | Skill | Common | nein |
+| Spirit Veil | sb_spiritveil | Block | Common | nein |
+
+### Chainweaver (chainweaver)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Binding Ward | cw_bindingward | Block | Common | nein |
+| Cross Stitch | cw_crossstitch | Attack | Common | ja |
+| Gather the Threads | cw_gatherthreads | Skill | Common | nein |
+| Mend the Fray | cw_mendthefray | Skill | Common | nein |
+| Mending Thread | cw_mendingthread | Skill | Common | nein |
+| Pluck the Thread | cw_pluckthread | Skill | Common | nein |
+| Resonant Strike | cw_resonantstrike | Attack | Common | ja |
+| Taut Line | cw_tautline | Skill | Common | nein |
+| Tether Lash | cw_tetherlash | Attack | Common | nein |
+| Thread Sense | cw_threadsense | Skill | Common | nein |
+| Woven Guard | cw_wovenguard | Block | Common | nein |
+| Balanced Weave | cw_balancedweave | Block | Uncommon | nein |
+| Bound Blow | cw_boundblow | Attack | Uncommon | ja |
+| Lattice Shield | cw_latticeshield | Block | Uncommon | nein |
+| Lifeweave | cw_lifeweave | Skill | Uncommon | nein |
+| Needlepoint Strike | sf_gift_cw_off | Attack | Uncommon | ja |
+| Resonant Remedy | cw_resonantremedy | Skill | Uncommon | nein |
+| Soothing Web | cw_soothingweb | Skill | Uncommon | nein |
+| Spare Thread | cw_sparethread | Skill | Uncommon | nein |
+| Steady Weave | cw_steadyweave | Power | Uncommon | nein |
+| Stitched Mantle | sf_gift_cw_def | Block | Uncommon | nein |
+| Thread the Needle | cw_threadneedle | Skill | Uncommon | nein |
+| Tighten the Bond | cw_tightenbond | Skill | Uncommon | nein |
+| Woven Retort | cw_wovenretort | Attack | Uncommon | nein |
+| Barbed Knot | cw_barbedknot | Skill | Rare | nein |
+| Kindred Bloom | cw_kindredbloom | Skill | Rare | nein |
+| Last Tether | cw_lasttether | Block | Rare | nein |
+| Network Pulse | cw_networkpulse | Attack | Rare | ja |
+| Overflowing Grace | cw_overflowinggrace | Power | Rare | nein |
+| Restoring Weave | cw_restoringweave | Skill | Rare | nein |
+| Shared Bulwark | cw_sharedbulwark | Block | Rare | nein |
+| Shared Pulse | cw_sharedpulse | Skill | Rare | nein |
+| Soul Spear | cw_soulspear | Attack | Rare | ja |
+| Taut Weave | cw_tautweave | Power | Rare | nein |
+| Unspool | cw_unspool | Block | Rare | nein |
+| Bastion of Threads | cw_bastionofthreads | Block | Epic | nein |
+| Ever-Turning Spindle | cw_spindle | Power | Epic | nein |
+| Guardian Network | cw_guardiannetwork | Power | Epic | nein |
+| Harmonic Convergence | cw_harmonicconvergence | Skill | Epic | nein |
+| Loom of Souls | cw_loomofsouls | Skill | Epic | nein |
+| Soul Retribution | cw_soulretribution | Power | Epic | nein |
+| Threadstorm | cw_threadstorm | Attack | Epic | ja |
+| Unbreakable Bond | cw_unbreakablebond | Block | Epic | nein |
+| Wellspring Thread | cw_wellspringthread | Skill | Epic | nein |
+| Aegis of the Bound | cw_aegisofthebound | Block | Legendary | nein |
+| Heart of the Network | cw_heartofnetwork | Power | Legendary | nein |
+| Perfect Union | cw_perfectunion | Skill | Legendary | nein |
+| Reckoning Thread | cw_reckoningthread | Attack | Legendary | ja |
+| The Living Weave | cw_livingweave | Power | Legendary | nein |
+| Unseverable | cw_unseverable | Block | Legendary | nein |
+
+### Runebinder (runebinder)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Coiled Glyph | rb_coiledglyph | Skill | Common | nein |
+| Cracking Blow | rb_crackingblow | Attack | Common | ja |
+| Etched Strike | rb_etchedstrike | Attack | Common | nein |
+| Glyph Burst | rb_glyphburst | Attack | Common | nein |
+| Mending Glyph | rb_mendingglyph | Skill | Common | nein |
+| Quickening Glyph | rb_quickeningglyph | Skill | Common | nein |
+| Retrace | rb_retrace | Skill | Common | nein |
+| Shield Sigil | rb_shieldsigil | Block | Common | nein |
+| Whetting Glyph | rb_whettingglyph | Skill | Common | nein |
+| Widening Sigil | rb_wideningsigil | Skill | Common | nein |
+| Deep Etch | rb_deepetch | Skill | Uncommon | nein |
+| Etched Barrier | rb_etchedbarrier | Block | Uncommon | nein |
+| Faultline Strike | rb_faultlinestrike | Attack | Uncommon | ja |
+| Flurry Sigil | rb_flurrysigil | Skill | Uncommon | nein |
+| Honing Strike | rb_honingstrike | Attack | Uncommon | ja |
+| Hurried Script | rb_hurriedscript | Skill | Uncommon | nein |
+| Keen Engraving | sf_gift_rb_off | Skill | Uncommon | nein |
+| Keen Sight | rb_keensight | Skill | Uncommon | nein |
+| Rallying Glyph | rb_rallyingglyph | Skill | Uncommon | nein |
+| Rewrite | rb_rewrite | Skill | Uncommon | nein |
+| Shift Sigil | rb_shiftsigil | Skill | Uncommon | nein |
+| Steadfast Engraving | sf_gift_rb_def | Block | Uncommon | nein |
+| Enduring Glyphs | rb_enduringglyphs | Power | Rare | nein |
+| Greater Inscription | rb_greaterinscription | Power | Rare | nein |
+| Lightened Load | rb_lightenedload | Skill | Rare | nein |
+| Mirror Glyph | rb_mirrorglyph | Skill | Rare | nein |
+| Perfect Etching | rb_perfectetching | Skill | Rare | nein |
+| Runic Preservation | rb_runicpreservation | Power | Rare | nein |
+| Runic Renewal | rb_runicrenewal | Skill | Rare | nein |
+| Scatterglyph | rb_scatterglyph | Skill | Rare | nein |
+| Sundering Edge | rb_sunderingedge | Attack | Rare | ja |
+| Surge Glyph | rb_surgeglyph | Skill | Rare | nein |
+| Codex Strike | rb_codexstrike | Attack | Epic | ja |
+| Doubled Glyph | rb_doubledglyph | Skill | Epic | nein |
+| Gathered Glyphs | rb_gatheredglyphs | Skill | Epic | nein |
+| Glyphwall | rb_glyphwall | Block | Epic | nein |
+| Living Script | rb_livingscript | Power | Epic | nein |
+| Runic Convergence | rb_runicconvergence | Power | Epic | nein |
+| Shattering Verdict | rb_shatteringverdict | Attack | Epic | ja |
+| Storm of Glyphs | rb_stormofglyphs | Skill | Epic | nein |
+| Echo Inscription | rb_echoinscription | Skill | Legendary | nein |
+| Eternal Inscription | rb_eternalinscription | Skill | Legendary | nein |
+| Master Engraver | rb_masterengraver | Power | Legendary | nein |
+| Masterpiece Etching | rb_masterpiece | Skill | Legendary | nein |
+| Spreading Script | rb_spreadingscript | Skill | Legendary | nein |
+| Waking Glyphs | rb_wakingglyphs | Skill | Legendary | nein |
+
+### Soulforger (soulforger)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Anvil Guard | sf_anvilguard | Block | Common | nein |
+| Anvil Strike | sf_anvilstrike | Attack | Common | ja |
+| Bitter Foresight | sf_bitterforesight | Block | Common | nein |
+| Forge Sparks | sf_forgesparks | Attack | Common | nein |
+| Gift of Might | sf_giftofpower | Skill | Common | nein |
+| Gift of Protection | sf_giftofprotection | Skill | Common | nein |
+| Iron Instinct | sf_ironinstinct | Block | Common | nein |
+| Quench | sf_quench | Skill | Common | nein |
+| Seize the Lull | sf_seizethelull | Skill | Common | nein |
+| Spiked Rampart | sf_spikedrampart | Block | Common | nein |
+| Stand Firm | sf_standfirm | Block | Common | nein |
+| Annealing | sf_annealing | Block | Uncommon | nein |
+| Barbed Promise | sf_barbedpromise | Block | Uncommon | nein |
+| Brace for Impact | sf_braceforimpact | Block | Uncommon | nein |
+| Calm Before the Storm | sf_calmstorm | Skill | Uncommon | nein |
+| Count the Blows | sf_countblows | Block | Uncommon | nein |
+| Draw Their Ire | sf_drawtheirire | Block | Uncommon | nein |
+| Forewarning | sf_forewarning | Block | Uncommon | nein |
+| Last Line | sf_lastline | Block | Uncommon | nein |
+| Personal Protection | sf_personalprotection | Block | Uncommon | nein |
+| Self-Forged Plate | sf_gift_sf_def | Block | Uncommon | nein |
+| Strike While Hot | sf_strikewhilehot | Attack | Uncommon | ja |
+| Tempering Blow | sf_gift_sf_off | Attack | Uncommon | ja |
+| Whetstone Gift | sf_whetstonegift | Skill | Uncommon | nein |
+| Flashpoint | sf_flashpoint | Skill | Rare | nein |
+| Foreseen Need | sf_foreseenneed | Skill | Rare | nein |
+| Forge Routine | sf_forgeroutine | Power | Rare | nein |
+| Long Watch | sf_longwatch | Block | Rare | nein |
+| Masterwork | sf_masterwork | Skill | Rare | nein |
+| Measured Bulwark | sf_measuredbulwark | Block | Rare | nein |
+| Overforge | sf_overforge | Attack | Rare | ja |
+| Revenge Protocol | sf_revengeprotocol | Block | Rare | nein |
+| Sentinel's Vigil | sf_sentinelsvigil | Block | Rare | nein |
+| Shieldwall Oath | sf_shieldwalloath | Block | Rare | nein |
+| Titan's Protection | sf_titansprotection | Block | Rare | nein |
+| Adaptive Preparation | sf_adaptiveprep | Skill | Epic | nein |
+| Against All Odds | sf_againstallodds | Block | Epic | nein |
+| Answering Steel | sf_answeringsteel | Skill | Epic | nein |
+| Echoing Anvil | sf_echoinganvil | Skill | Epic | nein |
+| Perfect Balance | sf_perfectbalance | Skill | Epic | nein |
+| Quenching Blow | sf_quenchingblow | Attack | Epic | ja |
+| Soul Aegis | sf_soulaegis | Block | Epic | nein |
+| Soul Contingency | sf_soulcontingency | Skill | Epic | nein |
+| Spiteforged | sf_spiteforged | Power | Epic | nein |
+| Bulwark of Ages | sf_bulwarkofages | Block | Legendary | nein |
+| Daunting Vigil | sf_dauntingvigil | Block | Legendary | nein |
+| Master of Contingencies | sf_mastercontingencies | Power | Legendary | nein |
+| Master of the Forge | sf_masteroftheforge | Skill | Legendary | nein |
+| Nothing Wasted | sf_nothingwasted | Power | Legendary | nein |
+| Soul Attunement | sf_soulattunement | Power | Legendary | nein |
+| Undying Forge | sf_undyingforge | Power | Legendary | nein |
+
+### Neutrale Karten (neutral)
+
+| Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
+|---|---|---|---|---|
+| Buddy | __buddy | Skill | Common | nein |
