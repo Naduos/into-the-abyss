@@ -4,8 +4,7 @@
    Würmer stecken hinter einer Schnittkante (y 140): K.y > 0 versenkt sie wirklich im Sand, der Hügel davor bleibt eigenes Teil (md).
    Vor dem orangen Himmel tragen Sandeffekte dunkle Kontur, helle Oberkante und dunkle Unterseite. */
 (() => {
-const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F} = X, KO = '#140d0a', NS = 'http://www.w3.org/2000/svg', HIT = 130;
-const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
+const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {J, pop, P, S, F} = X, KO = '#140d0a', NS = 'http://www.w3.org/2000/svg', HIT = 130;
 const circ = (x, y, r, f, w = 1.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${KO}" stroke-width="${w}"` : ''}/>`, G = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`, rot = (n, f, a0 = 0) => Array.from({length:n}, (_, i) => `<g transform="rotate(${a0 + 360 * i / n})">${f(i)}</g>`).join('');
 const tip = (x, y, r, l, d = 0) => { const s = Math.sin(rad(r)), c = Math.cos(rad(r)); return [x + l * s + d * c, y - l * c + d * s]; };
 /* Arm A und Waffe W gemeinsam: [Zeit, Armwinkel, absoluter Waffenwinkel, Kurve]; base = Waffenwinkel in Ruhe */
@@ -15,7 +14,6 @@ const SAND = ['#ffe9b8', '#f0c47a', '#c08848'], DUST = '#f2d9a4';
 const home = c => { const r = c.R.r; return [r.x + r.w * .52, r.y + r.h * .965]; }, there = c => { const [x, y] = home(c), g = c.R.G || [0, 0]; return [x + g[0], y + g[1]]; };
 const foot = (c, d = 0, k = 1, o = {}) => { const [x, y] = home(c), g = c.R.G || [0, 0]; X.dust(x + g[0] * (o.f || 0) + (o.x || 0) * c.z, y + g[1] * (o.f || 0), c.z * k, {dir:o.dir ?? 1, n:o.n || 3, col:DUST, delay:d}); }, land = (c, d, k = 1, n = 4) => foot(c, d, k, {f:1, dir:0, n});
 const bits = (c, x, y, n, sh, col, o = {}) => X.debris(x, y, {z:c.s, n, sh, col, size:1.6, dir:225, spread:170, v:66, ...o});
-const pop = (art, x, y, s, o = {}) => X.mv(X.el(art, s), [[0, x, y, o.a || 0, o.s0 ?? .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
 Object.assign(X.SH, {
   grain:c => P('M-3.4 -2.6 L1.8 -3.8 L4.2 .4 L.6 3.6 L-3.8 1.8Z', c, 1.3), clod:c => P('M-6 -1 Q-6 -5.6 -1 -5.6 Q5 -6 6 -1 Q6 4.6 .6 4.8 Q-6 5 -6 -1Z', c, 1.4) + F('M-4 2 Q0 4.6 4.6 1.6 Q3 4.4 0 4.2 Q-3 4.2 -4 2Z', '#8a5228', .8),
   cspine:c => P('M-7 -2.7 L10 0 L-7 2.7Z', c, 1.1), plate:c => P('M-6 -2 Q-2 -6 4 -4.6 Q7 0 3 4.6 Q-3 5 -6 2 Q-3 0 -6 -2Z', c, 1.3) + S('M-2 -2.6 Q1 -4 3.4 -2.6', '#ffffff', 1.1, .45), venom:c => P('M6 0 Q0 -4.6 -3.8 -2.8 Q-6.4 0 -3.8 2.8 Q0 4.6 6 0Z', c, 1.3) + F('M-3 -1.2 Q-1 -2.8 1 -1.8 L-1 -.2Z', '#ffffff', .8)});

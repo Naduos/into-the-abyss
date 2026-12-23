@@ -43,5 +43,9 @@ const ENFX = window.ENFX = (() => {
   /* weiche Wolke mit Kontur (Gas, Sporen) */
   function cloud(x, y, s, col, o = {}){ const hi = o.hi || '#ffffff', d = el(`<g fill="${col}" stroke="${OL}" stroke-width="1.6" stroke-opacity=".6"><circle cx="-9" cy="3" r="8"/><circle cx="8" cy="4" r="8.6"/><circle cx="1" cy="-5" r="10"/></g><g fill="${col}"><circle cx="-7" cy="2" r="7"/><circle cx="7" cy="3" r="7.6"/><circle cx="1" cy="1" r="8"/></g>${S('M-6 -8 Q-1 -13 5 -11', hi, 1.6, .4)}`, s); const dx = o.dx || 0, dy = o.dy ?? -10, op = o.op || .88; mv(d, [[0, x, y, 0, .3, 0], [.12, x + dx * .2, y + dy * .15, 2, .7, op], [.5, x + dx * .65, y + dy * .55, 6, 1.05, op], [1, x + dx, y + dy, 10, 1.3, 0]], o.ms || 620, o.delay || 0, 'cubic-bezier(.2,.6,.5,1)'); }
   const later = (ms, f) => setTimeout(f, T(ms));
-  return {L, el, mv, SH, P, F, S, star, flash, ring, debris, dust, rush, trail, shot, cut, cloud, later, rn, pick, mix:lerp};
+  /* Spuren zusammenlegen: J(a, b, …) hängt gleichnamige Spuren hintereinander */
+  const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
+  /* Form springt auf, bleibt kurz stehen, vergeht (Klecks, Wappen, Schild). o: a Winkel, t Drehung, dy Weg, s0/s1 Größe am Anfang/Ende, ms, delay */
+  const pop = (art, x, y, s, o = {}) => mv(el(art, s), [[0, x, y, o.a || 0, o.s0 ?? .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
+  return {L, el, mv, SH, P, F, S, J, pop, star, flash, ring, debris, dust, rush, trail, shot, cut, cloud, later, rn, pick, mix:lerp};
 })();

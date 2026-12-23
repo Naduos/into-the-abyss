@@ -1,11 +1,10 @@
 /* ENEMY_ATK Wald: Zerlegung der 16 Figuren (RIG) und die Nahkampf-Züge; Fernkampf und Zauber stehen in forest_cast.js. Koordinaten = viewBox der Figur (Boden y 146, Blick nach links). */
 (() => {
-const {RIG, CLIP, cl, lerp} = ENATK, X = ENFX;
+const {RIG, CLIP, cl, lerp} = ENATK, X = ENFX, {J} = X;
 const q = s => v => [v.querySelector(s)], qq = (s, ...i) => v => { const g = v.querySelector(s); return g ? i.map(k => g.children[k]) : []; };
 const LEAF = ['#7ac04a', '#4f8f2e', '#9ad25a'], WOOD = ['#a9713c', '#7a4a24', '#d6a066'];
 /* Heimweg: ab t zurück in Ruhe bis e; kleiner Sprung nach hinten */
 const back = (t = 215, e = 440) => ({go:[[t, 1], [e, 0, 'io']], hop:[[t, 0], [(t + e) / 2, 13, 'o'], [e, 0, 'q']]});
-const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
 
 /* ================= Oakshield Sapling: dreht sich um den Stamm und schlägt mit der Astkeule zu ================= */
 RIG.oakshield = {n:48, sh:'2', o:[63, 146], p:{armB:{i:'0,6', o:[80, 88]}, crown:{i:'22-45', o:[63, 66]}, armF:{i:'46-47', o:[46, 92]}}};

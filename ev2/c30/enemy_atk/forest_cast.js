@@ -3,7 +3,7 @@
    Die Wartezeit der Gegnerrunde (200 ms) wird mitbenutzt, dadurch fliegt es 180 statt 105 ms; Schadenszeitpunkt und Dauer bleiben gleich.
    Geschosse zeigen nach +x und werden im Flug waagerecht gespiegelt (Lichtkante bleibt oben). */
 (() => {
-const {CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F, ROOT} = X, KO = '#140d0a', REL = -50, SW = -62, HIT = 130, V = -200;
+const {CLIP, cl, lerp, rad} = ENATK, X = ENFX, {pop, P, S, F, ROOT} = X, KO = '#140d0a', REL = -50, SW = -62, HIT = 130, V = -200;
 const circ = (x, y, r, f, w = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${KO}" stroke-width="${w}"` : ''}/>`, rot = (n, f) => Array.from({length:n}, (_, i) => `<g transform="rotate(${360 * i / n})">${f(i)}</g>`).join(''), G = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
 const aimAt = (c, b, dy = -6) => [b.cx, b.cy + dy * c.z], ang = (dx, dy) => { const a = Math.atan2(dy, dx) * 180 / Math.PI; return a < 0 ? a + 360 : a; };
 
@@ -29,7 +29,6 @@ function cast(c, base, art, s, B, o){
 /* steckt im Ziel und zittert aus: art mit Spitze bei x = 0 */
 const stick = (art, x, y, a, s, o = {}) => { const d = X.el(art, s), c = Math.cos(rad(a)), q = Math.sin(rad(a)), b = 16 * s, f = Math.cos(rad(a)) < 0 ? -1 : 1; X.mv(d, [[0, x - c * b, y - q * b, a, [1, f], 1], [.05, x + c * 3, y + q * 3, a, [1, f], 1], [.12, x, y, a + 7, [1, f], 1], [.2, x, y, a - 5, [1, f], 1], [.29, x, y, a + 3, [1, f], 1], [.38, x, y, a, [1, f], 1], [.82, x, y, a, [1, f], 1], [1, x, y + 6 * s, a + 4, [1, f], 0]], o.ms || 460, o.delay || 0); };
 /* Bild klappt auf, steht kurz, verschwindet */
-const pop = (art, x, y, s, o = {}) => X.mv(X.el(art, s), [[0, x, y, o.a || 0, o.s0 || .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
 /* Nachbarn: das Hauptziel gibt große Stücke weiter */
 const hop = (c, b, art, s, o = {}) => { const A = aimAt(c, c.B), B = [b.cx, b.cy]; [0, 1].forEach(k => X.shot(art, s * (k ? .75 : 1) * c.z, A, [B[0] + (k ? 9 : -4) * c.z, B[1] + (k ? 12 : -6) * c.z], k * 14, 105 + k * 16, {lift:(20 + k * 10) * c.z, spin:o.spin})); };
 

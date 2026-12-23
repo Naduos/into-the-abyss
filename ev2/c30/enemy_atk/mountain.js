@@ -1,8 +1,7 @@
 /* ENEMY_ATK Berge: Zerlegung der 17 Figuren (RIG), gemeinsame Bausteine und die Nahkampf-Züge; Fernkampf und Zauber stehen in mountain_cast.js.
    Koordinaten = viewBox der Figur (Boden y 146, Blick nach links). Golems: Beine bleiben stehen (body.r dreht nur den Rumpf), Arm = Schulter > Unterarm (fore) > Faust. */
 (() => {
-const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F} = X, KO = '#140d0a', REL = -50, SW = -62, HIT = 130, V = -200;
-const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
+const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {J, pop, P, S, F} = X, KO = '#140d0a', REL = -50, SW = -62, HIT = 130, V = -200;
 const circ = (x, y, r, f, w = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${KO}" stroke-width="${w}"` : ''}/>`, G = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`, rot = (n, f) => Array.from({length:n}, (_, i) => `<g transform="rotate(${360 * i / n})">${f(i)}</g>`).join('');
 const q = s => v => [v.querySelector(s)], nth = (sel, r) => { const I = [...ENATK.rng(r)]; return v => { const g = v.querySelector(sel); return g ? I.map(i => g.children[i]) : []; }; };
 
@@ -50,7 +49,6 @@ X.SH.rock = c => P('M-6 -1 L-3.4 -5.4 L2.6 -6 L6.4 -1.6 L5 4 L-1.4 6 L-5.6 3.4Z'
 X.SH.gem = c => P('M0 -7.4 L4.2 -1 L0 7.4 L-4.2 -1Z', c, 1.3) + S('M-1.4 -3 L-1.4 2.6', '#ffffff', 1.2, .55);
 X.SH.flake = c => P('M-5 1 Q-6 -4 -1 -5 Q4 -6 5.4 -1 Q6 4 0 4.6 Q-4 5 -5 1Z', c, 1.3) + S('M-2 -2.6 Q1 -4 3 -2', '#ffffff', 1.2, .8);
 /* aufklappendes Bild */
-const pop = (art, x, y, s, o = {}) => X.mv(X.el(art, s), [[0, x, y, o.a || 0, o.s0 || .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
 /* bricht aus dem Boden: Fußpunkt der Form bei 0,0 */
 const grow = (art, x, y, s, a, t, o = {}) => X.mv(X.el(art, s), [[0, x, y, a, [.6, 0], 1], [.13, x, y, a, [1.04, 1.14], 1], [.22, x, y, a, [1, .97], 1], [.3, x, y, a, [1, 1], 1], [o.st || .7, x, y, a, [1, 1], 1], [1, x, y + 3 * s, a, [.8, 0], 1]], o.ms || 460, t);
 const MT = X.MT = {J, circ, G, rot, DYN, WS, back, FL, walk, feet, step, crack, pop, grow, SNOW};

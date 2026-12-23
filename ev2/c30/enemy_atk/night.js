@@ -2,8 +2,7 @@
    Koordinaten = viewBox der Figur (Boden y 146, Blick nach links). Zeiten: -200 Ausholen, 0 = lunge, 130 = Schaden.
    Vor dem Nachthimmel verschwindet die dunkle Kontur: Effekte tragen helle Füllung, Schatten bekommen einen hellen Rand (RIM). */
 (() => {
-const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F} = X, KO = '#140d0a', RIM = '#d8c4ff';
-const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
+const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F, J} = X, KO = '#140d0a', RIM = '#d8c4ff';
 const circ = (x, y, r, f, w = 1.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${KO}" stroke-width="${w}"` : ''}/>`;
 const q = s => v => [v.querySelector(s)], qq = (s, ...i) => v => { const g = v.querySelector(s); return g ? i.map(k => g.children[k]) : []; };
 /* Spitze einer Waffe: Griff (x, y), Winkel r (0 = nach oben), Länge l */

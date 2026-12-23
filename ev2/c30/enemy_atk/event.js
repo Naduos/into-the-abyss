@@ -2,8 +2,7 @@
    Koordinaten = viewBox der Figur, Blick nach links. Zeiten: -200 Ausholen, 0 = lunge, 130 = Schaden; Geschosse lösen sich bei -50.
    Die Wilderer kommen in jedem Biom vor: Effekte tragen helle Füllung und dunkle Kontur. */
 (() => {
-const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F} = X, KO = '#140d0a', V = -200, REL = -50, HIT = 130;
-const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
+const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {J, pop, P, S, F} = X, KO = '#140d0a', V = -200, REL = -50, HIT = 130;
 const circ = (x, y, r, f, w = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${KO}" stroke-width="${w}"` : ''}/>`, G = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`, rot = (n, f) => Array.from({length:n}, (_, i) => `<g transform="rotate(${360 * i / n})">${f(i)}</g>`).join(''), mir = h => `<g transform="scale(-1 1)">${h}</g>`;
 const q = s => v => [v.querySelector(s)], nth = (sel, r) => { const I = [...ENATK.rng(r)]; return v => { const g = v.querySelector(sel); return g ? I.map(i => g.children[i]) : []; }; };
 
@@ -29,7 +28,6 @@ function cast(c, base, art, s, B, o){
   if(o.tail){ const T0 = rel + 6, Q = []; for(let i = 0; i <= 8; i++){ const u = i / 8 * .985 + .015; Q.push([i / 8 * (o.on ? .7 : .9), ...f(u), dir(u), [cl(u * 3.2) * (1 - .25 * u), 1], i ? .95 : 0]); } if(o.on) Q.push([.94, lerp(B[0], o.on[0][0], .8), lerp(B[1], o.on[0][1], .8), ang(o.on[0][0] - B[0], o.on[0][1] - B[1]), [.8, .9], .8]); const e = Q[Q.length - 1]; Q.push([1, e[1], e[2], e[3], [.2, .5], 0]); X.mv(X.el(o.tail, s), Q, (end - T0) * 1.1, T0 - base); }
   X.mv(X.el(art, s), K, end - t0, t0 - base); return A; }
 const stick = (art, x, y, a, s, o = {}) => { const d = X.el(art, s), c = Math.cos(rad(a)), w = Math.sin(rad(a)), b = 16 * s, f = c < 0 ? -1 : 1, K = (t, dx, dy, da, op = 1) => [t, x + dx, y + dy, a + da, [1, f], op]; X.mv(d, [K(0, -c * b, -w * b, 0), K(.05, c * 3, w * 3, 0), K(.12, 0, 0, 7), K(.2, 0, 0, -5), K(.29, 0, 0, 3), K(.38, 0, 0, 0), K(.82, 0, 0, 0), K(1, 0, 6 * s, 4, 0)], o.ms || 460, o.delay || 0); };
-const pop = (art, x, y, s, o = {}) => X.mv(X.el(art, s), [[0, x, y, o.a || 0, o.s0 ?? .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
 const bits = (c, x, y, n, sh, col, o = {}) => X.debris(x, y, {z:c.s, n, sh, col, size:1.5, dir:225, spread:170, v:68, g:110, ...o});
 const crack = (c, x, y, s, col = '#5a3e34', d = 0, ms = 460) => X.mv(X.el(`<g transform="scale(1 .42)">${[0, 62, 118, 176, 236, 300].map((a, i) => { const l = 30 + (i % 3) * 9; return `<g transform="rotate(${a})">${P(`M4 -4 L${l * .45} -6 L${l * .6} 1 L${l} -2 L${l * .58} 5 L${l * .4} 1 L4 4Z`, col, 1.3)}</g>`; }).join('')}</g>`, s), [[0, x, y, 0, .3, 1], [.12, x, y, 0, 1.08, 1], [.2, x, y, 0, 1, 1], [.7, x, y, 0, 1, .9], [1, x, y, 0, 1, 0]], ms, d);
 /* Flug eines Körperteils zum Ziel: Spur "fly" 0..1, D = Weg in Bildeinheiten */

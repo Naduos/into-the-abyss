@@ -3,8 +3,7 @@
    Achtung Fernkampf: citadel_fx.js wartet vor dem Schuss 150 ms zusätzlich (sleep(150)), Schaden also bei 480 statt 330 ms. Diese Clips beginnen deshalb bei -350 (siehe LONG in citadel_cast.js).
    Der Himmel der Citadel ist dunkel: Effekte tragen helle Füllung, dunkle Stoffe (Ruß, Öl) einen hellen Rand. */
 (() => {
-const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F} = X, KO = '#140d0a', V = -200;
-const J = (...a) => { const o = {}; for(const x of a) for(const k in x) o[k] = o[k] ? o[k].concat(x[k]) : x[k]; return o; };
+const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {J, pop, P, S, F} = X, KO = '#140d0a', V = -200;
 const circ = (x, y, r, f, w = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w ? ` stroke="${KO}" stroke-width="${w}"` : ''}/>`, G = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`, rot = (n, f) => Array.from({length:n}, (_, i) => `<g transform="rotate(${360 * i / n})">${f(i)}</g>`).join('');
 /* Teile innerhalb eines Teils: Kinder r des Elements sel */
 const nth = (sel, r) => { const I = [...ENATK.rng(r)]; return v => { const g = v.querySelector(sel); return g ? I.map(i => g.children[i]) : []; }; }, W = (nm, r) => nth(`[data-ea=${nm}] > .cwpn`, r);
@@ -42,7 +41,6 @@ const FL = (a = 250, b = 330) => ({fl:[[10, 1], [62, -1, 'io'], [a, -1], [b, 1, 
 const walk = (k = 24, t = 215, e = 460) => { const m = (t + e) / 2; return {'LL.r':[[-200, 0], [-60, -k * .3, 'o'], [0, -4], [34, k, 'io'], [78, -k * .7, 'io'], [118, 3], [t, 3], [lerp(t, m, .5), -k * .7], [m, k * .5], [e, 0]], 'LR.r':[[-200, 0], [0, 4], [34, -k * .8, 'io'], [78, k, 'io'], [118, -4], [t, -4], [lerp(t, m, .5), k * .6], [m, -k * .5], [e, 0]]}; };
 const feet = c => { const r = c.R.r; return [r.x + r.w * .5, r.y + r.h * .965]; }, mid = c => { const r = c.R.r; return [r.x + r.w * .5, r.y + r.h * .56]; };
 const DST = '#b8a69a', STM = '#f2ece6', step = (c, f, t, k = 1, o = {}) => { const [x, y] = feet(c); X.dust(x + (c.R.G ? c.R.G[0] : 0) * f, y + (c.R.G ? c.R.G[1] : 0) * f, c.z * k, {n:3, col:DST, delay:t, ...o}); };
-const pop = (art, x, y, s, o = {}) => X.mv(X.el(art, s), [[0, x, y, o.a || 0, o.s0 ?? .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
 const crack = (c, x, y, s, col = '#5a3e34', d = 0, ms = 460) => X.mv(X.el(`<g transform="scale(1 .42)">${[0, 62, 118, 176, 236, 300].map((a, i) => { const l = 30 + (i % 3) * 9; return `<g transform="rotate(${a})">${P(`M4 -4 L${l * .45} -6 L${l * .6} 1 L${l} -2 L${l * .58} 5 L${l * .4} 1 L4 4Z`, col, 1.3)}</g>`; }).join('')}</g>`, s), [[0, x, y, 0, .3, 1], [.12, x, y, 0, 1.08, 1], [.2, x, y, 0, 1, 1], [.7, x, y, 0, 1, .9], [1, x, y, 0, 1, 0]], ms, d);
 /* Zahnrad mit n Zähnen, Loch in der Mitte */
 const GEARD = (r, n) => { let d = ''; for(let i = 0; i < n; i++){ const a = 2 * Math.PI * i / n, w = Math.PI / n, q = (R, b) => `${(Math.cos(a + b) * R).toFixed(1)} ${(Math.sin(a + b) * R).toFixed(1)}`; d += (i ? 'L' : 'M') + q(r * .8, -w * .62) + 'L' + q(r, -w * .36) + 'L' + q(r, w * .36) + 'L' + q(r * .8, w * .62); } return d + 'Z'; };

@@ -1,7 +1,7 @@
 /* ENEMY_ATK Nacht, Fernkampf und Zauber (RIGs und Helfer X.N in night.js).
    Ausholen ab -200, Abschuss bei REL (-50), Einschlag bei 130 = Schaden. cast/stick/pop/hop/muz/TAIL wie in forest_cast.js (dort nicht exportiert). Geschosse zeigen nach +x. */
 (() => {
-const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F} = X, {circ, tip, wp, qq, SOUL, bits, steps} = X.N, KO = '#140d0a', REL = -50, SW = -62, HIT = 130, V = -200;
+const {RIG, CLIP, cl, lerp, rad} = ENATK, X = ENFX, {P, S, F, pop} = X, {circ, tip, wp, qq, SOUL, bits, steps} = X.N, KO = '#140d0a', REL = -50, SW = -62, HIT = 130, V = -200;
 const rot = (n, f) => Array.from({length:n}, (_, i) => `<g transform="rotate(${360 * i / n})">${f(i)}</g>`).join(''), G = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
 const aimAt = (c, b, dy = -4) => [b.cx, b.cy + dy * c.z], ang = (dx, dy) => { const a = Math.atan2(dy, dx) * 180 / Math.PI; return a < 0 ? a + 360 : a; };
 /* ---------- Bewegung ---------- */
@@ -22,7 +22,6 @@ function cast(c, base, art, s, B, o){
   if(o.tail){ const T0 = rel + 6, Q = []; for(let i = 0; i <= 8; i++){ const u = i / 8 * .985 + .015; Q.push([i / 8 * (o.on ? .7 : .9), ...f(u), dir(u), [cl(u * 3.2) * (1 - .25 * u), 1], i ? .95 : 0]); } if(o.on) Q.push([.94, lerp(B[0], o.on[0][0], .8), lerp(B[1], o.on[0][1], .8), ang(o.on[0][0] - B[0], o.on[0][1] - B[1]), [.8, .9], .8]); const e = Q[Q.length - 1]; Q.push([1, e[1], e[2], e[3], [.2, .5], 0]); X.mv(X.el(o.tail, s), Q, (end - T0) * 1.1, T0 - base); }
   X.mv(X.el(art, s), K, end - t0, t0 - base); return A; }
 const stick = (art, x, y, a, s, o = {}) => { const d = X.el(art, s), c = Math.cos(rad(a)), q = Math.sin(rad(a)), b = 16 * s, f = c < 0 ? -1 : 1; X.mv(d, [[0, x - c * b, y - q * b, a, [1, f], 1], [.05, x + c * 3, y + q * 3, a, [1, f], 1], [.12, x, y, a + 7, [1, f], 1], [.2, x, y, a - 5, [1, f], 1], [.29, x, y, a + 3, [1, f], 1], [.38, x, y, a, [1, f], 1], [.82, x, y, a, [1, f], 1], [1, x, y + 6 * s, a + 4, [1, f], 0]], o.ms || 460, o.delay || 0); };
-const pop = (art, x, y, s, o = {}) => X.mv(X.el(art, s), [[0, x, y, o.a || 0, o.s0 || .2, .9], [.16, x, y, (o.a || 0) + (o.t || 0) * .6, 1.14, 1], [.27, x, y, (o.a || 0) + (o.t || 0) * .8, .97, 1], [.7, x, y + (o.dy || 0) * .3, (o.a || 0) + (o.t || 0), 1, 1], [1, x, y + (o.dy || 0), (o.a || 0) + (o.t || 0) * 1.2, o.s1 ?? .75, 0]], o.ms || 420, o.delay || 0);
 /* wächst aus dem Boden und sinkt zurück */
 const grow = (art, x, y, s, a, o = {}) => X.mv(X.el(art, s), [[0, x, y, a * .4, [.6, 0], 1], [.14, x, y, a, [1.02, 1.16], 1], [.24, x, y, a, [1, .95], 1], [.34, x, y, a, 1, 1], [.72, x, y, a, 1, 1], [1, x, y, a, [.7, 0], 1]], o.ms || 460, o.delay || 0);
 const hop = (c, b, art, s, o = {}) => { const A = aimAt(c, c.B), B = [b.cx, b.cy]; [0, 1].forEach(k => X.shot(art, s * (k ? .75 : 1) * c.z, A, [B[0] + (k ? 9 : -4) * c.z, B[1] + (k ? 12 : -6) * c.z], k * 14, 105 + k * 16, {lift:(20 + k * 10) * c.z, spin:o.spin})); };
