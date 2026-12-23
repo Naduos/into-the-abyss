@@ -598,7 +598,8 @@ const flyCard = async (e, c) => {
   try { const el = document.createElement('div'); el.className = 'omE-fly'; const d = CARDS[realKey(c.k)], a = d && d.art ? (typeof d.art === 'function' ? d.art() : d.art) : '';
     el.innerHTML = `<div class="omE-flyc ${d ? d.type : 'skill'}"><svg width="46" height="46" viewBox="0 0 54 54">${svgUid(a).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')}</svg></div>`;
     const r = e.el.getBoundingClientRect(); el.style.left = (r.left + r.width / 2 - 28) + 'px'; el.style.top = (r.top + 10) + 'px'; document.body.appendChild(el);
-    retrigger(e.el, 'lunge'); await sleep(520); el.remove(); } catch(x){} };
+    if(!(window.OMEA && OMEA.wind(e, {...c, k:realKey(c.k)}))) retrigger(e.el, 'lunge');      // Angriffskarten: Figur holt selbst aus (enemy_atk/ommathra_echo_atk.js)
+    await sleep(520); el.remove(); } catch(x){} };
 { const _ea = enemyAction;
   enemyAction = async function(e){
     const it = e && e.intent;

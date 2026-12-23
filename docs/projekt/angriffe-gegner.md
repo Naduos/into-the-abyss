@@ -230,7 +230,29 @@ Khepri und Archimedes: `enemy_atk/boss_b.js` und `boss_b_cast.js`, in dieser Rei
 | Archimedes Gearheart (`gearheart`), vier Arme (`armsaw`, `armcannon`, `armgrabber`, `armrepair`) | alle Züge, 3 Phasen, Mk II, Overclocked | Eigene Funktionen je Arm, Säge und Flail vor dem Helden, Kette und Blitze dünn, 3,6. Neu: Directing Lochkarten (4,7), Steam Jet Dampfgeist des fehlenden Arms (4,7), Dome Pulse Glaskuppel je Held (4,8), Spark Spray Feuerräder (4,8), Flail Kettenflegel mit Zahnrad (4,8), Meltdown Glutwelle und Pilzwolken (4,7), Buzzsaw echtes Sägeblatt, Mk II blauer Doppelschnitt (4,8), Back-Row Shell Granate, Mk II drei Teilgranaten (4,7), Haul In Scherengitter mit echter Klaue (4,8), Patch Up fährt hin und nietet Platten auf (4,7). Reactor Core und Standby greifen nicht an | 4,7 | neu, `boss_b_cast.js` |
 
 ## Gruppe 11: Ommathra
-Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`. Neue Datei: `enemy_atk/ommathra.js`. Noch nicht angesehen, daher keine Note. Zuletzt machen: Echos nutzen die Heldenangriffe und hängen damit an der Überarbeitung der Helden.
+Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`. Neu: `enemy_atk/ommathra.js` (alle Züge und Szenen), `enemy_atk/ommathra_echo_atk.js` (Echos schlagen und schießen). Stand 23.12.: fertig, **noch nicht eingehängt** (wartet auf Freigabe). Vergleich: `bilder/pruefung/angriffe/ommathra.mp4`.
+
+| Zug oder Szene | Alt | Neu | Note |
+|---|---|---|---|
+| Withering Stare (1) | 2,8 | Lid presst zu, Auge reißt auf, schwarzgoldener Blick bohrt sich in den Helden, Augensiegel bleibt | 4,8 |
+| Grasp (1) | 2,4 | Arme stoßen in den Boden, Riss läuft zur Gruppe, Tentakel brechen auf und umschlingen (vorn und hinten geteilt), Zug | 4,8 |
+| Slow Blink (1), Reflect (2), Recall (3) | 2,3 | Arme klappen vor das Lid; Kristallblende mit durchblickendem Auge; Kristalle ziehen die Erinnerung zurück in den Körper | 4,7 |
+| Lance (2) | 2,8 | Kristallspeere wachsen aus dem Rücken und fliegen in die Ziele | 4,7 |
+| Shatterglass (2) | 2,2 | Panzer bläht sich, Kristalle bersten, Scherben je Held | 4,7 |
+| Undertow (3) | 2,2 | Bodenloser Sog, Tentakel mit Haken zieht den Helden | 4,7 |
+| Shard Storm (3) | 2,4 | Scherben kreisen um den Körper, zwei Wellen zu den alten Trefferzeiten | 4,7 |
+| Singularity (4) | 2,3 | Aufladen im Auge geht ohne Sprung in das Schwarze Loch über | 4,8 |
+| Abyssal Stare (4) | 2,8 | Blick aller Augen, Abgrundauge öffnet sich hinter dem Helden | 4,8 |
+| Phasenwechsel 1 zu 2, 2 zu 3, 3 zu 4 | 2,5 | Ketten sprengen, Kristalle brechen durch; Horn bricht ab; Kristalle werden verschluckt, Risse aus Licht, Portal mit Zahnkranz, das Auge springt auf | 4,8 |
+| Watched, Fixated | 2,2 | Blick zieht zum Boden, Augensiegel öffnet sich unter den Füßen (hinter dem Helden) | 4,7 |
+| Learn, Forget | 2,8 / 2,6 | Erinnerungen fliegen in den Körper; Kristall bricht, Erinnerung kehrt zum Helden zurück | 4,7 |
+| Echo erscheint, zerfällt, setzt sich zusammen | 2,2 | Spiegel wächst aus dem Boden, Echo tritt heraus, Glas bricht | 4,7 |
+| Echos handeln | 2,0 | Alle 24 Subklassen: eigene Haltung und Waffe aus den Heldenangriffen, laufen bis vor die vordere Reihe; fern Pfeil, Note oder Schattengeschoss; hintere Ziele per Schattensichel | 4,7 |
+| Auftritt, Tod | 2,4 / 2,6 | Auge öffnet sich im Dunkel, Körper zieht sich heraus; Auge reißt, Körper fällt in sich zusammen, letzter Blick, Erinnerungen kehren heim | 4,8 |
+| Karten-Glitch (`ommathra_glitch.js`) | 4,7 | bleibt | 4,7 |
+
+Einhängen: in `ev2/enemy_atk.py` `_EA += ['ommathra', 'ommathra_echo_atk']`; in `ommathra_art.js` `let ommaApply` statt `const` und in der Rückgabe von `OMMA` zusätzlich `lightNotch, srcTile`. Danach die alten Szenen in `ommathra_art.js` löschen. `flyCard` in `ommathra_echo.js` ruft `OMEA.wind` schon auf und fällt ohne das Modul auf den alten Ruck zurück.
+Behobene alte Fehler: Die CSS-Animation `omEchoFl` überdeckte das Ein- und Ausblenden der Echos; Echos führten nie eine Angriffsbewegung aus.
 
 ## Aufteilung
 Jede Gruppe schreibt nur in ihre eigene Datei. `core.js` und `fx.js` bleiben für alle gesperrt; fehlt ein Baustein, kommt er in die eigene Datei. Parallel möglich: 2, 3, 4, 5, 6 sowie 7, 8, 9, 10. Empfohlene Reihenfolge: erst 2 bis 5 (schwächste Noten, häufigste Gegner), dann 10, 7, 8, 9, 6, 11.
