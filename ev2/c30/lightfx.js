@@ -37,7 +37,7 @@ const LTFX = (() => {
 #ltFx .lt-b{will-change:opacity;animation:ltShim 12s steps(12) infinite}@keyframes ltShim{0%,100%{opacity:.12}50%{opacity:1}}
 #ltFx .lt-g,#ltOld .lt-g{position:absolute;will-change:opacity,transform;animation:ltFk 2.3s steps(2) infinite}@keyframes ltFk{0%,100%{opacity:.78;transform:scale(1)}14%{opacity:.95;transform:scale(1.025)}27%{opacity:.8;transform:scale(.99)}45%{opacity:1;transform:scale(1.035)}58%{opacity:.86;transform:scale(1)}74%{opacity:.97;transform:scale(1.02)}88%{opacity:.76;transform:scale(.985)}}
 /* aktiver Held hat schon seinen gelben Schein: Kante dort noch schwaecher */
-#arena .unit.player.active .lt-r{stroke-opacity:calc(var(--o)*.7)}
+#arena .unit.player.active .lt-r{stroke-opacity:calc(var(--o)*.85)}
 #ltFx .lt-sw{position:absolute;left:0;width:2560px;height:110px;background-size:1280px 110px;will-change:transform;animation:ltSw 18s linear infinite}@keyframes ltSw{to{transform:translateX(-1280px)}}
 #ltFx .lt-d{position:absolute;width:3px;height:3px;border-radius:50%;background:#fffbe0;opacity:0;will-change:opacity,transform;animation:ltDust steps(24) infinite}@keyframes ltDust{0%{opacity:0;transform:translate(0,0)}25%{opacity:.75}60%{opacity:.5}100%{opacity:0;transform:translate(-34px,46px)}}
 #ltFx.rest .lt-gf,#ltFx.rest .lt-sw,#ltFx.rest .lt-b,#ltFx.rest .lt-g,#ltFx.rest .lt-d{animation-play-state:paused}#ltFx.eco .lt-bw,#ltFx.eco .lt-dw{opacity:0;transition:opacity 2s ease}#ltFx.eco2 .lt-b,#ltFx.eco2 .lt-d{display:none}#ltFx.eco .lt-sw{opacity:0;transition:opacity 2s ease}#ltFx.eco2 .lt-g,#ltFx.eco2 .lt-gf{animation:none;opacity:.9}
@@ -45,8 +45,10 @@ const LTFX = (() => {
 .sprite>.lt-sh,.fly-gr>.lt-sh{will-change:transform;position:absolute;z-index:-1;pointer-events:none;background-size:100% 100%;transition:opacity 1.2s ease;border:0;margin:0;border-radius:0;animation:none}
 .unit.flyer .fly-gr>i.lt-sh{animation:none!important;margin:0!important;border-radius:0!important}
 .lt-r{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;stroke-opacity:var(--o);transition:stroke-opacity 1.2s ease}.lt-r.fl{transition:none}
+/* weiche Aufhellung der Flaechen zur Lichtseite: Kopie der Form mit Verlauf, die Kontur liegt unveraendert obenauf */
+.lt-r.fi{stroke-opacity:1!important;fill-opacity:1;transition:fill-opacity 1.2s ease}#arena.lt-cloud .lt-r.fi.k{fill-opacity:.5}#arena.lt-dark .lt-r.fi.k{fill-opacity:0}
 #arena.lt-cloud .lt-r.k{stroke-opacity:calc(var(--o)*.42)}#arena.lt-cloud .lt-sh{opacity:.45!important}#arena.lt-dark .lt-r.k{stroke-opacity:0}#arena.lt-dark .lt-sh.k{opacity:0!important}#arena.lt-dark .sprite>svg{filter:brightness(.74) saturate(.9)}
-#arena.lf1 .lt-r.fl{stroke-opacity:calc(var(--o)*.74)}#arena.lf2 .lt-r.fl{stroke-opacity:calc(var(--o)*.87)}#arena .unit.back .lt-r.w,#arena .unit.back .lt-r.s{display:none}#arena.lt-hit .lt-r{stroke:var(--lth);transition:none}.unit.dead .lt-sh,.unit.burrowed .lt-sh{opacity:0!important}
+#arena.lf1 .lt-r.fl{stroke-opacity:calc(var(--o)*.74)}#arena.lf2 .lt-r.fl{stroke-opacity:calc(var(--o)*.87)}#arena .unit.back .lt-r.w,#arena .unit.back .lt-r.s{display:none}#arena.lt-hit .lt-r:not(.fi){stroke:var(--lth);transition:none}.unit.dead .lt-sh,.unit.burrowed .lt-sh{opacity:0!important}
 @media (prefers-reduced-motion:reduce){#ltFx .lt-b,#ltFx .lt-g,#ltFx .lt-d{animation:none}#ltFx .lt-b{opacity:.5}#ltFx .lt-g,#ltFx .lt-gf{opacity:.9;animation:none}}
 #stage[data-ltr="1"] #wall [data-lt-ray]{display:none}`;
   document.head.appendChild(css);
@@ -285,12 +287,29 @@ const LTFX = (() => {
     if(sc.sky && !sc.dark) L.push({x:sc.sky.x, y:sc.sky.y, c:sc.sky.c, e:sc.sky.w, t:'sky'}); L.sort((a, b) => b.e - a.e); const key = L[0] || null, two = key && L.find(l => l !== key && l.loc && l.e > .13 && Math.abs(Math.atan2(l.y - y, l.x - x) - Math.atan2(key.y - y, key.x - x)) > .5) || null; return {key, two}; }
   const strip = svg => { svg.querySelectorAll('.lt-r').forEach(e => e.remove()); };
   const sgn = el => { let s = 1; for(let e = el; e && e.id !== 'arena'; e = e.parentElement){ const t = getComputedStyle(e).transform; if(t && t !== 'none'){ const m = new DOMMatrix(t); if(m.a < 0) s = -s; } } return s; };
+  /* Licht auf der ganzen Figur: jede groessere Form bekommt eine Kopie mit einem Verlauf ueber die FIGUR (Lichtseite in Lichtfarbe, Gegenseite leicht dunkel).
+     Die Kopie steht direkt hinter der Form, wandert also mit Arm und Bein mit; ihre Kontur wird obenauf unveraendert wiederholt. */
+  const FACE = {n:12, light:.82, shade:.23}; let nFace = 0;
+  /* Farbe einer Fuellung als [r,g,b]; Verlaeufe gemittelt; null bei durchscheinenden (Schein, Aura) */
+  function fillOf(f, svg){ const n = v => { const q = (v.match(/[\d.]+/g) || []).map(Number); return q.length < 3 || q[3] < .95 ? null : q.slice(0, 3); }; if(!/^url/.test(f)) return n(f);
+    const id = (f.match(/#([^"')]+)/) || [])[1]; let G = id && document.getElementById(id), k = 0; while(G && !G.querySelector('stop') && k++ < 3){ const h = G.getAttribute('href') || G.getAttribute('xlink:href'); G = h ? document.getElementById(h.slice(1)) : null; } if(!G) return null;
+    const S2 = [...G.querySelectorAll('stop')].map(e => { const c = getComputedStyle(e); return +c.stopOpacity < .95 ? null : n(c.stopColor); }); return !S2.length || S2.includes(null) ? null : [0, 1, 2].map(i => S2.reduce((a, c) => a + c[i], 0) / S2.length); }
+  function faces(g, svg, order, lx, ly, c, e, cls){ const root = svg.getScreenCTM(); if(!root) return; const inv = root.inverse(), L = []; let lo = 1e9, hi = -1e9;
+    for(const s of g.shapes){ const t = order[s._p]; if(!t || !t.parentNode || t.childElementCount || !/^(path|ellipse|circle|rect|polygon)$/.test(t.tagName)) continue; const cs = getComputedStyle(t); if(cs.fill === 'none' || +cs.opacity < 1 || +cs.fillOpacity < .9 || +cs.strokeOpacity < 1 || cs.animationName !== 'none' || cs.display === 'none') continue;
+      let b, m; try { b = t.getBBox(); m = inv.multiply(t.getScreenCTM()); } catch(x){ continue; } const col = fillOf(cs.fill, svg); if(!col) continue; const A = b.width * b.height * Math.abs(m.a * m.d - m.b * m.c); if(!(A > 0)) continue;
+      const P = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => (m.a * x + m.c * y + m.e) * lx + (m.b * x + m.d * y + m.f) * ly); L.push({t, m, A, col, a:Math.min(...P), z:Math.max(...P)}); }
+    L.sort((a, b) => b.A - a.A); const top = L.slice(0, FACE.n).filter(o => o.A > 60); for(const o of top){ lo = Math.min(lo, o.a); hi = Math.max(hi, o.z); } if(!(hi > lo)) return;
+    const vb = svg.viewBox.baseVal, qx = vb.x + vb.width / 2, qy = vb.y + vb.height / 2, q0 = qx * lx + qy * ly, f = v => v.toFixed(1), tone = `rgb(${scene.tone.sh})`;
+    const lc = rgb(c), stops = col => { const E = FACE.light * e * Math.min(1, .42 + (col[0] * .3 + col[1] * .59 + col[2] * .11) / 190), k = `rgb(${col.map((v, i) => Math.round(Math.min(255, v * 1.22 + lc[i] * .3)))})`; return [[0, k, E], [.3, k, E * .55], [.58, k, 0], [.59, tone, 0], [1, tone, FACE.shade]].map(([p, k, a]) => `<stop class="lt-r" offset="${p}" stop-color="${k}" stop-opacity="${a.toFixed(3)}"/>`).join(''); };
+    for(const {t, m, col} of top){ const n = m.inverse(), at = v => { const x = qx + lx * (v - q0), y = qy + ly * (v - q0); return [n.a * x + n.c * y + n.e, n.b * x + n.d * y + n.f]; }, [x1, y1] = at(hi), [x2, y2] = at(lo), G = document.createElementNS(NS, 'linearGradient'), q = document.createElementNS(NS, t.tagName), id = 'ltf' + ++nFace;
+      G.setAttribute('class', 'lt-r'); G.id = id; for(const [k, v] of [['gradientUnits', 'userSpaceOnUse'], ['x1', f(x1)], ['y1', f(y1)], ['x2', f(x2)], ['y2', f(y2)]]) G.setAttribute(k, v); G.innerHTML = stops(col);
+      q.setAttribute('class', 'lt-r fi ' + cls); for(const a of t.attributes) if(!/^(class|id|style|fill|filter)$|^data-/.test(a.name)) q.setAttribute(a.name, a.value); if(t.style.transform) q.style.transform = t.style.transform; q.style.fill = `url(#${id})`; t.after(G, q); } }
   let busyU = false, again = 0;
   async function units(force){
     if(busyU){ again |= force ? 2 : 1; return; } if(!root || !scene) return; busyU = true; const my = tok;
     try { for(const el of document.querySelectorAll('#arena .unit')){ if(my !== tok) break; const sp = el.querySelector('.sprite'), svg = sp && sp.querySelector(':scope > svg'); if(!svg) continue;
         const dead = el.classList.contains('dead') || !!el.dataset.death; if(!force && svg._lt === tok && svg._ltn === svg.childElementCount && svg._ltd === dead) continue;
-        const hr = svg.dataset.hr || (svg.classList.contains('hr-fig') && [...svg.classList].join('_')); const raw = hr ? 'hr' + hr + svg.querySelectorAll('*:not(.lt-r)').length : svg.innerHTML.replace(/<path class="lt-r[^>]*>(<\/path>)?/g, ''), key = hash(raw.replace(/_[a-z]*\d+_?(q\d+)?/g, '')) + '_' + raw.length % 97 + (el.dataset.art || '');
+        const hr = svg.dataset.hr || (svg.classList.contains('hr-fig') && [...svg.classList].join('_')); const raw = hr ? 'hr' + hr + svg.querySelectorAll('*:not(.lt-r)').length : svg.innerHTML.replace(/<linearGradient class="lt-r[\s\S]*?<\/linearGradient>|<\w+ class="lt-r[^>]*>(<\/\w+>)?/g, ''), key = hash(raw.replace(/_[a-z]*\d+_?(q\d+)?/g, '')) + '_' + raw.length % 97 + (el.dataset.art || '');
         const stale = () => my !== tok || !svg.isConnected;
         try { await figUnit(el, sp, svg, key, dead, stale); } catch(e){ if(window.LTDEBUG) console.warn('lightfx', e); }
         if(stale()) continue; svg._lt = tok; svg._ltn = svg.childElementCount; svg._ltd = dead; await new Promise(r => setTimeout(r, 0)); } }
@@ -299,10 +318,11 @@ const LTFX = (() => {
   async function figUnit(el, sp, svg, key, dead, stale){
     const old = el.querySelectorAll('.lt-sh'); if(dead){ strip(svg); old.forEach(o => { o.style.opacity = 0; setTimeout(() => o.remove(), 1300); }); return; }
     const g = await figure(svg, key); if(!g || stale()) return; const F = frame(), r = svg.getBoundingClientRect(); if(!r.width) return; const cx = F.x((r.left + r.right) / 2), cy = F.y(r.top + r.height * .45), q = r.width / F.k / svg.viewBox.baseVal.width, li = lightAt(cx, cy), sg = sgn(svg), order = [...svg.querySelectorAll('*')].filter(e => !e.classList.contains('lt-r'));
-    strip(svg); const put = (l, cls, a) => { let nw = 0; let vx = l.x - cx, vy = l.y - cy; if(!l.loc){ const m = Math.abs(vy) * .95; if(Math.abs(vx) < m) vx = (vx < 0 ? -1 : 1) * m; vy *= .75; } const d = Math.hypot(vx, vy) || 1; const LC = rgb(l.c), ST = [.4, .2, .5]; /* bewusst schwach: Deckung schmal / weich, Aufhellung */ for(const [i, dd, w, s, C, T, , d2] of rim(g, vx / d * sg, vy / d, q).slice(0, l === li.key ? 11 : 5)){ const t = order[i]; if(!t || !t.parentNode) continue;
+    strip(svg); const put = (l, cls, a) => { let nw = 0; let vx = l.x - cx, vy = l.y - cy; if(!l.loc){ const m = Math.abs(vy) * .95; if(Math.abs(vx) < m) vx = (vx < 0 ? -1 : 1) * m; vy *= .75; } const d = Math.hypot(vx, vy) || 1; const LC = rgb(l.c), ST = [.5, .26, .55]; /* Deckung schmal / weich, Aufhellung */ for(const [i, dd, w, s, C, T, , d2] of rim(g, vx / d * sg, vy / d, q).slice(0, l === li.key ? 11 : 5)){ const t = order[i]; if(!t || !t.parentNode) continue;
       const mk = (D, sw, o, col, wd) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'lt-r ' + cls + (wd ? ' w' : '') + (l.fl ? ' fl' : '')); p.setAttribute('d', D); const tf = t.getAttribute('transform'); if(tf) p.setAttribute('transform', tf); if(t.style.transform) p.style.transform = t.style.transform; p.setAttribute('stroke', col); p.setAttribute('stroke-width', sw.toFixed(2)); p.style.setProperty('--o', o.toFixed(2)); return p; };
       t.after(...(d2 && nw++ < 6 && l === li.key ? [mk(d2, w * 2.5, a * s * ST[1], litSat(C, LC, .55), 1)] : []), mk(dd, w, a * s * ST[0], litSat(C, LC, ST[2]))); } };
     if(lvl() > 1 && li.two) put(li.two, 'f s', Math.min(1, .55 + li.two.e * .8)); if(lvl() > 1 && li.key) put(li.key, li.key.loc ? 'f' : 'k', Math.min(1, .72 + li.key.e * .4));
+    if(lvl() > 1 && li.key){ const l = li.key; let vx = l.x - cx, vy = l.y - cy; if(!l.loc){ const m = Math.abs(vy) * .95; if(Math.abs(vx) < m) vx = (vx < 0 ? -1 : 1) * m; vy *= .75; } const d = Math.hypot(vx, vy) || 1; faces(g, svg, order, vx / d * sg, vy / d, l.c, Math.min(1, .7 + l.e * .4), l.loc ? 'f' : 'k'); }
     old.forEach(o => o.remove()); if(!li.key) return;
     /* Schatten: Fusspunkt, vom Licht weg nach vorn gekippt; tiefes Licht = laenger */
     const fly = el.classList.contains('flyer') && el.querySelector('.fly-gr'), l = li.key, fy = cy + r.height / F.k * .5, dy = Math.max(60, fy - l.y), len = (Math.max(.36, Math.min(.56, .74 - dy / 1000)) + (scene.tone.len || 0)) * (fly ? .7 : 1), sk0 = (cx - l.x) / dy * 1.15, sk = (sk0 < 0 ? -1 : 1) * Math.max(.6, Math.min(1.2 + (scene.tone.len || 0), Math.abs(sk0))) * sgn(sp), s = document.createElement('i');
