@@ -39,51 +39,51 @@ Alt: `enemyfx.js` Z. 372 bis 388, gesehen. Neu: `enemy_atk/forest.js` und `fores
 | Moss Mender | Wölkchen trotz "Cap Bonk" | 2,2 | Cap Bonk: Sprung mit Hut voran (4,8), Spore Splash (4,8) |
 | Sprout (Diener) | Körperruck | 2,3 | Nibble (4,7) |
 
-## Gruppe 2: Nacht, normale Gegner
-Alt: `enemyfx.js` Z. 390 bis 406. Neue Datei: `enemy_atk/night.js`.
+## Gruppe 2: Nacht (neu, wartet auf Freigabe)
+Alt: `enemyfx.js` Z. 390 bis 406, gesehen. Neu: `enemy_atk/night.js` (Gelenke, Nahkampf) und `night_cast.js` (Fernkampf, Zauber, Flüche). Zeiten wie im Wald: Abschuss bei -50 ms, Treffer bei 130 ms.
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Bone Bulwark (`bonebulwark`) | Bone Bash, Rusty Slash | Ruck am Platz, Waffe erreicht den Helden nicht | 2,3 | gesehen |
-| Grave Warden (`gravewarden`) | Grave Slam, Rotten Claw | Schaufel kippt, kein Kontakt | 2,3 | gesehen |
-| Blood Acolyte (`bloodacolyte`) | Blood Splash, Bleed | Figur fast still, kleines Geschoss (Blutblase) | 2,7 | gesehen |
-| Plague Nurse (`plaguenurse`) | Scratch, Bile Splash | Auch "Scratch" ist eine Giftwolke | 2,4 | gesehen |
-| Grave Hexer (`gravehexer`) | Bone Curse, Curse of Frailty, Hex Bolt, Necrotic Splash | Figur fast still, kleines Geschoss, Fluch kaum sichtbar | 2,3 | gesehen |
-| Moaning Wraith (`moaningwraith`) | Chilling Splash, Soul Touch, Wail | Figur fast still, kleines Geschoss | 2,5 | gesehen |
-| Bone Mage (`bonemage`) | Death Bolt, Bone Storm | Figur fast still, kleines Geschoss | 2,7 | gesehen |
-| Banshee (`banshee`) | Shriek, Spectral Lance, Keening | "Spectral Lance" ist nur ein Irrlicht, Schreie als dünne Wölkchen | 2,3 | gesehen |
-| Skeleton Archer (`skelarcher`) | Bone Arrow, Piercing Shot, Arrow Rain | Schießt ohne sichtbares Spannen, kleines Geschoss | 2,6 | gesehen |
-| Rotting Crossbowman (`rotcrossbow`) | Heavy Bolt, Bolt, Plague Bolt | Schießt ohne sichtbares Spannen, kleines Geschoss, Heavy Bolt gleich wie Bolt | 2,5 | gesehen |
-| Necrophyte (`necrophyte`) | Grave Bolt, Shadow Burst | Figur fast still, kleines Geschoss | 2,7 | gesehen |
-| Bat Matriarch (`batmother`) | Screech, Swoop | Schwarm gut, "Swoop" bleibt am Platz | 2,6 | gesehen |
-| Ghoul Ravager (`ghoulravager`) | Rend, Frenzy, Gore | Ruck am Platz, Waffe erreicht den Helden nicht, Frenzy und Rend gleich | 2,1 | gesehen |
-| Blood Bat (`bloodbat`) | Impale, Dive, Blood Frenzy | Sturzflug bleibt weit weg vom Helden | 2,0 | gesehen |
-| Phantom Shade (`shade`) | Shadow Strike, Haunt, Soul Rend | Schlag auf die hintere Reihe ohne Anlauf | 2,0 | gesehen |
-| Crypt Stalker (`cryptstalker`) | Cursed Blade, Grave Daggers, Backstab, Expose Weakness | Drei Dolchstöße sehen gleich aus, kein Kontakt | 2,0 | gesehen |
-| Vampire Bat (`nightbat`) | Swoop, Blood Bite, Screech | Sturzflug ohne Kontakt | 2,0 | gesehen |
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| Bone Bulwark | Ruck am Platz | 2,3 | Bone Bash: Schildstoß, Knochen fliegen (4,8), Rusty Slash: dreht sich ein, Schwert trifft (4,8) |
+| Grave Warden | Schaufel kippt, kein Kontakt | 2,3 | Grave Slam: Grabstein kracht herab, Riss im Boden (4,8), Rotten Claw: Untotenhand bricht aus der Erde (4,8) |
+| Blood Acolyte | Kleine Blutblase | 2,7 | Blood Splash: Blut schwappt aus dem Kelch (4,8), Bleed: kreisende Blutsichel, Wunde tropft (4,7) |
+| Plague Nurse | Auch Scratch ist eine Giftwolke | 2,4 | Scratch mit der Spritze (4,7), Bile Splash: Galle aus der Laterne, blubbernde Lache (4,8) |
+| Grave Hexer | Kleines Geschoss, Fluch kaum sichtbar | 2,3 | Hex Bolt: Flammenschädel, Hexenauge (4,7), Necrotic Splash: Knochenring, Sichelwirbel (4,7), Bone Curse: Rippen schließen sich (4,7), Curse of Frailty: Fluchpuppe mit drei Nadeln (4,8) |
+| Moaning Wraith | Kleines Geschoss | 2,5 | Soul Touch: Hand greift die Seele (4,8), Chilling Splash: Eiskristalle wachsen (4,8), Wail: Klagegeister umkreisen das Ziel (4,7) |
+| Bone Mage | Kleines Geschoss | 2,7 | Death Bolt: Zickzackblitz (4,8), Bone Storm: Knochen wirbeln um jeden Helden (4,8) |
+| Banshee | Irrlicht, dünne Wölkchen | 2,3 | Shriek: Schallbögen, Sprung wie in Glas (4,7), Spectral Lance geworfen (4,8), Keening: Geisterflammen aus dem Boden, dann quer (4,7) |
+| Skeleton Archer | Kein sichtbares Spannen | 2,6 | Bone Arrow (4,7), Piercing Shot (4,8), Arrow Rain: Garbe steigt und fällt (4,7) |
+| Rotting Crossbowman | Heavy Bolt gleich wie Bolt | 2,5 | Bolt (4,7), Heavy Bolt: Belagerungsbolzen, starker Rückstoß (4,8), Plague Bolt: Phiole platzt (4,7) |
+| Necrophyte | Kleines Geschoss | 2,7 | Grave Bolt: Sarg springt auf (4,8), Shadow Burst: Schattenzacken aus dem Runenkreis (4,7) |
+| Bat Matriarch | Swoop bleibt am Platz | 2,6 | Swoop mit den Krallen (4,7), Screech: Schallringe und Schwarm (4,7) |
+| Ghoul Ravager | Frenzy und Rend gleich, kein Kontakt | 2,1 | Rend (4,8), Gore: Blutsichel durch beide Helden (4,7), Frenzy: Beil, dann Biss (4,7) |
+| Blood Bat | Bleibt weit weg vom Helden | 2,0 | Dive (4,7), Impale als Kreisel (4,7), Blood Frenzy: drei Bisse (4,7) |
+| Phantom Shade | Kein Anlauf | 2,0 | Shadow Strike taucht hinten auf (4,8), Haunt fährt hindurch, Fratze bleibt (4,7), Soul Rend reißt die Seele heraus (4,8) |
+| Crypt Stalker | Drei gleiche Dolchstöße | 2,0 | Backstab (4,8), Expose Weakness: Zielkreuz (4,8), Cursed Blade: Fluchrune (4,7), Grave Daggers: drei Geisterdolche (4,8) |
+| Vampire Bat (Diener) | Kein Kontakt | 2,0 | Swoop von hinten (4,7), Blood Bite saugt sich fest (4,7), Screech: Schwindelspirale (4,7) |
 
-## Gruppe 3: Berge, normale Gegner
-Alt: `enemyfx.js` Z. 408 bis 424. Neue Datei: `enemy_atk/peaks.js`.
+## Gruppe 3: Berge (neu, wartet auf Freigabe)
+Alt: `enemyfx.js` Z. 408 bis 424, gesehen. Neu: `enemy_atk/mountain.js` (Nahkampf, Bausteine) und `mountain_cast.js` (Fernkampf, Zauber), in dieser Reihenfolge nach `fx.js` laden. Zeiten wie im Wald, Schaden unverändert bei 330 und 680 ms.
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Granite Sentinel (`granitesentinel`) | Slab Smash, Stone Fist | Ruck am Platz, Waffe erreicht den Helden nicht | 2,2 | gesehen |
-| Dwarf Shieldwall (`dwarfshieldwall`) | Shield Bash, Hammer | Hammer schwingt am Platz, Schildstoß gleich | 2,2 | gesehen |
-| Runesmith Cleric (`runecleric`) | Rune Burst, Hammer Tap | "Hammer Tap" ist ein Runengeschoss | 2,3 | gesehen |
-| Lichen Golem (`lichengolem`) | Pebble Splash | Figur fast still, kleines Geschoss | 2,6 | gesehen |
-| Obsidian Hexstone (`obsidianhex`) | Shadow Quake, Cursed Shard, Obsidian Bolt | Figur fast still, kleines Geschoss (Kristall) | 2,7 | gesehen |
-| Deep Delver Hexer (`deephexer`) | Pickaxe, Blasting Splash, Mine Gas, Lantern Curse | "Pickaxe" wirft Feuer statt zu schlagen | 2,2 | gesehen |
-| Thunder Rune-Priest (`runepriest`) | Thunderclap, Lightning Bolt | Blitze klar, aber dünn und ohne Geste | 2,9 | gesehen |
-| Magma Golem (`magmagolem`) | Magma Bolt, Eruption | Figur fast still, kleines Geschoss (Feuer) | 2,8 | gesehen |
-| Dwarf Crossbowman (`dwarfxbow`) | Bolt Spray, Armor-Piercing Bolt, Quarrel | Schießt ohne sichtbares Spannen, kleines Geschoss | 2,5 | gesehen |
-| Boulder Hurler (`boulderhurler`) | Rolling Boulder, Gravel Spray, Boulder | Hebt und wirft den Fels, beste alte Bewegung | 3,1 | gesehen |
-| Golem Shaper (`golemshaper`) | Stone Shower, Chisel | Bodenlinie beim Beben, Meißel ohne Kontakt | 2,3 | gesehen |
-| Earthcaller (`earthcaller`) | Stone Spike, Tremor | Figur fast still, kleines Geschoss, Beben als Linie | 2,6 | gesehen |
-| Dwarf Slayer (`dwarfslayer`) | Battle Rage, Axe Cleave, Twin Axes, Battle Shout, Hurl Axe | Fünf Züge, eine Bewegung; "Hurl Axe" wirft keine Axt | 2,0 | gesehen |
-| Avalanche Golem (`avalanchegolem`) | Rockslide, Pummel, Avalanche | Rockslide ohne Steine, Fäuste ohne Kontakt | 2,1 | gesehen |
-| Crystal Golem (`crystalgolem`) | Refract, Crystal Shard | Figur fast still, kleines Geschoss | 2,7 | gesehen |
-| Dwarf Cutthroat (`cutthroat`) | Twin Axes, Ambush, Throat Cut | Ruck am Platz, Waffe erreicht den Helden nicht, hintere Reihe | 2,0 | gesehen |
-| Pebble Golem (`pebble`) | Pebble Toss | "Pebble Toss" wirft nichts | 1,9 | gesehen |
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| Granite Sentinel | Ruck am Platz, kein Kontakt | 2,2 | Slab Smash: schwerer Gang, Runenplatte schlägt auf Schildhöhe ein (4,8), Stone Fist: dreht sich, freie Faust (4,7) |
+| Dwarf Shieldwall | Hammer schwingt am Platz | 2,2 | Shield Bash: Anlauf, Schild voran (4,7), Hammer (4,7) |
+| Runesmith Cleric | Hammer Tap war ein Runengeschoss | 2,3 | Hammer Tap prägt eine Rune ins Ziel (4,8), Rune Burst: Runenstein zerspringt in Einzelrunen (4,7) |
+| Lichen Golem | Figur steht, kleines Geschoss | 2,6 | Pebble Splash: bewachsener Steinklumpen zerfällt (4,7) |
+| Obsidian Hexstone | Figur steht, Kristall | 2,7 | Obsidian Bolt bleibt stecken (4,8), Shadow Quake: Kristallreihe im Boden (4,7), Cursed Shard: eigene Splitter kreisen und schlagen ein (4,7) |
+| Deep Delver Hexer | Pickaxe warf Feuer | 2,2 | Pickaxe (4,8), Blasting Splash: Dynamit (4,8), Mine Gas aus Bodenspalten (4,7), Lantern Curse: Irrlicht wird zum Laternenkäfig (4,8) |
+| Thunder Rune-Priest | Dünne Blitze ohne Geste | 2,9 | Lightning Bolt aus dem Stab (4,7), Thunderclap: Bodenblitz, Zacken unter jedem Helden (4,7) |
+| Magma Golem | Figur steht, Feuerkugel | 2,8 | Magma Bolt (4,8), Eruption aus dem Kopf (4,8) |
+| Dwarf Crossbowman | Kleines Geschoss ohne Spannen | 2,5 | Quarrel (4,7), Bolt Spray (4,7), Armor-Piercing Bolt: Bohrspitze (4,8) |
+| Boulder Hurler | Hebt und wirft den Fels | 3,1 | Boulder (4,8), Rolling Boulder rollt durch beide (4,8), Gravel Spray: Fels zerplatzt (4,7); holt danach einen neuen Fels aus dem Boden |
+| Golem Shaper | Bodenlinie, Meißel ohne Kontakt | 2,3 | Chisel: Hammer treibt den Meißel ins Ziel (4,8), Stone Shower: Block wird zerschlagen (4,7) |
+| Earthcaller | Figur steht, Beben als Linie | 2,6 | Stone Spike (4,7), Tremor: Bodenplatten heben sich als Welle (4,8) |
+| Dwarf Slayer | Fünf Züge, eine Bewegung | 2,0 | Axe Cleave (4,8), Twin Axes (4,8), Battle Rage: Kopfstoß (4,7), Hurl Axe: Axt fliegt und kehrt zurück (4,8), Battle Shout: drei Schallbögen (4,7) |
+| Avalanche Golem | Rockslide ohne Steine | 2,1 | Avalanche: Sprung, beide Fäuste, Schneebrett (4,8), Pummel: linke, dann rechte Faust (4,7), Rockslide (4,7) |
+| Crystal Golem | Figur steht, kleines Geschoss | 2,7 | Crystal Shard (4,7), Refract: Eissplitter-Strahl, geschliffener Kristall fächert ihn in fünf Farbstrahlen auf (4,8) |
+| Dwarf Cutthroat | Ruck am Platz | 2,0 | Ambush: Rauch, taucht hinter der Reihe auf (4,7), Twin Axes: zwei Hiebe, zwei Äxte (4,7), Throat Cut: löst sich in Schattenfetzen auf, bricht am Ziel heraus (4,7); ist hinter dem Helden kein Platz (4 Helden), taucht er davor auf |
+| Pebble Golem (Diener) | Wirft nichts | 1,9 | Pebble Toss: Kiesel springt über den Boden (4,7) |
 
 ## Gruppe 4: Wüste, normale Gegner
 Alt: `enemyfx.js` Z. 426 bis 442. Neue Datei: `enemy_atk/desert.js`.
