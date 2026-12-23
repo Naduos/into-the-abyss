@@ -1,24 +1,21 @@
-/* ===== CITADEL PHASE 3 (06.12., Umbau 07.12.): Angriffe des Citadel-Bosses, Todes-Animationen der Citadel-Elites, des Bosses und der Berge-Elite Grimhorn (Angriffe der Elites: enemy_atk/elite_ct*.js, elite_md*.js) =====
-   Rahmen: eliteatk.js (EATK / EATK_LIB). Die Figuren (eart/elite/citadel.js, mountain.js) haben herausgelöste Teile (EBA.pv):
+/* ===== CITADEL PHASE 3 (06.12., Umbau 07.12.): Todes- und Phasen-Animationen der Citadel-Elites, des Bosses und der Berge-Elite Grimhorn (Angriffe: enemy_atk/elite_ct*.js, elite_md*.js, boss_b_cast.js) =====
+   Bausteine: eliteatk.js (EATK_LIB). Die Figuren (eart/elite/citadel.js, mountain.js) haben herausgelöste Teile (EBA.pv):
    Twins arm/back/head/hands/gear/legF/legB · Great Clock pend/bell/dial/min/hour · Marionettist cross/arm/back/head/legF/legB ·
    Gearheart gnome>head/arm, lever, lever2, dome · Arme arm>fore>tool (+ blade, jawU/jawL/jawT) · Dreadnought arm/back/head/chim/needle/legF/legB ·
    Grimhorn head>trunk, legF/legB/legF2/legB2 · Reiter arm>spear, horn, head, shield. Ankerpunkte (.ebaAnc) in den Teilen geben Start-/Trefferpunkte.
-   - Jede Absicht hat eine eigene Bewegung + Treffer im Thema + Klang. Zeitplan wie eliteatk (Ausholen 0–60 ms, Treffer 130 ms) – Kampftempo unverändert.
    - Tod: die Figur wird als Kopie über das Kampffeld gelegt (Original-Sprite unsichtbar) und zerlegt sich dort Teil für Teil (rig).
      Twins: Zahnräder springen heraus · Clock: Zifferblatt zerspringt · Marionettist: Fäden reißen, er sackt zusammen ·
      Boss: Arm bricht je Art, Phase 2 Dome steigt, Phase 3 Dome zerspringt + Reparaturarm reißt ab, Finale Thron kippt, Gnom fliegt mit Rauch davon ·
      Dreadnought: Kessel platzt · Grimhorn: Mammut sinkt, Reiter springt ab (oder fällt herunter).
    Rein optisch (Koop-sicher): liest nur S, schreibt nie in den Spielzustand; Math.random nur für Partikel. */
 (() => {
-const L = window.EATK_LIB, A = window.EATK; if(!L || !A) return;
-const {pose, fx, burst, flash, ring, wave, box, proj, shake, later, tw, figPt, SH, E, seg, cl, n, R, rad, OL} = L;
+const L = window.EATK_LIB; if(!L) return;
+const {pose, fx, burst, flash, ring, box, shake, later, tw, SH, E, seg, n, R, OL} = L;
 const off = () => { try { return typeof gxOff === 'function' ? gxOff() : !!PREVIEW; } catch(x){ return true; } };
 const spd = () => (typeof OPT !== 'undefined' && OPT.speed) || 1;
 const sprSvg = u => u && u.el && (u.el.querySelector('.sprite > svg') || u.el.querySelector('.sprite svg'));
 const ancIn = (root, k) => { const a = root && root.querySelector(`.ebaAnc[data-k="${k}"]`); if(!a) return null; const r = a.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
 const ancPt = (u, k) => ancIn(sprSvg(u), k);
-const heroes = () => L.heroes();
-const chest = h => { const b = box(h); return b ? [b.cx, b.y + b.h * .45] : null; };
 const ease = E.io, eo = E.o, ei = E.i;
 const BR = ['#ffe8a0', '#e0a845', '#a8702c'], CU = ['#f8b080', '#d0703e', '#8a4224'], AG = ['#f4f6fa', '#b8bec8', '#6a7080'];
 const ST = ['#eef0f4', '#c8ccd8', '#a8acb8'], SP = ['#ffd860', '#ffa030', '#fff4c0'], TH = ['#ffe48a', '#e8b440', '#fff6c8'], FIRE = ['#ffd060', '#ff7a2a', '#e8402a'];
@@ -28,7 +25,6 @@ const SNOW = ['#eef6ff', '#bcd4ea', '#8a9ab0'], CYAN = ['#c8fff4', '#4ac8d8', '#
 const gearD = (r, k = 8) => { let d = ''; for(let i = 0; i < k; i++){ const a = i / k * Math.PI * 2, w = Math.PI / k, p = (rr, aa) => `${n(Math.cos(aa) * rr)} ${n(Math.sin(aa) * rr)}`;
   d += `${i ? 'L' : 'M'}${p(r, a - w * .55)}L${p(r * 1.3, a - w * .35)}L${p(r * 1.3, a + w * .35)}L${p(r, a + w * .55)}`; } return d + 'Z'; };
 SH.gear = (s, c) => `<path d="${gearD(s)}" fill="${c}" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/><circle r="${n(s * .38)}" fill="#2a1a10"/>`;
-SH.note = (s, c) => `<ellipse cx="${n(-s * .3)}" cy="${n(s * .7)}" rx="${n(s * .62)}" ry="${n(s * .46)}" fill="${c}" stroke="${OL}" stroke-width="1"/><path d="M${n(s * .28)} ${n(s * .7)} L${n(s * .28)} ${n(-s * 1.1)} L${n(s * .9)} ${n(-s * .6)}" stroke="${OL}" stroke-width="${n(Math.max(1, s * .28))}" fill="none" stroke-linecap="round"/>`;
 SH.rivet = (s, c) => `<circle r="${n(s * .55)}" fill="${c}" stroke="${OL}" stroke-width="1"/><circle cx="${n(-s * .18)}" cy="${n(-s * .18)}" r="${n(s * .18)}" fill="#fff" opacity=".6"/>`;
 SH.plate = (s, c) => `<path d="M${-s} ${-s * .7} L${s * .9} ${-s * .8} L${s} ${s * .6} L${-s * .8} ${s * .7}Z" fill="${c}" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="${n(-s * .5)}" cy="${n(-s * .35)}" r="${n(s * .16)}" fill="#ffe8a0"/>`;
 
@@ -41,132 +37,24 @@ function sx(kind){
   const noise = (dur, type, f, q, pk, a, dec, at = 0, f2) => { const s = citNoise(c, t + at, dur), x = c.createBiquadFilter(); x.type = type; x.frequency.setValueAtTime(f, t + at); if(f2) x.frequency.exponentialRampToValueAtTime(f2, t + at + dur); x.Q.value = q || 1; const g = citEnv(c, t + at, a, pk, dec); s.connect(x); x.connect(g); g.connect(out); };
   const tone = (f, dur, type, pk, at = 0, f2) => { const os = c.createOscillator(); os.type = type; os.frequency.setValueAtTime(f, t + at); if(f2) os.frequency.exponentialRampToValueAtTime(f2, t + at + dur); const g = citEnv(c, t + at, .004, pk, dur); os.connect(g); g.connect(out); os.start(t + at); os.stop(t + at + dur + .1); };
   switch(kind){
-    case 'tick': tone(900, .05, 'triangle', .06); noise(.03, 'bandpass', 2400, 3, .06, .001, .03); break;                                   // Degen-Ticken
     case 'spring': tone(170, .34, 'triangle', .11, 0, 480); tone(240, .28, 'sine', .05, .06, 160); noise(.05, 'bandpass', 1600, 3, .06, .001, .05); break;   // Feder springt
     case 'shatter': noise(.3, 'bandpass', 2200, 1.2, .16, .002, .28); [980, 1240, 1120].forEach((f, i) => tone(f, .25, 'sine', .035, .03 + i * .06, f * .96)); tone(90, .3, 'sine', .16, 0, 50); break;
     case 'burst': tone(70, .7, 'sine', .34, 0, 32); noise(.9, 'lowpass', 900, .7, .3, .004, .8); noise(.8, 'bandpass', 2000, .8, .14, .05, .7, .08); break;   // Kessel platzt
     case 'stomp': tone(62, .3, 'sine', .3, 0, 38); noise(.22, 'lowpass', 420, 1, .2, .002, .2); break;
     case 'thud': tone(110, .2, 'sine', .2, 0, 60); noise(.12, 'lowpass', 600, 1, .12, .002, .1); break;
-    case 'chain': for(let i = 0; i < 5; i++) noise(.035, 'bandpass', 1900 + (i % 2) * 300, 5, .08, .001, .035, i * .04); break;
     case 'break': noise(.18, 'bandpass', 1400, 2.5, .2, .001, .16); tone(240, .25, 'square', .05, 0, 120); tone(80, .3, 'sine', .18, .02, 45); break;
     case 'creak': tone(95, .6, 'sawtooth', .06, 0, 62); noise(.5, 'bandpass', 500, 4, .08, .05, .45); break;
     case 'whee': tone(380, .7, 'triangle', .07, 0, 760); noise(.6, 'highpass', 2400, .8, .06, .05, .55); break;       // Gnom fliegt davon (Dampfpfeife, leise)
     case 'rumble': tone(52, .5, 'sine', .3, 0, 34); noise(.5, 'lowpass', 300, 1, .2, .02, .45); break;
-    case 'zap': for(let i = 0; i < 4; i++) noise(.03, 'bandpass', 1700, 2, .07, .001, .03, i * .07); tone(160, .3, 'sawtooth', .04, 0, 220); break;
   }
 }
 
 /* ---------- Bausteine ---------- */
-/* Dampfstrahl (Kegel aus Wolken) von A nach B */
-function steamJet(A0, B, ms, o = {}, delay = 0){ const N = o.n || 9, w = o.w || 30, cols = o.cols || ST;
-  const P = Array.from({length:N}, (_, i) => ({f:i / N, dy:R(-1, 1), s:R(.7, 1.2), c:cols[i % cols.length]}));
-  fx(ms, p => { let s = ''; for(const q of P){ const f = seg(p, q.f * .45, q.f * .45 + .55); if(f <= 0 || f >= 1) continue; const k = eo(f);
-      const x = A0[0] + (B[0] - A0[0]) * k, y = A0[1] + (B[1] - A0[1]) * k + q.dy * w * k, r = (4 + w * .45 * k) * q.s;
-      s += `<g transform="translate(${n(x)} ${n(y)})" opacity="${n(.9 * (1 - f * f))}">${SH.puff(r * .55, q.c)}</g>`; } return s; }, delay); }
-/* Schockwelle als Halbkreis-Bogen (Glockenschlag, Dome-Puls) */
-function arcs(x, y, R1, col, ms = 520, k = 3, delay = 0, dir = 180){
-  fx(ms, p => { let s = ''; for(let i = 0; i < k; i++){ const f = seg(p, i * .18, .6 + i * .18); if(f <= 0 || f >= 1) continue; const r = 18 + R1 * eo(f), op = 1 - f;
-      const a0 = rad(dir - 55), a1 = rad(dir + 55), d = `M${n(x + Math.cos(a0) * r)} ${n(y + Math.sin(a0) * r)} A${n(r)} ${n(r)} 0 0 1 ${n(x + Math.cos(a1) * r)} ${n(y + Math.sin(a1) * r)}`;
-      s += `<path d="${d}" stroke="${OL}" stroke-width="6" fill="none" stroke-linecap="round" opacity="${n(.45 * op)}"/><path d="${d}" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round" opacity="${n(.9 * op)}"/>`; }
-    return s; }, delay); }
 /* Teil eines lebenden Sprites ein-/ausblenden (Speer im Flug, Greifer an der Kette) */
 const partEl = (u, k) => { const s = sprSvg(u); return s ? [...s.querySelectorAll(`.eaP[data-p="${k}"]`)] : []; };
-const fn = (f, o = {}) => Object.assign({t:'fn', fn:f}, o);
-const big = c => c.last && c.N > 1 ? 1.15 : 1;
 
-/* ======================================================================================
-   Archimedes Gearheart: Thron (Gnom) und Arme
-   ====================================================================================== */
+/* Gearheart lacht (Phasenwechsel) */
 const laughPose = (e, ms = 560, k = 1) => pose(e, [[80, {p:{head:{r:10 * k}, arm:{r:-30}}}], [160, {p:{head:{r:-4 * k}}}], [240, {p:{head:{r:12 * k}}}], [320, {p:{head:{r:-2 * k}}}], [400, {p:{head:{r:10 * k}}}]], ms);
-const missingSock = () => { const k = ['saw', 'cannon', 'grabber', 'repair'].findIndex(x => { const a = (S.enemies || []).find(o => o.elk === 'arm' + x); return !a || a.dead; }); return k < 0 ? 1 : k; };
-A.gearheart = {moves:{
-  directing:fn(c => { pose(c.e, [[90, {p:{lever:{r:-38}, arm:{r:-34}, head:{r:8}}}], [200, {p:{lever:{r:-38}, lever2:{r:30}, head:{r:-4}}}], [320, {p:{lever2:{r:30}, head:{r:10}}}], [440, {p:{head:{r:0}}}]], 620);
-    S3('laugh'); later(90, () => sx('tick')); later(200, () => sx('tick')); }),
-  steamjet:fn(c => { const k = missingSock();
-    pose(c.e, [[60, {x:6, r:2, p:{arm:{r:-20}, head:{r:6}}}], [118, {x:-14, r:-2, p:{arm:{r:12}}}], [240, {x:-10}]], 480);
-    later(40, () => { const a = ancPt(c.e, 'arm' + k), h = c.T[0] || heroes()[0], B = h && chest(h); if(a && B) steamJet(a, B, 260, {n:10, w:26}); }); CS('steam'); },
-    {imp:{cols:ST, shape:'puff', n:8, spd:40, size:5, grav:-40, spin:0}}),
-  domepulse:fn(c => { pose(c.e, [[80, {y:-4, sy:1.02}], [140, {y:2, sy:.97}]], 420); S3('dome');
-    later(60, () => { const b = box(c.e), [x0] = L.lineX(); if(!b) return; flash(b.cx, b.y + b.h * .5, '#c8fff4', b.w * .7, 0, .35); arcs(b.x + b.w * .2, b.y + b.h * .55, Math.max(140, b.x - x0 + 60), '#9ae8f0', 520, 3, 0, 180); }); },
-    {imp:{cols:CYAN, shape:['shard', 'spark'], n:8, spd:44, size:4, grav:40, ring:'#9ae8f0'}}),
-  sparkspray:fn(c => { pose(c.e, [[60, {y:-6, sy:1.03, p:{head:{r:12}}}], [118, {y:4, sy:.95, p:{head:{r:-4}}}]], 440); S3('hiss');
-    later(40, () => { const a = ancPt(c.e, 'core'); if(!a) return; burst(a[0], a[1], {n:14, cols:SP, shape:'spark', spd:70, dir:-120, spread:90, grav:120, size:4, life:500});
-      for(const h of (c.T.length ? c.T : heroes())){ const B = chest(h); if(B) proj(a, B, 90, {kind:'ember', col:'#ffb040', size:5, arc:70}); } }); },
-    {snd:'atk:fire', imp:{cols:SP.concat(FIRE), shape:['spark', 'ember'], n:9, spd:44, size:4, grav:80}}),
-  flail:fn(c => { pose(c.e, [[60, {x:10, r:3, p:{head:{r:-8}, arm:{r:-40}}}], [118, {x:-70 * big(c), r:-5, sy:.97, p:{head:{r:12}, arm:{r:30}}}], [230, {x:-60, r:-4}]], 500);
-    later(110, () => { const b = box(c.e); if(b) burst(b.x + b.w * .2, b.bot - 6, {n:8, cols:ST, shape:'puff', spd:40, dir:-150, spread:60, grav:-30, size:5, life:560, spin:0}); }); },
-    {snd:'atk:maul', imp:{cols:BR.concat(SP), shape:['plate', 'gear', 'spark'], n:12, spd:56, size:5, shake:5, ground:'#e0a845'}}),
-  meltdown:fn(c => { pose(c.e, [[60, {y:-6, sy:1.04, p:{head:{r:16}}}], [118, {y:8, sy:.88, sx:1.06, p:{head:{r:-10}}}], [240, {y:4, sy:.95, p:{head:{r:14}}}], [360, {p:{head:{r:-6}}}]], 600); sx('rumble');
-    later(100, () => { const a = ancPt(c.e, 'core') || [box(c.e).cx, box(c.e).cy], [x0, x1, y] = L.lineX(); flash(a[0], a[1], '#fff4c0', 140, 0, .55); ring(a[0], a[1], '#ff5020', 160, 0, 5); shake(12, 520);
-      burst(a[0], a[1], {n:22, cols:FIRE.concat('#fff4c0'), shape:['ember', 'spark', 'plate'], spd:120, size:6, grav:120, life:800});
-      wave(a[0] - 60, x0, y, 460, {n:16, shape:'ember', cols:FIRE, size:8, h:56}); }); },
-    {imp:{cols:FIRE.concat('#fff4c0'), shape:['ember', 'spark'], n:10, spd:50, size:5, grav:-30, ring:'#ff7a2a'}}),
-}};
-Object.assign(A.gearheart.moves, {direct:A.gearheart.moves.directing, jet:A.gearheart.moves.steamjet, pulse:A.gearheart.moves.domepulse, spark:A.gearheart.moves.sparkspray});
-
-/* Greifarm: Klaue fliegt an der Kette zum Ziel, packt zu und hält, bis die Aufstellung wechselt (haul) – dann zurück */
-let HAUL = null;
-function haulMove(c){
-  const e = c.e, h = c.T[0] || heroes()[heroes().length - 1]; if(!h) return;
-  pose(e, [[60, {x:8, r:2, p:{arm:{r:14}, fore:{r:24}, jawU:{r:24}, jawL:{r:-24}, jawT:{r:16}}}], [120, {x:-24, r:-3, p:{arm:{r:-22}, fore:{r:-30}}}], [700, {x:-24, r:-3, p:{arm:{r:-22}, fore:{r:-30}}}]], 1000);
-  sx('chain'); const H = HAUL = {e, h, t0:performance.now(), state:'fly', rel:0, pull:0, end:0};
-  later(55, () => partEl(e, 'tool').forEach(g => g.style.opacity = 0));
-  const front = heroes()[0], solo = !front || front === h;
-  const sp = () => h.el && h.el.querySelector('.sprite'), k = () => (typeof stageScale === 'function' ? stageScale() : 1) || 1;
-  /* Held wird nach vorn gezogen (rein optisch), bis arrangePlayerSide ihn wirklich umstellt */
-  later(170, () => { if(HAUL !== H) return; const fb = front && box(front), hb = box(h); if(!fb || !hb) return; const dx = solo ? -18 : (fb.cx - hb.cx) * .72;
-    tw(solo ? 160 : 340, p => { if(HAUL !== H || H.state !== 'fly') return;   // 07.12.: nach flip/release nie wieder schreiben (sonst blieb der Sprite um dx versetzt)
-      const s = sp(); if(s) s.style.translate = `${n(dx * eo(p) / k())}px 0px`; H.pull = dx * eo(p); },
-      () => { if(solo) later(140, () => release(H)); }); });
-  later(solo ? 700 : 1500, () => release(H));
-  fx(4000, p => { if(H.end) return ''; const a = ancPt(e, 'tip'); if(!a) return ''; const now = (performance.now() - H.t0) * spd(); let pos;
-    const hb = box(h); const B = hb ? [hb.cx + (H.state === 'flip' ? 0 : 0), hb.y + hb.h * .42] : a;
-    if(now < 125) pos = [a[0] + (B[0] - a[0]) * eo(seg(now, 60, 125)), a[1] + (B[1] - a[1]) * eo(seg(now, 60, 125))];
-    else if(H.state !== 'back') pos = B;
-    else { const f = seg((performance.now() - H.rel) * spd(), 0, 220); pos = [H.relP[0] + (a[0] - H.relP[0]) * ei(f), H.relP[1] + (a[1] - H.relP[1]) * ei(f)];
-      if(f >= 1){ H.end = 1; partEl(e, 'tool').forEach(g => g.style.opacity = ''); if(HAUL === H) HAUL = null; const s = sp(); if(s) s.style.translate = ''; return ''; } }
-    if(H.state !== 'back') H.lastP = pos;
-    const closed = now > 125 && H.state !== 'back', open = closed ? 4 : 18, ang = Math.atan2(pos[1] - a[1], pos[0] - a[0]) * 180 / Math.PI;
-    const d = `M${n(a[0])} ${n(a[1])} L${n(pos[0])} ${n(pos[1])}`;
-    return `<path d="${d}" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="${d}" stroke="#9aa2b2" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>`
-      + `<g transform="translate(${n(pos[0])} ${n(pos[1])}) rotate(${n(ang + 180)})"><path d="M-6 -7 L8 -9 L10 8 L-4 10Z" fill="#3a3e48" stroke="${OL}" stroke-width="1.6"/>`
-      + `<g transform="rotate(${-open})"><path d="M-4 -4 Q-24 -16 -30 -4 Q-24 -6 -18 -2 Q-14 2 -4 2Z" fill="#c8ccd6" stroke="${OL}" stroke-width="1.4"/></g>`
-      + `<g transform="rotate(${open})"><path d="M-4 4 Q-22 16 -28 6 Q-22 6 -18 2 Q-14 -2 -4 -2Z" fill="#c8ccd6" stroke="${OL}" stroke-width="1.4"/></g><path d="M-4 0 L6 0" stroke="#ffd040" stroke-width="2"/></g>`; });
-}
-function release(H){ if(!H || H.state === 'back') return; H.state = 'back'; H.rel = performance.now(); H.relP = H.lastP || [0, 0];
-  const s = H.h.el && H.h.el.querySelector('.sprite'); if(s && s.style.translate){ const k = (typeof stageScale === 'function' ? stageScale() : 1) || 1, dx = H.pull;
-    tw(200, p => { s.style.translate = p >= 1 ? '' : `${n(dx * (1 - eo(p)) / k)}px 0px`; }); H.pull = 0; } }
-{ const _ap = arrangePlayerSide;
-  arrangePlayerSide = function(){
-    const H = HAUL; if(!H || H.state === 'back' || off()) return _ap.apply(this, arguments);
-    const k = (typeof stageScale === 'function' ? stageScale() : 1) || 1, hs = heroList().filter(o => o.el), before = new Map(hs.map(o => [o, o.el.getBoundingClientRect()]));
-    const r = _ap.apply(this, arguments);
-    try { H.state = 'flip'; const s = H.h.el.querySelector('.sprite'); const pull = H.pull || 0; if(s) s.style.translate = ''; H.pull = 0;
-      for(const o of hs){ const a = before.get(o), b = o.el.getBoundingClientRect(); let dx = a.x - b.x + (o === H.h ? pull : 0), dy = a.y - b.y; if(Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-        o.el.animate([{translate:`${n(dx / k)}px ${n(dy / k)}px`}, {translate:'0px 0px'}], {duration:280 / spd(), easing:'cubic-bezier(.3,.6,.4,1)'}); }
-      later(300, () => release(H)); } catch(x){ console.error('haul flip', x); }
-    return r; }; }
-
-const armMoves = {
-  buzzsaw:fn(c => { pose(c.e, [[60, {x:10, r:3, p:{arm:{r:16}, fore:{r:30}, blade:{r:-360}}}], [118, {x:-70 * big(c), r:-6, p:{arm:{r:-26}, fore:{r:-40}, blade:{r:-900}}}], [260, {x:-62, r:-5, p:{arm:{r:-24}, fore:{r:-34}, blade:{r:-1620}}}]], 520);
-    S3('saw'); later(125, () => { const a = ancPt(c.e, 'tip'); if(a) for(let i = 0; i < 4; i++) later(i * 40, () => burst(a[0] - 8, a[1] + 14, {n:5, cols:SP, shape:'spark', spd:60, dir:150, spread:70, grav:160, size:3.4, life:360})); }); },
-    {imp:{cols:AG.concat('#ffd860', '#c8203a'), shape:['spark', 'chip'], n:11, spd:54, size:4.2, claws:'#e8ecf0', clawN:3, clawAng:-25, shake:3}}),
-  backrowshell:fn(c => { pose(c.e, [[60, {x:6, p:{fore:{r:14}, tool:{r:-6}}}], [100, {x:14, r:3, p:{fore:{r:10}, tool:{x:7, y:6}}}], [220, {x:8, p:{fore:{r:4}, tool:{x:2, y:2}}}]], 460);
-    later(95, () => { const a = ancPt(c.e, 'tip'); if(!a) return; flash(a[0], a[1], '#ffd060', 26, 0, .55); burst(a[0], a[1], {n:7, cols:['#6a6a70', '#9a9aa0', '#3a3a40'], shape:'puff', spd:30, dir:-140, spread:80, grav:-50, size:5, life:700, spin:0, drag:1.4});
-      S3('cannon'); for(const h of (c.T.length ? c.T : heroes().slice(-1))){ const B = chest(h); if(B) proj(a, B, 30, {kind:'orb', col:'#3a3e48', col2:'#ffb040', size:6, arc:90}); } }); },
-    {imp:{cols:FIRE.concat(['#3a3e48', '#ffd860']), shape:['puff', 'chip', 'spark'], n:12, spd:56, size:5, grav:40, ring:'#ff7a2a', shake:4, spin:0}}),
-  haulin:fn(c => haulMove(c), {imp:{cols:['#c8ccd6', '#ffd040', '#fff4c0'], shape:['spark', 'chip'], n:8, spd:40, size:4, slash:'#ffd040', clawAng:90, extra:() => S3('grab')}}),
-  patchup:fn(c => { const arms = ['saw', 'cannon', 'grabber', 'repair'].map(k => (S.enemies || []).find(o => o.elk === 'arm' + k)).filter(a => a && !a.dead && a !== c.e && a.hp < a.maxHp).sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp);
-    const tg = arms[0] || (S.enemies || []).find(o => o.elk === 'gearheart' && !o.dead) || c.e;
-    pose(c.e, [[100, {x:-8, p:{arm:{r:-14}, fore:{r:-22}, tool:{r:-8}}}], [180, {p:{tool:{r:6}}}], [260, {p:{tool:{r:-8}}}], [340, {p:{tool:{r:6}}}], [420, {p:{tool:{r:-4}}}]], 640);
-    later(90, () => { const a = ancPt(c.e, 'tip'), b = box(tg); if(!a || !b) return; const B = [b.cx, b.y + b.h * .5];
-      for(let i = 0; i < 4; i++) later(i * 80, () => { proj(a, [B[0] + R(-10, 10), B[1] + R(-10, 10)], 70, {kind:'bolt', col:'#bff4ff', size:3}); burst(B[0], B[1], {n:5, cols:['#ffb04a', '#fff4c0', '#bff4ff'], shape:'spark', spd:40, size:3, grav:120, life:360}); });
-      later(300, () => { ring(B[0], b.bot - 4, '#5ab86a', b.w * .45, 0, 3, .3); burst(B[0], b.bot - 10, {n:8, cols:['#5ab86a', '#c0ffd0'], shape:'ember', spd:22, dir:-90, spread:80, grav:-80, size:3, life:560, spin:0, drag:1}); }); });
-    sx('zap'); }),
-};
-Object.assign(armMoves, {shell:armMoves.backrowshell, haul:armMoves.haulin, patch:armMoves.patchup});
-A.gearArm = {moves:armMoves};
-A.reactorcore = {moves:{}};
 
 /* ======================================================================================
    TOD: Figur als Kopie über dem Kampffeld, Teile einzeln (rig)
@@ -216,7 +104,6 @@ function shatter(api, part, cx, cy, Rr, N, t0, ms){
   later(t0, () => { g.style.visibility = 'hidden'; W.forEach(q => q.wrap.style.opacity = 1);
     tw(ms, p => { for(const q of W){ const x = q.dx * eo(p), y = q.dy * eo(p) + 160 * p * p; q.wrap.setAttribute('transform', `translate(${n(x)} ${n(y)}) rotate(${n(q.rot * p)} ${cx} ${cy})`); q.wrap.style.opacity = n(1 - seg(p, .6, 1)); } }); });
 }
-const sOrigin = (api, k) => { const g = api.parts[k] && api.parts[k][0]; if(!g) return null; const [x, y] = (g.dataset.o || '0 0').split(' ').map(Number); return figToScr(api, x, y); };
 const figToScr = (api, x, y) => { const vb = (api.svg.getAttribute('viewBox') || '0 0 100 100').split(/[ ,]+/).map(Number), k = api.r.width / vb[2]; return [api.r.x + (x - vb[0]) * k, api.r.y + (y - vb[1]) * k]; };
 const gearsOut = (x, y, k = 1, cols = BR.concat(CU[1]), delay = 0) => burst(x, y, {n:Math.round(9 * k), cols, shape:['gear', 'gear', 'spark'], spd:70 * k, dir:-90, spread:220, grav:200, size:5 * k, life:900, spin:1.2}, delay);
 const puffs = (x, y, k = 1, delay = 0, cols = ST) => burst(x, y, {n:Math.round(8 * k), cols, shape:'puff', spd:36 * k, dir:-90, spread:140, grav:-50, size:6 * k, life:900, spin:0, drag:1.4}, delay);

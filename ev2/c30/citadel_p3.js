@@ -16,7 +16,6 @@ function p3Sfx(kind){
   const noise = (dur, type, f, q, pk, a, dec, at = 0) => { const n = citNoise(c, t + at, dur), x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q || 1; const g = citEnv(c, t + at, a, pk, dec); n.connect(x); x.connect(g); g.connect(out); };
   const tone = (f, dur, type, pk, at = 0, f2) => { const os = c.createOscillator(); os.type = type; os.frequency.setValueAtTime(f, t + at); if(f2) os.frequency.exponentialRampToValueAtTime(f2, t + at + dur); const g = citEnv(c, t + at, .003, pk, dur); os.connect(g); g.connect(out); os.start(t + at); os.stop(t + at + dur + .1); };
   switch(kind){
-    case 'pluck': tone(98, .5, 'triangle', .26, 0, 90); tone(196, .35, 'triangle', .1, .01); noise(.05, 'bandpass', 1800, 3, .1, .001, .05, .02); break;      // gezupfte tiefe Saite + Holzklacken
     case 'strings': tone(110, .45, 'triangle', .22, 0, 100); tone(147, .4, 'triangle', .13, .06, 140); tone(220, .3, 'triangle', .08, .12); noise(.04, 'bandpass', 1500, 3, .1, .001, .04, .03); break;
     case 'snap': noise(.12, 'highpass', 4200, 1, .22, .001, .1); tone(880, .12, 'triangle', .12, 0, 300); tone(70, .25, 'sine', .2, .02, 45); break;                    // Faden reisst
     case 'curtain': noise(.7, 'bandpass', 700, .8, .12, .05, .6); tone(150, .5, 'sawtooth', .07, 0, 90); tone(76, .6, 'sine', .22, .1, 50); break;                    // Vorhang faellt
@@ -34,7 +33,6 @@ function p3Sfx(kind){
     case 'cannon': tone(95, .35, 'sine', .35, 0, 38); noise(.35, 'bandpass', 700, 1, .3, .001, .3); noise(.12, 'highpass', 3500, 1, .15, .001, .1, .02); break;
     case 'grab': noise(.1, 'bandpass', 1800, 3, .2, .001, .09); tone(240, .25, 'square', .08, .05, 160); noise(.14, 'bandpass', 900, 2, .18, .001, .12, .12); break;
     case 'patch': noise(.3, 'bandpass', 3000, 2, .1, .02, .28); tone(660, .15, 'triangle', .07, .05); tone(990, .2, 'triangle', .06, .15); break;
-    case 'hiss': noise(.6, 'highpass', 3000, .8, .14, .05, .55); break;
     case 'dome': tone(1200, .5, 'sine', .08, 0, 380); tone(1800, .4, 'sine', .05, .02, 600); noise(.35, 'highpass', 4500, 1, .12, .001, .3); break;
     case 'cool': noise(.5, 'highpass', 5200, 1, .1, .02, .45); tone(1320, .5, 'sine', .06, 0, 880); tone(1760, .4, 'sine', .04, .06, 1100); break;
     case 'rebuild': for(let i = 0; i < 5; i++){ noise(.06, 'bandpass', 2400, 4, .16, .001, .05, i * .09); tone(420 + i * 60, .08, 'square', .05, i * .09); } tone(880, .3, 'triangle', .09, .5); break;
