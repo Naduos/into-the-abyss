@@ -1,5 +1,5 @@
 """Heldenangriffe im gebauten Spiel (HATK): Schaden und Trefferzeit gegen eine aeltere Fassung, Sonderfaelle, Aufraeumen.
-usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|knight ...]
+usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|tod|vier] [Subklasse ...]
 Uhr von Hand (tools/hero_atk_view.py), ein Browser zur Zeit, je Kampf neu gestartet. Neue Klasse: Eintrag in CLS."""
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
@@ -9,6 +9,9 @@ from playwright.async_api import async_playwright
 CLS = {'templar': ('knight', [('smite', {}), ('Shield Bash', {}), ('Thorns of Judgment', {'pre': 'h.block=20;h.status.thorns=6'}), ('smite', {'hits': 2}), ('smite', {'hits': 4}), ('smite', {'kind': 'area'}), ('smite', {'kind': 'pierce'}), ('smite', {'kind': 'splash'}), ('smite', {'kind': 'area', 'hits': 2})]),
        'barbarian': ('knight', [('axecleave', {}), ('bloodstorm', {}), ('axecleave', {'hits': 2}), ('axecleave', {'kind': 'area'}), ('axecleave', {'kind': 'pierce'}), ('axecleave', {'kind': 'splash'})]),
        'gladiator': ('knight', [('c3_lunge', {}), ('Shield Slam', {}), ('gfinishing', {}), ('gendlessduel', {}), ('c3_lunge', {'kind': 'area'}), ('c3_lunge', {'kind': 'pierce'}), ('c3_lunge', {'kind': 'splash'}), ('gbarrage', {}), ('gaegiscata', {})]),
+       'thief': ('assassin', [('goldendagger', {}), ('goldsack', {}), ('midas', {}), ('cutpurse', {}), ('goldendagger', {'hits': 2}), ('th2_scatterdice', {}), ('goldendagger', {'kind': 'area'}), ('goldendagger', {'kind': 'pierce'}), ('goldendagger', {'kind': 'splash'})]),
+       'assassin': ('assassin', [('ambush', {}), ('serrated', {}), ('assassinate', {}), ('finalexec', {}), ('shadowclone', {}), ('phantomreaper', {}), ('twinassassins', {}), ('thousandcuts', {}), ('deathblossom', {}), ('serrated', {'hits': 1}), ('ambush', {'hits': 3}), ('serrated', {'kind': 'area'}), ('serrated', {'kind': 'pierce'}), ('serrated', {'kind': 'splash'})]),
+       'deathbringer': ('assassin', [('taintneedle', {}), ('toxiccut', {}), ('hollowdeath', {}), ('db2_lancetheboil', {}), ('pestilence', {}), ('carrionswarm', {}), ('toxiccut', {'hits': 3}), ('hollowdeath', {'kind': 'area'}), ('toxiccut', {'kind': 'pierce'}), ('toxiccut', {'kind': 'splash'})]),
        'dreamweaver': ('eldritch', [('dw2_lucidstrike', {}), ('falseawakening', {}), ('echostrike', {}), ('sleepwalk', {}), ('nightterror', {}), ('nighthag', {}), ('whispers', {}), ('dreamermustdie', {}), ('echoingassault', {}), ('wakingnight', {}), ('dw2_lucidstrike', {'hits': 4}), ('dw2_lucidstrike', {'kind': 'splash'})])}
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H':'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; }"""
 ERR = []; OK = [0]; FAIL = []
@@ -67,13 +70,28 @@ async def bosse(p, specs):
 async def mem(p, specs):
     for sp in specs:
         hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); cd = await pg.context.new_cdp_session(pg); M = []
-        for i in range(24):
+        for i in range(64):
             c, k = cards[i % len(cards)]; await play(pg, {'card': c, 'pre': 'h.block=20', **k}, 1700)
-            if i in (3, 23): 
+            if i in (3, 23, 43, 63): 
                 await clean(pg, f'{sp} mem{i}', 60); await cd.send('HeapProfiler.collectGarbage'); M.append((await cd.send('Runtime.getHeapUsage'))['usedSize'] / 1e6); M.append(await pg.evaluate("()=>document.getElementsByTagName('*').length"))
-        print(sp, 'Heap MB, DOM nach 4 und 24 Angriffen:', M); chk(sp + ' Speicher', M[2] - M[0] < 6 and M[3] - M[1] < 400, M); await b.close()
+        print(sp, 'Heap MB, DOM nach 4, 24, 44, 64 Angriffen:', M); chk(sp + ' Speicher', M[6] - M[4] < 3 and M[7] - M[1] < 400, M); await b.close()
+async def tod(p, specs):   # Held stirbt durch einen echten Gegnerzug, direkt nach dem Zug beendet (Angriff laeuft noch)
+    for sp in specs:
+        hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await play(pg, {'card': cards[0][0]}, 200)
+        await pg.evaluate("()=>{ const h=heroList()[0]; h.hp=1; h.block=0; h.status={}; h.deck.length=0; S.busy=false; window.EN=0; S.enemies.forEach(e=>{ e.intentDone=false; }); endHeroTurn(h); }"); dead = -1
+        for i in range(400):
+            await pg.evaluate('()=>CLK.step(33)')
+            if dead < 0 and await pg.evaluate("()=>heroList()[0].dead||heroList()[0].hp<=0"): dead = i
+            if dead >= 0 and i > dead + 60: break
+        c = await pg.evaluate("()=>{ const h=heroList()[0], s=h.el.querySelector('.sprite>svg.hr-fig'); return {dead:h.dead, hp:h.hp, busy:HATK.busy(h), tf:s?s.style.transform:'', cls:h.el.className, ph:S.phase}; }"); chk(f'{sp} stirbt im Gegnerzug', dead >= 0 and not c['busy'] and not c['tf'] and 'hatk' not in c['cls'], (dead, c)); print(sp, 'tot nach', dead * 33, 'ms', c); await b.close()
+async def vier(p, specs):
+    for sp in specs:
+        hero, cards = CLS[sp]; oth = [x for x in [('knight', 'gladiator'), ('mage', 'elemental'), ('ranger', 'deadeye'), ('brawler', 'knockout')] if x[0] != hero][:3]
+        b, pg = await fight(p, {'party': [oth[0][0], hero, oth[1][0], oth[2][0]], 'specs': [oth[0][1], sp, oth[1][1], oth[2][1]], 'foes': ['oakshield', 'dewlily', 'reedarcher', 'thornhide']})
+        for c, k in cards[:9]: L = await play(pg, {'card': c, 'hero': sp, **k}, 2400); chk(f'{sp} 4 Helden {c} {k}', num(L), L)
+        await clean(pg, sp + ' 4 Helden'); await b.close()
 async def main():
-    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem')] or ['zeit', 'sonder', 'bosse', 'mem']; specs = [x for x in a if x in CLS] or list(CLS)
+    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier']; specs = [x for x in a if x in CLS] or list(CLS)
     async with async_playwright() as p:
         for x in parts: await globals()[x](p, specs)
     chk('keine Konsolenfehler', not ERR, ERR[:5]); print('OK', OK[0], 'FAIL', len(FAIL)); sys.exit(bool(FAIL))

@@ -164,7 +164,6 @@ const AXS = {
   beam:`<i class="ax-beam"></i>`,
   halo:`<svg viewBox="-40 -12 80 24" width="84" height="26"><ellipse rx="34" ry="8" fill="none" stroke="currentColor" stroke-width="4"/><ellipse rx="34" ry="8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>`,
   cross2:(c) => `<svg viewBox="-40 -40 80 80" width="74" height="74"><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  smoke:`<i class="ax-smoke"></i>`,
   crosshair:(c) => `<svg viewBox="-30 -30 60 60" width="62" height="62"><circle r="19" fill="none" stroke="${c}" stroke-width="3"/><circle r="3" fill="${c}"/><path d="M0 -28 V-12 M0 12 V28 M-28 0 H-12 M12 0 H28" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`,
   arrow:`<svg viewBox="-30 -6 60 12" width="56" height="12"><path d="M-28 0 H20" stroke="#fff" stroke-width="2.5"/><path d="M14 -5 L28 0 L14 5Z" fill="#fff"/><path d="M-28 -5 L-20 0 L-28 5" stroke="#ff9a9a" stroke-width="2" fill="none"/></svg>`,
   swirl:(c) => `<svg viewBox="-50 -50 100 100" width="104" height="104"><g fill="none" stroke-linecap="round"><path d="M-40 0 A40 22 0 0 1 30 -14" stroke="${c}" stroke-width="5"/><path d="M38 6 A40 22 0 0 1 -26 18" stroke="${c}" stroke-width="4" opacity=".8"/><path d="M-26 -10 A26 14 0 0 1 22 -6" stroke="#fff" stroke-width="2.2"/><path d="M24 4 A26 14 0 0 1 -18 10" stroke="#fff" stroke-width="1.6" opacity=".7"/></g></svg>`,
@@ -299,26 +298,7 @@ const ATK_DEFS = {
       const hl = AX.put(t, AXS.halo, {at:'feet', z:3}); hl.style.color = c; AX.go(hl, [{transform:'scale(.3)', opacity:0}, {transform:`scale(${s})`, opacity:1, offset:.35}, {transform:`scale(${1.3 * s})`, opacity:0}], 520, {delay:d + 100});
       AX.burst(t, c, 58 * s, {n:6, r0:9, delay:d + 120, core:'#fff'}); AX.sparks(t, [c, '#fff'], 7, {dir:-Math.PI / 2, spread:2, dist:50 * s, sz:4, shape:'glint', delay:d + 120, dur:460, grav:-10});
       AX.flash(t, c, {delay:d + 120, b:1.8}); AX.knock(t, 0, {y:5 * s, delay:d + 120}); } },
-  thief:{ cols:() => ['#e8eef8', '#f2c14a'], snd:'dagger', band:() => ({c1:'#c8d4e8', c2:'#ffffff', h:16}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, c = '#d8e4f8';
-      AX.slash(t, c, {ang:-35, len:96 * s, th:6, delay:d, dur:200, core:'#fff'});
-      AX.slash(t, c, {ang:35, flip:true, len:96 * s, th:6, delay:d + 80, dur:200, core:'#fff'});
-      AX.sparks(t, '#f2c14a', 5 + (o.big ? 3 : 0), {dir:-Math.PI / 2, spread:2.4, dist:42, sz:6, shape:'coin', spin:8, grav:46, delay:d + 160, dur:560});
-      AX.sparks(t, '#fff6c0', 4, {dist:30, sz:4, shape:'glint', delay:d + 180, dur:420});
-      AX.flash(t, '#fff', {delay:d + 90, b:1.4}); AX.knock(t, 5 * s, {delay:d + 90}); } },
-  assassin:{ cols:() => ['#ff3a3a', '#2a0a2a'], snd:'shadow',
-    core(h, t, o){ const s = o.big ? 1.35 : 1, d = o.delay, side = o.n % 2 ? -1 : 1;
-      for(let i = 0; i < 4; i++) AX.icon(t, AXS.smoke, [{transform:`translate(${side * (40 + i * 6)}px,${-10 + i * 8}px) scale(.3)`, opacity:0}, {transform:`translate(${side * (44 + i * 6)}px,${-12 + i * 8}px) scale(1)`, opacity:.95, offset:.3}, {transform:`translate(${side * (52 + i * 8)}px,${-24 + i * 6}px) scale(1.5)`, opacity:0}], 520, {delay:d + i * 25, z:23});
-      AX.slash(t, '#d01a2a', {ang:side > 0 ? 52 : -52, flip:side < 0, len:150 * s, th:9, delay:d + 140, dur:240, core:'#1a0010'});
-      AX.slash(t, '#ff6a6a', {ang:side > 0 ? 52 : -52, flip:side < 0, len:110 * s, th:3, delay:d + 160, dur:200});
-      AX.sparks(t, ['#ff3a3a', '#8a0a1a'], 6, {dist:36 * s, sz:4, grav:18, delay:d + 230});
-      AX.flash(t, '#ff3a3a', {delay:d + 220, b:1.3}); AX.knock(t, -6 * side * s, {delay:d + 220}); } },
-  deathbringer:{ cols:() => ['#7cd42a', '#d8ff9a'], snd:'poison', band:() => ({c1:'#4a9a1a', c2:'#b8ff5a', h:36}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, m = o.n % 2;
-      AX.slash(t, '#6ac42a', {ang:m ? -20 : 22, flip:!m, len:116 * s, th:10, delay:d, dur:270, core:'#e0ffb0'});
-      AX.sparks(t, ['#7cd42a', '#4a9a1a', '#b8ff5a'], 7, {dir:Math.PI / 2, spread:1.6, dist:26, sz:6, shape:'drop', grav:40, delay:d + 120, dur:620});
-      AX.sparks(t, '#b8ff5a', 4, {dir:-Math.PI / 2, spread:1.4, dist:36, sz:7, shape:'bubble', delay:d + 160, dur:600});
-      AX.flash(t, '#7cd42a', {delay:d + 110}); AX.knock(t, 6 * s, {delay:d + 110}); } },
+  /* thief, assassin, deathbringer: c30/hero_atk/assassin.js */
   deadeye:{ cols:() => ['#ff5a5a', '#fff0f0'], snd:'arrow', travel:true, pierceDelay:210,
     core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, c = '#ff4a4a';
       AX.icon(t, AXS.crosshair(c), [{transform:'scale(1.9) rotate(60deg)', opacity:0}, {transform:`scale(${s}) rotate(0deg)`, opacity:1, offset:.4}, {transform:`scale(${s}) rotate(0deg)`, opacity:1, offset:.75}, {transform:`scale(${1.5 * s})`, opacity:0}], o.fin ? 380 : 360, {delay:d, z:27});
@@ -475,7 +455,6 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-streak{position:absolute;display:block;transform-origin:0 50%;pointer-events:none}
 .ax-tracer{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c) 40%,#fff 92%,#fff);filter:drop-shadow(0 0 6px var(--c))}
 .ax-beam{display:block;width:30px;height:300px;opacity:.8;transform-origin:50% 0;border-radius:22px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--c) 35%,var(--c2) 85%,#fff);filter:blur(1px) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 26px var(--c));mix-blend-mode:screen}
-.ax-smoke{display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(rgba(36,8,48,.95),rgba(60,10,70,.6) 45%,rgba(20,0,30,0) 72%)}
 .ax-portal{display:block;width:30px;height:88px;border-radius:50%;background:radial-gradient(ellipse,#12031f 28%,#7a3ad0 52%,#d8b0ff 64%,rgba(180,124,255,0) 74%);filter:drop-shadow(0 0 10px #b47cff) drop-shadow(0 0 20px #8a4aff)}
 .ax-line{display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px #ffe14a}
 .ax-tent{filter:drop-shadow(0 0 5px rgba(90,255,154,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}

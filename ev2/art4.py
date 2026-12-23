@@ -1,5 +1,5 @@
 # Alte Heldenfiguren, Partikel, Tode und Klaenge aus dem Grundtext entfernen ("Ersetzen heisst loeschen"); laeuft in post29.py auf s.
-# Neue Figuren: ev2/c30/hero_rev (ev2/hero_rev.py, direkt danach). Hier bleiben nur die Angriffe von Pop Idol und Nightblade (ev2/art4/).
+# Neue Figuren: ev2/c30/hero_rev (ev2/hero_rev.py, direkt danach). Hier bleiben nur die Angriffe von Pop Idol und die Symbole der Nightblade (ev2/art4/).
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
 
@@ -125,5 +125,5 @@ if not _re.findall(r'animation[^;{}]*\bdSink\b', s): _a4line(r'^@keyframes dSink
 _js = '\n'.join(open(_A4 + k + '.js').read() for k in ['popidol', 'assassin'])
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === ART4: Angriffe Pop Idol, Nightblade === */\n' + _js + '\n' + s[_scr.end(1):]
-s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in ['popidol', 'assassin']) + '</style></head>', 1)
+s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in ['popidol']) + '</style></head>', 1)
 print('art4 ok')

@@ -43,8 +43,8 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/knight.js`.
 
 Barbarian hat keine Flächen- oder Durchbohren-Karte, die Clips sind für Edelsteine da. Karten werden über ihren Namen (klein, nur a bis z) in `card()` zugeordnet.
 
-## Assassin (neu, wartet auf Freigabe)
-Alt: gesehen. Neu: `ev2/c30/hero_atk/assassin.js` (Entwurf 23.12., nicht eingehängt). Video: `bilder/pruefung/angriffe/helden_assassin.mp4`.
+## Assassin (eingebaut 23.12.)
+Alt: gesehen. Neu: `ev2/c30/hero_atk/assassin.js`. Video: `bilder/pruefung/angriffe/helden_assassin.mp4`.
 
 | Subklasse | D | Angriff | Note alt | Neu | Note neu |
 |---|---|---|---|---|---|
@@ -71,7 +71,9 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/assassin.js` (Entwurf 23.12., nicht eingeh�
 | | | Carrion Swarm | 2,4 | Krähen stürzen aus dem Mantel, hacken zu und ziehen weiter | 4,7 |
 | | | Durchbohren | 2,4 | Strahl aus der Spritze durch beide Gegner | 4,7 |
 
-Beim Einhängen: `assassin` nach `knight` in `ev2/hero_atk.py` eintragen. D ist beim Nightblade ein Getter, `card()` setzt ihn vor jeder Abfrage (von hinten 210 ms wie bisher).
+D ist beim Nightblade ein Getter, `card()` setzt ihn vor jeder Abfrage: Karten von hinten 210 ms wie bisher, auch wenn ein Edelstein sie zu Fläche oder Durchbohren macht.
+Rücken-Clips brauchen `w:363` (153 Anlauf + 210), ein kürzerer Clip wird auf den Vorlauf gedehnt und der Rauch deckt das Verschwinden nicht mehr. Hinter dem letzten Gegner am Bildrand hält der Kern den Helden im Bild.
+Gelöscht: `ATK_DEFS` von thief, assassin, deathbringer, der Angriffsteil in `art4/assassin.js` samt `assassin.css`, `AXS.smoke`, CSS `.ax-smoke`. Bleibt: Klänge `atk:dagger`, `atk:shadow`, `atk:poison` (Gegnerangriffe).
 
 ## Dreamweaver (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
