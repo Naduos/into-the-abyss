@@ -121,9 +121,8 @@ s = s[:_m.start()] + s[_m.end():]
 _a4rm('#playerSide .unit.player.dead[data-death="puddle"] .sprite>svg{animation:dSink 1.6s ease-in forwards}\n')
 if not _re.findall(r'animation[^;{}]*\bdSink\b', s): _a4line(r'^@keyframes dSink\{.*\n', '@keyframes dSink')
 
-# ---------- Angriffe, die auf die Klasse zugeschnitten sind (Figuren: ev2/hero_rev.py) ----------
+# ---------- Gesten von Pop Idol und Nightblade (Angriffe: ev2/hero_atk.py) ----------
 _js = '\n'.join(open(_A4 + k + '.js').read() for k in ['popidol', 'assassin'])
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
-s = s[:_scr.end(1)] + '\n/* === ART4: Angriffe Pop Idol, Nightblade === */\n' + _js + '\n' + s[_scr.end(1):]
-s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in ['popidol']) + '</style></head>', 1)
+s = s[:_scr.end(1)] + '\n/* === ART4: Pop Idol, Nightblade === */\n' + _js + '\n' + s[_scr.end(1):]
 print('art4 ok')

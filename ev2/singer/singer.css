@@ -31,21 +31,16 @@
 .unit.sg-mel-drive .sprite>svg{filter:drop-shadow(0 0 6px #ffb43aaa)}
 .unit.sg-mel-lament .sprite>svg{filter:drop-shadow(0 0 6px #9ae87aaa)}
 /* Effekt-Wörter */
-.sg-boo-word,.sg-hype-word,.sg-diss-word,.sg-rap-word,.sg-big-word{display:block;font:900 15px 'Inter',sans-serif;letter-spacing:.5px;white-space:nowrap;transform:translate(-50%,-50%)}
+.sg-boo-word,.sg-hype-word,.sg-diss-word,.sg-big-word{display:block;font:900 15px 'Inter',sans-serif;letter-spacing:.5px;white-space:nowrap;transform:translate(-50%,-50%)}
 .sg-boo-word{color:#ff5a3a;-webkit-text-stroke:3px #2a0400;paint-order:stroke fill;font-size:14px}
 .sg-hype-word{color:#ffe27a;-webkit-text-stroke:3px #4a2a00;paint-order:stroke fill;font-size:16px}
 .sg-diss-word{color:#fff;background:#d8381a;padding:2px 7px;border-radius:9px 9px 9px 2px;border:2px solid #2a0400;font-size:14px;box-shadow:0 2px 0 #2a0400}
-.sg-rap-word{color:#ffd24a;-webkit-text-stroke:3.4px #3a1004;paint-order:stroke fill;font-size:19px;font-style:italic}
-.sg-rap-word.small{font-size:12px;-webkit-text-stroke:2.4px #3a1004}
 .sg-big-word{font-size:24px;-webkit-text-stroke:4px #1a0a10;paint-order:stroke fill}
 .sg-big-word.tumult{color:#ff8a3a}.sg-big-word.ovation{color:#ffe27a}.sg-big-word.shutdown{color:#ff4a3a}.sg-big-word.encore{background:linear-gradient(90deg,#ffc4ec,#b8fff0,#a8d8ff,#ffc4ec);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 0 1px #3a1a4a) drop-shadow(0 0 1px #3a1a4a) drop-shadow(0 2px 2px #000)}
 .sg-confetti{display:block;width:6px;height:10px;background:var(--c);border-radius:1px;transform:translate(-50%,-50%)}
 .sg-noteline{display:block;width:100%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 10px,var(--c) 10px 13px,transparent 13px 22px);mask:linear-gradient(180deg,transparent 30%,#000 45%,#000 55%,transparent 70%);-webkit-mask:linear-gradient(180deg,transparent 30%,#000 45%,#000 55%,transparent 70%);filter:drop-shadow(0 0 3px var(--c))}
 .sg-wave{display:block;width:100%;height:100%;background:repeating-radial-gradient(circle at 0 50%,transparent 0 8px,var(--c) 8px 10.5px,transparent 10.5px 17px);opacity:.85;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.sg-holo-beam{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#a8d8ff,#ffc4ec,#b8fff0,#ffffff,#d4b8ff,#ffc4ec);box-shadow:0 0 10px #ffc4ec,0 0 20px #b8fff0;background-size:200% 100%;animation:sgHoloMove .3s linear infinite}
-.sg-holo-beam.big{box-shadow:0 0 16px #ffc4ec,0 0 34px #b8fff0}
 @keyframes sgHoloMove{to{background-position:-200% 0}}
-.ax-band.sg-band{background:repeating-linear-gradient(90deg,transparent 0 14px,var(--c1) 14px 18px,transparent 18px 26px)!important}
 /* Choose: Ziel auf beiden Seiten, Karte zeigt die gewählte Seite */
 #arena.sgBoth .unit.enemy:not(.dead) .sprite{cursor:crosshair;filter:drop-shadow(0 0 6px rgba(255,90,58,.75))}
 #arena.sgBoth .unit.player:not(.dead) .sprite{cursor:crosshair;filter:drop-shadow(0 0 6px rgba(255,210,74,.75))}

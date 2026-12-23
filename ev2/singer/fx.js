@@ -98,33 +98,9 @@ function sgEncoreFx(h, big){
   AX.ring(h, '#ffc4ec', 90, {dur:600, s:2}); AX.ring(h, '#b8fff0', 70, {delay:120, dur:600, s:2});
   AX.sparks(h, ['#ffc4ec', '#b8fff0', '#a8d8ff', '#fff'], 10, {dist:56, sz:4, shape:'glint', dur:700});
 }
-function sgMicDropFx(h, e){
-  AX.icon(e, `<svg viewBox="-20 -20 40 50" width="40" height="50">${SGMIC(0, 0, 1, 18)}</svg>`, [{transform:'translate(0,-110px) rotate(0deg)', opacity:0}, {transform:'translate(0,-90px) rotate(10deg)', opacity:1, offset:.15}, {transform:'translate(0,0) rotate(30deg)', opacity:1, offset:.75, easing:'cubic-bezier(.6,0,1,1)'}, {transform:'translate(3px,-6px) rotate(36deg)', opacity:0}], 520, {at:'top', z:28});
-  setTimeout(() => { if(!e.el) return; AX.burst(e, '#ff7a3a', 80, {core:'#fff4c0'}); AX.ring(e, '#ff7a3a', 100, {at:'feet', flat:true, s:2.4, dur:600}); AX.knock(e, 0, {y:10, dur:240}); const st = document.getElementById('stage'); if(st) st.animate([{transform:'translate(0,0)'}, {transform:'translate(0,4px)'}, {transform:'translate(0,-2px)'}, {transform:'translate(0,0)'}], {duration:260, composite:'add'}); }, 390);
-}
+function sgMicDropFx(){}   // Clip des Diss Rappers: c30/hero_atk/singer.js ersetzt die Funktion
 function sgCrowdFx(h){ living().forEach(u => { AX.ring(u, '#ffd24a', 70, {at:'feet', flat:true, dur:600}); AX.sparks(u, ['#ffd24a', '#ffc4ec', '#fff'], 5, {dir:-Math.PI / 2, spread:2, dist:40, sz:3, shape:'glint', dur:600}); }); }
-function sgFinaleFx(h, e){
-  AX.streak(h, e, `<i class="sg-holo-beam big"></i>`, {h:46, dur:520, c:'#ffc4ec'});
-  setTimeout(() => { if(!e.el) return; AX.burst(e, '#ffc4ec', 110, {core:'#fff', n:12}); AX.ring(e, '#b8fff0', 120, {s:2.4, dur:600}); AX.sparks(e, ['#ffc4ec', '#b8fff0', '#a8d8ff', '#fff'], 14, {dist:70, sz:4, shape:'glint', dur:700}); AX.flash(e, '#fff', {b:2, r:16, dur:500}); }, 420);
-}
+function sgFinaleFx(){}   // Final Bow des Pop Idol: c30/hero_atk/singer.js
 function sgRequiemFx(t){ AX.icon(t, `<svg viewBox="-30 -30 60 60" width="70" height="70"><circle r="24" fill="none" stroke="#fff4c0" stroke-width="3" opacity=".8"/>${SGN(-6, 4, 1.3, '#fff4c0', '#8a6a20')}</svg>`, [{transform:'scale(.4)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.3}, {transform:'scale(1.3)', opacity:0}], 1200, {z:28}); AX.flash(t, '#fff4c0', {b:1.8, r:16, dur:800}); }
 function sgLegendFx(t){ AX.ring(t, '#ffe27a', 120, {s:2.4, dur:800}); AX.burst(t, '#ffe27a', 100, {core:'#fff'}); AX.sparks(t, ['#ffe27a', '#ffc4ec', '#fff'], 14, {dist:70, sz:4, shape:'glint', dur:900}); sgSpotFx(t); }
-/* ---------- Angriffe ---------- */
-(function(){
-  /* Melody: goldene Notenwelle (Headphones: auch als Angriff) */
-  ATK_DEFS.melody = {cols:() => ['#ffe27a', '#fff6c8'], snd:'sgnote', band:() => ({c1:'#ffe27a', c2:'#d8ffb0', h:40}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
-      for(let i = 0; i < 3; i++) AX.icon(t, sgNoteHtml(i === 1 ? '#fff6c8' : '#ffe27a', i % 2), [{transform:`translate(${-70 + i * 6}px,${(i - 1) * 16}px) scale(.5)`, opacity:0}, {transform:`translate(${-30}px,${(i - 1) * 12 - 10}px) scale(${s})`, opacity:1, offset:.5}, {transform:`translate(0,${(i - 1) * 6}px) scale(${1.2 * s})`, opacity:0}], 360, {delay:d + i * 50, z:27});
-      AX.icon(t, `<svg viewBox="-30 -30 60 60" width="${70 * s}" height="${70 * s}"><g fill="none" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"><path d="M-10 -18 Q2 0 -10 18"/><path d="M0 -24 Q16 0 0 24" opacity=".6"/></g></svg>`, [{transform:'translate(-20px,0) scale(.6)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.4}, {transform:'translate(8px,0) scale(1.3)', opacity:0}], 360, {delay:d + 200, z:26});
-      AX.burst(t, '#ffe27a', 54 * s, {delay:d + 260, core:'#fff8d6'}); AX.flash(t, '#ffe27a', {delay:d + 260}); AX.knock(t, 5 * s, {delay:d + 260}); } };
-  /* Diss Rapper: Schallwelle mit Wörtern aus dem Mikro */
-  const RW = ['YO!', 'BAR!', 'BOOM', 'FLOW', 'DROP', 'BARS'];
-  ATK_DEFS.dissrapper = {cols:() => ['#ff7a3a', '#ffd24a'], snd:'sgmic', band:() => ({c1:'#ff7a3a', c2:'#ffd24a', h:36, cls:'sg-band'}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, w = RW[(o.n || 0) % RW.length];
-      if(!o.area && !o.pierce) AX.streak(h, t, `<i class="sg-wave" style="--c:#ff7a3a"></i>`, {h:24 * s, delay:d, dur:260, c:'#ff7a3a'});
-      AX.icon(t, `<b class="sg-rap-word">${w}</b>`, [{transform:'translate(-40px,6px) scale(.5) rotate(-12deg)', opacity:0}, {transform:'translate(-6px,-6px) scale(1.1) rotate(-8deg)', opacity:1, offset:.35}, {transform:`translate(6px,-14px) scale(${s}) rotate(-8deg)`, opacity:1, offset:.7}, {transform:'translate(12px,-22px) scale(1)', opacity:0}], 520, {delay:d + 150, z:28});
-      AX.ring(t, '#ff7a3a', 70 * s, {delay:d + 200, dur:360}); AX.ring(t, '#ffd24a', 46 * s, {delay:d + 260, dur:320});
-      AX.burst(t, '#ff7a3a', 50 * s, {delay:d + 220, core:'#fff4c0'}); AX.flash(t, '#ff7a3a', {delay:d + 220}); AX.knock(t, 7 * s, {delay:d + 220}); } };
-  /* Pop Idol: ATK_DEFS.popidol in ev2/art4/popidol.js (Modell M) */
-  for(const k of ['melody', 'dissrapper']) try { ATK_FX[k] = axSpec(ATK_DEFS[k]); } catch(e){}
-})();
+/* Angriffe von Melody, Diss Rapper und Pop Idol: c30/hero_atk/singer.js */

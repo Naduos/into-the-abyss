@@ -5,6 +5,9 @@ from playwright.async_api import async_playwright
 SRC = open('/tmp/coop_desync.py').read()
 INIT = SRC.split('INIT = """')[1].split('"""')[0]
 STEP = SRC.split('STEP = """')[1].split('"""')[0]
+# Karten, die der Bot nicht ausspielen kann (z. B. nur auf einen anderen Helden), nach drei Versuchen in dieser Runde liegen lassen, sonst haengt er bis zum Ende fest
+STEP = STEP.replace("const c=h.hand.find(c=>{", "const T=window.__tried=window.__tried||{}, tk=c=>S.round+'/'+h.id+'/'+c.id; const c=h.hand.find(c=>{ if((T[tk(c)]||0)>2) return false; ").replace("if(c) dispatch({t:'play'", "if(c) T[tk(c)]=(T[tk(c)]||0)+1; if(c) dispatch({t:'play'")
+assert '__tried' in STEP
 BOSSES = sys.argv[1:] or ['morrgan', 'malgrath', 'vaelor', 'khepri']
 BIO = {'morrgan':'forest', 'malgrath':'night', 'vaelor':'mountain', 'khepri':'desert', 'gearheart':'citadel'}
 PARTY = json.loads(os.environ.get('PARTY', '{"knight":"templar","mage":"elemental","brawler":"knockout"}'))   # Held -> Subklasse; der zweite Held geht an den Gast

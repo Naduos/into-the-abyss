@@ -142,6 +142,42 @@ Regeln
 - Gewitterwolken liegen über Absicht und HP-Leiste (`cloudY`), ihre Blitze laufen hinter den Anzeigen.
 - Heil-, Block- und Schwebezahlen gehen im Kern mit dem Helden mit, wenn er beim Zuschlagen vorn steht (`ride`).
 
+## Singer (eingebaut 23.12.)
+
+Datei `ev2/c30/hero_atk/singer.js`, eingehängt über `ev2/hero_atk.py`, alte Daten, Klänge und `ev2/art4/popidol.css` gelöscht. Zeiten der Schadenszahl unverändert (gegen alt gemessen bei Tempo 1 und 2, höchstens 9 ms Abweichung). Alt gegen neu: `bilder/pruefung/angriffe/helden_singer.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Diss Rapper | 220 | Einzel (Mic Check) | 2,7 | Läuft vor, Mikrofon an den Mund, drei gezackte Druckwellen in den Bauch, das Kabel liegt hinter ihm am Boden | 4,7 |
+| | | Punchline | 2,7 | Rappt im Lauf, stößt das Mikrofon vor die Brust, Anführungszeichen platzen heraus | 4,7 |
+| | | Mehrfach (Ad-Lib) | 2,7 | Ruf, Mikrofonstoß, Stampfer mit Bass von unten, Mikrofonhaken | 4,7 |
+| | | Mic Drop | 2,5 | Arm aus, Hand auf: Mikrofon schlägt auf, der Bass rollt durch den Boden und bricht unter dem Gegner aus, am Kabel schnalzt es zurück | 4,8 |
+| | | Career Ender | 2,7 | Lasso mit dem Mikrofon über dem Kopf, Sprung, Schlag von oben | 4,8 |
+| | | Rap Sheet | 2,7 | Rollt die Liste aus, peitscht sie um den Gegner, rotes Kreuz | 4,8 |
+| | | Exposed | 2,7 | Zwei Boxen fahren neben dem Gegner hoch und drücken zweimal zu | 4,8 |
+| | | Fläche | 2,7 | Sprung und Stampfer, hinter jedem Gegner schießt ein Pegel hoch | 4,7 |
+| | | Durchbohren | 2,7 | Mikrofon am Kabel durch beide, Ruck zurück | 4,8 |
+| Pop Idol | 200 | Einzel (High Note) | 3,0 | Pirouette, Fingerzeig, Stern mit zwei Bändern | 4,7 |
+| | | Catchy Hook | 3,0 | Note mit Haken am Band, reißt den Gegner heran | 4,7 |
+| | | Chorus | 3,0 | Zwei Lichtbilder singen mit, drei Stimmen flechten sich zum Akkord | 4,8 |
+| | | Earworm | 3,0 | Wurm mit Kopfhörern hüpft vom Mikrofon, beißt und kriecht einmal herum | 4,8 |
+| | 240 | Mehrfach (Pop Beat) | 3,0 | Hoher Kick, Zopfschwung, Hüftstoß, Sprung auf beide Sohlen | 4,7 |
+| | 200 | Final Bow | 2,8 | Sprung ins Rampenlicht, großer Stern fällt hinter den Leisten herab, Verbeugung | 4,8 |
+| | 0 | Fläche (Glitter Burst) | 3,0 | Drehung, je Gegner ein Glitzerball | 4,7 |
+| | 0 | Light Show | 3,0 | Fingerzeig, Lichtkegel fahren auf die Gegner (hinter Figuren und Leisten) | 4,7 |
+| | 0 | Laser Finale | 3,0 | Strahl durch die Reihe, dann gekreuzte Laser vom Boden | 4,7 |
+| | 120 | Durchbohren | 3,0 | Strahl aus dem Mikrofon durch beide | 4,7 |
+| Melody Weaver | 260 | Einzel | 2,6 | Singt in die Glockenblume, drei Noten laufen auf Notenlinien und schlagen als Akkord ein | 4,7 |
+| | | Mehrfach | 2,6 | Haarpeitsche von oben, Ruf aus der Blume, Haarpeitsche von unten, Flügelschlag | 4,8 |
+| | | Fläche | 2,6 | Steigt auf, breitet Haar und Flügel aus, Notenlinien hinter der Reihe, unter jedem Gegner blüht ein Ton auf | 4,7 |
+| | | Durchbohren | 2,6 | Tonspeer mit zwei gewundenen Stimmen durch beide | 4,7 |
+
+Regeln
+- D ist bei Diss Rapper und Pop Idol ein Getter, die Fläche des Pop Idol läuft mit D 0.
+- Mic Drop und Final Bow treffen erst über `sgStrike()`, 380 und 420 ms nach ihrem Effekt: `singer.js` ersetzt die leeren `sgMicDropFx` und `sgFinaleFx` (`ev2/singer/fx.js`) und startet den Clip schon dort.
+- `sgIdolGesture` und `pm4StarFx` (Jubel-Pose) kommen genau zum Treffer und warten, bis der Angriff vorbei ist. Test mit Encore: `python3 tests/hero_atk_t.py zugabe popidol`.
+- Der Fehlschlag-Test vergleicht die Zeit von „Miss!“ mit derselben Karte ohne Sandsturm, nicht mit einem festen D.
+
 ## Dreamweaver (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
 

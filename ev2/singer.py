@@ -22,11 +22,6 @@ R("""  $('#arena').classList.toggle('targeting', S.selKind === 'enemy');
   $('#arena').classList.toggle('heroTargeting', S.selKind === 'hero' || S.selKind === 'both');""")
 R("""(DRAG.kind === 'none' || (DRAG.kind === 'enemy' && alive().length === 1))));""", """(DRAG.kind === 'none' || ((DRAG.kind === 'enemy' || DRAG.kind === 'both') && alive().length === 1))));""")
 R("""heroTargetable(d) ? '<span class="tgt">Any hero</span>' : '';""", """(d.choose || (CND_CTX && CND_CTX.h && typeof sgHeadHeal === 'function' && sgHeadHeal(CND_CTX.h, d))) ? '<span class="tgt sgtgt">Hero or enemy</span>' : heroTargetable(d) ? '<span class="tgt">Any hero</span>' : '';""")
-# Angriffs-Klänge
-R("""        glove:  () => {""", """        sgnote: () => { RG(t, [784, 988, 1175], 0.32, 0.05, 'triangle'); W(t + 0.05, 1200, 3200, 0.18, 0.06, 1.4); TH(t + 0.24, 170, 80, 0.12, 0.2); RG(t + 0.24, [1568], 0.4, 0.03); },
-        sgmic:  () => { NZ(t, 260, 0.9, 0.08, 0.16); W(t + 0.02, 400, 1400, 0.2, 0.1, 0.9); TH(t + 0.2, 120, 46, 0.2, 0.34); NZ(t + 0.2, 900, 1.2, 0.07, 0.12); },
-        sglaser:() => { TH(t, 1800, 600, 0.22, 0.05, 'triangle'); RG(t + 0.05, [1319, 1760, 2637], 0.35, 0.035); W(t + 0.16, 2000, 5200, 0.12, 0.1, 2); TH(t + 0.18, 150, 60, 0.14, 0.22); },
-        glove:  () => {""")
 # Effekt-Klänge
 R("""    roar(c, g, t){""", """    sgmel(c, g, t, o = {}){                               // Melodie-Wechsel: kleiner Akkord je Melodie
       const ch = {melancholy:[57, 60, 64, 69], drive:[62, 66, 69, 74], lament:[60, 64, 67, 72]}[o.m] || [60, 64, 67, 72];

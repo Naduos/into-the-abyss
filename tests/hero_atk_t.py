@@ -1,5 +1,5 @@
 """Heldenangriffe im gebauten Spiel (HATK): Schaden und Trefferzeit gegen eine aeltere Fassung, Sonderfaelle, Aufraeumen.
-usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|tod|vier|fehl|ruhe] [Subklasse ...]
+usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|tod|vier|fehl|ruhe|zugabe] [Subklasse ...]
 Uhr von Hand (tools/hero_atk_view.py), ein Browser zur Zeit, je Kampf neu gestartet. Neue Klasse: Eintrag in CLS."""
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
@@ -18,6 +18,9 @@ CLS = {'templar': ('knight', [('smite', {}), ('Shield Bash', {}), ('Thorns of Ju
        'elemental': ('mage', [('embershot', {}), ('frostneedle', {}), ('sparkinit', {}), ('chainflicker', {}), ('cindertoss', {}), ('infernospiral', {}), ('icebreaker', {}), ('zeroabsolute', {}), ('thunderstorm', {}), ('sunfall', {}), ('magmaeruption', {}), ('embershot', {'kind': 'area'}), ('frostneedle', {'kind': 'area'}), ('sparkinit', {'kind': 'area'}), ('embershot', {'kind': 'pierce'}), ('embershot', {'kind': 'splash'}), ('frostneedle', {'kind': 'splash'}), ('sparkinit', {'kind': 'splash'})]),
        'celestial': ('mage', [('holyspark', {}), ('sacredflame', {}), ('lightconviction', {}), ('wrathjudg', {}), ('wrathheaven', {}), ('starfall', {}), ('holyspark', {'hits': 3}), ('holyspark', {'kind': 'area'}), ('holyspark', {'kind': 'pierce'}), ('holyspark', {'kind': 'splash'}), ('holyspark', {'pre': 'h.m2.wrath=1'}), ('wrathjudg', {'pre': 'h.m2.wrath=1'}), ('starfall', {'pre': 'h.m2.wrath=1'}), ('holyspark', {'pre': 'h.m2.wrath=1', 'hits': 3}), ('holyspark', {'pre': 'h.m2.wrath=1', 'kind': 'area'}), ('holyspark', {'pre': 'h.m2.wrath=1', 'kind': 'pierce'}), ('holyspark', {'pre': 'h.m2.wrath=1', 'kind': 'splash'})]),
        'druid': ('mage', [('thornwhip', {'pre': "h.m2.spirit='wolf'"}), ('c3_snapjaws', {'pre': "h.m2.spirit='wolf'"}), ('c3_bloodfangs', {'pre': "h.m2.spirit='wolf'"}), ('thornwhip', {'pre': "h.m2.spirit='bear'"}), ('c3_ursswipe', {'pre': "h.m2.spirit='bear'"}), ('c3_hoofstrike', {'pre': "h.m2.spirit='deer'"}), ('thornwhip', {'pre': "h.m2.spirit='raven'"}), ('c3_talons', {'pre': "h.m2.spirit='raven'"}), ('c3_widowkiss', {'pre': "h.m2.spirit='spider'"}), ('spiderswarm', {'pre': "h.m2.spirit='spider'"}), ('sp_wolf', {'pre': "h.m2.spirit='bear'"}), ('c3_howlrush', {'pre': "h.m2.spirit='wolf'"}), ('c3_howlrush', {'pre': "h.m2.spirit='raven'"}), ('c3_wildleap', {'pre': "h.m2.spirit='wolf'"}), ('c3_spw_frenzy', {'pre': "h.m2.spirit='deer'"}), ('thornwhip', {'pre': "h.m2.spirit='raven'", 'kind': 'pierce'})]),
+       'dissrapper': ('singer', [('sgmiccheck', {}), ('sgpunchline', {}), ('sgadlib', {}), ('sgmicdrop', {'pre': 'sgS(h).boo=6'}), ('sgcareerender', {}), ('drrapsheet', {'pre': 'E[0].status.weak=2;E[0].status.vulnerable=3'}), ('drexposed', {'pre': 'E[0].status.weak=2;E[0].status.vulnerable=3'}), ('sgmiccheck', {'hits': 4}), ('sgmiccheck', {'kind': 'area'}), ('sgmiccheck', {'kind': 'pierce'}), ('sgmiccheck', {'kind': 'splash'})]),
+       'popidol': ('singer', [('sghighnote', {}), ('sgcatchyhook', {}), ('sgpopbeat', {}), ('sgchorus', {}), ('sgearworm', {}), ('sggrandfinale', {'pre': 'sgS(h).cheer=10'}), ('sgglitter', {}), ('sglightshow', {}), ('sglaser', {'pre': 'sgS(h).cheer=10'}), ('sghighnote', {'hits': 4}), ('sghighnote', {'kind': 'pierce'}), ('sghighnote', {'kind': 'splash'})]),
+       'melody': ('singer', [('sghighnote', {}), ('sgpopbeat', {}), ('sghighnote', {'hits': 4}), ('sghighnote', {'kind': 'area'}), ('sghighnote', {'kind': 'pierce'}), ('sghighnote', {'kind': 'splash'})]),
        'dreamweaver': ('eldritch', [('dw2_lucidstrike', {}), ('falseawakening', {}), ('echostrike', {}), ('sleepwalk', {}), ('nightterror', {}), ('nighthag', {}), ('whispers', {}), ('dreamermustdie', {}), ('echoingassault', {}), ('wakingnight', {}), ('dw2_lucidstrike', {'hits': 4}), ('dw2_lucidstrike', {'kind': 'splash'})])}
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H':'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; }"""
 ERR = []; OK = [0]; FAIL = []
@@ -92,10 +95,17 @@ async def tod(p, specs):   # Held stirbt durch einen echten Gegnerzug, direkt na
         c = await pg.evaluate("()=>{ const h=heroList()[0], s=h.el.querySelector('.sprite>svg.hr-fig'); return {dead:h.dead, hp:h.hp, busy:HATK.busy(h), tf:s?s.style.transform:'', cls:h.el.className, ph:S.phase}; }"); chk(f'{sp} stirbt im Gegnerzug', dead >= 0 and not c['busy'] and not c['tf'] and 'hatk' not in c['cls'], (dead, c)); print(sp, 'tot nach', dead * 33, 'ms', c); await b.close()
 async def fehl(p, specs):   # Miss! (Sandsturm): Wort erst zur Trefferzeit, kein Schaden, Bewegung laeuft, danach sauber
     for sp in specs:
-        hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await play(pg, {'card': cards[0][0]}, 2400); D = await pg.evaluate('s=>HATK.SPEC[s].D', sp)
+        hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); 
         for c, k in [cards[0], (cards[0][0], {'hits': 3}), (cards[0][0], {'kind': 'area'})]:
-            L = await play(pg, {'card': c, **k, 'pre': "S.affix='sandstorm'; rng=()=>0;" + k.get('pre', '')}, 2400); M = [x for x in L if x[2] == 'Miss!']; chk(f'{sp} Fehlschlag {k}', len(M) == (3 if 'hits' in k or 'kind' in k else 1) and M[0][0] > D + 200 and not num(L), L)
+            O = num(await play(pg, {'card': c, **k}, 2400)); L = await play(pg, {'card': c, **k, 'pre': "S.affix='sandstorm'; rng=()=>0;" + k.get('pre', '')}, 2400); M = [x for x in L if x[2] == 'Miss!']; chk(f'{sp} Fehlschlag {k}', len(M) == (3 if 'hits' in k or 'kind' in k else 1) and len(O) >= 1 and abs(min(x[0] for x in O) - M[0][0]) <= 34 and not num(L), (O, L))     # verglichen mit derselben Karte ohne Sandsturm
         await clean(pg, sp + ' Fehlschlag'); await b.close()
+async def zugabe(p, specs):   # Pop Idol: Encore wiederholt den Schlag samt Bewegung, Jubel-Geste und Star-Power-Moment reissen keinen Angriff ab
+    b, pg = await fight(p, {'party': ['singer'], 'specs': ['popidol']}); K = "LG.push([Math.round(CLK.t()-LG.t0),'K',String(((h.el.querySelector('.sprite>svg')||{})._hrk||{}).k)+(HATK.busy(h)?' schlaegt':'')])"
+    for c in ('sgcatchyhook', 'sgchorus', 'sgearworm'):
+        L = await play(pg, {'card': c, 'pre': 'sgS(h).cheer=10'}, 3600, [(1500, "dispatch({t:'sgencore', h:h.id})"), (2160, K)]); N = num(L); k = [x[2] for x in L if x[1] == 'K']; chk(f'{c} Encore', len(N) == 2 and k == ['atk schlaegt'] and any('Encore' in x[2] for x in L), L); await clean(pg, c + ' Encore')
+    for c, q in (('sghighnote', {}), ('sgpopbeat', {}), ('sgglitter', {})):
+        L = await play(pg, {'card': c, **q}, 3000, [(440, 'sgIdolGesture(h); pm4StarFx(h)'), (520, K)]); chk(f'{c} Jubel stoert nicht', [x[2] for x in L if x[1] == 'K'] == ['atk schlaegt'] and num(L), L); await clean(pg, c + ' Jubel')
+    await b.close()
 async def ruhe(p, specs):   # reduzierte Bewegung: keine Bewegung der Figur, Zahl zur selben Zeit wie sonst
     for sp in specs:
         hero, cards = CLS[sp]; R = {}
@@ -115,7 +125,7 @@ async def vier(p, specs):
         for c, k in cards[:9]: L = await play(pg, {'card': c, 'hero': sp, **k}, 2400); chk(f'{sp} 4 Helden {c} {k}', num(L), L)
         await clean(pg, sp + ' 4 Helden'); await b.close()
 async def main():
-    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe']; specs = [x for x in a if x in CLS] or list(CLS)
+    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe', 'zugabe')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe', 'zugabe']; specs = [x for x in a if x in CLS] or list(CLS)
     async with async_playwright() as p:
         for x in parts: await globals()[x](p, specs)
     chk('keine Konsolenfehler', not ERR, ERR[:5]); print('OK', OK[0], 'FAIL', len(FAIL)); sys.exit(bool(FAIL))
