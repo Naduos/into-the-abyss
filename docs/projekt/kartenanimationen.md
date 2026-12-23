@@ -45,6 +45,15 @@ Für alle Stufen:
 
 **Hiebbogen:** eigene Schwungspur nur über `F.trail({part, a, b, t0, t1, w, col, core})`, sie liegt hinter dem Helden und läuft nie über Helm oder Gesicht. Breite `w` nach Seltenheit: Common/Uncommon .26 bis .4 und kurz (`t0` etwa -80), ab Rare .55 bis .66. Die Grundschläge je Subklasse stehen in `CANIM.base(spec, {steel, up, exec, shield})`.
 
+### Kosten (Bildrate bei 4 Helden)
+Prüfbefehl: `GAME=/tmp/x/g.html python3 tools/card_anim_cost.py <subklasse> <held>` (Grenzwert 75 % Mehrkosten je Karte gegenüber derselben Szene ohne Animation, zählt Prozessorbefehle und ist damit unabhängig von der Last des Rechners; noch nicht eingebaute Datei mit `--files <subklasse>`). `--bausteine` misst die Bausteine einzeln.
+- **Teuer ist alles, was die Figur neu zeichnet:** `F.rim` und `F.sweep` am spielenden Helden folgen seiner Haltung (je etwa 20 bis 30 %). Davon höchstens einen Saum und ein Lichtband gleichzeitig, kurz halten, nicht über die ganze Karte.
+- Säume und Lichtbänder der Mitspieler stehen still: die ersten kosten, weitere kaum. Trotzdem je Mitspieler nur eines zur Zeit.
+- Nie `mask`, `clip-path` oder `filter` auf etwas, das sich im Körperteil bewegt. Lichtkanten über `F.gleam` (wandernder Verlauf, fast kostenlos), Zeichnungen über `F.on`, `F.grow`, `F.creep` (fast kostenlos).
+- Alles hinter der Figur (`b:1`) kostet einmal rund 10 %, egal wie viele Teile: also ruhig zusammenlegen statt über die Zeit verteilen. Große Requisiten mit `F.mv`/`F.rise` sind billig.
+- Figuren nur vermessen lassen, was die Bausteine selbst tun; kein eigenes `getBoundingClientRect` in Schleifen, kein `:has()` in Stilregeln.
+- Wer `plain()` in `core.js` ändert oder eine neue Heldenfigur baut: `tests/card_anim_saum_t.py` (Saum aller Figuren punktgenau wie aus der vollen Zeichnung).
+
 ### Drei gute Beispiele (`templar.js`)
 
 - **Lay on Hands** (Common, Ziel): Der Ritter stellt den Hammer ab, geht zum Ziel und legt die leere Hand auf. Erst bei der Berührung läuft ein grüner Saum um das Ziel. Kein Symbol, die Hand erzählt alles.
