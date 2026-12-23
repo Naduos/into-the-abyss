@@ -134,5 +134,8 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   /* Formwechsel: neu liegt deckungsgleich ueber alt (gleicher Elternknoten). Beide spielen den Wandel (Clips morph, morphIn, morphOut, gleiche Dauer), am tiefsten Punkt a..b blendet neu ein. Dauer in ms, danach alt entfernen */
   function swap(old, nu, up, a = .25, b = .36){ const cl = FIG[nu.dataset.hr].clips, nn = up && cl.morphIn ? 'morphIn' : 'morph', D = cl[nn].D * 1000, fade = (e, k, h) => e.animate(k, {duration:D, fill:h ? 'forwards' : 'none'}); play(old, !up && FIG[old.dataset.hr].clips.morphOut ? 'morphOut' : 'morph', {hold:true}); const ms = play(nu, nn); if(!ms) return 0;
     fade(nu, [{opacity:0}, {opacity:0, offset:a}, {opacity:1, offset:b}, {opacity:1}]); fade(old, [{opacity:1}, {opacity:1, offset:b}, {opacity:0, offset:b + .06}, {opacity:0}], true); return ms; }
-  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, body, skirt, chain, val, frames, tracks, part, reg, play, stop, run, swap, FIG, still};
+  /* Standbild: Teile fest in Grundhaltung, nimmt nicht mehr am Takt teil (Echo, Symbole mit Filter) */
+  function pose(html){ const d = document.createElement('div'); d.innerHTML = html; const svg = d.querySelector('svg'), fig = svg && FIG[svg.dataset.hr]; if(!fig) return html;
+    const B = baked(fig); put({b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1}))}, 0); svg.classList.remove('hr-fig'); svg.removeAttribute('data-hr'); return svg.outerHTML; }
+  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, body, skirt, chain, val, frames, tracks, part, reg, play, stop, run, pose, swap, FIG, still};
 })();

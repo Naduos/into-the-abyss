@@ -337,17 +337,15 @@ function statusReg(){
 }
 
 /* ======================= 3. Echo (Spiegelbild) + Memory Shard ======================= */
-/* Augen exakt aus den Avatar-SVGs: [x, y, Groesse] im Avatar-viewBox; Spiegelung uebernimmt die Gruppe. Fehlende Subklasse: Echo ohne Augenleuchten. */
-const EYES = {"templar":[[64,35.3],[76,35.3]],"barbarian":[[53.6,38.7],[69.9,38.5]],"gladiator":[[53.5,55],[70.5,55]],"elemental":[[56.2,58.5],[67.8,58.5]],"druid":[[55.8,41],[68.4,41]],"celestial":[[56.2,58.5],[67.8,58.5]],"thief":[[57.4,60],[66.8,60]],"assassin":[[56.4,64],[67.6,64]],"deathbringer":[[56,56.2,1.3],[66.9,55.3,1.3]],"deadeye":[[54.7,43.2],[67.8,43]],"stormweaver":[[53.9,42.6],[67.4,42.6]],"rift":[[53,42.6],[67.6,42.6]],"knockout":[[57,44.1],[67,44.1]],"drunkmaster":[[42,44],[57.6,44.3]],"nightfighter":[[54.6,41.9],[69,41.8]],"acolyte":[[54.2,55.5],[69.3,55.3]],"dreamweaver":[[55.7,47.9],[68.3,47.9]],"tidecaller":[[55.5,44.4],[69,44.4]],"melody":[[54.5,70.7,1.3],[66.8,70.7,1.3]],"dissrapper":[[57.2,41.8],[70.9,41.9]],"popidol":[[55.6,40.7],[68.4,40.7]]};
 const CLS_COL = {knight:'#d8b03a', mage:'#4ab0ff', assassin:'#c05ae8', ranger:'#5ac85a', brawler:'#e8803a', soulbinder:'#4ac8b0', eldritch:'#8a5ad8', singer:'#ff7ab8'};
 const specCol = spec => { try { for(const c in SPECS) if(SPECS[c].some(s => s.id === spec)) return CLS_COL[c] || '#8a8a8a'; } catch(x){} return '#8a8a8a'; };
 const uidS = s => (typeof svgUid === 'function' ? svgUid(s) : s);
 const inner = s => s.replace(/^\s*<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-function avatar(spec){ let a = typeof SPEC_ART !== 'undefined' && SPEC_ART[spec]; if(typeof a === 'function') a = a(); return a ? uidS(a) : ''; }
+function avatar(spec){ let a = typeof SPEC_ART !== 'undefined' && SPEC_ART[spec]; if(typeof a === 'function') a = a(); return a ? uidS(HR6.pose(a)) : ''; }
 function echoSvg(spec){
   const a = avatar(spec); if(!a) return '';
   const m = a.match(/viewBox="([-\d. ]+)"/), vb = m ? m[1].trim().split(/\s+/).map(Number) : [0, 0, 150, 176];
-  const inn = inner(a), id = 'omE' + (++uidN), cx = vb[0] + vb[2] / 2, E = EYES[spec] || [];
+  const inn = inner(a), id = 'omE' + (++uidN), cx = vb[0] + vb[2] / 2, E = HRH.EYES[spec] || []   /* Augen der Figuren: c30/hero_rev/hook.js */;
   const X = f => r2(vb[0] + vb[2] * f), Y = f => r2(vb[1] + vb[3] * f);
   const crk = `M${X(.3)} ${Y(.34)} l9 7 l-3 9 l8 5 M${X(.66)} ${Y(.55)} l-8 5 l3 8 l-7 6 M${X(.42)} ${Y(.8)} l7 -6 l6 4`;
   const smoke = [.22, .4, .58, .76].map((f, i) => `<path class="om-smoke" d="M${X(f) - 12} ${Y(.97)} q6 -${14 + i * 3} 12 -${6 + i * 2} q6 ${8 - i} 12 ${6 + i * 2}" fill="#0a080e" stroke="#050308" stroke-width="1.2" opacity=".85"/>`).join('');
@@ -837,7 +835,7 @@ try { if(typeof mm2Eye === 'function'){ const _e = mm2Eye; mm2Eye = function(){ 
 
 /* Fluss-CSS des Bodens (Hintergrund "The Deep") */
 
-return {svg, pose, idle, flick, LID_OPEN, TW, EYES, IC, ICON_KEYS, statusReg, echoSvg, shardSvg, srcIcon, specCol, bgPhase, snd, run, layer, ctr, eyeP, vb, ringPos,
+return {svg, pose, idle, flick, LID_OPEN, TW, get EYES(){ return HRH.EYES; }, IC, ICON_KEYS, statusReg, echoSvg, shardSvg, srcIcon, specCol, bgPhase, snd, run, layer, ctr, eyeP, vb, ringPos,
   charge, stare, grasp, storm, lance, blink, watch, learn, forget, shardAbsorb, echoIn, echoOut, phase, intro, death, blackout, blackoutLift, finale, caption, apply, idleKick, menuScar, MENU, ACH, swapArt};
 })();
 const ommaApply = OMMA.apply, ommaCharge = OMMA.charge, ommaStare = OMMA.stare, ommaGrasp = OMMA.grasp, ommaShardStorm = OMMA.storm, ommaLance = OMMA.lance, ommaBlink = OMMA.blink, ommaWatch = OMMA.watch,

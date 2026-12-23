@@ -46,16 +46,8 @@ function mm2FaceHtml(h){
   try { const svg = (h.spec && SPEC_ART[h.spec]) || SVG[clsOf(h.id)] || ''; return svg ? svgUid(svg) : ''; } catch(e){ return ''; }
 }
 /* Gesicht-Ausschnitt: pro Spec (x-Verschiebung, y-Start, Kantenlaenge als Anteil der Figurbreite/-hoehe); Kronen/Geweihe werden uebersprungen */
-const MM2_FACE = {elemental:{top:.19, w:.62, dx:0}, druid:{top:.13, w:.66, dx:0}};
-/* Der Ausschnitt wird in einem unsichtbaren, voll deckenden Container berechnet (unabhaengig von Einblend-Animation/Layout des Titels) */
-function mm2FaceBox(svg, spec){
-  const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:1;pointer-events:none';
-  const c = svg.cloneNode(true); c.removeAttribute('width'); c.removeAttribute('height'); c.style.cssText = 'display:block;width:200px;height:200px;opacity:1';
-  probe.appendChild(c); document.body.appendChild(probe);
-  try { const b = (typeof avatarBox === 'function' && avatarBox(c)) || c.getBBox(); if(!b || !b.width) return null;
-    const o = MM2_FACE[spec] || {top:.02, w:.8}, side = Math.min(b.width * o.w, b.height * .5) , cx = b.x + b.width / 2 + (o.dx || 0) * b.width, top = b.y + b.height * (o.top || 0) - side * .04;
-    return [cx - side / 2, top, side, side]; } catch(e){ return null; } finally { probe.remove(); }
-}
+/* Gesichtsausschnitt der Figuren: HRH.face (c30/hero_rev/hook.js) */
+function mm2FaceBox(svg, spec){ return HRH.face(spec) || null; }
 function mm2CropFaces(root){
   root.querySelectorAll('.mm2-face svg').forEach(svg => {
     try { const v = mm2FaceBox(svg, svg.closest('.mm2-face').dataset.spec); if(!v) return;
@@ -229,10 +221,10 @@ function mm2Live(){
   if(!MM2L.raf) MM2L.raf = requestAnimationFrame(mm2Loop);
 }
 document.addEventListener('visibilitychange', () => { if(!document.hidden) mm2Live(); });
-/* Helden: alle spielbaren Subklassen (ohne Soulbinder und gesperrte), moeglichst andere als beim letzten Oeffnen */
+/* Helden: alle spielbaren Subklassen (ohne gesperrte), moeglichst andere als beim letzten Oeffnen */
 function mm2HeroPool(){
   const out = [];
-  try { for(const cls in SPECS){ if(cls === 'soulbinder') continue; (SPECS[cls] || []).forEach(sp => { if(sp && sp.id && !sp.locked && SPEC_ART[sp.id]) out.push(sp.id); }); } } catch(e){}
+  try { for(const cls in SPECS){ (SPECS[cls] || []).forEach(sp => { if(sp && sp.id && !sp.locked && SPEC_ART[sp.id]) out.push(sp.id); }); } } catch(e){}
   return out;
 }
 tiHeroes = function(){
@@ -248,7 +240,6 @@ tiHeroes = function(){
     const p = TI_SPOTS[i]; let art = SPEC_ART[k]; if(typeof art === 'function') art = art();
     const el = document.createElement('div'); el.className = 'ti-hero mm2-hero';
     el.style.cssText = `left:${p.x}px;top:${p.y}px;z-index:${p.z};transform:translate(-50%,-100%) scale(${p.flip ? -p.s : p.s},${p.s})`;
-    el.style.setProperty('--mm2d', (-(i * 1.37) % 4).toFixed(2) + 's');
     el.innerHTML = `<div class="mm2-lean"><div class="sprite">${svgUid(art)}</div></div><i class="ti-shadow"></i>`;
     st.appendChild(el); T.push({spec:k, el, m2:{}, status:{}});
   });

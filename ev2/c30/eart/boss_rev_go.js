@@ -373,7 +373,7 @@ const BRG_SHARD = (() => {
   const {n, C, uid, form:form0, f} = BRG, K = '#120818', form = (...a) => form0(...a).split(BRG.OL).join(K);
   const inn = s => s.replace(/^\s*<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   return (srcs, spec) => { if(!Array.isArray(srcs)) srcs = srcs ? [srcs] : []; const u = uid(), col = OMMA.specCol(spec), cx = 42, cy = 54, R = 21;
-    let a = spec && typeof SPEC_ART !== 'undefined' && SPEC_ART[spec]; if(typeof a === 'function') a = a(); a = a ? (typeof svgUid === 'function' ? svgUid(a) : a) : ''; const m = a && a.match(/viewBox="([-\d. ]+)"/), vb = m ? m[1] : '0 0 150 176';
+    let a = spec && typeof SPEC_ART !== 'undefined' && SPEC_ART[spec]; if(typeof a === 'function') a = a(); a = a ? svgUid(HR6.pose(a)) : ''; const m = a && a.match(/viewBox="([-\d. ]+)"/), vb = m ? m[1] : '0 0 150 176';
     const vis = srcs.length > 4 ? srcs.slice(0, 3) : srcs, more = srcs.length - vis.length, k = vis.length + (more ? 1 : 0), slot = i => { const q = (-90 + i * 360 / Math.max(1, k)) * Math.PI / 180; return [n(cx + Math.cos(q) * R), n(cy + Math.sin(q) * R)]; };
     const disc = `<circle r="10.6" fill="#1a1030" stroke="${K}" stroke-width="2"/><circle r="9" fill="none" stroke="#ffcf5a" stroke-width="1.2"/>`;
     const on = vis.map((s, i) => { const [x, y] = slot(i); return `<g class="om-src" data-i="${i}" transform="translate(${x} ${y})">${disc}${OMMA.srcIcon(s, 15)}</g>`; }).join('') + (more ? (([x, y]) => `<g transform="translate(${x} ${y})">${disc}<text y="4" text-anchor="middle" font-family="'Abyss Serif',Georgia,serif" font-weight="700" font-size="11" fill="#ffe9a8">+${more}</text></g>`)(slot(vis.length)) : '');
