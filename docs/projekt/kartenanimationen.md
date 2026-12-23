@@ -94,72 +94,6 @@ CANIM.reg('templar', {
 5. Datei in `ev2/card_anim.py` eintragen (läuft in `post29.py` nach `hero_atk.py`), bauen, `python3 tools/kartenanim.py` laufen lassen.
 6. Im fertigen Spiel prüfen: `card_anim_t.py` erneut, `tests/card_anim_coop_t.py <subklasse> <held> host|gast` (zwei Fenster), `tests/card_anim_real_t.py <subklasse> <held>` (Bildrate, Licht 0/1/2, reduzierte Bewegung, 4 Helden).
 
-## Noten Gladiator (`card_anim/gladiator.js`)
-
-59 Karten, je Karte 6 bis 8 Bilder vergrößert angesehen (Wald, ein Held) und neben die Thornwarden-Karten gleicher Seltenheit gehalten. Alle Karten im Video mit drei Gegnern und Mitspieler, abwechselnd Wald und Nacht. Schallwelle vom Schild, Pulsschlag und beide Totenschädel überarbeitet. Bereits vorhandene eigene Animationen (gbarrage, gaegiscata) unverändert. Eigenbewertung durch den Zeichner.
-
-| Karte | Schlüssel | Seltenheit | Note | Handlung | Anmerkung |
-|---|---|---|---|---|---|
-| Shield Up | gshieldup | Common | 4,8 | reißt den Schild vor Gesicht und Brust hoch, der Stern blitzt, er stemmt sich dagegen |  |
-| Counterattack | gcounterattack | Common | 4,7 | fängt den Hieb erst mit dem Schild ab, dass es funkt, dann sticht er durch die Lücke | Parade ist kurz |
-| Arena Guard | garenaguard | Common | 4,8 | stellt sich ins Tor: hinter ihm wächst ein Steinbogen der Arena aus dem Sand, der Schild schließt die Mitte |  |
-| Crowd Favorite | gcrowdfav | Common | 4,8 | verneigt sich, von den Rängen fliegen Rosen |  |
-| Defensive Stance | gdefstance | Common | 4,8 | duckt sich hinter den Schild und legt den Dreizack über den Rand, bereit zum Stich |  |
-| Trident Jab | gquickjab | Common | 4,7 | geduckt: ein kurzer schneller Stich schräg von unten, drei Lichtpunkte an den Zinken | bewusst knapp, drei kurze Stiche |
-| Challenge the Crowd | gchallcrowd | Common | 4,8 | schlägt mit dem Schaft auf den Schild und winkt die Gegner heran |  |
-| Arena Veteran | gveteran | Common | 4,8 | zieht den Helm gerade, der Busch schlägt aus, alter Lorbeer wächst um ihn |  |
-| Finishing Move | gfinishing | Common | 4,7 | Sprung über das Ziel, der Dreizack nagelt es am Boden fest und bleibt einen Augenblick stecken |  |
-| Shield Slam | gshieldbash | Common | 4,8 | der Schild prallt mit der ganzen Fläche auf, sein Stern bleibt als Abdruck stehen |  |
-| Crowd Pleaser | c3_crowdpleaser | Common | 4,8 | wirbelt den Dreizack über der Hand, sticht zu, und die Ränge werfen Rosen und Münzen |  |
-| Throw the Gauntlet | c3_gauntlet | Common | 4,8 | zieht den Panzerhandschuh und wirft ihn dem Gegner vor die Füße |  |
-| Lunge | c3_lunge | Common | 4,8 | tiefer Ausfallschritt, der ganze Körper streckt sich in eine Linie |  |
-| Riposte | griposte | Uncommon | 4,8 | lenkt den Hieb am Schild vorbei und stößt mit dem Schaftende nach, zwei Klingenlichter kreuzen sich |  |
-| Combat Momentum | gcombatmom | Uncommon | 4,8 | tänzelt links, rechts, der Schild lädt sich blau auf und ein Blitz springt vom Rand in den Dreizack |  |
-| Gladiator's Challenge | gglchallenge | Uncommon | 4,8 | senkt den Dreizack und zeigt der Reihe nach auf die Gegner, dann rammt er ihn neben sich in den Sand |  |
-| Punishing Blow | gpunishing | Uncommon | 4,7 | reißt den Schild über den Helm und schmettert ihn mit der Kante herunter |  |
-| Sandstorm Tactics | gsandstorm | Uncommon | 4,8 | tritt Sand hoch und dreht den Umhang: ein Wirbel verschluckt ihn, nur der Dreizack blitzt heraus |  |
-| Duelist's Rhythm | gduelist | Uncommon | 4,8 | schlägt den Takt: Schaft, Schild, Schaft. Jeder Schlag wirft einen Ring, der letzte zwei gekreuzte Klingenlichter |  |
-| Arena Bloodshed | gbloodshed | Uncommon | 4,8 | bohrt den Dreizack hinein und zieht das Blut am Schaft entlang zu sich |  |
-| Unshaken | gunshaken | Uncommon | 4,8 | stemmt sich ein, drei Druckwellen brechen an ihm, hinter ihm steht der Fels |  |
-| Momentum Breaker | gmombreaker | Uncommon | 4,9 | sprengt die eigene Deckung ab: blaue Schildsplitter schießen mit dem Stich ins Ziel |  |
-| Shieldstrike | gshieldstrike | Uncommon | 4,8 | drei Schilde aus Licht laufen ihm voraus, der echte schlägt als letzter ein |  |
-| Tactical Opening | gtactical | Uncommon | 4,7 | zeichnet mit den Zinken einen Plan in den Sand: Linie, Pfeil, Kreuz beim Gegner | Linie im Sand, ruhigste Karte der Klasse |
-| Prize Fighter | c3_prizefighter | Uncommon | 4,8 | fängt mit dem Schild den Preis der Ränge: ein praller Beutel plumpst hinein, Münzen spritzen |  |
-| False Opening | c3_feint | Uncommon | 4,8 | lässt eine Lücke: sein Trugbild öffnet links die Deckung, er selbst steht geduckt rechts dahinter |  |
-| Press the Advantage | c3_press | Uncommon | 4,7 | zwei Stöße hintereinander treiben den Gegner zurück, Pfeile aus Licht laufen am Boden mit | zweiter Stoß nur wenig anders |
-| Crowd's Verdict | sf_gift_gl_off | Uncommon | 4,8 | stößt den Dreizack zum Himmel, die Ränge richten: ein goldener Dreizack fällt auf das Ziel | goldener Dreizack kommt kurz hinter der Lebensleiste hervor |
-| Gilded Scutum | sf_gift_gl_def | Uncommon | 4,8 | ein vergoldetes Scutum fällt vom Himmel und steht vor ihm im Sand |  |
-| Champion's Strike | gchampstrike | Rare | 4,8 | Meisterstoß: hoher Sprung, goldener Dreizack, beim Aufprall springt der Siegerkranz auf |  |
-| Iron Gladiator | gironglad | Rare | 4,9 | schlägt mit der Faust auf Helm und Brust: Eisen legt sich Platte um Platte auf ihn, hinter ihm steht der große Helm |  |
-| Arena Dominance | garenadom | Rare | 4,8 | pflanzt das Banner der Arena, dreht den Dreizack zu den Rängen, alle Gegner sehen her |  |
-| Bloodied Champion | gbloodchamp | Rare | 4,8 | blutender Gladiator senkt den Kopf und rammt den Helm hinein |  |
-| Perfect Defense | gperfectdef | Rare | 4,9 | Schild steht, Facette um Facette schließt sich ein Diamant um ihn |  |
-| Gladiator's Endurance | gendurance | Rare | 4,8 | geht erschöpft in die Knie, das Herz schlägt zweimal, er drückt sich am Dreizack hoch | Umriss pocht statt Pulslinie |
-| Crushing Counter | gcrushcounter | Rare | 4,8 | blockt, geht tief und reißt den Schild von unten hoch: das Ziel hebt ab |  |
-| Battle Adaptation | gadapt | Rare | 4,8 | dreht den Schild einmal um die Hand: Rot läuft links herum, Blau rechts herum |  |
-| Shield Explosion | gshieldexpl | Rare | 4,9 | rammt den Schild hinein, seine ganze Kraft platzt in Ringen und Platten nach außen |  |
-| Sponsor's Favor | c3_sponsor | Rare | 4,8 | unterschreibt: der Vertrag rollt sich auf, das Siegel klatscht darauf, Goldstücke folgen |  |
-| Single Combat | c3_single | Rare | 4,8 | wirft den Handschuh, um beide schließt sich ein brennender Kreis im Sand |  |
-| To the Death | c3_todeath | Rare | 4,8 | küsst die Schneide, zieht eine Linie in den Sand: bis hierher, bis zum Tod. Ein Schädel steigt aus der Linie | Schädel steht hinter der Schulter |
-| Testudo | gtestudo | Rare | 4,8 | Schildkröte: vor ihm, über ihm, neben ihm rasten rote Scuta ein, bis nur Speerspitzen herausschauen |  |
-| Colosseum Champion | gcolosseum | Epic | 4,9 | hebt den Pokal, hinter ihm wächst die Tribüne |  |
-| Endless Duel | gendlessduel | Epic | 4,8 | Duell ohne Ende: jeder Treffer zieht eine Schleife der liegenden Acht um beide, die letzte schließt sie |  |
-| Unbreakable Champion | gunbchamp | Epic | 4,8 | der goldene Schild rastet vor ihm ein, dreimal prallt etwas ab, die Krone setzt sich darauf |  |
-| Crowd's Roar | gcrowdroar | Epic | 4,8 | breitet die Arme aus, der Jubel der Ränge läuft als Welle von links nach rechts und trägt ihn hoch |  |
-| Grand Counter | ggrandcounter | Epic | 4,8 | drei Klingen prallen in den Schild, er wirft sie zurück und stößt selbst hinterher |  |
-| Arena Execution | garenaexec | Epic | 4,8 | Hinrichtung: er springt, über ihm fällt das Beil der Arena in einer Linie mit dem Dreizack | Beil ragt in die Statusleiste, wenn der Gegner klein ist |
-| Master of Combat | gmaster | Epic | 4,8 | Stich links, Stich rechts, beide bleiben als Lichtbilder stehen, dann stößt er den glühenden Dreizack hoch |  |
-| Counterhit | gcounterhit | Epic | 4,8 | aus dem Schild fahren Stacheln, ein fremdes Schwert zerbricht daran |  |
-| Coup de Grâce | c3_coup | Epic | 4,8 | Gnadenstoß: alles hält still, ein einzelner senkrechter Lichtstrich, dann rieseln Rosenblätter und eine Krone rollt |  |
-| Thumbs Down | c3_thumbs | Epic | 4,9 | streckt die Faust vor und wartet auf das Urteil: neben dem Duellgegner ruckt der Daumen; zeigt er nach unten, stürmt er los und vollstreckt, sonst zeigt er nach oben | Daumen dreht je nach Ausgang, danach vollstreckt er selbst |
-| King of the Arena | gking | Legendary | 4,9 | legt den roten Königsmantel um, die Krone sinkt auf den Helm, hinter ihm steht der Thron | Krone fällt kurz hinter den Energiekugeln |
-| Final Showdown | gshowdown | Legendary | 4,9 | letzter Akt: zwei Gladiatoren aus Licht laufen gegeneinander, Blitze zwischen ihnen, dann reißt der Stoß alles auf |  |
-| The People's Champion | gpeople | Legendary | 4,9 | kniet ab, die Ränge werfen Herzen, sie schließen einen Kreis um ihn und werden zu Schilden aus Licht |  |
-| Titan's Shieldstrike | gtitanstrike | Legendary | 4,9 | der Schild wächst zum Turm aus Gold und schiebt die ganze vordere Reihe | Schild verdeckt kleine Gegner einen Moment |
-| Undefeated | c3_undefeated | Legendary | 4,8 | Lorbeerkranz und roter Stern stehen über ihm, das Band wickelt sich um ihn, er stößt den Dreizack in den Himmel |  |
-| Sudden Death | c3_sudden | Legendary | 4,8 | Himmel zu: ein Blitz schlägt zwischen beide, hinter jedem steht der Tod als violetter Schädel | je ein Schädel hinter beiden Duellanten |
-| Unbreachable | gunbreach | Legendary | 4,9 | hinter ihm schließt sich ein eisenbeschlagenes Tor, der Schild ist das Schloss |  |
-
 ## Noten Nightblade und gemeinsame Assassin-Karten (`card_anim/assassin.js`)
 
 72 Karten, davon 8 gemeinsame mit eigener Geste. Je Karte 5 bis 9 Bilder vergrößert angesehen, nach den Korrekturen ein zweites Mal neben den Thornwarden-Karten gleicher Seltenheit. Nach der Durchsicht: Weg in den Rücken in vier Arten (Bodenschatten, Umhangschwung mit Schattenfahnen, Durchgleiten mit Nachbild, Satz mit Rolle), Rauchbank statt Klumpen. Shadow Clone und die bestehenden Hinrichtungen bleiben unverändert. Dazu Nacht mit zwei Helden (jede zweite Achtergruppe im Video) und Stichprobe mit 4 Helden. Eigenbewertung durch den Zeichner.
@@ -380,6 +314,145 @@ Gemeinsame Mage-Karten in dieser Fassung:
 | King's Ransom | kingsransom | Legendary | 4,8 | fesselt den Gegner Schlag um Schlag: Kette, Kette, dann das gekrönte Schloss | vorn |  |
 | Millionaire's Gambit | millionaire | Legendary | 4,8 | wirft erst Goldstücke, dann Edelsteine: jeder Einsatz größer, der letzte ist ein Diamant | vorn |  |
 | Break the Bank | th2_breakbank | Legendary | 4,9 | der Beutesack kracht gegen eine Tresortür vor dem Gegner: sie birst, das Gold bricht heraus | vorn |  |
+
+## Noten Barbarian (`card_anim/barbarian.js`)
+
+66 Karten, je Karte 6 bis 9 Bilder vergrößert neben den Thornwarden-Karten gleicher Seltenheit angesehen. Nach der Durchsicht im Hauptchat neu: Blutwoge (bricht mit Krone, vorn und hinten geteilt), Schreie (volle Bögen aus dem offenen Mund, Boden geht mit), Drehungen (voller Rundschlag der Axt statt gestauchter Figur). Alle Karten im Video mit drei Gegnern und Mitspieler, abwechselnd Wald und Nacht; fünf Karten in den Wutstufen 1 bis 3. Eigenbewertung durch den Zeichner. 23.12. Axtführung nach Regel 1f neu: alle Axtschläge kommen von oben oder schräg über die Schulter (kein Rundschlag aus der Hüfte mehr), beide Fäuste am Stiel, Blatt vor dem Gegner; Ebenen aller 66 Karten mit Mitspieler und drei Gegnern nachgemessen (mindestens die Hälfte des Effekts sichtbar, meist über 60 %).
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Anmerkung |
+|---|---|---|---|---|---|
+| Axe Cleave | axecleave | Common | 4,8 | knapper Hieb über die Schulter, schräg nach unten | knapper Hieb über die Schulter, schräg nach unten, beidhändig |
+| Reckless Swing | recklessswing | Common | 4,9 | dreht sich einmal ganz mit der Axt, trifft, und der Schwung reißt ihn selbst aus dem Stand | Axt kreist über dem Kopf, der Hieb reißt ihn mit |
+| Blood Rush | bloodrush | Common | 4,7 | ballt die Faust vor sich, das Blut schießt durch den Arm bis in die Brust, dann reißt er die Faust hoch | Adern am Arm klein, der Farbsaum trägt den Moment |
+| Savage Roar | savageroar | Common | 4,8 | beugt sich vor und brüllt die Gegner an, der Schall rollt flach über den Boden zu ihnen | Axt aufrecht zur Seite gestellt |
+| Deep Wound | deepwound | Common | 4,8 | schlägt von oben ein und zieht die Klinge nach unten durch: die Wunde klafft und tropft weiter | Überkopfschlag, dann zieht er die Klinge nach unten durch |
+| Blood Feast | bloodfeast | Common | 4,9 | zieht eine Keule vom Gürtel, beißt ab, kaut, wirft den Knochen weg |  |
+| Wild Charge | wildcharge | Common | 4,8 | senkt den Kopf wie ein Stier und rammt das Ziel mit der Schulter weg | Axt quer in beiden Händen, Schulter voran |
+| War Cry | bwarcry | Common | 4,8 | setzt das Kriegshorn an und bläst, die Töne steigen schräg nach oben und zünden die Schneiden der Axt |  |
+| Bloodletting | bloodletting | Common | 4,8 | legt die Axt quer und zieht den Unterarm über die Schneide: es tropft, die Lache unter ihm glüht auf |  |
+| Bloodied Advance | bloodiedadv | Common | 4,8 | stapft heran, jeder Tritt lässt einen blutigen Abdruck, dann hakt er die Axt ein und zieht das Ziel zu sich | Überkopfschlag und Rückzug |
+| Thunderous Bellow | wc_bellow | Common | 4,8 | stampft auf und brüllt nach oben: die Erschütterung läuft unter den Gegnern durch und wirft Brocken hoch | stößt das Stielende auf den Boden |
+| Open Veins | bb_openveins | Common | 4,7 | fängt das Blut an seinem Arm in der Faust und schleudert es dem Ziel ins Gesicht |  |
+| Bloodletter | bloodletter | Uncommon | 4,8 | reißt die Klinge von unten hoch: aus der Wunde steigt eine Blutfontäne und regnet nieder | schräger Hieb, tief durchgezogen |
+| Unrelenting Rage | unrelenting | Uncommon | 4,8 | ballt die Faust, sie fängt Feuer, er hält sie hoch und lässt nicht nach |  |
+| Berserker's Charge | berserkcharge | Uncommon | 4,8 | schleift die Axt funkenschlagend hinter sich her und schlägt aus dem Lauf über Kopf zu | Sprung mit Überkopfschlag |
+| Intimidating Presence | intimidating | Uncommon | 4,8 | tritt vor, senkt den Kopf und starrt: hinter ihm wächst sein Schatten, die Gegner weichen | nachts mit rotem Rand nachgebessert |
+| Blood Pact | bbloodpact | Uncommon | 4,8 | schneidet sich in die Hand und schlägt sie auf den Boden: der Blutkreis leuchtet, zwei Runen steigen auf |  |
+| Bone Crusher | bonecrusher | Uncommon | 4,8 | dreht die Axt auf den Rücken und drischt sie flach wie einen Hammer nieder, Knochen splittern |  |
+| Last Stand | blaststand | Uncommon | 4,8 | drei Pfeile stecken in seiner Brust; er spannt sich an und sie brechen heraus |  |
+| Blood Recovery | bloodrecovery | Uncommon | 4,8 | zieht vergossenes Blut mit der Hand vom Boden zurück in sich hinein, die Wunde an der Brust schließt sich |  |
+| Brutal Drag | brutaldrag | Uncommon | 4,9 | wirft eine Hakenkette aus der Faust und reißt das Ziel mit beiden Armen zu sich, er selbst bleibt stehen |  |
+| Blood for Blood | bloodforblood | Uncommon | 4,8 | schlägt sich mit der Faust an die Brust: das Blut spritzt heraus und kreist um ihn |  |
+| Scent of Blood | c3_scentblood | Uncommon | 4,8 | reckt die Nase vor und wittert: rote Duftfäden ziehen von den Gegnern zu ihm |  |
+| Bloodforged Fury | sf_gift_bb_off | Uncommon | 4,8 | legt die Axt quer und zieht den Wetzstein über die Schneide, Funken sprühen, die Schärfe blitzt |  |
+| Bloodforged Resolve | sf_gift_bb_def | Uncommon | 4,8 | stößt den Axtstiel auf und brüllt den Schildwall herbei: vor jedem Helden stellt sich ein gehörnter Helm auf Stahl | Schild steht vor den Beinen |
+| Echoing Cleave | wc_echocleave | Uncommon | 4,8 | ein Hieb, und der Schrei schlägt ihn noch einmal: ein Abbild aus Schall holt hinter ihm nach | schräger Hieb |
+| Rally the Warband | wc_rally | Uncommon | 4,8 | reißt die Axt mit beiden Händen in die Höhe, hinter jedem Helden schießt ein Feldzeichen aus dem Boden |  |
+| Executioner's Axe | execaxe | Rare | 4,9 | hebt die Axt langsam mit beiden Händen, die Schneide blitzt, dann fällt sie senkrecht | steiler Fall von ganz oben |
+| Blood Rage | bloodrage | Rare | 4,8 | schüttelt den Kopf, bis er brennt: eine große Flamme steht hinter dem Schädel |  |
+| Rampage | brampage | Rare | 4,8 | Amoklauf: erst das Stielende in den Leib, dann hört die Schneide nicht mehr auf | schneller Einhandhieb statt Stoß mit dem Stielende, freier Arm schwingt gegen |
+| Bloodlust | bbloodlust | Rare | 4,8 | leckt das Blut von der Klinge, dann schlagen drei Kraftwellen durch ihn |  |
+| Fearless | fearless | Rare | 4,8 | breitet die Arme aus und brüllt mit offener Brust: die Schattenhände der Angst zerstieben an ihm |  |
+| Carnage | carnage | Rare | 4,9 | springt hoch und schlägt ein, alles rundum wird rot |  |
+| Blood Transfusion | transfusion | Rare | 4,7 | zwei Herzen: das Blut läuft vom schwachen in das starke, der Schlag geht durch den ganzen Körper | zwei Herzen sind Bildzeichen, aber in den Händen gehalten |
+| Unstoppable | bunstoppable | Rare | 4,9 | eine Mauer wächst vor ihm hoch, er geht mit der Schulter hindurch |  |
+| Blood-Crazed Charge | crazedcharge | Rare | 4,9 | wirbelt als Kreisel quer durchs Feld und reißt das Ziel im Schwung herum | zwei Kreise über dem Kopf, dann der Hieb |
+| Ruinous Cleave | ruinouscleave | Rare | 4,9 | der Hieb öffnet alle Wunden auf einmal: das Blut springt in die Klinge, sie glüht auf | schräger Hieb, lange tief gehalten |
+| Tear Open | c3_tearopen | Rare | 4,7 | packt mit der bloßen Faust zu und reißt die Wunde quer auf | Axt hoch erhoben, die freie Hand reißt; Statuskachel daneben zieht den Blick |
+| Blood Howl | wc_howl | Rare | 4,9 | wirft den Kopf in den Nacken und heult: hinter ihm geht ein roter Mond auf, den Gegnern tropft das Blut |  |
+| Rising Chorus | wc_chorus | Rare | 4,9 | stimmt den Kriegsgesang an: zwei Ahnen aus Licht singen links und rechts hinter ihm mit, Wärme strömt zu den Helden |  |
+| Sanguine Cleave | bb_sanguine | Rare | 4,8 | streift sein Blut über die Klinge und schlägt aus der Ferne: eine rote Sichel fliegt los | Hieb über die Schulter im Stand, das Blut fliegt aus der Schneide zum Gegner |
+| Blood Tide | bb_bloodtide | Rare | 4,8 | hebt die Arme: hinter ihm steigt eine Blutwoge auf und legt sich um seine Beine |  |
+| Mountain Splitter | mountainsplit | Epic | 4,9 | springt hoch und spaltet den Boden: der Riss läuft unter dem Ziel durch, zwei Felsplatten klappen auf |  |
+| Endless Fury | endlessfury | Epic | 4,8 | stampft auf, ein Feuerring schließt sich um ihn und dreht sich |  |
+| Bloodstorm | bloodstorm | Epic | 4,8 | Klingensturm unter einer Blutwolke: jeder Treffer lässt es stärker regnen | Kreis über dem Kopf in den Hieb |
+| Berserker's Heart | berserkheart | Epic | 4,8 | greift sich an die Brust: das brennende Herz schlägt sichtbar, zwei Hörner aus Glut wachsen über ihm |  |
+| Rupture | rupture | Epic | 4,8 | rammt die Speerspitze hinein, hält einen Atemzug, dann platzt die Wunde von innen auf | beidhändiger Stich mit der Dornspitze |
+| Warpath | warpath | Epic | 4,7 | zieht sich mit der Hand die Kriegsbemalung durchs Gesicht, sie leuchtet; dann brüllt er drei Krallenspuren in die Luft | Krallen ziehen kurz über die Axtklinge |
+| Blood Reaper | bloodreaper | Epic | 4,9 | Schnitter: die Axt greift hinter das Ziel und mäht zu ihm zurück, eine riesige rote Sense folgt der Klinge | Hieb und Rückzug mit der Klinge |
+| Blood-Soaked Frenzy | soakedfrenzy | Epic | 4,7 | hält die blutige Axt über sich, das Blut läuft über Haar, Gesicht und Brust, darunter glühen die Augen auf | Axt waagerecht, Energiekugeln frei |
+| Butcher's March | butchermarch | Epic | 4,7 | Schlachter: kurze Beilhiebe senkrecht von oben, bei jedem Schritt zieht er das Stück näher | schnelle Einhandhiebe |
+| Reclaim the Blood | reclaimblood | Epic | 4,8 | kniet nieder, das Blut fließt von allen Seiten in seine offene Hand und wird dort zum Herzen, er drückt es an die Brust |  |
+| Ironless Berserker | ironless | Epic | 4,9 | spannt sich an und sprengt die eigene Rüstung vom Leib: Brustplatte, Schulterstücke und Schienen fliegen |  |
+| Unquenchable Blood | unquenchable | Epic | 4,8 | leert einen Kelch, der nicht leer wird: es läuft über, über Bart und Brust, und der Durst bleibt | trinkt aus der freien Hand, Kelch vor dem Bart |
+| Blood Reservoir | reservoir | Epic | 4,8 | zerschlägt den gefüllten Krug vor sich am Boden: das Blut steigt als Schildkuppel um ihn auf |  |
+| Call of the Clans | wc_clans | Epic | 4,9 | rammt die Axt in den Boden und bläst zum Krieg: hinter jedem Helden wachsen zwei Banner, die Klingen glühen |  |
+| Warlord's Rhythm | wc_rhythm | Epic | 4,8 | setzt eine Kriegstrommel vor sich und schlägt mit beiden Fäusten den Takt, jeder Schlag geht als Welle über den Boden |  |
+| Worldbreaker | worldbreaker | Legendary | 4,9 | der Hieb, der die Welt spaltet. Sprung aus dem Bild, Einschlag, die Erde bricht in Schollen auf, Licht aus der Tiefe |  |
+| Unbound Berserker | unbound | Legendary | 4,9 | Ketten legen sich um Arme und Brust und halten ihn fest, er zerreißt sie; die Glieder fliegen, rote Glut bricht aus |  |
+| Feast of Blood | feastofblood | Legendary | 4,8 | sinkt mit offenen Armen auf ein Knie: das Blut aller Gegner strömt in ihn, dann steht er auf, hell und heil |  |
+| Apocalypse | apocalypse | Legendary | 4,9 | die Axt steht in Flammen; hinter den Zielen steigt ein brennender Schädel auf |  |
+| Avatar of Rage | avatarrage | Legendary | 4,9 | er wird zum Zorn selbst: hinter ihm richtet sich ein gehörnter Riese aus Glut auf und brüllt mit ihm | Hörner rahmen die Energiekugeln, verdecken sie nicht |
+| Blood Apocalypse | bloodapoc | Legendary | 4,9 | ein Meer aus Blut steigt hinter dem Ziel auf und spült es ihm vor die Axt |  |
+| The Last Drop | lastdrop | Legendary | 4,8 | entkorkt mit den Zähnen die Phiole und lässt den letzten Tropfen fallen: Stille, dann schlägt er in ihm ein |  |
+| Roar That Shakes the Mountain | wc_mountain | Legendary | 4,9 | ein Schrei, der Berge spaltet: hinter den Gegnern wächst ein Gipfel, reißt in der Mitte auf und Brocken fallen auf sie | Axt aufrecht zur Seite gestellt |
+| Thousand-Throat Echo | wc_thousand | Legendary | 4,8 | tausend Kehlen: hinter ihm antworten Reihe um Reihe die Krieger, jeder Schrei rollt als eigene Welle vor | Chor wird nach 260 ms von den wiederholten Schreien abgelöst |
+
+## Noten Gladiator (`card_anim/gladiator.js`)
+
+59 Karten, je Karte 6 bis 8 Bilder vergrößert angesehen (Wald, ein Held) und neben die Thornwarden-Karten gleicher Seltenheit gehalten. Alle Karten im Video mit drei Gegnern und Mitspieler, abwechselnd Wald und Nacht. Schallwelle vom Schild, Pulsschlag und beide Totenschädel überarbeitet. Bereits vorhandene eigene Animationen (gbarrage, gaegiscata) unverändert. Eigenbewertung durch den Zeichner. 23.12. Ebenen nach Regel 8b neu: acht Karten, die er selbst verdeckte, sind jetzt vorn und hinten geteilt; Schildschläge, Henkersbeil und Riesenschild liegen vor dem Gegner.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Anmerkung |
+|---|---|---|---|---|---|
+| Shield Up | gshieldup | Common | 4,8 | reißt den Schild vor Gesicht und Brust hoch, der Stern blitzt, er stemmt sich dagegen |  |
+| Counterattack | gcounterattack | Common | 4,7 | fängt den Hieb erst mit dem Schild ab, dass es funkt, dann sticht er durch die Lücke | Parade ist kurz |
+| Arena Guard | garenaguard | Common | 4,8 | stellt sich ins Tor: hinter ihm wächst ein Steinbogen der Arena aus dem Sand, der Schild schließt die Mitte |  |
+| Crowd Favorite | gcrowdfav | Common | 4,8 | verneigt sich, von den Rängen fliegen Rosen |  |
+| Defensive Stance | gdefstance | Common | 4,8 | duckt sich hinter den Schild und legt den Dreizack über den Rand, bereit zum Stich |  |
+| Trident Jab | gquickjab | Common | 4,7 | geduckt: ein kurzer schneller Stich schräg von unten, drei Lichtpunkte an den Zinken | bewusst knapp, drei kurze Stiche |
+| Challenge the Crowd | gchallcrowd | Common | 4,8 | schlägt mit dem Schaft auf den Schild und winkt die Gegner heran |  |
+| Arena Veteran | gveteran | Common | 4,8 | zieht den Helm gerade, der Busch schlägt aus, alter Lorbeer wächst um ihn |  |
+| Finishing Move | gfinishing | Common | 4,7 | Sprung über das Ziel, der Dreizack nagelt es am Boden fest und bleibt einen Augenblick stecken |  |
+| Shield Slam | gshieldbash | Common | 4,8 | der Schild prallt mit der ganzen Fläche auf, sein Stern bleibt als Abdruck stehen |  |
+| Crowd Pleaser | c3_crowdpleaser | Common | 4,8 | wirbelt den Dreizack über der Hand, sticht zu, und die Ränge werfen Rosen und Münzen |  |
+| Throw the Gauntlet | c3_gauntlet | Common | 4,8 | zieht den Panzerhandschuh und wirft ihn dem Gegner vor die Füße |  |
+| Lunge | c3_lunge | Common | 4,8 | tiefer Ausfallschritt, der ganze Körper streckt sich in eine Linie |  |
+| Riposte | griposte | Uncommon | 4,8 | lenkt den Hieb am Schild vorbei und stößt mit dem Schaftende nach, zwei Klingenlichter kreuzen sich |  |
+| Combat Momentum | gcombatmom | Uncommon | 4,8 | tänzelt links, rechts, der Schild lädt sich blau auf und ein Blitz springt vom Rand in den Dreizack |  |
+| Gladiator's Challenge | gglchallenge | Uncommon | 4,8 | senkt den Dreizack und zeigt der Reihe nach auf die Gegner, dann rammt er ihn neben sich in den Sand |  |
+| Punishing Blow | gpunishing | Uncommon | 4,7 | reißt den Schild über den Helm und schmettert ihn mit der Kante herunter |  |
+| Sandstorm Tactics | gsandstorm | Uncommon | 4,8 | tritt Sand hoch und dreht den Umhang: ein Wirbel verschluckt ihn, nur der Dreizack blitzt heraus |  |
+| Duelist's Rhythm | gduelist | Uncommon | 4,8 | schlägt den Takt: Schaft, Schild, Schaft. Jeder Schlag wirft einen Ring, der letzte zwei gekreuzte Klingenlichter |  |
+| Arena Bloodshed | gbloodshed | Uncommon | 4,8 | bohrt den Dreizack hinein und zieht das Blut am Schaft entlang zu sich |  |
+| Unshaken | gunshaken | Uncommon | 4,8 | stemmt sich ein, drei Druckwellen brechen an ihm, hinter ihm steht der Fels |  |
+| Momentum Breaker | gmombreaker | Uncommon | 4,9 | sprengt die eigene Deckung ab: blaue Schildsplitter schießen mit dem Stich ins Ziel |  |
+| Shieldstrike | gshieldstrike | Uncommon | 4,8 | drei Schilde aus Licht laufen ihm voraus, der echte schlägt als letzter ein |  |
+| Tactical Opening | gtactical | Uncommon | 4,7 | zeichnet mit den Zinken einen Plan in den Sand: Linie, Pfeil, Kreuz beim Gegner | Linie im Sand, ruhigste Karte der Klasse |
+| Prize Fighter | c3_prizefighter | Uncommon | 4,8 | fängt mit dem Schild den Preis der Ränge: ein praller Beutel plumpst hinein, Münzen spritzen |  |
+| False Opening | c3_feint | Uncommon | 4,8 | lässt eine Lücke: sein Trugbild öffnet links die Deckung, er selbst steht geduckt rechts dahinter |  |
+| Press the Advantage | c3_press | Uncommon | 4,7 | zwei Stöße hintereinander treiben den Gegner zurück, Pfeile aus Licht laufen am Boden mit | zweiter Stoß nur wenig anders |
+| Crowd's Verdict | sf_gift_gl_off | Uncommon | 4,8 | stößt den Dreizack zum Himmel, die Ränge richten: ein goldener Dreizack fällt auf das Ziel | goldener Dreizack kommt kurz hinter der Lebensleiste hervor |
+| Gilded Scutum | sf_gift_gl_def | Uncommon | 4,8 | ein vergoldetes Scutum fällt vom Himmel und steht vor ihm im Sand |  |
+| Champion's Strike | gchampstrike | Rare | 4,8 | Meisterstoß: hoher Sprung, goldener Dreizack, beim Aufprall springt der Siegerkranz auf |  |
+| Iron Gladiator | gironglad | Rare | 4,9 | schlägt mit der Faust auf Helm und Brust: Eisen legt sich Platte um Platte auf ihn, hinter ihm steht der große Helm |  |
+| Arena Dominance | garenadom | Rare | 4,8 | pflanzt das Banner der Arena, dreht den Dreizack zu den Rängen, alle Gegner sehen her |  |
+| Bloodied Champion | gbloodchamp | Rare | 4,8 | blutender Gladiator senkt den Kopf und rammt den Helm hinein |  |
+| Perfect Defense | gperfectdef | Rare | 4,9 | Schild steht, Facette um Facette schließt sich ein Diamant um ihn | vordere Facetten als klares Glas vor ihm, hintere dahinter |
+| Gladiator's Endurance | gendurance | Rare | 4,8 | geht erschöpft in die Knie, das Herz schlägt zweimal, er drückt sich am Dreizack hoch | Umriss pocht statt Pulslinie |
+| Crushing Counter | gcrushcounter | Rare | 4,8 | blockt, geht tief und reißt den Schild von unten hoch: das Ziel hebt ab |  |
+| Battle Adaptation | gadapt | Rare | 4,8 | dreht den Schild einmal um die Hand: Rot läuft links herum, Blau rechts herum |  |
+| Shield Explosion | gshieldexpl | Rare | 4,9 | rammt den Schild hinein, seine ganze Kraft platzt in Ringen und Platten nach außen |  |
+| Sponsor's Favor | c3_sponsor | Rare | 4,8 | unterschreibt: der Vertrag rollt sich auf, das Siegel klatscht darauf, Goldstücke folgen |  |
+| Single Combat | c3_single | Rare | 4,8 | wirft den Handschuh, um beide schließt sich ein brennender Kreis im Sand |  |
+| To the Death | c3_todeath | Rare | 4,8 | küsst die Schneide, zieht eine Linie in den Sand: bis hierher, bis zum Tod. Ein Schädel steigt vor ihm aus der brennenden Linie | Schädel mit gekreuzten Dreizacken steigt vor ihm aus der brennenden Linie |
+| Testudo | gtestudo | Rare | 4,8 | Schildkröte: vor ihm, über ihm, neben ihm rasten rote Scuta ein, bis nur Speerspitzen herausschauen |  |
+| Colosseum Champion | gcolosseum | Epic | 4,8 | hebt den Pokal, hinter ihm wächst die Tribüne | Pokal vor dem Schild, Tribüne ragt über Kopf und Seiten hinaus |
+| Endless Duel | gendlessduel | Epic | 4,8 | Duell ohne Ende: jeder Treffer zieht eine Schleife der liegenden Acht um beide, die letzte schließt sie |  |
+| Unbreakable Champion | gunbchamp | Epic | 4,9 | der goldene Schild rastet vor ihm ein, dreimal prallt etwas ab, die Krone setzt sich darauf | goldener Riesenschild steht vor ihm, Krone sitzt auf dem Schildrand |
+| Crowd's Roar | gcrowdroar | Epic | 4,9 | breitet die Arme aus, der Jubel der Ränge läuft als Welle von links nach rechts und trägt ihn hoch | erste Reihe jubelt vor ihm, zwei Reihen dahinter |
+| Grand Counter | ggrandcounter | Epic | 4,8 | drei Klingen prallen in den Schild, er wirft sie zurück und stößt selbst hinterher |  |
+| Arena Execution | garenaexec | Epic | 4,8 | Hinrichtung: er springt, über ihm fällt das Beil der Arena in einer Linie mit dem Dreizack | Beil schlägt vor dem Gegner ein |
+| Master of Combat | gmaster | Epic | 4,8 | Stich links, Stich rechts, beide bleiben als Lichtbilder stehen, dann stößt er den glühenden Dreizack hoch |  |
+| Counterhit | gcounterhit | Epic | 4,8 | aus dem Schild fahren Stacheln, ein fremdes Schwert zerbricht daran |  |
+| Coup de Grâce | c3_coup | Epic | 4,8 | Gnadenstoß: alles hält still, ein einzelner senkrechter Lichtstrich, dann rieseln Rosenblätter und eine Krone rollt |  |
+| Thumbs Down | c3_thumbs | Epic | 4,9 | streckt die Faust vor und wartet auf das Urteil: neben dem Duellgegner ruckt der Daumen; zeigt er nach unten, stürmt er los und vollstreckt, sonst zeigt er nach oben | Daumen dreht je nach Ausgang, danach vollstreckt er selbst |
+| King of the Arena | gking | Legendary | 4,9 | legt den roten Königsmantel um, die Krone sinkt auf den Helm, hinter ihm steht der Thron | Krone fällt kurz hinter den Energiekugeln |
+| Final Showdown | gshowdown | Legendary | 4,9 | letzter Akt: zwei Gladiatoren aus Licht laufen gegeneinander, Blitze zwischen ihnen, dann reißt der Stoß alles auf |  |
+| The People's Champion | gpeople | Legendary | 4,8 | kniet ab, die Ränge werfen Herzen, sie schließen einen Kreis um ihn und werden zu Schilden aus Licht | Herzenkreis vorn und hinten geteilt, erste Reihe vor ihm |
+| Titan's Shieldstrike | gtitanstrike | Legendary | 4,9 | der Schild wächst zum Turm aus Gold und schiebt die ganze vordere Reihe | Riesenschild prallt vor dem Gegner auf, gibt ihn schnell wieder frei |
+| Undefeated | c3_undefeated | Legendary | 4,8 | Lorbeerkranz und roter Stern stehen über ihm, das Band wickelt sich um ihn, er stößt den Dreizack in den Himmel |  |
+| Sudden Death | c3_sudden | Legendary | 4,9 | Himmel zu: ein Blitz schlägt zwischen beide, hinter jedem steht der Tod in der Kapuze, beide blicken in die Mitte. Der des Gegners fährt einmal durch ihn hindurch | Kapuzenschädel neben beiden Duellanten, der des Gegners fährt durch ihn hindurch |
+| Unbreachable | gunbreach | Legendary | 4,8 | hinter ihm schließt sich ein eisenbeschlagenes Tor, der Schild ist das Schloss | hüfthohe Torflügel und Balken vor ihm, Torbogen dahinter |
 
 ## Stand je Subklasse
 
