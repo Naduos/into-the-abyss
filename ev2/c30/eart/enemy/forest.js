@@ -55,20 +55,6 @@ EA2_BODY.bush = Pl => { const T = tones(Pl), id = Pl.id;
   const arms = limb('M38 98 Q30 100 24 97', 3.6, T.mD) + limb('M84 94 Q92 92 98 90', 3.6, T.mD);
   return {svg:`${d}${shadow(60, 38)}${legs}${blob}${tex}${berries}${face}${hl('M48 40 Q56 35 66 36', .25, 1)}`, f:[22, 96], b:[98, 90], h:[60, 38], pf:[42, 98], pb:[80, 92]}; };
 
-/* ---------- Blume (Dewdrop Lily, Nightshade, Sunpetal Sage, Thistle Sorcerer, Oasis Bloom) ---------- */
-EA2_BODY.flower = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'pe', lt(Pl.m, .14), mix(Pl.m, Pl.d, .2)) + lg(id + 'pb', mix(Pl.m, Pl.d, .4), mix(Pl.m, Pl.d, .62)) + rg(id + 'ct', lt(Pl.a2, lum(Pl.a2) < .3 ? .1 : .3), mix(Pl.a2, Pl.d, .25), .4, .35, .75) +
-    lg(id + 'lf', T.aL, T.aD) + lg(id + 'st', T.aL, T.aD, false));
-  const stem = limb('M60 138 Q53 110 60 74', 8, `url(#${id}st)`) + limb('M50 144 Q54 136 60 138 Q66 136 70 144', 3.4, T.aD);
-  const lf = (dd, rib) => P(dd, `url(#${id}lf)`, 1.6) + line(rib, T.aD, 1, .8);
-  const leaves = grp('ewf', lf('M58 112 Q40 106 26 92 Q44 90 58 104Z', 'M57 108 Q42 101 30 93'), [58, 108]) + grp('ewb', lf('M61 102 Q80 92 94 82 Q86 100 61 110Z', 'M62 106 Q78 98 90 86'), [61, 106]);
-  const back = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(a => `<ellipse cx="60" cy="30" rx="9.5" ry="18" transform="rotate(${a} 60 50)" fill="url(#${id}pb)" stroke="${OL}" stroke-width="1.6"/>`).join('');
-  const front = [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<g transform="rotate(${a} 60 50)"><ellipse cx="60" cy="27" rx="11" ry="20" fill="url(#${id}pe)" stroke="${OL}" stroke-width="1.8"/><path d="M60 12 L60 36" stroke="${T.mD}" stroke-width="1" opacity=".55"/></g>`).join('');
-  const center = `${C(60, 50, 17, `url(#${id}ct)`, 2)}${C(60, 50, 13.6, 'none', 0, ` stroke="${mix(Pl.a2, Pl.d, .4)}" stroke-width="1" stroke-dasharray="1.4 2.2" opacity=".6"`)}`;
-  const dark = lum(Pl.a2) < .3;
-  const face = `${eye(53, 48, 4, dark ? Pl.e : '#fff', -1)}${eye(67, 48, 4, dark ? Pl.e : '#fff', 1)}${frown(60, 58.5, 11, 2.2)}`;
-  return {svg:`${d}${shadow(60, 27)}${stem}${leaves}${back}${front}${center}${face}${hl('M52 12 Q56 8 60 8', .3, .9)}`, f:[26, 92], b:[94, 84], h:[60, 10], pf:[58, 108], pb:[61, 106]}; };
-
 /* ---------- Pilz (Moss Mender, Spore Shaman) ---------- */
 EA2_BODY.mushroom = Pl => { const T = tones(Pl), id = Pl.id, spore = has(Pl, 'spore'), moss = has(Pl, 'moss');
   const d = defs(rg(id + 'cap', T.mL, T.mD, .4, .25, .9) + lg(id + 'stk', lt(Pl.a, .2), mix(Pl.a, Pl.d, .3), false) + lg(id + 'gil', mix(Pl.a, Pl.d, .35), mix(Pl.a, Pl.d, .6)));
@@ -86,24 +72,6 @@ EA2_BODY.mushroom = Pl => { const T = tones(Pl), id = Pl.id, spore = has(Pl, 'sp
   const ec = lum(Pl.e) < .3 ? '#fff' : Pl.e;
   const face = `${eye(52, 94, 4.2, ec, -1)}${eye(68, 94, 4.2, ec, 1)}${frown(60, 107, 12, 2.3)}`;
   return {svg:`${d}${shadow(60, 31)}${feet}${stalk}${arms}${cap}${mossBits}${spores}${face}`, f:[26, 100], b:[94, 98], h:[60, 10], pf:[47, 86], pb:[73, 86]}; };
-
-/* ---------- Ranke (Hexroot, Reed Archer, Bramblefist Vine, Thorn Stalker) ---------- */
-EA2_BODY.vine = Pl => { const T = tones(Pl), id = Pl.id, thorny = has(Pl, 'bramble') || has(Pl, 'stalker');
-  const d = defs(lg(id + 'vn', T.mL, T.mD, false) + rg(id + 'hd', T.mL, T.mD, .36, .3, .85) + lg(id + 'lf', T.aL, T.aD));
-  const S = 'M60 140 Q38 116 60 96 Q82 76 60 56';
-  const roots = limb('M40 143 Q50 134 60 140 Q70 134 80 143', 4, T.mD);
-  const body = `<path d="${S}" stroke="${OL}" stroke-width="19" fill="none" stroke-linecap="round"/><path d="${S}" stroke="url(#${id}vn)" stroke-width="15" fill="none" stroke-linecap="round"/>
-    <path d="M64 138 Q44 116 64 98 Q85 80 64 60" stroke="${T.mD}" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
-    <path d="M54 132 Q42 116 54 102" stroke="#fff" stroke-width="1.1" fill="none" opacity=".25" stroke-linecap="round"/>
-    ${line('M53 124 l5 -3 M50 112 l6 -1 M62 92 l6 -3 M68 80 l5 -1 M62 66 l5 2', T.mD, 1.2, .8)}`;
-  const thorns = thorny ? [[46, 120, -110], [70, 128, 60], [52, 100, -80], [76, 86, 70], [56, 74, -100], [70, 62, 40]].map(([x, y, r]) => `<path d="M-2.6 0 Q0 -8 .6 -9 Q1 -4 2.6 0Z" transform="translate(${x} ${y}) rotate(${r})" fill="${Pl.a}" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>`).join('') : '';
-  const lv = (x, y, r, s) => leaf(x, y, r, s, `url(#${id}lf)`, T.aD);
-  const leaves = lv(46, 124, 200, 1.25) + lv(74, 104, -20, 1.2) + lv(52, 80, 230, 1.05) + lv(68, 134, 10, .8);
-  const arms = grp('ewf', limb('M51 112 Q36 104 25 92', 5.6, T.m), [51, 112]) + grp('ewb', limb('M71 88 Q86 80 93 70', 5.6, T.mD), [71, 88]);
-  const head = `${P('M39 40 Q41 13 60 11 Q81 13 83 40 Q79 61 60 63 Q41 61 39 40Z', `url(#${id}hd)`, 2.4)}${shade('M72 18 Q83 26 83 40 Q79 61 60 63 Q76 52 72 18Z', T.mD, .5)}
-    ${limb('M58 12 Q55 3 47 3', 2.4, Pl.a)}${limb('M62 12 Q68 1 76 5', 2.4, Pl.a)}${lv(47, 3, 190, .6)}${lv(76, 5, -30, .6)}${hl('M45 26 Q48 18 55 16', .28, 1)}`;
-  const face = `${eye(52, 38, 4.4, Pl.e, -1)}${eye(69, 38, 4.4, Pl.e, 1)}${teeth(60.5, 51, 15, 5.4, '#f2ead6', 4)}`;
-  return {svg:`${d}${shadow(60, 30)}${roots}${body}${thorns}${leaves}${arms}${head}${face}`, f:[24, 92], b:[94, 70], h:[60, 4], skin:T.m, pf:[51, 112], pb:[71, 88]}; };
 
 /* ---------- Farn (Mother Fern) ---------- */
 EA2_BODY.fern = Pl => { const T = tones(Pl), id = Pl.id;

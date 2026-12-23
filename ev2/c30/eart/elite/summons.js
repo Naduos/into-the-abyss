@@ -25,34 +25,10 @@ EBA_KEYS.bones = 'bones';
 EBA_STATES.bones = [['Raised Bones', {}]];
 
 /* ---------------- Shadow Imp (Malgrath) ---------------- */
-EBA_ART.imp = (st = {}) => { const id = uid('si', st), VI = '#b45cff';
-  const d = defs(lg(id + 'b', '#6a4a9a', '#241038', false) + lg(id + 'w', '#4a2a6a', '#140620') + glowG(id + 'eg', VI, .85) + glowG(id + 'fg', '#c87aff', .7));
-  const wing = (flip) => `<g transform="translate(60 54) scale(${flip} 1)">${P('M0 0 Q22 -30 50 -24 L42 -14 L50 -6 L38 -2 L42 8 L26 4 Q12 8 0 8Z', `url(#${id}w)`, 2)}${line('M4 2 L44 -20 M6 4 L40 -4 M8 6 L32 6', '#8a5ac8', 1, .6)}</g>`;
-  const body = P('M46 54 Q60 44 74 54 Q80 76 70 92 Q60 98 50 92 Q40 76 46 54Z', `url(#${id}b)`, 2.2) + P('M52 62 Q60 58 68 62 Q66 80 60 84 Q54 80 52 62Z', '#8a6ab8', 0, ' opacity=".5"');
-  const tail = `<path d="M70 88 Q92 96 96 80 Q98 72 104 74" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 88 Q92 96 96 80 Q98 72 104 74" stroke="#3a1a5a" stroke-width="2.6" fill="none" stroke-linecap="round"/>` + P('M102 68 L112 74 L102 80Z', '#3a1a5a', 1.4);
-  const legs = limb('M54 92 L50 106', 4, '#3a1a5a') + limb('M66 92 L70 106', 4, '#3a1a5a') + spike(50, 106, 160, 5, 3, '#1a0a2a') + spike(70, 106, 160, 5, 3, '#1a0a2a');
-  const head = C(60, 40, 16, `url(#${id}b)`, 2.2) + P('M46 32 L38 14 L52 28Z', '#e8dcc8', 1.6) + P('M74 32 L82 14 L68 28Z', '#e8dcc8', 1.6) + P('M44 40 L32 36 L44 46Z', `url(#${id}b)`, 1.6)
-    + glow(53, 40, 7, id + 'eg') + glow(67, 40, 7, id + 'eg') + E(53, 40, 3.4, 2.6, VI, 1) + E(67, 40, 3.4, 2.6, VI, 1) + C(52, 40, 1.2, '#fff', 0) + C(66, 40, 1.2, '#fff', 0)
-    + `<path d="M52 50 Q60 46 68 50" stroke="${OL}" stroke-width="1.8" fill="none"/>` + teeth(54, 49, 12, 3, '#f0e6d8', 3);
-  const claws = limb('M48 60 Q36 66 30 60', 3.6, '#3a1a5a') + glow(28, 58, 10, id + 'fg') + `<path d="M24 54 Q28 46 32 54 Q34 50 34 58 Q28 64 24 58Z" fill="#c87aff" stroke="${OL}" stroke-width="1.2"/>` + limb('M72 60 Q82 66 84 74', 3.6, '#3a1a5a');
-  return svg(120, 124, d + shadow(60, 118, 22, 3) + wing(-1) + wing(1) + tail + legs + body + head + claws);
-};
 EBA_KEYS.imp = 'imp';
 EBA_STATES.imp = [['Shadow Imp', {}]];
 
 /* ---------------- Sun-Roller (Khepri, Phase 2) ---------------- */
-EBA_ART.sunroller = (st = {}) => { const id = uid('sr', st), sl = st.sunless;
-  const LA = '#2c4cb0', GD = '#f2c23a';
-  const d = defs(lg(id + 's', '#4a6ad8', LA, true, '#14245e') + lg(id + 'gd', '#ffe58a', '#c8901e') + rg(id + 'sun', sl ? '#a8a8b0' : '#fff6c0', sl ? '#4a4a56' : '#ffb21a', .45, .4, .7) + glowG(id + 'sg', '#ffd23a', sl ? 0 : .6) + lg(id + 'lg', '#2a3460', '#0e1430'));
-  const legC = `url(#${id}lg)`, leg = dd => limb(dd, 4, legC);
-  const ball = glow(30, 72, 30, id + 'sg') + C(30, 72, 20, `url(#${id}sun)`, 2.4) + `<circle cx="30" cy="72" r="14" fill="none" stroke="${sl ? '#3a3a44' : '#e08a10'}" stroke-width="1.2" opacity=".6"/>`
-    + (sl ? `<path d="M36 62 A10 10 0 1 0 38 82 A8 8 0 1 1 36 62Z" fill="#d8dce8" stroke="${OL}" stroke-width="1"/>` : hl('M18 66 Q20 58 28 55', .3));
-  const legs = leg('M70 82 L62 98') + leg('M84 84 L86 98') + leg('M96 80 L106 96') + leg('M60 70 Q50 64 46 60') + leg('M62 76 Q52 78 48 80');
-  /* Käfer steht kopfüber am Ball (Hinterbeine schieben) */
-  const shell = P('M54 70 Q58 46 82 44 Q104 46 108 66 Q106 86 82 88 Q60 88 54 70Z', `url(#${id}s)`, 2.2) + `<path d="M84 44 Q84 66 82 88" stroke="${OL}" stroke-width="1.6"/>` + line('M60 76 Q82 84 104 74', GD, 1.4, .9) + hl('M64 56 Q72 48 82 47', .22);
-  const head = P('M56 66 Q46 60 44 70 Q46 80 56 78Z', `url(#${id}gd)`, 1.8) + C(52, 68, 2, '#3ad0c0', 0);
-  return svg(120, 104, d + shadow(64, 100, 48, 4) + ball + legs + shell + head);
-};
 EBA_STATES.sunroller = [['Sun-Roller', {}], ['Sunless', {sunless:1}]];
 
 /* ---------------- Royal Scarab (aus den Eiern der Scarab Queen) ---------------- */

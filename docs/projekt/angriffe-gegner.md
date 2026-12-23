@@ -6,8 +6,8 @@ Die Noten sind eine Selbsteinschätzung des Grafikers, keine Freigabe. "gesehen"
 ## So läuft ein Gegnerangriff
 - `enemyTurn`: 200 ms Pause, dann je Treffer `retrigger(e.el, 'lunge')`, nach 130 ms Schaden und `slashFx`. Mehrfachtreffer im Abstand von 350 ms, `OPT.speed` skaliert alles.
 - Angriffe: `ev2/c30/enemy_atk/` (`core.js` Zeitleiste und Gelenke, `fx.js` Effekte, dann je Gruppe eine Grunddatei und eine `_cast`-Datei). Seit 23.12. eingehängt über `ev2/enemy_atk.py` (eigenes Skript am Ende der Seite, Reihenfolge in `_EA`).
-- `enemyfx.js` und `citadel_fx.js` enthalten nur noch Tod, Klang und die Wartezeit der Citadel-Schützen. Ausnahme: sechs Einträge in `ENEMYFX.CFG` (thornstalker, reedarcher, pinesniper, sporeshaman, imp, scarab) behalten den alten Angriff für die Sonderfiguren mit anderem Bild: Spirit Hunt (Wolf, Falke, Schlange), Malgraths Herald, Royal Scarab und Sunroller.
-- `eliteatk.js`: nur noch Khepri und Schutz-Züge ohne Schaden, `citadel_p3atk.js`: nur noch Gearheart samt Armen und die Todes-Animationen.
+- `enemyfx.js` und `citadel_fx.js` enthalten nur noch Tod, Klang und die Wartezeit der Citadel-Schützen. Figuren mit fremdem Schlüssel (Spirit Hunt, Malgraths Herald, Sun-Roller, Royal Scarab) laufen über Stellvertreter in `enemy_atk/spirits.js` und `scarab.js`, erkannt am Bild (`dataset.eaSig`).
+- `eliteatk.js`: nur noch Schutz-Züge ohne Schaden und die gemeinsamen Bausteine (`EATK_LIB`), `citadel_p3atk.js`: nur noch Todes- und Phasen-Animationen.
 
 ## Gemeinsame Schwächen der alten Fassung
 - Nahkampf: Die Figur ruckt rund 60 px, Waffe und Held berühren sich nie. Der Treffer erscheint ohne Ursache am Helden.
@@ -155,6 +155,18 @@ Haltungen mit eigenem Bild haben eigene Bewegungen und kehren dorthin zurück: M
 | Bell Warden | Wellen aus der Glocke | 3,2 | Clapper Swing: Glocke über dem Helden, Hammer als Klöppel (4,8), Lantern Strike: dreht sich, Laterne am Stab trifft, Glut (4,7), Dirge Sweep: tiefer Rundschlag, Handglocken springen zum Nachbarn (4,7). Ohne Glocke holt er gebeugt von unten aus |
 | The Conductor | Stampfer mit Zug | 3,4 | Ticket Punch: locht die Fahrkarte (4,8), Brake Lever: Hebel und Stoppschild (4,8), All Aboard!: Bahn fährt durch die Reihe (4,8) |
 
+## Sonderfiguren unter fremdem Schlüssel (eingehängt 23.12.)
+Spirit Hunt und Herald in `enemy_atk/spirits.js`, Sun-Roller und Royal Scarab in `enemy_atk/scarab.js` (beide zuletzt geladen). Sie passen nur zu den Figuren aus `eart/rework_1223c.js` und `rework_1223d.js`.
+
+| Figur | Eigenheit im Angriff |
+|---|---|
+| Thorn Stalker im Wolfsgeist | jeder Geisterwolf des Rudels (0, 1, 2) springt oder beißt mit |
+| Reed Archer und Pinecone Sniper im Falkengeist | der Falke fliegt mit, bei Updraft schlagen die Schwingen weiter |
+| Spore Shaman mit Schlangengeist | die Kobra stößt zu |
+| Herald of the Crown | bläst die Fanfare, Feuer kommt aus dem Horn |
+| Sun-Roller | rollt die brennende Kugel, ohne Sonne die erloschene |
+| Royal Scarab | trabt an und zwickt |
+
 ## Gruppe 7: Elites Wald und Nacht (eingehängt 23.12.)
 Alt: `eliteatk.js` Z. 340 bis 436. Neu: `enemy_atk/elite_fn.js` (Anschluss, Gelenke, Nahkampf) und `elite_fn_cast.js` (Fernkampf, Zauber, Gimmick-Züge). Gimmick-Züge ohne Schaden laufen im selben Zeitraster wie Flüche. Wechselt die Figur mitten im Zug ihr Bild (Kelch, Griff, Jahresring, Phantomgestalt), läuft die Bewegung weiter. Noten nach eigener Durchsicht.
 
@@ -168,7 +180,8 @@ Alt: `eliteatk.js` Z. 340 bis 436. Neu: `enemy_atk/elite_fn.js` (Anschluss, Gele
 | Vampire Lord | Kippt starr, Biss weit vom Hals | 2,8 | Drain Bite: Biss in den Hals, Blut fließt in den Kelch (4,7), Blood Feast: Blutspieße, Bluthand, Blutwelle (4,8), Drink Deep: Kralle, dann leert er den Kelch (4,8), Bat Swarm (4,7) |
 | Lich King | Geste schwach | 3,4 | Curse of Ages: Knochenzeiger weben ein Spinnweben-Zifferblatt, Risse (4,7), Soul Burst: gekrönte Seele zerfällt in kleine (4,8), Frost Nova: Schneeflocke und Eiszapfen (4,8), Rising from death: Seelenflammen richten ihn auf (4,7) |
 | Necromancer | Fast still | 3,0 | Soul Drain: Stabschädel beißt, Seele fliegt heim (4,8), Dark Mending: Knochennadel, Kreuzstiche an allen Verbündeten (4,7), Raise Dead: Knochen setzen sich zusammen (4,8) |
-| Phantom Duelist | Bleibt am Platz | 2,9 | Lunge: Doppelgänger stößt bis zum Zweiten durch (4,7), Flurry: drei Stöße aus Nachbildern (4,7), Riposte: pariert, löst sich auf, Stich von hinten am Boden (4,8) |
+| Phantom Duelist | Bleibt am Platz | 2,9 | Neue Figur (`eart/rework_1223e.js`), eigene Datei `enemy_atk/duelists.js`. Lunge: Klingengruß, dann gestreckter Ausfall, der beide durchstößt; Flurry: hoch, tief, Herz, dazwischen als Nachbild; Riposte: kreuzt Degen und Dolch, steht hinter dem Letzten |
+| The Master of the House (Event) | Figur und Züge des Duelisten | 2,9 | Neue Figur, dieselbe Datei, erkannt am Bild. Lunge: bläst die Kerzenflamme durch alle; Flurry: glühender Schürhaken, drei Hiebe; Riposte: zergeht im Kerzenrauch, hängt den Letzten von hinten ein |
 
 Beim Einhängen: `event_pre.js` muss vor `core.js` laden; in `eliteatk.js` die Abbruchbedingung zu `if(!cfg || (window.ENATK && ENATK.takes(e, it)))` ergänzen.
 
@@ -205,15 +218,16 @@ Beim Einhängen: in `eliteatk.js` die Bedingung aus Gruppe 7; in `citadel_p3atk.
 Alt: `eliteatk.js` Z. 530 bis 595, Gearheart `citadel_p3atk.js` Z. 187 bis 274, dazu `bossart5.js` und `citadel_boss.js`. Neue Datei: `enemy_atk/bosses.js`. Gesehen wurden nur die Züge der ersten Phase.
 Morrgan, Malgrath und Vaelor: `enemy_atk/boss_a.js` und `boss_a_cast.js`, in dieser Reihenfolge nach `elite_fn.js` geladen, seit 23.12. eingehängt. Neue Bosse hängen sich über `ENFX.BO.DEF` an (Schlüssel = Anfang von `dataset.eaSig`).
 
+Khepri und Archimedes: `enemy_atk/boss_b.js` und `boss_b_cast.js`, in dieser Reihenfolge nach `boss_a.js` geladen, seit 23.12. eingehängt. Thron und Khepri über `ENFX.BO.DEF`, die Arme über `ENFX.EL.DEF`.
 
 | Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
 |---|---|---|---|---|
 | Morrgan the Shapeshifter (`morrgan`), Wolf | Flanking Pounce | Wolf blieb am Platz, 2,9. Neu: springt geduckt über die Reihe zum Letzten, Pranken, Biss mit Kieferabdruck, Prankenhieb, Sprung zurück mit Blick nach vorn | 4,8 | neu, `boss_a.js` |
 | Malgrath, the Hollow King (`malgrath`) | alle Züge, 3 Phasen | Schwert traf weit vor dem Helden, 3,3. Neu: Sovereign's Edge Stoß mit der echten Spitze (4,8), Dread Command Königssiegel aus der Rolle (4,7), Royal Execution Geisterfallbeil je Marke (4,8), ohne Marken Geisterkrone (4,7), Call the Shadows Pfuhl mit Krallenhänden (4,7), Molten Cleave Glutklinge und Lavakamm (4,8), Hellfire Glutspalten und Feuerkronen (4,8), Gathering Doom Seelen und Geisterplatten (4,7), Cataclysm Geisterklingen aus dem Boden (4,8) | 4,7 | neu, `boss_a_cast.js` |
 | Vaelor, the Aegis Colossus (`vaelor`) | alle Züge | Laser breit über beide Helden, Schildstoß ohne Kontakt, 3,4. Neu: Raise Aegis Sechseckplatten und Eiskamm (4,8), Charging Sechseckringe in den Kern, unter halbem Leben Reif (4,7), Annihilation Beam Kristallprisma aus dem weißglühenden Brustkern (am Kern breit und rötlich, dann eisblau), Schild unten auf den Boden gestemmt, schräg durch alle Helden bis in den Boden dahinter, Ringe je Schicht (4,7), Shield Bash Schildfläche, dann Schildkante (4,8), Staggered (4,7) | 4,7 | neu, `boss_a_cast.js` |
-| Khepri, the Sun Devourer (`khepri`) | Solar Beam, Sun Flare, Sunset | Sonnenlauf und Sunset stark; Solar Beam endet beim Treffer in der Luft | 3,5 | gesehen |
+| Khepri, the Sun Devourer (`khepri`) | alle Züge, 3 Phasen | Solar Beam endete in der Luft, Bisse und Sunset ohne Kontakt, 3,5. Neu: Rising Sun hebt die Sonne aus dem Sand, gefiederte Schwingen legen sich um den Panzer (4,7), Solar Beam als goldener Ankh durch die Reihe, Phase 2 Ras Barke mit Flammenspur (4,8), Sun Flare Auge des Ra mit Feuertränen, Phase 2 Feuerskarabäen (4,7), Sunset rollt die Sonne über das Ziel, Untergang zwischen zwei Hügeln (4,8), Emerge Sandhügel wandert, Ausbruch, Sprung zurück (4,8), Sand Tomb Stufengrab (4,8), Umbral Bite Flug, Zange, Lichtfinsternis (4,7), Black Corona Kronen aus dunklem Feuer (4,7), Devour the Sun Umbra-Kiefer zerbeißen die letzte Sonne (4,8) | 4,7 | neu, `boss_b.js` |
 | Morrgan als Bär, Schlange, Falke | Maul, Venom Fang, Diving Talons | Vorher eigene Funktionen, 3,2. Neu: Bär brüllt, stapft heran, beide Pranken, danach Rindenplatten (4,7); Schlange gleitet heran, Hals stößt vor, Fänge, Gift spritzt auf Nachbarn (4,8); Falke stürzt zweimal mit den Fängen, Risse bei Brittle (4,8) | 4,7 | neu, `boss_a.js` |
-| Archimedes Gearheart, Arme und Kern | siehe `gegnerliste.md` | Eigene Funktionen je Arm | 3,6 | Code |
+| Archimedes Gearheart (`gearheart`), vier Arme (`armsaw`, `armcannon`, `armgrabber`, `armrepair`) | alle Züge, 3 Phasen, Mk II, Overclocked | Eigene Funktionen je Arm, Säge und Flail vor dem Helden, Kette und Blitze dünn, 3,6. Neu: Directing Lochkarten (4,7), Steam Jet Dampfgeist des fehlenden Arms (4,7), Dome Pulse Glaskuppel je Held (4,8), Spark Spray Feuerräder (4,8), Flail Kettenflegel mit Zahnrad (4,8), Meltdown Glutwelle und Pilzwolken (4,7), Buzzsaw echtes Sägeblatt, Mk II blauer Doppelschnitt (4,8), Back-Row Shell Granate, Mk II drei Teilgranaten (4,7), Haul In Scherengitter mit echter Klaue (4,8), Patch Up fährt hin und nietet Platten auf (4,7). Reactor Core und Standby greifen nicht an | 4,7 | neu, `boss_b_cast.js` |
 
 ## Gruppe 11: Ommathra
 Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`. Neue Datei: `enemy_atk/ommathra.js`. Noch nicht angesehen, daher keine Note. Zuletzt machen: Echos nutzen die Heldenangriffe und hängen damit an der Überarbeitung der Helden.
@@ -222,8 +236,8 @@ Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`.
 Jede Gruppe schreibt nur in ihre eigene Datei. `core.js` und `fx.js` bleiben für alle gesperrt; fehlt ein Baustein, kommt er in die eigene Datei. Parallel möglich: 2, 3, 4, 5, 6 sowie 7, 8, 9, 10. Empfohlene Reihenfolge: erst 2 bis 5 (schwächste Noten, häufigste Gegner), dann 10, 7, 8, 9, 6, 11.
 
 ## Anschluss im Spiel
-1. `ev2/enemy_atk.py` (letzter Schritt in `post29.py`) lädt die Dateien aus `_EA`: `event_pre` vor `core`, jede `_cast` nach ihrer Grunddatei, `elite_fn` vor allen anderen Elites und Bossen. Khepri und Archimedes: die vorbereitete Zeile `boss_b` einschalten, danach `A.khepri` in `eliteatk.js` und `A.gearheart`, `A.gearArm` in `citadel_p3atk.js` löschen.
+1. `ev2/enemy_atk.py` (letzter Schritt in `post29.py`) lädt die Dateien aus `_EA`: `event_pre` vor `core`, jede `_cast` nach ihrer Grunddatei, `elite_fn` vor allen anderen Elites und Bossen.
 2. `enemyTurn` ruft vor `await sleep(200);` `ENATK.ready(e)` auf (setzt dieselbe Datei ein).
-3. Wo `ENATK.takes(e, it)` wahr ist, treten `enemyfx.js` und `eliteatk.js` zurück. Ein Gegner mit anders gebautem Bild fällt so von selbst auf die alte Fassung zurück.
+3. Wo `ENATK.takes(e, it)` wahr ist, tritt `eliteatk.js` zurück. Ein Gegner, dessen Bild nicht zur Zerlegung passt, macht nur die Grundbewegung (`lunge`) mit normalem Treffer.
 4. `elite_md.js` umhüllt `fgEliteSpriteFit` und muss nach `elite_fn.js` und nach der Definition im Spiel laden. Die Anpassung ruht nur, solange eine lebende Elite dieser Gegnerseite selbst einen Zug spielt. Sie wird sofort nachgeholt bei Zugende, Abbruch, Tod oder Bildwechsel, spätestens nach 5 s.
 5. Klang: `clip.snd`, sonst `ENEMYFX.CFG[key].snd`; Flüche ohne Schaden spielen `clip.snd` oder `'curse'`.

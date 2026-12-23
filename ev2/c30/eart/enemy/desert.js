@@ -7,33 +7,6 @@
 const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, leaf, tones, grp} = EA2;
 const pot = id => `${defs(lg('ea2Pot', '#e08a4a', '#9a4a1e'))}${P('M36 135 Q60 128 84 135 L80 146 H40Z', 'url(#ea2Pot)', 1.8)}${P('M34 132 H86 V137 H34Z', '#c8743a', 1.6)}${line('M42 141 H78', '#7a3410', 1, .5)}`;
 
-/* ---------- Kaktus (Barrel Cactus Guard, Sun Cactus Mage, Needle Cactus, Saguaro Brute) ---------- */
-EA2_BODY.cactus = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'cb', T.mL, T.m, false, T.mD) + rg(id + 'fl', lt(Pl.a2, .3), mix(Pl.a2, Pl.d, .25), .5, .4, .7));
-  const CB = `url(#${id}cb)`;
-  const arm = (dd, w) => `<path d="${dd}" stroke="${OL}" stroke-width="${w + 3.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${dd}" stroke="${CB}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const arms = grp('ewf', arm('M44 82 H29 Q20 82 20 72 V56', 13) + line('M22 70 V60 M26 80 H40', T.mD, 1.2, .6), [44, 82]) + grp('ewb', arm('M76 96 H91 Q100 96 100 86 V70', 13) + line('M98 84 V74 M94 94 H80', T.mD, 1.2, .6), [76, 96]);
-  const trunk = `${P('M40 50 Q40 30 60 30 Q80 30 80 50 V134 H40Z', CB, 2.4)}${line('M50 37 V132 M60 32 V133 M70 37 V132', T.mD, 1.4, .55)}${hl('M44 46 Q44 38 50 34', .28, 1)}`;
-  const sp = [[40, 46], [80, 50], [39, 106], [81, 114], [44, 124], [16, 64], [24, 57], [96, 78], [104, 74], [80, 72], [41, 66], [60, 42], [52, 90], [70, 98], [60, 118]];
-  const spines = `<g stroke="${Pl.a}" stroke-width="1.5" stroke-linecap="round">${sp.map(([x, y]) => `<path d="M${x} ${y} l-4.4 -3 M${x} ${y} l4.4 -3 M${x} ${y} v-4.6"/>`).join('')}</g>${sp.map(([x, y]) => C(x, y, 1.1, mix(Pl.a, Pl.d, .5), 0)).join('')}`;
-  const flower = `<g transform="translate(60 27)">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="0" cy="-6" rx="4.2" ry="6.6" transform="rotate(${a})" fill="url(#${id}fl)" stroke="${OL}" stroke-width="1.3"/>`).join('')}${C(0, 0, 3.4, '#fff1a0', 1.1)}</g>`;
-  const face = `${eye(52, 60, 4.2, '#fff', -1)}${eye(68, 60, 4.2, '#fff', 1)}${frown(60, 73, 13, 2.4)}`;
-  return {svg:`${d}${shadow(60, 31)}${pot(id)}${arms}${trunk}${spines}${grp('edp', flower, [60, 27])}${face}`, f:[20, 56], b:[100, 70], h:[60, 18], pf:[44, 82], pb:[76, 96]}; };
-
-/* ---------- Skarabäus (Scarab Shieldback, Scarab Caller, Scarab) ---------- */
-EA2_BODY.beetle = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(rg(id + 'sh', lt(Pl.m, .3), mix(Pl.m, Pl.d, .4), .4, .25, .85) + rg(id + 'hd', lt(Pl.d, .25), Pl.d, .4, .3, .8));
-  const leg = (dd, far) => limb(dd, far ? 3.4 : 4, far ? dk(Pl.d, .2) : lt(Pl.d, .12));
-  const legs = leg('M40 106 L28 124 L20 142', 0) + leg('M56 110 L52 128 L48 144', 0) + leg('M76 108 L84 126 L92 142', 1) + leg('M90 102 L104 118 L110 136', 1);
-  const shell = `${E(66, 84, 44, 32, `url(#${id}sh)`, 2.6)}${line('M66 53 V115', OL, 2.4)}
-    ${shade('M66 116 Q96 114 108 92 Q110 80 104 70 Q104 100 66 108Z', Pl.d, .35)}
-    ${line('M40 66 Q54 58 63 63 M70 62 Q86 58 96 70', Pl.a, 3.4, .85)}${line('M44 92 Q52 100 62 102 M72 102 Q88 100 98 90', Pl.a, 2, .5)}
-    ${hl('M38 74 Q42 62 54 58', .3, 1.2)}${hl('M76 58 Q86 59 92 64', .22, 1)}`;
-  const head = `${limb('M15 80 Q5 64 13 52', 2.6, Pl.a)}${limb('M22 76 Q20 60 28 52', 2.2, Pl.a)}${E(29, 88, 18, 16, `url(#${id}hd)`, 2.2)}
-    ${limb('M14 96 Q4 100 2 108', 2.6, lt(Pl.d, .12))}${limb('M18 101 Q12 108 14 114', 2.6, lt(Pl.d, .12))}
-    ${eye(21, 84, 3.8, lum(Pl.e) < .3 ? '#ffe9b0' : Pl.e, -1)}${eye(32, 82, 3.2, lum(Pl.e) < .3 ? '#ffe9b0' : Pl.e, 1)}${hl('M20 76 Q26 72 32 73', .25, 1)}`;
-  return {svg:`${d}${shadow(62, 43)}${legs}${shell}${grp('ewf', head, [46, 90])}`, f:[14, 104], b:[92, 66], h:[66, 52], pf:[46, 90]}; };
-
 /* ---------- Aloe (Aloe Healer) ---------- */
 EA2_BODY.aloe = Pl => { const T = tones(Pl), id = Pl.id;
   const d = defs(lg(id + 'lf', T.mL, T.mD) + rg(id + 'bl', T.mL, T.mD, .4, .3, .85));
@@ -92,17 +65,6 @@ EA2_BODY.whirl = Pl => { const T = tones(Pl), id = Pl.id;
     ${[[40, 141, 1.6], [80, 140, 1.4], [44, 136, 1.1], [77, 135, 1.2]].map(([x, y, r]) => C(x, y, r, Pl.a2, .8)).join('')}`;
   return {svg:`${d}${shadow(60, 22)}${foot}${bands}${streaks}${grit}${face}${hl('M30 28 Q44 22 58 21', .3, 1)}`, f:[26, 62], b:[94, 66], h:[60, 20]}; };
 
-/* ---------- Sandwurm (Brood Worm, Sandworm Ravager, Dune Burrower) ---------- */
-EA2_BODY.worm = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'wb', T.mL, T.mD, false) + lg('ea2Sand', '#e8c07a', '#b88a4a'));
-  const path = 'M78 140 Q92 100 80 70 Q66 40 44 34';
-  const mound = `${E(60, 140, 52, 10, 'url(#ea2Sand)', 2)}${line('M14 138 Q30 128 46 136 M74 136 Q90 126 106 138', '#f2d498', 2.6)}${[[22, 142], [96, 141], [36, 145], [86, 145]].map(([x, y]) => C(x, y, 1.4, '#8a6a3a', 0)).join('')}`;
-  const body = `<path d="${path}" stroke="${OL}" stroke-width="43" fill="none" stroke-linecap="round"/><path d="${path}" stroke="url(#${id}wb)" stroke-width="38" fill="none" stroke-linecap="round"/>
-    ${[[84, 124], [87, 104], [84, 84], [74, 64], [60, 48]].map(([x, y]) => line(`M${x - 18} ${y - 4} Q${x} ${y + 8} ${x + 18} ${y - 2}`, mix(Pl.m, Pl.d, .55), 2, .75) + line(`M${x - 16} ${y - 1} Q${x} ${y + 10} ${x + 16} ${y + 1}`, '#fff', .9, .18)).join('')}
-    ${line('M88 118 Q97 104 95 92', Pl.a, 4.4, .55)}${hl('M70 128 Q78 106 72 86', .22, 1.2)}`;
-  const mouth = `<g transform="rotate(-30 36 32)">${E(36, 32, 16.5, 20.5, Pl.a2, 2.6)}${E(34, 32, 12, 15, mix(Pl.a2, '#000', .3), 1.2)}${E(34, 32, 8.6, 11.6, '#1a0606', 0)}</g>
-    <g>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M34 32 l-1.8 -12.6 l4.6 4.4Z" transform="rotate(${a - 30} 34 32)" fill="#f2ead8" stroke="${OL}" stroke-width=".8" stroke-linejoin="round"/>`).join('')}</g>`;
-  return {svg:`${d}${mound}${body}${grp('ewf', mouth, [36, 32])}`, f:[30, 80], b:[96, 90], h:[44, 12], noHands:1, pf:[36, 32]}; };
 })();
 
 /* ===== 08.12. Neu gezeichnet (Stil wie die neuen Poacher, Regel 17b): Dune Burrower, Scarab ===== */
@@ -136,26 +98,6 @@ EA2_BODY.burrowmaw = Pl => { const id = Pl.id, RB = '#7a2a1a';
     f:[16, 80], b:[96, 90], h:[44, 30], noHands:1, pf:[58, 70]}; };
 const lump2 = (cx, cy, rx, ry) => `M${cx - rx} ${cy} Q${cx - rx} ${cy - ry} ${cx} ${cy - ry} Q${cx + rx} ${cy - ry} ${cx + rx} ${cy} Q${cx + rx} ${cy + ry} ${cx} ${cy + ry} Q${cx - rx} ${cy + ry} ${cx - rx} ${cy}Z`;
 
-/* ---------- Scarab (Berserker-Diener): Nashornkäfer im Ansturm, großes Horn nach vorn, Goldbänder,
-   Sonnenscheibe auf dem Panzer (Khepri), rote Wut-Augen ---------- */
-EA2_BODY.hornscarab = Pl => { const id = Pl.id, GO = '#e0b040';
-  const d = defs(rg(id + 'sh', '#6ae0c8', '#1a5a4a', .38, .26, .9) + rg(id + 'hd', '#3a8a7a', '#0a2a22', .4, .3, .85) + lg(id + 'hn', '#3a4a48', '#0e1a18', false) + rg(id + 'sun', '#fff2a0', '#e0a020', .4, .35, .8));
-  const leg = (dd, far) => limb(dd, far ? 3.4 : 4.2, far ? '#0a2a22' : '#1e4a40');
-  const legs = leg('M44 112 L30 126 L22 142', 0) + leg('M58 116 L54 132 L46 144', 0) + leg('M78 114 L88 130 L96 144', 1) + leg('M92 108 L106 120 L112 138', 1)
-    + line('M22 142 l-4 2 M46 144 l-4 1 M96 144 l4 1 M112 138 l4 2', OL, 2);
-  const shell = E(72, 92, 38, 28, `url(#${id}sh)`, 2.6) + line('M72 64 V120', OL, 2.4)
-    + shade('M72 120 Q100 118 108 96 Q110 84 104 74 Q104 104 72 112Z', '#0a2a22', .35)
-    + line('M44 82 Q58 70 70 72 M74 72 Q92 70 104 84', GO, 3, .9) + line('M44 82 Q58 70 70 72 M74 72 Q92 70 104 84', OL, .8, .5)
-    + C(88, 96, 7.6, `url(#${id}sun)`, 1.6) + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M88 86.4 l1.4 -3.4 l1.4 3.4Z" transform="rotate(${a} 88 96)" fill="${GO}" stroke="${OL}" stroke-width=".6"/>`).join('')
-    + line('M52 100 Q60 108 68 110', GO, 1.6, .6) + hl('M46 76 Q52 68 62 66', .25, 1.2);
-  /* Kopf + Horn als Gruppe (stößt beim Angriff), Augen rot */
-  const head = E(38, 98, 16, 14, `url(#${id}hd)`, 2.2)
-    + P('M30 90 Q22 76 12 66 Q6 60 2 62 Q8 66 10 74 Q14 84 22 94Z', `url(#${id}hn)`, 2) + P('M10 66 l-6 -5 l5 1Z', '#e8dcc0', 1) + hl('M24 84 Q16 74 8 66', .2, 1)
-    + P('M42 86 Q44 76 50 72 Q50 80 48 88Z', `url(#${id}hn)`, 1.6)
-    + eye(32, 98, 3.4, '#ff4a2a', -1) + eye(41, 96, 3, '#ff4a2a', 1)
-    + P('M24 104 l-6 2 l5 2Z M28 108 l-5 4 l6 0Z', '#e8dcc0', 1) + line('M26 104 Q34 108 44 106', OL, 1.4);
-  const puffs = [[106, 130, 4], [114, 124, 3], [100, 138, 3]].map(([x, y, r]) => C(x, y, r, '#e8d0a0', 1.2, ' opacity=".85"')).join('');
-  return {svg:`${d}${shadow(66, 44)}${puffs}${legs}${shell}${grp('ewf', head, [50, 98])}`, f:[10, 70], b:[100, 70], h:[72, 62], pf:[50, 98], noHands:1}; };
 })();
 EA2_ART_FIX.burrower = {body:'burrowmaw', scale:1};   // taucht nur halb auf: etwas größer, damit er neben den anderen nicht verschwindet
 EA2_ART_FIX.scarab = {body:'hornscarab'};

@@ -190,7 +190,6 @@ _js += '\n' + open(_D + 'nm_prev.js').read()   # 15.12.: Nightmare-Affixe in Sch
 _js += '\n' + open(_D + 'gem_lines.js').read()   # 16.12.: fehlende Gem-Zeilen (Lightning, Status, Vampire, ...) auf Karten mit eigenem Text zentral ergaenzen
 _js += '\n' + open(_D + 'dissrap2_gems.js').read()   # 17.12.: Edelstein-Regeln der neuen Diss-Rapper-Karten (Werte-Listen, canSocket, Blood-Pact-Normalisierung)
 _js += '\n' + open(_D + 'enemyart2.js').read()   # 16.12.: Gegnerpass – 23 neue Gegnerkoerper (EA2 'gp_<key>', Citadel clockspider), Wolf-/Falken-Geist erben; Thistle/Oasis Bloom bleiben alt
-_js += '\n' + open(_D + 'eart/ghosts_1220.js').read()   # 20.12.: Geister neu (Moaning Wraith, Banshee, Phantom Shade), simpel und clean
 _js += '\n' + open(_D + 'bossart5.js').read()   # 17.12.: neue Figuren der 5 Biom-Bosse (Morrgan/Malgrath/Vaelor v2, Khepri Entwurf 1 + Eclipse-Fluegel, Gearheart Entwurf 1), neue Tode, weicher Morrgan-Formwechsel
 _js += '\n' + open(_D + 'histrecon.js').read()   # 16.12.: Kampfverlauf: Zustandsabgleich schliesst Luecken (HP, Block verbraucht, Stapel herunter), Bericht /tmp/histaudit/luecken.md
 _js += '\nrbInstallStats();'
@@ -224,6 +223,7 @@ s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
 _js += '\n' + open(_D + 'cardart_rev2.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 2 (486)
 _js += "\n" + open(_D + "eart/rework_1222.js").read()   # 22.12.: Gegnerfiguren neu gezeichnet (vom Nutzer freigegeben); muss vor den Boss-Dateien stehen (nach bossart5.js)
+for _f in 'abcde': _js += "\n" + open(_D + f"eart/rework_1223{_f}.js").read()   # 23.12.: 50 weitere Gegnerfiguren neu gezeichnet (vom Nutzer freigegeben)
 _js += "\n" + open(_D + "eart/poach_rev.js").read()   # 22.12.: Wilderer (Brute, Marksman, Cutthroat, Hedge-Witch) neu
 _js += "\n" + open(_D + "eart/boss_rev_mk.js").read()   # 22.12.: Bosse Malgrath, Khepri neu
 _js += "\n" + open(_D + "eart/boss_rev_go.js").read()   # 22.12.: Bosse Gearheart (Arme, Reactor Core), Ommathra (Memory Shard) neu

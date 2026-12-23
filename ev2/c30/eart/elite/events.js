@@ -67,69 +67,10 @@ EBA_KEYS.smith = 'smith';
 EBA_STATES.smith = [['Glühend', {}], ['Grudge: Thief markiert', {heat:1}], ['Wut (Str hoch)', {heat:2}]];
 
 /* =============== 2. Hollow Crown Demon =============== */
-EBA_ART.hollowdemon = (st = {}) => { const id = uid('hd', st), hu = st.hunger || 0, k = hu >= 4 ? 2 : hu >= 2 ? 1 : 0;
-  const R = '#b8302a', RD = '#5a0e14', RL = '#e8604a', BN = '#ece0c4', GD = '#f2c23a';
-  const d = defs(lg(id + 'r', RL, R, false, RD) + lg(id + 'rd', '#8a2020', '#3a0608') + lg(id + 'w', '#6a1420', '#2a0408') + lg(id + 'wm', '#a8303a', '#4a0a14') + lg(id + 'bn', '#fbf2dc', '#b8a47e')
-    + lg(id + 'gd', '#ffe58a', '#a8701a') + rg(id + 'maw', k === 2 ? '#ffb02a' : '#7a1010', '#1a0204', .5, .45, .7) + glowG(id + 'eg', k === 2 ? '#ff5a1a' : '#ffc23a', .85) + glowG(id + 'mg', '#ff7a1a', .6));
-  const wing = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s} 1)">${P('M0 0 Q30 -60 74 -54 L64 -38 L76 -24 L58 -16 L66 0 L44 2 Q22 14 0 12Z', `url(#${id}w)`, 2.2)}${P('M4 4 Q30 -44 64 -46 L56 -34 L66 -22 L50 -16 L56 -2 L40 0 Q22 10 4 8Z', `url(#${id}wm)`, 0, ' opacity=".7"')}${line('M2 2 L64 -48 M4 6 L66 -22 M6 8 L56 -2', '#2a0408', 1.4, .8)}</g>`;
-  const wings = wing(110, 86, 1) + wing(70, 84, -1);
-  const legs = P('M70 160 Q56 176 66 190 L56 206 L76 208 L82 192 Q86 176 84 160Z', `url(#${id}rd)`, 2.2) + P('M98 160 Q118 176 108 190 L116 206 L96 208 L92 192 Q88 176 92 160Z', `url(#${id}r)`, 2.2)
-    + P('M52 204 L78 204 L76 212 L50 212Z', '#1a0a0a', 1.6) + P('M94 204 L120 204 L122 212 L96 212Z', '#1a0a0a', 1.6);
-  /* hager: Rippen werden mit dem Hunger deutlicher */
-  const torso = P('M58 92 Q88 80 118 92 L116 140 Q112 166 88 168 Q64 166 60 140Z', `url(#${id}r)`, 2.6) + shade('M106 88 L118 92 L116 140 Q112 166 96 168 Q112 130 106 88Z', RD, .45)
-    + [0, 1, 2].map(i => line(`M${66 + i} ${100 + i * 8} Q76 ${96 + i * 8} 84 ${102 + i * 8} M${110 - i} ${100 + i * 8} Q100 ${96 + i * 8} 92 ${102 + i * 8}`, RD, 1.6, .35 + k * .25)).join('') + hl('M64 98 Q62 120 66 140', .2);
-  /* Bauchschlund */
-  const mx = 88, my = 146, rx = [12, 17, 22][k], ry = [2.4, 9, 15][k];
-  const maw = k === 0 ? P(`M${mx - rx} ${my} Q${mx} ${my - 4} ${mx + rx} ${my} Q${mx} ${my + 4} ${mx - rx} ${my}Z`, '#2a0408', 1.8) + [-8, -3, 2, 7].map(x => P(`M${mx + x - 2} ${my - 1} L${mx + x} ${my + 2.6} L${mx + x + 2} ${my - 1}Z`, BN, .8)).join('')
-    : (k === 2 ? glow(mx, my, 36, id + 'mg') : '') + E(mx, my, rx + 3, ry + 3, RD, 2.2) + E(mx, my, rx, ry, `url(#${id}maw)`, 1.8)
-      + [...Array(k === 2 ? 7 : 5)].map((_, i, A) => { const t = (i + .5) / A.length, x = mx - rx + t * rx * 2, yy = my - ry * Math.sqrt(1 - Math.pow(t * 2 - 1, 2)); return spike(x, yy - 1, 90, ry * .55 + 3, 4, BN); }).join('')
-      + [...Array(k === 2 ? 6 : 4)].map((_, i, A) => { const t = (i + .5) / A.length, x = mx - rx + t * rx * 2, yy = my + ry * Math.sqrt(1 - Math.pow(t * 2 - 1, 2)); return spike(x, yy + 1, -90, ry * .45 + 2.6, 4, BN); }).join('')
-      + (k === 2 ? P(`M${mx - 6} ${my + 4} Q${mx - 2} ${my + 26} ${mx + 6} ${my + 22} Q${mx + 6} ${my + 10} ${mx + 4} ${my + 4}Z`, '#e0506a', 1.4) : '')
-      + `<path d="M${mx - rx * .6} ${my + ry} q-1 ${6 + k * 4} 1 ${8 + k * 6}" stroke="#d8f0c0" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>`;
-  const head = P('M62 62 Q60 34 88 30 Q114 34 112 62 Q108 80 88 84 Q66 80 62 62Z', `url(#${id}r)`, 2.6)
-    + P('M66 44 Q48 34 44 12 Q56 26 72 34Z', `url(#${id}bn)`, 2) + P('M108 44 Q126 34 128 12 Q118 26 102 34Z', `url(#${id}bn)`, 2)
-    + E(76, 56, 6 + k, 4 + k * 1.2, '#1a0204', 0) + E(98, 56, 6 + k, 4 + k * 1.2, '#1a0204', 0)
-    + glow(76, 56, 8 + k * 4, id + 'eg') + glow(98, 56, 8 + k * 4, id + 'eg') + E(76, 56, 3.4 + k, 2.4 + k * .8, k === 2 ? '#ff7a2a' : '#ffd23a', 1) + E(98, 56, 3.4 + k, 2.4 + k * .8, k === 2 ? '#ff7a2a' : '#ffd23a', 1)
-    + C(75, 56, .9 + k * .3, OL, 0) + C(97, 56, .9 + k * .3, OL, 0)
-    + `<path d="M66 ${46 - k} L84 ${51 + k} M108 ${46 - k} L92 ${51 + k}" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`
-    + P(`M72 68 Q88 ${74 + k * 3} 104 68 Q100 ${78 + k * 3} 88 ${80 + k * 3} Q76 ${78 + k * 3} 72 68Z`, '#2a0408', 1.6) + teeth(74, 68, 28, 3.6 + k, BN, 6)
-    + (k ? `<path d="M80 ${78 + k * 3} q-1 6 1 ${8 + k * 3}" stroke="#d8f0c0" stroke-width="1.8" fill="none" opacity=".7"/>` : '') + hl('M68 46 Q74 38 84 36', .22);
-  /* hohle Krone: Reif ohne Deckel, leere Fassungen, schwebt schief über den Hörnern */
-  const crown = `<g transform="translate(88 22) rotate(-8)">${P('M-22 4 L-24 -14 L-14 -6 L-6 -20 L0 -8 L6 -20 L14 -6 L24 -14 L22 4 Q0 10 -22 4Z', `url(#${id}gd)`, 2)}`
-    + `${P('M-18 2 Q0 6 18 2 L17 -2 Q0 1 -17 -2Z', '#5a3a0a', 0, ' opacity=".5"')}${[-12, 0, 12].map(x => C(x, -1, 2.8, '#1a0a0a', 1.1)).join('')}${line('M8 -14 L4 -4 L9 2', '#5a3a0a', 1.2, .9)}${hl('M-18 -8 L-14 -4', .4)}</g>`;
-  const arm = (dd, hx, hy, s) => limb(dd, 10, `url(#${id}r)`) + [0, 1, 2].map(i => spike(hx, hy, 160 + s * (i - 1) * (18 + k * 8), 12 + k * 3, 3.6, BN)).join('');
-  const backArm = arm('M114 98 Q132 118 128 140', 128, 142, -1);
-  const frontArm = arm(`M62 98 Q42 ${112 - k * 4} ${34 - k * 2} ${128 - k * 6}`, 34 - k * 2, 128 - k * 6, 1);
-  return svg(180, 220, d + shadow(88, 210, 60, 6) + wings + backArm + legs + torso + pv('head', 88, 88, maw + head + crown) + pv('arm', 62, 98, frontArm));
-};
 EBA_KEYS.hollowdemon = 'b_demon';
 EBA_STATES.hollowdemon = [['Hunger 0', {}], ['Hunger 2', {hunger:2}], ['Hunger 4+', {hunger:4}]];
 
 /* =============== 3. Crystal Giant =============== */
-EBA_ART.crystalgiant = (st = {}) => { const id = uid('cg', st), L = st.light || 0, k = L >= 20 ? 2 : L >= 10 ? 1 : 0;
-  const CB = '#6aa8e0', CBD = '#22407a', CBL = '#d4eeff', CV = '#8a6ad8';
-  const core = ['#9ad8ff', '#e8fbff', '#fffbe0'][k];
-  const d = defs(lg(id + 'c', CBL, CB, false, CBD) + lg(id + 'cd', '#5a86c8', '#1a2a5a') + lg(id + 'cv', '#c8b4ff', CV, false, '#3a2470') + rg(id + 'core', '#ffffff', k === 2 ? '#ffc83a' : k ? '#5ae0ff' : '#4a88c8', .45, .4, .75)
-    + glowG(id + 'kg', k === 2 ? '#fff2a0' : '#8ae8ff', [.4, .75, .95][k]) + glowG(id + 'eg', '#bff4ff', .85));
-  /* Facette: Fläche + helle Kante + dunkle Seite */
-  const facet = (dd, fill = `url(#${id}c)`, sw = 2.4) => P(dd, fill, sw);
-  const cl = (x, y, a, h, w, fill = `url(#${id}c)`) => `<g transform="translate(${x} ${y}) rotate(${a})">${P(`M${-w} 0 L${-w * .8} ${-h * .7} L0 ${-h} L${w * .8} ${-h * .7} L${w} 0Z`, fill, 1.8)}${line(`M0 ${-h} L0 0`, CBD, 1, .5)}${line(`M${-w * .6} ${-h * .66} L0 ${-h * .94}`, '#fff', 1, .35)}</g>`;
-  const crack = dd => `<path d="${dd}" stroke="${OL}" stroke-width="3.4" fill="none" stroke-linejoin="round"/><path d="${dd}" stroke="${k ? core : '#3a5a9a'}" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`;
-  const legs = facet('M64 166 L56 208 L94 210 L92 170Z', `url(#${id}cd)`) + facet('M106 170 L104 210 L142 208 L136 166Z');
-  const backArm = facet('M146 76 L174 90 L176 140 L150 146Z', `url(#${id}cd)`) + facet('M146 140 L182 136 L186 172 L152 178Z', `url(#${id}cd)`) + cl(170, 138, 30, 18, 6, `url(#${id}cv)`);
-  const body = facet('M44 76 L100 58 L156 76 L148 158 L100 178 L52 158Z') + shade('M128 66 L156 76 L148 158 L118 172 Q140 120 128 66Z', CBD, .4)
-    + line('M100 58 L100 92 M44 76 L70 104 L100 92 L130 104 L156 76 M70 104 L66 150 M130 104 L134 150 M66 150 L100 178 L134 150', CBD, 1.4, .55) + hl('M52 84 L60 140', .2);
-  /* Kern: Rhombus in der Brust, Strahlen ab 10 Licht */
-  const rays = k ? [...Array(k === 2 ? 12 : 8)].map((_, i, A) => { const a = i / A.length * Math.PI * 2 + .2, r0 = 20, r1 = k === 2 ? 62 : 40; return `<path d="M${n(100 + Math.cos(a) * r0)} ${n(124 + Math.sin(a) * r0)} L${n(100 + Math.cos(a + .08) * r1)} ${n(124 + Math.sin(a + .08) * r1)} L${n(100 + Math.cos(a - .08) * r1)} ${n(124 + Math.sin(a - .08) * r1)}Z" fill="${core}" opacity="${k === 2 ? .55 : .35}"/>`; }).join('') : '';
-  const coreG = glow(100, 124, [24, 44, 66][k], id + 'kg') + rays + P('M100 100 L116 124 L100 150 L84 124Z', `url(#${id}core)`, 2.4) + P('M100 106 L110 124 L100 142 L90 124Z', core, 0, ` opacity="${[.3, .7, .95][k]}"`)
-    + crack('M84 124 L72 116 L66 128 M116 124 L128 118 L134 130 M100 150 L96 162 L104 170') + (k === 2 ? crack('M100 100 L92 84 L100 72 M70 104 L58 96') : '');
-  const head = facet('M78 60 L84 30 L100 22 L116 30 L122 60 L100 70Z') + P('M84 42 L116 42 L114 50 L86 50Z', '#1a2a5a', 1.6) + glow(92, 46, 9, id + 'eg') + glow(108, 46, 9, id + 'eg')
-    + E(92, 46, 4.4, 2.2, '#bff4ff', 1) + E(108, 46, 4.4, 2.2, '#bff4ff', 1) + cl(92, 28, -20, 16, 5) + cl(106, 26, 12, 20, 5.4, `url(#${id}cv)`);
-  const shoulders = cl(50, 82, -40, 26, 8) + cl(62, 72, -18, 30, 7, `url(#${id}cv)`) + cl(142, 72, 22, 28, 8) + cl(154, 80, 44, 22, 7, `url(#${id}cv)`);
-  const frontArm = facet('M48 80 L20 94 L16 138 L42 144Z') + facet('M6 140 L46 136 L50 176 L10 180Z') + line('M8 156 L48 152', CBD, 1.2, .6) + cl(14, 140, -40, 16, 6) + hl('M22 100 L20 132', .25);
-  const sparkle = k === 2 ? [[30, 40], [168, 50], [20, 196], [176, 196], [140, 20]].map(([x, y]) => spark(x, y, 4.4, '#fff6c0')).join('') : k ? [[30, 44], [168, 54]].map(([x, y]) => spark(x, y, 3.4, '#e8fbff')).join('') : '';
-  return svg(192, 222, d + shadow(100, 212, 80, 7) + pv('back', 150, 72, backArm) + legs + body + coreG + shoulders + head + pv('arm', 48, 80, frontArm) + anc('core', 100, 124) + sparkle);
-};
 EBA_KEYS.crystalgiant = 'b_crystalgiant';   // eigener Schlüssel: b_crystalgolem bleibt der normale Crystal Golem
 EBA_STATES.crystalgiant = [['Light 0', {}], ['Light 10', {light:10}], ['Light 20 (voll)', {light:20}]];
 
@@ -154,53 +95,17 @@ EBA_KEYS.spiritbear = 'b_spiritbear'; EVA_OLD.spiritbear = 'bearform'; EVA_NEWKE
 EBA_STATES.spiritbear = [['Spirit of the Bear', {}], ['Thick Hide (Block)', {hide:1}], ['Thick Hide (viel Block)', {hide:2}]];
 
 /* =============== 5. Spirit-Hunt-Overlays auf enemyArt2 (viewBox -2 -12 124 162, Boden y=146) =============== */
-const ea2 = k => (typeof enemyArt2 === 'function' && typeof BIOME_ENEMIES !== 'undefined' && BIOME_ENEMIES[k]) ? enemyArt2(typeof ea2Art === 'function' ? ea2Art(k) : BIOME_ENEMIES[k].art) : (typeof SVG !== 'undefined' && SVG['b_' + k]) || svg(124, 150, '');
 /* Geister liegen HINTER der Figur (06.12.): das Modell bleibt ganz sichtbar, vorn nur Bodennebel/Aufwind am Fuß.
    Wolfsgeist: Geisterwolfskopf hinter der Schulter, Flammenaura; pack = weitere Treffer auf Prey in der Runde (0/+2/+4) */
-EBA_ART.wolfstalker = (st = {}) => { const id = uid('wsp', st), p = st.pack || 0;
-  const dd = defs(lg(id + 'w', '#e8fbff', '#6ab4e8') + glowG(id + 'a', '#7ad0ff', [.38, .5, .66][p]) + glowG(id + 'e', p >= 2 ? '#ff6a4a' : '#bff4ff', .9));
-  const head = `<g transform="translate(104 28) scale(${.86 + p * .04})" opacity="${[.8, .86, .92][p]}">${P('M30 26 Q36 8 26 -6 L32 -32 L17 -15 L12 -34 L1 -13 Q-8 -12 -14 -8 L-40 -2 Q-47 0 -45 5 L-31 8 L-39 15 L-14 16 L-6 20 L-2 14 L4 26 L10 18 L16 30 L20 20Z', `url(#${id}w)`, 1.6)}`
-    + `${P('M-34 8 L-31 13 L-28 8Z M-33 15 L-30 10.6 L-27 15Z', '#ffffff', .8)}${E(-44, 2.4, 2.6, 2, '#16243e', 0)}${line('M28 -26 L19 -14 M13 -28 L7 -14', '#5a9ad0', 1.1, .8)}${line('M-12 4 Q4 4 14 -2 M-4 12 Q8 12 18 6', '#5a9ad0', 1.1, .7)}`
-    + `${glow(-11, -4, 9, id + 'e')}${P('M-17 -4 Q-11 -8 -5 -5 Q-11 -2 -17 -4Z', p >= 2 ? '#ff7a5a' : '#ffffff', 1)}${line('M-19 -9 L-5 -9', OL, 1.8)}</g>`;
-  const aura = glow(60, 80, 66, id + 'a') + [[20, 146, 22], [60, 148, 30], [98, 146, 22]].map(([x, y, r]) => E(x, y, r, r * .24, '#bfe8ff', 0, ' opacity=".45"')).join('')
-    + [[14, 128], [106, 124]].map(([x, y], i) => `<path d="M${x} ${y} q${4 - i * 8} -10 0 ${-16 - p * 4} q-5 -8 2 ${-14 - p * 4}" stroke="#cff4ff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>`).join('');
-  const claws = p ? [0, 1, 2].map(i => line(`M${112 + i * 5} ${84 + i * 2} l-5 ${14 + p * 3}`, '#cff4ff', 2.2, .75)).join('') : '';
-  return wrap(ea2('thornstalker'), dd + aura + head + claws, '');
-};
 EVA_OLD.wolfstalker = 'b_thornstalker';
 EBA_STATES.wolfstalker = [['Wolf Spirit', {}], ['Pack Hunt +2', {pack:1}], ['Pack Hunt +4', {pack:2}]];
 
-/* Falkengeist: Geisterflügel an den Schultern; up = Updraft bereit (Flügel hoch, Aufwind hinter der Figur) */
-const falconWrap = (k, st, wx, wy) => { const id = uid('fsp' + k, st), up = st.up;
-  const dd = defs(lg(id + 'f', '#fffbe8', '#e8b84a') + lg(id + 'f2', '#ffeec0', '#c88a2a') + glowG(id + 'a', '#ffe08a', up ? .55 : .34));
-  const feathers = (s) => `<g transform="translate(${wx} ${wy}) scale(${s} 1) rotate(${up ? -38 : 8})" opacity=".85">${P('M0 0 Q20 -26 58 -30 Q50 -22 54 -17 Q44 -13 48 -7 Q38 -4 40 1 Q28 3 28 7 Q14 10 0 8Z', `url(#${id}f)`, 1.6)}`
-    + `${line('M8 -2 Q30 -20 52 -24 M10 2 Q30 -10 46 -10 M10 5 Q24 2 36 2', '#b8862a', 1.1, .75)}${P('M0 0 Q14 -12 30 -14 Q22 -6 20 2 Q10 6 0 8Z', `url(#${id}f2)`, 1.3)}</g>`;
-  const wind = up ? [0, 1, 2].map(i => `<path d="M${18 + i * 4} ${146 - i * 2} q${36 - i * 6} -8 ${72 - i * 8} 0 q-30 -12 -${50 - i * 6} -${26 + i * 12}" stroke="#fff4c8" stroke-width="${2.2 - i * .4}" fill="none" opacity="${.75 - i * .2}" stroke-linecap="round"/>`).join('')
-    + [[8, 40, -30], [112, 30, 20], [4, 100, 10]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">${P('M0 0 Q4 -8 0 -16 Q-4 -8 0 0Z', '#fff4c8', 1, ' opacity=".9"')}</g>`).join('') : '';
-  return wrap(ea2(k), dd + glow(wx, wy, 56, id + 'a') + wind + feathers(1) + feathers(-1), '');
-};
-EBA_ART.falconarcher = (st = {}) => falconWrap('reedarcher', st, 62, 56);
-EBA_ART.falconsniper = (st = {}) => falconWrap('pinesniper', st, 60, 58);
 EVA_OLD.falconarcher = 'b_reedarcher'; EVA_OLD.falconsniper = 'b_pinesniper';
 EBA_STATES.falconarcher = [['Falcon Spirit', {}], ['Updraft (weicht aus)', {up:1}]];
 EBA_STATES.falconsniper = [['Falcon Spirit', {}], ['Updraft (weicht aus)', {up:1}]];
 
 /* Schlangengeist hinter dem Spore Shaman (Serpent Heart): Leib windet sich hinter der Figur, Kopf ragt rechts über den Hut,
    Herz-Juwel leuchtet am Hals; vorn nur die Schwanzspitze am Boden. Modell bleibt frei. */
-EBA_ART.serpentshaman = (st = {}) => { const id = uid('ssp', st);
-  const G = '#7aff9a';
-  const dd = defs(lg(id + 's', '#d8ffe0', '#3ac86a', false, '#1a6a3a') + lg(id + 'b', '#c8ffd4', '#2fae5a') + glowG(id + 'h', G, .9) + glowG(id + 'a', '#5aff8a', .3));
-  const body = 'M10 140 Q40 150 76 144 Q108 138 116 116 Q124 94 112 78 Q100 60 112 44 Q122 30 114 14 Q110 6 102 2';
-  const sn = `<g opacity=".84"><path d="${body}" stroke="${OL}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="${body}" stroke="url(#${id}b)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="${body}" stroke="#eaffef" stroke-width="1.2" fill="none" opacity=".35" stroke-dasharray="3 7" transform="translate(-1.5 -1.5)"/>`
-    + line('M30 145 l3 -4 M50 147 l3 -4 M72 144 l3 -4 M96 138 l3 -4 M114 104 l4 -2 M108 70 l4 -2 M116 34 l4 -1', '#1a6a3a', 1.2, .7)
-    + `<g transform="translate(94 -2) rotate(-8)">${P('M-15 1 Q-13 -8 -1 -9.5 Q11 -10 15 -1 Q14 8 2 8.5 Q-11 8.5 -15 1Z', `url(#${id}s)`, 1.8)}`
-    + `${line('M-15 2 L-23 2 L-27 -1 M-23 2 L-27 5', '#ff5a6a', 1.3)}${E(-5, -3, 2.6, 2, '#eaffb0', .9)}${C(-5.6, -3, .9, OL, 0)}${hl('M-6 -7 Q1 -8.5 8 -6.5', .4)}</g></g>`;
-  const heart = glow(110, 30, 11, id + 'h') + P('M110 36 L104.5 29.5 Q103 25.5 106.5 25 Q108.6 25 110 27.6 Q111.4 25 113.5 25 Q117 25.5 115.5 29.5Z', G, 1.3) + hl('M105.6 28 l1.6 -1.2', .6);
-  const tip = `<path d="M10 140 Q2 144 6 148 Q10 150 14 147" stroke="${OL}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".84"/><path d="M10 140 Q2 144 6 148 Q10 150 14 147" stroke="url(#${id}b)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".84"/>`;
-  return wrap(ea2('sporeshaman'), dd + glow(64, 84, 66, id + 'a') + sn + heart, tip);
-};
 EVA_OLD.serpentshaman = 'b_sporeshaman';
 EBA_STATES.serpentshaman = [['Serpent Heart (Coiling Venom)', {}]];
 
@@ -217,25 +122,7 @@ EBA_STATES.poachknife = [['Poacher Cutthroat', {}]];
 EBA_KEYS.poachhex = 'b_poachhex';
 EBA_STATES.poachhex = [['Poacher Hedge-Witch', {}]];
 
-/* =============== 7. Master of the House + Candle Imp =============== */
-const MANOR = {'#c8d6ff':'#e4d8f2', '#6a8ad8':'#8a74b4', '#2a3a7a':'#3a2456', '#7a8ac8':'#76609a', '#243066':'#281a40', '#3a3a8a':'#8a1a2e', '#141440':'#2a060e',
-  '#8ae8ff':'#ffd27a', '#3a8ad8':'#c8701a', '#cff6ff':'#fff2c8', '#b8ccff':'#e8d8ff', '#9ab8ff':'#c8b0e8', '#b8d8ff':'#d8c8f0', '#141436':'#1a0e2a', '#1a1a3a':'#1a0e2a', '#2a2a5a':'#3a2a4a', '#a8b4c8':'#c8bca8'};
-EBA_ART.masterhouse = (st = {}) => { const id = uid('mh', st), ph = st.phase, cand = st.candle;
-  const base = typeof EBA_ART.phantomduel === 'function' ? reid(EBA_ART.phantomduel(ph ? {phase:1} : {}), id) : svg(170, 216, '');
-  const s = recolor(base, MANOR);
-  const dd = defs(lg(id + 'gd', '#ffe58a', '#a8701a') + glowG(id + 'cf', '#ffb02a', .8) + lg(id + 'lc', '#ffffff', '#d8d0e0'));
-  /* Spitzen-Jabot, Epauletten, Kette mit Hausschlüssel */
-  const op = ph ? ' opacity=".6"' : '';
-  const extra = `<g${op}>${P('M78 66 Q84 62 90 66 L94 74 L88 72 L92 82 L84 78 L80 86 L78 76 L72 80 L76 70Z', `url(#${id}lc)`, 1.6)}`
-    + `${P('M58 70 Q66 62 76 68 L74 76 Q64 74 58 78Z', `url(#${id}gd)`, 1.6)}${line('M60 78 l0 5 M64 77 l0 6 M68 76 l0 6 M72 76 l0 5', '#c8901e', 1.4)}`
-    + `${P('M94 68 Q104 62 112 70 L112 78 Q104 74 96 76Z', `url(#${id}gd)`, 1.6)}`
-    + `<path d="M66 128 Q84 140 104 128" stroke="${OL}" stroke-width="3" fill="none"/><path d="M66 128 Q84 140 104 128" stroke="#f2c23a" stroke-width="1.6" fill="none" stroke-dasharray="2.4 1.4"/>`
-    + `<g transform="translate(86 136) rotate(20)">${C(0, 0, 3.4, 'none', 0, ` stroke="${OL}" stroke-width="3"`)}${C(0, 0, 3.4, 'none', 0, ' stroke="#f2c23a" stroke-width="1.6"')}${P('M-1.2 3 L1.2 3 L1.2 14 L4 14 L4 16.4 L1.2 16.4 L1.2 18 L-1.2 18Z', `url(#${id}gd)`, 1)}</g></g>`;
-  /* Phantom-Runde verlängert: zwei Kerzenflammen kreisen um ihn (solange ein Candle Imp brennt) */
-  const flames = cand ? [[40, 60], [140, 150]].map(([x, y]) => glow(x, y, 16, id + 'cf') + P(`M${x} ${y - 12} Q${x - 7} ${y - 2} ${x - 4} ${y + 4} Q${x} ${y + 8} ${x + 4} ${y + 4} Q${x + 7} ${y - 2} ${x} ${y - 12}Z`, '#ffb02a', 1.3) + P(`M${x} ${y - 5} Q${x - 3} ${y + 1} ${x} ${y + 4} Q${x + 3} ${y + 1} ${x} ${y - 5}Z`, '#fff2a0', 0)).join('')
-    + `<ellipse cx="88" cy="110" rx="62" ry="70" fill="none" stroke="#ffd27a" stroke-width="1.4" stroke-dasharray="3 7" opacity=".6"/>` : '';
-  return wrap(s, dd, extra + flames);
-};
+/* =============== 7. Candle Imp (Master of the House: Bild in eart/rework_1223e.js) =============== */
 EBA_KEYS.masterhouse = 'masterhouse'; EVA_OLD.masterhouse = 'phantom'; EVA_NEWKEY.masterhouse = 'efk2 master: SVG-Variante von phantom (Manor)';
 EBA_STATES.masterhouse = [['Exposed', {}], ['Phantom', {phase:1}], ['Phantom 2 Runden (Kerze brennt)', {phase:1, candle:1}]];
 
@@ -283,17 +170,6 @@ for(const el of Object.keys(PURSE_AT)){
 }
 
 /* =============== Herald of the Crown (Malgraths Imp mit Fanfare + Wappenrock) =============== */
-EBA_ART.herald = (st = {}) => { const id = uid('hc', st);
-  const base = typeof EBA_ART.imp === 'function' ? reid(EBA_ART.imp({}), id) : svg(120, 124, '');
-  const dd = defs(lg(id + 'gd', '#ffe58a', '#a8701a') + lg(id + 'tb', '#7a2ab0', '#3a0e5a') + glowG(id + 'cg', '#ffd23a', .5));
-  /* Wappenrock mit Kronen-Wappen */
-  const tabard = P('M48 58 Q60 52 72 58 L70 90 L60 96 L50 90Z', `url(#${id}tb)`, 1.8) + line('M50 62 L70 62', '#f2c23a', 1.4) + P('M54 74 L54 68 L57 71 L60 66 L63 71 L66 68 L66 74Z', `url(#${id}gd)`, 1);
-  const crown = `<g transform="translate(60 22)">${P('M-9 2 L-10 -8 L-5 -3 L0 -10 L5 -3 L10 -8 L9 2Z', `url(#${id}gd)`, 1.4)}${C(0, -2, 1.6, '#e8302a', .6)}</g>`;
-  /* Fanfare (gehalten in der vorderen Klaue) mit Banner */
-  const horn = `<g transform="translate(30 60) rotate(-35)">${glow(-2, -46, 12, id + 'cg')}${P('M-1.6 6 L-1.6 -36 L1.6 -36 L1.6 6Z', `url(#${id}gd)`, 1.2)}${P('M-2 -36 L-8 -48 L8 -48 L2 -36Z', `url(#${id}gd)`, 1.4)}${E(0, -48, 8, 2.4, '#8a5a10', 1.2)}`
-    + `${P('M1.6 -30 L18 -30 L18 -12 L10 -16 L1.6 -12Z', `url(#${id}tb)`, 1.3)}${P('M6 -22 L6 -26 L8 -24 L10 -27 L12 -24 L14 -26 L14 -22Z', `url(#${id}gd)`, .8)}</g>` + C(30, 60, 3.6, '#3a1a5a', 1.2);
-  return wrap(base, dd, tabard + crown + horn);
-};
 EBA_KEYS.herald = 'herald'; EVA_OLD.herald = 'imp'; EVA_NEWKEY.herald = 'herald (x.herald: Imp von Malgrath)';
 EBA_STATES.herald = [['Herald of the Crown', {}]];
 })();

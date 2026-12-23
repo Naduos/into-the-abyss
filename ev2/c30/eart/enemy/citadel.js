@@ -31,29 +31,7 @@ const sh = (x = 60, rx = 40) => shadow(x, 146, rx, 6);
 const anim = (a, s) => a ? s : '';
 const bob = (a, dy = 1.5, dur = 2) => anim(a, `<animateTransform attributeName="transform" type="translate" values="0 0;0 ${-dy};0 0" dur="${dur}s" repeatCount="indefinite"/>`);
 const blink = (a, dur = 1.6, lo = .55) => anim(a, `<animate attributeName="opacity" values="1;${lo};1" dur="${dur}s" repeatCount="indefinite"/>`);
-const bolt = (d, col, w = 2, a, dur = .3) => `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round">${anim(a, `<animate attributeName="opacity" values="1;.2;1;.6;1" dur="${dur}s" repeatCount="indefinite"/>`)}</path>`;
 const reg = (k, name, role, f) => { CIT_ART[k] = f; };
-
-/* ---------------------------------------------------------------- Tank: Brass Golem – Kessel auf Stummelbeinen, Bullauge, Dampfhammer */
-reg('brassgolem', 'Brass Golem', 'Tank', (st = {}) => { const id = uid('cbg', st), a = ani(st), B = U(id, 'b'), Cu = U(id, 'c');
-  const d = defs(cdefs(id) + rg(id + 'kb', BR[0], BR[2], .35, .3, .85) + rg(id + 'ey', '#fff8c0', '#ffb800', .4, .35, .8) + glowG(id + 'eg', '#ffd84a', .8));
-  const legs = P('M38 120 L54 120 L54 138 L38 138Z', U(id, 'k'), 1.8) + P('M70 120 L86 120 L86 138 L70 138Z', U(id, 'k'), 1.8)
-    + P('M30 136 L58 136 L60 146 L28 146Z', B, 1.8) + P('M66 136 L94 136 L96 146 L64 146Z', B, 1.8);
-  const back = limb('M96 74 Q112 88 106 106', 10, U(id, 'k')) + C(96, 74, 8, B, 1.8) + P('M98 104 L116 104 L114 120 L100 120Z', B, 1.8) + line('M102 112 H112', BR[3], 1.4)
-    + P('M84 30 L94 30 L94 44 L84 44Z', U(id, 'k'), 1.6) + P('M81 26 L97 26 L97 31 L81 31Z', Cu, 1.4) + anim(a, risePuff(89, 18, 5, id, 2.6));
-  const kettle = P('M22 64 Q22 44 62 42 Q102 44 102 64 L104 112 Q104 126 62 126 Q20 126 20 112Z', U(id, 'kb'), 2.4)
-    + shade('M88 48 Q102 52 102 64 L104 112 Q104 122 86 125 Q96 100 88 48Z', BR[3], .45)
-    + P('M20 76 Q62 84 103 76 L103 86 Q62 94 20 86Z', Cu, 1.6) + P('M21 106 Q62 114 104 106 L104 114 Q62 122 20 114Z', Cu, 1.6)
-    + rivets([[28, 82], [44, 86], [62, 88], [80, 86], [96, 82], [28, 111], [46, 115], [64, 117], [82, 115], [98, 111]], CU[0], 1.4)
-    + C(62, 100, 8, '#f4ecd8', 1.6) + line('M62 100 L66 95', '#c8201a', 1.4) + line('M57 100 H59 M62 94 V96', OL, .9, .6) + hl('M30 58 Q32 50 44 47', .3, 1.2);
-  const head = P('M40 44 Q40 18 62 18 Q84 18 84 44Z', B, 2.2) + shade('M74 20 Q84 26 84 44 L76 44Z', BR[3], .4) + rivets([[46, 40], [62, 40], [78, 40]], BR[0], 1.2)
-    + glow(52, 32, 13, id + 'eg') + C(52, 32, 9, U(id, 'c'), 1.8) + C(52, 32, 6, U(id, 'ey'), 1.4) + rivets([[52, 24], [44, 32], [60, 32], [52, 40]], CU[0], .9) + C(50, 30, 1.4, '#fff', 0)
-    + line('M66 18 V10', OL, 3.4) + line('M66 18 V10', AG[1], 1.8) + C(66, 9, 2.6, '#e8304a', 1);
-  const hammer = limb('M30 66 Q14 74 14 86', 9, U(id, 'k')) + C(30, 66, 8, B, 1.8)
-    + rod('M14 86 L14 100', 5) + P('M0 98 L28 98 L28 104 L0 104Z', B, 1.6)
-    + P('M-2 104 L30 104 L28 128 L0 128Z', U(id, 's'), 2.2) + P('M-4 124 L32 124 L32 132 L-4 132Z', U(id, 'k'), 1.8) + line('M2 110 H26 M2 118 H26', AG[2], 1.2, .7)
-    + hl('M3 108 L3 122', .3) + anim(a, risePuff(30, 100, 4, id, 2, .8));
-  return nsvg(d + sh(58, 46) + back + legs + kettle + head + WP(hammer, 'slam', 30, 66)); });
 
 /* ---------------------------------------------------------------- Tank: Gatehouse Automaton – wandelndes Stadttor mit Zinnen, Fallgitter, rote Signallampen */
 reg('gatehouse', 'Gatehouse Automaton', 'Tank', (st = {}) => { const id = uid('cgh', st), a = ani(st);
@@ -181,22 +159,6 @@ reg('harpooner', 'Steam Harpooner', 'Archer', (st = {}) => { const id = uid('chp
   const front = limb('M50 62 Q42 80 46 92', 5.6, '#ffd040') + C(46, 94, 4.6, '#3a3e48', 1.2);
   return nsvg(d + sh(62, 38) + back + legs + coat + chain + head + WP(cannon + front, 'recoil', 60, 94)); });
 
-/* ---------------------------------------------------------------- Warlock: Rust Alchemist – gebeugt, Gasmaske, Rostflecken-Mantel, orange Kolben */
-reg('rustalchemist', 'Rust Alchemist', 'Warlock', (st = {}) => { const id = uid('cra', st), a = ani(st);
-  const d = defs(cdefs(id) + lg(id + 'co', '#8a7a4a', '#5a4a2a', true, '#2e2414') + rg(id + 'li', '#ffc070', '#c0501a', .4, .4, .8) + glowG(id + 'lg', '#ff8a2a', .8) + rg(id + 'ln', '#ffe8a0', '#c87a10', .4, .35, .8) + rg(id + 'gm', '#8a8e98', '#3a3e48', .4, .3, .85));
-  const flask = (x, y, s, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${P('M-3 -14 L3 -14 L3 -6 Q10 -2 10 5 Q10 13 0 13 Q-10 13 -10 5 Q-10 -2 -3 -6Z', '#d8f0f0', 1.4)}${P('M-9 3 Q0 0 9 3 Q10 12 0 12 Q-10 12 -9 3Z', U(id, 'li'), 0)}${P('M-4 -16 L4 -16 L4 -13 L-4 -13Z', '#6a3a1a', 1)}${hl('M-6 0 Q-6 -3 -3 -5', .5)}</g>`;
-  const legs = limb('M62 112 L56 136', 5.4, '#3a3020') + limb('M80 112 L86 136', 5.4, '#2a2418') + P('M42 134 L60 134 L60 146 L40 146Z', '#2a1a10', 1.6) + P('M80 134 L98 134 L100 146 L78 146Z', '#2a1a10', 1.6);
-  const coat = P('M44 62 Q58 34 86 40 Q104 50 100 82 L98 132 Q72 138 50 132 L48 96 Q40 80 44 62Z', U(id, 'co'), 2.2) + shade('M90 44 Q104 52 100 82 L98 132 L88 134 Q96 90 90 44Z', '#1e180c', .4)
-    + [[58, 70, 4, 3], [80, 60, 5, 3.4], [70, 100, 3.4, 2.6], [88, 112, 4.4, 3], [56, 120, 3, 2.2], [92, 84, 3, 2.2]].map(([x, y, rx, ry]) => E(x, y, rx, ry, '#b8541a', 0, ' opacity=".8"') + E(x + 1, y + 1, rx * .5, ry * .5, '#6a2a0a', 0, ' opacity=".7"')).join('')
-    + P('M48 104 L98 104 L98 112 L48 112Z', '#4a2e14', 1.4) + flask(62, 114, .55) + flask(78, 116, .5) + flask(92, 114, .45) + hl('M50 70 Q52 54 62 46', .2);
-  const hood = P('M40 54 Q42 30 62 28 Q80 30 80 50 Q76 62 60 64 Q44 64 40 54Z', U(id, 'co'), 2);
-  const mask = P('M34 50 Q34 36 48 34 Q62 36 62 50 Q60 60 48 62 Q36 60 34 50Z', U(id, 'gm'), 2) + C(42, 46, 5.4, BR[2], 1.6) + C(42, 46, 3.8, U(id, 'ln'), 1) + C(55, 45, 5, BR[2], 1.6) + C(55, 45, 3.4, U(id, 'ln'), 1)
-    + C(41, 45, 1, '#fff', 0) + C(54, 44, 1, '#fff', 0) + P('M40 56 Q46 54 50 58 L44 72 Q36 72 34 64Z', '#4a4e58', 1.6) + E(39, 70, 6.4, 5, '#6a6e78', 1.6) + E(39, 70, 3.6, 2.6, '#2a2e38', 0)
-    + line('M38 67 H42 M37 70 H43 M38 73 H42', '#8a8e98', .8);
-  const arm = limb('M54 66 Q34 76 24 70', 5.4, '#6a5a32') + C(22, 70, 4.4, '#4a4e58', 1.2) + flask(18, 56, 1, -10) + `<g>${glow(18, 60, 14, id + 'lg')}${blink(a, 1.4, .5)}</g>`
-    + (a ? `<g>${C(16, 40, 2, '#e8a060', 1)}<animateTransform attributeName="transform" type="translate" values="0 6;0 -6" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite"/></g>` : C(16, 40, 2, '#e8a060', 1));
-  return nsvg(d + sh(68, 36) + legs + coat + hood + mask + WP(arm, 'throw', 54, 66)); });
-
 /* ---------------------------------------------------------------- Warlock: Smog Weaver – Gestalt aus Ofenrohren, Schornstein-Kopf mit grünem Rauch, Blasebalg-Hände */
 reg('smogweaver', 'Smog Weaver', 'Warlock', (st = {}) => { const id = uid('csw', st), a = ani(st);
   const d = defs(cdefs(id) + lg(id + 'p', '#5a5e6a', '#2a2c34', false, '#14161c') + rg(id + 'sm', '#c8ffb0', '#4a9a3a', .4, .35, .8) + glowG(id + 'eg', '#8aff5a', .95) + lg(id + 'bw', '#a86a3a', '#5a2e14'));
@@ -213,22 +175,6 @@ reg('smogweaver', 'Smog Weaver', 'Warlock', (st = {}) => { const id = uid('csw',
     + glow(64, 36, 14, id + 'eg') + P('M57 33 L63 35 L62 38 L57 37Z', '#c8ff9a', 1) + P('M66 35 L72 33 L72 37 L67 38Z', '#c8ff9a', 1) + line('M58 46 H72', OL, 1.4, .7) + line('M58 49 H72', OL, 1.2, .5);
   const smoke = a ? [0, .9, 1.8].map(dl => risePuff(65, 2, 6, id, 2.7, dl, U(id, 'sm'))).join('') : puff(64, 0, 7, id, .8, U(id, 'sm')) + puff(58, -10, 5, id, .6, U(id, 'sm'));
   return nsvg(d + sh(62, 30) + backArm + legs + torso + head + smoke + WP(frontArm, 'pump', 54, 62)); });
-
-/* ---------------------------------------------------------------- Mage: Tesla Coil – Kupferspule auf drei Beinen, Glaskugel mit violett-blauen Blitzen */
-reg('teslacoil', 'Tesla Coil', 'Mage', (st = {}) => { const id = uid('ctc', st), a = ani(st), hot = st.charged;
-  const d = defs(cdefs(id) + rg(id + 'gb', hot ? '#ffffff' : '#e8d8ff', hot ? '#8a6aff' : '#4a3aa8', .4, .35, .8) + glowG(id + 'gg', '#a87aff', hot ? 1 : .85) + lg(id + 'cl', CU[0], CU[1], false, CU[3]));
-  const legs = limb('M48 112 L30 142', 4.6, '#4a4e5a') + limb('M72 112 L90 142', 4.6, '#3a3e48') + limb('M60 114 L60 144', 4.6, '#5a5e6a')
-    + [[28, 144], [92, 144], [60, 145]].map(([x, y]) => E(x, y, 6, 2.6, U(id, 'b'), 1.4)).join('');
-  const base = P('M38 104 L82 104 L86 116 L34 116Z', U(id, 'b'), 2) + rivets([[42, 110], [60, 110], [78, 110]], BR[0], 1.2);
-  const coil = P('M46 44 L74 44 L74 104 L46 104Z', U(id, 'cl'), 2.2) + [50, 56, 62, 68, 74, 80, 86, 92, 98].map(y => line(`M46 ${y} H74`, CU[3], 1.4, .8)).join('') + hl('M50 48 V100', .25)
-    + P('M40 98 L80 98 L80 104 L40 104Z', U(id, 'k'), 1.4) + P('M40 40 L80 40 L80 46 L40 46Z', U(id, 'k'), 1.4) + P('M44 56 L76 56 L76 62 L44 62Z', U(id, 'b'), 1.2)
-    + C(60, 80, 7, U(id, 'k'), 1.6) + glow(60, 80, 10, id + 'gg') + C(60, 80, 4, '#d8c8ff', 1) + C(59, 79, 1.4, '#fff', 0);
-  const torus = E(60, 38, 22, 6, U(id, 'b'), 2) + E(60, 37, 16, 3.4, '#3a2410', 0);
-  const globe = `<g>${glow(60, 16, hot ? 42 : 34, id + 'gg')}${blink(a, .9, .6)}</g>` + C(60, 16, 18, U(id, 'gb'), 2.2)
-    + bolt('M60 16 L52 8 L56 4 L46 -2', '#f0e8ff', 1.8, a, .35) + bolt('M60 16 L70 10 L66 4 L74 0', '#b8f0ff', 1.6, a, .5) + bolt('M60 16 L54 24 L48 22', '#f0e8ff', 1.4, a, .27)
-    + C(60, 16, 3.4, '#ffffff', 0) + hl('M48 8 Q52 2 60 1', .5, 1.4)
-    + (hot || a ? bolt('M44 10 L34 4 L36 12 L26 8', '#c8b0ff', 1.8, a, .6) + bolt('M76 12 L86 6 L84 14 L94 10', '#c8b0ff', 1.6, a, .45) : '');
-  return nsvg(d + sh(60, 36) + legs + base + coil + torus + WP(globe, 'charge', 60, 16)); });
 
 /* ---------------------------------------------------------------- Mage: Boiler Imp – kleiner Kessel mit frechem Gesicht, Ofentür-Mund mit Glut, Pfeife */
 reg('boilerimp', 'Boiler Imp', 'Mage', (st = {}) => { const id = uid('cbi', st), a = ani(st);
@@ -285,25 +231,6 @@ reg('assemblyline', 'Assembly Line', 'Summoner', (st = {}) => { const id = uid('
   const arm2 = limb('M84 86 L66 78 L50 84', 5, '#c89010') + C(66, 78, 3.6, U(id, 'b'), 1.2) + claw(48, 84, .8);
   return nsvg(d + sh(56, 56) + tower + stamp + arm2 + chassis + belt + drone + wheels + WP(arm1, 'thrust', 84, 70)); });
 
-/* ---------------------------------------------------------------- Healer: Oilcan Mechanic – rundes Ölkännchen, Tülle als Nase, Schraubenschlüssel + Pinsel, tropft Öl */
-reg('oilcan', 'Oilcan Mechanic', 'Healer', (st = {}) => { const id = uid('coc', st), a = ani(st);
-  const d = defs(cdefs(id) + rg(id + 'g', '#7ae0a0', '#1e8a4a', .38, .3, .85) + rg(id + 'ol', '#5a4a2a', '#0a0806', .35, .3, .8) + rg(id + 'ey', '#ffffff', '#c8e8ff', .4, .35, .8));
-  const puddle = E(52, 145, 28, 4, U(id, 'ol'), 1.2) + E(46, 144, 8, 1.2, '#8a7a4a', 0, ' opacity=".5"');
-  const legs = limb('M50 128 L46 140', 5, '#3a3e48') + limb('M74 128 L78 140', 5, '#2e3238') + E(42, 141, 8, 4, U(id, 'b'), 1.4) + E(80, 141, 8, 4, U(id, 'b'), 1.4);
-  const handle = P('M84 78 Q110 76 108 102 Q106 118 88 116 L88 110 Q100 110 100 100 Q100 84 84 86Z', U(id, 'b'), 1.8);
-  const back = limb('M86 100 Q100 112 98 124', 4, '#2e3238') + `<g transform="translate(98 124) rotate(160)">${P('M-2 0 L2 0 L2 18 L-2 18Z', U(id, 'w'), 1.2)}${P('M-4 18 L4 18 L5 22 L-5 22Z', AG[1], 1)}${P('M-5 22 L5 22 L6 32 Q0 35 -6 32Z', '#3a2a14', 1.2)}</g>`;
-  const can = P('M32 92 Q32 74 62 72 Q92 74 92 92 L92 120 Q92 132 62 132 Q32 132 32 120Z', U(id, 'g'), 2.4) + shade('M80 76 Q92 80 92 92 L92 120 Q92 130 78 131 Q88 108 80 76Z', '#0a3a1a', .4)
-    + P('M30 104 Q62 110 94 104 L94 110 Q62 116 30 110Z', U(id, 'b'), 1.4) + rivets([[36, 108], [62, 112], [88, 108]], BR[0], 1)
-    + P('M44 74 Q62 58 80 74 Q62 70 44 74Z', U(id, 'b'), 1.8) + P('M56 62 L68 62 L68 54 L56 54Z', U(id, 'b'), 1.6) + C(62, 52, 3, BR[1], 1.2) + hl('M38 88 Q40 80 48 77', .3, 1.2)
-    + E(70, 120, 6, 3, '#1a1408', 0, ' opacity=".5"') + P('M72 72 Q74 80 72 86 Q70 80 70 74Z', '#1a1408', 0, ' opacity=".6"');
-  const face = E(46, 88, 5.4, 6, U(id, 'ey'), 1.6) + E(60, 87, 5, 5.6, U(id, 'ey'), 1.6) + C(44.6, 89, 2.4, OL, 0) + C(58.6, 88, 2.2, OL, 0) + C(43.8, 87.6, .8, '#fff', 0) + C(58, 86.6, .8, '#fff', 0)
-    + line('M40 80 Q46 77 51 80 M55 79 Q60 76 65 79', OL, 1.4) + P('M46 104 Q54 110 62 104', 'none', 1.4) + E(40, 98, 3, 1.8, '#ff9a8a', 0, ' opacity=".55"');
-  const spout = P('M40 94 L8 74 L5 78 L36 100Z', U(id, 'b'), 1.8) + E(6.4, 76, 2.4, 3, '#1a1408', 1) + hl('M14 76 L34 90', .3)
-    + (a ? `<g>${P('M6 81 Q3 86 6 88 Q9 86 6 81Z', U(id, 'ol'), .9)}<animateTransform attributeName="transform" type="translate" values="0 0;0 58" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.6s" repeatCount="indefinite"/></g>` : P('M6 81 Q3 86 6 88 Q9 86 6 81Z', U(id, 'ol'), .9));
-  const wrench = `<g transform="translate(22 114) rotate(-20)">${P('M-2.2 0 L2.2 0 L2.4 -26 L-2.4 -26Z', U(id, 's'), 1.4)}${P('M-6 -26 Q-8 -36 0 -38 L-1 -32 L2 -32 L3 -38 Q10 -36 6 -26Z', U(id, 's'), 1.4)}</g>`;
-  const front = limb('M36 112 Q24 118 22 112', 4.4, '#3a3e48') + wrench + C(22, 113, 4, AG[1], 1.2);
-  return nsvg(d + puddle + sh(62, 30) + handle + back + legs + `<g>${can}${face}${spout}${bob(a, 1, 1.8)}</g>` + WP(front, 'slash', 36, 112)); });
-
 /* ---------------------------------------------------------------- Healer: Steam Medic – hoch und schmal, Blasebalg-Brust, rotes Kreuz-Ventil, Stethoskop, Arztkoffer */
 reg('steammedic', 'Steam Medic', 'Healer', (st = {}) => { const id = uid('csm', st), a = ani(st);
   const d = defs(cdefs(id) + lg(id + 'wh', '#ffffff', '#d8d8e0', false, '#9a9aa8') + lg(id + 'bw', '#c88a5a', '#7a4422') + rg(id + 'ey', '#e8fff8', '#4ad8b8', .4, .35, .8) + glowG(id + 'eg', '#5affd0', .8) + lg(id + 'rd', '#ff5a5a', '#b81a24'));
@@ -324,22 +251,10 @@ reg('steammedic', 'Steam Medic', 'Healer', (st = {}) => { const id = uid('csm', 
   return nsvg(d + sh(64, 34) + bag + legs + torso + steth + head + WP(front, 'pump', 50, 60)); });
 
 /* ---------------------------------------------------------------- Diener: Drone – Messingkugel, zwei Propeller, grünes Linsenauge, Nadelkanone */
-reg('drone', 'Drone', 'Archer', (st = {}) => { const id = uid('cdr', st), a = ani(st);
-  const d = defs(cdefs(id) + rg(id + 'sp', BR[0], BR[2], .36, .3, .85) + glowG(id + 'eg', '#5aff8a', .9) + rg(id + 'ln', '#e8ffe0', '#1a9a4a', .4, .35, .8));
-  const rotor = x => `<g>${C(x, 20, 3, U(id, 'b'), 1.2)}<ellipse cx="${x}" cy="17" rx="17" ry="2.6" fill="#3a3a44" stroke="${OL}" stroke-width="1.2">${a ? '<animate attributeName="rx" values="17;3;17" dur=".22s" repeatCount="indefinite"/>' : ''}</ellipse>`
-    + `<ellipse cx="${x}" cy="17" rx="17" ry="2" fill="#c8ccd8" opacity=".25"/></g>`;
-  const masts = P('M33 38 L31 20 L37 20 L39 36Z', U(id, 's'), 1.4) + P('M57 36 L59 20 L65 20 L63 38Z', U(id, 's'), 1.4);
-  const fins = P('M66 46 L84 38 L80 52 L68 56Z', U(id, 'c'), 1.6) + P('M68 62 L84 70 L74 74 L66 66Z', U(id, 'c'), 1.6);
-  const ball = C(48, 56, 23, U(id, 'sp'), 2.6) + shade('M60 38 Q74 56 62 74 Q52 80 42 78 Q64 66 60 38Z', BR[3], .4)
-    + P('M25 54 Q48 62 71 54 L71 60 Q48 68 25 60Z', U(id, 'c'), 1.6) + rivets([[32, 59], [44, 62], [56, 62], [66, 58]], BR[0], 1.3) + hl('M34 40 Q40 34 50 34', .3, 1.2);
-  const cannon = P('M38 76 Q48 84 58 76 L56 82 Q48 88 40 82Z', U(id, 'k'), 1.6) + P('M42 82 L30 98 L35 101 L48 85Z', U(id, 's'), 1.6) + C(31, 99, 1.6, '#1a1a1a', 0);
-  const eye = glow(31, 52, 13, id + 'eg') + C(31, 52, 9, U(id, 'b'), 1.8) + C(31, 52, 6.4, U(id, 'ln'), 1.4) + C(30, 52, 2.6, '#0a3a1a', 0) + C(28.6, 50, 1.2, '#fff', 0);
-  const bobA = a ? '<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.2s" repeatCount="indefinite"/>' : '';
-  return `<g transform="translate(12 36)">${d}${shadow(48, 110, 20, 4)}<g>${masts}${rotor(34)}${rotor(62)}${fins}${ball}${WP(cannon, 'recoil', 48, 80)}${eye}${bobA}</g></g>`; });
 return CIT_ART; }
 
 /* Einhängen als Körper: art:{body:'cit_<key>', pal:'citadel'} – ohne Hände/Waffen von enemyArt2 */
 EPAL.citadel = {m:'#e0a845', d:'#5e3a18', a:'#d0703e', a2:'#b8bec8', e:'#ffd84a'};
-for(const k of ['brassgolem','gatehouse','sawrunner','pistonbrute','clockspider','springheel','rivetgunner','harpooner','rustalchemist','smogweaver','teslacoil','boilerimp','workmaster','assemblyline','oilcan','steammedic','drone'])
+for(const k of ['gatehouse','sawrunner','pistonbrute','clockspider','springheel','rivetgunner','harpooner','smogweaver','boilerimp','workmaster','assemblyline','steammedic'])
   EA2_BODY['cit_' + k] = () => ({svg:citArtInit()[k]({}), f:[30, 80], b:[90, 80], h:[60, 20], noHands:true});
 EA2_BODY_FLY.cit_drone = 1;

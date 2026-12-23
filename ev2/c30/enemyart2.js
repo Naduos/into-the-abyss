@@ -10,110 +10,24 @@ const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, sh
 const glowG = (id, c, op = .8) => `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${op}"/><stop offset=".45" stop-color="${c}" stop-opacity="${op * .45}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
 const glow = (x, y, r, id) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="url(#${id})"/>`;
 const U = (id, s) => `url(#${id}${s})`;
-const rot = (s, a, x, y) => `<g transform="rotate(${n(a)} ${n(x)} ${n(y)})">${s}</g>`;
 const at = (s, x, y, r = 0, sc = 1) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(r)}) scale(${sc})">${s}</g>`;
 const ring = (k, f) => [...Array(k)].map((_, i) => f(i * 360 / k, i)).join('');
-const mouthO = (x, y, w, h) => `${E(x, y, w, h, '#2a0a10', 1.6)}${E(x, y + h * .45, w * .55, h * .35, '#8a2a3a', 0)}`;
-// gemeinsame Gesichter: wütende Augen mit Brauen
-const eyes2 = (x1, x2, y, r, c) => `${eye(x1, y, r, c, -1)}${eye(x2, y, r, c, 1)}`;
 const GP_FLY = {}, GP_SCALE = {};
 
 // ---------- Wald/Wüste: Blumen – jede mit eigener Blütenform ----------
-const flowerStem = (id, T, d0 = 'M60 140 Q52 112 60 76') => limb(d0, 8, U(id, 'st')) + `<path d="${d0}" stroke="#fff" stroke-width="1.2" fill="none" opacity=".22" transform="translate(-2 0)"/>`
-  + limb('M48 145 Q54 137 60 140 Q66 137 72 145', 3.4, T.aD) + limb('M56 144 Q58 140 60 141', 2.4, T.aD);
-const lance = (id, d0, rib, T) => P(d0, U(id, 'lf'), 1.7) + line(rib, T.aD, 1.1, .8) + hl(rib, .18, .9);
-const flowerArms = (id, T, f = 'M57 112 Q40 108 24 94 Q40 88 58 102Z', fr = 'M56 108 Q42 102 28 95', b = 'M62 100 Q80 92 96 80 Q90 100 62 110Z', br = 'M63 105 Q80 96 92 84') =>
-  grp('ewb', lance(id, b, br, T), [62, 105]) + grp('ewf', lance(id, f, fr, T), [57, 108]);
 
-// Dewdrop Lily: weiße Trompeten-Lilie, Sprenkel, Staubgefäße, Tautropfen, kleine Pfütze
-GP_BODY.dewlily = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'st', T.aL, T.aD, false) + lg(id + 'lf', T.aL, T.aD) + lg(id + 'pe', '#ffffff', '#e4d8f4', true, '#b8a8d8') + lg(id + 'pb', '#e8def6', '#9a88c0')
-    + rg(id + 'th', '#fff6b0', '#9ac85a', .5, .45, .8) + rg(id + 'dw', '#ffffff', '#7ac8ff', .35, .3, .9) + lg(id + 'pu', '#8ad0ff', '#3a7ab8'));
-  const petal = (a, back) => rot(`<path d="M60 46 C45 38 46 14 60 2 C74 14 75 38 60 46Z" fill="${back ? U(id, 'pb') : U(id, 'pe')}" stroke="${OL}" stroke-width="${back ? 1.6 : 1.9}" stroke-linejoin="round"/>`
-    + (back ? '' : `<path d="M60 42 L60 14" stroke="#c8a8e0" stroke-width="1.1" opacity=".8"/>${C(57.6, 28, 1, '#d84a8a', 0)}${C(62.4, 24, .9, '#d84a8a', 0)}${C(58.4, 20, .8, '#d84a8a', 0)}${C(62, 33, .9, '#d84a8a', 0)}`
-      + `<path d="M56.5 16 Q58 10 60 8" stroke="#fff" stroke-width="1.1" fill="none" opacity=".7"/>`), a, 60, 46);
-  const puddle = E(60, 145, 34, 5.5, U(id, 'pu'), 1.6) + line('M38 145 Q46 142 54 145 M66 146 Q74 143 82 146', '#d8f0ff', 1, .7);
-  const stamen = ring(5, (a, i) => rot(line('M60 46 Q58 30 60 20', '#7aa83a', 1.5) + E(60, 19, 2.4, 3.4, '#e8862a', 1.1), a + 36, 60, 46));
-  const drop = (x, y, s) => at(`<path d="M0 -6 Q4.6 0 4.6 2.6 A4.6 4.6 0 0 1 -4.6 2.6 Q-4.6 0 0 -6Z" fill="${U(id, 'dw')}" stroke="${OL}" stroke-width="1.1"/>${C(-1.4, 1.4, 1.1, '#fff', 0)}`, x, y, 0, s);
-  const face = `${C(60, 46, 14.5, U(id, 'th'), 1.9)}${eyes2(55, 65.5, 45, 3.6, '#5a3a8a')}${frown(60, 53.6, 8, 2)}${E(52, 50.5, 2.2, 1.2, '#ff9ab8', 0, ' opacity=".5"')}${E(68, 50.5, 2.2, 1.2, '#ff9ab8', 0, ' opacity=".5"')}`;
-  const head = [30, 90, 150, 210, 270, 330].map(a => petal(a, 1)).join('') + [0, 60, 120, 180, 240, 300].map(a => petal(a, 0)).join('') + stamen + face + drop(80, 26, 1) + drop(38, 62, .8);
-  return {svg:`${d}${puddle}${shadow(60, 24)}${flowerStem(id, T)}${flowerArms(id, T)}${grp('edp', head, [60, 46])}`, f:[26, 92], b:[94, 82], h:[60, 6], pf:[57, 108], pb:[62, 105]}; };
 
-// Sunpetal Sage: Sonnenblume mit Kernspirale, Blatt-Bart und buschigen Brauen
-GP_BODY.sunpetal = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'st', T.aL, T.aD, false) + lg(id + 'lf', T.aL, T.aD) + lg(id + 'p1', '#fff2a0', '#ffc22a') + lg(id + 'p2', '#ffb02a', '#d8700a')
-    + rg(id + 'ds', '#b8783a', '#4a2a0e', .45, .4, .8) + rg(id + 'fc', '#f4c880', '#b87a3a', .4, .35, .8));
-  const pet = (a, f, l, w) => rot(`<path d="M60 ${48 - 18} C${60 - w} ${46 - 22} ${60 - w * .6} ${48 - l} 60 ${46 - l - 4} C${60 + w * .6} ${48 - l} ${60 + w} ${46 - 22} 60 ${48 - 18}Z" fill="${f}" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>`, a, 60, 48);
-  const petals = ring(15, a => pet(a + 12, U(id, 'p2'), 38, 8)) + ring(15, a => pet(a, U(id, 'p1'), 35, 7.6)) + ring(14, a => rot(line('M60 26 L60 18', '#d8901a', .9, .6), a, 60, 48));
-  const seeds = [...Array(34)].map((_, i) => { const r = 17 + (i % 2) * 2.4, t = i * 2.399; return C(60 + Math.cos(t) * r, 48 + Math.sin(t) * r * .96, 1.1, '#2a1406', 0); }).join('');
-  const disc = C(60, 48, 22.5, U(id, 'ds'), 2.2) + seeds + C(60, 48, 15.4, U(id, 'fc'), 1.3);
-  const face = `${P('M48 39 Q54 33 59 39 Q54 37 48 40Z', T.a, 1.1)}${P('M72 39 Q66 33 61 39 Q66 37 72 40Z', T.a, 1.1)}${eyes2(54.5, 65.5, 45, 3.6, '#5a2a00')}`
-    + leaf(60, 53, 150, .85, U(id, 'lf'), T.aD) + leaf(60, 53, 30, .85, U(id, 'lf'), T.aD) + leaf(60, 54, 100, .9, U(id, 'lf'), T.aD) + leaf(60, 54, 80, .9, U(id, 'lf'), T.aD) + E(60, 49.6, 2, 1.6, '#8a4a1a', 1);
-  const heart = (s, r) => `<path d="M0 0 Q4 -12 14 -15 Q24 -18 34 -10 L30 -8 L33 -4 Q26 4 16 4 L18 7 Q8 7 0 0Z" fill="${U(id, 'lf')}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round" transform="${s}"/><path d="M2 -1 Q16 -6 30 -8" stroke="${T.aD}" stroke-width="1" fill="none" opacity=".8" transform="${s}"/>`;
-  const arms = grp('ewb', heart('translate(62 104) rotate(-28)'), [62, 104]) + grp('ewf', heart('translate(57 110) rotate(200) scale(1 -1)'), [57, 110]);
-  const head = petals + disc + face + hl('M44 30 Q50 24 58 23', .3, 1.1);
-  return {svg:`${d}${shadow(60, 26)}${flowerStem(id, T)}${arms}${grp('edp', head, [60, 48])}`, f:[28, 94], b:[92, 82], h:[60, 8], pf:[57, 110], pb:[62, 104]}; };
 
 // ---------- Wald: Ranken/Wurzeln – vier eigene Silhouetten ----------
 const thornAt = (x, y, r, c, s = 1) => `<path d="M-2.8 0 Q0 -9 .8 -10 Q1.2 -4 2.8 0Z" transform="translate(${n(x)} ${n(y)}) rotate(${n(r)}) scale(${s})" fill="${c}" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>`;
 const rune = (x, y, k, c, s = 1) => at(`<path d="${['M0 -5 V5 M0 -5 L4 -1 M0 0 L-4 4', 'M-3 -5 L3 0 L-3 5 M3 -5 V5', 'M0 -5 V5 M-4 -2 L4 2 M-4 2 L4 -2', 'M-3 5 V-5 L3 -2 L-3 1'][k % 4]}" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`, x, y, 0, s);
 
-// Hexroot: Alraune – Wurzelknolle mit schreiendem Gesicht, Blätterschopf, leuchtende Hex-Runen
-GP_BODY.hexroot = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(rg(id + 'tb', '#8a6a7a', '#3a2232', .38, .3, .9) + lg(id + 'lf', T.aL, T.aD) + glowG(id + 'gl', '#c88aff', .75) + lg(id + 'rt', '#7a5a6a', '#2e1a26', false));
-  const legs = limb('M52 116 Q46 130 40 144', 6, U(id, 'rt')) + limb('M68 116 Q74 130 82 144', 6, U(id, 'rt')) + limb('M44 136 Q38 140 34 141', 2.4, '#4a2e3e') + limb('M78 136 Q84 139 88 139', 2.4, '#4a2e3e')
-    + line('M40 144 l-4 2 M82 144 l4 2', OL, 2.4);
-  const tuber = P('M60 36 Q86 38 86 70 Q86 100 72 118 Q64 126 60 128 Q56 126 48 118 Q34 100 34 70 Q34 38 60 36Z', U(id, 'tb'), 2.4)
-    + shade('M74 40 Q86 48 86 70 Q86 100 72 118 Q64 126 60 128 Q78 98 74 40Z', '#1a0a14', .4)
-    + line('M40 60 Q46 62 44 68 M80 84 Q74 86 76 92 M44 96 Q50 98 48 104 M70 106 Q66 110 68 114', '#2a1220', 1.2, .8) + line('M38 76 l-4 2 M84 66 l4 -1 M40 104 l-4 3 M80 100 l4 2', '#4a2e3e', 2, .9)
-    + hl('M42 52 Q46 42 56 40', .3, 1.2);
-  const runes = glow(60, 100, 16, id + 'gl') + rune(52, 98, 0, '#e0b8ff') + rune(66, 104, 2, '#e0b8ff', .9) + rune(60, 114, 1, '#e0b8ff', .7);
-  const sprout = [[-60, 1.3], [-25, 1.5], [0, 1.6], [25, 1.5], [60, 1.3]].map(([r, s]) => leaf(60, 38, -90 + r, s, U(id, 'lf'), T.aD)).join('') + limb('M60 38 L60 30', 2.6, T.aD);
-  const face = glow(50, 60, 9, id + 'gl') + glow(70, 60, 9, id + 'gl') + P('M44 56 Q50 52 56 57 Q50 62 44 56Z', '#1a0614', 1.1) + P('M76 56 Q70 52 64 57 Q70 62 76 56Z', '#1a0614', 1.1)
-    + glowEye(50, 57, 3.6, 2.4, '#e8c0ff', 10) + glowEye(70, 57, 3.6, 2.4, '#e8c0ff', -10) + line('M42 51 L56 54 M78 51 L64 54', OL, 2.2)
-    + P('M52 70 Q60 66 68 70 Q68 82 60 84 Q52 82 52 70Z', '#2a0a18', 1.6) + P('M55 73 L57 77 L59 73 M61 73 L63 77 L65 73', '#f2ead6', .8);
-  const arms = grp('ewb', limb('M80 78 Q92 72 96 62', 5, '#4a2e3e') + limb('M96 62 l4 -4 M96 62 l5 1', 1.8, '#4a2e3e'), [80, 78])
-    + grp('ewf', limb('M40 80 Q30 86 26 92', 5, '#6a4a5a') + limb('M26 92 l-5 -1 M26 92 l-3 4', 1.8, '#6a4a5a'), [40, 80]);
-  const head = sprout + tuber + runes + face;
-  return {svg:`${d}${shadow(60, 28)}${legs}${grp('edp', head, [60, 80])}${arms}`, f:[24, 92], b:[96, 62], h:[60, 10], pf:[40, 80], pb:[80, 78]}; };
 
 // ---------- Wüste: Kakteen – vier Arten statt vier Umfärbungen ----------
-const potG = (id) => lg(id + 'pt', '#e08a52', '#8a4220', false, '#5a2a10') + lg(id + 'pr', '#f0a068', '#a8562a');
-const pot = (id, x = 60, w = 30, deco = '') => `${P(`M${x - w + 4} 124 L${x + w - 4} 124 L${x + w - 9} 146 L${x - w + 9} 146Z`, U(id, 'pt'), 2)}${P(`M${x - w} 116 L${x + w} 116 L${x + w - 2} 126 L${x - w + 2} 126Z`, U(id, 'pr'), 2)}`
-  + `${shade(`M${x + w - 12} 126 L${x + w - 4} 126 L${x + w - 9} 146 L${x + w - 16} 146Z`, '#3a1a08', .35)}${hl(`M${x - w + 4} 119 L${x + w - 8} 119`, .3, 1.1)}${deco}`;
-const spineTuft = (x, y, c = '#fff6d8', s = 1) => `<g transform="translate(${n(x)} ${n(y)}) scale(${s})"><path d="M0 0 L-4 -3 M0 0 L4 -3 M0 0 L0 -5 M0 0 L-4 2 M0 0 L4 2" stroke="${OL}" stroke-width="2.2" stroke-linecap="round"/><path d="M0 0 L-4 -3 M0 0 L4 -3 M0 0 L0 -5 M0 0 L-4 2 M0 0 L4 2" stroke="${c}" stroke-width="1" stroke-linecap="round"/></g>`;
-const cacG = (id, a, b, c) => lg(id + 'cb', a, b, false, c) + rg(id + 'cr', lt(a, .1), c, .35, .3, .9);
 
-// Sun Cactus Mage: Greisenhaupt-Kaktus – weißer Haar-Bart, Sonnenblüten-Krone, Topf mit Sonnenzeichen
-GP_BODY.suncactus = Pl => { const id = Pl.id;
-  const d = defs(cacG(id, '#9ac85a', '#4a8a2e', '#24501a') + potG(id) + lg(id + 'hr', '#ffffff', '#c8c4b8') + lg(id + 'fl', '#ffe07a', '#ff7a1a') + rg(id + 'sg', '#fff6c8', '#ffb03a', .5, .5, .6));
-  const body = P('M44 44 Q44 24 60 24 Q76 24 76 44 L78 118 L42 118Z', U(id, 'cb'), 2.3) + line('M52 30 L50 116 M60 26 L60 116 M68 30 L70 116', '#2a5a1a', 1.2, .6)
-    + shade('M70 28 Q76 34 76 44 L78 118 L68 118Z', '#0e2a0a', .35) + hl('M48 40 Q49 32 54 28', .3, 1.2);
-  const hair = P('M42 50 Q34 70 40 92 Q44 104 52 110 Q56 98 60 112 Q64 98 68 110 Q76 104 80 92 Q86 70 78 50 Q70 60 60 58 Q50 60 42 50Z', U(id, 'hr'), 1.8)
-    + line('M46 64 Q46 84 52 100 M54 66 Q54 86 58 104 M66 66 Q66 86 62 104 M74 64 Q74 84 68 100', '#a8a49a', 1, .7);
-  const sun = C(60, 22, 16, U(id, 'sg'), 0, ' opacity=".55"') + ring(12, a => rot(P('M60 22 Q55 12 60 2 Q65 12 60 22Z', U(id, 'fl'), 1.3), a, 60, 22)) + C(60, 22, 6, '#ffb02a', 1.4) + C(60, 22, 3, '#8a3a0a', 0);
-  const face = `${P('M46 46 Q52 42 57 46', 'none', 2.4)}${P('M74 46 Q68 42 63 46', 'none', 2.4)}${eyes2(52, 68, 50, 3.4, '#5a1a00')}${P('M54 56 Q60 54 66 56', 'none', 1.8)}`;
-  const glyph = `<g transform="translate(60 134)">${C(0, 0, 5, '#ffe07a', 1.2)}${ring(8, a => rot(line('M0 -7 L0 -10', '#ffe07a', 1.6), a, 0, 0))}</g>`;
-  const arms = grp('ewb', limb('M76 80 Q90 80 92 66', 7, '#3e7a2a') + C(92, 62, 4.6, '#ffb02a', 1.2), [76, 80]) + grp('ewf', limb('M44 82 Q30 80 26 68', 7, '#6aa84a') + spineTuft(30, 76, '#fff6d8', .7), [44, 82]);
-  return {svg:`${d}${shadow(60, 30)}${pot(id, 60, 26, glyph)}${body}${arms}${sun}${hair}${face}`, f:[24, 64], b:[94, 62], h:[60, 4], pf:[44, 82], pb:[76, 80]}; };
 
-// Saguaro Brute: großer Saguaro ohne Topf im Sand, angespannte Arme, Kopftuch und Narbe
-GP_BODY.saguarobrute = Pl => { const id = Pl.id;
-  const d = defs(cacG(id, '#7ab84a', '#3a7a2a', '#1a4012') + lg(id + 'sd', '#f0d090', '#b8904a') + lg(id + 'bd', '#e84a3a', '#8a1a14'));
-  const sand = P('M20 146 Q30 134 60 134 Q90 134 100 146Z', U(id, 'sd'), 1.8) + C(34, 142, 1.2, '#8a6a2a', 0) + C(84, 140, 1.2, '#8a6a2a', 0) + C(70, 143, 1, '#8a6a2a', 0);
-  const body = P('M42 40 Q42 16 60 16 Q78 16 78 40 L80 138 L40 138Z', U(id, 'cb'), 2.5) + line('M50 22 L47 136 M60 18 L60 136 M70 22 L73 136', '#1e4a12', 1.4, .6)
-    + shade('M70 20 Q78 26 78 40 L80 138 L70 138Z', '#0e2a0a', .35) + hl('M46 36 Q47 26 52 21', .3, 1.3)
-    + [[46, 70], [74, 76], [48, 100], [72, 108], [52, 124], [68, 90]].map(([x, y]) => spineTuft(x, y, '#fff6d8', .9)).join('')
-    + P('M44 74 Q50 70 56 76 Q62 82 70 78 Q76 74 80 80', 'none', 0) ;
-  const bandana = P('M41 30 Q60 22 79 30 L79 38 Q60 32 41 38Z', U(id, 'bd'), 1.8) + P('M78 32 L92 28 L88 36 L94 42 L80 38Z', U(id, 'bd'), 1.6) + C(52, 32, 1.2, '#fff', 0, ' opacity=".7"') + C(66, 30, 1.2, '#fff', 0, ' opacity=".7"');
-  const face = `${eyes2(52, 68, 46, 4, '#ff3a1a')}${line('M44 40 L57 45 M76 40 L63 45', OL, 3.2)}${teeth(60, 58, 16, 6, '#f2ead6', 4)}${line('M66 38 L72 54', '#c8e0a0', 1.4, .8)}${line('M68 42 L72 41 M69 46 L73 45 M70 50 L74 49', '#c8e0a0', 1, .8)}`;
-  const arms = grp('ewb', limb('M78 84 Q100 84 100 66 L100 48', 11, '#3a7a2a') + E(100, 46, 6, 5, '#3a7a2a', 1.8) + spineTuft(104, 64, '#fff6d8', .8), [78, 84])
-    + grp('ewf', limb('M42 76 Q20 76 20 60', 11, '#6aa84a') + E(20, 56, 6, 5, '#6aa84a', 1.8) + spineTuft(16, 70, '#fff6d8', .8), [42, 76]);
-  return {svg:`${d}${shadow(60, 36)}${sand}${arms}${body}${bandana}${face}`, f:[20, 56], b:[100, 50], h:[60, 12], pf:[42, 76], pb:[78, 84]}; };
 
 // ---------- Nacht: Geister – drei klar verschiedene Silhouetten ----------
-const wisp = (d0, c, w, op = 1) => `<path d="${d0}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${op}"/>`;
-const boneHand = (x, y, r, c, s = 1) => at(`${P('M-4 -3 Q0 -6 4 -3 Q5 2 0 4 Q-5 2 -4 -3Z', c, 1.3)}${[[-4, 0, -150], [-2, 3, 160], [2, 3, 120], [4, 0, 80]].map(([a, b, rr]) => limb(`M${a} ${b} l${n(Math.cos(rr * Math.PI / 180) * 7)} ${n(Math.sin(rr * Math.PI / 180) * 7)}`, 1.4, c)).join('')}`, x, y, r, s);
 
 // ---------- Nacht: Skelette – gemeinsamer Knochenbau, aber jede Figur mit eigener Ausrüstung/Silhouette ----------
 const bn = (x1, y1, x2, y2, w, c) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${OL}" stroke-width="${w + 2.8}" stroke-linecap="round"/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`
@@ -142,16 +56,6 @@ const skel = (Pl, o = {}) => { const id = Pl.id, ec = o.eye || Pl.e;
 const skelOut = (S, back, torso, front, head, extra = {}) => ({svg:`${S.defs}${shadow(60, 32)}${back}${S.legs}${torso}${grp('ewb', S.armB + (extra.armB || ''), [82, 60])}${S.neck}${grp('edp', S.skull + head, [60, 32])}${grp('ewf', S.armF + (extra.armF || ''), [38, 60])}${front}`,
   f:[26, 84], b:[92, 82], h:[60, 4], skin:SKB, pf:[38, 60], pb:[82, 60]});
 
-// Bone Bulwark: schwer gerüstet – rostiger Nasalhelm mit Hornstümpfen, Brustplatte, Schulterplatten
-GP_BODY.bonebulwark = Pl => { const id = Pl.id, S = skel(Pl, {boot:'#5a4a3a'});
-  S.defs = defs(S.d + lg(id + 'ir', '#a8a8b0', '#5a5a66', false, '#3a3a44') + lg(id + 'ru', '#c87a3a', '#6a3a1a'));
-  const plate = P('M42 62 Q60 56 78 62 L76 96 Q60 102 44 96Z', U(id, 'ir'), 2.1) + line('M60 60 V98', '#3a3a44', 1.4) + [[48, 68], [72, 68], [48, 90], [72, 90]].map(([x, y]) => C(x, y, 1.4, '#d8d8e0', .8)).join('')
-    + shade('M66 60 L78 62 L76 96 L66 99Z', '#1a1a20', .3) + E(54, 80, 5, 3, U(id, 'ru'), 0, ' opacity=".55"') + E(70, 86, 3, 2, U(id, 'ru'), 0, ' opacity=".5"') + hl('M46 66 Q46 80 47 92', .35, 1.1)
-    + P('M42 96 L78 96 L80 104 L40 104Z', '#5a3a22', 1.5) + P('M56 96 h8 v8 h-8Z', '#c8a040', 1.1);
-  const pauld = (x, f) => P(`M${x - 12} 62 Q${x} 48 ${x + 12} 62 Q${x} 58 ${x - 12} 62Z`, U(id, 'ir'), 1.8) + P(`M${x - 12} 62 Q${x} 56 ${x + 12} 62 L${x + 10} 66 Q${x} 62 ${x - 10} 66Z`, U(id, 'ir'), 1.4) + C(x, 56, 1.3, '#d8d8e0', .8);
-  const helm = P('M38 30 Q38 6 60 6 Q82 6 82 30 L78 32 Q60 24 42 32Z', U(id, 'ir'), 2.1) + P('M57 24 h6 v18 l-3 3 l-3 -3Z', U(id, 'ir'), 1.4) + line('M40 26 Q60 20 80 26', '#3a3a44', 1.2)
-    + P('M40 18 Q30 12 30 2 Q38 6 44 12Z', '#e8dcc0', 1.5) + P('M80 18 Q90 12 90 2 Q82 6 76 12Z', '#d8ccb0', 1.5) + E(48, 14, 4, 2.4, U(id, 'ru'), 0, ' opacity=".5"') + hl('M44 14 Q50 9 58 8', .4, 1.2);
-  return skelOut(S, '', S.pelvis + S.spine + plate, pauld(38, 1) + pauld(82, 0), helm); };
 
 // Skeleton Archer: Lederkapuze, Halstuch, Köcher am Rücken, Armschiene
 GP_BODY.skelarcher = Pl => { const id = Pl.id, S = skel(Pl, {boot:'#4a3020'});
@@ -163,42 +67,9 @@ GP_BODY.skelarcher = Pl => { const id = Pl.id, S = skel(Pl, {boot:'#4a3020'});
   const bracer = P('M26 76 L34 72 L36 78 L28 82Z', '#5a3418', 1.2);
   return skelOut(S, quiver, S.pelvis + S.spine + S.ribs + strap + P('M42 98 L78 98 L77 103 L43 103Z', '#5a3418', 1.3), '', hood, {armF:bracer}); };
 
-// Robe für Zauber-Skelette
-const robeG = (id, a, b) => lg(id + 'rb', a, b, true, dk(b, .35));
-const robe = (id, trim, tears = 1) => P(`M38 58 Q60 54 82 58 L88 118 ${tears ? 'L82 112 L77 122 L70 113 L63 123 L56 113 L49 122 L43 112 L32 118' : 'Q60 126 32 118'}Z`, U(id, 'rb'), 2)
-  + P('M46 58 L60 74 L74 58Z', '#1a1214', 1.2) + line('M34 110 L86 110', trim, 2.4, .9) + shade('M74 58 L82 58 L88 118 L82 112 L77 120 Q80 88 74 58Z', '#000', .25) + hl('M41 66 Q38 86 37 104', .22, 1);
 
-// Grave Hexer: Kerzenkrone auf dem Schädel, Kette aus kleinen Schädeln, Voodoo-Püppchen am Gürtel
-GP_BODY.gravehexer = Pl => { const id = Pl.id, S = skel(Pl, {crack:1});
-  S.defs = defs(S.d + robeG(id, '#7a4aa8', '#3a1a5a') + glowG(id + 'fl', '#ffcf5a', .8));
-  const candle = (x, y, h) => P(`M${x - 3} ${y} L${x - 3} ${y - h} Q${x} ${y - h - 2} ${x + 3} ${y - h} L${x + 3} ${y}Z`, '#f2ead6', 1.2) + P(`M${x - 3} ${y - h} q1 4 2 1 q1 5 1 0`, '#f2ead6', 0)
-    + glow(x, y - h - 5, 7, id + 'fl') + P(`M${x} ${y - h - 9} Q${x + 2.6} ${y - h - 4} ${x} ${y - h - 2} Q${x - 2.6} ${y - h - 4} ${x} ${y - h - 9}Z`, '#ffcf5a', .9);
-  const crown = P('M42 18 Q60 8 78 18 L76 22 Q60 14 44 22Z', '#5a4a3a', 1.4) + candle(48, 18, 8) + candle(60, 14, 12) + candle(72, 18, 7);
-  const minSkull = (x, y) => C(x, y, 3.4, '#efe6cc', 1.1) + C(x - 1.2, y - .4, .9, '#1a1010', 0) + C(x + 1.2, y - .4, .9, '#1a1010', 0);
-  const neck = line('M42 62 Q60 76 78 62', '#3a2a1a', 1.2) + minSkull(46, 66) + minSkull(54, 70.6) + minSkull(66, 70.6) + minSkull(74, 66);
-  const doll = `<g transform="translate(74 112) rotate(12)">${P('M-4 -8 Q0 -12 4 -8 L3 -3 L7 2 L4 3 L2 0 L2 6 L-2 6 L-2 0 L-4 3 L-7 2 L-3 -3Z', '#c8a878', 1.1)}${line('M-2 -8 L1 -5 M1 -8 L-2 -5', OL, .8)}${line('M-3 1 L5 -2', '#c83a3a', 1)}</g>`;
-  return skelOut(S, '', S.pelvis + robe(id, '#c88aff') + neck, doll, crown); };
 
-// Bone Mage: hoher Sternen-Spitzhut mit Krempe, Runen-Saum, Spinnweben-Bart
-GP_BODY.bonemage = Pl => { const id = Pl.id, S = skel(Pl);
-  S.defs = defs(S.d + robeG(id, '#4a5ac8', '#1e2a6a') + lg(id + 'ht', '#4a5ac8', '#14185a'));
-  const hat = P('M30 22 Q60 10 90 22 Q92 28 84 28 Q60 20 36 28 Q28 28 30 22Z', U(id, 'ht'), 1.9) + P('M42 22 Q50 2 60 -6 Q68 -11 76 -4 Q68 -3 66 2 Q72 12 78 22 Q60 16 42 22Z', U(id, 'ht'), 2)
-    + P('M44 18 Q60 12 76 18 L77 22 Q60 16 43 22Z', '#ffd24a', 1.2) + P('M58 6 l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.8 -3.3 1.8 .8 -3.6 -2.7 -2.4 3.6 -.4Z', '#ffe07a', .8) + C(70, 8, 1.4, '#ffe07a', 0) + C(52, 12, 1.1, '#ffe07a', 0)
-    + hl('M48 16 Q53 4 60 -2', .3, 1.1);
-  const web = line('M48 52 Q52 60 50 68 M56 54 Q58 64 56 72 M64 54 Q62 64 64 72 M72 52 Q68 60 70 68 M48 60 Q60 66 72 60 M50 66 Q60 70 70 66', '#d8d8e8', .9, .7);
-  const runes = [[44, 116, 0], [54, 117, 1], [66, 117, 2], [76, 116, 3]].map(([x, y, k]) => rune(x, y - 4, k, '#b8b0ff', .55)).join('');
-  return skelOut(S, '', S.pelvis + robe(id, '#8a7aff', 0) + runes, web, hat); };
 
-// Necrophyte: Grabpflanzen-Skelett – Wurzeln durch die Rippen, Moos, leuchtende Pilze auf der Schulter, zerrissener Umhang
-GP_BODY.necrophyte = Pl => { const id = Pl.id, S = skel(Pl);
-  S.defs = defs(S.d + lg(id + 'sh', '#3a6a4a', '#123020', true, '#0a1a10') + glowG(id + 'gl', '#5aff9a', .7) + rg(id + 'mu', '#aaffc8', '#2a8a5a', .4, .3, .85));
-  const shawl = P('M34 56 Q60 46 86 56 L90 92 L82 86 L78 98 L72 84 L66 96 L60 80 L54 96 L48 84 L42 98 L38 86 L30 92Z', U(id, 'sh'), 1.9) + line('M44 60 L40 84 M76 60 L80 84', '#0a1a10', 1.1, .7);
-  const roots = limb('M56 64 Q48 74 50 86 Q52 94 46 100', 2.2, '#5a4a2a') + limb('M64 70 Q72 78 68 90', 2, '#5a4a2a') + leaf(46, 100, 120, .9, '#4a9a4a', '#1a4a1a') + leaf(68, 90, 40, .8, '#4a9a4a', '#1a4a1a');
-  const moss = (x, y, w) => P(`M${x} ${y} q2 -4 4 0 q2 -5 4 0 q2 -4 4 0 q${w - 12} 4 -12 2Z`, '#4a9a4a', 1);
-  const mush = (x, y, s) => at(`${P('M-2 0 L-2 -6 L2 -6 L2 0Z', '#e8f0d8', 1)}${P('M-7 -6 Q0 -16 7 -6Z', U(id, 'mu'), 1.2)}${C(-2, -9, 1, '#fff', 0, ' opacity=".7"')}`, x, y, 0, s);
-  const shoulderGlow = glow(84, 50, 14, id + 'gl') + mush(80, 56, 1.1) + mush(88, 56, .8) + mush(36, 56, .8);
-  const head = moss(44, 18, 16) + moss(62, 13, 14) + glow(60, 30, 20, id + 'gl').replace('r="20"', 'r="20" opacity=".35"');
-  return skelOut(S, '', S.pelvis + S.spine + S.ribs + roots + shawl, shoulderGlow, head); };
 
 // Crypt Stalker: schwarzer Kapuzenmantel, Maske über dem Kiefer, flatternde Mantelzipfel, Dolchgürtel
 GP_BODY.cryptstalker = Pl => { const id = Pl.id, S = skel(Pl, {boot:'#2a2030', noJaw:1});
@@ -249,17 +120,6 @@ GP_BODY.scorphexer = Pl => { const id = Pl.id;
 const btLegs = (c1, c2) => [['M40 106 L28 124 L20 142', 0], ['M56 110 L52 128 L48 144', 0], ['M76 108 L84 126 L92 142', 1], ['M90 102 L104 118 L110 136', 1]]
   .map(([p, f]) => limb(p, f ? 3.4 : 4, f ? c2 : c1) + (f ? '' : `<path d="${p.split(' L').slice(-1)[0].replace(/^/, 'M')} l-4 1 M${p.split(' L').slice(-1)[0]} l3 2" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`)).join('');
 
-// Scarab Shieldback: Lapis-Panzer wie ein Turmschild mit Goldrand, Nieten und Sonnenscheibe, Nashorn-Horn
-GP_BODY.scarabshield = Pl => { const id = Pl.id;
-  const d = defs(rg(id + 'sh', '#5a9ae8', '#0e2a6a', .4, .25, .9) + rg(id + 'hd', '#3a4a7a', '#0a1430', .4, .3, .8) + lg(id + 'go', '#ffe48a', '#b8861e') + rg(id + 'sd', '#fff4b0', '#e0a020', .4, .35, .8));
-  const G = U(id, 'go');
-  const shell = `${E(66, 84, 46, 34, G, 2.6)}${E(66, 84, 40, 28.6, U(id, 'sh'), 1.6)}${line('M66 56 V112', G, 3.4)}${line('M66 56 V112', OL, .9, .6)}`
-    + [[30, 80], [40, 62], [56, 53], [76, 53], [92, 62], [102, 80], [96, 102], [80, 114], [52, 114], [36, 102]].map(([x, y]) => C(x, y, 1.8, '#fff2b0', 1)).join('')
-    + `${C(66, 84, 9, U(id, 'sd'), 1.6)}${ring(10, a => rot(line('M66 72 L66 68', '#ffe07a', 1.8), a, 66, 84))}${line('M46 70 Q54 64 62 66 M70 66 Q80 64 88 70', '#8ac0ff', 1.6, .55)}`
-    + `${shade('M66 112 Q98 110 106 88 Q108 78 104 70 Q104 102 66 108Z', '#06102a', .4)}${hl('M36 74 Q40 62 52 58', .35, 1.3)}`;
-  const head = `${E(29, 90, 19, 16, U(id, 'hd'), 2.2)}${P('M18 84 Q8 66 14 44 Q20 58 26 72 Q28 80 24 86Z', G, 1.8)}${hl('M15 52 Q16 64 20 72', .4, 1)}`
-    + `${limb('M14 98 Q4 102 2 110', 2.6, '#3a4a7a')}${limb('M18 103 Q12 110 14 116', 2.6, '#3a4a7a')}${eye(24, 90, 3.8, '#ffd23a', -1)}${eye(35, 88, 3.2, '#ffd23a', 1)}${P('M14 96 Q30 104 44 96 L44 100 Q30 108 14 100Z', G, 1.2)}`;
-  return {svg:`${d}${shadow(62, 46)}${btLegs('#3a4a7a', '#14204a')}${shell}${grp('ewf', head, [46, 90])}`, f:[14, 104], b:[92, 66], h:[66, 50], pf:[46, 90]}; };
 
 // Scarab Caller: Priester-Skarabäus mit Nemes-Kopftuch, Anch-Anhänger und kleinen Skarabäen auf dem Panzer
 GP_BODY.scarabcaller = Pl => { const id = Pl.id;
@@ -383,47 +243,13 @@ GP_BODY.thornstalker = Pl => { const id = Pl.id;
   return {svg:`${d}${shadow(62, 34)}${cape}${legs}${arms.split('<g class="ewf"')[0]}${body}${spikes}${grp('edp', hood, [60, 34])}<g class="ewf"${arms.split('<g class="ewf"')[1]}`, f:[24, 90], b:[94, 64], h:[60, -6], skin:'#2e5a2a', pf:[50, 62], pb:[70, 60]}; };
 
 // ===== Runde 2: Geister – drei starke, eigene Silhouetten =====
-const mist = (id, x, y, w, h, f) => P(`M${x - w} ${y} Q${x - w * .6} ${y + h * .6} ${x - w * .1} ${y + h * .5} Q${x + w * .2} ${y + h} ${x + w * .5} ${y + h * .55} Q${x + w * .9} ${y + h * .5} ${x + w} ${y}Z`, f, 1.8);
 
 // ===== Runde 2: Kakteen =====
-// Barrel Cactus Guard: Fasskaktus in einem echten Holzfass mit Eisenreifen, verbeulter Eisenhelm mit Blüte, schwere Brauen
-GP_BODY.cactusguard = Pl => { const id = Pl.id;
-  const d = defs(cacG(id, '#9ad06a', '#3e8a2e', '#1a4a14') + lg(id + 'wd', '#c88a4a', '#7a4a1e', false, '#4a2a10') + lg(id + 'ir', '#c8ccd4', '#6a707c', false, '#3a3e48') + lg(id + 'hm', '#d8dce4', '#7a808c') + lg(id + 'fl', '#ffb8dc', '#e0408a'));
-  const barrel = P('M28 98 Q26 122 32 146 L88 146 Q94 122 92 98Z', U(id, 'wd'), 2.4)
-    + [40, 50, 60, 70, 80].map(x => line(`M${x} 98 Q${x + (x - 60) * .08} 122 ${x} 146`, '#3a1e08', 1.2, .7)).join('')
-    + [[104, 30], [134, 31]].map(([y, w]) => P(`M${60 - w} ${y - 3} Q60 ${y + 1} ${60 + w} ${y - 3} L${60 + w} ${y + 4} Q60 ${y + 8} ${60 - w} ${y + 4}Z`, U(id, 'ir'), 1.6) + [-w + 5, w - 5].map(o => C(60 + o, y + 1, 1.3, '#eef0f4', .8)).join('')).join('')
-    + shade('M80 98 L92 98 Q94 122 88 146 L78 146 Q84 122 80 98Z', '#2a1406', .35) + hl('M32 112 Q31 124 34 138', .3, 1.2) + E(60, 98, 32, 5, '#3a1e08', 2);
-  const ribs = [-26, -16, -6, 6, 16, 26].map(o => line(`M${60 + o * .5} 44 Q${60 + o * 1.18} 74 ${60 + o * .95} 100`, '#1e4a12', 1.4, .75)).join('');
-  const body = P('M60 38 Q94 40 94 74 Q94 98 60 102 Q26 98 26 74 Q26 40 60 38Z', U(id, 'cr'), 2.5) + ribs + shade('M78 44 Q94 54 94 74 Q94 98 62 102 Q88 80 78 44Z', '#0e2a0a', .35) + hl('M34 62 Q38 48 50 44', .35, 1.4)
-    + [[34, 60], [86, 60], [30, 80], [90, 80], [36, 96], [84, 96], [46, 50], [74, 50]].map(([x, y]) => spineTuft(x, y, '#ffe08a', 1.05)).join('');
-  const helm = P('M30 48 Q30 20 60 18 Q90 20 90 48 Q60 40 30 48Z', U(id, 'hm'), 2.2) + P('M26 48 Q60 38 94 48 L94 54 Q60 46 26 54Z', U(id, 'ir'), 1.8)
-    + [[36, 49.6], [50, 45.6], [70, 45.6], [84, 49.6]].map(([x, y]) => C(x, y, 1.3, '#f4f6fa', .8)).join('') + P('M44 28 Q48 34 44 38', 'none', 1.4) + hl('M38 32 Q44 22 56 20', .5, 1.4)
-    + [-36, -12, 12, 36].map(a => rot(P('M60 18 Q55 8 60 0 Q65 8 60 18Z', U(id, 'fl'), 1.3), a, 60, 20)).join('') + C(60, 18, 3.4, '#ffe07a', 1.1);
-  const face = P('M38 56 L56 60 L56 64 L38 61Z', '#1e3a10', 1.2) + P('M82 56 L64 60 L64 64 L82 61Z', '#1e3a10', 1.2) + eyes2(48, 72, 68, 4.6, '#2a1a0a')
-    + P('M48 84 Q60 80 72 84 L70 88 Q60 85 50 88Z', '#2a0a10', 1.4) + line('M42 78 l6 0 M72 78 l6 0', '#ff8aa8', 2, .35);
-  const arms = grp('ewb', E(98, 72, 8, 11, U(id, 'cb'), 2) + spineTuft(101, 66, '#ffe08a', .8), [92, 76]) + grp('ewf', E(22, 68, 8, 11, U(id, 'cb'), 2) + spineTuft(19, 62, '#ffe08a', .8), [28, 74]);
-  return {svg:`${d}${shadow(60, 36)}${barrel}${body}${face}${grp('edp', helm, [60, 34])}${arms}`, f:[18, 62], b:[100, 70], h:[60, 2], pf:[28, 74], pb:[92, 76]}; };
 
-// Needle Cactus: Säulenkaktus-Schütze – breiter Strohsombrero mit Blütenband, Patronengurt aus Riesennadeln, zusammengekniffenes Zielauge, bemalter Topf
-GP_BODY.needlecactus = Pl => { const id = Pl.id;
-  const d = defs(cacG(id, '#8ad06a', '#3a8a3a', '#1a4a1a') + potG(id) + lg(id + 'hat', '#f4dc8a', '#c89a3a', true, '#8a6218') + lg(id + 'nd', '#fffbe8', '#c8bc98', false) + lg(id + 'bt', '#8a4a24', '#4a2410'));
-  const deco = [44, 52, 60, 68, 76].map((x, i) => P(`M${x - 3} 134 L${x} 128 L${x + 3} 134 L${x} 140Z`, i % 2 ? '#3ac8c8' : '#ffd24a', .9)).join('');
-  const body = P('M46 30 Q46 16 60 16 Q74 16 74 30 L76 118 L44 118Z', U(id, 'cb'), 2.4) + line('M52 22 L50 116 M60 18 L60 116 M68 22 L70 116', '#1e4a12', 1.3, .65)
-    + shade('M68 20 Q74 24 74 30 L76 118 L68 118Z', '#0e2a0a', .35) + hl('M49 32 Q50 24 54 20', .35, 1.3)
-    + [[50, 52], [70, 60], [50, 96], [70, 104], [60, 110]].map(([x, y]) => spineTuft(x, y, '#fff8e0', .95)).join('');
-  const needle = (x, y, r) => at(`${P('M-1.4 0 L1.4 0 L0.4 -18 L0 -22 L-0.4 -18Z', U(id, 'nd'), 1)}`, x, y, r);
-  const band = P('M42 58 L78 86 L78 94 L42 66Z', U(id, 'bt'), 1.6) + [0, 1, 2, 3, 4].map(i => needle(48 + i * 6.6, 64 + i * 5.2, -36)).join('') + C(60, 76, 2, '#c8a040', 1);
-  const hat = E(60, 22, 34, 7.4, U(id, 'hat'), 2.2) + P('M44 20 Q44 2 60 0 Q76 2 76 20 Q60 26 44 20Z', U(id, 'hat'), 2.1) + P('M44 16 Q60 22 76 16 L76 20 Q60 26 44 20Z', '#c8402a', 1.4)
-    + C(70, 18.6, 3.4, '#ff6aa8', 1.1) + C(70, 18.6, 1.4, '#ffe07a', 0) + line('M30 22 Q60 30 90 22', '#8a6218', 1, .6) + line('M48 8 Q60 4 72 8', '#8a6218', 1, .5) + hl('M48 10 Q52 3 60 2', .5, 1.2) + hl('M32 20 Q44 16 54 16', .4, 1.1);
-  const face = P('M49 37 Q53 35 57 38', 'none', 2.4) + eye(53, 40, 3.8, '#1a0a0a', -1) + P('M64 39 L72 38', 'none', 2.6) + line('M63 36 L73 33', OL, 2.6)
-    + P('M52 52 Q60 56 68 50 Q66 57 60 58 Q54 57 52 52Z', '#2a0a10', 1.3) + P('M55 53.6 L65 51.6 L64 53.6 L56 55Z', '#f2ead6', .6) + limb('M66 52 L78 47', 1.3, '#fff6d8') + E(56, 45, 2.4, 1.3, '#ff8aa8', 0, ' opacity=".35"');
-  const arms = grp('ewb', limb('M74 74 Q92 74 94 56', 10, '#3e8a3a') + E(94, 52, 6, 5, '#3e8a3a', 1.7) + spineTuft(95, 64, '#fff8e0', .7), [74, 74])
-    + grp('ewf', limb('M46 78 Q30 80 24 88', 10, '#6ab04a') + spineTuft(32, 78, '#fff8e0', .7), [46, 78]);
-  return {svg:`${d}${shadow(60, 30)}${pot(id, 60, 26, deco)}${arms.split('<g class="ewf"')[0]}${body}${band}${face}${grp('edp', hat, [60, 16])}<g class="ewf"${arms.split('<g class="ewf"')[1]}`, f:[22, 88], b:[94, 56], h:[60, -2], pf:[46, 78], pb:[74, 74]}; };
 
 // ===== Runde 2: „Alt war besser“ – altes Design beibehalten und veredeln =====
 // Dune Stalker: alte Skorpion-Form mit dickem Ringelschwanz, jetzt mit Panzerplatten-Glanz, Tarnflecken, rotglühender Stachelspitze, gezackten Scheren, Sandwölkchen
-GP_BODY.dunestalker = Pl => { const id = Pl.id, M = '#8a7a52', Dk = '#2a200e';
+GP_BODY.dunestalker = Pl => { const id = Pl.id, M = '#8a7a52';
   const d = defs(rg(id + 'sg', '#c8b480', '#5a4a26', .38, .3, .85) + lg(id + 'cl', '#a89060', '#4a3a1a') + lg(id + 'st', '#f4e8c8', '#8a7a52') + glowG(id + 'gl', '#ff3a2a', .8) + rg(id + 'sd', '#f0dca0', '#c8a860', .5, .4, .8));
   const SG = U(id, 'sg');
   const legs = [['M50 116 L40 132 L36 142', 0], ['M62 118 L58 134 L56 144', 0], ['M76 118 L82 134 L86 144', 1], ['M88 114 L98 130 L104 140', 1]].map(([p, f]) => limb(p, 3.2, f ? '#4a3c1e' : '#7a6a42')).join('')

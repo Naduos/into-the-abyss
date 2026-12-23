@@ -67,54 +67,16 @@ EBA_ART.scarabqueen = (st = {}) => { const id = uid('sq', st), lay = st.lay, leg
 EBA_KEYS.scarabqueen = 'b_scarabqueen';
 EBA_STATES.scarabqueen = [['Normal', {}], ['Egg Clutch (legt)', {lay:1}]];
 
-EBA_ART.scarabegg = (st = {}) => { const id = uid('se', st), k = st.crack || 0;
-  const d = defs(rg(id + 'egg', '#fff4c0', '#d8a030', .4, .35, .8) + glowG(id + 'eg', '#ffb02a', .5 + k * .15));
-  return svg(80, 96, d + shadow(40, 90, 22, 4) + glow(40, 58, 28 + k * 6, id + 'eg') + E(40, 58, 22, 28, `url(#${id}egg)`, 2.4)
-    + line('M24 48 Q34 58 30 72 M50 40 Q46 56 56 66', '#e8701a', 1.6, .8) + (k ? `<path d="M30 34 L36 44 L32 50 L40 58" stroke="${OL}" stroke-width="2" fill="none" stroke-linejoin="round"/>` : '')
-    + (k > 1 ? `<path d="M52 46 L46 56 L52 62 L46 70 M28 66 L36 70" stroke="${OL}" stroke-width="2" fill="none" stroke-linejoin="round"/>` + E(38, 52, 3, 2, '#3ad0c0', 0, ' opacity=".9"') : '') + hl('M28 44 Q30 36 36 32', .3));
-};
 EBA_STATES.scarabegg = [['Egg 2', {}], ['Egg 1', {crack:1}], ['schlüpft', {crack:2}]];
 
 /* ---------------- Cactus Warlord ---------------- */
 /* Fassung 2: beide Krummsäbel fest in geballten Fäusten (Parierstange über, Knauf unter der Faust), Arme kampfbereit erhoben,
    schwere Brauenwulst, glühende Schlitzaugen, gefletschtes Maul, Zackenkrone, steht im Sandhügel. Thorns: Stacheln länger/dichter, ab 7 rot glühend. */
-EBA_ART.cactuswarlord = (st = {}) => { const id = uid('cr', st), th = st.th == null ? 2 : st.th, lv = th >= 7 ? 3 : th >= 4 ? 2 : 1;
-  const G = '#3aa03a', GD = '#165a20', GL = '#86d860', SP = ['#f4ecd0', '#ffd890', '#ff7a4a'][lv - 1];
-  const d = defs(lg(id + 'c', GL, G, false, GD) + lg(id + 'cb', '#5ab84a', '#2a7a2a', false, '#124a18') + lg(id + 'bl', '#ffffff', '#9aa4b4', false) + lg(id + 'gd', '#ffe58a', '#b07a1a')
-    + lg(id + 'sand', '#f0c070', '#b8782a') + rg(id + 'ey', '#fff6a0', '#ff8a1a', .5, .5, .7) + glowG(id + 'eg', '#ff4a1a', .6) + glowG(id + 'rg', '#ff3a1a', .5) + lg(id + 'mo', '#5a0a10', '#1a0204'));
-  const spines = pts => pts.map(([x, y, a]) => spike(x, y, a, 6 + lv * 3.4, 3.6, SP)).join('');
-  /* Krummsäbel in Faust bei (x,y); dir = -1 Klinge biegt nach links, 1 nach rechts */
-  const tf = (x, y, rot, dir) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${dir} 1)">`;
-  const blade = (x, y, rot, dir) => tf(x, y, rot, dir) + P('M-3 -13 Q-4 -44 14 -76 Q6 -54 9 -34 Q8 -22 4 -13Z', `url(#${id}bl)`, 1.9) + line('M0 -16 Q0 -44 11 -68', '#fff', 1, .7)
-    + P('M-13 -15 Q0 -10 13 -15 L12 -10 Q0 -6 -12 -10Z', `url(#${id}gd)`, 1.6) + `</g>`;
-  /* Griff + Knauf vor dem Unterarm, Faust darüber */
-  const hilt = (x, y, rot, dir) => tf(x, y, rot, dir) + P('M-2.4 -6 L2.4 -6 L2.4 15 L-2.4 15Z', '#4a2a14', 1.4) + line('M-2 4 L2 1 M-2 10 L2 7', '#8a5a2a', 1) + C(0, 18, 3.6, `url(#${id}gd)`, 1.4) + `</g>`;
-  const fist = (x, y, sx) => E(x, y, 11, 10, `url(#${id}c)`, 2.2) + `<path d="M${x - 9 * sx} ${y - 4} L${x - 2 * sx} ${y - 4} M${x - 10 * sx} ${y + 1} L${x - 2 * sx} ${y + 1} M${x - 9 * sx} ${y + 6} L${x - 2 * sx} ${y + 6}" stroke="${GD}" stroke-width="1.6" stroke-linecap="round"/>`
-    + P(`M${x + 2 * sx} ${y - 8} Q${x + 10 * sx} ${y - 6} ${x + 8 * sx} ${y + 2}`, 'none', 2.2) + hl(`M${x - 6} ${y - 6} Q${x} ${y - 9} ${x + 5} ${y - 7}`, .3);
-  const backArm = P('M118 150 Q160 152 158 114 L158 98 L140 98 L140 114 Q138 134 118 134Z', `url(#${id}cb)`, 2.2) + spines([[158, 112, -10], [140, 146, 70]].concat(lv > 2 ? [[158, 128, 0], [148, 150, 80]] : []));
-  const frontArm = P('M62 156 Q20 158 22 120 L22 102 L40 102 L40 120 Q42 140 62 140Z', `url(#${id}c)`, 2.2) + spines([[22, 116, 190], [40, 152, 110]].concat(lv > 2 ? [[22, 132, 180], [30, 154, 130]] : []));
-  const mound = P('M30 214 Q50 194 90 194 Q132 194 152 214Z', `url(#${id}sand)`, 2.2) + line('M52 204 Q60 200 68 202 M106 202 Q116 199 124 204', '#8a5a1a', 1.2, .7);
-  const body = (lv === 3 ? glow(90, 140, 62, id + 'rg') : '') + P('M60 206 Q54 150 58 106 Q62 66 92 64 Q120 66 124 106 Q128 150 122 206Z', `url(#${id}c)`, 2.6)
-    + line('M74 76 Q68 140 72 202 M92 66 L92 204 M110 76 Q114 140 110 202', GD, 1.8, .75) + shade('M108 70 Q126 92 124 150 L122 204 L112 204 Q120 130 108 70Z', GD, .45) + hl('M64 112 Q62 150 64 186', .24, 1.4);
-  const bodySp = [[58, 124, 190], [58, 156, 180], [60, 186, 178], [124, 122, -10], [126, 156, 0], [123, 186, 2], [66, 80, 225], [118, 82, -45]]
-    .concat(lv > 1 ? [[57, 140, 185], [58, 172, 180], [126, 138, -5], [125, 172, 0], [80, 160, 205], [104, 168, -25]] : [], lv > 2 ? [[60, 98, 200], [124, 100, -20], [72, 188, 200], [110, 186, -20], [92, 182, -90], [86, 148, -110]] : []);
-  /* böses Gesicht: Brauenwulst, glühende Schlitzaugen, Narbe, gefletschtes Maul */
-  const face = glow(76, 110, 13, id + 'eg') + glow(104, 108, 13, id + 'eg')
-    + P('M64 103 L86 110 Q77 119 67 113Z', `url(#${id}ey)`, 1.6) + P('M115 99 L94 110 Q105 117 113 109Z', `url(#${id}ey)`, 1.6) + E(77, 111, 1.8, 3.4, OL, 0) + E(104, 109, 1.8, 3.4, OL, 0)
-    + P('M60 94 Q72 94 88 102 L95 101 Q106 92 118 88 L118 95 Q104 101 94 107 L86 107 Q72 101 61 101Z', GD, 2)
-    + line('M104 86 L112 112', '#b8e890', 1.4, .55) + line('M104 86 L112 112', OL, .8, .6)
-    + P('M64 124 Q78 118 90 121 Q102 117 116 121 Q112 142 90 141 Q70 141 64 124Z', `url(#${id}mo)`, 2.2)
-    + teeth(68, 122, 44, 6, '#f4ecd8', 6) + `<path d="M70 137 L74 130 L78 138 M84 140 L88 131 L92 140 M98 139 L102 130 L106 137" fill="#f4ecd8" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>`;
-  const crown = `<g transform="rotate(-8 92 64)">` + P('M72 70 L69 46 L79 56 L85 38 L92 54 L100 38 L104 56 L114 46 L112 70Z', `url(#${id}gd)`, 2) + P('M72 66 L112 66 L112 72 L72 72Z', '#c8901e', 1.4)
-    + C(92, 60, 3.6, '#e8302a', 1.2) + C(91, 59, 1, '#fff', 0, ' opacity=".7"') + hl('M76 64 L75 52', .4) + `</g>`;
-  return svg(180, 222, d + shadow(90, 214, 62, 6) + pv('back', 118, 142, blade(149, 92, 18, 1) + backArm + hilt(149, 92, 18, 1) + fist(149, 92, -1))
-    + pv('arm', 62, 148, blade(31, 96, -18, -1) + frontArm + hilt(31, 96, -18, -1) + fist(31, 96, 1)) + mound + body + spines(bodySp) + face + crown);
-};
 EBA_KEYS.cactuswarlord = 'b_cactuswarlord';
 EBA_STATES.cactuswarlord = [['Thorns 2', {th:2}], ['Thorns 5', {th:5}], ['Thorns 8', {th:8}]];
 
 /* ---------------- Mirage Djinn ---------------- */
-EBA_ART.miragedjinn = (st = {}) => { const id = uid('md', st), mir = st.mirage;
+EBA_ART.miragedjinn = (st = {}) => { const id = uid('md', st);
   const PU = '#8a4ad8', PUD = '#3a1a7a', PUL = '#c08aff', PK = '#f07ac8';
   const d = defs(lg(id + 'b', PUL, PU, false, PUD) + lg(id + 'tl', PU, '#c8a0ff') + lg(id + 'gd', '#ffe08a', '#b07a1a') + lg(id + 'tb', '#ffb0e0', '#c83a98') + glowG(id + 'eg', '#ffe04a', .8)
     + `<linearGradient id="${id}fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PU}"/><stop offset="1" stop-color="#c8a0ff" stop-opacity=".2"/></linearGradient>`);

@@ -7,36 +7,6 @@
 const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, tones, grp} = EA2;
 const has = (Pl, k) => Pl.id.startsWith('ea2' + k + '_');
 
-/* Knochen-Glied: Linie mit Gelenkknubbeln an beiden Enden */
-const bone = (x0, y0, x1, y1, w, col) => limb(`M${x0} ${y0} L${x1} ${y1}`, w, col) + C(x0, y0, w * .62, col, 1.3) + C(x1, y1, w * .62, col, 1.3);
-
-/* ---------- Skelett (Bone Bulwark, Grave Hexer, Bone Mage, Skeleton Archer, Necrophyte, Crypt Stalker) ---------- */
-EA2_BODY.skeleton = Pl => { const T = tones(Pl), id = Pl.id, robe = Pl.a !== '#7a6a52';
-  const B = `url(#${id}bn)`, BS = mix(Pl.m, Pl.d, .35);
-  const d = defs(rg(id + 'sk', lt(Pl.m, .35), mix(Pl.m, Pl.d, .3), .38, .3, .85) + lg(id + 'bn', lt(Pl.m, .2), mix(Pl.m, Pl.d, .25), false) +
-    lg(id + 'rb', lt(Pl.a, .18), mix(Pl.a, '#000', .4)));
-  const legs = bone(50, 106, 48, 124, 4.6, Pl.m) + bone(48, 124, 46, 140, 4.2, Pl.m) + bone(70, 106, 72, 124, 4.6, BS) + bone(72, 124, 74, 140, 4.2, BS) +
-    P('M36 145 Q38 139 47 140 L50 145Z', Pl.m, 1.5) + P('M84 145 Q82 139 73 140 L70 145Z', BS, 1.5);
-  const pelvis = P('M44 98 Q60 108 76 98 L73 110 Q60 116 47 110Z', B, 1.7) + E(53, 106, 2.6, 2, '#1a1010', 0) + E(67, 106, 2.6, 2, '#1a1010', 0);
-  const spine = [62, 70, 78, 86, 94].map(y => `<rect x="56.6" y="${y}" width="6.8" height="5.6" rx="2" fill="${B}" stroke="${OL}" stroke-width="1.2"/>`).join('');
-  const ribs = [[64, 16], [73, 17], [82, 15]].map(([y, w]) => `<path d="M58 ${y} Q${60 - w} ${y - 6} ${60 - w - 1} ${y + 4}" stroke="${OL}" stroke-width="6.2" fill="none" stroke-linecap="round"/><path d="M58 ${y} Q${60 - w} ${y - 6} ${60 - w - 1} ${y + 4}" stroke="${Pl.m}" stroke-width="3.2" fill="none" stroke-linecap="round"/>` +
-    `<path d="M62 ${y} Q${60 + w} ${y - 6} ${60 + w + 1} ${y + 4}" stroke="${OL}" stroke-width="6.2" fill="none" stroke-linecap="round"/><path d="M62 ${y} Q${60 + w} ${y - 6} ${60 + w + 1} ${y + 4}" stroke="${BS}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`).join('');
-  const robeSvg = robe ? `${P('M38 58 Q60 54 82 58 L88 114 L82 110 L77 118 L70 111 L63 119 L56 111 L49 118 L43 110 L32 114Z', `url(#${id}rb)`, 2)}
-    ${P('M46 58 L60 76 L74 58Z', '#1a1214', 1.2)}
-    ${line('M36 104 L84 104', Pl.a2, 2.2, .9)}${[[80, 12], [88, 13], [96, 12]].map(([y, w]) => line(`M58 ${y} Q${60 - w} ${y - 5} ${60 - w - 1} ${y + 3} M62 ${y} Q${60 + w} ${y - 5} ${60 + w + 1} ${y + 3}`, lt(Pl.a, .3), 2.2, .55)).join('')}${line('M60 78 V100', lt(Pl.a, .3), 2.4, .55)}
-    ${shade('M74 58 L82 58 L88 114 L82 110 L77 118 Q80 88 74 58Z', '#000', .25)}${hl('M41 66 Q38 86 37 104', .2, 1)}` : '';
-  const sternum = robe ? '' : `${ribs}${P('M57 60 H63 L62 88 H58Z', B, 1.3)}`;
-  const shoulders = limb('M38 59 L82 59', 5, Pl.m) + C(38, 59, 4, Pl.m, 1.3) + C(82, 59, 4, BS, 1.3);
-  const arms = grp('ewf', bone(38, 60, 31, 74, 4, Pl.m) + bone(31, 74, 26, 84, 3.6, Pl.m), [38, 60]) + grp('ewb', bone(82, 60, 89, 72, 4, BS) + bone(89, 72, 92, 82, 3.6, BS), [82, 60]);
-  const neck = `<rect x="56.4" y="48" width="7.2" height="9" rx="2" fill="${B}" stroke="${OL}" stroke-width="1.2"/>`;
-  const skull = `${P('M40 30 Q40 9 60 9 Q80 9 80 30 Q80 40 74 43 L72 52 Q60 56 48 52 L46 43 Q40 40 40 30Z', `url(#${id}sk)`, 2)}
-    ${shade('M72 14 Q80 20 80 30 Q80 40 74 43 L72 52 Q66 54 62 54 Q76 40 72 14Z', Pl.d, .22)}
-    ${P('M45 29 Q46 22 53 23 Q58 25 57 31 Q55 37 49 36 Q44 35 45 29Z', '#160c0c', 0)}${P('M63 31 Q62 25 67 23 Q74 22 75 29 Q76 35 71 36 Q65 37 63 31Z', '#160c0c', 0)}
-    ${glowEye(51, 30, 2.4, 2.4, Pl.e)}${glowEye(69, 30, 2.4, 2.4, Pl.e)}${P('M60 36 L57 42 H63Z', '#160c0c', 0)}
-    ${P('M48 46 H72 L71 52 Q60 55 49 52Z', mix(Pl.m, Pl.d, .15), 1.2)}${line('M53 46 V52.6 M57 46 V53.4 M61 46 V53.6 M65 46 V53.2 M69 46 V52.4', Pl.d, 1.1)}
-    ${line('M43 34 Q44 40 47 42 M77 34 Q76 40 73 42', Pl.d, 1, .5)}${hl('M46 19 Q50 13 57 12', .32, 1)}`;
-  return {svg:`${d}${shadow(60, 32)}${legs}${pelvis}${robe ? '' : spine}${sternum}${robeSvg}${shoulders}${arms}${neck}${grp('edp', skull, [60, 32])}`, f:[26, 84], b:[92, 82], h:[60, 10], skin:Pl.m, pf:[38, 60], pb:[82, 60]}; };
-
 /* ---------- Zombie (Grave Warden, Plague Nurse, Rotting Crossbowman, Ghoul Ravager) ---------- */
 EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurse'), ghoul = has(Pl, 'ghoul');
   const d = defs(rg(id + 'hd', T.mL, mix(Pl.m, Pl.d, .35), .38, .3, .85) + lg(id + 'sh', lt(Pl.a, .15), mix(Pl.a, Pl.d, .4)) + lg(id + 'pt', lt(Pl.a2, .1), mix(Pl.a2, Pl.d, .35), false));
@@ -63,81 +33,14 @@ EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurs
   return {svg:`${d}${shadow(60, 32)}${legs}${shirt}${arms}${head}`, f:[22, 88], b:[96, 88], h:[60, 8], two, pf:two ? two.at : [39, 64], pb:[81, 64]}; };
 EA2_ART_FIX.ghoulravager = {weapon:'cleaver'};   // Ghoul Ravager: grobes Knochen-Hackbeil statt Klauen
 
-/* ---------- Geist (Grundkörper von Blood Acolyte; Wraith/Banshee/Shade seit 20.12. eigene Körper in ghosts_1220.js) ---------- */
-EA2_BODY.ghost = Pl => { const T = tones(Pl), id = Pl.id, dark = lum(Pl.m) < .25;
-  const d = defs(lg(id + 'gh', lt(Pl.m, .25), mix(Pl.m, Pl.d, .25), true, mix(Pl.m, Pl.d, .65)) + rg(id + 'gl', lt(Pl.a, .2), Pl.m, .5, .4, .7));
-  const body = `${P('M28 46 Q28 7 60 7 Q92 7 92 46 L94 104 Q87 95 80 110 Q72 98 64 121 Q56 104 48 125 Q42 104 34 113 Q30 96 26 104Z', `url(#${id}gh)`, 2.4, ' fill-opacity=".95"')}
-    ${shade('M76 12 Q92 22 92 46 L94 104 Q87 95 80 110 Q86 60 76 12Z', Pl.d, .3)}
-    ${line('M44 84 Q46 100 42 114 M60 90 Q62 104 60 116 M74 86 Q76 98 76 106', Pl.d, 1.2, .45)}${hl('M36 40 Q36 18 58 15', .3, 1.2)}`;
-  const arms = grp('ewf', limb('M31 60 Q19 66 14 80', 8, lt(Pl.m, .1)) + P('M10 80 Q12 74 16 76 Q19 80 16 84Z', lt(Pl.m, .1), 1.3), [31, 60]) +
-    grp('ewb', limb('M89 60 Q101 64 106 76', 8, mix(Pl.m, Pl.d, .3)) + P('M110 76 Q108 70 104 72 Q101 76 104 80Z', mix(Pl.m, Pl.d, .3), 1.3), [89, 60]);
-  const sock = dark ? '#06060c' : '#0e0c18';
-  const face = `${E(60, 44, 24, 18, `url(#${id}gl)`, 0, ' opacity=".45"')}${P('M41 44 Q41 33 48 33 Q55 34 55 44 Q55 55 48 55 Q41 54 41 44Z', sock, 1.2)}${P('M65 44 Q65 34 72 33 Q79 33 79 44 Q79 54 72 55 Q65 55 65 44Z', sock, 1.2)}
-    ${glowEye(47, 44, 2.8, 3.2, Pl.e)}${glowEye(71, 44, 2.8, 3.2, Pl.e)}${P('M50 66 Q50 56 58 56 Q66 57 66 67 Q65 80 58 80 Q50 79 50 66Z', sock, 1.2)}
-    ${line('M42 30 L54 36 M78 30 L66 36', OL, 2)}`;
-  return {svg:`${d}${shadow(60, 22)}${body}${arms}${face}`, f:[14, 80], b:[106, 76], h:[60, 6], fly:1, pf:[31, 60], pb:[89, 60]}; };
-
-/* ---------- Fledermaus (Bat Matriarch, Blood Bat, Vampire Bat) ---------- */
-EA2_BODY.bat = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'wg', lt(Pl.m, .12), mix(Pl.m, Pl.d, .5)) + rg(id + 'bd', T.mL, mix(Pl.m, Pl.d, .4), .4, .3, .85) + rg(id + 'bl', lt(Pl.a, .2), mix(Pl.a, Pl.m, .3), .5, .3, .8));
-  const wing = (m) => { const f = m ? (s => s.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${n(120 - +x)} ${y}`)) : (s => s);
-    return `${P(f('M50 66 Q32 32 3 39 Q14 51 9 64 Q21 59 25 72 Q35 65 40 79Z'), `url(#${id}wg)`, 2)}
-      ${line(f('M48 64 Q30 40 5 40 M46 68 Q30 56 10 63 M44 72 Q34 66 26 71'), m ? mix(Pl.m, Pl.d, .7) : mix(Pl.m, Pl.d, .55), 1.8)}
-      ${line(f('M48 64 Q30 40 5 40'), '#fff', .8, .2)}${C(m ? 120 - 4 : 4, 39.5, 1.6, Pl.a2, .8)}`; };
-  const ears = P('M46 60 L43 39 L55 53Z', `url(#${id}bd)`, 1.8) + P('M74 60 L77 39 L65 53Z', `url(#${id}bd)`, 1.8) + P('M47 55 L45.6 45 L51 52Z', Pl.a, 0, ' opacity=".7"') + P('M73 55 L74.4 45 L69 52Z', Pl.a, 0, ' opacity=".7"');
-  const body = `${E(60, 79, 18, 24, `url(#${id}bd)`, 2.2)}${E(60, 86, 10.5, 14, `url(#${id}bl)`, 0, ' opacity=".75"')}
-    ${line('M54 84 l2 3 M60 88 l2 3 M64 82 l2 3 M56 94 l2 3', mix(Pl.m, Pl.d, .5), 1, .6)}${hl('M47 70 Q49 62 56 59', .28, 1)}`;
-  const face = `${eye(53, 67, 4, Pl.e, -1)}${eye(67, 67, 4, Pl.e, 1)}${E(60, 73, 2.6, 1.6, mix(Pl.m, '#000', .5), 0)}
-    ${P('M54 76 l2.4 6.4 l2.4 -6.4Z', Pl.a2, .9)}${P('M61.2 76 l2.4 6.4 l2.4 -6.4Z', Pl.a2, .9)}${line('M53 76 Q60 79 67 76', OL, 1.6)}`;
-  const feet = line('M53 101 l-2 8 M51 109 l-2 2 M51 109 l1 2.6 M67 101 l2 8 M69 109 l2 2 M69 109 l-1 2.6', OL, 2.6);
-  return {svg:`${d}${shadow(60, 22)}${grp('ewf', wing(0), [50, 70])}${grp('ewb', wing(1), [70, 70])}${feet}${body}${ears}${face}`, f:[24, 72], b:[96, 72], h:[60, 42], fly:1, pf:[50, 70], pb:[70, 70]}; };
-
 /* ---------- Kultist (Blood Acolyte) – menschlicher Blut-Akolyth: steht auf dem Boden, kein Flieger ----------
    Behält Farbe und Wiedererkennung des alten roten „Geistes“: rote Kapuzenrobe mit gezacktem Saum, Gesicht im Kapuzenschatten
    mit leuchtenden Augen und offenem Mund, Kelch in der Hand. Datensatz: art.body 'ghost' -> 'cultist' (EA2_ART_FIX). */
-EA2_BODY.cultist = Pl => { const T = tones(Pl), id = Pl.id;
-  const d = defs(lg(id + 'rb', lt(Pl.m, .2), mix(Pl.m, Pl.d, .3), true, mix(Pl.m, Pl.d, .6)) + rg(id + 'in', mix(Pl.m, '#000', .55), '#0e0608', .5, .45, .7));
-  const feet = P('M44 146 Q44 140 51 140 L54 146Z', '#2a1a1c', 1.5) + P('M76 146 Q76 140 69 140 L66 146Z', '#1a1012', 1.5);
-  const robe = `${P('M38 52 Q60 42 82 52 L90 136 L84 132 L79 142 L72 135 L66 144 L60 136 L54 144 L48 135 L41 142 L36 132 L30 136Z', `url(#${id}rb)`, 2.4)}
-    ${shade('M74 50 Q80 51 82 52 L90 136 L84 132 L79 142 Q82 92 74 50Z', Pl.d, .35)}${line('M48 70 Q46 100 44 130 M60 64 V136 M72 70 Q74 100 76 130', Pl.d, 1.3, .5)}
-    ${P('M38 96 H82 L82.6 103 H37.4Z', mix(Pl.d, '#000', .2), 1.4)}${P('M56.6 95 H63.4 V104 H56.6Z', 'url(#ea2Gold)', 1.2)}${hl('M41 62 Q39 84 38 104', .22, 1)}`;
-  const arms = grp('ewf', limb('M40 60 Q28 68 24 82', 8.6, lt(Pl.m, .1)) + C(23, 85, 4.2, '#e8c8b4', 1.4), [40, 60]) + grp('ewb', limb('M80 60 Q92 70 95 84', 8.6, mix(Pl.m, Pl.d, .35)) + C(95, 87, 4.2, '#d8b8a4', 1.4), [80, 60]);
-  const hood = `${P('M34 52 Q32 8 60 7 Q88 8 86 52 Q80 60 60 61 Q40 60 34 52Z', `url(#${id}rb)`, 2.4)}${shade('M74 12 Q88 22 86 52 Q80 58 72 60 Q82 36 74 12Z', Pl.d, .35)}
-    ${P('M42 50 Q40 20 60 18 Q80 20 78 50 Q70 56 60 56 Q50 56 42 50Z', `url(#${id}in)`, 1.6)}
-    ${glowEye(51, 36, 2.8, 3.2, Pl.e)}${glowEye(69, 36, 2.8, 3.2, Pl.e)}${line('M45 29 L56 33 M75 29 L64 33', OL, 2)}
-    ${P('M55.4 45 Q55.4 41 60 41 Q64.6 41 64.6 45 Q64.4 51 60 51 Q55.6 51 55.4 45Z', '#05020a', 1)}${hl('M40 34 Q41 18 54 12', .28, 1.1)}`;
-  return {svg:`${d}${shadow(60, 30)}${feet}${robe}${arms}${hood}`, f:[22, 86], b:[96, 86], h:[60, 4], pf:[40, 60], pb:[80, 60]}; };
 EA2_ART_FIX.bloodacolyte = {body:'cultist'};
 })();
 
 /* ===== 08.12. Neu gezeichnet (Stil wie die neuen Poacher, Regel 17b): Vampire Bat ===== */
 (() => {
 const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, leaf, tones, grp} = EA2;
-/* ---------- Vampire Bat (Diener des Vampire Lord): Flügel mit blutrotem Innenfutter wie der Umhang des Lords,
-   goldenes Halsband mit Rubin, lange Fangzähne mit Blutstropfen (Blood Bite) ---------- */
-EA2_BODY.vampbat = Pl => { const id = Pl.id, RD = '#b01a2a';
-  const d = defs(lg(id + 'wo', '#4a3048', '#1a0e1a') + lg(id + 'wi', '#d8303e', '#5a0a14') + rg(id + 'bd', '#5a4258', '#1e121e', .4, .3, .85) + rg(id + 'fz', '#8a6a7a', '#3a2a3a', .5, .3, .8));
-  const wing = m => { const X = x => m ? n(120 - x) : x;
-    const pts = s => s.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${X(+x)} ${y}`);
-    const outer = pts('M50 70 Q40 40 20 28 Q8 22 0 30 Q6 40 2 50 Q12 48 14 58 Q22 54 24 66 Q32 62 36 76 Q42 72 46 82Z');
-    const inner = pts('M48 72 Q38 46 20 33 Q12 30 7 33 Q11 41 8 47 Q16 47 18 55 Q25 53 27 63 Q34 61 37 72 Q42 70 45 78Z');
-    return P(outer, `url(#${id}wo)`, 2) + `<path d="${inner}" fill="url(#${id}wi)" opacity="${m ? .55 : .85}"/>`
-      + line(pts('M48 70 Q34 44 20 30 M46 74 Q30 56 14 56 M44 78 Q34 68 24 64'), '#1a0a14', 1.8)
-      + P(pts('M20 28 L17 22 L22 25Z'), '#e8dcc8', .9) + hl(pts('M44 62 Q36 44 22 32'), .18, 1); };
-  const ears = P('M48 58 L42 30 L58 50Z', `url(#${id}bd)`, 1.8) + P('M72 58 L78 30 L62 50Z', `url(#${id}bd)`, 1.8)
-    + P('M49 54 L45.6 38 L54 50Z', '#c83a4a', 0, ' opacity=".7"') + P('M71 54 L74.4 38 L66 50Z', '#c83a4a', 0, ' opacity=".55"');
-  const body = E(60, 80, 17, 22, `url(#${id}bd)`, 2.2) + P('M48 72 Q52 66 60 70 Q68 66 72 72 Q70 82 66 78 Q62 86 60 80 Q57 86 54 78 Q50 82 48 72Z', `url(#${id}fz)`, 1.2)
-    + shade('M66 62 Q78 70 76 84 Q72 98 62 101 Q72 86 66 62Z', '#0a040a', .35) + hl('M47 72 Q48 64 54 60', .22, 1);
-  /* Halsband mit Rubin = Bindung an den Vampire Lord */
-  const collar = P('M46 70 Q60 76 74 70 L74 74 Q60 80 46 74Z', '#e0b040', 1.4) + P('M57 75 L60 71.6 L63 75 L60 79Z', RD, 1) + C(59.2, 74.4, .7, '#ffd0d0', 0);
-  const face = P('M48 52 Q60 44 72 52 Q74 62 66 68 Q60 70 54 68 Q46 62 48 52Z', `url(#${id}bd)`, 1.8)
-    + eye(54, 57, 3.6, '#ff3a3a', -1) + eye(66, 57, 3.6, '#ff3a3a', 1)
-    + P('M57.4 60 Q60 58.6 62.6 60 Q62 63 60 63.6 Q58 63 57.4 60Z', '#2a1420', 1) + C(59, 61.4, .6, '#000', 0) + C(61, 61.4, .6, '#000', 0)
-    + line('M53 65 Q60 68 67 65', OL, 1.6) + P('M55 65.6 l1.4 6.4 l1.8 -6Z', '#fff6ea', .9) + P('M61.8 65.8 l1.8 6.4 l1.4 -6.6Z', '#fff6ea', .9)
-    + P('M56.4 72.6 Q55.6 75 56.6 76 Q57.8 75 57.2 72.6Z', RD, .7);
-  const feet = line('M54 100 l-2 7 M52 107 l-2.4 2 M52 107 l1 2.6 M66 100 l2 7 M68 107 l2.4 2 M68 107 l-1 2.6', OL, 2.6);
-  return {svg:`${d}${shadow(60, 22)}${grp('ewb', wing(1), [70, 72])}${grp('ewf', wing(0), [50, 72])}${feet}${body}${collar}${ears}${face}`,
-    f:[20, 60], b:[100, 60], h:[60, 40], fly:1, pf:[50, 72], pb:[70, 72], noHands:1}; };
-EA2_BODY_FLY.vampbat = 1;
 })();
 EA2_ART_FIX.nightbat = {body:'vampbat'};

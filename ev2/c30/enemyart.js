@@ -4,10 +4,10 @@
    - Verbindungslinien (links.js) mit den echten Schlüsseln; Thane-Diener erscheinen immer vor dem Thane.
    - Event-Gegner (events.js): Schmied, Dämon, Kristallriese, Bärengeist, Wilderer, Master of the House, Candle Imp, Herald,
      Spirit-Hunt-Overlays (nur bei efk), Hired-Blades-Beutel (efpurse/desperate) an der jeweiligen Elite.
-   - Platzhalter aus elites2.js (Phylactery, Scarab Egg) durch die neuen Figuren ersetzt. */
+   - Platzhalter aus elites2.js (Phylactery) durch die neue Figur ersetzt, Scarab Egg in eart/rework_1223d.js. */
 (() => {
 ebaInstall();
-SVG.b_phylactery = EBA_ART.phylactery(); SVG.b_scarabegg = EBA_ART.scarabegg();
+SVG.b_phylactery = EBA_ART.phylactery();
 const FORM = {wolf:'morrganWolf', bear:'morrganBear', serpent:'morrganSerpent', hawk:'morrganHawk'};
 const KEY_FORM = {wolfform:'morrganWolf', bearform:'morrganBear', serpentform:'morrganSerpent', hawkform:'morrganHawk'};
 const KH = ['dawn', 'zenith', 'dusk', 'night'];
@@ -85,6 +85,7 @@ function eaApply(u){
   const sp = u.el.querySelector('.sprite'); if(!sp) return;
   const cur = sp.querySelector(':scope > svg'), sig = (p ? p[0] + JSON.stringify(p[1]) : u.key) + (hired ? (pa.desperate ? '|D' : '|P') : '');
   if(cur && cur.dataset.eaSig === sig) return;
+  if(u.dead && u.elk === 'phantomduel' && cur && cur.dataset.eaSig) return;   // stirbt er als Phantom, bleibt er bis zum Ende ein Phantom (killEnemy raeumt die Status ab)
   let str = p ? EBA_ART[p[0]](p[1]) : SVG[u.key];
   if(hired && EBA.evPurse) try { str = EBA.evPurse(str, p ? p[0] : (u.elk || ''), !!pa.desperate); } catch(x){}
   const t = document.createElement('div'); t.innerHTML = str; const nu = t.firstElementChild; if(!nu) return;

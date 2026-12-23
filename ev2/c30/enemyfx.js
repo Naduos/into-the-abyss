@@ -1,7 +1,5 @@
 /* ===== ENEMYFX (06.12.): Todes-Animationen und Klänge der normalen Gegner (Wald, Nacht, Berge, Wüste), Diener und Wilderer =====
-   Die Angriffe stehen seit 23.12. in enemy_atk/ (ENATK). Hier läuft nur noch der Angriff der Sonderfiguren, die sich einen Schlüssel mit einem
-   normalen Gegner teilen, aber ein anders gebautes Bild haben (ENATK.takes ist dann falsch): Spirit Hunt (wolfstalker, falconarcher, falconsniper,
-   serpentshaman), Malgraths Herald (imp), Royal Scarab und Sunroller (scarab). Nur diese sechs Einträge in CFG haben noch m/p/proj/imp/band.
+   Die Angriffe aller Gegner stehen seit 23.12. in enemy_atk/ (ENATK).
    Technik wie citadel_fx.js: Arm + Waffe liegen in den Figuren als eigene Gruppen mit Drehpunkt (eart/enemy/*.js, EA2.grp):
      .ewf vorderer Arm/Waffe, .ewb hinterer, .eww Waffe, .ewo Schild/Nebenhand, .edp eigenes Todes-Teil.
    - Tod: Figur vergeht im Thema des Bioms (Wald welkt, Nacht verraucht, Berge bröckeln, Wüste rieselt weg),
@@ -18,14 +16,6 @@ const ENEMYFX = (() => {
   const keyOf = u => { if(!u || u.hero || u.elite || u.boss || u.mirage || typeof u.key !== 'string') return null;
     const k = u.key.startsWith('b_') ? u.key.slice(2) : u.key; return CFG[k] ? k : null; };
 
-  /* ---------- Stil: Bewegung der Arm-/Waffengruppen ---------- */
-  const MOVES = {   // Ausholen bis ~25 %, Schlag bei ~42 % (≈ 130 ms = Schaden), dann zurück
-    stab:'0%{transform:none}24%{transform:translate(6px,-1px) rotate(4deg)}42%{transform:translate(-17px,2px) rotate(-6deg)}70%{transform:translate(-5px,0)}100%{transform:none}',
-    punch:'0%{transform:none}24%{transform:rotate(16deg)}42%{transform:rotate(-30deg) translate(-4px,0)}72%{transform:rotate(-8deg)}100%{transform:none}',
-    cast:'0%{transform:none;filter:none}24%{transform:rotate(14deg) translate(0,-4px);filter:brightness(1.25)}42%{transform:rotate(-16deg) translate(-4px,0);filter:brightness(1.45)}100%{transform:none;filter:none}',
-    shoot:'0%{transform:none}10%{transform:translate(-2px,0)}26%{transform:translate(7px,-1px) rotate(3deg)}100%{transform:none}',
-    lunge:'0%{transform:none}25%{transform:translate(6px,2px) scale(.96)}42%{transform:translate(-16px,-2px) scale(1.06)}100%{transform:none}',
-  };
   const DIE = {     // Figur vergeht je Thema
     wood:'0%{transform:none;filter:none}12%{transform:translate(-2px,0) rotate(-1.5deg)}24%{transform:translate(2px,0) rotate(1.5deg)}100%{transform:translate(4px,12px) rotate(5deg) scale(.95,.84);filter:saturate(.25) brightness(.62) sepia(.4)}',
     night:'0%{transform:none;filter:none;opacity:1}18%{filter:brightness(1.5) saturate(.6)}100%{transform:translate(0,-10px) scale(.92,1.06);filter:brightness(.5) saturate(0) blur(1.5px);opacity:.15}',
@@ -34,13 +24,9 @@ const ENEMYFX = (() => {
     sand:'0%{transform:none;clip-path:inset(0 -20% 0 -20%);filter:none}15%{transform:translate(-1px,0)}100%{transform:translate(0,8px);clip-path:inset(100% -20% 0 -20%);filter:sepia(.7) saturate(.6) brightness(.9)}',
   };
   const css = `.ewf,.ewb,.edp{transform-box:view-box}
-${Object.entries(MOVES).map(([k, kf]) => `@keyframes efm_${k}{${kf}}
-.unit.enemy.lunge.efm-${k}.efp-f .ewf,.unit.enemy.lunge.efm-${k}.efp-fb .ewf,.unit.enemy.lunge.efm-${k}.efp-b .ewb{animation:efm_${k} .32s cubic-bezier(.3,.1,.3,1)}
-.unit.enemy.lunge.efm-${k}.efp-fb .ewb{animation:efm_${k} .32s cubic-bezier(.3,.1,.3,1) .06s}`).join('\n')}
+@keyframes efm_punch{0%{transform:none}24%{transform:rotate(16deg)}42%{transform:rotate(-30deg) translate(-4px,0)}72%{transform:rotate(-8deg)}100%{transform:none}}
 /* Verbündeter Crystal Golem (08.12.): Schlagarm bewegt sich beim Angriff wie bei den Gegner-Golems */
 .unit.ally.attack .ewf{animation:efm_punch .32s cubic-bezier(.3,.1,.3,1)}
-.unit.enemy.efr.lunge .sprite{animation:efKick .3s ease-out}
-@keyframes efKick{25%{transform:translateX(6px)}}
 ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.efd-${k} .sprite{animation:efd_${k} ${k === 'sand' ? .75 : .6}s ease-in forwards}`).join('\n')}
 .unit.efh-eww .eww,.unit.efh-ewwb .ewwb,.unit.efh-ewo .ewo,.unit.efh-edp .edp,.unit.efh-ewf .ewf,.unit.efh-ewb .ewb{visibility:hidden}
 .efp{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
@@ -51,16 +37,6 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
   const spr = u => u && u.el && (u.el.querySelector('.sprite') || u.el);
   const sSvg = u => u && u.el && u.el.querySelector('.sprite svg');
   const rect = el => { const r = el && el.getBoundingClientRect(); return r && r.width ? r : null; };
-  const ctr = (u, fy = .48) => { const r = rect(spr(u)); return r ? [r.left + r.width / 2, r.top + r.height * fy, r] : null; };
-  const zz = () => { try { return stageScale(); } catch(x){ return 1; } };
-  const grpEl = (e, c) => { const s = sSvg(e); if(!s) return null; const p = c.p === 'b' ? '.ewb' : '.ewf';
-    return s.querySelector(p + ' .eww, ' + p + ' .ewwb') || s.querySelector(p); };
-  /* Mündung: c.mz = Anteil im Figurenrechteck, sonst Anteil im Waffenrechteck je Bewegung */
-  const MZ = {cast:[.25, .04], shoot:[.05, .5]};
-  function muzzle(e, c){
-    if(c.mz){ const r = rect(spr(e)); return r ? [r.left + r.width * c.mz[0], r.top + r.height * c.mz[1]] : null; }
-    const w = grpEl(e, c), r = rect(w) || rect(spr(e)); if(!r) return null; const m = MZ[c.m] || [0, .5];
-    return [r.left + r.width * m[0], r.top + r.height * m[1]]; }
   const layer = ms => gxLayer('enemyfx', T(ms) + 200);
   const div = (L, html, x, y) => { const d = document.createElement('div'); d.className = 'efp'; d.innerHTML = html; d.style.transform = `translate(${x}px,${y}px)`; L.appendChild(d); return d; };
 
@@ -72,12 +48,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
   /* ---------- kleine Bilder – Mittelpunkt (0,0), Flug nach links ---------- */
   const sv = (w, h, body) => `<svg width="${w}" height="${h}" viewBox="${-w / 2} ${-h / 2} ${w} ${h}" style="margin:${-h / 2}px 0 0 ${-w / 2}px">${body}</svg>`;
   const S = (s, b) => `<g transform="scale(${s})">${b}</g>`;
-  let gid = 0; const rgd = (a, b) => { const id = 'efg' + (++gid % 999); return [id, `<defs><radialGradient id="${id}" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="${lt(a, .6)}"/><stop offset=".5" stop-color="${a}"/><stop offset="1" stop-color="${b || dk(a, .3)}"/></radialGradient></defs>`]; };
   const IMG = {
-    arrow:(s, c = '#9ab84a') => sv(76 * s, 16 * s, S(s, `<path d="M8 0 H30" stroke="#fff" stroke-width="2.4" opacity=".22" stroke-linecap="round"/><path d="M-12 0 H22" stroke="${OL}" stroke-width="3.6" stroke-linecap="round"/><path d="M-12 0 H22" stroke="#b89a5a" stroke-width="1.8" stroke-linecap="round"/>`
-      + `<path d="M-22 0 L-11 -4.4 L-13 0 L-11 4.4Z" fill="#d8dce4" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><path d="M15 0 L24 -5 L27 -5 L21 0 L27 5 L24 5Z" fill="${c}" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/>`)),
-    bolt:(s, c = '#6a4a2a') => sv(56 * s, 16 * s, S(s, `<path d="M6 0 H24" stroke="#fff" stroke-width="2.4" opacity=".2" stroke-linecap="round"/><path d="M-10 0 H14" stroke="${OL}" stroke-width="4.6" stroke-linecap="round"/><path d="M-10 0 H14" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`
-      + `<path d="M-19 0 L-9 -5 L-9 5Z" fill="#c8ccd4" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 0 L16 -5 L18 0 L16 5Z" fill="${lt(c, .3)}" stroke="${OL}" stroke-width="1"/>`)),
     puff:(s, c = '#eef0f4') => sv(40 * s, 32 * s, S(s, `<g fill="${c}" stroke="${OL}" stroke-width="1.3" opacity=".9"><circle cx="-7" cy="3" r="7"/><circle cx="6" cy="4" r="7.5"/><circle cx="0" cy="-3" r="8.5"/></g><circle cx="-3" cy="-6" r="2.4" fill="#fff" opacity=".3"/>`)),
     leaf:(s, c = '#5aa83a') => sv(30 * s, 30 * s, S(s, `<path d="M-11 0 Q0 -9 11 0 Q0 9 -11 0Z" fill="${c}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><path d="M-9 0 H9" stroke="${dk(c, .4)}" stroke-width=".9"/>`)),
     petal:(s, c = '#f4ecff') => sv(26 * s, 26 * s, S(s, `<path d="M-9 0 Q-2 -7 9 -2 Q4 6 -9 0Z" fill="${c}" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/><path d="M-6 0 Q0 -2 5 -1" stroke="${dk(c, .25)}" stroke-width=".8" fill="none"/>`)),
@@ -90,23 +61,15 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
     rock:(s, c = '#9a8a7a') => sv(34 * s, 34 * s, S(s, `<path d="M-11 -3 Q-12 -11 -2 -12 Q10 -12 12 -2 Q13 9 1 11 Q-11 11 -11 -3Z" fill="${c}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 -10 Q12 -4 11 4 Q6 9 1 10 Q8 2 6 -10Z" fill="${dk(c, .35)}" opacity=".5"/><path d="M-6 -6 L-1 -2 M3 2 L7 5" stroke="${dk(c, .45)}" stroke-width="1"/>`)),
     chip:(s, c = '#9a8a7a') => sv(16 * s, 16 * s, `<path d="M${-5 * s} ${-3 * s} L${3 * s} ${-5 * s} L${5 * s} ${2 * s} L${-2 * s} ${5 * s}Z" fill="${c}" stroke="${OL}" stroke-width="1"/>`),
     shard:(s, c = '#c8f0ff') => sv(16 * s, 20 * s, S(s, `<path d="M0 -8 L4 0 L0 8 L-3 0Z" fill="${c}" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/><path d="M0 -6 L1.6 0" stroke="#fff" stroke-width=".8" opacity=".5"/>`)),
-    fire:(s, c = '#ff7a1a') => { const [id, d] = rgd('#ffcf3a', c); return sv(50 * s, 30 * s, `${d}${S(s, `<path d="M-8 0 Q-8 -9 2 -8 Q10 -7 24 -4 Q16 -1 26 2 Q12 6 2 8 Q-8 8 -8 0Z" fill="${c}" stroke="${OL}" stroke-width="1.3"/><circle cx="-1" r="5.6" fill="url(#${id})"/>`)}`); },
     ember:(s, c = '#ffb03a') => sv(12 * s, 12 * s, `<circle r="${3 * s}" fill="${c}" stroke="${dk(c, .5)}" stroke-width="1"/>`),
     sand:(s, c = '#d8b070') => sv(40 * s, 30 * s, S(s, `<g fill="${c}" stroke="${OL}" stroke-width="1.1" opacity=".85"><circle cx="-6" cy="2" r="6"/><circle cx="5" cy="3" r="6.4"/><circle cx="0" cy="-3" r="7"/></g>${[[-12, -6], [12, -5], [-10, 8], [13, 7]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${dk(c, .2)}"/>`).join('')}`)),
     grain:(s, c = '#d8b070') => sv(8 * s, 8 * s, `<circle r="${1.6 * s}" fill="${c}"/>`),
     snow:(s, c = '#f2f8ff') => sv(16 * s, 16 * s, `<circle r="${3.4 * s}" fill="${c}" stroke="${mix(c, '#5a7a9a', .5)}" stroke-width="1"/>`),
-    bite:(s, c) => sv(50 * s, 50 * s, S(s, `${[-1, 1].map(k => `<path d="M-14 ${k * 4} Q0 ${k * 16} 14 ${k * 4}" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-14 ${k * 4} Q0 ${k * 16} 14 ${k * 4}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${[-8, 0, 8].map(x => `<path d="M${x - 2.4} ${k * (7 + (x ? 0 : 3))} L${x} ${k * (2 + (x ? 0 : 3))} L${x + 2.4} ${k * (7 + (x ? 0 : 3))}Z" fill="#f2f0d8" stroke="${OL}" stroke-width=".9"/>`).join('')}`).join('')}`)),
     spike:(s, c = '#e0d0a0') => sv(20 * s, 12 * s, S(s, `<path d="M-8 0 L6 -3 Q8 0 6 3Z" fill="${c}" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/>`)),
     bat:(s, c = '#3a2a3a') => { const k = lt(c, .14); return sv(56 * s, 104 * s, S(s, `<g transform="scale(-.6 .6)">${FAUNA.bat({o:OL, sw:2, T:.22, b:Math.random(), pal:{c:k, s:c, lt:lt(k, .14), m:c, mf:dk(c, .25)}})}</g>`)); },   // Seitenansicht, Kopf voran nach links; Flug nach rechts wird gespiegelt
     soul:(s, c = '#bfe8ff') => sv(30 * s, 46 * s, S(s, `<path d="M0 -6 Q7 -4 6 4 Q4 12 0 20 Q-4 12 -6 4 Q-7 -4 0 -6Z" fill="${c}" opacity=".35"/><circle r="5.5" fill="${c}" stroke="${OL}" stroke-width="1.1"/><circle cx="-1.6" cy="-1.6" r="2" fill="#fff" opacity=".7"/>`)),
     scarab:(s, c = '#2a7a6a') => sv(26 * s, 22 * s, S(s, `<ellipse rx="7" ry="5.4" fill="${c}" stroke="${OL}" stroke-width="1.2"/><path d="M0 -5 V5" stroke="${OL}" stroke-width=".9"/><circle cx="-8" r="2.6" fill="${dk(c, .3)}" stroke="${OL}" stroke-width="1"/><path d="M-4 -5 L-6 -8 M2 -5 L2 -8 M-4 5 L-6 8 M2 5 L2 8" stroke="${OL}" stroke-width="1"/>`)),
-    spark:(s, c = '#ffd84a') => sv(26 * s, 26 * s, S(s, `<g stroke="${c}" stroke-width="2" stroke-linecap="round">${[[-9, -6], [-4, -11], [5, -10], [10, -3], [-10, 3], [7, 6], [0, 10]].map(([a, b]) => `<path d="M${a * .3} ${b * .3} L${a} ${b}"/>`).join('')}</g><circle r="2.8" fill="#fff6c0"/>`)),
-    ring:(s, c) => sv(60 * s, 60 * s, `<circle r="${22 * s}" fill="none" stroke="${c}" stroke-width="${3 * s}" opacity=".8"/><circle r="${22 * s}" fill="none" stroke="${OL}" stroke-width="${1 * s}" opacity=".35"/>`),
   };
-  const PSC = {puff:1.4, arrow:1.35, bolt:1.5, cone:1.5, fire:1.4};   // Geschossgröße
-  /* Geschosse, die nicht nach Flugrichtung gedreht werden, sondern trudeln */
-  const SPIN = {cone:-360, puff:0, fire:0};
-
   /* ---------- Bewegung ---------- */
   const fly = (d, x0, y0, x1, y1, ms, o = {}) => { const n = 10, kf = [];
     for(let i = 0; i <= n; i++){ const t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t - (o.lift || 0) * 4 * t * (1 - t);
@@ -116,64 +79,6 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
   const pop = (L, html, x, y, ms, o = {}) => { const d = div(L, html, x, y);
     d.animate([{transform:`translate(${x}px,${y}px) scale(${o.s0 ?? .4}) rotate(0deg)`, opacity:o.o0 ?? 1}, {transform:`translate(${x + (o.dx || 0)}px,${y + (o.dy || 0)}px) scale(${o.s1 ?? 1.2}) rotate(${o.rot || 0}deg)`, opacity:0}],
       {duration:ms, easing:o.ease || 'cubic-bezier(.2,.7,.3,1)', fill:'both', delay:o.delay || 0}); return d; };
-
-  /* ---------- Treffer am Ziel: [Art, Farbe] ---------- */
-  function impact(L, im, x, y, s){
-    const [kind, c = '#ffd84a'] = im || ['thud'], z = s * 1.3;
-    if(kind === 'thud'){ pop(L, IMG.ring(.8 * z, c), x, y, T(280), {s0:.3, s1:1.1}); for(let i = 0; i < 3; i++) pop(L, IMG.chip(1 * z, c), x, y, T(300), {s0:1, s1:.6, dx:(i - 1) * 16 * z, dy:(-14 + i * 6) * z, rot:200}); }
-    else if(kind === 'stab'){ pop(L, IMG.spark(.85 * z, c), x, y, T(220), {s0:.5, s1:1.05}); }
-    else if(kind === 'bite'){ pop(L, IMG.bite(1 * z, c), x, y, T(280), {s0:1.3, s1:.85}); }
-    else if(kind === 'puff'){ pop(L, IMG.puff(1.05 * z, c), x, y, T(420), {s0:.4, s1:1.45, dy:-10 * z}); pop(L, IMG.ring(.7 * z, c), x, y, T(280), {s0:.3, s1:1.1}); }
-    else if(kind === 'fire'){ pop(L, IMG.puff(1 * z, '#5a4a48'), x, y - 6 * z, T(420), {s0:.4, s1:1.3, dy:-14 * z, o0:.7}); pop(L, IMG.spark(1 * z, c), x, y, T(260), {s0:.5, s1:1.2}); for(let i = 0; i < 3; i++) pop(L, IMG.ember(1 * z, c), x, y, T(380), {s0:1, s1:.5, dx:(i - 1) * 14 * z, dy:-20 * z, delay:T(i * 30)}); }
-  }
-
-  /* ---------- Geschoss vom Gegner zum Ziel (kommt nach ms an) ---------- */
-  function shoot(L, c, pj, src, P, sc, ms, through){
-    const [kind, col] = pj, z = zz();
-    const d = div(L, IMG[kind](sc * (PSC[kind] || 1.35), col), src[0], src[1]); const spin = SPIN[kind], aim = spin == null;
-    if(through){                                                       // Pierce: durch das erste Ziel (genau zum Schaden) weiter
-      const end = [through[0] - 70 * z, through[1]], d1 = Math.hypot(P[0] - src[0], P[1] - src[1]), d2 = Math.hypot(end[0] - P[0], end[1] - P[1]), f = d1 / (d1 + d2 || 1);
-      const rot = aim ? Math.atan2(end[1] - P[1], end[0] - P[0]) * 180 / Math.PI + 180 : (spin || 0) * 1.6, rot0 = aim ? Math.atan2(P[1] - src[1], P[0] - src[0]) * 180 / Math.PI + 180 : (spin || 0);
-      d.animate([{transform:`translate(${src[0]}px,${src[1]}px) rotate(${aim ? rot0 : 0}deg)`, opacity:1}, {transform:`translate(${P[0]}px,${P[1]}px) rotate(${rot0}deg)`, opacity:1, offset:f},
-        {transform:`translate(${end[0]}px,${end[1]}px) rotate(${rot}deg)`, opacity:0}], {duration:T(ms) / f, fill:'forwards'}).onfinish = () => d.remove(); return; }
-    const lift = ((kind === 'cone' ? 40 : 0)) * z;
-    fly(d, src[0], src[1], P[0], P[1], T(ms), {aim, spin, lift, sc:kind === 'puff' ? t => .6 + t * .7 : null}).onfinish = () => d.remove();
-  }
-
-  /* ---------- Area-Band über die Heldenreihe ---------- */
-  function band(L, c, tg, s, flight){
-    const z = zz(), rs = tg.map(([h]) => rect(spr(h))).filter(Boolean); if(!rs.length) return;
-    const x0 = Math.min(...rs.map(q => q.left)) - 16 * z, x1 = Math.max(...rs.map(q => q.right)) + 16 * z, y0 = Math.min(...rs.map(q => q.top + q.height * .25)), y1 = Math.max(...rs.map(q => q.top + q.height * .7)), ym = (y0 + y1) / 2;
-    const [kind, col, img] = c.band || ['wave', '#eef0f4'];
-    if(kind === 'rain'){ const nP = Math.max(5, Math.round((x1 - x0) / (34 * z))), im = img || 'arrow';
-      for(let i = 0; i < nP; i++){ const px = x0 + (x1 - x0) * (i + .5) / nP, py = ym + ((i % 3) - 1) * 12 * z, sx = px + 70 * z, sy = y0 - 120 * z, d = div(L, IMG[im](.9 * s, col), sx, sy); d.style.opacity = 0;
-        const dl = T(Math.max(0, flight - 100) + (i % 3) * 14); setTimeout(() => { d.style.opacity = 1; fly(d, sx, sy, px, py, T(100), {aim:SPIN[im] == null, spin:SPIN[im], fade:.88}).onfinish = () => d.remove(); }, dl); } }
-    else if(kind === 'wave'){ const nP = Math.max(4, Math.round((x1 - x0) / (46 * z))), im = img || 'puff';
-      for(let i = 0; i < nP; i++){ const px = x1 - (x1 - x0) * i / (nP - 1), py = ym + ((i % 2) - .5) * 18 * z;
-        pop(L, IMG[im](1.15 * s, col), px, py, T(440), {s0:.3, s1:1.5, dy:-12 * z, delay:T(flight * .55 + i * 16)}); } }
-    tg.forEach(([h], i) => { const q = ctr(h); if(q) setTimeout(() => impact(L, c.imp, q[0], q[1], s * .85), T(flight + i * 12)); });
-  }
-
-  /* ---------- ein Treffer (k von n) eines Angriffs ---------- */
-  const tgOf = (e, it) => { try { return atkTargets(e, it).filter(([h]) => h && !h.dead); } catch(x){ return []; } };
-  function hitFx(e, it, k, n){
-    if(off()) return; const key = keyOf(e), c = CFG[key]; if(!c) return;
-    const tg = tgOf(e, it); if(!tg.length) return;
-    const z = zz(), last = n > 1 && k === n - 1, s = z * (last ? 1.18 : 1) * (c.s || 1), type = atkOf(it) || 'normal', flight = 128;
-    const L = layer(1000); note('hit', key + ':' + type + ':' + k);
-    if(k === 0) snd(c.snd, c);
-    const src = muzzle(e, c) || ctr(e), P1 = ctr(tg[0][0], .45);
-    if(type === 'aoe'){ band(L, c, tg, s, flight); return; }
-    const pierceTo = type === 'pierce' && tg[1] ? ctr(tg[1][0], .45) : null;
-    const extra = type === 'splash' ? tg.slice(1).map(([h]) => ctr(h, .45)).filter(Boolean) : [];
-    const im = c.imp;
-    if(!c.proj || !src || !P1){                                        // Nahkampf: Treffer genau zum Schaden
-      setTimeout(() => { if(P1) impact(L, im, P1[0] + 6 * z, P1[1], s); if(pierceTo) impact(L, im, pierceTo[0], pierceTo[1], s * .8); extra.forEach(q => impact(L, im, q[0], q[1], s * .75)); }, T(flight));
-      return; }
-    const pj = (type === 'splash' && c.proj2) || c.proj, rel = 18, fl = flight - rel;
-    setTimeout(() => { shoot(L, c, pj, src, P1, s, fl, pierceTo); extra.forEach(q => shoot(L, c, pj, src, q, s * .75, fl)); }, T(rel));
-    setTimeout(() => { impact(L, im, P1[0], P1[1], s); if(pierceTo) impact(L, im, pierceTo[0], pierceTo[1], s * .8); extra.forEach(q => impact(L, im, q[0], q[1], s * .75)); }, T(flight));
-  }
 
   /* ---------- Klänge (dezent, Tiefpass, Pegel wie citadel_fx) ---------- */
   function A(){ if(off()) return null; try { const S0 = AUDIO.state, c = S0 && S0.ctx, g = S0 && S0.g; return c && g && g.sfx ? {c, g} : null; } catch(x){ return null; } }
@@ -278,18 +183,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
   }
 
   /* ---------- Hooks ---------- */
-  let CUR = null, DYING = null;
-  { const _rt = retrigger; retrigger = function(el, cls){ const r = _rt.apply(this, arguments);
-      try { if(cls === 'lunge' && CUR && el === CUR.e.el && CUR.it.dmg){ const k = CUR.k++; hitFx(CUR.e, CUR.it, k, CUR.n); } } catch(x){ console.error('enemyfx hit', x); }
-      return r; }; }
-  { const _ea = enemyAction; enemyAction = async function(e){
-      const key = keyOf(e), it = e && e.intent, c = key && CFG[key];
-      if(!c || !c.m || !it || (window.ENATK && ENATK.takes(e, it))) return _ea.apply(this, arguments);
-      const pre = CUR; CUR = {e, it, k:0, n:it.hits || 1}; const cls = ['efm-' + (c.m || 'lunge'), 'efp-' + (c.p || 'f')]; if(c.proj) cls.push('efr');
-      try { if(e.el && !off()){ e.el.classList.add(...cls); }
-        return await _ea.apply(this, arguments); }
-      finally { CUR = pre; if(e.el) setTimeout(() => { if(CUR && CUR.e === e) return; e.el.classList.remove(...cls); }, 400); } }; }
-  { const _sl = slashFx; slashFx = function(u){ if(CUR && u && u.hero && !off()) return; return _sl.apply(this, arguments); }; }   // eigener Treffer statt Schwert-Schnitt
+  let DYING = null;
   { const _ke = killEnemy; killEnemy = function(e){
       const key = keyOf(e), fresh = key && !e.dead;
       const pre = DYING; DYING = fresh ? key : pre;
@@ -298,14 +192,12 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
   { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
       if(n === 'death' && DYING){ const D = (CFG[DYING] || {}).d || {}; deathSnd(D.t || 'wood', D.v); return; }
       return _sfx.apply(this, arguments); }; }
-  return {CFG, log, keyOf, hitFx, deathFx, snd, deathSnd, IMG};
+  return {CFG, log, keyOf, deathFx, snd, deathSnd, IMG};
 })();
 
 /* ================= Rezepte =================
    snd Grundklang der Angriffe,
-   d Tod: t Thema (wood/night/bones/stone/sand), css Figur-Animation, bits [[Bild, Anzahl, Farbe(n)]], part Teil-Klasse, mv Bewegung, v Klang-Variante.
-   Nur Sonderfiguren (siehe oben): m Bewegung der Arm-/Waffengruppe (MOVES), p Gruppe f/b/fb, proj/proj2 Geschoss [Bild, Farbe] (proj2 bei Splash),
-   imp Treffer, band Area-Band [rain|wave, Farbe, Bild], mz Mündung im Figurenrechteck, s Größe. */
+   d Tod: t Thema (wood/night/bones/stone/sand), css Figur-Animation, bits [[Bild, Anzahl, Farbe(n)]], part Teil-Klasse, mv Bewegung, v Klang-Variante. */
 Object.assign(ENEMYFX.CFG, {
   /* ---------- Der Wütende Wald ---------- */
   oakshield:   {snd:'chop', d:{t:'wood', bits:[['leaf', 6, ['#5aa83a', '#3a7a22']], ['splinter', 3, '#8a6236']], part:'ewo', mv:'roll', v:'crack'}},
@@ -316,14 +208,14 @@ Object.assign(ENEMYFX.CFG, {
   hexroot:     {snd:'cast', d:{t:'wood', bits:[['splinter', 5, '#5a3a5a'], ['leaf', 4, '#4a7a3a'], ['spore', 3, '#c88aff']], part:'eww', mv:'fly', v:'crack'}},
   sunpetal:    {snd:'beam', d:{t:'wood', bits:[['petal', 8, ['#ffcf4a', '#ff8a1a']], ['ember', 4, '#ffe07a']], part:'eww'}},
   thistle:     {snd:'cast', d:{t:'wood', bits:[['seed', 6, '#a86ad8'], ['petal', 4, '#a86ad8']], part:'eww'}},
-  reedarcher:  {m:'shoot', p:'f', proj:['arrow', '#9ab84a'], imp:['stab', '#ffe07a'], band:['rain', '#9ab84a', 'arrow'], snd:'twang', d:{t:'wood', bits:[['leaf', 6, ['#9ab84a', '#c8a860']], ['splinter', 2, '#c8a860']], part:'eww', mv:'drop'}},
-  pinesniper:  {m:'shoot', p:'f', proj:['bolt', '#6a4a2a'], proj2:['cone', '#8a5a2a'], imp:['thud', '#c89a5a'], snd:'xbow', d:{t:'wood', bits:[['needle', 6, '#2f6a3a'], ['cone', 3, '#8a5a2a']], part:'eww', mv:'drop', v:'crack'}},
+  reedarcher:  {snd:'twang', d:{t:'wood', bits:[['leaf', 6, ['#9ab84a', '#c8a860']], ['splinter', 2, '#c8a860']], part:'eww', mv:'drop'}},
+  pinesniper:  {snd:'xbow', d:{t:'wood', bits:[['needle', 6, '#2f6a3a'], ['cone', 3, '#8a5a2a']], part:'eww', mv:'drop', v:'crack'}},
   motherfern:  {snd:'leaf', d:{t:'wood', bits:[['leaf', 9, ['#4a9a4a', '#9ae07a', '#2e7a34']]], part:'eww'}},
-  sporeshaman: {m:'cast', p:'f', proj:['puff', '#c8ff8a'], imp:['puff', '#b8f07a'], band:['wave', '#c8ff8a', 'puff'], snd:'spore', d:{t:'wood', bits:[['spore', 10, ['#c8ff8a', '#f2e2c2']], ['puff', 2, '#c8ff8a']], part:'eww', v:'puff'}},
+  sporeshaman: {snd:'spore', d:{t:'wood', bits:[['spore', 10, ['#c8ff8a', '#f2e2c2']], ['puff', 2, '#c8ff8a']], part:'eww', v:'puff'}},
   briarbrute:  {snd:'chop', d:{t:'wood', bits:[['spike', 5, '#a8242a'], ['leaf', 4, '#3a6a22'], ['splinter', 3, '#5a3a24']], part:'eww', v:'crack'}},
   bramblefist: {snd:'swish', d:{t:'wood', bits:[['spike', 5, '#c8b088'], ['splinter', 4, '#3f6a2a']], part:'eww', mv:'fly'}},
   snapjaw:     {snd:'bite', d:{t:'wood', bits:[['leaf', 5, '#6ab83a'], ['spore', 4, '#f2f0d8']], part:'edp', v:'wet'}},
-  thornstalker:{m:'stab', p:'fb', imp:['stab', '#9dff4a'], snd:'stab', d:{t:'wood', bits:[['leaf', 5, ['#2a4a2a', '#5a2a5a']], ['spore', 4, '#9dff4a']], part:'eww', mv:'fly'}},
+  thornstalker:{snd:'stab', d:{t:'wood', bits:[['leaf', 5, ['#2a4a2a', '#5a2a5a']], ['spore', 4, '#9dff4a']], part:'eww', mv:'fly'}},
   sprout:      {snd:'thud', d:{t:'wood', bits:[['leaf', 5, ['#8ad84a', '#c8f08a']], ['seed', 2, '#a8743a']], part:null}},
   /* ---------- Ewige Nacht ---------- */
   bonebulwark:  {snd:'chop', d:{t:'night', css:'bones', bits:[['bone', 5, '#ece4ce'], ['puff', 2, '#8a8aa0']], part:'ewo', mv:'roll', v:'bones'}},
@@ -378,14 +270,14 @@ Object.assign(ENEMYFX.CFG, {
   sandworm:     {snd:'bite', d:{t:'sand', bits:[['sand', 5, '#c8a07a'], ['grain', 16, '#d8b070']], part:null, v:'wind'}},
   burrower:     {snd:'bite', d:{t:'sand', bits:[['sand', 4, '#a87a4a'], ['grain', 14, '#d8b070']], part:null}},
   dunestalker:  {snd:'sting', d:{t:'sand', bits:[['shard', 5, '#7a6a4a'], ['grain', 12, '#d8b070']], part:'edp', v:'shell'}},
-  scarab:       {m:'stab', p:'f', imp:['bite', '#5ad8b8'], snd:'skitter', s:.8, d:{t:'sand', bits:[['shard', 4, ['#2a7a6a', '#5ad8b8']], ['grain', 8, '#d8b070']], part:null, v:'shell'}},
+  scarab:       {snd:'skitter', d:{t:'sand', bits:[['shard', 4, ['#2a7a6a', '#5ad8b8']], ['grain', 8, '#d8b070']], part:null, v:'shell'}},
   /* ---------- Event-Gegner (Wilderer; Geister-Jagd nutzt die Wald-Rezepte über ihren Schlüssel) ---------- */
   poachbrute:   {snd:'chop', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 3, '#5a8a3a'], ['splinter', 2, '#a87a46']], part:'ewo', mv:'roll', v:'crack'}},
   poacharcher:  {snd:'twang', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 4, '#3a6a2a']], part:'eww', mv:'drop'}},
   poachknife:   {snd:'stab', d:{t:'wood', css:'bones', bits:[['puff', 3, '#8a7a6a'], ['leaf', 3, '#4a2a2a']], part:'eww', mv:'fly'}},
   poachhex:     {snd:'squelch', d:{t:'wood', css:'bones', bits:[['puff', 3, '#6a3a6a'], ['spore', 5, '#8aff5a']], part:'eww'}},
   /* ---------- Diener/Beschwörungen ohne Arm-Gruppen (Elite-Figuren): ganzer Körper + Geschoss/Treffer/Tod im Thema ---------- */
-  imp:          {m:'lunge', p:'f', proj:['fire', '#b45cff'], mz:[.25, .5], imp:['fire', '#c88aff'], snd:'fire', d:{t:'night', bits:[['puff', 4, '#5a2a7a'], ['ember', 5, '#c88aff']], part:null}},
+  imp:          {snd:'fire', d:{t:'night', bits:[['puff', 4, '#5a2a7a'], ['ember', 5, '#c88aff']], part:null}},
   bones:        {snd:'bone', d:{t:'night', css:'bones', bits:[['bone', 6, '#ece4cc'], ['spore', 3, '#7cff4a']], part:null, v:'bones'}},
 });
 /* ===== /ENEMYFX ===== */

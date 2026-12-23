@@ -17,7 +17,6 @@
    - juggernautBrass: Farbvariante des Iron Juggernaut für die Citadel (Messing/Kupfer, Zahnrad-Emblem). */
 (() => {
 const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, geye, teeth, spike, svg, uid} = EBA;
-const BS = 1.12, bsvg = (w, h, b) => svg(Math.round(w * BS), Math.round(h * BS), b, `0 0 ${w} ${h}`);
 const BR = ['#ffe8a0', '#e0a845', '#a8702c', '#5e3a18'], CU = ['#f8b080', '#d0703e', '#8a4224', '#4a2014'], AG = ['#f4f6fa', '#b8bec8', '#6a7080', '#343844'];
 const U = (id, k) => `url(#${id}${k})`;
 /* gemeinsame Verläufe: b Messing quer, bv Messing senkrecht, c Kupfer, s Silber, k Eisen dunkel, w Holz, st Dampf */
@@ -40,21 +39,6 @@ const rod = (d, w) => `<path d="${d}" stroke="${OL}" stroke-width="${w + 3.6}" f
   + `<path d="${d}" stroke="#4a4e5a" stroke-width="${w}" fill="none" stroke-dasharray="1.3 2.9" opacity=".85"/><path d="${d}" stroke="#fff" stroke-width="${n(w * .18)}" fill="none" opacity=".35" transform="translate(${n(-w * .22)} 0)"/>`;
 const ani = st => st.anim !== 0;
 
-/* ====================================================================== Drone (Diener) */
-EBA_ART.drone = (st = {}) => { const id = uid('dr', st), a = ani(st);
-  const d = defs(cdefs(id) + rg(id + 'sp', BR[0], BR[2], .36, .3, .85) + glowG(id + 'eg', '#5aff8a', .9) + rg(id + 'ln', '#e8ffe0', '#1a9a4a', .4, .35, .8));
-  const rotor = x => `<g>${C(x, 20, 3, U(id, 'b'), 1.2)}<ellipse cx="${x}" cy="17" rx="17" ry="2.6" fill="#3a3a44" stroke="${OL}" stroke-width="1.2">${a ? '<animate attributeName="rx" values="17;3;17" dur=".22s" repeatCount="indefinite"/>' : ''}</ellipse>`
-    + `<ellipse cx="${x}" cy="17" rx="17" ry="2" fill="#c8ccd8" opacity=".25"/></g>`;
-  const masts = P('M33 38 L31 20 L37 20 L39 36Z', U(id, 's'), 1.4) + P('M57 36 L59 20 L65 20 L63 38Z', U(id, 's'), 1.4);
-  const fins = P('M66 46 L84 38 L80 52 L68 56Z', U(id, 'c'), 1.6) + P('M68 62 L84 70 L74 74 L66 66Z', U(id, 'c'), 1.6);
-  const ball = C(48, 56, 23, U(id, 'sp'), 2.6) + shade('M60 38 Q74 56 62 74 Q52 80 42 78 Q64 66 60 38Z', BR[3], .4)
-    + P('M25 54 Q48 62 71 54 L71 60 Q48 68 25 60Z', U(id, 'c'), 1.6) + rivets([[32, 59], [44, 62], [56, 62], [66, 58]], BR[0], 1.3) + hl('M34 40 Q40 34 50 34', .35, 1.3);
-  const cannon = P('M38 76 Q48 84 58 76 L56 82 Q48 88 40 82Z', U(id, 'k'), 1.6) + P('M42 82 L30 98 L35 101 L48 85Z', U(id, 's'), 1.6) + C(31, 99, 1.6, '#1a1a1a', 0);
-  const eye = glow(31, 52, 13, id + 'eg') + C(31, 52, 9, U(id, 'b'), 1.8) + C(31, 52, 6.4, U(id, 'ln'), 1.4) + C(30, 52, 2.6, '#0a3a1a', 0) + C(28.6, 50, 1.2, '#fff', 0);
-  const bob = a ? '<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="2.2s" repeatCount="indefinite"/>' : '';
-  return svg(96, 116, d + shadow(48, 110, 20, 4) + `<g>${masts}${rotor(34)}${rotor(62)}${fins}${ball}${cannon}${eye}${bob}</g>`);
-};
-EBA_STATES.drone = [['Drone', {}]];
 
 /* ====================================================================== Grimhorn & Rider (Berge) */
 const RUNE = '#5ff0ff';
@@ -143,8 +127,6 @@ EBA_STATES.grimrider = [['Brann (im Sattel)', {mounted:1}], ['Brann stehend', {}
 const MR_COAT = ['#ff6a64', '#d0202e', '#5a0812'], MR_STR = '#ffe48a';
 const mrPt = (cx, cy, rot, x, y) => { const r = rot * Math.PI / 180; return [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]; };
 const mrRot = ([x, y], deg, ox, oy) => { const r = deg * Math.PI / 180, dx = x - ox, dy = y - oy; return [ox + dx * Math.cos(r) - dy * Math.sin(r), oy + dx * Math.sin(r) + dy * Math.cos(r)]; };
-/* Faden: dunkle Kontur + Gold */
-const mrStr = (d, w = 1.3, x = '') => `<path d="${d}" stroke="${OL}" stroke-width="${n(w + 1.6)}" fill="none" stroke-linecap="round" opacity=".85"${x}/><path d="${d}" stroke="${MR_STR}" stroke-width="${w}" fill="none" stroke-linecap="round"${x}/>`;
 /* Gliederarm: Schulter → Ellbogen (Knick bend) → Hand; Messingstab mit Gelenkkugeln, weißer Handschuh */
 const mrArm = (s, h, bend, id, w = 3.4, glove = 1) => { const mx = (s[0] + h[0]) / 2, my = (s[1] + h[1]) / 2, dx = h[0] - s[0], dy = h[1] - s[1], L = Math.hypot(dx, dy) || 1;
   const e = [mx - dy / L * bend, my + dx / L * bend];

@@ -40,25 +40,6 @@ EBA_KEYS.juggernaut = 'juggernaut';
 EBA_STATES.juggernaut = [['Pressure 0', {p:0}], ['1', {p:1}], ['2', {p:2}], ['3 (Full Steam)', {p:3}], ['Venting', {vent:1}]];
 
 /* ---------------- Granite Titan ---------------- */
-EBA_ART.granitetitan = (st = {}) => { const id = uid('gt', st), N = st.plates == null ? 4 : st.plates;
-  const G = '#8a8a90', GD = '#46464e', GL = '#b4b4ba', LV = '#ff8a2a';
-  const d = defs(lg(id + 's', GL, G, false, GD) + lg(id + 'sd', '#76767e', '#34343a') + lg(id + 'pl', '#c4c0b8', '#6a665e', false, '#4a4640') + rg(id + 'lv', '#ffe08a', '#e8501a', .5, .5, .7) + glowG(id + 'lg', LV, .75) + glowG(id + 'eg', '#ffb02a', .85));
-  const glowSeam = dd => `<path d="${dd}" stroke="${OL}" stroke-width="3.6" fill="none"/><path d="${dd}" stroke="${LV}" stroke-width="1.8" fill="none"/>`;
-  /* Platte i: [Form, Inneres] – Reihenfolge des Abbrechens: Brust rechts, Brust links, Schulter hinten, Schulter vorn */
-  const plates = [
-    ['M102 92 L134 90 L138 126 L104 130Z', 120, 110], ['M62 92 L98 92 L100 130 L64 126Z', 81, 110],
-    ['M128 54 Q154 46 170 64 L168 90 L132 88Z', 150, 70], ['M28 64 Q42 46 70 54 L66 88 L30 90Z', 48, 70]];
-  const plateSvg = plates.map(([dd, cx, cy], i) => i < N ? P(dd, `url(#${id}pl)`, 2.6) + line(dd.replace(/Z$/, ''), '#ffffff', .8, .15) + C(cx - 8, cy - 8, 2.2, '#5a5650', 1) + C(cx + 8, cy + 8, 2.2, '#5a5650', 1) + line(`M${cx - 6} ${cy + 2} L${cx} ${cy - 4} L${cx + 4} ${cy + 4}`, '#4a4640', 1.2, .8)
-    : glow(cx, cy, 22, id + 'lg') + P(dd, `url(#${id}lv)`, 2.2) + glowSeam(`M${cx - 10} ${cy - 6} L${cx} ${cy + 2} L${cx + 8} ${cy - 8}`)).join('');
-  const legs = P('M64 168 L56 210 L96 210 L94 170Z', `url(#${id}sd)`, 2.4) + P('M108 170 L106 210 L146 210 L140 168Z', `url(#${id}s)`, 2.4) + glowSeam('M70 186 L82 192 L78 202') + glowSeam('M126 182 L120 194');
-  const backArm = P('M150 70 Q176 74 178 110 L176 150 L154 150 L150 110Z', `url(#${id}sd)`, 2.4) + P('M148 146 L182 144 L184 176 L150 178Z', `url(#${id}sd)`, 2.6) + glowSeam('M160 100 L168 112 L164 124');
-  const body = P('M40 70 Q100 50 160 70 L150 160 Q130 176 100 176 Q70 176 50 160Z', `url(#${id}s)`, 2.8) + shade('M134 64 L160 70 L150 160 Q130 176 112 176 Q142 130 134 64Z', GD, .45)
-    + glowSeam('M66 140 L80 148 L76 162 M118 140 L132 152 M98 136 L100 150') + hl('M48 80 Q44 110 54 150', .18);
-  const head = P('M80 56 L82 32 Q100 24 118 32 L120 56 Q100 64 80 56Z', `url(#${id}s)`, 2.6) + P('M84 40 L116 40 L114 48 L86 48Z', '#2a2a30', 1.6) + glow(92, 44, 10, id + 'eg') + glow(108, 44, 10, id + 'eg') + E(92, 44, 4, 2.4, '#ffb02a', 1) + E(108, 44, 4, 2.4, '#ffb02a', 1);
-  const frontArm = P('M44 74 Q18 80 16 116 L14 152 L38 152 L40 112Z', `url(#${id}s)`, 2.4) + P('M6 148 L44 146 L46 182 L8 184Z', `url(#${id}s)`, 2.6) + line('M6 160 L46 158 M8 172 L46 170', GD, 1.4, .8);
-  const crumbs = N ? '' : [[30, 200], [160, 204], [118, 198], [20, 186]].map(([x, y], i) => P(`M${x} ${y} l6 -4 l5 4 l-3 5 l-7 0Z`, i % 2 ? '#8a8a90' : '#6a6a70', 1.2)).join('');
-  return svg(192, 222, d + shadow(98, 212, 82, 7) + pv('back', 150, 72, backArm) + legs + body + pv('head', 100, 58, head) + pv('arm', 44, 76, frontArm) + plateSvg + crumbs);
-};
 EBA_KEYS.granitetitan = 'b_granitetitan';
 EBA_STATES.granitetitan = [['4 Plates', {plates:4}], ['3', {plates:3}], ['2', {plates:2}], ['1', {plates:1}], ['0 (Crumbling)', {plates:0}]];
 
