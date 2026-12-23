@@ -47,7 +47,7 @@ assert 'M7 35 L5 17 L12 6' in s
 GAIN = r"""
   const SFX_DB = {gong:-12, heal:-5.5, block:4, socket:-4.5, reveal:-4.5, upgraded:-3.5, fuse:-4, poof:-3.5, hammer:-1.2, win:-3.5, defeat:-3.5, rumble:-10, roar:-1.3, rest:-4.3,
                   register:-3, sell:-3, shine:-2, nfpunch:8.5, death:2, coin:6, shuffle:8, whoosh:-2, rock:2.5, bump:1};
-  const SFX_DB_K = {atk:{axe:-2.5, hammer:-.6, beam:-1.9, shadow:-1.8, fire:-1.7, rune:-1.7, poison:-.4, zaparrow:.6, dream:.8,
+  const SFX_DB_K = {atk:{axe:-2.5, hammer:-.6, beam:-1.9, shadow:-1.8, fire:-1.7, poison:-.4, zaparrow:.6, dream:.8,
                          tentacle:.9, ice:2.5, light:0.2, vine:1.4, maul:-2.1, ram:-0.8, peck:3.8, venom:6, water:4.2, claw:2.4, bite:2.6, wind:2.7, spear:4, dagger:3.5},
                     dbf:{binding:-4.4, sentence:-3.5, radiance:-1.4, hunted:-.9, mark:-.4, drained:1, poison:1.4, dream:1.6, paralyze:1.6, weak:1.7, scorch:1.8, burn:5, ice:5, brittle:6, owed:6},
                     dottick:{burn:9, poison:1}};
@@ -86,7 +86,6 @@ s = s[:i] + r"""  chain:(L, hh) => { const p = hh * 1.2, n = Math.ceil(L / p) + 
       if(i % 2 === 0) ring += `<ellipse cx="${x}" cy="${cy}" rx="${p * .66}" ry="${hh * .36}" fill="none" stroke="#163432" stroke-width="${hh * .27}"/><ellipse cx="${x}" cy="${cy}" rx="${p * .66}" ry="${hh * .36}" fill="none" stroke="#8fd6cf" stroke-width="${hh * .15}"/><path d="M${x - p * .5} ${cy - hh * .3} Q${x} ${cy - hh * .44} ${x + p * .5} ${cy - hh * .3}" stroke="#effffd" stroke-width="${hh * .06}" fill="none" stroke-linecap="round"/>`;
       else edge += `<rect x="${x - p * .62}" y="${cy - hh * .1}" width="${p * 1.24}" height="${hh * .2}" rx="${hh * .1}" fill="#a8e4de" stroke="#163432" stroke-width="${hh * .07}"/><path d="M${x - p * .45} ${cy - hh * .04} H${x + p * .45}" stroke="#effffd" stroke-width="${hh * .05}" stroke-linecap="round"/>`; }
     return `<svg width="${L}" height="${hh}" style="overflow:visible;filter:drop-shadow(0 0 3px #5ff0e0)">${ring}${edge}</svg>`; },""" + s[j:]
-rep("if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:12, delay:d", "if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:15, delay:d")
 
 # ---------- Barbar-Kartenbilder mit der neuen Doppelaxt (axe() aus barbfx.py)
 def A(tr, haft=100): return f'<g transform="{tr}">' + axe(haft=haft) + '</g>'

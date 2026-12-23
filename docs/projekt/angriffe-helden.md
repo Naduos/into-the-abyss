@@ -75,6 +75,38 @@ D ist beim Nightblade ein Getter, `card()` setzt ihn vor jeder Abfrage: Karten v
 Rücken-Clips brauchen `w:363` (153 Anlauf + 210), ein kürzerer Clip wird auf den Vorlauf gedehnt und der Rauch deckt das Verschwinden nicht mehr. Hinter dem letzten Gegner am Bildrand hält der Kern den Helden im Bild.
 Gelöscht: `ATK_DEFS` von thief, assassin, deathbringer, der Angriffsteil in `art4/assassin.js` samt `assassin.css`, `AXS.smoke`, CSS `.ax-smoke`. Bleibt: Klänge `atk:dagger`, `atk:shadow`, `atk:poison` (Gegnerangriffe).
 
+## Mage (eingebaut 23.12.)
+Alt: gesehen. Neu: `ev2/c30/hero_atk/mage.js` (eingehängt über `ev2/hero_atk.py`, alte Daten gelöscht). Video: `bilder/pruefung/angriffe/helden_mage.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Elemental | Feuer 280, Eis 220, Blitz 40 | Feuer Einzel | 3,0 | Reißt den Stab zurück und stößt ihn vor, der Feuerball löst sich an der Stabspitze, Flammen am Boden | 4,8 |
+| | | Eis Einzel | 3,0 | Eislanze wächst an der Stabspitze und schießt flach los, Splitter am Boden | 4,8 |
+| | | Blitz Einzel | 3,0 | Wirft den Blitz aus der Hand in den Himmel, reißt den Arm herunter, gezackter Einschlag | 4,7 |
+| | | Mehrfach | 2,9 | Feuer und Eis: Stab stößt abwechselnd hoch und tief. Blitz: jeder Armhieb ruft einen Einschlag | 4,7 |
+| | | Fläche | 2,8 | Stab in den Boden, eine Glutspalte (Eis: Zackenreihe) läuft durch die Reihe. Blitz springt von Ziel zu Ziel | 4,8 |
+| | | Durchbohren | 2,8 | Geschoss fliegt durch den ersten Gegner in den zweiten | 4,7 |
+| | | Inferno Spiral, Sunfall, Absolute Zero, Icebreaker, Thunderstorm | 2,9 | Feuerspirale, Sonne über der Reihe, große Eislanze mit Eisblock, Zackenspur mit Kristallbruch, Wolke über jedem Gegner | 4,7 |
+| Celestial | 120 | Licht Einzel | 2,8 | Der Stern in der Hand wächst, die Flügel öffnen sich, sie wirft ihn | 4,7 |
+| | | Sacred Flame, Light of Conviction, Wrath of Heaven, Starfall | 2,8 | Weißgoldenes Feuer unter dem Ziel, Lichtklinge vom Himmel, drei Klingen dicht hintereinander, ein ganzer Stern fällt | 4,7 |
+| | | Licht Mehrfach, Fläche, Durchbohren | 2,7 | Sterne aus der Hand im Wechsel (letzter als Klinge), ein Flügelschlag schickt Schwungfedern durch die Reihe, Stern durch beide | 4,7 |
+| | | Zorn Einzel, Mehrfach | 2,7 | Ein Flügelschlag trägt sie zum Gegner, die brennende Hand schlägt zu. Mehrfach: Hand, Rückhand, Flügelhieb | 4,7 |
+| | | Zorn Fläche, Durchbohren, Wrathful Judgment, Starfall | 2,7 | Stab in den Boden, Glutrisse laufen durch die Reihe. Fegt durch beide hindurch. Flammenschwert vom Himmel, Meteor | 4,7 |
+| Druid | Wolf, Bär, Hirsch 190, Spinne 260, Rabe 270 | Ohne Geist | | Kommt nicht vor (der Druide hat immer einen Geist), zur Absicherung ruft der Stab den Wolf | |
+| | | Wolf | 2,8 | Springt, Krallenhieb, Biss mit vier Reißzähnen | 4,7 |
+| | | Bär | 2,8 | Richtet sich auf, schwerer Prankenhieb, Boden bebt | 4,8 |
+| | | Hirsch | 2,8 | Senkt den Kopf und stößt mit dem Geweih | 4,7 |
+| | | Rabe | 2,8 | Steigt auf, Sturzflug, Krallen, Federn fallen | 4,8 |
+| | | Spinne | 2,7 | Beine stechen nacheinander, Giftbiss | 4,7 |
+| | | Karte eines anderen Tieres | 2,6 | Stab ruft das Geistertier aus dem Nebel, es greift statt des Druiden an | 4,8 |
+| | | Fläche, Howling Rush, Spider Swarm, Durchbohren | 2,6 | Rudel oder Schwarm läuft durch die Reihe, beim Durchbohren springt ein Tier durch beide | 4,7 |
+
+Regeln
+- D ist bei Elemental und Druid ein Getter, `card()` setzt ihn vor jeder Abfrage (je Element und Gestalt wie bisher).
+- Fläche im festen Takt 30, 110, 190 ms nach D (`area: step`). Splash meldet das Hauptziel zuerst: was durch die Reihe läuft (Naht, Sonne, Rudel), nimmt `sweep(c)` und läuft trotzdem von links nach rechts.
+- Gewitterwolken liegen über Absicht und HP-Leiste (`cloudY`), ihre Blitze laufen hinter den Anzeigen.
+- Heil-, Block- und Schwebezahlen gehen im Kern mit dem Helden mit, wenn er beim Zuschlagen vorn steht (`ride`).
+
 ## Ranger (eingebaut 23.12.)
 Alt: gesehen. Neu: `ev2/c30/hero_atk/ranger.js` (eingehängt über `ev2/hero_atk.py`, alte Daten gelöscht). Video: `bilder/pruefung/angriffe/helden_ranger.mp4`.
 
@@ -109,74 +141,6 @@ Regeln
 - Fehlschlag (`Miss!`): der Kern spielt den Schlag trotzdem. Geschosse fliegen über das Ziel hinweg (`c.miss`, `c.mi[i]`), Nahkampf geht daneben, Treffer und Aufprallklang entfallen, das Wort kommt zur Trefferzeit. Zielkreuze sitzen auf `c.B0` (echte Lage), Geschosse auf `c.B`. Test `python3 tests/hero_atk_t.py fehl <spec>`.
 - `react()` kippt den Gegner immer in Schubrichtung (`dx`), auch bei Treffern von hinten.
 - `c.at()` nur in `fx` rufen: in `hit` zählt es ab Schlagbeginn, der Effekt käme um D zu spät.
-
-## Mage (eingebaut 23.12.)
-Alt: gesehen. Neu: `ev2/c30/hero_atk/mage.js` (eingehängt über `ev2/hero_atk.py`, alte Daten gelöscht). Video: `bilder/pruefung/angriffe/helden_mage.mp4`.
-
-| Subklasse | D | Angriff | Note alt | Neu | Note neu |
-|---|---|---|---|---|---|
-| Elemental | Feuer 280, Eis 220, Blitz 40 | Feuer Einzel | 3,0 | Reißt den Stab zurück und stößt ihn vor, der Feuerball löst sich an der Stabspitze, Flammen am Boden | 4,8 |
-| | | Eis Einzel | 3,0 | Eislanze wächst an der Stabspitze und schießt flach los, Splitter am Boden | 4,8 |
-| | | Blitz Einzel | 3,0 | Wirft den Blitz aus der Hand in den Himmel, reißt den Arm herunter, gezackter Einschlag | 4,7 |
-| | | Mehrfach | 2,9 | Feuer und Eis: Stab stößt abwechselnd hoch und tief. Blitz: jeder Armhieb ruft einen Einschlag | 4,7 |
-| | | Fläche | 2,8 | Stab in den Boden, eine Glutspalte (Eis: Zackenreihe) läuft durch die Reihe. Blitz springt von Ziel zu Ziel | 4,8 |
-| | | Durchbohren | 2,8 | Geschoss fliegt durch den ersten Gegner in den zweiten | 4,7 |
-| | | Inferno Spiral, Sunfall, Absolute Zero, Icebreaker, Thunderstorm | 2,9 | Feuerspirale, Sonne über der Reihe, große Eislanze mit Eisblock, Zackenspur mit Kristallbruch, Wolke über jedem Gegner | 4,7 |
-| Celestial | 120 | Licht Einzel | 2,8 | Der Stern in der Hand wächst, die Flügel öffnen sich, sie wirft ihn | 4,7 |
-| | | Sacred Flame, Light of Conviction, Wrath of Heaven, Starfall | 2,8 | Weißgoldenes Feuer unter dem Ziel, Lichtklinge vom Himmel, drei Klingen dicht hintereinander, ein ganzer Stern fällt | 4,7 |
-| | | Licht Mehrfach, Fläche, Durchbohren | 2,7 | Sterne aus der Hand im Wechsel (letzter als Klinge), ein Flügelschlag schickt Schwungfedern durch die Reihe, Stern durch beide | 4,7 |
-| | | Zorn Einzel, Mehrfach | 2,7 | Ein Flügelschlag trägt sie zum Gegner, die brennende Hand schlägt zu. Mehrfach: Hand, Rückhand, Flügelhieb | 4,7 |
-| | | Zorn Fläche, Durchbohren, Wrathful Judgment, Starfall | 2,7 | Stab in den Boden, Glutrisse laufen durch die Reihe. Fegt durch beide hindurch. Flammenschwert vom Himmel, Meteor | 4,7 |
-| Druid | Wolf, Bär, Hirsch 190, Spinne 260, Rabe 270 | Ohne Geist | | Kommt nicht vor (der Druide hat immer einen Geist), zur Absicherung ruft der Stab den Wolf | |
-| | | Wolf | 2,8 | Springt, Krallenhieb, Biss mit vier Reißzähnen | 4,7 |
-| | | Bär | 2,8 | Richtet sich auf, schwerer Prankenhieb, Boden bebt | 4,8 |
-| | | Hirsch | 2,8 | Senkt den Kopf und stößt mit dem Geweih | 4,7 |
-| | | Rabe | 2,8 | Steigt auf, Sturzflug, Krallen, Federn fallen | 4,8 |
-| | | Spinne | 2,7 | Beine stechen nacheinander, Giftbiss | 4,7 |
-| | | Karte eines anderen Tieres | 2,6 | Stab ruft das Geistertier aus dem Nebel, es greift statt des Druiden an | 4,8 |
-| | | Fläche, Howling Rush, Spider Swarm, Durchbohren | 2,6 | Rudel oder Schwarm läuft durch die Reihe, beim Durchbohren springt ein Tier durch beide | 4,7 |
-
-Regeln
-- D ist bei Elemental und Druid ein Getter, `card()` setzt ihn vor jeder Abfrage (je Element und Gestalt wie bisher).
-- Fläche im festen Takt 30, 110, 190 ms nach D (`area: step`). Splash meldet das Hauptziel zuerst: was durch die Reihe läuft (Naht, Sonne, Rudel), nimmt `sweep(c)` und läuft trotzdem von links nach rechts.
-- Gewitterwolken liegen über Absicht und HP-Leiste (`cloudY`), ihre Blitze laufen hinter den Anzeigen.
-- Heil-, Block- und Schwebezahlen gehen im Kern mit dem Helden mit, wenn er beim Zuschlagen vorn steht (`ride`).
-
-## Singer (eingebaut 23.12.)
-
-Datei `ev2/c30/hero_atk/singer.js`, eingehängt über `ev2/hero_atk.py`, alte Daten, Klänge und `ev2/art4/popidol.css` gelöscht. Zeiten der Schadenszahl unverändert (gegen alt gemessen bei Tempo 1 und 2, höchstens 9 ms Abweichung). Alt gegen neu: `bilder/pruefung/angriffe/helden_singer.mp4`.
-
-| Subklasse | D | Angriff | Note alt | Neu | Note neu |
-|---|---|---|---|---|---|
-| Diss Rapper | 220 | Einzel (Mic Check) | 2,7 | Läuft vor, Mikrofon an den Mund, drei gezackte Druckwellen in den Bauch, das Kabel liegt hinter ihm am Boden | 4,7 |
-| | | Punchline | 2,7 | Rappt im Lauf, stößt das Mikrofon vor die Brust, Anführungszeichen platzen heraus | 4,7 |
-| | | Mehrfach (Ad-Lib) | 2,7 | Ruf, Mikrofonstoß, Stampfer mit Bass von unten, Mikrofonhaken | 4,7 |
-| | | Mic Drop | 2,5 | Arm aus, Hand auf: Mikrofon schlägt auf, der Bass rollt durch den Boden und bricht unter dem Gegner aus, am Kabel schnalzt es zurück | 4,8 |
-| | | Career Ender | 2,7 | Lasso mit dem Mikrofon über dem Kopf, Sprung, Schlag von oben | 4,8 |
-| | | Rap Sheet | 2,7 | Rollt die Liste aus, peitscht sie um den Gegner, rotes Kreuz | 4,8 |
-| | | Exposed | 2,7 | Zwei Boxen fahren neben dem Gegner hoch und drücken zweimal zu | 4,8 |
-| | | Fläche | 2,7 | Sprung und Stampfer, hinter jedem Gegner schießt ein Pegel hoch | 4,7 |
-| | | Durchbohren | 2,7 | Mikrofon am Kabel durch beide, Ruck zurück | 4,8 |
-| Pop Idol | 200 | Einzel (High Note) | 3,0 | Pirouette, Fingerzeig, Stern mit zwei Bändern | 4,7 |
-| | | Catchy Hook | 3,0 | Note mit Haken am Band, reißt den Gegner heran | 4,7 |
-| | | Chorus | 3,0 | Zwei Lichtbilder singen mit, drei Stimmen flechten sich zum Akkord | 4,8 |
-| | | Earworm | 3,0 | Wurm mit Kopfhörern hüpft vom Mikrofon, beißt und kriecht einmal herum | 4,8 |
-| | 240 | Mehrfach (Pop Beat) | 3,0 | Hoher Kick, Zopfschwung, Hüftstoß, Sprung auf beide Sohlen | 4,7 |
-| | 200 | Final Bow | 2,8 | Sprung ins Rampenlicht, großer Stern fällt hinter den Leisten herab, Verbeugung | 4,8 |
-| | 0 | Fläche (Glitter Burst) | 3,0 | Drehung, je Gegner ein Glitzerball | 4,7 |
-| | 0 | Light Show | 3,0 | Fingerzeig, Lichtkegel fahren auf die Gegner (hinter Figuren und Leisten) | 4,7 |
-| | 0 | Laser Finale | 3,0 | Strahl durch die Reihe, dann gekreuzte Laser vom Boden | 4,7 |
-| | 120 | Durchbohren | 3,0 | Strahl aus dem Mikrofon durch beide | 4,7 |
-| Melody Weaver | 260 | Einzel | 2,6 | Singt in die Glockenblume, drei Noten laufen auf Notenlinien und schlagen als Akkord ein | 4,7 |
-| | | Mehrfach | 2,6 | Haarpeitsche von oben, Ruf aus der Blume, Haarpeitsche von unten, Flügelschlag | 4,8 |
-| | | Fläche | 2,6 | Steigt auf, breitet Haar und Flügel aus, Notenlinien hinter der Reihe, unter jedem Gegner blüht ein Ton auf | 4,7 |
-| | | Durchbohren | 2,6 | Tonspeer mit zwei gewundenen Stimmen durch beide | 4,7 |
-
-Regeln
-- D ist bei Diss Rapper und Pop Idol ein Getter, die Fläche des Pop Idol läuft mit D 0.
-- Mic Drop und Final Bow treffen erst über `sgStrike()`, 380 und 420 ms nach ihrem Effekt: `singer.js` ersetzt die leeren `sgMicDropFx` und `sgFinaleFx` (`ev2/singer/fx.js`) und startet den Clip schon dort.
-- `sgIdolGesture` und `pm4StarFx` (Jubel-Pose) kommen genau zum Treffer und warten, bis der Angriff vorbei ist. Test mit Encore: `python3 tests/hero_atk_t.py zugabe popidol`.
-- Der Fehlschlag-Test vergleicht die Zeit von „Miss!“ mit derselben Karte ohne Sandsturm, nicht mit einem festen D.
 
 ## Brawler (eingebaut 23.12.)
 Alt: gesehen. Neu: `ev2/c30/hero_atk/brawler.js` . Video: `bilder/pruefung/angriffe/helden_brawler.mp4`.
@@ -216,6 +180,96 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/brawler.js` . Video: `bilder/pruefung/angri
 **Knockout:** Counter Punch läuft über `knockoutPunch` (250 statt 120 ms Vorlauf), die Karte steht beim Ausholen noch nicht fest. `D` ist deshalb ein Getter (320 beim Ausholen, 190 beim Schlag). `tools/hero_atk_view.py` kennt dafür `"punch": 1`.
 **Wein** (Rice Wine Spray, Hangover Breakfast, Flasche, Krug) ist Rosé bis Pflaume (`WI`, `WIl`, `WINES`), nie dunkelrot, sonst wirkt er wie Blut.
 
+
+## Soulbinder (eingebaut 23.12.)
+Neu: `ev2/c30/hero_atk/soulbinder.js`. Video: `bilder/pruefung/angriffe/helden_soulbinder.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Chainweaver | 190 (+200) | Einzel | 2,8 | Schwingt die Kugel über den Kopf, die Kette peitscht aus der Faust, spannt sich und federt zurück | 4,8 |
+| | | Mehrfach | 2,8 | Links von oben, rechts von unten, Bogen von der Seite, Überkopfhieb, jede Hand mit eigener Kette | 4,7 |
+| | | Fläche | 2,8 | Die Kugel fährt durch die ganze Reihe, die Kette zieht sich hinterher | 4,7 |
+| | | Durchbohren, Soul Spear | 2,8 | Kettenspeer durch beide Gegner, Soul Spear reißt beim Rückzug ein Stück Seele heraus | 4,7 |
+| | | Bound Blow, Reckoning Thread | 2,8 | Kette wickelt sich um das Ziel, wird festgezogen, die zweite Kugel schlägt zu | 4,7 |
+| | | Cross Stitch, Resonant Strike, Needlepoint Strike | 2,8 | Beide Ketten über Kreuz, Schwingung läuft die Kette entlang, gerader Nadelstich | 4,7 |
+| | | Network Pulse, Threadstorm (Fläche) | 2,8 | Funke läuft die gespannte Kette von Ziel zu Ziel. Ketten brechen unter jedem Ziel über Kreuz aus dem Boden | 4,7 |
+| Runebinder | 260 | Einzel, Honing Strike | 2,6 | Schreibt mit der Feder drei Striche in die Luft, stößt die Rune ab, sie brennt sich ein und zerspringt | 4,8 |
+| | | Mehrfach | 2,6 | Federstoß, Rune aus der Buchseite, Federhieb von unten, Stich, jedes Mal eine andere Rune | 4,7 |
+| | | Fläche (Glyph Burst) | 2,6 | Runen strömen aus dem Buch, Bodensiegel unter jedem Ziel, Kristalle brechen auf | 4,7 |
+| | | Durchbohren | 2,6 | Rune dreht sich als Siegelscheibe durch beide Gegner | 4,7 |
+| | | Cracking Blow, Shattering Verdict | 2,6 | Siegel haftet am Ziel, bekommt Risse und zerspringt. Verdict: großes Siegel mit beiden Händen vorgestoßen | 4,8 |
+| | | Faultline Strike, Sundering Edge, Codex Strike | 2,6 | Feder in den Boden, Runenriss läuft zum Ziel. Runenklinge an der Feder. Schlägt mit dem zugeklappten Buch | 4,7 |
+| Soulforger | 210 | Einzel | 2,6 | Sprung und Hammerschlag von oben, der Amboss bleibt an seinem Platz | 4,8 |
+| | | Anvil Strike | 2,6 | Treibt den Seelenamboss mit dem Hammer in den Gegner, er federt im Bogen zurück | 4,9 |
+| | | Mehrfach | 2,6 | Von oben, von unten, seitlich, von oben | 4,7 |
+| | | Fläche (Forge Sparks), Overforge | 2,6 | Schlag auf den Amboss, Funken fliegen zu jedem Ziel. Overforge: Hammer in den Boden, Glutspur, Seelenfeuer | 4,8 |
+| | | Durchbohren | 2,6 | Schlägt ein Geisterschwert mit dem Hammer durch beide Gegner | 4,8 |
+| | | Strike While Hot, Quenching Blow, Tempering Blow | 2,6 | Hammer flammt auf dem Amboss auf. Hoher Sprung mit Dampf. Aufwärtshieb | 4,7 |
+
+Ketten, Runenstriche, Runenklinge und Hammerfeuer sind Zusatzteile in der Figur (`gear`), sie hängen in jedem Bild an der echten Hand und verschwinden nach dem Angriff. `SPEC.<name>.fix` = Korrekturen für Rock, Sohlen und Schuhe, die im Spiel über `post`/`fn` laufen; `tools/hero_atk_clip.py` wertet sie mit aus.
+
+**Regeln:** Die alten `ATK_DEFS` samt Rahmen (`axSpec`, `AX.band`, ungenutzte `AXS`-Bilder) sind gelöscht, alle Heldenangriffe laufen jetzt über `HATK`. Der Klang `atk:rune` ist weg, `atk:hammer` und `atk:chain` bleiben für Gegnerangriffe.
+**Fläche und Splash:** Chainweaver und Runebinder behalten über `area:i => i * 80` ihren festen Takt, laufen mit `sweep:1` aber von links nach rechts. Bei Splash gelten schon beim Anlauf die Nachbarn als Ziel (`ready` in `core.js`), der Held steht dadurch bei allen Klassen gleich richtig vor dem ersten Getroffenen.
+**Anzeigen:** Der Hammerbogen beginnt unter der HP-Leiste (`at` in `slam`), Quenching Blow springt flacher. Das lila Symbol beim Vorbereiten eines Geschenks (`sfPrepFx` in `sforge2.js`) steigt neben der Hüfte auf statt vor dem Gesicht.
+**Rock der Chainweaver:** Die Bahnen liegen am Oberschenkel an (`skirt`). Die Clip-Prüfung meldet noch 9 Stellen bis 8 Einheiten, das ist der offene Schlitz zwischen den Bahnen.
+
+Bekannte Schwäche: Bei Gegnern mit dem Gesicht am Bauch (Oakshield Sapling) liegen Treffer, Rune und Siegel kurz über dem Gesicht.
+
+
+## Dreamweaver (eingebaut 23.12.)
+Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
+
+| Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|
+| Einzel | 2,5 | Gleitet heran und stößt mit der Webnadel zu, der Faden läuft mit | 4,7 |
+| Reality Is Bleeding, Bleeding Dream, False Awakening, Rude Awakening | 2,5 | Schnitt von unten, die Wirklichkeit reißt auf, das Auge schaut heraus | 4,8 |
+| Echo Strike, Sleepless Echo, Thousandfold Echo, Afterimage, Phantom Blades | 2,5 | Stich, zwei farbige Abbilder der Nadel stechen nach | 4,7 |
+| Mehrfach | 2,4 | Vier verschiedene Stiche und Schnitte im Wechsel | 4,7 |
+| Sleepwalk, Somnambulist | 2,5 | Der Faden wickelt sich um den Gegner, sie reißt ihn wie eine Marionette herum | 4,8 |
+| Night Terror, Recurring Nightmare | 2,5 | Albtraumköpfe schießen aus Mond und Nadel, ein Gebiss schnappt zu | 4,8 |
+| Night Hag | 2,5 | Sie steigt auf, eine riesige Schattenklaue fährt nieder | 4,8 |
+| Durchbohren | 2,4 | Wirft die Nadel am Faden durch beide Gegner und zieht sie zurück | 4,8 |
+| The Dreamer Must Die | 2,4 | Dieselbe Bahn mit großer Nadel, kräftigere Treffer | 4,8 |
+| Fläche | 2,4 | Mondnetz fliegt voraus, der Faden läuft durch die Reihe, über jedem Gegner schnappt ein Netz zu | 4,8 |
+| Waking Nightmare, Nightmare Loop | 2,4 | Vor jedem Gegner schlägt eine Schattenklaue zu, beim zweiten Treffer von der anderen Seite | 4,7 |
+
+`ride()`/`when()` in der Datei rechnen Clipzeit in Verzögerung um, damit Faden und Nadel auch bei Tempo 2 und knappem Anlauf zusammenbleiben. Fadenangriffe gehen vor die Heldengruppe (`FAR`).
+
+## Singer (eingebaut 23.12.)
+
+Datei `ev2/c30/hero_atk/singer.js`, eingehängt über `ev2/hero_atk.py`, alte Daten, Klänge und `ev2/art4/popidol.css` gelöscht. Zeiten der Schadenszahl unverändert (gegen alt gemessen bei Tempo 1 und 2, höchstens 9 ms Abweichung). Alt gegen neu: `bilder/pruefung/angriffe/helden_singer.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Diss Rapper | 220 | Einzel (Mic Check) | 2,7 | Läuft vor, Mikrofon an den Mund, drei gezackte Druckwellen in den Bauch, das Kabel liegt hinter ihm am Boden | 4,7 |
+| | | Punchline | 2,7 | Rappt im Lauf, stößt das Mikrofon vor die Brust, Anführungszeichen platzen heraus | 4,7 |
+| | | Mehrfach (Ad-Lib) | 2,7 | Ruf, Mikrofonstoß, Stampfer mit Bass von unten, Mikrofonhaken | 4,7 |
+| | | Mic Drop | 2,5 | Arm aus, Hand auf: Mikrofon schlägt auf, der Bass rollt durch den Boden und bricht unter dem Gegner aus, am Kabel schnalzt es zurück | 4,8 |
+| | | Career Ender | 2,7 | Lasso mit dem Mikrofon über dem Kopf, Sprung, Schlag von oben | 4,8 |
+| | | Rap Sheet | 2,7 | Rollt die Liste aus, peitscht sie um den Gegner, rotes Kreuz | 4,8 |
+| | | Exposed | 2,7 | Zwei Boxen fahren neben dem Gegner hoch und drücken zweimal zu | 4,8 |
+| | | Fläche | 2,7 | Sprung und Stampfer, hinter jedem Gegner schießt ein Pegel hoch | 4,7 |
+| | | Durchbohren | 2,7 | Mikrofon am Kabel durch beide, Ruck zurück | 4,8 |
+| Pop Idol | 200 | Einzel (High Note) | 3,0 | Pirouette, Fingerzeig, Stern mit zwei Bändern | 4,7 |
+| | | Catchy Hook | 3,0 | Note mit Haken am Band, reißt den Gegner heran | 4,7 |
+| | | Chorus | 3,0 | Zwei Lichtbilder singen mit, drei Stimmen flechten sich zum Akkord | 4,8 |
+| | | Earworm | 3,0 | Wurm mit Kopfhörern hüpft vom Mikrofon, beißt und kriecht einmal herum | 4,8 |
+| | 240 | Mehrfach (Pop Beat) | 3,0 | Hoher Kick, Zopfschwung, Hüftstoß, Sprung auf beide Sohlen | 4,7 |
+| | 200 | Final Bow | 2,8 | Sprung ins Rampenlicht, großer Stern fällt hinter den Leisten herab, Verbeugung | 4,8 |
+| | 0 | Fläche (Glitter Burst) | 3,0 | Drehung, je Gegner ein Glitzerball | 4,7 |
+| | 0 | Light Show | 3,0 | Fingerzeig, Lichtkegel fahren auf die Gegner (hinter Figuren und Leisten) | 4,7 |
+| | 0 | Laser Finale | 3,0 | Strahl durch die Reihe, dann gekreuzte Laser vom Boden | 4,7 |
+| | 120 | Durchbohren | 3,0 | Strahl aus dem Mikrofon durch beide | 4,7 |
+| Melody Weaver | 260 | Einzel | 2,6 | Singt in die Glockenblume, drei Noten laufen auf Notenlinien und schlagen als Akkord ein | 4,7 |
+| | | Mehrfach | 2,6 | Haarpeitsche von oben, Ruf aus der Blume, Haarpeitsche von unten, Flügelschlag | 4,8 |
+| | | Fläche | 2,6 | Steigt auf, breitet Haar und Flügel aus, Notenlinien hinter der Reihe, unter jedem Gegner blüht ein Ton auf | 4,7 |
+| | | Durchbohren | 2,6 | Tonspeer mit zwei gewundenen Stimmen durch beide | 4,7 |
+
+Regeln
+- D ist bei Diss Rapper und Pop Idol ein Getter, die Fläche des Pop Idol läuft mit D 0.
+- Mic Drop und Final Bow treffen erst über `sgStrike()`, 380 und 420 ms nach ihrem Effekt: `singer.js` ersetzt die leeren `sgMicDropFx` und `sgFinaleFx` (`ev2/singer/fx.js`) und startet den Clip schon dort.
+- `sgIdolGesture` und `pm4StarFx` (Jubel-Pose) kommen genau zum Treffer und warten, bis der Angriff vorbei ist. Test mit Encore: `python3 tests/hero_atk_t.py zugabe popidol`.
+- Der Fehlschlag-Test vergleicht die Zeit von „Miss!“ mit derselben Karte ohne Sandsturm, nicht mit einem festen D.
 
 ## Eldritch: Acolyte, Tidecaller und Diener (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/eldritch.js` (Dreamweaver steht weiter in `dreamweaver.js`). Video: `bilder/pruefung/angriffe/helden_eldritch.mp4`. D bleibt: Acolyte 330, bei mehreren Treffern 390 (`card()` stellt D wie früher um), Fläche im festen Takt 30 + 80 je Ziel; Tidecaller 220, Fläche als Band.
@@ -259,48 +313,6 @@ Werkzeug in der Datei: `limb()` rechnet Ansatz, Spitze und Krümmung in neun Gli
 **DOM:** Corruption-Stufe 4 hat 462 Elemente mehr als Stufe 0, zurück auf Stufe 0 sind sie weg (kein Leck). Der Test `mem` zählt Heldenkacheln und Handkarten nicht mit, der Rest bleibt über 64 Angriffe gleich.
 **Clip-Prüfung:** Der Dolch liegt vor dem Oberarm und hinter dem Ärmel, das ist die Schichtung der Figur und gewollt.
 
-
-## Dreamweaver (eingebaut 23.12.)
-Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
-
-| Angriff | Note alt | Neu | Note neu |
-|---|---|---|---|
-| Einzel | 2,5 | Gleitet heran und stößt mit der Webnadel zu, der Faden läuft mit | 4,7 |
-| Reality Is Bleeding, Bleeding Dream, False Awakening, Rude Awakening | 2,5 | Schnitt von unten, die Wirklichkeit reißt auf, das Auge schaut heraus | 4,8 |
-| Echo Strike, Sleepless Echo, Thousandfold Echo, Afterimage, Phantom Blades | 2,5 | Stich, zwei farbige Abbilder der Nadel stechen nach | 4,7 |
-| Mehrfach | 2,4 | Vier verschiedene Stiche und Schnitte im Wechsel | 4,7 |
-| Sleepwalk, Somnambulist | 2,5 | Der Faden wickelt sich um den Gegner, sie reißt ihn wie eine Marionette herum | 4,8 |
-| Night Terror, Recurring Nightmare | 2,5 | Albtraumköpfe schießen aus Mond und Nadel, ein Gebiss schnappt zu | 4,8 |
-| Night Hag | 2,5 | Sie steigt auf, eine riesige Schattenklaue fährt nieder | 4,8 |
-| Durchbohren | 2,4 | Wirft die Nadel am Faden durch beide Gegner und zieht sie zurück | 4,8 |
-| The Dreamer Must Die | 2,4 | Dieselbe Bahn mit großer Nadel, kräftigere Treffer | 4,8 |
-| Fläche | 2,4 | Mondnetz fliegt voraus, der Faden läuft durch die Reihe, über jedem Gegner schnappt ein Netz zu | 4,8 |
-| Waking Nightmare, Nightmare Loop | 2,4 | Vor jedem Gegner schlägt eine Schattenklaue zu, beim zweiten Treffer von der anderen Seite | 4,7 |
-
-`ride()`/`when()` in der Datei rechnen Clipzeit in Verzögerung um, damit Faden und Nadel auch bei Tempo 2 und knappem Anlauf zusammenbleiben. Fadenangriffe gehen vor die Heldengruppe (`FAR`).
-
-## Übrige Klassen (offen)
-Zahl der Schadenskarten: E Einzel, M Mehrfach, F Fläche, D Durchbohren, S Splash. Alle Noten "Code".
-
-| Subklasse | Karten | D (Durchb.) | Heute | Note | Idee, die Waffe der Figur trifft selbst |
-|---|---|---|---|---|---|
-| Elemental | 10E 7M 3F 1S | 280 (+240) | Geschoss je Element, Stab bleibt still | 3,0 | Stab stößt vor, das Geschoss löst sich an der Stabspitze. Feuer: Kugel mit Flammenschweif, Eis: Splitterfächer, Blitz: gezackter Schlag von oben. Fläche: Stab auf den Boden, Element läuft durch die Reihe |
-| Druid | 7E 5M 1F 1S | 170 (+230) | Tierkopf über dem Gegner | 2,8 | Je Gestalt: Wolf springt und beißt, Bär Prankenhieb, Hirsch Geweihstoß, Rabe Sturzflug, Spinne Giftbiss. Fläche: Ranken aus dem Stab |
-| Celestial | 6E | 120 (+190) | Strahl | 2,8 | Licht: Hand öffnet sich, Lichtlanze mit Kontur. Wrath: Flügel schlagen, brennender Stab stößt |
-| Deadeye | 12E 3M 3F | 250 (+70) | Pfeil, Bogen ruht | 3,0 | Spannt, hält kurz den Atem, der Pfeil fliegt von der echten Sehne und bleibt stecken. Fläche: Pfeilfächer von oben |
-| Stormweaver | 10E 5M 6F | 190 (+200) | Blitzpfeil | 3,0 | Zieht den Pfeil aus dem Köcher, Blitz springt auf ihn über, Einschlag mit Zacken. Fläche: Blitz springt von Ziel zu Ziel |
-| Rift Architect | 9E 3M 4F | 330 (+190) | Portal und Sichel | 2,9 | Schießt in ein Portal vor sich, der Pfeil kommt am Gegner aus einem zweiten. Mehrfach: andere Richtungen |
-| Knockout Champion | nur über Combos | 190 | Schwebender Handschuh | 2,6 | Tänzelt hin, echte Fäuste: Jab, Cross, Haken, Uppercut (Clip `combo` als Vorlage). Finisher: tiefer Kinnhaken |
-| Drunk Kung Fu Master | 3E 14M 1F 2S | 110 | Wackelnde Welle | 2,5 | Torkelt, der Schlag kommt aus dem Stolpern: Handfläche, Flasche, Tritt, Schulter. Fläche: Drehkick |
-| Street Fighter | 8E 8M 2F 1S | eigene Abläufe, vor der Arbeit messen | Eigene Pose | 3,0 | Schlagring gerade, Koffer von der Seite, Ellbogen. Fläche: Koffer im Kreis |
-| Acolyte | 12E 2M 5F 1D 1S | 330 | Tentakel am Gegner | 3,0 | Die Tentakel der Figur greifen selbst, je Stufe mehr und dicker. Fläche: tauchen in den Boden, kommen unter jedem Gegner heraus |
-| Tidecaller | 1E 5F | 220 | Wasserband, Pose | 2,8 | Dreizack hebt eine gezeichnete Welle mit Schaumkrone, sie rollt durch die Reihe |
-| Melody Weaver | keine Schadenskarte | 260 | Note | 2,6 | Nur Rückfall: Glockenblume schwingt, Notenbogen |
-| Diss Rapper | 5E 1M | 220 | Schallwelle | 2,7 | Zeigt auf den Gegner, Mikrofon vor, gezackte Schallringe. Mehrfach im Takt |
-| Pop Idol | 4E 2M 3F | 200 (Fläche ohne `D`) | Stern, eigene Pose | 3,0 | Drehung, Stern vom Mikrofon. Fläche: Lichtkegel fährt über die Reihe |
-| Soulforger | 4E 2F | 210 | Schwebender Geisterhammer | 2,6 | Eigener Hammer (Clip `strike`), Funken wie am Amboss. Fläche: Seelenglut im Boden |
-| Runebinder | 7E 1F | 260 | Rune klappt auf | 2,6 | Schreibt die Rune in die Luft, stößt sie mit der Handfläche fort, sie brennt sich ein |
-| Chainweaver | 8E 2F | 190 (+200) | Kette | 2,8 | Schwingt die Kette, sie peitscht vor, umschlingt und reißt. Fläche: weiter Bogen |
 
 ## Karten ohne Schaden heute
 - Block: `retrigger(el,'shield')` lässt das Sprite kurz aufleuchten, dazu Zahl und Klang. Keine Bewegung der Figur. Note 2,5 (Code).

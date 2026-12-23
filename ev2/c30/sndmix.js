@@ -23,7 +23,7 @@ const SNDMIX = (() => {
     claw: [.12, 'crack', 1800, .55],
     beam: [.12, 'magic', 1300, .45], dagger: [.09, 'metal', 2000, .45], shadow: [.22, 'magic', 950, .55], poison: [.11, 'slap', 1200, .5],
     wind: [.14, 'magic', 1400, .45], chain: [.19, 'metal', 1500, .5],
-    rune: [.26, 'magic', 1250, .5], hammer: [.21, 'metal', 850, .6], 
+    hammer: [.21, 'metal', 850, .6], 
     tentacle: [.33, 'slap', 900, .6],
     ice: [.2, 'crack', 2100, .45], light: [.04, 'crack', 1700, .5], vine: [.18, 'slap', 1500, .55], maul: [.3, 'slap', 950, .65], ram: [.26, 'metal', 900, .55], peck: [.27, 'crack', 1900, .45], venom: [.26, 'slap', 1300, .5], water: [.22, 'slap', 1000, .55], bite: [.24, 'crack', 1500, .5], 
     zaparrow: [.19, 'crack', 1800, .5], dream: [.16, 'magic', 1500, .4],

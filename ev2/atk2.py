@@ -64,6 +64,7 @@ const AX = {
     shard:(c, z) => `<svg viewBox="-6 -3 12 6" width="${z * 2.4}" height="${z * 1.2}"><path d="M-6 0 L0 -3 L6 0 L0 3Z" fill="${c}" stroke="#fff" stroke-width=".6"/></svg>`,
     coin:(c, z) => `<svg viewBox="-5 -5 10 10" width="${z * 1.6}" height="${z * 1.6}"><circle r="4.3" fill="#f2c14a" stroke="#8a5a10" stroke-width="1.1"/><path d="M-1.5 -2.2 Q1 -2.8 1.6 -.6" stroke="#fff6c0" stroke-width="1" fill="none"/></svg>`,
     drop:(c, z) => `<svg viewBox="-5 -8 10 13" width="${z * 1.4}" height="${z * 1.8}"><path d="M0 -7 Q4 -1 4 1.5 A4 4 0 0 1 -4 1.5 Q-4 -1 0 -7Z" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width=".7"/><circle cx="-1.3" cy="1" r="1" fill="#fff" opacity=".7"/></svg>`,
+    spark:(c, z) => `<b class="ax-dot" style="width:${z * 3}px;height:${z * .7}px;background:${c};box-shadow:0 0 ${z}px ${c}"></b>`,
     leaf:(c, z) => `<svg viewBox="-6 -3 12 6" width="${z * 2.2}" height="${z * 1.1}"><path d="M-6 0 Q0 -4 6 0 Q0 4 -6 0Z" fill="${c}"/><path d="M-5 0 H5" stroke="rgba(0,0,0,.3)" stroke-width=".6"/></svg>`,
     glint:(c, z) => `<svg viewBox="-6 -6 12 12" width="${z * 2.2}" height="${z * 2.2}"><path d="M0 -6 Q.8 -.8 6 0 Q.8 .8 0 6 Q-.8 .8 -6 0 Q-.8 -.8 0 -6Z" fill="${c}"/></svg>`,
     dust:(c, z) => `<b class="ax-dot" style="width:${z}px;height:${z}px;background:radial-gradient(${c},rgba(0,0,0,0) 70%)"></b>`,
@@ -112,79 +113,15 @@ const AX = {
       const [x, y] = P(i / 7), e = document.createElement('b'); e.className = 'ax-trail'; e.style.cssText = `left:${A.x + x}px;top:${A.y + y}px;background:${o.trail};box-shadow:0 0 8px ${o.trail};width:${10 * sc}px;height:${10 * sc}px`; Ly.appendChild(e);
       e.animate([{transform:'translate(-50%,-50%) scale(1)', opacity:.8}, {transform:'translate(-50%,-50%) scale(.2)', opacity:0}], {duration:260, fill:'forwards'}); }, (o.delay || 0) + dur * i / 7);
     return dur + (o.delay || 0); },
-  band(ts, o = {}){                                                  // Area: Band über alle Ziele, gibt die Position jedes Ziels (0..1) zurück
-    const rs = ts.map(t => AX.sp(t).getBoundingClientRect()), sc = AX.sc(ts[0]), pad = (o.fin ? 50 : 30) * sc;
-    const x0 = Math.min(...rs.map(r => r.left)) - pad, x1 = Math.max(...rs.map(r => r.right)) + pad;
-    const y = o.y === 'feet' ? rs.reduce((a, r) => a + r.bottom, 0) / rs.length - 4 * sc : rs.reduce((a, r) => a + r.top + r.height * .5, 0) / rs.length;
-    const hh = (o.h || 44) * (o.fin ? 1.5 : 1) * sc * (o.y === 'feet' ? 1.6 : 1), dur = o.dur || 420;
-    const Ly = AX.layer(dur + (o.delay || 0) + 200), d = document.createElement('i'); d.className = 'ax-band' + (o.y === 'feet' ? ' feet' : '') + (o.fin ? ' fin' : '') + (o.cls ? ' ' + o.cls : '');
-    d.style.cssText = `left:${x0}px;top:${y}px;width:${x1 - x0}px;height:${hh}px;margin-top:${-hh / 2}px;--c1:${o.c1};--c2:${o.c2 || o.c1}`; Ly.appendChild(d);
-    d.animate(o.fin ? [{clipPath:'inset(0 100% 0 0)', opacity:1}, {clipPath:'inset(0 0 0 0)', opacity:1, offset:.4}, {clipPath:'inset(0 0 0 0)', opacity:0}]
-                    : [{clipPath:'inset(0 100% 0 0)', opacity:1}, {clipPath:'inset(0 0 0 0)', opacity:1, offset:.55}, {clipPath:'inset(0 0 0 100%)', opacity:.2}],
-              {duration:dur, delay:o.delay || 0, easing:'cubic-bezier(.3,0,.3,1)', fill:'both'});
-    return rs.map(r => Math.max(0, Math.min(1, (r.left + r.width / 2 - x0) / (x1 - x0)))); },
-  afterglow(t, c, delay = 0){                                        // Serien-Ende: großer Ring, weißer Stern, kurzes Aufleuchten
-    AX.ring(t, c, 90, {delay, s:2.2, dur:460});
-    AX.burst(t, c, 80, {delay, core:'#fff', dur:420});
-    AX.flash(t, c, {delay, b:1.7, r:14, dur:460}); AX.knock(t, 10, {delay, dur:220}); },
 };
-function axSpec(def){                                                // Einheitliche Regeln: hit / area / fin aus einem Kern-Effekt
-  const snd = (h, o) => { try { AUDIO.sfx('atk', Object.assign({k:typeof def.snd === 'function' ? def.snd(h) : def.snd}, o)); } catch(e){} };
-  return {
-    hit(h, t, n, last){ snd(h, {n, last}); AX.K = last ? 1.18 : 1; try { def.core(h, t, {n, delay:0, last}); } finally { AX.K = 1; } },
-    area(h, ts, n, last){ snd(h, {n, area:true, last}); if(def.area) return def.area(h, ts, {n, last});
-      const fr = def.band ? AX.band(ts, Object.assign({}, def.band(h, n), last ? {fin:true} : {})) : null;
-      AX.K = last ? 1.15 : 1; try { ts.forEach((t, i) => def.core(h, t, {n, area:true, i, last, delay:fr ? 50 + 230 * fr[i] : 30 + i * 80})); } finally { AX.K = 1; } },
-    pierce(h, ts, n, last){ snd(h, {n, pierce:true, last}); const [a, b] = ts, [c1] = def.cols(h), d2 = def.pierceDelay || 190;
-      AX.K = last ? 1.18 : 1; try { def.core(h, a, {n, delay:0, last}); } finally { AX.K = 1; }
-      if(!def.travel) AX.streak(a, b, AXS.tracer(c1), {h:9, delay:d2 - 70, dur:220, c:c1});
-      AX.K = last ? .95 : .8; try { def.core(h, b, {n, delay:d2, from:a, pierce:true, last}); } finally { AX.K = 1; } },
-  };
-}
 const AXS = {
   axe:`<svg viewBox="-40 -62 80 124" width="70" height="108"><rect x="-3.5" y="-52" width="7" height="110" rx="3" fill="#7a4a22" stroke="#2a1608" stroke-width="2"/><path d="M3 -50 Q38 -52 40 -20 Q38 8 3 6 Q14 -22 3 -50Z" fill="#c9ced6" stroke="#26262c" stroke-width="2.5"/><path d="M32 -42 Q40 -22 33 -2" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/><rect x="-5" y="-12" width="10" height="16" rx="2" fill="#3a2410"/></svg>`,
-  cross2:(c) => `<svg viewBox="-40 -40 80 80" width="74" height="74"><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   crosshair:(c) => `<svg viewBox="-30 -30 60 60" width="62" height="62"><circle r="19" fill="none" stroke="${c}" stroke-width="3"/><circle r="3" fill="${c}"/><path d="M0 -28 V-12 M0 12 V28 M-28 0 H-12 M12 0 H28" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`,
-  swirl:(c) => `<svg viewBox="-50 -50 100 100" width="104" height="104"><g fill="none" stroke-linecap="round"><path d="M-40 0 A40 22 0 0 1 30 -14" stroke="${c}" stroke-width="5"/><path d="M38 6 A40 22 0 0 1 -26 18" stroke="${c}" stroke-width="4" opacity=".8"/><path d="M-26 -10 A26 14 0 0 1 22 -6" stroke="#fff" stroke-width="2.2"/><path d="M24 4 A26 14 0 0 1 -18 10" stroke="#fff" stroke-width="1.6" opacity=".7"/></g></svg>`,
   chain:(L, hh) => `<svg width="${L}" height="${hh}"><line x1="0" y1="${hh / 2}" x2="${L}" y2="${hh / 2}" stroke="#2a5a58" stroke-width="${hh * .7}" stroke-dasharray="${hh * 1.1} ${hh * .45}" stroke-linecap="round"/><line x1="0" y1="${hh / 2}" x2="${L}" y2="${hh / 2}" stroke="#5ff0e0" stroke-width="${hh * .45}" stroke-dasharray="${hh * 1.1} ${hh * .45}" stroke-linecap="round"/><line x1="0" y1="${hh / 2}" x2="${L}" y2="${hh / 2}" stroke="#fff" stroke-width="${hh * .12}" stroke-dasharray="${hh * 1.1} ${hh * .45}" opacity=".8"/></svg>`,
-  tracer:(c) => (L, hh) => `<i class="ax-tracer" style="--c:${c}"></i>`,
-  rune:(c) => `<svg viewBox="-40 -40 80 80" width="76" height="76"><circle r="32" fill="rgba(40,10,70,.35)" stroke="${c}" stroke-width="3"/><circle r="25" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="${c}" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`,
-  ghammer:`<svg viewBox="-42 -62 84 124" width="60" height="88" opacity=".8"><rect x="-4.5" y="-30" width="9" height="88" rx="3" fill="rgba(255,190,90,.5)" stroke="#ffe0a0" stroke-width="2"/><rect x="-36" y="-58" width="72" height="32" rx="6" fill="rgba(255,176,58,.55)" stroke="#fff1c8" stroke-width="2.5"/><path d="M-30 -50 H30" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M-36 -42 H36" stroke="#7ae8ff" stroke-width="1.2" opacity=".6"/></svg>`,
-  pow:(sz) => `<svg viewBox="-50 -50 100 100" width="${sz}" height="${sz}"><polygon points="${AX.star(11, 50, 30, .3)}" fill="#ffe14a" stroke="#1a0a00" stroke-width="3.5" stroke-linejoin="round"/><polygon points="${AX.star(11, 30, 17, .3)}" fill="#ff5a2a"/><circle r="9" fill="#fff"/></svg>`,
 };
 Object.assign(AXS, {
   zap:`<svg viewBox="-40 -40 80 80" width="78" height="78"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L10 -8 L6 -16 L18 -28" stroke="#bfe8ff" stroke-width="3"/><path d="M0 0 L-12 -4 L-14 -14 L-28 -18" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L4 12 L-4 20 L2 32" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L14 6 L22 2 L32 10" stroke="#bfe8ff" stroke-width="2.2"/><path d="M0 0 L10 -8 L6 -16 L18 -28 M0 0 L-12 -4 L-14 -14 L-28 -18 M0 0 L4 12 L-4 20 L2 32 M0 0 L14 6 L22 2 L32 10" stroke="#fff" stroke-width="1"/></g></svg>`,
 });
-const ATK_DEFS = {
-  /* templar, barbarian, gladiator: c30/hero_atk/knight.js */
-  /* elemental, celestial, druid: c30/hero_atk/mage.js */
-  /* thief, assassin, deathbringer: c30/hero_atk/assassin.js */
-  /* deadeye, stormweaver, rift: c30/hero_atk/ranger.js */
-  chainweaver:{ cols:() => ['#5ff0e0', '#e0fffb'], snd:'chain', travel:true, pierceDelay:200,
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
-      if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:12, delay:d, dur:520, c:'#5ff0e0', kf:[{clipPath:'inset(-50% 100% -50% 0)', opacity:1}, {clipPath:'inset(-50% 0 -50% 0)', opacity:1, offset:.35}, {clipPath:'inset(-50% 0 -50% 0)', opacity:1, offset:.7}, {clipPath:'inset(-50% 0 -50% 0)', opacity:0}]});
-      const hd = d + (o.fin ? 0 : 190);
-      AX.ring(t, '#5ff0e0', 60 * s, {delay:hd, dur:360}); AX.burst(t, '#5ff0e0', 44 * s, {n:6, delay:hd});
-      const sp = AX.sp(t); if(sp) sp.animate([{transform:'translate(0,0)'}, {transform:`translate(${-16 * s}px,2px) rotate(-4deg)`, offset:.35}, {transform:`translate(${-10 * s}px,0) rotate(-2deg)`, offset:.6}, {transform:'translate(0,0)'}], {duration:360, delay:hd, composite:'add'});
-      AX.flash(t, '#5ff0e0', {delay:hd}); } },
-  runebinder:{ cols:() => ['#b47cff', '#ffd8ff'], snd:'rune',
-    core(h, t, o){ const s = o.big ? 1.35 : 1, d = o.delay, c = '#c08aff';
-      AX.icon(t, AXS.rune(c), [{transform:'scale(.4) rotate(-80deg)', opacity:0}, {transform:`scale(${s}) rotate(0deg)`, opacity:1, offset:.55}, {transform:`scale(${1.08 * s}) rotate(6deg)`, opacity:1, offset:.85}, {transform:`scale(${1.4 * s}) rotate(10deg)`, opacity:0}], 300, {cls:'ax-g', c, delay:d, z:26, ease:'cubic-bezier(.2,.8,.3,1)'});
-      const hd = d + 260;
-      AX.burst(t, c, 72 * s, {delay:hd, core:'#fff', n:10}); AX.ring(t, c, 70 * s, {delay:hd, dur:380}); AX.sparks(t, [c, '#fff', '#ffb8ff'], 10, {dist:52 * s, sz:4, delay:hd});
-      AX.flash(t, c, {delay:hd, b:1.8}); AX.knock(t, 8 * s, {delay:hd}); } },
-  soulforger:{ cols:() => ['#ffb03a', '#7ae8ff'], snd:'hammer', band:() => ({c1:'#ffb03a', c2:'#7ae8ff', y:'feet', h:24}),
-    core(h, t, o){ const s = o.big ? 1.35 : 1, d = o.delay, m = o.n % 2 ? -1 : 1;
-      AX.icon(t, AXS.ghammer, [{transform:`translate(${-34 * m}px,-50px) rotate(${-95 * m}deg) scale(${s})`, opacity:0}, {transform:`translate(${-14 * m}px,-34px) rotate(${-50 * m}deg) scale(${s})`, opacity:.9, offset:.35}, {transform:`translate(0,-22px) rotate(${8 * m}deg) scale(${s})`, opacity:.95, offset:.55}, {transform:`translate(0,-20px) rotate(${10 * m}deg) scale(${s})`, opacity:0}], 380, {cls:'ax-g', c:'#ffb03a', delay:d, z:26, ease:'cubic-bezier(.5,0,.8,.4)'});
-      const hd = d + 210;
-      AX.ring(t, '#7ae8ff', 70 * s, {delay:hd, dur:400, dy:-14}); AX.burst(t, '#ffb03a', 60 * s, {delay:hd, dy:-14, core:'#fff6d8'});
-      AX.sparks(t, ['#ffd08a', '#7ae8ff', '#fff'], 10, {dy:-14, dist:50 * s, sz:4, grav:20, delay:hd});
-      AX.flash(t, '#ffb03a', {delay:hd}); AX.knock(t, 0, {y:8 * s, delay:hd}); } },
-  /* knockout, drunkmaster, nightfighter: c30/hero_atk/brawler.js */
-  /* acolyte, tidecaller: c30/hero_atk/eldritch.js */
-  /* dreamweaver: c30/hero_atk/dreamweaver.js */
-};
-for(const k in ATK_DEFS) ATK_FX[k] = axSpec(ATK_DEFS[k]);
 /* ---------- Kampf-Effekte (29.11.) ---------- */""")
 
 # Klänge: ein Baukasten, je Klasse eine eigene Mischung; Serien-Ende lauter mit Nachhall
@@ -208,7 +145,6 @@ rep("    rumble(c, g, t){", r"""    atk(c, g, t, o = {}){
         poison: () => { W(t, 1500, 4500, 0.12, 0.14, 1.5); TH(t + 0.11, 120, 50, 0.2, 0.28); for(let i = 0; i < 3; i++) TH(t + 0.16 + i * 0.07, 500 + i * 140, 950, 0.06, 0.06); },
         wind:   () => { W(t, 300, 1500, 0.42, 0.14, 0.6); W(t + 0.1, 600, 2500, 0.36, 0.1, 1); TH(t + 0.14, 130, 70, 0.14, 0.16); },
         chain:  () => { for(let i = 0; i < 5; i++) RG(t + i * 0.035, [1800 + rnd(0, 600), 2700 + rnd(0, 600)], 0.08, 0.05, 'square', false); TH(t + 0.19, 140, 60, 0.2, 0.34); NZ(t + 0.19, 1500, 2, 0.1, 0.2); },
-        rune:   () => { TH(t, 300, 700, 0.26, 0.06, 'triangle'); NZ(t + 0.26, 900, 0.7, 0.3, 0.28, true); TH(t + 0.26, 160, 50, 0.3, 0.38); RG(t + 0.26, [660, 990], 0.4, 0.05); },
         hammer: () => { W(t, 250, 900, 0.2, 0.12, 0.8); RG(t + 0.21, [220, 331, 587, 880], 0.9, 0.1, 'triangle'); TH(t + 0.21, 100, 40, 0.3, 0.44); },
         tentacle: () => { NZ(t, 180, 0.8, 0.3, 0.14); TH(t, 55, 80, 0.35, 0.16, 'sawtooth'); W(t + 0.12, 200, 700, 0.22, 0.1, 0.8); NZ(t + 0.33, 600, 2.5, 0.2, 0.32); TH(t + 0.33, 200, 65, 0.16, 0.3); NZ(t + 0.42, 1400, 3, 0.12, 0.12); },
         bite:   () => { W(t, 500, 1600, 0.22, 0.1, 0.8); TH(t + 0.24, 260, 90, 0.08, 0.3, 'square'); NZ(t + 0.24, 2200, 2, 0.06, 0.24); TH(t + 0.04, 120, 220, 0.2, 0.1, 'sawtooth'); },
@@ -239,11 +175,4 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-proj{position:absolute;pointer-events:none;display:block}
 .ax-proj.ax-g{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
 .ax-trail{position:absolute;display:block;border-radius:50%;pointer-events:none;filter:blur(1px)}
-.ax-streak{position:absolute;display:block;transform-origin:0 50%;pointer-events:none}
-.ax-tracer{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c) 40%,#fff 92%,#fff);filter:drop-shadow(0 0 6px var(--c))}
-.ax-line{display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px #ffe14a}
-.ax-fire{filter:drop-shadow(0 0 6px #ff8a2a) drop-shadow(0 0 16px #ff4a1a)}
-.ax-band{position:absolute;border-radius:50%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent);filter:blur(1px) drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 18px var(--c2))}
-.ax-band.fin{filter:blur(1px) drop-shadow(0 0 14px var(--c1)) drop-shadow(0 0 28px var(--c2)) brightness(1.3)}
-.ax-band.feet{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);filter:blur(2px) drop-shadow(0 0 10px var(--c2))}
-.ax-band.neon{background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent)}""")
+.ax-streak{position:absolute;display:block;transform-origin:0 50%;pointer-events:none}""")

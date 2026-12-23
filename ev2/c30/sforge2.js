@@ -165,7 +165,8 @@ function sfSync(h){
 function sfPrepFx(h){
   if(PREVIEW || !h.el) return;
   try { AX.icon(h, `<svg viewBox="0 0 40 40" width="36" height="36">${SVG.sfPrepareIcon.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>`,
-    [{transform:'translate(0,-6px) scale(.4)', opacity:0}, {transform:'translate(0,-20px) scale(1)', opacity:1, offset:.4}, {transform:'translate(0,-34px) scale(.9)', opacity:0}], 700, {delay:0, z:27}); } catch(e){}
+    [{transform:'translate(-50px,34px) scale(.4)', opacity:0}, {transform:'translate(-52px,20px) scale(1)', opacity:1, offset:.4}, {transform:'translate(-54px,6px) scale(.9)', opacity:0}], 700, {delay:0, z:27}); }   // neben der Hüfte: Gesicht und Anzeigen bleiben frei
+    catch(e){}
 }
 function sfAdd(acc, p){ for(const k of SF_NUM) if(p[k] > 0) acc[k] = (acc[k] || 0) + p[k];
   if(p.gift){ const n = Math.max(1, p.giftN || 1), v = SF_VARS.includes(p.giftVar) ? p.giftVar : 'N';
