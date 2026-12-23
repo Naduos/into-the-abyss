@@ -188,7 +188,7 @@ Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citade
 | Cactus Warlord (`cactuswarlord`) | 3,3 | Whirling Scimitars: Kreisel, je Held ein Säbelkreuz, Stacheln je nach Thorns. Spine Lance: Kaktuslanze durch zwei Helden, Blüte an der Wunde. Desert Fury: zwei Säbelhiebe | 4,7 / 4,8 / 4,7 |
 | Mirage Djinn (`miragedjinn`) | 3,3 | Sandstorm Curse: Sandkopf des Djinn rollt durch die Reihe, Sandringe. Mirage Strike: Trugbilder stürzen aufs Ziel, der echte schlägt zu. Sand Blast: Sandkugeln zu Glas, dann Sandhände | 4,8 / 4,7 / 4,7 |
 
-Hinweise: Wechselt ein Bild mitten im Zug ohne `updateUnit` (Schildwall des Thane), zieht ein Beobachter in `elite_md.js` die Bewegung ins neue Bild. Bei vier Helden steht der Djinn für Mirage Strike vor dem Nachbarn des Ziels (kein Platz am Rand).
+Hinweise: Wechselt ein Bild mitten im Zug ohne `updateUnit` (Schildwall des Thane), zieht ein Beobachter in `elite_md.js` die Bewegung ins neue Bild. Stehen zwei Elites nebeneinander, ruht `fgEliteSpriteFit` (Größenanpassung an den Abstand) während eines Zuges, sonst wächst und springt die Figur mitten im Angriff; gilt auch für die anderen Elites. Bei vier Helden steht der Djinn für Mirage Strike vor dem Nachbarn des Ziels (kein Platz am Rand).
 
 ## Gruppe 9: Elites Citadel
 Alt: `eliteatk.js`, `citadel_p3atk.js` Z. 112 bis 304. Neue Datei: `enemy_atk/elites_c.js`.
