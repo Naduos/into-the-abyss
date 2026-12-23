@@ -1,4 +1,14 @@
-# Helden-Modelle 6 (Entwurf, nichts davon ist eingehängt)
+# Helden-Modelle 6 (seit 23.12. im Spiel)
+
+**Anschluss:** `ev2/hero_rev.py` (läuft in `post29.py` nach `art4.py`) lädt core.js + spirits.js vor dem Hauptskript, die Figuren und danach `snd.js`, `servants.js`, `spotlight.js`, `hook.js`. `hook.js` = global `HRH`:
+- `HRH.art(u, el)` baut/wechselt die Figur, `death(u, el)` Tod/Wiederbelebung/schon tot beim Neuaufbau, `play(h, clip, {ev, mute, rank})`, `rest(h)` Ruhe-Clip, `strike(h)`/`hurt(h, d)` allgemeine Angriffs- und Trefferhaltung (Clips `atk`, `cast`, `hurt`, `hurtBig` aus `POSE`, bekommt jede Figur ohne eigene).
+- **Eigene Angriffe (hero_atk):** `HR6.FIG[key].clips.atk`/`cast` selbst setzen oder `HRH.own.add(spec)`, dann hält sich `strike` heraus.
+- `HRH.EYES`/`HRH.face(spec)`: Augenpunkte und Gesichtsausschnitt (Ommathra-Echo, Hauptmenü, Kettenporträt). Neue Figur: hier eintragen.
+- `HR6.pose(html)`: Standbild in Grundhaltung ohne Takt (Echo, Memory Shard). Ohne Takt oder `pose` stehen lose Teile (Buch, Amboss) falsch.
+- Alte Figuren, Tode, Ruhe-Clips, Klänge (`hdeath`) sind gelöscht. In `ev2/art4/` liegen nur noch Angriffe von Pop Idol und Nightblade.
+- Der Druide ist `druid_b` (Verwandlung). `druid.js` liefert dafür die gemeinsamen Teile (`DRU6`).
+
+Abschnitte unten mit „Entwurf“/„nicht eingehängt“ beschreiben die Modelle, Stand vor dem Einbau.
 
 `core.js` (global `HR6`, denn `HR` ist im Spiel vergeben), je Figur eine Datei. Muster: `templar.js` (Rüstung, Waffe und Schild), `acolyte.js` (Stoff, Tentakel, 5 Formen). Fertige SVGs liegen in `window.HR_ART[key]`.
 
@@ -7,15 +17,10 @@
 - Statisches SVG muss ohne Skript gut aussehen: `SPEC_ART[spec]` wird auch in Titel, Klassenwahl, Speicherplatz, Kettenporträt (Gesichtsausschnitt über `mm2FaceBox`), Recap und Ommathra-Echo benutzt. Unsichtbare Effekte nicht weit außerhalb der Figur zeichnen (Ausschnitt rechnet mit der Bounding-Box).
 - IDs fest und je Figur eigen (`scope`), `svgUid()` macht sie je Exemplar eindeutig. Keine IDs in Animationen benutzen, nur `[data-hp="…"]`.
 - Schatten in `<g class="a3-sh">`.
-- Ommathra-Echo: Augenpunkte in `EYES` (ommathra_art.js) auf das neue Modell setzen. templar ca. [67.6,29] [82,28.6], acolyte ca. [66,50] [82.6,49.4].
-- templar: Klassen `pl-hammer`, `pl-rune`, `pl-crest`, `pl-gold`, `pl-dent`, bleiben; Dornen-Stufen siehe eigener Abschnitt (alte Klassen `plth`, `pl-th1..3` entfallen); `IDLE.templar`, `DEATH_STYLE.templar='bastion'`, die drei `dBastion*`-CSS-Regeln und die Zeitpunkte in `plDeathFx` (520/900 ms, neu 1000/1300/2300 ms) sind zu ersetzen.
-- acolyte: `SPEC_ART.acolyte_0..4` und `SPEC_ART.acolyte`; `updateUnit` ruft beim Stufenwechsel `ac5SwapFx` (neu: `HR6.acolyteSwap(alt, neu, up)`, altes SVG absolut über das neue legen, danach entfernen). Allgemein: `HR6.swap(alt, neu, up)` mit den Clips `morph`, `morphIn`, `morphOut`.
-- barbarian: `SPEC_ART.barbarian`, `barbarian_1..3` (Auswahl über `krStage`), Wechsel bisher `krSwapFx`; `bb5Pose`/`bb5Hurt`/`bb5RestA/B` und Tod `a5barb` greifen auf alte `.bb-*`-Gruppen. gladiator: `IDLE.gladiator`, Tod `a3glad`, alte `.gl-*`-Gruppen. Tod heißt bisher `a5aco1..4` samt DEATH_PROPS.
-- **Noch zu bauen beim Einhängen:** Angriffs- und Trefferposen (`ac5Pose`, `ac5Hurt` greifen auf alte `.ac5-*`-Gruppen) als Clips; Klänge an `ev`.
+- Ommathra-Echo: Augenpunkte in `HRH.EYES` (hook.js). templar ca. [67.6,29] [82,28.6], acolyte ca. [66,50] [82.6,49.4].
 
-## Einhängen (Skizze)
+## Takt
 **`HR6.run()` direkt nach core.js und vor den Figuren rufen:** eine gemeinsame Schleife (15 Bilder/s, nur geänderte Teile, steht in verdeckten Fenstern) ersetzt das erzeugte CSS. Ohne `run()` läuft die Grundbewegung als CSS (nur für Werkzeug und Testseiten, deutlich teurer). `data-hoff="s"` am SVG versetzt die Phase, z. B. bei zwei gleichen Helden.
-`SPEC_ART.x = HR_ART.x` · `IDLE.x = h => { HR6.play(a3Svg(h), 'clip', {ev}); }` · in `syncDeath` neuer Stil ohne DEATH_PROPS, CSS `animation:none` für `.sprite>svg`, dann `HR6.play(svg, 'death', {ev})`; ist der Held beim Neuaufbau schon tot: `{end:true}`; Wiederbelebung: `HR6.stop(svg)`.
 
 ## Aufbau
 - Teile flach nebeneinander in Zeichenreihenfolge: `part(name, svg)`. `solve(c)` liefert je Teil `{p, P, a, sx, sy, k, op}`; `body(J, c)` rechnet Rumpf, Kopf, Arme und Beine (Zwei-Glied-IK). Abgestellte Waffen: `plR/plL = 1`.
@@ -86,7 +91,6 @@ Bewaehrte Loesung am Aermel: ein **Schulterlappen** (`lobR/lobL`), der die Beweg
 - Beim Einhaengen zu ersetzen: `SPEC_ART`, `IDLE.*`, `DEATH_STYLE` (kodaze, a5drunk, a5night) samt `DEATH_PROPS`, Gruppen `.ko-*`, `.dk-*`, `.nf-*` in Angriffs- und Trefferposen, Ommathra-`EYES`: knockout ca. [65,40][82,40], drunkmaster ca. [57,43][73,43], nightfighter ca. [64,37][81,37].
 
 ## Zustände: Thornwarden-Dornen, Gladiator-Vergeltung (`templar.js`, `gladiator.js`, 23.12.)
-Nur beschrieben, noch nichts eingehängt.
 - **`HR6.templarThorns(svg, stufe, {now})`**, Stufe über `HR6.templarThornStage(u.status.thorns)`: 0 unter 5, dann 1 ab 5, 2 ab 15, 3 ab 30, 4 ab 60. Jeder Zusatzdorn ist `.pl-th` mit `data-th="g1,g2,g3,g4"` (Größe je Stufe, 0 = fehlt), liegt im Teil seines Körperteils hinter der Plattenkante und bewegt sich dadurch starr mit. Stufe 0 = Grundmodell (`display:none`).
 - **`HR6.gladiatorWrath(svg, stufe, {now})`**, Stufe über `HR6.gladiatorWrathStage(u.status.gcounter)`: 1 ab 10, 2 ab 25, 3 ab 50, 4 ab 100. Optik: 1 nur der Stern glimmt, 2 vier Risse bis zum Innenring, 3 breitere Risse und glimmender Innenring, 4 weissgluehend mit gluehendem Rand. Anstieg = Stern flammt auf, Abfall = Entladung (0,58 s). Pulsieren läuft in der Grundbewegung (`gp1..4`, Funken `sp0..3`), bleibt also in jedem Clip.
 - `{now:true}` bei jedem Neuaufbau des Sprites (neues SVG steht auf Stufe 0), sonst bei Änderung ohne `now`; gleicher Wert tut nichts.
@@ -96,7 +100,7 @@ Nur beschrieben, noch nichts eingehängt.
 - **Gladiator-Platten:** `PF` = Anteil, mit dem die Schulterplatten dem Oberarm folgen (Drehpunkt Schultergelenk). Lederstreifen `pt0`/`pt2` folgen dem Schenkel. Der Dreizack liegt immer vor Arm und Platte, hinter Faust und Schild. Spur `fs` (0..1) verkuerzt den Schaft: im Stoß kippt er zum Betrachter, dadurch kommen die Zinken nie vor Helm oder Busch. `bfr = 1` dreht die Beugeseite des rechten Ellbogens, nur bei gestrecktem Arm umschalten.
 - Prüfung: `tools/hero_rev_clip.py gladiator all --w tri,shield --arm tri=R` und `templar all --w hamH,shield --arm hamH=R` (beide 0 Meldungen).
 
-## Druide und Tiergeister (Entwurf, nichts eingehängt)
+## Druide und Tiergeister
 - **Ladereihenfolge:** `core.js`, `spirits.js`, `druid.js`, `druid_b.js`. `tools/hero_rev_view.py` lädt so.
 - **`spirits.js` (`SP6`):** `spirit_<wolf|bear|deer|raven|spider>` als Figuren (Clips `act` beim Rufen, `out` beim Gehen), `SP6.icon(k, w)` Kopf für kleine Größen, `SP6.card(k)` Inhalt für 54×54-Kartenbilder. Stellen im Spiel: `m2Vis` (`.m2spirit`), `M2_ART.spirit`/`spiritIcon`, `M2_MASKS`, `ATK_DEFS.druid`, `CARD_ART.sp_*`, Heldenwahl `.ds-pic`.
 - **Idee A `druid.js` (Schlüssel `druid`):** Clips `spirits`, `bloom`, `shake`, `death`. Der Begleiter ist eine eigene Figur in `.m2spirit` (im Kampfbild 66 px, left -42 px, ohne Türkis-Schein).
@@ -117,7 +121,7 @@ Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knie
 - **Gehaltenes und Tod:** Wasserkugel im Clip `catch` liegt zwischen `cupB` (hinten) und `cupF` (Finger vorn). Dreamweaver-Tod: `cut` schrumpft als ausgefranster Fleck zum Kopf hin, `bfo`/`hfo` blenden Koerper und Kopf aus.
 - Zu ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE`, `DEATH_STYLE` + `DEATH_PROPS` `a3dweave` und `a3flood`, `tc4Cast`, `tc4Summon` (alte `.tc4-*`-Gruppen), beide CSS-Dateien in `art4`. `EYES` (Ommathra): dreamweaver ca. [62.4,50] [80,49.4], tidecaller ca. [54.4,50.6] [75.2,50.2].
 
-## Singer: melody, dissrapper, popidol (Entwurf 23.12., nicht eingehaengt)
+## Singer: melody, dissrapper, popidol (Entwurf 23.12.)
 - Ladefolge: `core.js`, dann `dissrapper.js` (enthaelt die gemeinsamen Helfer `HR6.sng`: `pose`, `leg` fuer Knien/Sitzen, `mic`, `grip`), danach `melody.js` und `popidol.js`.
 - Clips (Dauer, `ev` = Zeitpunkte fuer Klaenge):
   - melody: `trill` 4,6 s, `dance` 5 s, `butterfly` 5,4 s, `death` 5 s (vergeht in Licht, Kranz und Glockenblume bleiben liegen; Gruppe `fig` blendet aus).
@@ -129,18 +133,18 @@ Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knie
 - Pruefen: `tools/hero_rev_clip.py <key> all` mit `--w mic --arm mic=R-` (popidol), `--w mic --arm mic=L-` (dissrapper), `--w bell --arm bell=R-` (melody).
 - Melody: fuenf lange Straehnen (`hM`, `hR2`, `hL2`, `hR`, `hL`), Spitzen am Boden (y hoechstens 156), Bewegung nur ueber Scherung mit drei Traegheiten (`hair`, `hairB`, `hairC`), Auslenkung der Spitzen auf 9 Einheiten begrenzt.
 
-### Spotlights im Kampf (`spotlight.js`, Entwurf 23.12., nicht eingehaengt)
+### Spotlights im Kampf (`spotlight.js`, Entwurf 23.12.)
 - Modul `SGL`, braucht `core.js` nicht. Licht haengt als `.spl` an `.unit` (z-index -1), Lichtband und wandernder Fleck in `#spLink` vor `#arena`. `OPT.light` 0/1/2 wird beim naechsten `SGL.sync` uebernommen: nach dem Umschalten in den Optionen `SGL.syncAll()` rufen.
 - Haken: in `c30.py` nach `popidol_sup.js` laden. `ev2/singer/ui.js` Zeile 182 (`classList.toggle('sg-spot' ...)`) wird `if(window.SGL) SGL.sync(u);`. `sgSpotSync` (`ev2/singer/mech.js`) wird `if(!PREVIEW) SGL.syncAll();`. `sgSpotFx` (`ev2/singer/fx.js`) wird `SGL.fx(u);`. `piShareSync` ruft am Ende `if(!PREVIEW) SGL.link();`. `SG_SPOT_HOLD`, `sgSpotHoldOn/Off` und der Klang `sgspot` bleiben.
 - Dann loeschen: `ev2/singer/singer.css` ab "Spotlight: Lichtkegel" (`.sg-spot .sprite::before/::after`, `.dead`-Zeile, `sgSpotOn`, `sgSpotFlick`, `.sg-spot-flash`), in `ev2/art4/popidol.js` `pm4Spot` samt Huelle um `sgSpotFx` (Guertelstrahler gibt es an der neuen Figur nicht), in `ev2/art4/popidol.css` `.pm-spotbeam`.
 
-## Freigaben des Nutzers zum Aussehen (Stand 23.12., eingehaengt ist noch nichts)
+## Freigaben des Nutzers zum Aussehen (Stand 23.12.)
 - Freigegeben: Thornwarden samt Dornenstufen, Gladiator, Acolyte, Plaguedoctor, Nightblade, Thief, Elemental Mage, Rift Architect, Deadeye, Stormweaver, Drunken Master, Nightfighter, Chainweaver, Dreamweaver, Tidecaller, Pop Idol, Barbarian, Celestial Mage, Knockout Champion.
 - Soulbinder: keine sichtbaren Stufen (Nutzer 23.12.).
 - Druide: Idee B gewaehlt (Verwandlung, `druid_b.js`), Idee A verworfen. Rabe und Spinne gut; in Korrektur: Stab (vor Arm, hinter Hand), Wolf- und Baerenmaul statt zweitem Gesicht.
 - In Korrektur: Runebinder (verschiedene Runen beim Blaettern), Soulforger (Haemmern), Melody (Haare laenger als der Koerper), Diss Rapper (hinteres Knie), dazu Beschwoerungen des Tidecallers und Spotlights des Pop Idol.
 
-## Diener des Tidecallers (`servants.js`, Entwurf, nicht eingehängt)
+## Diener des Tidecallers (`servants.js`, Entwurf)
 
 Sieben neue Bilder (`SERVANTS6.svg(key)`), dazu Ruhebewegung, Zustände und kurze Auf-/Abgänge. Braucht `core.js` nicht.
 

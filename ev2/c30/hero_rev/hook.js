@@ -57,7 +57,8 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
     hold(nu, 'morph', ms); morphSnd(u, nu, key, prev, up); setTimeout(() => old.remove(), ms); return true; }
   function morphSnd(u, nu, key, prev, up){ const c = FIG[key].clips, cl = u.spec === 'celestial' ? c[key === 'celestial_wrath' ? 'morphW' : 'morphL'] : up && c.morphIn || c.morph; (cl && cl.ev || []).forEach(([t, k]) => setTimeout(() => { if(nu.isConnected && !u.dead) say(u.spec, k); }, t * 1000)); }
   /* ---------- Tod ---------- */
-  function death(u, el){ const svg = svgOf(u); if(!u.hero || !svg) return false; const was = el.dataset.death || '';
+  function death(u, el){ const svg = svgOf(u); const was = el.dataset.death || '';
+    if(!svg){ if(u.hero){ el.dataset.death = u.dead ? 'ally' : ''; if(u.dead && !was && inCombat() && !off()) try { AUDIO.sfx('rock', {big:1}); } catch(e){} } return false; }
     if(!u.dead){ if(was){ el.dataset.death = ''; HR6.stop(svg); svg._hrk = null; svg.classList.remove('hr-gone'); state(u, svg, true); if(!off()) svg.animate([{opacity:.25}, {opacity:1}], {duration:420, easing:'ease-out'}); } el._hrEnd = false; return true; }
     if(was) return true; el.dataset.death = 'hr6'; el.querySelectorAll('.sprite > .hr-old').forEach(x => x.remove());
     const end = el._hrEnd || off() || !inCombat(), ms = HR6.play(svg, 'death', {end, ev:k => { say(u.spec, k, 1); fx(u, 'death', k); }}); hold(svg, 'death', 1e9); if(end) svg.classList.add('hr-gone'); else setTimeout(() => { if(u.dead) svg.classList.add('hr-gone'); }, ms); return true; }
