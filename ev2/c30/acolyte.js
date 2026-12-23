@@ -31,8 +31,8 @@ try { ['acCeaseless', 'acMouths', 'acChoir'].forEach(k => RADIUS_NO_BUFF.add(k))
   st.textContent = `.card .whmark{position:absolute;left:16px;top:49px;width:20px;height:20px;z-index:6;pointer-events:none;filter:drop-shadow(0 0 3px #5aff9a);opacity:.95}
 .card .whmark svg{width:20px;height:20px;display:block}
 .card .whbadge{position:absolute;right:3px;bottom:3px;z-index:6;pointer-events:none;font:700 11px/1 Inter,sans-serif;color:#d8ffe8;background:#0e2a24ee;border:1.5px solid #5aff9a;border-radius:9px;padding:2px 5px;box-shadow:0 0 6px #5aff9a88}
-.card.whfx{animation:whfx 1.05s ease-out;z-index:20}
-.card.whfx::after{content:'';position:absolute;inset:-6px;border-radius:14px;pointer-events:none;border:2px solid #7affb8;box-shadow:0 0 18px #5aff9a,inset 0 0 22px #5aff9a66;animation:whring 1.05s ease-out forwards}
+.card.whfx{animation:whfx var(--whd,1.05s) ease-out var(--wht,0s)!important;z-index:20}
+.card.whfx::after{content:'';position:absolute;inset:-6px;border-radius:14px;pointer-events:none;border:2px solid #7affb8;box-shadow:0 0 18px #5aff9a,inset 0 0 22px #5aff9a66;animation:whring var(--whd,1.05s) ease-out var(--wht,0s) forwards}
 @keyframes whfx{0%{filter:none;transform:translateY(0)}18%{filter:brightness(1.35) hue-rotate(-25deg) saturate(1.4);transform:translateY(-10px) rotate(-1.2deg)}38%{transform:translateY(-8px) rotate(1.2deg)}60%{filter:brightness(1.2) hue-rotate(-20deg);transform:translateY(-6px) rotate(-.6deg)}100%{filter:none;transform:translateY(0)}}
 @keyframes whring{0%{opacity:0;transform:scale(.96)}20%{opacity:1}100%{opacity:0;transform:scale(1.14)}}
 #litPick{position:fixed;inset:0;z-index:70;background:rgba(6,10,12,.78);display:grid;place-items:center}
@@ -185,6 +185,17 @@ function acWhSrc(h, c){                                                   // Mit
   try { const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect(); if(r && r.width) return {x:r.left + r.width / 2, y:r.top + r.height / 2}; } catch(e){}
   try { return AX.mid(h); } catch(e){ return {x:innerWidth / 2, y:innerHeight * .7}; }
 }
+/* Handkarte leuchtet: renderHand baut die Hand während des Flüsterns neu auf, die neue Karte setzt die Animation an derselben Stelle fort */
+const AC_WHLIT = new Map(), AC_WHLIT_MS = 1050;                            // Karte -> Startzeit
+function acWhLit(el, c){
+  const t0 = AC_WHLIT.get(c), K = Math.min(1, acWhK()), dt = performance.now() - t0, left = AC_WHLIT_MS * K - dt;
+  if(!(left > 0)){ AC_WHLIT.delete(c); return; }
+  el.style.setProperty('--whd', AC_WHLIT_MS * K + 'ms'); el.style.setProperty('--wht', -dt + 'ms'); el.classList.add('whfx');
+  setTimeout(() => { if(AC_WHLIT.get(c) === t0) AC_WHLIT.delete(c); if(!AC_WHLIT.has(c)) el.classList.remove('whfx'); }, left);
+}
+{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments);
+  if(AC_WHLIT.size && !PREVIEW) for(const el of $('#hand').children) if(el._card && AC_WHLIT.has(el._card) && !el.classList.contains('whfx')) acWhLit(el, el._card);
+  return r; }; }
 function acWhFx(h, c){
   if(!acFx()) return;
   const K = acWhK();
@@ -196,7 +207,7 @@ function acWhFx(h, c){
     return; }
   try {                                                                   // Handkarte sichtbar (z. B. Recitation): die echte Karte hebt sich
     const i = S.active === h.id ? h.hand.indexOf(c) : -1, el = i >= 0 && $('#hand').children[i], r = el && el.getBoundingClientRect();
-    if(el && r && r.width && r.top < innerHeight - 50 && !$('#hand').classList.contains('hidden')){ el.classList.remove('whfx'); void el.offsetWidth; el.classList.add('whfx'); setTimeout(() => el.classList.remove('whfx'), 1100 * K); return; }
+    if(el && r && r.width && r.top < innerHeight - 50 && !$('#hand').classList.contains('hidden')){ el.classList.remove('whfx'); void el.offsetWidth; AC_WHLIT.set(c, performance.now()); acWhLit(el, c); return; }
   } catch(e){}
   try {                                                                   // Geisterkarte
     const L = acWhLayer(), w = document.createElement('div'); w.className = 'whghost';
@@ -209,7 +220,8 @@ function acWhFx(h, c){
       sc = .66; const gap = Math.min(cw * sc * 1.12, (innerWidth * .5) / n);
       x = innerWidth / 2 + (k - (n - 1) / 2) * gap; y = innerHeight - 14 - chh * sc / 2;
     } else {                                                              // Mitspieler: klein über dem Helden, oberhalb von Lebensleiste und Statussymbolen
-      const m = AX.mid(h); let top = m.r.top; for(const e of h.el.querySelectorAll('*')){ const q = e.getBoundingClientRect(); if(q.width && q.height && q.top < top && q.bottom > top - 160 && Math.abs(q.left + q.width / 2 - m.x) < 110) top = q.top; }
+      const m = AX.mid(h); m.x = m.r.left + m.r.width / 2;               // Standplatz: AX.mid folgt sonst dem Ausfallschritt des Angriffs
+      let top = m.r.top; for(const e of h.el.querySelectorAll('*')){ const q = e.getBoundingClientRect(); if(q.width && q.height && q.top < top && q.bottom > top - 160 && Math.abs(q.left + q.width / 2 - m.x) < 110) top = q.top; }
       sc = .4; x = m.x; y = Math.max(chh * sc / 2 + 44, top - chh * sc / 2 - 10); }
     const tx = x - cw / 2, ty = y - chh / 2, rot = (Math.random() - .5) * 4;
     w.style.width = cw + 'px';

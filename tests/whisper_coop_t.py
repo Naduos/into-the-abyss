@@ -3,7 +3,7 @@ Prüft je Fall (1 Whisper-Karte, 3 Karten + Many Mouths, Recitation): Zustand be
 Geisterkarte beim Host (Mitspieler-Ansicht) klein über dem Acolyte, beim Gast in der Handzone, keine Hänger (Zugende < 12 s).
 Aufruf: GAME=/tmp/x/g.html python3 tests/whisper_coop_t.py [bilderordner]"""
 import asyncio, json, os, sys, time
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netlock
 INIT = """
 window.__h = {}; window.__peers=[];
 window.__recv = (m) => { (window.__h[m.topic]||[]).forEach(f=>{ try{ f({topic:m.topic, data:m.data, peer:m.from, isMe:false, sameTab:false}); }catch(e){ console.error(e); } }); };
@@ -28,8 +28,8 @@ def GIVE(keys, mouths=0, base=900000):
       h.sanity=60; h.energy=3; if({mouths}) h.status.acMouths={mouths}; else delete h.status.acMouths; S.enemies.forEach(e=>{{ if(!e.dead){{ e.hp=e.maxHp=300; }} }}); if(S.active===h.id) renderHand(); updateUnit(h); }})()"""
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        ctx = await b.new_context(viewport={'width':1280, 'height':720}); pages = {}; errs = []
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=netlock.ARGS)
+        ctx = await b.new_context(viewport={'width':1280, 'height':720}); await netlock.lock(ctx); pages = {}; errs = []
         await ctx.add_init_script("try{ localStorage.setItem('dc-tips', JSON.stringify({v:1, seen:[], intro:[], tutAsked:true, tutDone:true})); }catch(e){}")
         async def mk(name):
             pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e))); pg.on('console', lambda m: print(name, 'CONSOLE', m.type, m.text[:300]) if m.type in ('error','warning') else None)
@@ -93,7 +93,8 @@ async def main():
             await H.evaluate("clearInterval(window.__wi)"); fh = await H.evaluate("window.__wf"); fg = await G.evaluate("(clearInterval(window.__wi), window.__wf)")
             ck(len(fh) > 3 and all(f['bot'] <= f['hud'] + 2 and abs(f['cx'] - f['hx']) < 30 and f['w'] < 80 for f in fh), f'{tag}: Host sieht kleine Geisterkarte über dem Acolyte, ohne Lebensleiste/Status zu verdecken ({len(fh)} Messungen)')
             gfx = await G.evaluate("window.__fx")
-            ck((len(fg) > 3 or gfx > 0) and all(f['cy'] > 500 and f['hc'] == 0 for f in fg), f'{tag}: Gast sieht die Karte flüstern (Handkarte hebt sich: {gfx}, Geisterkarte in der Handzone ohne Überlappung: {len(fg)})')
+            ck((len(fg) > 3 or gfx >= 5) and all(f['cy'] > 500 and f['hc'] == 0 for f in fg), f'{tag}: Gast sieht die Karte flüstern (Handkarte hebt sich: {gfx}, Geisterkarte in der Handzone ohne Überlappung: {len(fg)})')
+            for f in [f for f in fh if not (f['bot'] <= f['hud'] + 2 and abs(f['cx'] - f['hx']) < 30 and f['w'] < 80)][:3]: print('   verdeckt/verschoben', f)
             if fh: print('   host-probe', fh[len(fh)//2])
             ck(max([f['g'] for f in fh] + [0]) > 0, f'{tag}: Schriftzeichen beim Host')
             ck(not await H.evaluate("document.querySelector('#whfxL .whghost')") and not await G.evaluate("document.querySelector('#whfxL .whghost')"), f'{tag}: Geisterkarten aufgeräumt')
