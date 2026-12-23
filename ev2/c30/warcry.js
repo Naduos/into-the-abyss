@@ -109,7 +109,7 @@ function wcStun(e){ if(e.dead || e.mindCD || e.ccImmune || e.frozen){ if(!e.dead
       for(const w of L){ if(h.dead || !CARDS[w.key]) break;
         const cc = {...newCard(w.key), upgraded:w.upgraded, foil:w.foil, gems:w.gems.map(g => ({...g})), tmp:true, _wcRe:true};
         h.hand.push(cc); await sleep(PREVIEW || FASTFWD ? 0 : 260);
-        await playCard(h, h.hand.indexOf(cc), null);
+        const ix = h.hand.indexOf(cc); if(ix >= 0) await playCard(h, ix, null);
         for(const p of [h.hand, h.discard, h.draw, h.vanished]) if(p){ const i = p.indexOf(cc); if(i >= 0) p.splice(i, 1); }
       }
       if(!PREVIEW) refreshUI();

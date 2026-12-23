@@ -148,7 +148,9 @@ const CANIM = window.CANIM = (() => {
   function ext(c, u, key){ const d = CARDS[key] || {}; const g = geo(c.h, 1); c.K = g ? g.k : c.z; c.key = key; c.r = Math.max(0, RAR.indexOf(d.rarity)); c.team = heroList().filter(vis); c.foes = alive().filter(vis); c.u = vis(u) ? u : c.h; c.fr = v => frame(c, v); c.me = c.fr(c.h); c.to = c.fr(c.u); c.party = () => frame(c, null, 1); LAST.set(c.h, c); c.then = (m, f) => c.at(m, () => f(late(c, m))); return c; }
   /* c.then(ms, d => …): läuft erst dann, mit eigener Uhr (Abbilder brauchen die Haltung von diesem Augenblick). In c.at() keine F-Bausteine mit t benutzen, die Verzögerung zählte doppelt */
   /* Karte zum laufenden Ausspielen */
-  const find = (h, key) => { const D = DEF[h.spec] || {}, d = D[key]; if(d) return d; const cd = CARDS[key] || {}, S0 = cd.spec || cd.char; return (S0 && DEF[S0] && DEF[S0][key]) || null; };
+  /* 'assassin' ist Held und Subklasse (Nightblade) zugleich: seine Einträge gelten nur für Nightblade, Thief und Plaguedoctor bringen eigene mit */
+  const both = w => (SPECS[w] || []).some(x => x.id === w);
+  const find = (h, key) => { const D = DEF[h.spec] || {}, d = D[key]; if(d) return d; const cd = CARDS[key] || {}, S0 = cd.spec || cd.char; return (S0 && (S0 === h.spec || !both(S0)) && DEF[S0] && DEF[S0][key]) || null; };
   /* Haltung ohne Schaden über die Schlange von HATK (Übergänge, Vorrang, Tod, schnelle Kartenfolge). Der Eintrag der Subklasse wird nur für diesen Aufruf ersetzt */
   function cast(h, clip){ const A = HATK.SPEC, o = Object.getOwnPropertyDescriptor(A, h.spec); A[h.spec] = {fig:/./, D:T_(160), clips:{x:clip}, card:() => 'x', hs:o && o.value && o.value.hs}; try { return HATK.strike(h, [], 'hit', 1, true); } finally { if(o) Object.defineProperty(A, h.spec, o); else delete A[h.spec]; } }
   function start(h, key, target, st){ const d = find(h, key); if(!d || d.atk) return; const u = target && target.hero ? target : h; let ran = 0; const fx = c => { ran = 1; c.cast = 1; ext(c, u, key); d.fx(c); if(st.repeats > 1) for(let i = 1; i < Math.min(st.repeats, 5); i++) (d.re || again)(c, i, 260 * i); }, clip = poseOf(h, typeof d.p === 'function' ? d.p(h, u) : d.p);
@@ -162,7 +164,7 @@ const CANIM = window.CANIM = (() => {
   for(const k of ['gxBlockFx', 'gxHealFx', 'plOathFx']) try { const f = eval(k); const w = function(u){ if(!off() && quiet(u)) return; return f.apply(this, arguments); }; eval(k + ' = w'); } catch(x){}
 
   /* ---------- Anmeldung ---------- */
-  function reg(who, L){ const D = DEF[who] = DEF[who] || {}; for(const k in L){ D[k] = L[k]; L[k].key = k; } for(const s of [who].concat((SPECS[who] || []).map(x => x.id))) hook(s, L); }
+  function reg(who, L){ const D = DEF[who] = DEF[who] || {}; for(const k in L){ D[k] = L[k]; L[k].key = k; } for(const s of both(who) ? [who] : [who].concat((SPECS[who] || []).map(x => x.id))) hook(s, L); }
   /* hit() läuft erst beim Kontakt, die Uhr des Kontexts steht aber beim Start: eigener Rahmen, dessen Zeit m genau jetzt ist */
   function late(c, m){ const t0 = c.t(m), q = Object.create(c); q._fr = new Map(); q.t = ms => Math.max(0, c.t(ms) - t0); q.at = (ms, f) => { const id = setTimeout(() => { try { if(!c.h.dead && !q._off) f(); } catch(x){ console.error('canim', x); } }, T_(q.t(ms))); c.R.tms.push(id); return id; }; q.fr = v => frame(q, v); q.me = q.fr(c.h); q.to = q.fr(c.u); q.party = () => frame(q, null, 1); return q; }
   /* Angriffe: eigener Clip je Karte in HATK. Weitere Treffer derselben Karte (Edelstein, Mehrfach) nutzen die Folgeschläge der Klasse */

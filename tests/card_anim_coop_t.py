@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'coop_desync.py')).read(); INIT = SRC.split('INIT = """')[1].split('"""')[0]; STEP = SRC.split('STEP = """')[1].split('"""')[0]
 SPEC, HERO = sys.argv[1:3]; WHO = sys.argv[3] if len(sys.argv) > 3 else 'host'; O = 'mage' if HERO != 'mage' else 'knight'; PARTY = {HERO: SPEC, O: 'elemental' if O == 'mage' else 'templar'} if WHO == 'host' else {O: 'elemental' if O == 'mage' else 'templar', HERO: SPEC}
 WATCH = "()=>{ window.__see=0; const t=()=>{ if(document.querySelector('.ca-l,.ca-in')) window.__see=1; requestAnimationFrame(t); }; t(); }"
-SET = "([k,i,H])=>{ heroList().forEach(x=>{ x.hp=Math.round(x.maxHp*.7); x.block=0; x.energy=8; x.turnDone=false; for(const s in x.status) delete x.status[s]; }); const h=heroList().find(x=>x.id===H); h.status.thorns=6; h.block=12; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); h.hand.length=0; h.hand.push({key:k,id:'ct'+i,gems:[]}); heroList().concat(S.enemies).forEach(updateUnit); renderHand(); window.__see=0; }"
+SET = "([k,i,H])=>{ heroList().forEach(x=>{ x.hp=Math.round(x.maxHp*.7); x.block=0; x.energy=8; x.turnDone=false; for(const s in x.status) delete x.status[s]; }); const h=heroList().find(x=>x.id===H); h.status.thorns=6; h.block=12; h.gold=60; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); h.hand.length=0; h.hand.push({key:k,id:'ct'+i,gems:[]}); heroList().concat(S.enemies).forEach(updateUnit); renderHand(); window.__see=0; }"
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); ctx = await b.new_context(viewport={'width': 1280, 'height': 720}); pages = {}; errs = []
@@ -25,7 +25,7 @@ async def main():
         G = await mk('guest'); await G.evaluate("OPT.name='Ben'; OPT.speed=2"); await G.evaluate(f"joinGame('{await H.evaluate('NET.code')}')"); await G.wait_for_timeout(5000)
         await H.click(f'.mphero button[data-h="{list(PARTY)[1]}"][data-s="g1"]'); await H.wait_for_timeout(1500); await H.evaluate("closeMenu()"); A = H if WHO == 'host' else G
         assert await H.evaluate("S.phase==='hero'") and await G.evaluate("S.phase==='hero'"), 'kein Kampf'
-        K = sys.argv[4].split(',') if len(sys.argv) > 4 else await H.evaluate("s=>Object.keys(CARDS).filter(k=>{const c=CARDS[k];return (CANIM.DEF[s]&&CANIM.DEF[s][k])||(c.char&&!c.spec&&CANIM.DEF[c.char]&&CANIM.DEF[c.char][k]);})", SPEC)
+        K = sys.argv[4].split(',') if len(sys.argv) > 4 else await H.evaluate("([s,C])=>Object.keys(CARDS).filter(k=>{const c=CARDS[k];return (CANIM.DEF[s]&&CANIM.DEF[s][k])||(c.char===C&&!c.spec&&!!CANIM.find({spec:s},k));})", [SPEC, HERO])
         for pg in (H, G): await pg.evaluate(WATCH)
         blind = []; diff = []; stuck = []; hid = await H.evaluate("HERO=>heroList().find(x=>x.char===HERO||x.id===HERO).id", HERO)
         for i, k in enumerate(K):
@@ -35,6 +35,9 @@ async def main():
                 for _ in range(60):
                     if await pg.evaluate("!busy()"): break
                     await pg.wait_for_timeout(100)
+            for _ in range(25):      # Host laeuft mit Tempo 1: lange Anlaeufe zeigen ihr Bild erst spaet
+                if all([await pg.evaluate('window.__see') for pg in (H, G)]): break
+                await H.wait_for_timeout(100)
             await H.wait_for_timeout(300); s = [await pg.evaluate("window.__see") for pg in (H, G)]; h = [await pg.evaluate("stateHash()") for pg in (H, G)]; left = await A.evaluate("([i,H])=>heroList().find(x=>x.id===H).hand.some(c=>c.id==='ct'+i)", [i, hid])
             if s != [1, 1]: blind.append((k, s))
             if h[0] != h[1]: diff.append(k)

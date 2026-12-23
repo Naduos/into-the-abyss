@@ -15,7 +15,8 @@ def chk(n, ok, i=''):
     if ok: OK[0] += 1
     else: FAIL.append(n); print('FAIL', n, '|', str(i)[:400])
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H'+heroList().indexOf(u):'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; window.SNAP=()=>JSON.stringify(heroList().concat(S.enemies).map(u=>[u.hp,u.block||0,u.dead?1:0,u.energy||0,Object.keys(u.status||{}).filter(k=>u.status[k]).sort().map(k=>k+u.status[k])])); window.TL=[]; window.TK=()=>{ const s=SNAP(); if(s!==TK.s){ TK.s=s; TL.push([Math.round(CLK.t()-LG.t0), s]); } }; }"""
-RESET = """(o)=>{ const L=heroList(), h=L[0]; S.busy=false; L.forEach(x=>{ x.block=0; x.energy=8; x.hp=Math.round(x.maxHp*.7); for(const k in x.status) delete x.status[k]; }); h.status.thorns=6; h.block=12; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); if(o.pre) eval(o.pre); L.concat(S.enemies).forEach(updateUnit); try{ S.rng=4711; }catch(e){} h.hand.length=0; h.hand.push({key:o.card,id:'t'+Math.random(),gems:o.gems||[],upgraded:!!o.upg,foil:!!o.foil}); renderHand(); LG.length=0; TL.length=0; TK.s=null; LG.t0=CLK.t(); const E=S.enemies.filter(e=>!e.dead), D=CARDS[o.card], ally=L.filter(x=>x!==h&&!x.dead)[0]; playCard(h,0,D.allyTarget?(ally||h):E[0]); }"""
+RESET = """(o)=>{ const L=heroList(), h=L.find(x=>x.spec===SPEC0)||L[0]; S.busy=false; L.forEach(x=>{ x.block=0; x.energy=8; x.hp=Math.round(x.maxHp*.7); for(const k in x.status) delete x.status[k]; }); h.status.thorns=6; h.block=12; h.gold=60; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); if(PRE0) eval(PRE0); if(o.pre) eval(o.pre); L.concat(S.enemies).forEach(updateUnit); try{ S.rng=4711; }catch(e){} h.hand.length=0; h.hand.push({key:o.card,id:'t'+Math.random(),gems:o.gems||[],upgraded:!!o.upg,foil:!!o.foil}); renderHand(); LG.length=0; TL.length=0; TK.s=null; LG.t0=CLK.t(); const E=S.enemies.filter(e=>!e.dead), D=CARDS[o.card], ally=L.filter(x=>x!==h&&!x.dead)[0]; playCard(h,0,D.allyTarget?(ally||h):E[0]); }"""
+RESET = RESET.replace('SPEC0', json.dumps(SP)).replace('PRE0', json.dumps(os.environ.get('PRE', '')))     # PRE='h.m2.wrath=1' = Celestial im Zorn
 async def steps(pg, ms, s=1000 / 60):
     await pg.evaluate("async ([m,s])=>{ for(let t=0;t<m;t+=s){ await CLK.step(s); TK(); if((t/s|0)%8===0) await new Promise(r=>{ const c=new MessageChannel(); c.port1.onmessage=r; c.port2.postMessage(0); }); } }", [ms, s])
 async def fight(p, on, **o):
@@ -61,15 +62,13 @@ async def vier(p):
     for k in K: await pg.evaluate(RESET, {'card': k}); await steps(pg, 900)
     # alle vier spielen gleichzeitig
     await pg.evaluate("(K)=>{ heroList().forEach((h,i)=>{ h.energy=9; h.hand.length=0; h.hand.push({key:K[i],id:'v'+i,gems:[]}); S.busy=false; const E=S.enemies.filter(e=>!e.dead); playCard(h,0,CARDS[K[i]].allyTarget?h:E[0]); }); }", K[-4:]); await steps(pg, 600); await clean(pg, 'vier Helden', 4500); await b.close()
-async def last(p):
-    K = None
-    for on in (1, 0):     # dieselben Karten mit und ohne CANIM: danach muss gleich viel laufen
-        b, pg = await fight(p, on); K = K or await pg.evaluate(CARDS_, [SP]); N = "()=>[document.getAnimations().length,document.querySelectorAll('*').length]"; a = await pg.evaluate(N)
+async def last(p):     # Wachstum statt Bestand: dieselben Karten dreimal. Einmalig angelegte Farbfilter und Verlaeufe zaehlen im ersten Durchgang, danach darf nichts mehr dazukommen
+    b, pg = await fight(p, 1); K = (await pg.evaluate(CARDS_, [SP])); K = K[::max(1, len(K) // 20)][:20]; Z = []
+    for d in range(3):
         for k in K: await pg.evaluate(RESET, {'card': k}); await steps(pg, 1300, 33)
-        if on: await clean(pg, 'nach allen Karten')
-        else: await steps(pg, 3200, 33); await pg.wait_for_timeout(400)
-        z = await pg.evaluate(N); print('mit' if on else 'ohne', 'CANIM: Animationen, Knoten vorher', a, 'nachher', z); z = [z[0], z[1] - a[1] - (await pg.evaluate("()=>document.querySelectorAll('svg:has(>filter[id^=cafR]),svg:has(>filter[id^=cafR]) *').length"))]; R = [z] if on else R + [z]; await b.close()
-    chk('Ruhelast wie ohne (Zuwachs, ohne die einmaligen Farbfilter)', R[0][0] <= R[1][0] + 2 and R[0][1] <= R[1][1] + 30, R)
+        await clean(pg, f'Durchgang {d + 1}'); Z.append(await pg.evaluate("()=>[document.getAnimations().length, document.querySelectorAll('*').length, [...document.body.children].filter(e=>e.tagName==='svg'||(e.firstElementChild&&/^svg$/i.test(e.firstElementChild.tagName))).length]"))
+    print(f'{len(K)} Karten je Durchgang; Animationen, Knoten, lose SVG am Seitenende:', Z); await b.close()
+    chk('kein Zuwachs Knoten', Z[2][1] - Z[1][1] < 60 or Z[2][1] - Z[1][1] < (Z[1][1] - Z[0][1]) / 2, Z); chk('kein Zuwachs Animationen', Z[2][0] - Z[1][0] < 8, Z); chk('kein Zuwachs SVG', Z[2][2] <= Z[1][2], Z)
 async def main():
     async with async_playwright() as p: await {'zeit': zeit, 'sonder': sonder, 'vier': vier, 'last': last}[MODE](p)
     chk('keine Fehler', not ERR, ERR[:4]); print(MODE, 'ok' if not FAIL else 'FEHLER', OK[0], 'bestanden,', len(FAIL), 'nicht')

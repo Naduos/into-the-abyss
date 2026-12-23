@@ -94,6 +94,151 @@ CANIM.reg('templar', {
 5. Datei in `ev2/card_anim.py` eintragen (läuft in `post29.py` nach `hero_atk.py`), bauen, `python3 tools/kartenanim.py` laufen lassen.
 6. Im fertigen Spiel prüfen: `card_anim_t.py` erneut, `tests/card_anim_coop_t.py <subklasse> <held> host|gast` (zwei Fenster), `tests/card_anim_real_t.py <subklasse> <held>` (Bildrate, Licht 0/1/2, reduzierte Bewegung, 4 Helden).
 
+## Noten Gladiator (`card_anim/gladiator.js`)
+
+59 Karten, je Karte 6 bis 8 Bilder vergrößert angesehen (Wald, ein Held) und neben die Thornwarden-Karten gleicher Seltenheit gehalten. Alle Karten im Video mit drei Gegnern und Mitspieler, abwechselnd Wald und Nacht. Schallwelle vom Schild, Pulsschlag und beide Totenschädel überarbeitet. Bereits vorhandene eigene Animationen (gbarrage, gaegiscata) unverändert. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Anmerkung |
+|---|---|---|---|---|---|
+| Shield Up | gshieldup | Common | 4,8 | reißt den Schild vor Gesicht und Brust hoch, der Stern blitzt, er stemmt sich dagegen |  |
+| Counterattack | gcounterattack | Common | 4,7 | fängt den Hieb erst mit dem Schild ab, dass es funkt, dann sticht er durch die Lücke | Parade ist kurz |
+| Arena Guard | garenaguard | Common | 4,8 | stellt sich ins Tor: hinter ihm wächst ein Steinbogen der Arena aus dem Sand, der Schild schließt die Mitte |  |
+| Crowd Favorite | gcrowdfav | Common | 4,8 | verneigt sich, von den Rängen fliegen Rosen |  |
+| Defensive Stance | gdefstance | Common | 4,8 | duckt sich hinter den Schild und legt den Dreizack über den Rand, bereit zum Stich |  |
+| Trident Jab | gquickjab | Common | 4,7 | geduckt: ein kurzer schneller Stich schräg von unten, drei Lichtpunkte an den Zinken | bewusst knapp, drei kurze Stiche |
+| Challenge the Crowd | gchallcrowd | Common | 4,8 | schlägt mit dem Schaft auf den Schild und winkt die Gegner heran |  |
+| Arena Veteran | gveteran | Common | 4,8 | zieht den Helm gerade, der Busch schlägt aus, alter Lorbeer wächst um ihn |  |
+| Finishing Move | gfinishing | Common | 4,7 | Sprung über das Ziel, der Dreizack nagelt es am Boden fest und bleibt einen Augenblick stecken |  |
+| Shield Slam | gshieldbash | Common | 4,8 | der Schild prallt mit der ganzen Fläche auf, sein Stern bleibt als Abdruck stehen |  |
+| Crowd Pleaser | c3_crowdpleaser | Common | 4,8 | wirbelt den Dreizack über der Hand, sticht zu, und die Ränge werfen Rosen und Münzen |  |
+| Throw the Gauntlet | c3_gauntlet | Common | 4,8 | zieht den Panzerhandschuh und wirft ihn dem Gegner vor die Füße |  |
+| Lunge | c3_lunge | Common | 4,8 | tiefer Ausfallschritt, der ganze Körper streckt sich in eine Linie |  |
+| Riposte | griposte | Uncommon | 4,8 | lenkt den Hieb am Schild vorbei und stößt mit dem Schaftende nach, zwei Klingenlichter kreuzen sich |  |
+| Combat Momentum | gcombatmom | Uncommon | 4,8 | tänzelt links, rechts, der Schild lädt sich blau auf und ein Blitz springt vom Rand in den Dreizack |  |
+| Gladiator's Challenge | gglchallenge | Uncommon | 4,8 | senkt den Dreizack und zeigt der Reihe nach auf die Gegner, dann rammt er ihn neben sich in den Sand |  |
+| Punishing Blow | gpunishing | Uncommon | 4,7 | reißt den Schild über den Helm und schmettert ihn mit der Kante herunter |  |
+| Sandstorm Tactics | gsandstorm | Uncommon | 4,8 | tritt Sand hoch und dreht den Umhang: ein Wirbel verschluckt ihn, nur der Dreizack blitzt heraus |  |
+| Duelist's Rhythm | gduelist | Uncommon | 4,8 | schlägt den Takt: Schaft, Schild, Schaft. Jeder Schlag wirft einen Ring, der letzte zwei gekreuzte Klingenlichter |  |
+| Arena Bloodshed | gbloodshed | Uncommon | 4,8 | bohrt den Dreizack hinein und zieht das Blut am Schaft entlang zu sich |  |
+| Unshaken | gunshaken | Uncommon | 4,8 | stemmt sich ein, drei Druckwellen brechen an ihm, hinter ihm steht der Fels |  |
+| Momentum Breaker | gmombreaker | Uncommon | 4,9 | sprengt die eigene Deckung ab: blaue Schildsplitter schießen mit dem Stich ins Ziel |  |
+| Shieldstrike | gshieldstrike | Uncommon | 4,8 | drei Schilde aus Licht laufen ihm voraus, der echte schlägt als letzter ein |  |
+| Tactical Opening | gtactical | Uncommon | 4,7 | zeichnet mit den Zinken einen Plan in den Sand: Linie, Pfeil, Kreuz beim Gegner | Linie im Sand, ruhigste Karte der Klasse |
+| Prize Fighter | c3_prizefighter | Uncommon | 4,8 | fängt mit dem Schild den Preis der Ränge: ein praller Beutel plumpst hinein, Münzen spritzen |  |
+| False Opening | c3_feint | Uncommon | 4,8 | lässt eine Lücke: sein Trugbild öffnet links die Deckung, er selbst steht geduckt rechts dahinter |  |
+| Press the Advantage | c3_press | Uncommon | 4,7 | zwei Stöße hintereinander treiben den Gegner zurück, Pfeile aus Licht laufen am Boden mit | zweiter Stoß nur wenig anders |
+| Crowd's Verdict | sf_gift_gl_off | Uncommon | 4,8 | stößt den Dreizack zum Himmel, die Ränge richten: ein goldener Dreizack fällt auf das Ziel | goldener Dreizack kommt kurz hinter der Lebensleiste hervor |
+| Gilded Scutum | sf_gift_gl_def | Uncommon | 4,8 | ein vergoldetes Scutum fällt vom Himmel und steht vor ihm im Sand |  |
+| Champion's Strike | gchampstrike | Rare | 4,8 | Meisterstoß: hoher Sprung, goldener Dreizack, beim Aufprall springt der Siegerkranz auf |  |
+| Iron Gladiator | gironglad | Rare | 4,9 | schlägt mit der Faust auf Helm und Brust: Eisen legt sich Platte um Platte auf ihn, hinter ihm steht der große Helm |  |
+| Arena Dominance | garenadom | Rare | 4,8 | pflanzt das Banner der Arena, dreht den Dreizack zu den Rängen, alle Gegner sehen her |  |
+| Bloodied Champion | gbloodchamp | Rare | 4,8 | blutender Gladiator senkt den Kopf und rammt den Helm hinein |  |
+| Perfect Defense | gperfectdef | Rare | 4,9 | Schild steht, Facette um Facette schließt sich ein Diamant um ihn |  |
+| Gladiator's Endurance | gendurance | Rare | 4,8 | geht erschöpft in die Knie, das Herz schlägt zweimal, er drückt sich am Dreizack hoch | Umriss pocht statt Pulslinie |
+| Crushing Counter | gcrushcounter | Rare | 4,8 | blockt, geht tief und reißt den Schild von unten hoch: das Ziel hebt ab |  |
+| Battle Adaptation | gadapt | Rare | 4,8 | dreht den Schild einmal um die Hand: Rot läuft links herum, Blau rechts herum |  |
+| Shield Explosion | gshieldexpl | Rare | 4,9 | rammt den Schild hinein, seine ganze Kraft platzt in Ringen und Platten nach außen |  |
+| Sponsor's Favor | c3_sponsor | Rare | 4,8 | unterschreibt: der Vertrag rollt sich auf, das Siegel klatscht darauf, Goldstücke folgen |  |
+| Single Combat | c3_single | Rare | 4,8 | wirft den Handschuh, um beide schließt sich ein brennender Kreis im Sand |  |
+| To the Death | c3_todeath | Rare | 4,8 | küsst die Schneide, zieht eine Linie in den Sand: bis hierher, bis zum Tod. Ein Schädel steigt aus der Linie | Schädel steht hinter der Schulter |
+| Testudo | gtestudo | Rare | 4,8 | Schildkröte: vor ihm, über ihm, neben ihm rasten rote Scuta ein, bis nur Speerspitzen herausschauen |  |
+| Colosseum Champion | gcolosseum | Epic | 4,9 | hebt den Pokal, hinter ihm wächst die Tribüne |  |
+| Endless Duel | gendlessduel | Epic | 4,8 | Duell ohne Ende: jeder Treffer zieht eine Schleife der liegenden Acht um beide, die letzte schließt sie |  |
+| Unbreakable Champion | gunbchamp | Epic | 4,8 | der goldene Schild rastet vor ihm ein, dreimal prallt etwas ab, die Krone setzt sich darauf |  |
+| Crowd's Roar | gcrowdroar | Epic | 4,8 | breitet die Arme aus, der Jubel der Ränge läuft als Welle von links nach rechts und trägt ihn hoch |  |
+| Grand Counter | ggrandcounter | Epic | 4,8 | drei Klingen prallen in den Schild, er wirft sie zurück und stößt selbst hinterher |  |
+| Arena Execution | garenaexec | Epic | 4,8 | Hinrichtung: er springt, über ihm fällt das Beil der Arena in einer Linie mit dem Dreizack | Beil ragt in die Statusleiste, wenn der Gegner klein ist |
+| Master of Combat | gmaster | Epic | 4,8 | Stich links, Stich rechts, beide bleiben als Lichtbilder stehen, dann stößt er den glühenden Dreizack hoch |  |
+| Counterhit | gcounterhit | Epic | 4,8 | aus dem Schild fahren Stacheln, ein fremdes Schwert zerbricht daran |  |
+| Coup de Grâce | c3_coup | Epic | 4,8 | Gnadenstoß: alles hält still, ein einzelner senkrechter Lichtstrich, dann rieseln Rosenblätter und eine Krone rollt |  |
+| Thumbs Down | c3_thumbs | Epic | 4,9 | streckt die Faust vor und wartet auf das Urteil: neben dem Duellgegner ruckt der Daumen; zeigt er nach unten, stürmt er los und vollstreckt, sonst zeigt er nach oben | Daumen dreht je nach Ausgang, danach vollstreckt er selbst |
+| King of the Arena | gking | Legendary | 4,9 | legt den roten Königsmantel um, die Krone sinkt auf den Helm, hinter ihm steht der Thron | Krone fällt kurz hinter den Energiekugeln |
+| Final Showdown | gshowdown | Legendary | 4,9 | letzter Akt: zwei Gladiatoren aus Licht laufen gegeneinander, Blitze zwischen ihnen, dann reißt der Stoß alles auf |  |
+| The People's Champion | gpeople | Legendary | 4,9 | kniet ab, die Ränge werfen Herzen, sie schließen einen Kreis um ihn und werden zu Schilden aus Licht |  |
+| Titan's Shieldstrike | gtitanstrike | Legendary | 4,9 | der Schild wächst zum Turm aus Gold und schiebt die ganze vordere Reihe | Schild verdeckt kleine Gegner einen Moment |
+| Undefeated | c3_undefeated | Legendary | 4,8 | Lorbeerkranz und roter Stern stehen über ihm, das Band wickelt sich um ihn, er stößt den Dreizack in den Himmel |  |
+| Sudden Death | c3_sudden | Legendary | 4,8 | Himmel zu: ein Blitz schlägt zwischen beide, hinter jedem steht der Tod als violetter Schädel | je ein Schädel hinter beiden Duellanten |
+| Unbreachable | gunbreach | Legendary | 4,9 | hinter ihm schließt sich ein eisenbeschlagenes Tor, der Schild ist das Schloss |  |
+
+## Noten Nightblade und gemeinsame Assassin-Karten (`card_anim/assassin.js`)
+
+72 Karten, davon 8 gemeinsame mit eigener Geste. Je Karte 5 bis 9 Bilder vergrößert angesehen, nach den Korrekturen ein zweites Mal neben den Thornwarden-Karten gleicher Seltenheit. Nach der Durchsicht: Weg in den Rücken in vier Arten (Bodenschatten, Umhangschwung mit Schattenfahnen, Durchgleiten mit Nachbild, Satz mit Rolle), Rauchbank statt Klumpen. Shadow Clone und die bestehenden Hinrichtungen bleiben unverändert. Dazu Nacht mit zwei Helden (jede zweite Achtergruppe im Video) und Stichprobe mit 4 Helden. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Anmerkung |
+|---|---|---|---|---|---|
+| Evade | evade | Common | 4,8 | wiegt zur Seite weg, ein Hieb geht durch das Nachbild, das noch dort steht. Beim Verbündeten macht der dieselbe Bewegung, der Dolch gibt nur den Wink |  |
+| Vanish | vanish | Common | 4,8 | wirft den Umhang hoch und fällt in sich zusammen: nur Rauch und zwei Augen bleiben |  |
+| Shadow Step | shadowstep | Common | 4,8 | sinkt wie durch Wasser in den eigenen Schatten, der Schatten gleitet einen Schritt weiter und gibt ihn dort frei |  |
+| Mark the Weak | markweak | Common | 4,8 | ritzt aus der Ferne ein Kreuz auf den letzten Gegner: zwei kurze Hiebe in die Luft, die Kratzer springen dort auf |  |
+| Silent Approach | silentapproach | Common | 4,7 | schleicht zwei tiefe Schritte vor und zurück, die Klinge am Mund: still |  |
+| Fade | fade | Common | 4,7 | der Umhang löst ihn von der Seite her auf: Stoffstreifen wehen ab, dahinter ist nichts mehr | zweiter Durchgang: sehr ruhig |
+| Combo: Feint and Stab | sq_feint | Common | 4,8 | Finte: das Schattenbild stößt vor, er selbst steht längst wieder in Deckung |  |
+| Cross Guard | sq_cross | Common | 4,7 | kreuzt beide Klingen vor der Brust, ein Schlag prallt daran ab |  |
+| Stab | stab | Common | 4,8 | der gerade Stoß: Klinge an die Hüfte, ganzer Körper dahinter, ein Punkt |  |
+| Precision | precision | Common | 4,8 | hält die Klinge ans Auge und zielt, ein Ring zieht sich auf den Punkt zusammen, dann ein kurzer Stich mitten hinein |  |
+| Night Blade | nightblade | Common | 4,8 | Mondschnitt: die Klinge zieht eine Sichel, die als Mondsichel mit zwei Sternen in der Luft stehen bleibt |  |
+| Throat Slit | throatslit | Common | 4,8 | huscht am Gegner vorbei; erst steht nur eine feine Linie am Hals, einen Herzschlag später öffnet sie sich |  |
+| Quick Execution | quickexec | Common | 4,8 | kein Rauch, kein Tanz: Satz über den Gegner, ein senkrechter Hieb beim Landen, schon wieder daheim |  |
+| Off-hand Stab | sq_t_stab | Common | 4,7 | Stich mit der Nebenhand: die nahe Hand schießt unter dem anderen Arm hervor, kurz und trocken | zweiter Durchgang: kurz und trocken |
+| Main-hand Cut | sq_main | Common | 4,7 | ein einziger sauberer Zug quer über den Rücken, Klinge danach still nach unten |  |
+| Twist the Knife | c3_twistknife | Common | 4,8 | sticht zu und dreht die Klinge in der Wunde: ein Wirbel aus Rot |  |
+| Ambush | ambush | Common | 4,8 | aus einem Laubhaufen hinter dem Gegner bricht er hervor, beide Klingen über Kreuz |  |
+| Dirty Trick | dirtytrick | Uncommon | 4,8 | greift in den Dreck, schleudert ihn dem Gegner in die Augen |  |
+| Mark for Death | markdeath | Uncommon | 4,8 | ein Wurfdolch mit rotem Siegelband schlägt im letzten Gegner ein, das Band flattert |  |
+| Umbral Cloak | umbralcloak | Uncommon | 4,8 | wirft den Umhang um sich: die Bahnen schlagen vorn zusammen, nur die Augen schauen heraus |  |
+| Combo: Shadow Dance | shadowdance | Uncommon | 4,8 | drei Schritte in einem Atemzug: links, rechts, Mitte. Jeder lässt ein Schattenbild stehen, dann schlagen alle drei gemeinsam zu |  |
+| Bait the Guard | sq_false | Uncommon | 4,8 | lässt ein goldenes Amulett an der Klinge pendeln, die Gegner schauen mit, dann schnappt er zu |  |
+| Steel Cadence | sq_cadence | Uncommon | 4,7 | die erhobene Klinge schlägt wie ein Metronom hin und her, bei jedem Anschlag ein kurzer Ton aus Stahl |  |
+| Whetted Shadow | sf_gift_nb_off | Uncommon | 4,7 | wetzt eine Klinge an der anderen: violette Funken, die Schneide wird Schatten |  |
+| Shroud of Dusk | sf_gift_nb_def | Uncommon | 4,8 | zieht die Kapuze tief: Bahnen aus Dämmerlicht steigen vom Boden auf und schließen sich um ihn |  |
+| Cheap Shot | cheapshot | Uncommon | 4,7 | tritt vors Schienbein und haut den Knauf hinterher: der Gegner sieht Sterne | zweiter Durchgang: lebt nur von Aufprall und Sternen |
+| Combo: Open Wound | openwound | Uncommon | 4,8 | reißt mit der gezackten Rückseite der Klinge auf: der Riss klafft im Zickzack, das Blut läuft nach |  |
+| Silent Kill | silentkill | Uncommon | 4,8 | taucht lautlos auf, die eine Hand zieht den Kopf zurück, die andere führt die Klinge. Kein Klirren, nur ein roter Schleier |  |
+| Blink Strike | blinkstrike | Uncommon | 4,8 | zuckt in drei blauen Sprüngen im Zickzack zum Rücken des Gegners, jeder lässt einen Lichtriss |  |
+| Expose | expose | Uncommon | 4,7 | hebelt mit der Klinge von hinten eine Platte ab, sie fliegt weg, darunter glüht die Blöße |  |
+| Shadow Jab | shadowjab | Uncommon | 4,8 | bleibt daheim und sticht in den eigenen Schatten: der Arm mit der Klinge kommt aus dem Schatten des Gegners |  |
+| Reverse Grip | sq_t_grip | Uncommon | 4,8 | wirft den Dolch in den Untergriff und schlägt ihn wie einen Eispickel von oben ein |  |
+| Combo: Scissor Strike | sq_scissor | Uncommon | 4,8 | Scherenschluss: erst von oben links, dann schließen beide Klingen gegeneinander |  |
+| Fan of Blades | fanblades | Uncommon | 4,8 | fächert vier Dolche in der Hand auf und schickt sie einzeln: jeder fliegt anders |  |
+| Prepare | prepare | Rare | 4,8 | zieht eine Rolle Wurfmesser auf dem Boden auf, fünf springen heraus und stehen als Fächer in seiner Hand, dann wandern sie Klinge für Klinge in den Gurt |  |
+| Phantom Form | phantomform | Rare | 4,8 | sein Schatten tritt aus ihm heraus, macht sich hinter ihm groß und fährt mit zwei blauen Kraftlichtern in ihn zurück |  |
+| Combo: Ghost Chain | ghostchain | Rare | 4,8 | eine Geisterkette windet sich um ihn, vorn und hinten, zieht sich zu und klinkt am Dolch ein |  |
+| Hunter's Mark | huntersmark | Rare | 4,9 | hinter ihm richtet sich ein Schattenwolf auf und bleckt die Zähne: ab jetzt jagt er mit |  |
+| Assassination Window | assnwindow | Rare | 4,8 | eine Sanduhr so groß wie er steht hinter ihm und dreht sich um: jetzt läuft seine Zeit |  |
+| Slip into Shadow | sq_t_fade | Rare | 4,7 | eine Tür aus Schatten geht hinter ihm auf, er gleitet rückwärts hinein, die zweite steht zwei Schritte weiter |  |
+| Combo: Hidden Blades | sq_hidden | Rare | 4,8 | reißt den Umhang auf: innen steckt Reihe an Reihe Stahl, zwei Klingen springen heraus |  |
+| Phantom Strike | phantomstrike | Rare | 4,8 | sein türkiser Geist läuft ihm voraus durch den Gegner hindurch, er selbst wartet auf der anderen Seite |  |
+| Second Blade | sq_second | Rare | 4,8 | Second Blade: ein Hieb, und genau in seiner Bahn schlägt eine zweite Klinge aus Licht nach |  |
+| Exposed Throat | c3_exposedthroat | Rare | 4,8 | der Kopf fliegt in den Nacken, ein waagrechter Zug, dahinter bricht der Halskragen in Stücke |  |
+| Combo: Twin Assassins | twinassassins | Rare | 4,8 | Zwillinge: er kommt von hinten, sein roter Zwilling von vorn. Erst sticht der eine, dann der andere |  |
+| Executioner's Mark | execmark | Rare | 4,8 | Executioner's Mark: brennt dem Gegner eine rote Raute mit Schädel auf, der zweite Hieb spaltet sie |  |
+| Combo: Strike and Fade | sq_strikefade | Rare | 4,8 | Strike and Fade: der Hieb sitzt, und mit derselben Drehung zerfällt er selbst zu Schattenblättern |  |
+| Death Blossom | deathblossom | Rare | 4,8 | stößt beide Klingen in den Boden, unter den Gegnern wächst eine Blüte aus Klingen, wird rot und zerspringt |  |
+| Serrated Edge | serrated | Rare | 4,8 | die Sägeklinge steckt, dreimal hin und her, der Riss wird jedes Mal länger |  |
+| Smoke Bomb | smokebomb | Epic | 4,8 | wirft die Bombe vor die eigenen Füße, der Rauch rollt in einer Bank über die Gegner |  |
+| Silent Night | silentnight | Epic | 4,9 | legt den Finger an den Mund: ein großer Mond geht hinter den Helden auf, das Mondlicht legt sich schwer auf die Gegner |  |
+| Veil of Night | veilnight | Epic | 4,9 | reißt ein Stück Nachthimmel wie ein Tuch hoch und wirft es über die ganze Gruppe |  |
+| Combo: Killing Rhythm | killingrhythm | Epic | 4,8 | schlägt mit beiden Klingen einen Takt, Schläge laufen als rote Linie nach vorn, jeder höher als der vorige |  |
+| Death Sentence | deathsentence | Epic | 4,8 | entrollt ein Todesurteil hinter dem letzten Gegner und nagelt es mit drei Dolchen fest: drei Hiebe stehen darauf |  |
+| Open Season | c3_openseason | Epic | 4,9 | gibt mit gesenktem Dolch die Jagd frei: aus seinem Umhangschatten brechen Schattenhunde hervor, hetzen über den Boden und umkreisen als Jagdkreis je einen Gegner |  |
+| Endless Edge | sq_endless | Epic | 4,8 | zwei Dolche fliegen in einer liegenden Acht um ihn, vorn herum und hinten herum, und hören nicht auf |  |
+| Same Cut, Faster | sq_again | Epic | 4,8 | derselbe Schnitt dreimal: jeder schneller, die alten bleiben in der Luft stehen, zuletzt fallen alle zusammen |  |
+| Contract Kill | contractkill | Epic | 4,8 | spießt den Vertrag mit rotem Siegel samt dem Gegner auf, das Blatt geht in Flammen auf: erledigt |  |
+| Executioner's Finale | execfinale | Epic | 4,8 | roter Vorhang hinter dem Gegner, ein Lichtkegel, der letzte Hieb fällt im Rampenlicht, dann schließt sich der Vorhang |  |
+| Bleed Out | c3_bleedout | Epic | 4,8 | sticht tief und zieht heraus: eine Fontäne steigt auf und fällt als Lache zu Boden |  |
+| Rhythmic Strike | rhythmicstrike | Epic | 4,8 | die Klingen schlagen im Herztakt: eine rote Pulslinie läuft durch den Gegner, beim zweiten Schlag reißt sie aus |  |
+| Combo: Blur of Steel | sq_blur | Epic | 4,8 | so schnell, dass man die Klinge mehrfach sieht: gestaffelte Abbilder im Fächer, bei jedem Treffer mehr |  |
+| Dance of Death | danceofdeath | Legendary | 4,9 | dreht sich, seine Schatten tanzen im Kreis um ihn, und über allen hebt sich der Tod selbst aus dem Dunkel |  |
+| Flawless Sequence | sq_perfect | Legendary | 4,8 | wirft fünf Dolche nacheinander in die Luft: sie bleiben hinter ihm als Stern stehen, Linien aus Licht verbinden sie |  |
+| Assassinate | assassinate | Legendary | 4,9 | Neumond über dem Gegner färbt sich rot, er fällt aus ihm herab, beide Klingen voran. Die Welt steht einen Augenblick still |  |
+| Final Execution | finalexec | Legendary | 4,8 | aus seinem Schatten wächst der Henker: ein riesiges Beil fällt hinter dem Gegner herab, der Hieb teilt das Bild |  |
+| Killing Thrust | sq_t_thrust | Legendary | 4,8 | Lanzenstoß: die Klinge wird zur roten Lanze, der Stoß geht ganz durch den Gegner und tritt vorn wieder aus |  |
+| The Final Cut | sq_final | Legendary | 4,9 | The Final Cut: ein Schnitt, danach Stille. Er steckt die Klinge weg, erst dann rutscht das Bild des Gegners auseinander |  |
+| Death Waltz | deathwaltz | Legendary | 4,8 | letzter Tanz: jeder Schlag eine Drehung um den Gegner, die Klinge zieht ein Rad aus Licht vorn und hinten herum |  |
+| Phantom Reaper | phantomreaper | Legendary | 4,9 | der Phantomschnitter: eine türkise Geistersense mäht dreimal, zuletzt steht der Tod selbst dahinter |  |
+| Combo: Two-Blade Verdict | sq_crosscut | Legendary | 4,8 | Urteil der zwei Klingen: die erste zieht einen großen roten Strich, die zweite kreuzt ihn, dann glüht das Kreuz auf und bricht |  |
+| Thousand Cuts | thousandcuts | Legendary | 4,9 | acht Schnitte aus wechselnden Winkeln, jeder bleibt als Lichtspur stehen, beim letzten gehen alle auf |  |
+
 ## Stand je Subklasse
 
 Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).
