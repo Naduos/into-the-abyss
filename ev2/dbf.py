@@ -46,8 +46,6 @@ const DBF_FX = {
     DBF_FX.ice(u, c, d + 140); },
   mark(u, c, d){ AX.icon(u, AXS.crosshair(c), [{transform:'scale(2.2) rotate(90deg)', opacity:0}, {transform:'scale(.95) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.75}, {transform:'scale(.7)', opacity:0}], 520, {cls:'ax-g', c, delay:d, z:27, ease:'cubic-bezier(.2,.9,.3,1)'});
     AX.ring(u, c, 60, {delay:d + 200, dur:360}); },
-  dream(u, c, d){ [0, 1, 2].forEach(i => AX.icon(u, DBS.zzz(c), [{transform:`translate(${i * 6}px,0) scale(${.5 + i * .2})`, opacity:0}, {transform:`translate(${12 + i * 10}px,${-14 - i * 12}px) scale(${.8 + i * .25})`, opacity:1, offset:.5}, {transform:`translate(${20 + i * 14}px,${-30 - i * 16}px) scale(${.9 + i * .3})`, opacity:0}], 640, {at:'top', dx:8, dy:6, delay:d + i * 110, z:27}));
-    AX.sparks(u, ['#fff', c, '#ffe9a8'], 5, {at:'top', dy:10, dist:30, sz:5, shape:'glint', delay:d + 100, dur:620}); AX.flash(u, c, {delay:d + 150, b:1.2, dur:500}); },
   owed(u, c, d){ AX.icon(u, DBS.tally(c), [{transform:'scale(1.6) rotate(-14deg)', clipPath:'inset(-20% 100% -20% -20%)', opacity:1}, {transform:'scale(1) rotate(-8deg)', clipPath:'inset(-20% -20% -20% -20%)', opacity:1, offset:.45}, {transform:'scale(1) rotate(-8deg)', clipPath:'inset(-20% -20% -20% -20%)', opacity:1, offset:.8}, {transform:'scale(.8) rotate(-8deg)', clipPath:'inset(-20% -20% -20% -20%)', opacity:0}], 560, {cls:'ax-g', c, dy:-22, delay:d, z:27}); },
   brittle(u, c, d){ AX.icon(u, DBS.crack(c), [{clipPath:'inset(0 0 100% 0)', opacity:1, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:1, offset:.45, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:0, transform:'scale(1.03)'}], 560, {delay:d, z:27});
     AX.sparks(u, [c, '#a89a80'], 6, {dir:Math.PI / 2, spread:1.4, dist:30, sz:4, shape:'shard', spin:5, grav:34, delay:d + 260, dur:420}); },
@@ -105,7 +103,6 @@ rep("    nffinish(c, g, t){", r"""    dbf(c, g, t, o = {}){                     
         ice:       () => { [2637, 3136, 3951].forEach((f, i) => TO(t + i * 0.05, f, f, 0.25, 0.04, 'triangle', true)); W(t, 4000, 6000, 0.2, 0.05, 3); },
         frozen:    () => { W(t, 1500, 400, 0.35, 0.12, 1); [1568, 2093, 2637, 3136].forEach((f, i) => TO(t + 0.1 + i * 0.04, f, f, 0.4, 0.04, 'triangle', true)); },
         mark:      () => { TO(t, 1200, 1200, 0.04, 0.06, 'square'); TO(t + 0.2, 1800, 1800, 0.05, 0.06, 'square'); TO(t + 0.2, 160, 80, 0.1, 0.12); },
-        dream:     () => { [784, 988, 1175].forEach((f, i) => TO(t + i * 0.11, f, f * 0.98, 0.45, 0.035, 'sine', true)); },
         owed:      () => { for(let i = 0; i < 4; i++) W(t + i * 0.06, 2500, 4000, 0.04, 0.09, 3); W(t + 0.26, 2000, 5000, 0.08, 0.12, 2); },
         brittle:   () => { for(let i = 0; i < 4; i++) W(t + i * 0.05, 3500 - i * 300, 2500, 0.03, 0.12, 3); TO(t, 200, 120, 0.1, 0.08); },
         drained:   () => { TO(t, 600, 150, 0.6, 0.07, 'triangle', true); W(t, 2000, 400, 0.5, 0.05, 1); },

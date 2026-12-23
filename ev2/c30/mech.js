@@ -540,56 +540,6 @@ function buddyGacha(ev){
   };
   step();
 }
-/* ---------- Nightmare: eigener Klang; ausgelöst durch Reality Distortion (9+): größerer, böserer Riss ---------- */
-{ const _sk = nightmareSkull; let lastT = 0; nightmareSkull = function(e){
-    if(PREVIEW || !e || !e.el) return;
-    const rift = (e.nmBoost || 1) > 1, now = performance.now();
-    if(now - lastT > 140){ lastT = now; try { AUDIO.sfx(rift ? 'nmrift' : 'nmare'); } catch(x){} }   // mehrere gleichzeitig (AoE): nur ein Klang
-    if(rift && !gxOff()) return c3NmRift(e);
-    return _sk.apply(this, arguments); }; }
-/* Nightmare-Schädel: genau über der HP-Leiste des Gegners durchsichtiger (Maske folgt der Animation Bild für Bild) */
-function c3NmMask(sk0, e){
-  const sk = sk0.querySelector('svg') || sk0;                               // Maske aufs SVG, damit der Schein (Filter am Rahmen) nicht abgeschnitten wird
-  const tick = () => {
-    if(!sk.isConnected) return;
-    const bar = e.el && (e.el.querySelector('.bars') || e.el.querySelector('.hp'));
-    if(bar){ const r = bar.getBoundingClientRect(), s = sk.getBoundingClientRect(), bw = sk.offsetWidth || (sk.width && sk.width.baseVal && sk.width.baseVal.value) || sk0.offsetWidth, k = bw ? s.width / bw : 1;
-      if(k > 0.01 && r.width){ const x = (r.left - s.left) / k - 2, y = (r.top - s.top) / k - 2, w = r.width / k + 4, h = r.height / k + 4;
-        const m = `linear-gradient(#000,#000) 0 0 / 100% 100% no-repeat, linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)) ${x}px ${y}px / ${w}px ${h}px no-repeat`;
-        sk.style.webkitMask = m; sk.style.mask = m; sk.style.webkitMaskComposite = 'source-out'; sk.style.maskComposite = 'subtract'; } }
-    requestAnimationFrame(tick); };
-  tick();
-}
-function c3NmRift(e){
-  const sp = e.el.querySelector('.sprite') || e.el, T = 2300;
-  const W = document.createElement('div'); W.className = 'nmrift';
-  const tear = (d, w) => `<path d="${d}" class="nr-tb" stroke-width="${w + 3}"/><path d="${d}" class="nr-tc" stroke-width="${w}"/>`;
-  W.innerHTML = `<svg class="nr-tear" viewBox="0 0 100 100" preserveAspectRatio="none">
-      ${tear('M50 48 L44 36 L47 27 L39 14 L42 4', 2.2)}${tear('M50 48 L60 40 L66 44 L78 30 L92 26', 2)}${tear('M50 48 L58 58 L54 68 L63 80 L60 96', 2.2)}
-      ${tear('M50 48 L38 54 L30 50 L18 62 L6 64', 1.8)}${tear('M47 27 L56 22', 1.1)}${tear('M54 68 L44 74', 1.1)}${tear('M66 44 L70 56', 1)}</svg>
-    <div class="nr-ring"></div><div class="nr-ring r2"></div>
-    <div class="nr-skull"><svg viewBox="-4 -14 126 146"><defs>
-      <radialGradient id="nrG" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#3a1240"/><stop offset=".65" stop-color="#0c0310"/><stop offset="1" stop-color="#000"/></radialGradient>
-      <radialGradient id="nrM" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5ab0"/><stop offset=".6" stop-color="#c8186a"/><stop offset="1" stop-color="#3a0420" stop-opacity="0"/></radialGradient></defs>
-      <g class="nr-smoke" fill="#0a0410"><path d="M26 96 Q14 120 30 132 Q34 114 42 104Z"/><path d="M92 96 Q104 120 88 132 Q84 114 76 104Z"/><path d="M52 112 Q48 126 59 134 Q70 126 66 112Z"/></g>
-      <path d="M26 30 Q4 20 0 -10 Q14 10 34 18Z M92 30 Q114 20 118 -10 Q104 10 84 18Z" fill="#0a0410" stroke="#000" stroke-width="1.5"/>
-      <ellipse class="nr-maw" cx="59" cy="99" rx="23" ry="9" fill="url(#nrM)"/>
-      <g class="nr-jaw"><path d="M30 94 Q32 120 59 122 Q86 120 88 94 L82 94 L78 103 L73 95 L68 104 L63 96 L59 105 L55 96 L50 104 L45 95 L40 103 L36 94Z" fill="url(#nrG)" stroke="#000" stroke-width="2"/></g>
-      <path d="M59 6 C26 6 12 30 14 56 C15 70 22 78 28 84 L30 94 L36 94 L40 101 L44 94 L48 102 L52 94 L56 102 L59 94 L62 102 L66 94 L70 102 L74 94 L78 101 L82 94 L88 94 L90 84 C96 78 103 70 104 56 C106 30 92 6 59 6Z" fill="url(#nrG)" stroke="#000" stroke-width="2"/>
-      <path class="nr-crk" d="M59 7 L54 20 L62 29 L55 41 M62 29 L70 33" fill="none" stroke="#d04aff" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M22 56 C22 44 34 42 43 45 C51 48 50 60 46 67 C42 73 29 73 25 67Z M96 56 C96 44 84 42 75 45 C67 48 68 60 72 67 C76 73 89 73 93 67Z" fill="#000"/>
-      <path d="M26 48 L44 54 M92 48 L74 54" stroke="#000" stroke-width="4" stroke-linecap="round"/>
-      <g class="nr-eye"><circle cx="36" cy="59" r="12" fill="#ff2a6a" opacity=".28"/><circle cx="82" cy="59" r="12" fill="#ff2a6a" opacity=".28"/>
-        <ellipse cx="36" cy="59" rx="5.5" ry="4.2" fill="#ff3a7a"/><ellipse cx="82" cy="59" rx="5.5" ry="4.2" fill="#ff3a7a"/><path d="M36 56 V62 M82 56 V62" stroke="#2a0010" stroke-width="1.6"/></g>
-      <path d="M59 71 L51 85 L59 82 L67 85Z" fill="#000"/></svg></div>`;
-  for(let i = 0; i < 9; i++){ const m = document.createElement('i'); m.className = 'nr-mote'; m.style.cssText = `--x:${(i / 8 - .5) * 150 + (Math.random() * 16 - 8)}px;--h:${70 + Math.random() * 70}px;--d:${(.25 + Math.random() * .55).toFixed(2)}s`; W.appendChild(m); }
-  e.el.appendChild(W); setTimeout(() => W.remove(), T + 100);
-  sp.animate([{filter:'none', transform:'none'}, {filter:'brightness(.35) saturate(2.2) hue-rotate(-40deg) drop-shadow(-4px 0 0 #ff2a8a) drop-shadow(4px 0 0 #6a3aff)', transform:'translateX(-4px) skewX(-6deg)', offset:.06},
-    {filter:'brightness(1.6) drop-shadow(5px 0 0 #ff2a8a) drop-shadow(-5px 0 0 #6a3aff)', transform:'translateX(5px) skewX(5deg)', offset:.1}, {filter:'brightness(.4) drop-shadow(0 0 14px #c83aff)', transform:'translateX(-2px)', offset:.15},
-    {filter:'brightness(.55) drop-shadow(0 0 16px #c83aff)', transform:'none', offset:.55}, {filter:'none', transform:'none'}], {duration:T * .8, easing:'ease-out'});
-  const V = document.createElement('div'); V.className = 'nr-vign'; const r = sp.getBoundingClientRect(); V.style.cssText = `--x:${r.left + r.width / 2}px;--y:${r.top + r.height / 2}px`;
-  document.body.appendChild(V); V.animate([{opacity:0}, {opacity:1, offset:.14}, {opacity:.8, offset:.5}, {opacity:0}], {duration:1500, easing:'ease-in-out', fill:'forwards'}); setTimeout(() => V.remove(), 1600);
-}
 /* ---------- Guardian's Oath: Bindung endet mit dem Kampf, schwebendes Schild vor dem Geschützten ---------- */
 { const _fs = krFightStart; krFightStart = function(h){ if(h) delete h.kxOath; return _fs.apply(this, arguments); }; }
 const C3_OSHIELD = `<svg viewBox="0 0 60 72"><defs><linearGradient id="c3osG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset=".5" stop-color="#ffe27a" stop-opacity=".38"/><stop offset="1" stop-color="#8ac4ff" stop-opacity=".45"/></linearGradient></defs>

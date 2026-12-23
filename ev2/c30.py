@@ -590,23 +590,6 @@ R("""    parts.push(`<span class="ip atk taunted">${SVG.sword(.62)}${tx}</span>`
     L.push([SVG.sword(.5), `Taunted: also attacks <b>${tn.name}</b> for <b>${tx}</b> damage`]);""",
   """    parts.push(`<span class="ip atk at-normal${e.status.weak ? ' weakened' : ''}">${ATK_SVG.normal(.95)}${tx}</span>`);
     L.push([ATK_SVG.normal(.5), `Taunted: also attacks <b>${tn.name}</b> for <b>${tx}</b> damage`]);""")
-# 30.11. abends: Nightmare bekommt eigenen Klang; Reality-Distortion-Nightmare (9+) ein größerer, böserer Riss-Klang
-R("""    chainbrk(c, g, t){                                    // Boss-Kette reißt""", """    nmare(c, g, t){                                       // Nightmare: dunkles Einatmen, dissonantes Brummen, ein fahler Halbton-Glockenschlag
-      { const n = noiseSrc(c, t, t + 0.9), x = bp(c, 700, 2.2), e = gainEnv(c, t, 0.22, 0.06, 0.05, 0.55); x.frequency.setValueAtTime(700, t); x.frequency.exponentialRampToValueAtTime(180, t + 0.8); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
-      [73.4, 77.8].forEach(f => { const o = osc(c, 'sine', f, t + 0.05, t + 1.3), og = decayEnv(c, t + 0.05, 0.18, 0.075, 1); o.frequency.exponentialRampToValueAtTime(f * 0.86, t + 1.2); o.connect(og); og.connect(g.sfx); });
-      [hz(81), hz(82)].forEach(f => { const tt = t + 0.2, og = decayEnv(c, tt, 0.004, 0.022, 0.9); osc(c, 'triangle', f, tt, tt + 1).connect(og); og.connect(g.sfxRev); og.connect(g.sfx); });
-    },
-    nmrift(c, g, t){                                      // Reality Distortion → Nightmare: Glitch-Stottern, Realität reißt, tiefer Einschlag, Tritonus-Schwaden
-      [0, 0.04, 0.07, 0.12, 0.15, 0.21].forEach((d, i) => { const tt = t + d, n = noiseSrc(c, tt, tt + 0.03), x = bp(c, [3200, 5200, 2400, 6000, 3800, 4600][i], 3), e = decayEnv(c, tt, 0.001, 0.05, 0.025); n.connect(x); x.connect(e); e.connect(g.sfx); });
-      { const n = noiseSrc(c, t, t + 0.32), x = bp(c, 500, 5), e = gainEnv(c, t, 0.26, 0.07, 0.02, 0.03); x.frequency.setValueAtTime(500, t); x.frequency.exponentialRampToValueAtTime(1400, t + 0.3); n.connect(x); x.connect(e); e.connect(g.sfx); }
-      { const tt = t + 0.12, n = noiseSrc(c, tt, tt + 0.36), x = hp(c, 1400), e = gainEnv(c, tt, 0.16, 0.09, 0.02, 0.16); x.frequency.setValueAtTime(1400, tt); x.frequency.exponentialRampToValueAtTime(6500, tt + 0.2); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
-      { const tt = t + 0.3, o = osc(c, 'sine', 96, tt, tt + 1.2), og = decayEnv(c, tt, 0.004, 0.24, 0.95); o.frequency.exponentialRampToValueAtTime(34, tt + 0.7); o.connect(og); og.connect(g.sfx);
-        const n = noiseSrc(c, tt, tt + 0.12), x = lp(c, 420), ng = decayEnv(c, tt, 0.002, 0.16, 0.12); n.connect(x); x.connect(ng); ng.connect(g.sfx); }
-      [110, 155.6, 116.5].forEach((f, i) => { const tt = t + 0.32, o = osc(c, 'sawtooth', f, tt, tt + 1.8), x = lp(c, 520, 2), og = decayEnv(c, tt, 0.22, 0.03, 1.35); o.frequency.setValueAtTime(f, tt); o.frequency.exponentialRampToValueAtTime(f * 0.94, tt + 1.6); o.connect(x); x.connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
-      [hz(80), hz(86)].forEach(f => { const tt = t + 0.34, og = decayEnv(c, tt, 0.003, 0.028, 1.2); osc(c, 'triangle', f, tt, tt + 1.3).connect(og); og.connect(g.sfxRev); og.connect(g.sfx); });
-    },
-    chainbrk(c, g, t){                                    // Boss-Kette reißt""")
-R("""  const SFX_LEN = {chainbrk:1.4, """, """  const SFX_LEN = {nmare:1.2, nmrift:1.9, chainbrk:1.4, """)
 # 30.11. abends: Guardian's Oath – gebundener Verbündeter: halber Schaden an den Thornwarden, Angreifer bekommen dessen Thorns; Vorschau, Status, Schild
 R("""  if(x.oath && r && r !== h){ r.kxOath = h.id; if(!PREVIEW){ floatText(r, "Guardian's Oath", 'blk'); try { plOathFx(h, r); } catch(e){} } }""",
   """  if(x.oath && r && r !== h){ r.kxOath = h.id; if(!PREVIEW){ try { plOathFx(h, r); } catch(e){} updateUnit(r); } }""")
@@ -1320,4 +1303,5 @@ R("""    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""", """    if(krBleedTick(e)){ await sleep(350); if(e.hp <= 0){ killEnemy(e); await sleep(300); continue; } if(e.boss) await checkBossPhase(e); }
     if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""")
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'nightmarefx.js').read() + '\n</script>' + s[_i:]   # 23.12.: Dream und Nightmare auf Gegnern (Mond, Auge, Tentakel); eigenes Skript hinter dem Hauptskript, braucht DBF_FX und HRS
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen

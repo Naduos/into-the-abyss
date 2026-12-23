@@ -79,31 +79,6 @@
 @keyframes bsTw{0%,74%{opacity:0;transform:scale(.2) rotate(0)}79%{opacity:1;transform:scale(1.25) rotate(45deg)}88%,100%{opacity:0;transform:scale(.3) rotate(90deg)}}
 .bschain .bsc.broke,.bschain .bsc.broke .bsc-sheen,.bschain .bsc.broke .bsc-tw{animation:none}
 .bschain .bsc.broke .bsc-tw{opacity:0}
-/* Reality-Distortion-Nightmare: Riss, Schockwelle, großer Schädel mit Kiefer */
-.nmrift{position:absolute;inset:0;pointer-events:none;z-index:25}
-.nr-tear{position:absolute;left:-14%;top:-8%;width:128%;height:112%;overflow:visible;filter:drop-shadow(0 0 6px #ff3aff) drop-shadow(0 0 14px #8a1aff);animation:nrTear 2.3s ease-out forwards}
-.nr-tear path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:140;stroke-dashoffset:140;animation:nrDraw .32s .02s ease-out forwards}
-.nr-tear .nr-tb{stroke:#05000a}.nr-tear .nr-tc{stroke:#ffb0ff}
-@keyframes nrDraw{to{stroke-dashoffset:0}}
-@keyframes nrTear{0%{opacity:1}60%{opacity:1}100%{opacity:0}}
-.nr-ring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid #c83aff;box-shadow:0 0 18px #c83aff,inset 0 0 14px #ff2a8a;opacity:0;animation:nrRing .9s .25s ease-out forwards}
-.nr-ring.r2{border-color:#ff2a8a;animation-delay:.42s;border-width:2px}
-@keyframes nrRing{0%{opacity:0;transform:scale(.15)}12%{opacity:1}100%{opacity:0;transform:scale(2.6)}}
-.nr-skull{position:absolute;left:50%;top:-58px;width:186px;height:214px;margin-left:-93px;filter:drop-shadow(0 0 12px #b02aff) drop-shadow(0 0 30px #3a0050);animation:nrSkull 2.3s ease-out forwards}
-.nr-skull svg{display:block;width:100%;height:100%;overflow:visible}
-@keyframes nrSkull{0%{opacity:0;transform:translateY(40px) scale(.3)}12%{opacity:0;transform:translateY(40px) scale(.3)}24%{opacity:1;transform:translateY(-8px) scale(1.16)}
-  30%{transform:translate(-3px,0) scale(1)}33%{transform:translate(3px,0) scale(1.02)}36%{transform:translate(0,0) scale(1)}68%{opacity:1;transform:translateY(-6px) scale(1.03)}100%{opacity:0;transform:translateY(-54px) scale(1.3)}}
-.nr-skull .nr-jaw{animation:nrJaw 2.3s ease-out forwards}
-@keyframes nrJaw{0%,26%{transform:translateY(0)}36%{transform:translateY(11px)}44%{transform:translateY(9px)}58%{transform:translateY(12px)}78%{transform:translateY(2px)}100%{transform:translateY(0)}}
-.nr-skull .nr-maw{opacity:0;animation:nrMaw 2.3s ease-out forwards;transform-box:fill-box;transform-origin:center}
-@keyframes nrMaw{0%,26%{opacity:0;transform:scaleY(.3)}36%{opacity:1;transform:scaleY(1.5)}58%{opacity:.9;transform:scaleY(1.6)}80%{opacity:0;transform:scaleY(.4)}100%{opacity:0}}
-.nr-skull .nr-eye{opacity:0;animation:nrEye 2.3s ease-out forwards}
-@keyframes nrEye{0%,22%{opacity:0}28%{opacity:1}34%{opacity:.3}38%{opacity:1}70%{opacity:1}100%{opacity:0}}
-.nr-skull .nr-crk{stroke-dasharray:60;stroke-dashoffset:60;animation:nrDraw .3s .7s ease-out forwards;filter:drop-shadow(0 0 3px #d04aff)}
-.nr-skull .nr-smoke{opacity:0;transform-origin:59px 120px;animation:nmSmoke 2.1s .25s ease-out forwards}
-.nr-mote{position:absolute;left:50%;bottom:20%;width:9px;height:9px;margin-left:var(--x);border-radius:50%;background:#0a0410;box-shadow:0 0 7px #b02aff,0 0 2px #ff2a8a;opacity:0;animation:nrMote 1.5s var(--d) ease-out forwards}
-@keyframes nrMote{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(calc(-1 * var(--h))) scale(1.3)}}
-.nr-vign{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 90px,#14001e88 230px,#050008cc 100%)}
 /* Guardian's Oath: transparentes Schild schwebt vor dem geschützten Helden */
 .sprite > .c3oshield{position:absolute;right:-18px;top:26%;width:54px;height:66px;pointer-events:none;z-index:6;opacity:.9;filter:drop-shadow(0 0 8px #ffe27a) drop-shadow(0 0 2px #fff6c8);animation:c3osIn .5s ease-out,c3osBob 3.2s ease-in-out .5s infinite}
 .sprite > .c3oshield svg{display:block;width:100%;height:100%}
@@ -140,8 +115,6 @@
 /* Element-Kostenform (Blitz, Feuer, Eis …) auf nicht spielbaren Karten: kein grauer Kasten, sondern die Form selbst grau */
 .card.unplayable .cost.m2c{background:none!important;border:none!important}
 .card.unplayable .cost.m2c>svg{filter:grayscale(1) brightness(.55) drop-shadow(0 2px 3px rgba(0,0,0,.7))}
-/* Nightmare-Schädel (normal und Reality Distortion): ganz leicht durchsichtig, HP-Leiste bleibt normal */
-.nmskull svg,.nr-skull svg{opacity:.8}
 #titleScreen .ti-ver{position:absolute;right:18px;bottom:12px;z-index:4;font:600 12px/1 Cinzel,serif;letter-spacing:.06em;color:#e9dcc0;opacity:.42;pointer-events:none;text-shadow:0 1px 2px #000}
 /* ===== Ladebildschirm (Run fortsetzen) ===== */
 #c3Load{position:fixed;inset:0;z-index:100000;background:#05030a;opacity:0;transition:opacity .45s ease;font-family:Cinzel,serif;color:#e9dcc0;overflow:hidden}
