@@ -147,7 +147,7 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/brawler.js` . Video: `bilder/pruefung/angri
 
 | Subklasse | D | Angriff | Note alt | Neu | Note neu |
 |---|---|---|---|---|---|
-| Knockout Champion | 190, Durchbohren +190 | Counter Punch | 2,6 | Zwei Wipper am Platz, langer Ausfallschritt, gerade Rechte auf den Rumpf, die Linke bleibt in der Deckung | 4,8 |
+| Knockout Champion | 190, Durchbohren +190 | Counter Punch | 2,6 | Flammender Schlag: tief in die Hocke, die Faust entzündet sich, langer Ausfallschritt mit Flammenschweif, Feuer hinter und vor dem Gegner (Gesicht frei), die andere Hand tief in der Deckung, Bodenring, Brandfleck, die Faust dampft aus; drei Größen ab 10, 15 und 20 Fury (oder doppelter Schaden = größte), Folgeschläge kleiner und kürzer, Riesen tiefer getroffen | 4,8 |
 | | | Kombination | 2,6 | Gerade, linker Haken, Körpertreffer aus der Hocke, linker Aufwärtshaken, Schwinger. Der Gegner kippt je nach Schlag anders | 4,8 |
 | | | K.O. (das Ziel stirbt am ersten Schlag) | 2,6 | Taucht ab, Aufwärtshaken mit dem ganzen Körper, der Gegner hebt ab | 4,9 |
 | | | Überladen (ab 15 Fury, All-In) | 2,6 | Der Arm kreist zweimal, dann der Hammer von oben, Riss im Boden | 4,7 |
