@@ -7,5 +7,6 @@ _CA += ['barbarian', 'gladiator']   # braucht templar.js (gemeinsame Ritterkarte
 _CA += ['assassin']   # Nightblade samt gemeinsamen Assassin-Karten in eigener Fassung
 _CA += ['celestial']   # samt gemeinsamen Mage-Karten in eigener Fassung
 _CA += ['thief']   # samt gemeinsamen Assassin-Karten in eigener Fassung
+_CA += ['../trapart']   # Fallen am Boden: nach allen Klassen (haengt sich an deren Fallenkarten), neue Klassen davor eintragen
 _CA += ['dim']   # zuletzt: wartende Helden erst nach ihrer Animation abdunkeln
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claude/ev2/c30/card_anim/' + _f + '.js', encoding='utf-8').read() for _f in _CA) + '\n</script>' + s[_i:]
