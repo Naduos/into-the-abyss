@@ -22,7 +22,7 @@ const S = HR.sng = HR.sng || (() => {
       + P(`M${X(-6)} -4.8 Q${X(-3.2)} -7.6 ${X(1.6)} -5.6 Q${X(4.4)} -4.2 ${X(2.8)} -2 Q${X(.4)} -1.2 ${X(-2.4)} -2.6 Q${X(-4.6)} -1.4 ${X(-5.4)} 1`, lt(sk, .1), 1.4) + F(`M${X(-6.4)} -3 L${X(-3.6)} -3.6 L${X(-4.4)} 2 L${X(-6.4)} 2Z`, lt(sk, .06)) + '</g>'; };
   return {lim, mixp, near, pose, leg, mic, grip}; })();
 const {lim, pose, mic, grip} = S;
-const J = {pel:[60, 108], neck:[65, 72], shR:[43, 82], elR:[28, 100], haR:[46, 109], shL:[87, 81], elL:[104, 96], haL:[119, 80], hipR:[51, 112], knR:[43, 132], anR:[37, 149], hipL:[70, 112], knL:[81, 131], anL:[84, 149], ft:[8.8, 19.4, 8]};
+const J = {pel:[60, 108], neck:[65, 72], shR:[43, 82], elR:[28, 100], haR:[46, 109], shL:[87, 81], elL:[104, 96], haL:[119, 80], hipR:[51, 112], knR:[47.6, 130.4], anR:[37, 149], hipL:[70, 112], knL:[81, 131], anL:[84, 149], ft:[8.8, 19.4, 8]};
 const SK = '#925c38', SKd = '#4a2a16', JK = '#2e2e3a', JKd = '#121218', JKl = '#555568', OR = '#ff8226', ORd = '#b04a0c', JE = '#3c5f9e', JEd = '#1d3056', WH = '#f4f5f8', SI = '#d6dbe4', MA = 62, NC = 11, G = k => `url(#drp${k})`;
 
 const al = (A, B, s) => at(A[0], A[1], ang(A, B) - 90, 1, s);
@@ -42,8 +42,8 @@ function svg(){
   const lg = (s, v = '', o) => { const h = J['hip' + s], k = J['kn' + s], a = J['an' + s], [x, y] = a, m = s === 'R' ? 1 : -1;
     return part('foot' + s + v, form(`M${x - 6} ${y - 7} L${x + 6} ${y - 7} Q${x + 8} ${y - 2.4} ${x + 13} ${y - 1} Q${x + 19} ${y + .6} ${x + 19.4} ${y + 5} V${y + 8} H${x - 8.6} Q${x - 10} ${y} ${x - 6} ${y - 7}Z`, G('W'), F(`M${x + 8} ${y - 3} Q${x + 7} ${y + 2} ${x + 9} ${y + 5} H${x + 22} V${y - 3}Z`, '#fff') + F(`M${x - 8} ${y + 2.4} Q${x} ${y + 3.6} ${x + 8.6} ${y - 3.4} L${x + 11.4} ${y - 1.4} Q${x + 4} ${y + 5.6} ${x - 8.6} ${y + 4.8}Z`, G('O')) + F(`M${x - 11} ${y + 4.8} H${x + 22} V${y + 10} H${x - 11}Z`, '#c6cad4') + L(`M${x - 10} ${y + 4.8} H${x + 20}`, LN, 1.3) + L(`M${x + 3.4} ${y - 4.8} L${x + 8} ${y - 6} M${x + 5.6} ${y - 2.6} L${x + 10.4} ${y - 4}`, LN, 1.3) + sd(`M${x - 12} ${y + 5.6} H${x + 22} V${y + 10} H${x - 12}Z`, .2), 2.2), o)
       + part('thigh' + s + v, seg(h, k, 11.4, 10, G('B'), {sh:-1, bulge:1.04, so:.26, in:q => L(`M${q(.2, .5 * m)} L${q(.74, .42 * m)}`, '#86a8e4', 1.4, .45)}), o)
-      + part('shank' + s + v, seg(k, S.mixp(k, a, .6), 10, 8.8, G('B2'), {join:1, sh:-1, bulge:1.02, so:.26, in:q => L(`M${q(-.16, -.7)} Q${q(.12, 0)} ${q(-.1, .6)} M${q(.5, -.8)} Q${q(.8, -.1)} ${q(.46, .5)}`, JEd, 1.5, .85)})
-        + al(S.mixp(k, a, .62), a, form('M-9.6 -1.6 Q0 1 9.6 -1.6 L10.2 5.2 Q0 8.4 -10.2 5.2Z', '#7c9fdc', sd('M-1 -4 V12 H-13 V-4Z', .24) + L('M-9 3.2 Q0 6 9 3.2', '#c4d6f6', 1, .7), 2)), o); };
+      + part('shank' + s + v, seg(k, S.mixp(k, a, .6), 10, 8.8, G('B2'), {join:1, sh:-1, bulge:1.02, so:.26, in:q => L(`M${q(-.16, -.7)} Q${q(.12, 0)} ${q(-.1, .6)} M${q(.5, -.8)} Q${q(.8, -.1)} ${q(.46, .5)}`, JEd, 1.5, .85)}), o)
+      + part('cuf' + s + v, al(S.mixp(k, a, .62), a, form('M-9.6 -1.6 Q0 1 9.6 -1.6 L10.2 5.2 Q0 8.4 -10.2 5.2Z', '#7c9fdc', sd('M-1 -4 V12 H-13 V-4Z', .24) + L('M-9 3.2 Q0 6 9 3.2', '#c4d6f6', 1, .7), 2)), o); };
   const pelv = part('pelv', form('M40 104 H82 L82.4 116 Q74 121 63 121.4 Q50 121.6 39.4 117Z', JE, sd('M68 100 H90 V126 H64Z', .24), 0) + L('M62 121 Q63 117 61.4 113', JEd, 1.5));
   /* Jacke offen, Shirt mit Krone, Bund mit orangem Streifen */
   const torso = part('torso', form('M55 60 L55 74 Q64 84 76 73 L77 60Z', G('K'), sd('M52 64 Q66 76 80 62 V80 H52Z', .3), 2)
@@ -89,8 +89,11 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, {...c}), ph = c.ph * W2
   T.pelv = {p:J.pel, P:T.hips.P, a:g('pr') + H.a * .35};
   T.hood = {p:J.neck, P:on(H, J.neck), a:H.a}; T.chn = {p:[66, 74], P:on(H, [66, 74]), a:H.a * .5 - g('chain') + 1.2 * Math.sin(ph - .8)};
   /* Sitzen: ab der Mitte des Falls liegen die Beine vor der Jacke (eigene Teile ...F), sonst waeren sie verdeckt */
+  /* Knie beugen nach vorn: ab tiefer Beuge hebt sich die Ferse, die Fussspitze bleibt am Boden */
+  for(const s of ['R', 'L']){ const q = T['foot' + s], w = Math.max(0, T['shank' + s].a - 10) * .5; if(w > 0){ q.a += w; q.P = [q.P[0], q.P[1] - Math.max(0, 19.4 * Math.sin(w * HR.R) - 8 * (1 - Math.cos(w * HR.R)))]; } }
   const st = g('sit'), fr = st > .4; for(const s of ['L', 'R']){ const l = s === 'L', o = T.hips.P; if(st > 0){ const h = [o[0] + (l ? 16 : 4), o[1] + (l ? .4 : 1.6)]; T['thigh' + s].P = S.mixp(T['thigh' + s].P, h, st); S.leg(T, J, s, st, [h[0] + (l ? 19.6 : 18.8), h[1] - (l ? 5.4 : 7) + g('kb')], [h[0] + (l ? 38 : 35.6), (l ? 145.6 : 146.6) - 4 * Math.sin(Math.PI * st)], l ? -76 : -70); }
-    for(const p of ['thigh', 'shank', 'foot']){ T[p + s + 'F'] = {...T[p + s], op:fr ? 1 : 0}; T[p + s].op = fr ? 0 : 1; } }
+    { /* Umschlag dreht sich nur halb mit dem Schienbein, er liegt auf dem Schuh auf */ const k = J['kn' + s], a = J['an' + s], q = T['shank' + s], C0 = S.mixp(k, a, .62); T['cuf' + s] = {p:C0, P:on(q, C0), a:q.a - .6 * (1 - st) * S.near(90, ang(k, a) + q.a)}; }
+    for(const p of ['thigh', 'shank', 'cuf', 'foot']){ T[p + s + 'F'] = {...T[p + s], op:fr ? 1 : 0}; T[p + s].op = fr ? 0 : 1; } }
   /* Haende: Spur hx* schaltet hart um. mf = 1: Mikrofon frei */
   const mf = g('mf') > .5, fa = T.foreL.a, ma = g('ma') + H.a, hm = T.handL; hm.a = ma; const op = (k, v) => { T[k].op = v ? 1 : 0; };
   T.hdL = {p:J.haL, P:hm.P, a:g('dla') + fa * .3}; op('handL', !mf); op('hdL', mf);
@@ -108,7 +111,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, {...c}), ph = c.ph * W2
   T.shw = {p:[62, 157], P:[62 + g('shx'), 157], a:0, sx:1 + g('shs')};
   return T; }
 const ad = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'dissrapper', hard:/^(thigh.F?|shank.F?|foot.F?|handL|hdL|handR|hdR|mth|mO|mE|lid)$/, T:3.6, J, solve, svg,
+const FIG = {key:'dissrapper', hard:/^(thigh.F?|shank.F?|cuf.F?|foot.F?|handL|hdL|handR|hdR|mth|mO|mE|lid)$/, T:3.6, J, solve, svg,
   /* Ruhe: wippt zweimal je Durchlauf im Takt, Kopf nickt gegen den Koerper, die Zeigehand tippt mit */
   breath(c, k){ const w = c.ph * W2, bo = (1 - Math.cos(w * 2)) / 2; ad(c, 'hy', (2 * bo - .3) * k); ad(c, 'hx', 1.3 * Math.sin(w) * k); ad(c, 'tw', (-1.6 + .9 * Math.sin(w - .4)) * k); ad(c, 'ts', .012 * (1 - bo) * k); ad(c, 'hd', (1 + 2.6 * Math.sin(w * 2 - 1.2)) * k); ad(c, 'hdy', .7 * bo * k); ad(c, 'sur', .6 * bo * k); ad(c, 'ry', 1.6 * Math.sin(w * 2 - .8) * k); ad(c, 'rx', .8 * Math.sin(w - .8) * k); ad(c, 'ra', 3 * Math.sin(w * 2 - 1.4) * k); ad(c, 'ly', 1.1 * Math.sin(w * 2 - 2) * k); ad(c, 'ma', 1.6 * Math.sin(w - 1) * k); const q = c.ph % 1; ad(c, 'lid', (q > .62 && q < .654 ? 1 : 0) * k); },
   lag:{chain:{src:c => (c.hx || 0) + (c.tw || 0) * .9, w:8, z:.16, g:1.5}, sway:{src:c => (c.lx || 0) + (c.hx || 0), w:5.4, z:.2, g:.7}}, clips:{}};
@@ -138,7 +141,7 @@ K.death = {D:5, hold:true, calm:[[0, 0], [.12, 1]], ev:[[.05, 'hit'], [1.28, 'mi
   lx:[[0, 0], [.16, -5, 'o'], [.55, -8], [1, 6, 's'], [1.7, 6], [2.1, 0], [2.52, -22, 'i'], [3.2, -30], [5, -30]], ly:[[0, 0], [.16, 6, 'o'], [.55, 14], [1, -3, 's'], [1.7, -2], [2.1, 14], [2.52, 12, 'i'], [3.2, 17], [5, 17]], ma:[[0, 0], [.16, -16, 'o'], [.55, 20], [1, 28, 's'], [5, 28]], mf:[[0, 0], [1.06, 0], [1.08, 1, 'h'], [5, 1]],
   mx:[[0, 123.6], [1.07, 123.6], [1.34, 127, 'l'], [1.56, 127, 'l'], [1.72, 127.6, 'l'], [2, 128], [5, 128]], my:[[0, 74.2], [1.07, 74.2], [1.34, 150.6, 'i'], [1.45, 143, 'o'], [1.56, 150.6, 'i'], [1.64, 148, 'o'], [1.72, 150.6, 'i'], [5, 150.6]], mia:[[0, 25], [1.07, 25], [1.34, 22, 'l'], [1.56, 32, 'l'], [1.72, 27, 'l'], [5, 27]], dla:[[0, -40], [1.08, -40], [1.7, -30], [2.2, 10], [3, 60], [5, 60]],
   rx:[[0, 0], [.16, 9, 'o'], [.55, 10], [1.1, 2], [1.7, 2], [2.1, -10], [2.52, -6, 'i'], [5, -6]], ry:[[0, 0], [.16, -9, 'o'], [.55, -12], [1.1, 6], [1.7, 6], [2.1, 4], [2.52, 3.5, 'i'], [5, 5]], fh:[[0, 0], [.08, 0], [.1, 1, 'h'], [5, 1]], fha:[[0, 20], [.16, 26], [.55, 30], [1.1, 140], [2.1, 170], [2.52, 128], [5, 122]],
-  fra:[[0, 0], [1.7, 0], [2.05, 18], [2.5, 0]], fry:[[0, 0], [1.7, 0], [2.05, -6], [2.5, 0]], kfr:[[0, 0], [1.1, 0], [1.12, 1, 'h'], [5, 1]], sit:[[0, 0], [2.05, 0], [2.52, 1, 'q'], [5, 1]], kb:[[0, 0], [2.5, 0], [2.66, -1.6, 'o'], [2.9, 0], [5, 0]], jaw:[[0, 0], [.04, 0], [.06, 1, 'h'], [.42, 1], [.44, 0, 'h'], [5, 0]], eh:[[0, 0], [2.5, 0], [2.52, 1, 'h'], [2.9, 1], [2.92, 0, 'h'], [5, 0]], lid:[[0, 0], [.04, 0], [.06, 1, 'h'], [.4, 1], [.42, 0, 'h'], [3.1, 0], [3.12, 1, 'h'], [5, 1]], brw:[[0, 0], [.5, -1.6], [1.2, -2], [2.5, -1], [3.2, 1]],
+  fra:[[0, 0], [1.7, 0], [2.05, 18], [2.5, 0]], fry:[[0, 0], [1.7, 0], [2.05, -6], [2.5, 0]], sit:[[0, 0], [2.05, 0], [2.52, 1, 'q'], [5, 1]], kb:[[0, 0], [2.5, 0], [2.66, -1.6, 'o'], [2.9, 0], [5, 0]], jaw:[[0, 0], [.04, 0], [.06, 1, 'h'], [.42, 1], [.44, 0, 'h'], [5, 0]], eh:[[0, 0], [2.5, 0], [2.52, 1, 'h'], [2.9, 1], [2.92, 0, 'h'], [5, 0]], lid:[[0, 0], [.04, 0], [.06, 1, 'h'], [.4, 1], [.42, 0, 'h'], [3.1, 0], [3.12, 1, 'h'], [5, 1]], brw:[[0, 0], [.5, -1.6], [1.2, -2], [2.5, -1], [3.2, 1]],
   cpx:[[0, 0], [2.5, 0], [3.6, 1.4, 'i'], [5, 1.4]], cpy:[[0, 0], [2.52, 0], [2.62, -3, 'o'], [2.76, 0, 'i'], [3.1, .4], [3.6, 2, 'i'], [5, 2]], cpa:[[0, 0], [2.5, 0], [3.1, 1], [3.6, 5, 'i'], [5, 5]], wv:[[0, 0], [5, 0]], fb:[[0, 0], [1.34, 0], [2.3, 1.22, 'o'], [5, 1.22]], clx:46, cl:[[0, 0], [2.48, 0], [2.5, .05, 'h'], [3.4, 1, 'o'], [5, 1]], shx:[[0, 0], [2, 0], [2.52, -2], [5, -2]], shs:[[0, 0], [2, 0], [2.52, .1], [5, .1]]}};
 const art = reg(FIG); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {}).dissrapper = art;
 })();
