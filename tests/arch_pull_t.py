@@ -9,10 +9,10 @@ POS="""(()=>{ const r=heroList().filter(h=>h.el).map(h=>{ const s=h.el.querySele
  return {f:S.formation.join(','), p:r}; })()"""
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    b=await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
     pg=await b.new_page(viewport={'width':1280,'height':720}); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://'+GAME); await pg.wait_for_timeout(1500)
+    await pg.route(__import__('re').compile(r'^(https?|wss?):'), lambda r: r.abort()); await pg.goto('file://'+GAME); await pg.wait_for_timeout(1500)
     await pg.evaluate("OPT.speed=1; dispatch({t:'start', seed:9, roles:%s, party:%s, specs:%s, mode:'solo'})"%(json.dumps({k:'host' for k in PARTY}), json.dumps(PARTY), json.dumps({k:SPECS[k] for k in PARTY})))
     for i in range(80):
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
