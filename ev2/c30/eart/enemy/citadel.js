@@ -270,7 +270,7 @@ reg('workmaster', 'Workmaster', 'Summoner', (st = {}) => { const id = uid('cwm',
 reg('assemblyline', 'Assembly Line', 'Summoner', (st = {}) => { const id = uid('cal', st), a = ani(st);
   const d = defs(cdefs(id) + lg(id + 'y', '#ffe050', '#e0a810') + rg(id + 'dr', BR[0], BR[2], .36, .3, .85) + glowG(id + 'bc', '#ff8a2a', .9) + rg(id + 'bl', '#fff0a0', '#ff6a1a', .4, .35, .8));
   const Y = U(id, 'y'), stripe = (x0, y0, x1, y1) => `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="#1a1a1a" stroke-width="5" stroke-dasharray="4 4"/>`;
-  const wheels = [[18, 136], [56, 136], [94, 136]].map(([x, y]) => C(x, y, 9, U(id, 'k'), 1.8) + C(x, y, 3.4, BR[1], 1) + `<g transform="translate(${x} ${y})">${line('M-6 0 H6 M0 -6 V6', '#8a8e9a', 1.2, .8)}${anim(a, spinA(2, -1))}</g>`).join('');
+  const wheels = [[18, 136], [56, 136], [94, 136]].map(([x, y]) => C(x, y, 9, U(id, 'k'), 1.8) + C(x, y, 3.4, BR[1], 1) + `<g transform="translate(${x} ${y})"><g>${line('M-6 0 H6 M0 -6 V6', '#8a8e9a', 1.2, .8)}${anim(a, spinA(2, -1))}</g></g>`).join('');
   const chassis = P('M2 112 L110 112 L112 130 L0 130Z', Y, 2.2) + `<path d="M4 124 L108 124" stroke="#1a1a1a" stroke-width="6" stroke-dasharray="6 6"/>` + rivets([[8, 116], [104, 116]], BR[0], 1.2);
   const tower = P('M84 30 L108 30 L110 112 L82 112Z', U(id, 'k'), 2.2) + P('M86 40 L106 40 L106 60 L86 60Z', '#1e2028', 1.2) + C(92, 50, 2.4, '#5aff8a', 1) + C(100, 50, 2.4, '#ff4a3a', 1) + rivets([[88, 104], [104, 104]], BR[0], 1.2)
     + `<g>${glow(96, 22, 14, id + 'bc')}${blink(a, .7, .3)}</g>` + P('M90 30 L102 30 L100 18 Q96 14 92 18Z', U(id, 'bl'), 1.6);

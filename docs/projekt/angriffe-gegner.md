@@ -127,7 +127,7 @@ Haken in `citadel_fx.js`: `curseFx` wartet nur noch (320 ms, Rost 360 ms), wenn 
 | Steam Medic | Kleine Dampfwolke | 2,6 | Bellows Puff: Blasebalg stößt einen Dampfring aus, springt weiter (4,7) |
 | Rust Alchemist | Phiole im Bogen, gut lesbar | 3,1 | Vial Toss: orange Phiole zerspringt (4,8), Acid Flask: grüne Säure läuft herunter (4,7), Corroding Mist: flacher Rostschwaden rollt durch die Reihe und quillt an jedem Helden hoch (4,7) |
 | Smog Weaver | Kleine grüne Wölkchen | 2,6 | Gas Jet: Kette grüner Flammen (4,7), Soot Splash: Rußklumpen aus dem Hut (4,7), Choking Smog: Smoghände drücken zu (4,7) |
-| Tesla Coil | Blitz klar, dünn | 3,1 | Lightning Arc: verzweigter Blitz tastet sich vor und wechselt dreimal hart die Form, Funken springen an Kugel und Ziel über (4,8), Arc Storm: ein Kugelblitz je Held (4,7) |
+| Tesla Coil | Blitz klar, dünn | 3,1 | Lightning Arc: verzweigter Blitz tastet sich vor und wechselt dann zweimal hart die Form, Funken springen an Kugel und Ziel über (4,8), Arc Storm: ein Kugelblitz je Held (4,7) |
 | Boiler Imp | Dampfkugel klein | 2,8 | Steam Bolt: Dampfkomet mit Glutkern (4,8), Scald: Ventilrohr fährt vor jedem Helden aus dem Boden (4,7) |
 | Rivet Gunner | Mündung und Niete klein | 2,9 | Rivet Shot: große Niete steckt fest (4,7), Rivet Spray: Garbe aus der Trommel (4,7), Through-Rivet: glühende Niete durch beide (4,8) |
 | Steam Harpooner | Harpune lesbar, Körper starr | 3,2 | Harpoon: steckt und schwingt nach (4,8), Chain Harpoon: Kette durch beide, wird eingezogen (4,8), Scattershot: kleine Anker (4,7) |
