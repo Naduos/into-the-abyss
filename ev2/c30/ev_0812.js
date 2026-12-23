@@ -195,19 +195,6 @@ function bwApply(u){
 }
 { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && !u.hero) bwApply(u); } catch(x){} return r; }; }
 
-/* Angriffs-Animationen des Wardens (Schlag mit dem Klöppel) */
-(() => { const A = window.EATK, L = window.EATK_LIB; if(!A || !L) return;
-  const GD = ['#e8b840', '#fff0a0', '#caa040'], m = o => Object.assign({t:'melee', up:60, down:-35, lunge:46, lean:8, snd:'atk:hammer', trail:'#e8c860'}, o);
-  A.bellwarden = {moves:{
-    single:m({imp:{cols:GD, shape:['spark', 'shard'], n:9, spd:44, size:4, slash:'#fff0a0'}}),
-    multi:m({alt:'back', imp:{cols:GD, shape:'spark', n:7, spd:40, size:3.6}}),
-    splash:m({lunge:52, imp:{cols:GD, shape:['spark', 'shard'], n:10, spd:48, size:4.2, shake:3}}),
-    area:{t:'slam', up:60, down:-30, shake:5, wave:{n:10, shape:'puff', cols:['#d8d8e8', '#a8a8b8'], size:6, h:30}},
-    block:{t:'guard', up:30, shell:{kind:'hex', col:'#caa040', n:10}, snd:'block'},
-    buff:{t:'power', col:'#e8b840', cols:GD, snd:'warcry'},
-  }};
-})();
-
 /* ---------- Der Kampf ---------- */
 EV3_VMOD.bell = (h, post) => {
   const g = evL([60, 75, 90, 105]); h.gold += g; post.gold += g;

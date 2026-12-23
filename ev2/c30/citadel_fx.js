@@ -1,8 +1,6 @@
 /* ===== CITADEL FX (06.12., Phase 2): Laufzeit der 16 normalen Citadel-Gegner + Drone =====
    Gegner-Daten: c30/citadel_enemies.js (vor BT eingesetzt), Figuren: c30/eart/enemy/citadel.js (Waffe/Arm in <g class="cwpn cw-…">).
-   - Angriff: die Waffe bewegt sich bei jedem Treffer (CSS an .lunge), Fernkämpfer springen nicht vor (kleiner Rückstoß) und schießen
-     ein Geschoss, das genau zum Schaden (sleep 130) ankommt. Einzel / Mehrfach (letzter Treffer nur etwas größer, kein Extra-Klang) /
-     Area als Band über die Heldenreihe / Pierce fliegt durch. Mehrere Ziele gleichzeitig = übereinander.
+   - Angriffe: seit 23.12. in enemy_atk/citadel*.js (ENATK). Hier bleibt nur die kurze Wartezeit der Fernkämpfer (RANGED) und der Flüche, damit das Kampftempo gleich bleibt.
    - Tod: Figur ruckelt und sackt ab, zerfällt in Zahnräder + Dampf, je Typ ein eigenes Teil (Sägeblatt rollt, Zylinder fällt …) + Klang.
      Auch Elites/Boss der Citadel bekommen den Citadel-Todesklang (AUDIO 'death' mit b:'citadel').
    - Beschwörung der Drone: Dampfwolke + Funken + Ratschen-Klang.
@@ -17,38 +15,13 @@ const CITFX = (() => {
   const off = () => (typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD);
   const spd = () => Math.min(8, Math.max(.25, (typeof OPT !== 'undefined' && +OPT.speed) || 1));
   const T = ms => ms / spd();
-  const OL = '#140d0a', NS = 'http://www.w3.org/2000/svg';
+  const OL = '#140d0a';
   const log = [];                                                    // [art, key, ms] – für Tests
   const note = (k, a) => { log.push([k, a, Math.round(performance.now())]); if(log.length > 300) log.shift(); };
 
-  /* ---------- Stil: Waffen-Bewegung je Art, Fernkämpfer ohne Vorsprung ---------- */
+  /* ---------- Stil ---------- */
   const RANGED = ['rivetgunner','harpooner','rustalchemist','smogweaver','teslacoil','boilerimp','workmaster','steammedic','drone'];
   const css = `
-.cwpn{transform-box:view-box}
-.unit.enemy.lunge .cwpn.cw-slam{animation:citSlam .36s cubic-bezier(.3,.1,.3,1)}
-.unit.enemy.lunge .cwpn.cw-punch{animation:citPunch .32s cubic-bezier(.3,.1,.3,1)}
-.unit.enemy.lunge .cwpn.cw-saw{animation:citSaw .32s ease-out}
-.unit.enemy.lunge .cwpn.cw-thrust{animation:citThrust .3s ease-out}
-.unit.enemy.lunge .cwpn.cw-slash{animation:citSlash .32s cubic-bezier(.3,.1,.3,1)}
-.unit.enemy.lunge .cwpn.cw-recoil{animation:citRecoil .3s ease-out}
-.unit.enemy.lunge .cwpn.cw-throw{animation:citThrow .34s cubic-bezier(.3,.1,.3,1)}
-.unit.enemy.lunge .cwpn.cw-pump{animation:citPump .32s ease-out}
-.unit.enemy.lunge .cwpn.cw-charge{animation:citCharge .32s ease-out}
-.unit.enemy.citwind .cwpn.cw-recoil,.unit.enemy.citwind .cwpn.cw-throw{animation:citAim .2s ease-out forwards}
-.unit.enemy.citwind .cwpn.cw-charge{animation:citGlow .2s ease-out forwards}
-@keyframes citSlam{0%{transform:none}38%{transform:rotate(48deg)}62%{transform:rotate(-14deg)}100%{transform:none}}
-@keyframes citPunch{0%{transform:none}30%{transform:rotate(-12deg)}58%{transform:rotate(38deg) translate(-4px,0)}100%{transform:none}}
-@keyframes citSaw{0%{transform:none}45%{transform:translate(-14px,2px) rotate(-6deg)}100%{transform:none}}
-@keyframes citThrust{0%{transform:none}25%{transform:translate(5px,0)}55%{transform:translate(-16px,0)}100%{transform:none}}
-@keyframes citSlash{0%{transform:none}30%{transform:rotate(-40deg)}62%{transform:rotate(30deg)}100%{transform:none}}
-@keyframes citRecoil{0%{transform:none}20%{transform:translate(7px,-2px) rotate(4deg)}100%{transform:none}}
-@keyframes citThrow{0%{transform:none}30%{transform:rotate(-34deg)}60%{transform:rotate(26deg)}100%{transform:none}}
-@keyframes citPump{0%{transform:none}35%{transform:scale(.8,1.08)}70%{transform:scale(1.12,.94)}100%{transform:none}}
-@keyframes citCharge{0%{transform:none;filter:none}35%{transform:scale(1.14);filter:brightness(1.6)}100%{transform:none;filter:none}}
-@keyframes citAim{to{transform:rotate(-6deg) translate(3px,0)}}
-@keyframes citGlow{to{transform:scale(1.08);filter:brightness(1.4)}}
-${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:citKick .3s ease-out}
-@keyframes citKick{30%{transform:translateX(6px)}}
 .unit.enemy.citdie .sprite{animation:citDie .5s ease-in forwards}
 @keyframes citDie{0%{transform:none}12%{transform:translate(-3px,0) rotate(-2deg)}24%{transform:translate(3px,0) rotate(2deg)}36%{transform:translate(-2px,1px)}100%{transform:translate(0,14px) scale(.96,.86);filter:brightness(.7)}}
 .citp{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
@@ -58,18 +31,8 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
   /* ---------- Geometrie ---------- */
   const spr = u => u && u.el && (u.el.querySelector('.sprite') || u.el);
   const rect = el => { const r = el && el.getBoundingClientRect(); return r && r.width ? r : null; };
-  const ctr = (u, fy = .48) => { const r = rect(spr(u)); return r ? [r.left + r.width / 2, r.top + r.height * fy, r] : null; };
-  const zz = () => { try { return stageScale(); } catch(x){ return 1; } };
-  /* Mündung: Anteil im Rechteck der Waffe (Blick nach links) */
-  const MUZ = {rivetgunner:[0, .45], harpooner:[0, .3], rustalchemist:[.2, .1], smogweaver:[0, .35], teslacoil:[.5, .42], boilerimp:[.1, .1],
-    workmaster:[.1, .1], steammedic:[0, .55], drone:[.1, .95], assemblyline:[0, .7]};
-  function muzzle(e){ const k = keyOf(e), w = e.el && e.el.querySelector('.cwpn'), r = rect(w) || rect(spr(e)); if(!r) return null;
-    const m = MUZ[k] || [0, .5]; return [r.left + r.width * m[0], r.top + r.height * m[1]]; }
   const layer = ms => { const L = gxLayer('citfx', T(ms) + 200); return L; };
   const div = (L, html, x, y) => { const d = document.createElement('div'); d.className = 'citp'; d.innerHTML = html; d.style.transform = `translate(${x}px,${y}px)`; L.appendChild(d); return d; };
-  const svgEl = (L) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', innerWidth); s.setAttribute('height', innerHeight); s.style.cssText = 'position:absolute;left:0;top:0;overflow:visible'; L.appendChild(s); return s; };
-  const path = (s, d, col, w, x = {}) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('stroke', col); p.setAttribute('stroke-width', w); p.setAttribute('fill', x.fill || 'none');
-    p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); if(x.dash) p.setAttribute('stroke-dasharray', x.dash); s.appendChild(p); return p; };
 
   /* ---------- kleine Bilder (Geschosse, Teile) – Mittelpunkt (0,0), Blick/Flug nach links ---------- */
   const sv = (w, h, body) => `<svg width="${w}" height="${h}" viewBox="${-w / 2} ${-h / 2} ${w} ${h}" style="margin:${-h / 2}px 0 0 ${-w / 2}px">${body}</svg>`;
@@ -77,17 +40,9 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
       d += `${i ? 'L' : 'M'}${p(r, a - w * .55)}L${p(r + th, a - w * .38)}L${p(r + th, a + w * .38)}L${p(r, a + w * .55)}`; }
     return `<path d="${d}Z" fill="${fill}" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/><circle r="${(r * .42).toFixed(1)}" fill="${hole}" stroke="${OL}" stroke-width="1"/>`; };
   const IMG = {
-    rivet: s => sv(70 * s, 12 * s, `<g transform="scale(${s})"><path d="M10 0 H34" stroke="#fff6d8" stroke-width="3" opacity=".35" stroke-linecap="round"/><path d="M-11 -3 L4 -3 L4 -5.5 Q10 -5.5 10 0 Q10 5.5 4 5.5 L4 3 L-11 3 L-13 0Z" fill="#c8ccd4" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-9 -1.2 H2" stroke="#fff" stroke-width=".8" opacity=".35"/><path d="M5 -3.5 Q8 -3 8.5 0" stroke="#e0a845" stroke-width="1.4" fill="none"/></g>`),
-    harpoon: s => sv(44 * s, 16 * s, `<g transform="scale(${s})"><path d="M-6 0 L20 0" stroke="${OL}" stroke-width="4.4" stroke-linecap="round"/><path d="M-6 0 L20 0" stroke="#b8bec8" stroke-width="2.4" stroke-linecap="round"/><path d="M-20 0 L-8 -6 L-10 0 L-8 6Z" fill="#dfe4ec" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-8 -4 L-2 -8 L-4 -2Z M-8 4 L-2 8 L-4 2Z" fill="#b8bec8" stroke="${OL}" stroke-width="1.1"/></g>`),
-    needle: s => sv(64 * s, 8 * s, `<g transform="scale(${s})"><path d="M12 0 H30" stroke="#c8fff0" stroke-width="2" opacity=".4" stroke-linecap="round"/><path d="M-14 0 L8 -2.4 L12 0 L8 2.4Z" fill="#e8f4f0" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="-14" r="1.4" fill="#7affe8"/></g>`),
-    flask: s => sv(24 * s, 30 * s, `<g transform="scale(${s})"><path d="M-3 -13 L3 -13 L3 -6 Q10 -2 10 5 Q10 13 0 13 Q-10 13 -10 5 Q-10 -2 -3 -6Z" fill="#d8f0f0" stroke="${OL}" stroke-width="1.5"/><path d="M-9 3 Q0 0 9 3 Q10 12 0 12 Q-10 12 -9 3Z" fill="#d86a24"/><path d="M-4 -15 L4 -15 L4 -12 L-4 -12Z" fill="#6a3a1a" stroke="${OL}" stroke-width="1"/></g>`),
-    wrench: s => sv(40 * s, 40 * s, `<g transform="scale(${s}) rotate(-30)"><path d="M-2.8 14 L2.8 14 L3 -12 L-3 -12Z" fill="#c8ccd4" stroke="${OL}" stroke-width="1.5"/><path d="M-8 -12 Q-10 -24 0 -26 L-1 -18 L3 -18 L4 -26 Q12 -24 8 -12Z" fill="#c8ccd4" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-5 14 Q0 20 5 14 L4 20 L-4 20Z" fill="#c8ccd4" stroke="${OL}" stroke-width="1.3"/></g>`),
-    ball: (s, c1, c2) => sv(30 * s, 30 * s, `<defs><radialGradient id="cib${c1.slice(1)}" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fff8e0"/><stop offset=".45" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><circle r="${8 * s}" fill="url(#cib${c1.slice(1)})" stroke="${OL}" stroke-width="1.4"/><circle r="${13 * s}" fill="${c1}" opacity=".22"/>`),
     puff: (s, col = '#eef0f4') => sv(40 * s, 32 * s, `<g transform="scale(${s})" fill="${col}" stroke="${OL}" stroke-width="1.3" opacity=".9"><circle cx="-7" cy="3" r="7"/><circle cx="6" cy="4" r="7.5"/><circle cx="0" cy="-3" r="8.5"/></g>`),
     gear: (s, fill, k = 8) => sv(26 * s, 26 * s, `<g transform="scale(${s})">${G(8, k, fill)}</g>`),
     spark: (s, c = '#ffd84a') => sv(26 * s, 26 * s, `<g transform="scale(${s})" stroke="${c}" stroke-width="2" stroke-linecap="round">${[[-9, -6], [-4, -11], [5, -10], [10, -3], [-10, 3], [7, 6], [0, 10]].map(([a, b]) => `<path d="M${a * .3} ${b * .3} L${a} ${b}"/>`).join('')}</g><circle r="${2.8 * s}" fill="#fff6c0"/>`),
-    ring: (s, c) => sv(60 * s, 60 * s, `<circle r="${22 * s}" fill="none" stroke="${c}" stroke-width="${3 * s}" opacity=".8"/><circle r="${22 * s}" fill="none" stroke="${OL}" stroke-width="${1 * s}" opacity=".4"/>`),
-    slash: (s, c) => sv(60 * s, 60 * s, `<path d="M${-18 * s} ${-16 * s} Q${6 * s} ${-6 * s} ${16 * s} ${18 * s}" stroke="${OL}" stroke-width="${7 * s}" fill="none" stroke-linecap="round" opacity=".5"/><path d="M${-18 * s} ${-16 * s} Q${6 * s} ${-6 * s} ${16 * s} ${18 * s}" stroke="${c}" stroke-width="${3.6 * s}" fill="none" stroke-linecap="round"/>`),
     shard: (s, c) => sv(14 * s, 14 * s, `<path d="M${-5 * s} ${-4 * s} L${5 * s} ${-2 * s} L${-1 * s} ${5 * s}Z" fill="${c}" stroke="${OL}" stroke-width="1" opacity=".9"/>`),
     drop: (s, c) => sv(12 * s, 16 * s, `<path d="M0 ${-6 * s} Q${5 * s} ${2 * s} 0 ${5 * s} Q${-5 * s} ${2 * s} 0 ${-6 * s}Z" fill="${c}" stroke="${OL}" stroke-width="1"/>`),
   };
@@ -138,103 +93,6 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
   const pop = (L, html, x, y, ms, o = {}) => { const d = div(L, html, x, y);
     d.animate([{transform:`translate(${x}px,${y}px) scale(${o.s0 ?? .4}) rotate(0deg)`, opacity:1}, {transform:`translate(${x + (o.dx || 0)}px,${y + (o.dy || 0)}px) scale(${o.s1 ?? 1.2}) rotate(${o.rot || 0}deg)`, opacity:0}],
       {duration:ms, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards', delay:o.delay || 0}); return d; };
-  const bolt = (s, x0, y0, x1, y1, col, w, seg = 7, jag = 14) => { let d = `M${x0} ${y0}`; const nx = -(y1 - y0), ny = x1 - x0, ln = Math.hypot(nx, ny) || 1;
-    for(let i = 1; i < seg; i++){ const t = i / seg, j = (i % 2 ? 1 : -1) * jag * (.4 + Math.random() * .6); d += ` L${x0 + (x1 - x0) * t + nx / ln * j} ${y0 + (y1 - y0) * t + ny / ln * j}`; }
-    d += ` L${x1} ${y1}`; const a = path(s, d, OL, w + 3), b = path(s, d, col, w), c = path(s, d, '#ffffff', w * .35);
-    return [a, b, c]; };
-  const fadeOut = (els, ms, delay = 0) => els.forEach(el => el.animate([{opacity:1}, {opacity:0}], {duration:ms, delay, fill:'forwards'}));
-
-  /* ---------- Treffer-Effekte am Ziel ---------- */
-  function impact(L, kind, x, y, s, ms){
-    const z = s;
-    if(kind === 'clang'){ pop(L, IMG.spark(1.3 * z), x, y, T(260)); pop(L, IMG.ring(.9 * z, '#ffd84a'), x, y, T(300), {s0:.3, s1:1.1}); }
-    else if(kind === 'saw'){ for(let i = 0; i < 3; i++) pop(L, IMG.spark(.8 * z, i % 2 ? '#ffd84a' : '#ffb040'), x + (i - 1) * 8 * z, y + (i - 1) * 6 * z, T(240), {dx:-14 * z, dy:-10 * z + i * 8 * z, delay:T(i * 40)}); }
-    else if(kind === 'steam'){ pop(L, IMG.puff(1.1 * z), x, y, T(380), {s0:.5, s1:1.4, dy:-12 * z}); pop(L, IMG.ring(.8 * z, '#e8ecf2'), x, y, T(300), {s0:.3, s1:1.2}); }
-    else if(kind === 'stab'){ pop(L, IMG.spark(.8 * z, '#7affe8'), x, y, T(220), {s0:.5, s1:1}); }
-    else if(kind === 'slash'){ pop(L, IMG.slash(1 * z, '#e89a5a'), x, y, T(260), {s0:.7, s1:1.1}); }
-    else if(kind === 'rust'){ pop(L, IMG.puff(1 * z, '#d07a3a'), x, y, T(420), {s0:.4, s1:1.4, dy:-8 * z}); for(let i = 0; i < 3; i++) pop(L, IMG.drop(.9 * z, '#c0602a'), x + (i - 1) * 10 * z, y, T(360), {dy:22 * z, s0:1, s1:.7, delay:T(60 + i * 30)}); }
-    else if(kind === 'smog'){ pop(L, IMG.puff(1.1 * z, '#8ac86a'), x, y, T(460), {s0:.4, s1:1.5, dy:-10 * z}); }
-    else if(kind === 'zap'){ pop(L, IMG.spark(1 * z, '#c8b0ff'), x, y, T(220), {s0:.6, s1:1.2}); }
-    else if(kind === 'burn'){ pop(L, IMG.puff(1 * z), x, y, T(380), {s0:.5, s1:1.3, dy:-12 * z}); pop(L, IMG.spark(.8 * z, '#ff8a2a'), x, y, T(240)); }
-  }
-
-  /* ---------- Angriffs-Rezepte je Gegner: proj = Geschoss, imp = Treffer, band = Area-Band ---------- */
-  const R = {
-    brassgolem:  {imp:'clang', snd:'clank'}, gatehouse:{imp:'clang', snd:'clank'}, sawrunner:{imp:'saw', snd:'saw'}, pistonbrute:{imp:'steam', snd:'piston'},
-    clockspider: {imp:'stab', snd:'stab'}, springheel:{imp:'slash', snd:'stab', leap:1}, oilcan:{imp:'clang', snd:'clank'}, assemblyline:{imp:'clang', snd:'stamp', band:'sparks'},
-    rivetgunner: {proj:'rivet', imp:'clang', snd:'shot'}, harpooner:{proj:'harpoon', imp:'clang', snd:'harpoon', chain:1},
-    rustalchemist:{proj:'flask', imp:'rust', snd:'glass', lift:60}, smogweaver:{proj:'smog', imp:'smog', snd:'smog'},
-    teslacoil:   {proj:'bolt', imp:'zap', snd:'zap', band:'bolts'}, boilerimp:{proj:'steamball', imp:'burn', snd:'steam', band:'steam'},
-    workmaster:  {proj:'wrench', imp:'clang', snd:'throw', lift:40}, steammedic:{proj:'smogw', imp:'steam', snd:'smog'}, drone:{proj:'zap', imp:'zap', snd:'zap'},
-  };
-  const PROJ = {
-    rivet: s => IMG.rivet(1.5 * s), harpoon: s => IMG.harpoon(1.35 * s), flask: s => IMG.flask(1.1 * s), wrench: s => IMG.wrench(1 * s),
-    smog: s => IMG.puff(.95 * s, '#8ac86a'), smogw: s => IMG.puff(.95 * s), steamball: s => IMG.ball(1.25 * s, '#ff9a3a', '#c0301e'), needle: s => IMG.needle(1.4 * s),
-  };
-  /* ein Treffer (k von n) eines Angriffs */
-  function hitFx(e, it, k, n){
-    if(off()) return; const key = keyOf(e), r = R[key]; if(!r) return;
-    const tg = (() => { try { return atkTargets(e, it).filter(([h]) => h && !h.dead); } catch(x){ return []; } })(); if(!tg.length) return;
-    const z = zz(), last = n > 1 && k === n - 1, s = z * (last ? 1.18 : 1), type = atkOf(it) || 'normal', flight = 118;
-    const L = layer(900); const SV = svgEl(L);
-    note('hit', key + ':' + type + ':' + k);
-    if(k === 0) snd(r.snd, key === 'drone' && it.atk === 'pierce' ? {needle:1} : {});
-    const src = muzzle(e) || ctr(e);
-    const mainT = tg[0][0], P1 = ctr(mainT, .45);
-    if(type === 'aoe'){                                                  // Area: Band über die ganze Heldenreihe
-      const rs = tg.map(([h]) => rect(spr(h))).filter(Boolean); if(!rs.length) return;
-      const x0 = Math.min(...rs.map(q => q.left)) - 16 * z, x1 = Math.max(...rs.map(q => q.right)) + 16 * z, y0 = Math.min(...rs.map(q => q.top + q.height * .25)), y1 = Math.max(...rs.map(q => q.top + q.height * .7));
-      const band = r.band || 'steam', ym = (y0 + y1) / 2;
-      if(band === 'bolts'){ const els = []; if(src) els.push(...bolt(SV, src[0], src[1], x1, ym, '#c8b0ff', 2.6 * s, 8, 16 * z));
-        for(let i = 0; i < 3; i++) els.push(...bolt(SV, x1, y0 + (y1 - y0) * (i + .5) / 3, x0, y0 + (y1 - y0) * ((i + 1) % 3 + .5) / 3, i % 2 ? '#b8f0ff' : '#e0d0ff', 2.2 * s, 10, 12 * z));
-        els.forEach(p => p.style.opacity = 0); setTimeout(() => { els.forEach(p => p.style.opacity = 1); fadeOut(els, T(240), T(80)); }, T(flight - 40));
-        tg.forEach(([h]) => { const c = ctr(h); if(c) setTimeout(() => impact(L, 'zap', c[0], c[1], s), T(flight)); }); }
-      else if(band === 'steam'){ const nP = Math.max(4, Math.round((x1 - x0) / (46 * z)));
-        for(let i = 0; i < nP; i++){ const px = x1 - (x1 - x0) * i / (nP - 1), py = ym + ((i % 2) - .5) * 18 * z;
-          pop(L, IMG.puff(1.2 * s), px, py, T(420), {s0:.3, s1:1.5, dy:-14 * z, delay:T(flight * .5 + i * 18)}); }
-        tg.forEach(([h]) => { const c = ctr(h); if(c && it.burn) setTimeout(() => impact(L, 'burn', c[0], c[1], s), T(flight)); }); }
-      else if(band === 'sparks'){ const nP = Math.max(5, Math.round((x1 - x0) / (34 * z)));
-        for(let i = 0; i < nP; i++){ const px = x0 + (x1 - x0) * (i + .5) / nP, d = div(L, IMG.spark(1 * s, i % 2 ? '#ffd84a' : '#ff9a3a'), px, y0 - 40 * z); d.style.opacity = 0;
-          setTimeout(() => fly(d, px, y0 - 40 * z, px - 6 * z, ym + 10 * z, T(160), {fade:.7}), T(flight * .3 + (i % 3) * 30)); } }
-      return;
-    }
-    const pierceTo = type === 'pierce' && tg[1] ? ctr(tg[1][0], .45) : null;
-    const extra = type === 'splash' ? tg.slice(1).map(([h]) => ctr(h, .45)).filter(Boolean) : [];
-    if(!r.proj){                                                        // Nahkampf: Treffer-Effekt am Ziel zum Schaden
-      setTimeout(() => { if(P1) impact(L, r.imp, P1[0] + 6 * z, P1[1], s); if(pierceTo) impact(L, r.imp, pierceTo[0], pierceTo[1], s * .8); extra.forEach(c => impact(L, r.imp, c[0], c[1], s * .75)); }, T(flight));
-      return; }
-    if(!src || !P1) return;
-    const pj = key === 'drone' && type === 'pierce' ? 'needle' : r.proj;
-    const shoot = (P, sc, ms, through) => {
-      if(pj === 'bolt' || pj === 'zap'){ const els = bolt(SV, src[0], src[1], P[0], P[1], pj === 'zap' ? '#8affb0' : '#c8b0ff', (pj === 'zap' ? 1.8 : 2.6) * sc, 6, 10 * z);
-        els.forEach(p => p.style.opacity = 0); setTimeout(() => { els.forEach(p => p.style.opacity = 1); fadeOut(els, T(200), T(60)); }, T(ms - 50));
-        if(through){ const t2 = bolt(SV, P[0], P[1], through[0], through[1], '#c8b0ff', 2 * sc, 5, 8 * z); t2.forEach(p => p.style.opacity = 0); setTimeout(() => { t2.forEach(p => p.style.opacity = 1); fadeOut(t2, T(200), T(60)); }, T(ms)); }
-        return; }
-      const kind = pj, d = div(L, PROJ[kind](sc), src[0], src[1]);
-      const aim = ['rivet', 'harpoon', 'needle'].includes(kind), spin = kind === 'wrench' ? -720 : kind === 'flask' ? -360 : 0;
-      if(through){                                                     // Pierce: fliegt durch das erste Ziel (genau zum Schaden) weiter
-        const end = [through[0] - 70 * z, through[1]], d1 = Math.hypot(P[0] - src[0], P[1] - src[1]), d2 = Math.hypot(end[0] - P[0], end[1] - P[1]), f = d1 / (d1 + d2 || 1);
-        const rot = Math.atan2(end[1] - P[1], end[0] - P[0]) * 180 / Math.PI + 180, rot0 = Math.atan2(P[1] - src[1], P[0] - src[0]) * 180 / Math.PI + 180;
-        const a = d.animate([{transform:`translate(${src[0]}px,${src[1]}px) rotate(${rot0}deg)`, opacity:1}, {transform:`translate(${P[0]}px,${P[1]}px) rotate(${rot0}deg)`, opacity:1, offset:f},
-          {transform:`translate(${end[0]}px,${end[1]}px) rotate(${rot}deg)`, opacity:0}], {duration:T(ms) / f, fill:'forwards'}); a.onfinish = () => d.remove(); }
-      else { const a = fly(d, src[0], src[1], P[0], P[1], T(ms), {aim, spin, lift:(r.lift || 0) * z, sc:kind.startsWith('smog') ? t => .6 + t * .7 : null}); a.onfinish = () => d.remove(); }
-      if(r.chain){ const cl = path(SV, '', OL, 4.2 * sc), ch = path(SV, '', '#a8aeb8', 2.2 * sc, {dash:`${4 * sc} ${3 * sc}`}), t0 = performance.now(), dur = T(ms);   // Kette folgt der Harpune
-        const step = () => { const q = Math.min(1, (performance.now() - t0) / dur), x = src[0] + (P[0] - src[0]) * q, y = src[1] + (P[1] - src[1]) * q, dd = `M${src[0]} ${src[1]} L${x} ${y}`;
-          cl.setAttribute('d', dd); ch.setAttribute('d', dd); if(q < 1) requestAnimationFrame(step); else fadeOut([cl, ch], T(240), T(60)); }; step(); }
-    };
-    shoot(P1, s, flight, pierceTo);
-    extra.forEach(c => shoot(c, s * .75, flight));
-    setTimeout(() => { impact(L, r.imp, P1[0], P1[1], s); if(pierceTo) impact(L, r.imp, pierceTo[0], pierceTo[1], s * .8); extra.forEach(c => impact(L, r.imp, c[0], c[1], s * .75)); }, T(flight));
-  }
-  /* Fluch ohne Schaden (Corroding Mist, Choking Smog): Wolke wandert über die Heldenreihe */
-  async function curseFx(e, it){
-    const key = keyOf(e); if(off() || !key) return; const z = zz(), L = layer(1200), src = muzzle(e) || ctr(e);
-    const tg = (() => { try { return atkTargets(e, it).filter(([h]) => h && !h.dead); } catch(x){ return []; } })(); if(!tg.length || !src) return;
-    const col = it.rust ? '#d07a3a' : '#8ac86a'; note('curse', key); snd(it.rust ? 'glass' : 'smog');
-    if(it.rust){ const P = ctr(tg[Math.floor(tg.length / 2)][0], .3); if(P){ const d = div(L, IMG.flask(.9 * z), src[0], src[1]); fly(d, src[0], src[1], P[0], P[1] - 30 * z, T(220), {spin:-360, lift:70 * z}).onfinish = () => d.remove(); } }
-    tg.forEach(([h], i) => { const c = ctr(h, .4); if(c) pop(L, IMG.puff(1.4 * z, col), c[0], c[1], T(560), {s0:.3, s1:1.6, dy:-10 * z, delay:T(it.rust ? 200 + i * 40 : 80 + i * 60)}); });
-    await sleep(it.rust ? 360 : 320);
-  }
 
   /* ---------- Klänge (dezent, Grundtöne ≤ 1,6 kHz, Tiefpass, Pegel etwa wie ferrycoin) ---------- */
   function A(){ if(off()) return null; try { const S0 = AUDIO.state, c = S0 && S0.ctx, g = S0 && S0.g; return c && g && g.sfx ? {c, g} : null; } catch(x){ return null; } }
@@ -307,19 +165,14 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
   }
 
   /* ---------- Hooks ---------- */
-  let CUR = null, DYING = null;
-  { const _rt = retrigger; retrigger = function(el, cls){ const r = _rt.apply(this, arguments);
-      try { if(cls === 'lunge' && CUR && el === CUR.e.el && CUR.it.dmg){ const k = CUR.k++; hitFx(CUR.e, CUR.it, k, CUR.n); } } catch(x){ console.error('citfx hit', x); }
-      return r; }; }
+  let DYING = null;
   { const _ea = enemyAction; enemyAction = async function(e){
       const key = keyOf(e), it = e && e.intent;
       if(!key || !it) return _ea.apply(this, arguments);
       const hs = (S.heroes ? Object.values(S.heroes) : []).filter(h => h && !h.dead), snap = new Map(hs.map(h => [h, [h.hp, h.block || 0]]));
-      const pre = CUR; CUR = {e, it, k:0, n:it.hits || 1};
-      try {
         if(!off()){
-          if(it.dmg && RANGED.includes(key) && !e.frozen){ e.el.classList.add('citwind'); await sleep(150); e.el.classList.remove('citwind'); }   // kurz zielen/aufladen
-          else if(!it.dmg && it.atk === 'aoe' && (it.rust || it.poison)) await curseFx(e, it);
+          if(it.dmg && RANGED.includes(key) && !e.frozen) await sleep(150);   // kurz zielen/aufladen
+          else if(!it.dmg && it.atk === 'aoe' && (it.rust || it.poison)) await sleep(it.rust ? 360 : 320);   // Wolke wandert zu den Helden (enemy_atk/citadel_cast.js)
         }
         const r = await _ea.apply(this, arguments);
         if(it.rust && !e.dead && typeof STATUS !== 'undefined' && STATUS.rust){                       // Rust: alle getroffenen Ziele (Fluch: alle Ziele der Angriffsart)
@@ -327,8 +180,7 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
                              : (() => { try { return atkTargets(e, it).map(([h]) => h).filter(h => h && !h.dead); } catch(x){ return []; } })();
           if(tgt.length){ await sleep(120); tgt.forEach(h => applyStatus(h, 'rust', it.rust)); }
         }
-        return r;
-      } finally { if(e.el) e.el.classList.remove('citwind'); CUR = pre; } }; }
+        return r; }; }
   { const _ke = killEnemy; killEnemy = function(e){
       const key = keyOf(e), fresh = key && !e.dead;
       const pre = DYING; DYING = fresh ? key : pre;
@@ -355,5 +207,5 @@ ${RANGED.map(k => `.unit.enemy.k-b_${k}.lunge .sprite`).join(',')}{animation:cit
         r.tipHtml += `<div class="tl"><span class="ti">${icon}</span><span>${text}</span></div>`; r.tip += (r.tip.endsWith(': ') ? '' : ', ') + text.replace(/<[^>]+>/g, '');
       } catch(x){}
       return r; }; }
-  return {log, keyOf, hitFx, deathFx, summonFx, snd, deathSnd, DEATH, R};
+  return {log, keyOf, deathFx, summonFx, snd, deathSnd, DEATH};
 })();

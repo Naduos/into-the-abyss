@@ -422,15 +422,8 @@ function bellBreak(u){ sfx('bellCrack'); if(!gfxOn()) return; const s = sprite(u
   setTimeout(() => { fr.remove(); bl.remove(); }, 1900 / spd()); }
 
 /* ================================================================ Einbau (Grafik-Seite; Figuren/Status setzt ev_0812.js aus EV0812_ART) */
-/* Angriffs-Bewegung des Dieners (Warden: EATK.bellwarden in ev_0812.js) */
-(() => { const A = window.EATK; if(!A) return;
-  const m = o => Object.assign({t:'melee', up:30, down:-40, lunge:34, lean:10, snd:'atk:claw', trail:'#9affe8'}, o);
-  A.restlessdead = {moves:{
-    single:m({imp:{cols:['#b8d0b8', '#7a9a86', '#9affe8'], shape:'chip', n:7, spd:40, size:3.4, claws:'#c8ffe8'}}),
-    multi:m({lunge:30, lean:8, imp:{cols:['#b8d0b8', '#7a9a86'], shape:'chip', n:5, spd:36, size:3, claws:'#c8ffe8', clawN:2}}),
-    block:{t:'guard', up:20, shell:{kind:'hex', col:'#9affe8', n:8}, snd:'block'},
-    buff:{t:'power', col:'#9affe8', cols:['#9affe8', '#e8e4d8'], snd:'warcry'}}};
-})();
+/* Schutz-Zug des Dieners (Angriffe von Diener und Warden: enemy_atk/event*.js) */
+if(window.EATK) EATK.restlessdead = {moves:{block:{t:'guard', up:20, shell:{kind:'hex', col:'#9affe8', n:8}, snd:'block'}}};
 /* Diener: eigenes Bild + Signatur; neu beschworene steigen aus dem Grab */
 { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && !u.hero && !u.dead && isDead(u)) applyDead(u); } catch(x){} return r; }; }
 { const _sm = summonMinion;

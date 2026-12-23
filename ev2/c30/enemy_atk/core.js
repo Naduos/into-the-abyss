@@ -1,4 +1,4 @@
-/* ===== ENEMY_ATK (Entwurf 23.12., NICHT eingehängt): Angriffe der normalen Gegner, je Gegner und Zug eine eigene Bewegung =====
+/* ===== ENEMY_ATK (23.12., Lader: ev2/enemy_atk.py): Angriffe der Gegner, je Gegner und Zug eine eigene Bewegung =====
    Rein optisch und koop-sicher: liest nur S, kein rng(), keine zusätzliche Wartezeit. Schaden bleibt bei 130 ms nach retrigger('lunge').
    Ablauf eines Zugs:  ENATK.ready(e) (vor dem ohnehin vorhandenen sleep(200) der Gegnerrunde): Ausholen, Haltung bleibt stehen
      -> retrigger(e.el,'lunge') = Zeit 0: Schlag, bei 130 ms Schaden -> slashFx(Held) = Treffer genau am getroffenen Helden -> Rückkehr in der vorhandenen Pause.
@@ -103,7 +103,7 @@ const ENATK = window.ENATK = (() => {
       const cx = ctx(R, it, c, 0, it.hits || 1); if(c.pre) c.pre(cx); } catch(x){ console.error('enatk ready', x); } }
   function ctx(R, it, clip, k, N){ const tg = tgOf(R.e, it.atk || it.dmg ? it : {...it, atk:'aoe'}), z = zz(); const c = {R, e:R.e, it, clip, k, N, last:N > 1 && k === N - 1, z, s:z * (N > 1 && k === N - 1 ? 1.12 : 1), tg, box, B:tg[0] && box(tg[0][0]), Bs:tg.map(([h]) => box(h)).filter(Boolean)};
     c.pt = (nm, x, y, t = HIT) => { const q = sample(clip, t), go = get(q, 'go'); q.gx = go * (R.G ? R.G[0] : 0); q.gy = go * (R.G ? R.G[1] : 0); return pt(R, q, nm, x, y); }; return c; }
-  function strike(e, it, k, N, curse){
+  function strike(e, it, k, N){
     const R = rig(e); if(!R) return false; const L = seq(pickClip(R.key, it)), clip = L[k % L.length]; if(!R.on) measure(R); R.lean = 0;
     R.G = [0, 0]; const c = ctx(R, it, clip, k, N);
     if(clip.reach && c.B){ const q = sample(clip, HIT); q.gx = q.gy = 0; const p = pt(R, q, ...clip.reach), foot = R.oy + (R.o[1] - R.vb[1]) * R.k; const F = clip.at === 'far' ? c.Bs[c.Bs.length - 1] : c.B, X = clip.at === 'back' ? F.back : clip.at === 'mid' || clip.at === 'far' ? F.cx : F.front;
@@ -113,7 +113,7 @@ const ENATK = window.ENATK = (() => {
   { const _ea = enemyAction; enemyAction = async function(e){
       const it = e && e.intent; if(!it || !takes(e, it)) { if(it) relax(e); return _ea.apply(this, arguments); }
       const pre = CUR, me = CUR = {e, it, k:0, n:it.hits || 1};
-      try { if(isCurse(it) && !e.frozen && !e.mindStun){ const cf = CLIP[keyOf(e)]; strike(e, it, 0, 1, true); }
+      try { if(isCurse(it) && !e.frozen && !e.mindStun){ if(strike(e, it, 0, 1) && ENEMYFX.CFG[keyOf(e)]) ENEMYFX.snd(CUR.c.clip.snd || 'curse'); }
         return await _ea.apply(this, arguments); }
       finally { const R = RS.get(svgOf(e)); if(R && R.cur && R.cur.lim === 0) relax(e); if(CUR === me) CUR = pre; } }; }
   { const _rt = retrigger; retrigger = function(el, cls){

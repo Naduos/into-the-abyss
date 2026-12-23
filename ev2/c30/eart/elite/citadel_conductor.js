@@ -3,15 +3,13 @@
    EBA_ART.conductor(st)  st: {}                 normal (Linse grün, wippt mit dem Fahrtrhythmus, Frackschöße flattern)
                               {duck:1}           „Mind your Heads!“ (Linse amber, tief geduckt, Hand auf der Mütze, Block 16)
                               {bridge:1}         Brückenrunde (Linse rot, geduckt)
-                              {punch:1}          Ticket Punch (Lochzange schnappt nach vorn, Papier-Konfetti)
-                              {whistle:1}        All Aboard! (Pfeife an der Linse, Dampfstrahl aus der Pfeife)
                               {hurt:1}           unter 50 % (Mütze schief, Sprung in der Laterne, ein Schoß abgerissen, Dampf aus dem Hals)
                               {nohatch:1} / {hatchOnly:1}  Figur ohne Dachluke / nur Dachluke (Tod: Luke bleibt stehen)
                               {nocap:1}          ohne Mütze (Tod: Mütze fliegt als eigenes Bild CONDUCTOR_FX.cap() weg)
                               anim:0             Standbild
    CONDUCTOR_FX: Status-Symbole (timetable(n), lowBridge()),
      Brückenrunde (bridgeBand(t) im Hintergrund, über dem Kampffeld nur Schatten/Staub), Brückenschlag auf einen Helden (bridgeHit(p)),
-     Dampfstoß „All Aboard!“ (steamBlast(p)), Lochzangen-Konfetti (confetti(p)). Vorschau: conductor_shot.py */
+     Vorschau: conductor_shot.py */
 (() => {
 const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, svg, uid} = EBA;
 const BR = ['#ffe8a0', '#e0a845', '#a8702c', '#5e3a18'], NV = ['#3e5a9a', '#24386a', '#121c3a'], RED = '#d83a3a';
@@ -28,14 +26,14 @@ const wheel = (x, y, r) => C(x, y, r, BR[1], 1) + C(x, y, r * .35, BR[3], 0) + l
 const capSvg = (id) => P('M-13 0 L-12 -13 Q0 -18 13 -13 L13 0Z', U(id, 'cap'), 1.8) + P('M-13 -1 L13 -1 L13 3 L-13 3Z', '#1a1010', 1.2)
   + P('M-13 1 Q-22 1 -25 5 Q-16 7 -12 4Z', '#14100e', 1.4) + line('M-12 -11 Q0 -15 12 -11', RED, 1.2, .9) + wheel(-3, -7, 3.6) + hl('M-10 -10 L-9 -3', .3, 1);
 
-EBA_ART.conductor = (st = {}) => { const id = uid('cd', st), a = ani(st), hurt = st.hurt, duck = st.duck || st.bridge, punch = st.punch, wh = st.whistle;
+EBA_ART.conductor = (st = {}) => { const id = uid('cd', st), a = ani(st), hurt = st.hurt, duck = st.duck || st.bridge;
   const L = LENS[st.bridge ? 'r' : st.duck ? 'a' : 'g'];
   const d = defs(lg(id + 'b', BR[0], BR[1], false, BR[3]) + lg(id + 'bv', BR[0], BR[2]) + lg(id + 'nv', NV[0], NV[1], false, NV[2]) + lg(id + 'nd', NV[1], NV[2])
     + lg(id + 'cap', '#3a4c80', '#1c2648') + rg(id + 'gl', '#f4fbff', '#9ab8c8', .35, .3, .9) + rg(id + 'ln', L[0], L[1], .4, .35, .75) + glowG(id + 'lg', L[1], .75)
     + lg(id + 'lv', '#c8ccd4', '#5a5e6a') + rg(id + 'rb', '#ff9a8a', '#b01818', .35, .3, .8) + lg(id + 'ht', '#6a4a2a', '#3a2414'));
   const c = duck ? 1 : 0, P0 = [92, 150];
   /* Körperhaltung: Hüfte senkt sich, Oberkörper neigt nach vorn (links); Punch = Ausfall nach vorn */
-  const hip = [P0[0] - (punch ? 8 : 0) - c * 4, P0[1] + c * 26 + (punch ? 6 : 0)], lean = -c * 14 - (punch ? 10 : 0);
+  const hip = [P0[0] - c * 4, P0[1] + c * 26], lean = -c * 14;
   const UP = (p) => { const q = rot(p, lean, P0); return [q[0] + hip[0] - P0[0], q[1] + hip[1] - P0[1]]; };
   const upT = `translate(${n(hip[0] - P0[0])} ${n(hip[1] - P0[1])}) rotate(${lean} ${P0[0]} ${P0[1]})`;
   /* ---- Dachluke unter den Füßen */
@@ -66,10 +64,10 @@ EBA_ART.conductor = (st = {}) => { const id = uid('cd', st), a = ani(st), hurt =
     + hl('M77 94 Q79 112 81 134', .2)
     + (hurt ? line('M104 98 L100 104 L105 108 L101 114', '#0a0e1a', 1.4) + line('M80 120 L84 124', '#0a0e1a', 1.2) : '');
   /* ---- Hals (Messing), Trillerpfeife an Schnur, Kopf = Signallaterne mit Linse, Mütze */
-  const whistleP = wh ? [74, 58] : [84, 96];
+  const whistleP = [84, 96];
   const neck = line('M92 70 L92 86', OL, 6) + line('M92 70 L92 86', BR[1], 3.4) + line('M88 74 L96 74 M88 79 L96 79', BR[3], 1, .8)
-    + line(`M88 84 Q${wh ? 80 : 84} ${wh ? 76 : 92} ${whistleP[0] + 2} ${whistleP[1] - 2}`, '#e8e0d0', .9, .9);
-  const whistle = `<g transform="translate(${whistleP[0]} ${whistleP[1]}) rotate(${wh ? -20 : 70})">${P('M-6 -2.4 L4 -2.4 Q7 -2.4 7 1 Q7 4 3 4 L-6 2.4Z', U(id, 'lv'), 1.1)}${C(3, 1, 1.4, '#2a2a30', 0)}</g>`;
+    + line(`M88 84 Q84 92 ${whistleP[0] + 2} ${whistleP[1] - 2}`, '#e8e0d0', .9, .9);
+  const whistle = `<g transform="translate(${whistleP[0]} ${whistleP[1]}) rotate(70)">${P('M-6 -2.4 L4 -2.4 Q7 -2.4 7 1 Q7 4 3 4 L-6 2.4Z', U(id, 'lv'), 1.1)}${C(3, 1, 1.4, '#2a2a30', 0)}</g>`;
   const lantern = P('M78 46 L106 46 L104 70 L80 70Z', U(id, 'gl'), 2) + P('M76 66 L108 66 L106 74 L78 74Z', U(id, 'b'), 1.8)
     + line('M84 47 L84 69 M100 47 L100 69', BR[2], 1.6) + glow(90, 57, 22, id + 'lg') + C(90, 57, 9, U(id, 'ln'), 1.8) + C(90, 57, 5, 'none', 0, ` stroke="${L[2]}" stroke-width="1" opacity=".6"`)
     + C(87.4, 54.4, 2.2, '#fff', 0, ' opacity=".75"') + hl('M81 50 L81 64', .45, 1.1)
@@ -80,39 +78,32 @@ EBA_ART.conductor = (st = {}) => { const id = uid('cd', st), a = ani(st), hurt =
   const neckSteam = hurt && a ? risePuff(98, 76, 4, 1.8, 0) + risePuff(96, 78, 3.4, 1.8, .9) : hurt ? puff(100, 74, 3.4, .7) : '';
   /* ---- vorderer Arm (zum Helden): übergroße Lochzange; hinterer Arm: abgerissener Bremshebel mit roter Kugel
      geduckt: hinterer Arm hält die Mütze fest, Hebel liegt quer über der Schulter */
-  const fSh = [78, 93], fHand = punch ? [36, 104] : wh ? [70, 64] : duck ? [60, 128] : [54, 122], fEl = punch ? [58, 104] : wh ? [62, 84] : duck ? [62, 112] : [62, 112];
-  const tongs = (() => { const [x, y] = fHand, r = punch ? 180 : wh ? 210 : duck ? 200 : 196, open = punch ? 2 : 9;
-    if(wh) return '';
+  const fSh = [78, 93], fHand = duck ? [60, 128] : [54, 122], fEl = [62, 112];
+  const tongs = (() => { const [x, y] = fHand, r = duck ? 200 : 196, open = 9;
     return `<g transform="translate(${x} ${y}) rotate(${r})">`
       + P(`M0 -3 L-22 -${open + 3} L-26 -${open + 1} L-22 -${open - 1} L-2 0Z`, U(id, 'lv'), 1.4) + P(`M0 3 L-22 ${open + 3} L-26 ${open + 1} L-22 ${open - 1} L-2 0Z`, U(id, 'lv'), 1.4)
       + P(`M-22 -${open + 4} L-30 -${open + 3} L-30 -${open} L-22 -${open}Z`, '#3a3e48', 1.2) + P(`M-22 ${open + 4} L-30 ${open + 3} L-30 ${open} L-22 ${open}Z`, '#3a3e48', 1.2)
       + C(-2, 0, 2.6, U(id, 'b'), 1.2) + P('M2 -4 L16 -7 L17 -2 L3 -1Z', RED, 1.3) + P('M2 4 L16 7 L17 2 L3 1Z', RED, 1.3) + '</g>'; })();
   const armF = limb(`M${fSh[0]} ${fSh[1]} L${fEl[0]} ${fEl[1]} L${fHand[0]} ${fHand[1]}`, 6, U(id, 'nv')) + C(fHand[0], fHand[1], 4, '#e8e0d0', 1.4);
-  const bSh = [106, 92], bHand = duck ? [104, 30] : punch ? [128, 104] : [128, 92], bEl = duck ? [122, 66] : punch ? [124, 118] : [128, 112];
-  const lever = (() => { const [x, y] = bHand, r = duck ? 70 : punch ? 30 : -14, len = 48;
+  const bSh = [106, 92], bHand = duck ? [104, 30] : [128, 92], bEl = duck ? [122, 66] : [128, 112];
+  const lever = (() => { const [x, y] = bHand, r = duck ? 70 : -14, len = 48;
     return `<g transform="translate(${x} ${y}) rotate(${r})">` + `<path d="M0 0 L0 -${len}" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M0 4 L0 -${len}" stroke="url(#${id}lv)" stroke-width="3.8" stroke-linecap="round"/>`
       + line(`M-1 -6 L-1 -${len - 4}`, '#fff', .8, .35) + P('M-3 6 L3 6 L5 12 L2 14 L-1 11 L-4 14Z', '#5a5e6a', 1.1)
       + C(0, -len - 6, 8, U(id, 'rb'), 2) + C(-2.6, -len - 8.6, 2.2, '#fff', 0, ' opacity=".55"') + '</g>'; })();
   const armB = limb(`M${bSh[0]} ${bSh[1]} L${bEl[0]} ${bEl[1]} L${bHand[0]} ${bHand[1]}`, 5.6, NV[2]) + C(bHand[0], bHand[1], 3.8, '#d8d0c0', 1.3);
-  /* ---- Effekte: Konfetti (Punch), Dampfstrahl (Pfeife) */
-  const conf = punch ? CONDUCTOR_FX.confetti(.6, 14, 104, 1) : '';
-  const blow = wh ? `<g>${puff(62, 50, 6, .9)}${puff(50, 44, 4.6, .75)}${puff(40, 38, 3.4, .55)}</g>${line('M66 56 L56 50 M64 60 L52 58', '#fff', 1.2, .7)}` : '';
   /* ---- Gesamtbild: Wippen (Federn in den Knien) */
   const bob = a ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 2.4;0 0;0 1.2;0 0" dur=".56s" repeatCount="indefinite"/>` : '';
   const upperBack = `<g transform="${upT}">${armB}${tails}</g>`;
-  const upperFront = `<g transform="${upT}">${torso}${neck}${lantern}${cap}${neckSteam}${whistle}${armF}${tongs}${blow}</g>`;
+  const upperFront = `<g transform="${upT}">${torso}${neck}${lantern}${cap}${neckSteam}${whistle}${armF}${tongs}</g>`;
   const leverG = `<g transform="${upT}">${lever}</g>`;
   if(st.hatchOnly) return svg(194, 289, d + shadow(92, 246, 52, 5) + hatch, '0 0 172 256');
-  return svg(194, 289, d + (st.nohatch ? '' : shadow(92, 246, 52, 5) + hatch) + `<g>${bob}${leverG}${upperBack}${legs}${upperFront}${conf}</g>` + anc('lens', ...UP([90, 57])) + anc('chim', 150, 40), '0 0 172 256');
+  return svg(194, 289, d + (st.nohatch ? '' : shadow(92, 246, 52, 5) + hatch) + `<g>${bob}${leverG}${upperBack}${legs}${upperFront}</g>` + anc('lens', ...UP([90, 57])) + anc('chim', 150, 40), '0 0 172 256');
 };
-EBA_STATES.conductor = [['Normal (Timetable 3–1)', {}], ['Ticket Punch', {punch:1}], ['Mind your Heads!', {duck:1}], ['Brückenrunde', {bridge:1}], ['All Aboard!', {whistle:1}], ['unter 50 %', {hurt:1}], ['unter 50 %, Brücke', {hurt:1, bridge:1}]];
+EBA_STATES.conductor = [['Normal (Timetable 3–1)', {}], ['Mind your Heads!', {duck:1}], ['Brückenrunde', {bridge:1}], ['unter 50 %', {hurt:1}], ['unter 50 %, Brücke', {hurt:1, bridge:1}]];
 
 /* ====================================================================== Effekte, Symbole, Hintergrund */
 window.CONDUCTOR_FX = {
   capSvg:() => `<svg width="56" height="30" viewBox="-28 -20 56 28" overflow="visible"><defs>${lg('cfcapcap', '#3a4c80', '#1c2648')}</defs>${capSvg('cfcap')}</svg>`,
-  /* Papier-Konfetti aus der Lochzange (p 0..1 Fortschritt, um x,y) */
-  confetti:(p, x, y, s = 1) => { let o = ''; for(let i = 0; i < 12; i++){ const a = -150 + i * 27 + (i % 3) * 7, v = (14 + (i * 7) % 16) * s, px = x + Math.cos(rad(a)) * v * p, py = y + Math.sin(rad(a)) * v * p + p * p * 22 * s;
-      o += C(px, py, (1.3 + (i % 2) * .5) * s, i % 3 ? '#f4ecd8' : '#e8d098', .6, ` opacity="${n(Math.max(0, 1 - p * .9))}"`); } return o; },
   /* Status-Symbole (40er-viewBox wie die übrigen, 18×18) */
   timetable:(k) => { const K = '#0a0614', red = k === 0;
     const paper = red ? '#e8483a' : '#f2e6c4', ink = red ? '#fff2e8' : '#5a4a3a';
@@ -144,12 +135,5 @@ window.CONDUCTOR_FX = {
     const chips = k ? Array.from({length:9}, (_, i) => { const a = -170 + i * 20, v = 16 + (i * 11) % 22; return `<path d="M${n(x + Math.cos(rad(a)) * v * k * 2)} ${n(y - 10 + Math.sin(rad(a)) * v * k * 1.4 + k * k * 40)} l4 -2 l2 4 l-5 2Z" fill="${i % 2 ? '#7a6a6a' : '#a89080'}" stroke="${O}" stroke-width="1" opacity="${n(1 - k)}"/>`; }).join('') : '';
     const flash = p > .3 && p < .55 ? `<circle cx="${x}" cy="${y - 6}" r="${n(18 + (p - .3) * 80)}" fill="#ffe8c0" opacity="${n(.6 - (p - .3) * 2.4)}"/>` : '';
     return `<g opacity="${n(up > .7 ? 1 - (up - .7) / .3 : 1)}">${slab}</g>${flash}${chips}`; },
-  /* Dampfstoß „All Aboard!“: Wolkenwand zieht vom Schornstein (rechts) über alle Helden nach links. p 0..1, x0..x1 = Bereich der Helden */
-  steamBlast:(p, x0, x1, y) => { let s = ''; const head = x1 - p * (x1 - x0 + 160), len = 140 + p * 420, fade = Math.max(0, Math.min(1, (p - .7) / .3));
-    for(let i = 0; i < 26; i++){ const f = i / 25, xx = head + f * len, yy = y - 30 + ((i * 37) % 70) + Math.sin(f * 9 + p * 6) * 8, r = 16 + ((i * 13) % 14) + f * 10;
-      if(xx > x1 + 40) continue; const col = i % 3 ? '#e8eaf0' : '#c8ccd8';
-      s += `<circle cx="${n(xx)}" cy="${n(yy)}" r="${n(r)}" fill="${col}" stroke="#1c1014" stroke-width="1.6" opacity="${n(.85 * (1 - fade) * (1 - f * .45))}"/>`; }
-    for(let i = 0; i < 6; i++){ const yy = y - 20 + i * 14, xx = head + 40 + (i * 53) % 120; s += `<path d="M${n(xx)} ${n(yy)} h${n(60 + i * 10)}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="${n(.5 * (1 - fade))}"/>`; }
-    return s; }
 };
 })();

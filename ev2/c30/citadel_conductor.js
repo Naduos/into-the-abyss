@@ -114,7 +114,6 @@ const clearBridge = () => { bridgeOn = false; const g = document.getElementById(
 function cdState(u){ const st = {}, ev = EV(u), it = u.intent;
   if(u.hp < u.maxHp * .5) st.hurt = 1;
   if(ev.bridge) st.bridge = 1; else if(it && it.elx === 'duck' && !u.intentDone) st.duck = 1;
-  if(ev.whistle) st.whistle = 1; if(ev.punch) st.punch = 1;
   return st; }
 function cdApply(u){
   if(PREVIEW || !u || !u.el || u.dead) return;
@@ -129,38 +128,8 @@ function cdApply(u){
 { const _sb = setBiomeBg;
   setBiomeBg = function(key){ try { if(S.phase === 'fight' && S.evFight && S.evFight.ev === 'tram') key = 'citram'; } catch(x){} return _sb.call(this, key); }; }
 
-/* ---------- Angriffs-Animationen ---------- */
-(() => { const A = window.EATK, L = window.EATK_LIB; if(!A || !L) return;
-  const BR = ['#c8a050', '#8a6a30', '#f4e0a0'], PAP = ['#f4ecd8', '#e8d098', '#fff'], ST = ['#e8ecf0', '#c8ccd8', '#a8acb8'];
-  const m = (o) => Object.assign({t:'melee', up:60, down:-35, lunge:44, lean:7, snd:'atk:hammer', trail:'#e0c060'}, o);
-  A.conductor = {moves:{
-    single:m({imp:{cols:BR, shape:['spark', 'shard'], n:8, spd:44, size:4, slash:'#f4e0a0'}}),
-    multi:m({alt:'back', imp:{cols:BR, shape:'spark', n:7, spd:40, size:3.6}}),
-    area:{t:'slam', up:60, down:-30, shake:5, wave:{n:10, shape:'puff', cols:ST, size:6, h:30}},
-    block:{t:'guard', up:30, shell:{kind:'hex', col:'#e0a845', n:10}, snd:'block'},
-    buff:{t:'power', col:'#e0a845', cols:BR, snd:'warcry'},
-  }};
-  Object.assign(A.conductor.moves, {
-    punch:m({lunge:52, lean:9, snd:'atk:dagger', trail:'#f4ecd8', imp:{cols:PAP, shape:'chip', n:12, spd:50, size:3, slash:'#f4ecd8'}}),
-    brake:m({up:80, down:-45, lunge:50, lean:10, snd:'atk:maul', trail:'#ff6a5a', imp:{cols:['#d83a3a', '#ffd860', '#fff'], shape:['spark', 'shard'], n:10, spd:52, size:4.4, shake:4}}),
-    aboard:{t:'slam', up:50, down:-20, shake:6, wave:{n:12, shape:'puff', cols:ST, size:7, h:40}},
-    duck:A.conductor.moves.block});
-})();
-{ const _ea = enemyAction;
-  enemyAction = async function(e){
-    const it = e && e.intent;
-    if(!isCd(e) || !it || PREVIEW) return _ea.apply(this, arguments);
-    const ev = EV(e), hs = formationLiving(), g = gfx();
-    try {
-      if(it.elx === 'punch'){ ev.punch = 1; updateUnit(e);
-        if(g){ const T = (it.tg || []).map(id => S.heroes[id]).filter(Boolean); T.forEach(h => { try { const b = EATK_LIB.box(h); if(b) EATK_LIB.fx(900, p => `<g>${CONDUCTOR_FX.confetti(p, b.cx, b.y + b.h * .3, 1.8)}</g>`, 140); } catch(x){} }); p3Sfx('snap'); } }
-      if(it.elx === 'aboard'){ ev.whistle = 1; updateUnit(e);
-        if(g){ p3Sfx('hiss'); try { const bs = hs.map(h => EATK_LIB.box(h)).filter(Boolean), lens = e.el.querySelector('.ebaAnc[data-k=lens]'), lr = lens && lens.getBoundingClientRect();
-            if(bs.length && lr) EATK_LIB.fx(1500, p => CONDUCTOR_FX.steamBlast(p, Math.min(...bs.map(b => b.x)), lr.x - 30, bs[0].y + bs[0].h * .45), 120); } catch(x){} try { citSfx('steam'); } catch(x){} } }
-    } catch(x){ console.error('cd act', x); }
-    const r = await _ea.apply(this, arguments);
-    try { ev.punch = 0; ev.whistle = 0; if(!e.dead) updateUnit(e); } catch(x){}
-    return r; }; }
+/* ---------- Ducken unter der Brücke (die Angriffe stehen in enemy_atk/event_cast.js) ---------- */
+if(window.EATK) EATK.conductor = {moves:{duck:{t:'guard', up:30, shell:{kind:'hex', col:'#e0a845', n:10}, snd:'block'}}};
 
 /* ---------- Tod: Fahrtwind reisst ihn vom Dach, Muetze fliegt davon ---------- */
 { const _ke = killEnemy;

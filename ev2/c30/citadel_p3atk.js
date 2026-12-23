@@ -1,4 +1,4 @@
-/* ===== CITADEL PHASE 3 (06.12., Umbau 07.12.): Angriffs- und Todes-Animationen der Citadel-Elites, des Bosses und der Berge-Elite Grimhorn =====
+/* ===== CITADEL PHASE 3 (06.12., Umbau 07.12.): Angriffe des Citadel-Bosses, Todes-Animationen der Citadel-Elites, des Bosses und der Berge-Elite Grimhorn (Angriffe der Elites: enemy_atk/elite_ct*.js, elite_md*.js) =====
    Rahmen: eliteatk.js (EATK / EATK_LIB). Die Figuren (eart/elite/citadel.js, mountain.js) haben herausgelöste Teile (EBA.pv):
    Twins arm/back/head/hands/gear/legF/legB · Great Clock pend/bell/dial/min/hour · Marionettist cross/arm/back/head/legF/legB ·
    Gearheart gnome>head/arm, lever, lever2, dome · Arme arm>fore>tool (+ blade, jawU/jawL/jawT) · Dreadnought arm/back/head/chim/needle/legF/legB ·
@@ -11,7 +11,7 @@
    Rein optisch (Koop-sicher): liest nur S, schreibt nie in den Spielzustand; Math.random nur für Partikel. */
 (() => {
 const L = window.EATK_LIB, A = window.EATK; if(!L || !A) return;
-const {pose, fx, burst, flash, ring, wave, box, proj, shake, later, tw, impact, figPt, SH, E, seg, cl, n, R, rad, OL} = L;
+const {pose, fx, burst, flash, ring, wave, box, proj, shake, later, tw, figPt, SH, E, seg, cl, n, R, rad, OL} = L;
 const off = () => { try { return typeof gxOff === 'function' ? gxOff() : !!PREVIEW; } catch(x){ return true; } };
 const spd = () => (typeof OPT !== 'undefined' && OPT.speed) || 1;
 const sprSvg = u => u && u.el && (u.el.querySelector('.sprite > svg') || u.el.querySelector('.sprite svg'));
@@ -43,8 +43,6 @@ function sx(kind){
   switch(kind){
     case 'tick': tone(900, .05, 'triangle', .06); noise(.03, 'bandpass', 2400, 3, .06, .001, .03); break;                                   // Degen-Ticken
     case 'spring': tone(170, .34, 'triangle', .11, 0, 480); tone(240, .28, 'sine', .05, .06, 160); noise(.05, 'bandpass', 1600, 3, .06, .001, .05); break;   // Feder springt
-    case 'swish': noise(.26, 'bandpass', 420, 1.6, .12, .03, .22, 0, 1300); break;                                                    // Pendel/Stoßzahn-Schwung
-    case 'cogs': for(let i = 0; i < 4; i++){ noise(.04, 'bandpass', 1500 + i * 120, 4, .09, .001, .04, i * .05); tone(330 - i * 20, .06, 'triangle', .04, i * .05); } break;
     case 'shatter': noise(.3, 'bandpass', 2200, 1.2, .16, .002, .28); [980, 1240, 1120].forEach((f, i) => tone(f, .25, 'sine', .035, .03 + i * .06, f * .96)); tone(90, .3, 'sine', .16, 0, 50); break;
     case 'burst': tone(70, .7, 'sine', .34, 0, 32); noise(.9, 'lowpass', 900, .7, .3, .004, .8); noise(.8, 'bandpass', 2000, .8, .14, .05, .7, .08); break;   // Kessel platzt
     case 'stomp': tone(62, .3, 'sine', .3, 0, 38); noise(.22, 'lowpass', 420, 1, .2, .002, .2); break;
@@ -55,20 +53,10 @@ function sx(kind){
     case 'whee': tone(380, .7, 'triangle', .07, 0, 760); noise(.6, 'highpass', 2400, .8, .06, .05, .55); break;       // Gnom fliegt davon (Dampfpfeife, leise)
     case 'rumble': tone(52, .5, 'sine', .3, 0, 34); noise(.5, 'lowpass', 300, 1, .2, .02, .45); break;
     case 'zap': for(let i = 0; i < 4; i++) noise(.03, 'bandpass', 1700, 2, .07, .001, .03, i * .07); tone(160, .3, 'sawtooth', .04, 0, 220); break;
-    case 'whoosh': noise(.4, 'bandpass', 300, 1.2, .14, .05, .34, 0, 900); break;
   }
 }
 
 /* ---------- Bausteine ---------- */
-/* Spur eines Teil-Punkts (z. B. Pendelgewicht) für ms */
-function trail(e, part, fx_, fy, col, ms = 320, w = 8){ let pts = [];
-  fx(ms, p => { if(p < .15 || p > .7){ if(p > .7 && pts.length < 2) return ''; } else pts.push(figPt(e, fx_, fy, part)); if(pts.length < 2) return '';
-    const d = 'M' + pts.map(q => `${n(q[0])} ${n(q[1])}`).join(' L'), op = 1 - seg(p, .5, 1);
-    return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${n(.22 * op)}"/><path d="${d}" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="${n(.4 * op)}"/>`; }); }
-/* drehendes Zahnrad-Geschoss */
-function gearShot(A0, B, ms, o = {}, delay = 0){ const s = o.size || 6, c = o.col || BR[1], arc = o.arc || 30;
-  fx(ms, p => { const q = p, x = A0[0] + (B[0] - A0[0]) * q, y = A0[1] + (B[1] - A0[1]) * q - Math.sin(q * Math.PI) * arc;
-    return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(p * 900)})">${SH.gear(s, c)}</g>`; }, delay); }
 /* Dampfstrahl (Kegel aus Wolken) von A nach B */
 function steamJet(A0, B, ms, o = {}, delay = 0){ const N = o.n || 9, w = o.w || 30, cols = o.cols || ST;
   const P = Array.from({length:N}, (_, i) => ({f:i / N, dy:R(-1, 1), s:R(.7, 1.2), c:cols[i % cols.length]}));
@@ -83,101 +71,8 @@ function arcs(x, y, R1, col, ms = 520, k = 3, delay = 0, dir = 180){
     return s; }, delay); }
 /* Teil eines lebenden Sprites ein-/ausblenden (Speer im Flug, Greifer an der Kette) */
 const partEl = (u, k) => { const s = sprSvg(u); return s ? [...s.querySelectorAll(`.eaP[data-p="${k}"]`)] : []; };
-function hidePart(u, k, ms, delay = 0){ if(off()) return; later(delay, () => { const els = partEl(u, k); els.forEach(g => g.style.opacity = 0); later(ms, () => els.forEach(g => g.style.opacity = '')); }); }
 const fn = (f, o = {}) => Object.assign({t:'fn', fn:f}, o);
 const big = c => c.last && c.N > 1 ? 1.15 : 1;
-
-/* ======================================================================================
-   Gearwork Twins (Tick = Kupfer, Ausfall nach vorn / Tock = Silber, hohe Garde)
-   ====================================================================================== */
-const twinMoves = tick => { const col = tick ? CU[1] : AG[1], hi = tick ? CU[0] : AG[0], M3 = tick ? CU : AG;
-  const thrust = (c, L0 = 56) => tick
-    ? pose(c.e, [[60, {x:8, r:4, p:{arm:{r:-28}, back:{r:18}, legF:{r:-10}, head:{r:4}}}], [118, {x:-L0 * big(c), r:-6, p:{arm:{r:16, x:-4}, back:{r:-24}, legF:{r:24}, legB:{r:-16}, head:{r:-6}}}], [220, {x:-L0 * .9, r:-5, p:{arm:{r:12}}}]], 470)
-    : pose(c.e, [[60, {x:6, y:-8, r:5, p:{arm:{r:-40}, back:{r:20}, legB:{r:-12}, head:{r:6}}}], [118, {x:-L0 * big(c), y:2, r:-7, p:{arm:{r:72}, back:{r:-20}, legF:{r:20}, legB:{r:-10}, head:{r:-8}}}], [220, {x:-L0 * .9, r:-6, p:{arm:{r:64}}}]], 470);
-  const tipTrail = c => { let pts = []; fx(300, p => { if(p > .15 && p < .55){ const a = ancPt(c.e, 'tip'); if(a) pts.push(a); } if(pts.length < 2) return ''; const d = 'M' + pts.map(q => `${n(q[0])} ${n(q[1])}`).join(' L'), op = 1 - seg(p, .45, 1);
-    return `<path d="${d}" stroke="${hi}" stroke-width="6" fill="none" stroke-linecap="round" opacity="${n(.3 * op)}"/><path d="${d}" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="${n(.6 * op)}"/>`; }); };
-  const IMP = {cols:[hi, col, '#fff4c0'], shape:['gear', 'spark', 'spark'], n:9, spd:48, size:4, slash:'#f4f6fa', clawAng:tick ? 8 : -40, ring:hi,
-    extra:(h, b) => { flash(b.cx, b.y + b.h * .42, '#fff', 18, 0, .5); }};
-  return {
-    pincer:fn(c => { thrust(c); tipTrail(c); sx('tick'); later(90, () => sx('tick')); }, {snd:'atk:dagger', imp:IMP}),
-    crossfire:fn(c => { thrust(c, 40); later(70, () => { const a = ancPt(c.e, 'tip'), T = (c.T.length ? c.T : heroes().slice(0, 1)).map(box).filter(Boolean); if(!a || !T.length) return;
-        const last = T.sort((p, q) => p.x - q.x)[0]; proj(a, [last.x - 50, last.y + last.h * .45], 70, {kind:'beam', col:hi, size:4}); }); },
-      {snd:'atk:spear', imp:Object.assign({}, IMP, {slash:hi, clawAng:0, shape:['spark', 'gear']})}),
-    mainspring:fn(c => { pose(c.e, [[120, {y:6, sy:.94, sx:1.04, p:{back:{r:tick ? 40 : -40}, gear:{r:tick ? 360 : -360}, hands:{r:360}}}], [300, {y:2, sy:.98, p:{back:{r:tick ? -10 : 10}, gear:{r:tick ? 720 : -720}, hands:{r:720}}}],
-          [480, {y:-6, sy:1.05, p:{gear:{r:tick ? 1080 : -1080}, hands:{r:1080}, arm:{r:tick ? -14 : 14}}}]], 700);
-        const b = box(c.e); if(!b) return; S3('ratchet');
-        later(180, () => { const g = ancPt(c.e, 'sync') || [b.cx, b.cy]; ring(g[0], g[1], hi, 30, 0, 3); burst(g[0], g[1], {n:8, cols:M3.concat('#fff4c0'), shape:['gear', 'spark'], spd:34, size:3.4, grav:-20, life:520});
-          fx(560, p => L.shell(b, p, {kind:'hex', col:hi, n:10})); }); }),
-  }; };
-A.ticktwin = {moves:twinMoves(true)}; A.tocktwin = {moves:twinMoves(false)};
-
-/* ======================================================================================
-   The Great Clock
-   ====================================================================================== */
-A.greatclock = {moves:{
-  pendulumswing:fn(c => {
-    pose(c.e, [[70, {x:6, r:3, p:{pend:{r:-34}}}], [125, {x:-34, r:-5, p:{pend:{r:96}, dial:{r:-6}}}], [240, {x:-30, r:-4, p:{pend:{r:78}}}], [400, {x:-6, p:{pend:{r:-22}}}]], 600);
-    trail(c.e, 'pend', 88, 160, '#f4e0a0', 360, 12); sx('swish'); },
-    {snd:'atk:hammer', imp:{cols:BR.concat('#fff4c0'), shape:['gear', 'chip', 'spark'], n:11, spd:54, size:4.8, shake:4, ring:'#f4e0a0', claws:'#f4e0a0', clawN:1, clawAng:20}}),
-  cogspit:fn(c => {
-    pose(c.e, [[60, {x:6, r:2, p:{dial:{r:8, y:-3}, min:{r:-180}, hour:{r:-90}}}], [115, {x:-18, r:-3, p:{dial:{r:-10, y:2}, min:{r:-360}, hour:{r:-180}}}], [220, {x:-14, p:{dial:{r:-6}, min:{r:-540}, hour:{r:-260}}}]], 470);
-    later(55, () => { const A0 = figPt(c.e, 88, 72, 'dial'), T = c.T.length ? c.T : heroes().slice(0, 1); const main = T[0], b = main && box(main); if(!b) return;
-      for(let i = 0; i < 3; i++) gearShot([A0[0] + R(-6, 6), A0[1] + R(-4, 4)], [b.cx + R(-8, 8), b.y + b.h * .42 + R(-8, 8)], 76, {size:5 + i, col:[BR[1], CU[1], AG[1]][i], arc:24 + i * 10}, i * 8);
-      for(const h of heroes()) if(!T.includes(h) && Math.abs(heroes().indexOf(h) - heroes().indexOf(main)) === 1){ const q = box(h); if(q) gearShot(A0, [q.cx, q.y + q.h * .5], 96, {size:3.6, col:BR[0], arc:46}); } });
-    sx('cogs'); },
-    {snd:'atk:hammer', imp:{cols:BR.concat(CU[1]), shape:['gear', 'gear', 'chip'], n:10, spd:46, size:4.4, grav:180, ring:'#c8a050'}}),
-  chime:fn(c => {
-    pose(c.e, [[110, {y:2, sy:.98, p:{bell:{r:16}}}], [230, {p:{bell:{r:-14}}}], [350, {p:{bell:{r:10}}}], [470, {p:{bell:{r:-6}}}]], 640);
-    const a = ancPt(c.e, 'bellc'), b = box(c.e); if(!a || !b) return;
-    for(let i = 0; i < 3; i++) later(i * 120, () => { burst(a[0], a[1] - 6, {n:2, cols:['#ffd860', '#fff4c0'], shape:'note', spd:30, dir:-90, spread:120, grav:-70, size:6, life:900, spin:.1, drag:1}); ring(a[0], a[1], '#ffe08a', 22 + i * 8, 0, 2.2); });
-    fx(640, p => L.shell(b, p, {kind:'hex', col:'#c8a050', n:11})); }),
-  midnighttoll:fn(c => {
-    pose(c.e, [[60, {y:-6, sy:1.03, p:{bell:{r:-30}, min:{r:0}, hour:{r:0}}}], [120, {y:6, sy:.9, sx:1.05, p:{bell:{r:34}}}], [260, {y:2, sy:.97, p:{bell:{r:-22}}}], [420, {p:{bell:{r:12}}}]], 620);
-    later(110, () => { const a = ancPt(c.e, 'bellc'), [x0, x1, y] = L.lineX(); if(!a) return; shake(9, 360);
-      arcs(a[0], a[1], Math.max(120, a[0] - x0 + 40), '#ffe08a', 620, 4, 0, 180); flash(a[0], a[1], '#fff4c0', 60, 0, .4);
-      wave(a[0] - 40, x0, y, 420, {n:12, shape:'note', cols:['#ffd860', '#fff4c0', '#e0a845'], size:5, h:46}); }); },
-    {imp:{cols:['#ffe08a', '#fff4c0', '#c8a050'], shape:['note', 'spark'], n:8, spd:40, size:4.6, grav:-40, ring:'#ffe08a', spin:.2}}),
-}};
-A.greatclock.moves.toll = A.greatclock.moves.midnighttoll;
-/* Toll: Glocke holt schon während der Vorwarnung (citClockToll, 500 ms) aus, Zeiger drehen auf Mitternacht */
-const tollWind = e => pose(e, [[120, {p:{bell:{r:-18}, min:{r:-120}, hour:{r:-60}}}], [240, {p:{bell:{r:20}, min:{r:-240}, hour:{r:-120}}}], [360, {p:{bell:{r:-24}}}], [470, {p:{bell:{r:26}}}]], 640);
-
-/* ======================================================================================
-   The Grand Marionettist
-   ====================================================================================== */
-let CURTAIN = 0;
-A.marionettist = {moves:{
-  tangle:fn(c => {
-    pose(c.e, [[60, {x:4, r:3, p:{cross:{r:14, y:-4}, arm:{r:-16}}}], [118, {x:-22, r:-4, p:{cross:{r:-26, x:-6, y:2}, arm:{r:22}, head:{r:-6}}}], [300, {x:-18, p:{cross:{r:-20}}}]], 520);
-    if(c.k) return; S3('pluck');
-    const T = (c.T.length ? c.T : heroes().slice(0, 1)).slice(0, 4);
-    fx(520, p => { const a = ancPt(c.e, 'xc'); if(!a) return ''; let s = '';
-      T.forEach((h, i) => { const b = box(h); if(!b) return; const B = [b.cx, b.y + b.h * .45], f = eo(seg(p, 0, .24)), tip = [a[0] + (B[0] - a[0]) * f, a[1] + (B[1] - a[1]) * f], op = 1 - seg(p, .78, 1);
-        const sag = (1 - f) * 18 + 6, d = `M${n(a[0])} ${n(a[1])} Q${n((a[0] + tip[0]) / 2)} ${n((a[1] + tip[1]) / 2 + sag)} ${n(tip[0])} ${n(tip[1])}`;
-        s += `<path d="${d}" stroke="${OL}" stroke-width="3.4" fill="none" opacity="${n(.7 * op)}"/><path d="${d}" stroke="#ffe48a" stroke-width="1.6" fill="none" opacity="${n(op)}"/>`;
-        const w = seg(p, .22, .6); if(w > 0){ const rx = b.w * .34, ry = b.h * .12, L0 = 2 * Math.PI * rx * 1.6;
-          for(let k = 0; k < 2; k++){ const y = B[1] - 10 + k * 18; s += `<ellipse cx="${n(B[0])}" cy="${n(y)}" rx="${n(rx * (1.5 - w * .5))}" ry="${n(ry)}" fill="none" stroke="${OL}" stroke-width="3" stroke-dasharray="${n(L0 * w)} ${n(L0)}" opacity="${n(.7 * op)}"/>`
-            + `<ellipse cx="${n(B[0])}" cy="${n(y)}" rx="${n(rx * (1.5 - w * .5))}" ry="${n(ry)}" fill="none" stroke="#ffe48a" stroke-width="1.5" stroke-dasharray="${n(L0 * w)} ${n(L0)}" opacity="${n(op)}"/>`; } } });
-      return s; }); },
-    {snd:'atk:wind', imp:{cols:TH, shape:['spark', 'spark', 'chip'], n:8, spd:40, size:3.6, grav:60}}),
-  jig:fn(c => {
-    pose(c.e, [[40, {y:-12, r:3, p:{legF:{r:-26}, legB:{r:16}, cross:{r:10, y:-6}, arm:{r:-30}, head:{r:6}}}], [118, {x:-50, y:2, r:-7, p:{legF:{r:-62}, legB:{r:12}, cross:{r:-12}, arm:{r:34}, head:{r:-6}}}],
-                   [230, {x:-46, y:-8, p:{legF:{r:10}, legB:{r:-22}, cross:{r:12}}}], [330, {x:-30, y:0, p:{legF:{r:-24}, legB:{r:14}, cross:{r:-10}}}], [430, {x:-14, y:-6, p:{legF:{r:12}, legB:{r:-14}}}]], 620);
-    S3('pluck'); later(240, () => S3('pluck'));
-    later(260, () => { const b = box(c.e); if(b) fx(520, p => L.shell(b, p, {kind:'hex', col:'#d83a3a', n:9})); }); },
-    {snd:'atk:dagger', imp:{cols:['#e8404a', '#ffe48a', '#5a0812'], shape:['spark', 'chip'], n:10, spd:50, size:4.2, slash:'#ffe48a', clawAng:-20, shake:2}}),
-  curtaincall:fn(c => { const it = c.it || {}, N = Math.max(0, (it.cc || []).filter(([a]) => S.heroes[a] && !S.heroes[a].dead).length), T0 = 380, step = 330;
-    const K = [[200, {y:-6, r:6, p:{cross:{r:-24, y:-14}, arm:{r:-30}, head:{r:6}}}], [T0 - 20, {y:-8, r:8, p:{cross:{r:-30, y:-18}}}]];
-    for(let i = 0; i < N; i++){ const t = T0 + i * step; K.push([t + 60, {y:-2, r:2, p:{cross:{r:-4, y:-4}, arm:{r:10}}}], [t + 200, {y:-8, r:8, p:{cross:{r:-30, y:-18}, arm:{r:-26}}}]); }
-    const tE = T0 + N * step + 120; K.push([tE, {y:0, r:-12, p:{head:{r:-22}, cross:{r:6}, arm:{r:30}}}], [tE + 280, {y:0, r:-12, p:{head:{r:-22}, cross:{r:6}, arm:{r:30}}}]);   // Verbeugung
-    pose(c.e, K, tE + 560); CURTAIN = performance.now() + (tE + 200) / spd();
-    const b = box(c.e); if(b) later(tE, () => burst(b.cx, b.y + b.h * .2, {n:10, cols:['#e8404a', '#ffe48a', '#fff6c8'], shape:'petal', spd:30, dir:-90, spread:160, grav:60, size:4, life:900, spin:.4, drag:1})); }),
-}};
-A.marionettist.moves.curtain = A.marionettist.moves.curtaincall;
-/* Curtain Call: Treffer der gezogenen Helden als Fadenruck statt Schwert */
-{ const _sf = slashFx; slashFx = function(u){
-    try { if(CURTAIN > performance.now() && u && u.hero && !off()){ impact(u, {last:true, N:1, k:0}, {cols:['#ffe48a', '#e8404a', '#fff6c8'], shape:['spark', 'chip'], n:9, spd:44, size:4, slash:'#ffe48a', clawAng:-60, ring:'#ffe48a'}, 0); return; } } catch(x){}
-    return _sf.apply(this, arguments); }; }
 
 /* ======================================================================================
    Archimedes Gearheart: Thron (Gnom) und Arme
@@ -272,77 +167,6 @@ const armMoves = {
 Object.assign(armMoves, {shell:armMoves.backrowshell, haul:armMoves.haulin, patch:armMoves.patchup});
 A.gearArm = {moves:armMoves};
 A.reactorcore = {moves:{}};
-
-/* ======================================================================================
-   The Steam Dreadnought (Figur juggernautBrass)
-   ====================================================================================== */
-const IRON = ['#8a8e9a', '#5a5e6a', '#ffb050'];
-const chimPuff = (e, k = 1) => { const a = ancPt(e, 'chim'); if(a) burst(a[0], a[1], {n:Math.round(6 * k), cols:ST, shape:'puff', spd:36 * k, dir:-95, spread:50, grav:-60, size:5 * k, life:700, spin:0, drag:1.4}); };
-A.juggernautBrass = {moves:{
-  grind:fn(c => { pose(c.e, [[60, {x:6, r:2, p:{arm:{r:18}}}], [118, {x:-40, r:-4, p:{arm:{r:-14}}}], [180, {x:-38, p:{arm:{r:8}}}], [240, {x:-36, p:{arm:{r:-12}}}], [300, {x:-30, p:{arm:{r:4}}}]], 520);
-    CS('gear'); later(125, () => { const a = ancPt(c.e, 'fist'); if(a) for(let i = 0; i < 3; i++) later(i * 60, () => burst(a[0], a[1], {n:6, cols:SP, shape:'spark', spd:56, dir:-150, spread:80, grav:160, size:3.4, life:360})); }); },
-    {snd:'atk:hammer', imp:{cols:IRON.concat(SP), shape:['spark', 'chip', 'gear'], n:10, spd:50, size:4.4, shake:2}}),
-  pistonpunch:fn(c => { pose(c.e, [[60, {x:10, r:3, p:{arm:{x:14, y:2, r:8}, head:{r:4}}}], [105, {x:-22, r:-3, p:{arm:{x:-44, y:-2, r:-4}, head:{r:-4}}}], [240, {x:-18, p:{arm:{x:-34}}}]], 480);
-    later(95, () => { const el = figPt(c.e, 40, 100, 'arm'); burst(el[0], el[1], {n:6, cols:ST, shape:'puff', spd:40, dir:-60, spread:70, grav:-40, size:5, life:600, spin:0, drag:1.4}); CS('hiss');
-      const a = ancPt(c.e, 'fist'), T = (c.T.length ? c.T : heroes().slice(0, 2)).map(box).filter(Boolean); if(a && T.length){ const last = T.sort((p, q) => p.x - q.x)[0]; proj(a, [last.x - 50, a[1] + (last.y + last.h * .45 - a[1]) * .7], 80, {kind:'beam', col:'#eef0f4', size:8}); } }); },
-    {snd:'atk:ram', imp:{cols:ST.concat(IRON), shape:['puff', 'chip', 'spark'], n:10, spd:50, size:4.6, ring:'#eef0f4', spin:0}}),
-  steamroll:fn(c => { pose(c.e, [[50, {x:8, y:-4, r:4, p:{legF:{r:-18}, legB:{r:14}, arm:{r:14}}}], [90, {x:-50, y:0, r:-2, p:{legF:{r:16}, legB:{r:-18}}}], [125, {x:-100 * big(c), y:2, r:-5, sy:.97, p:{legF:{r:-10}, legB:{r:12}, arm:{r:-10}}}], [240, {x:-92, p:{legF:{r:4}, legB:{r:-4}}}]], 540);
-    chimPuff(c.e, 1.2); later(60, () => chimPuff(c.e)); CS('steam');
-    later(110, () => { const b = box(c.e); if(b){ burst(b.x + b.w * .3, b.bot - 4, {n:8, cols:['#a89a88', '#7a6e60', '#d8ccb8'], shape:'puff', spd:46, dir:-150, spread:70, grav:60, size:5, life:560, spin:0}); shake(5, 240); } }); },
-    {snd:'atk:maul', imp:{cols:IRON.concat(['#a89a88']), shape:['plate', 'chip', 'spark'], n:13, spd:58, size:5.2, shake:4, ground:'#a89a88'}}),
-  fullsteam:fn(c => { pose(c.e, [[60, {x:12, y:-4, r:5, p:{needle:{r:150}, chim:{y:-5}, head:{r:6}}}], [118, {x:-40, r:-5, p:{needle:{r:150}, chim:{y:2}, head:{r:-6}, arm:{x:-16}}}], [300, {x:-34, p:{needle:{r:110}}}]], 560);
-    chimPuff(c.e, 1.4); CS('steam');
-    later(70, () => { const a = figPt(c.e, 92, 58, 'head'), T = (c.T.length ? c.T : heroes().slice(0, 2)).map(box).filter(Boolean); if(!T.length) return; const last = T.sort((p, q) => p.x - q.x)[0];
-      steamJet([a[0] - 10, a[1] + 30], [last.x - 30, last.y + last.h * .45], 360, {n:14, w:40}); }); },
-    {snd:'atk:fire', imp:{cols:ST.concat(['#ffb050']), shape:['puff', 'puff', 'spark'], n:10, spd:48, size:5, grav:-30, spin:0}}),
-  venting:fn(c => { pose(c.e, [[100, {y:-4, r:-2, p:{chim:{y:-8}, needle:{r:-60}, head:{r:-8}}}], [200, {y:2, r:2, p:{chim:{y:0}}}], [300, {y:-3, r:-2, p:{chim:{y:-7}}}], [420, {y:0, r:1, p:{chim:{y:0}, needle:{r:-140}}}]], 640);
-    CS('steam'); const b = box(c.e); if(!b) return; chimPuff(c.e, 1.6); later(150, () => chimPuff(c.e, 1.3)); later(300, () => chimPuff(c.e, 1.1));
-    for(const [fx_, fy, d] of [[48, 150, 200], [140, 150, -20], [92, 172, 90]]) later(80, () => { const q = figPt(c.e, fx_, fy, null); burst(q[0], q[1], {n:6, cols:ST, shape:'puff', spd:40, dir:d, spread:60, grav:-40, size:5, life:700, spin:0, drag:1.4}); }); }),
-}};
-
-/* ======================================================================================
-   Grimhorn & Brann (Berge): Mammut + Reiter
-   ====================================================================================== */
-A.grimhorn = {follow:e => (S.enemies || []).filter(o => o !== e && !o.dead && o.elk === 'grimrider' && o.elv && o.elv.mnt), moves:{
-  trample:fn(c => { pose(c.e, [[70, {x:10, y:-8, r:9, p:{legF:{r:-34}, legF2:{r:-28}, head:{r:12}, trunk:{r:14}}}], [125, {x:-84 * big(c), y:4, r:-4, sy:.98, p:{legF:{r:14}, legF2:{r:10}, head:{r:-8}, trunk:{r:-10}}}],
-                         [230, {x:-74, r:-2, p:{legF:{r:4}, head:{r:-4}}}]], 520);
-    sx('stomp'); later(120, () => { const h = c.T[0], b = h && box(h); shake(5, 260); if(b){ wave(b.x + b.w * 1.1, b.x - b.w * .1, b.bot, 320, {n:9, shape:'chip', cols:SNOW.concat(['#8a8a94']), size:6, h:30}); burst(b.cx, b.bot - 4, {n:9, cols:SNOW, shape:'puff', spd:50, dir:-90, spread:150, grav:80, size:5, life:560, spin:0}); } }); },
-    {snd:'atk:ram', imp:{cols:SNOW.concat(['#8a8a94', '#efe6cf']), shape:['puff', 'chip'], n:12, spd:56, size:5, ground:'#bcd4ea', spin:0}}),
-  gore:fn(c => { const s = c.k % 2 ? -1 : 1;
-    pose(c.e, [[60, {x:8, r:3, p:{head:{r:16 * s}, trunk:{r:10}}}], [118, {x:-64 * big(c), r:-6, p:{head:{r:-20 * s}, trunk:{r:-14}}}], [220, {x:-56, p:{head:{r:-12 * s}}}]], 440); },
-    {snd:'atk:spear', imp:{cols:['#c8203a', '#8a1a2a', '#efe6cf'], shape:['drop', 'chip'], n:9, spd:52, size:4.4, slash:'#efe6cf', clawAng:-30}}),
-  tusksweep:fn(c => { pose(c.e, [[70, {x:8, r:4, p:{head:{r:22}, trunk:{r:16}}}], [125, {x:-40, r:-5, p:{head:{r:-26}, trunk:{r:-20}}}], [240, {x:-34, p:{head:{r:-18}}}]], 480); sx('swish');
-    later(100, () => { const T = (c.T.length ? c.T : heroes().slice(0, 2)).map(box).filter(Boolean); if(!T.length) return; const x0 = Math.min(...T.map(b => b.x)) - 20, x1 = Math.max(...T.map(b => b.x + b.w)) + 10, y = Math.max(...T.map(b => b.y + b.h * .55));
-      fx(320, p => { const f = eo(seg(p, 0, .6)), op = 1 - seg(p, .5, 1), d = `M${n(x1)} ${n(y - 30)} Q${n((x0 + x1) / 2)} ${n(y + 30)} ${n(x1 + (x0 - x1) * f)} ${n(y - 30 + 20 * f)}`;
-        return `<path d="${d}" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity="${n(.25 * op)}"/><path d="${d}" stroke="#efe6cf" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="${n(.8 * op)}"/>`; }); }); },
-    {snd:'atk:maul', imp:{cols:SNOW.concat(['#efe6cf']), shape:['puff', 'chip'], n:10, spd:50, size:4.6, slash:'#efe6cf', clawAng:15, spin:0}}),
-  bellow:fn(c => { pose(c.e, [[140, {x:6, y:-4, r:5, p:{head:{r:16}, trunk:{r:30}}}], [460, {x:4, r:4, p:{head:{r:18}, trunk:{r:34}}}]], 700); const b = box(c.e); if(!b) return;
-    later(140, () => { const a = ancPt(c.e, 'trunk') || [b.x + b.w * .1, b.y + b.h * .4]; for(let i = 0; i < 3; i++) ring(a[0], a[1], '#bcd4ea', 36 + i * 16, i * 110, 3);
-      burst(a[0], a[1], {n:10, cols:SNOW, shape:'puff', spd:60, dir:200, spread:60, grav:-20, size:5, life:620, spin:0, drag:1.4}); });
-    fx(560, p => L.shell(b, p, {kind:'hex', col:'#bcd4ea', n:9})); SN('roar'); }),
-}};
-A.grimhorn.moves.sweep = A.grimhorn.moves.tusksweep;
-A.grimrider = {moves:{
-  spotprey:fn(c => { pose(c.e, [[60, {x:4, r:3, p:{arm:{r:24}}}], [118, {x:-10, r:-3, p:{arm:{r:-30}}}]], 420); hidePart(c.e, 'spear', 380, 60);
-    later(60, () => { const a = ancPt(c.e, 'spear'), h = c.T[0], B = h && chest(h); if(a && B){ proj(a, B, 70, {kind:'spine', col:'#e8ecf4', col2:'#8a5a2a', size:9}); later(70, () => { const b = box(h); if(b) ring(b.cx, b.y + b.h * .45, '#e0503a', 26, 0, 2.6); }); } }); },
-    {snd:'atk:spear', imp:{cols:['#e8ecf4', '#c8203a'], shape:['spark', 'drop'], n:8, spd:46, size:4}}),
-  speartoss:fn(c => { pose(c.e, [[60, {x:6, r:4, p:{arm:{r:36}, shield:{r:-8}}}], [112, {x:-16, r:-5, p:{arm:{r:-50}, shield:{r:8}}}], [240, {x:-12, p:{arm:{r:-40}}}]], 480); hidePart(c.e, 'spear', 420, 60);
-    later(62, () => { const a = ancPt(c.e, 'spear'), T = (c.T.length ? c.T : heroes().slice(0, 2)).map(box).filter(Boolean); if(!a || !T.length) return; const last = T.sort((p, q) => p.x - q.x)[0];
-      const B = [last.x - 60, a[1] + (last.y + last.h * .45 - a[1]) * .8], ang = Math.atan2(B[1] - a[1], B[0] - a[0]) * 180 / Math.PI;
-      fx(110, p => { const x = a[0] + (B[0] - a[0]) * p, y = a[1] + (B[1] - a[1]) * p; return `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(ang)})"><path d="M-60 0 L0 0" stroke="${OL}" stroke-width="5.4" stroke-linecap="round"/><path d="M-60 0 L0 0" stroke="#8a5a2a" stroke-width="3"/>`
-        + `<path d="M0 -5 L20 0 L0 5 L3 0Z" fill="#e8ecf4" stroke="${OL}" stroke-width="1.4"/><path d="M-62 -4 L-54 0 L-62 4Z" fill="#c84a3a" stroke="${OL}" stroke-width="1"/><path d="M-40 0 L-8 0" stroke="#fff" stroke-width="1" opacity=".4"/></g>`; }); }); },
-    {snd:'atk:spear', imp:{cols:['#e8ecf4', '#c8203a', '#8a7a58'], shape:['spark', 'drop'], n:9, spd:50, size:4.4, slash:'#e8ecf4', clawAng:0}}),
-  axechop:fn(c => { pose(c.e, [[60, {x:6, y:-8, r:5, p:{arm:{r:40}}}], [118, {x:-60 * big(c), y:2, r:-8, p:{arm:{r:-60}, shield:{r:10}}}], [220, {x:-54, p:{arm:{r:-50}}}]], 460); },
-    {snd:'atk:axe', imp:{cols:['#e8ecf4', '#c8203a'], shape:['spark', 'drop'], n:10, spd:52, size:4.6, slash:'#e8ecf4', clawAng:-50, shake:2}}),
-  shieldup:fn(c => { pose(c.e, [[120, {y:4, sy:.95, p:{shield:{x:-6, y:-12, r:-12}, head:{r:-6}}}], [420, {y:3, sy:.96, p:{shield:{x:-6, y:-12, r:-12}}}]], 640); const b = box(c.e); if(b) fx(620, p => L.shell(b, p, {kind:'stone', col:'#8a7a58', n:9})); SN('block'); }),
-  warhorn:fn(c => { pose(c.e, [[140, {y:-4, r:-4, p:{horn:{x:-24, y:-58, r:-70}, head:{r:-8}}}], [520, {y:-5, r:-4, p:{horn:{x:-24, y:-58, r:-70}, head:{r:-8}}}]], 760);
-    later(160, () => { for(let i = 0; i < 3; i++) later(i * 120, () => { const a = ancPt(c.e, 'hornM'); if(a){ ring(a[0], a[1], '#ffd860', 24 + i * 12, 0, 3); arcs(a[0], a[1], 50, '#ffd860', 400, 1, 0, 0); } }); }); }),
-}};
-Object.assign(A.grimrider.moves, {spot:A.grimrider.moves.spotprey, spear:A.grimrider.moves.speartoss, axe:A.grimrider.moves.axechop, shield:A.grimrider.moves.shieldup, horn:A.grimrider.moves.warhorn});
-
-/* Vorlauf vor eliteatk: Glocke holt aus, sobald der Mitternachtsschlag beginnt */
-{ const _ea = enemyAction;
-  enemyAction = async function(e){ try { if(e && e.elk === 'greatclock' && e.intent && e.intent.elx === 'toll' && !off()) tollWind(e); } catch(x){} return _ea.apply(this, arguments); }; }
 
 /* ======================================================================================
    TOD: Figur als Kopie über dem Kampffeld, Teile einzeln (rig)
