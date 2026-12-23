@@ -43,6 +43,7 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - So oft neu machen, bis alle mindestens 4,7/5 haben. Erst zeigen, **nichts ersetzen bis zum Ok des Nutzers**.
 - **Druide:** dabei auch die 5 Tierspirits neu zeichnen (passend zum Druidenmodell, gut erkennbar, deutlich huebscher, leicht animiert, mind. 4,7/5). Dem Nutzer in derselben Nachricht wie den Druiden zeigen, Einbau erst nach Ok.
 - **Stand 23.12.:** Stil von Thornwarden und Acolyte gefaellt dem Nutzer ("super"), alle anderen in derselben Qualitaet. Thornwarden: Clip "Hammer schultern" gefaellt ihm nicht, durch einen anderen ersetzen. Entwuerfe und Regeln: `ev2/c30/hero_rev/` (README.md), nicht eingehaengt.
+- **Rueckmeldung 23.12.:** Plaguedoctor super. Thief gut, aber Muenze soll in der Hand liegen und nur beim Schnippen hochfliegen. Nightblade super, aber Dolche duerfen nie durch den Arm clippen (gilt fuer alle Helden: Waffe klar vor oder hinter dem Arm).
 
 ## Lichteffekte (vom Nutzer 22.12. beauftragt, in Arbeit: `ev2/c30/lightfx.js`, Einstellung Off/Low/High)
 - Idee: sichtbare Lichtquellen (Sonne stark, Mond/Feuer/Fackeln/Kristalle schwaecher) beleuchten Szene und Figuren. Empfehlung: 2D-Lichtebene im Spiel statt Blender; zuerst ein Probe-Video (Ruinenbogen mit Sonne, Zwergentor mit Feuerschalen).
