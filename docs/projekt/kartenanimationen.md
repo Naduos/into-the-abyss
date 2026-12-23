@@ -454,6 +454,14 @@ Gemeinsame Mage-Karten in dieser Fassung:
 | Sudden Death | c3_sudden | Legendary | 4,9 | Himmel zu: ein Blitz schlägt zwischen beide, hinter jedem steht der Tod in der Kapuze, beide blicken in die Mitte. Der des Gegners fährt einmal durch ihn hindurch | Kapuzenschädel neben beiden Duellanten, der des Gegners fährt durch ihn hindurch |
 | Unbreachable | gunbreach | Legendary | 4,8 | hinter ihm schließt sich ein eisenbeschlagenes Tor, der Schild ist das Schloss | hüfthohe Torflügel und Balken vor ihm, Torbogen dahinter |
 
+## Noten Buddy
+
+| Karte | Schlüssel | Note | Anmerkung |
+|---|---|---|---|
+| Buddy | __buddy, buddy<n> | 4,7 | ein Eintrag für alle Figuren (`card_anim/buddy.js`): Held beugt sich zum Messingroboter hinunter, das Herz steigt zur Brust und geht in ihn über, er richtet sich auf. Gesichter bleiben frei, geprüft an acht Figuren. Buddy-Karten vom Typ Attack behalten den Schlag der Klasse. |
+
+Funke, Blitz und Kartenflug starten an Hand oder Werkzeug (`heroHandPt` in `floatfx2.js`), nie auf dem Gesicht; die Bahnen laufen unter den Gesichtern durch.
+
 ## Stand je Subklasse
 
 Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).
@@ -1997,4 +2005,4 @@ Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten
 
 | Karte | Schlüssel | Typ | Seltenheit | eigene Animation |
 |---|---|---|---|---|
-| Buddy | __buddy | Skill | Common | nein |
+| Buddy | __buddy | Skill | Common | ja |

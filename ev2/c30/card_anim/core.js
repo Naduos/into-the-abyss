@@ -162,7 +162,7 @@ const CANIM = window.CANIM = (() => {
   /* Karte zum laufenden Ausspielen */
   /* 'assassin' ist Held und Subklasse (Nightblade) zugleich: seine Einträge gelten nur für Nightblade, Thief und Plaguedoctor bringen eigene mit */
   const both = w => (SPECS[w] || []).some(x => x.id === w);
-  const find = (h, key) => { const D = DEF[h.spec] || {}, d = D[key]; if(d) return d; const cd = CARDS[key] || {}, S0 = cd.spec || cd.char; const e = (S0 && (S0 === h.spec || !both(S0)) && DEF[S0] && DEF[S0][key]) || null; return e && can(h, e) ? e : null; };
+  const find = (h, key) => { const D = DEF[h.spec] || {}, d = D[key]; if(d) return d; const cd = CARDS[key] || {}, S0 = cd.spec || cd.char; const e = (S0 && (S0 === h.spec || !both(S0)) && DEF[S0] && DEF[S0][key]) || null; return e && can(h, e) ? e : cd.type !== 'attack' && /^(__)?buddy\d*$/.test(key) && DEF.any && DEF.any.__buddy || null; };   // Buddy: neutrale Karte, ein Eintrag für alle
   /* gemeinsame Karte: braucht sie eine Haltung, die diese Subklasse (noch) nicht hat, läuft dort weiter die bisherige Darstellung */
   const can = (h, d) => { if(d.atk || !d.p) return true; let p = d.p; try { if(typeof p === 'function') p = p(h, h); } catch(x){ return true; } if(typeof p !== 'string' || G[p]) return true; const f = svgOf(h), k = f && f.dataset && f.dataset.hr, A = PS[k] || PS[h.spec]; return !!(A && A[p]); };
   /* Haltung ohne Schaden über die Schlange von HATK (Übergänge, Vorrang, Tod, schnelle Kartenfolge). Der Eintrag der Subklasse wird nur für diesen Aufruf ersetzt */

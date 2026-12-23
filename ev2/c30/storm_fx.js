@@ -284,7 +284,7 @@ const SWFX = (() => {
       el = cardEl(card) || el;
       let x, y, sc = 1;
       if(el){ const r = el.getBoundingClientRect(); x = r.left + r.width / 2; y = Math.min(r.top + r.height * .4, innerHeight - 75); sc = Math.max(.7, Math.min(1.3, r.width / 140)); }
-      else { const s = h.el && (h.el.querySelector('.sprite') || h.el); if(!s) return; const r = s.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height * .4; sc = .7; }
+      else { if(!h.el) return; const q = heroHandPt(h); x = q.x; y = q.y; sc = .4; }   // Karte nicht zu sehen (anderer Held im Blick): klein an der Bogenhand, nie auf dem Gesicht
       const svg = layer(T(800));
       const gl = document.createElementNS(NS, 'circle'); gl.setAttribute('cx', x); gl.setAttribute('cy', y); gl.setAttribute('r', 46 * sc); gl.setAttribute('fill', '#ffe24a'); svg.appendChild(gl);
       gl.animate([{opacity:0, transform:'scale(.3)'}, {opacity:.28, offset:.6}, {opacity:0}], {duration:T(560), fill:'forwards'}); gl.style.transformOrigin = `${x}px ${y}px`;

@@ -124,10 +124,18 @@ function spark(u, col, o = {}){
 }
 
 /* Karte fliegt vom Helden in die Hand (eigener sichtbarer Held) bzw. steigt am Helden auf und verblasst */
+/* Punkt an der Hand oder am Werkzeug des Helden, live gelesen (die Figur kann gerade ausholen). o.tip = Spitze des Teils im eigenen Koordinatensystem.
+   Ohne Hand (Gegner, Gestalten): neben der Figur auf Brusthöhe. Effekte, die an der Figur starten, nehmen diesen Punkt, damit sie nie auf dem Gesicht liegen */
+const handPt = window.heroHandPt = function(u, part, tip){
+  const f = u && u.el && u.el.querySelector('svg.hr-fig'), sp = mid(AX.sp(u) || u.el), e = f && (f.querySelector(`[data-hp="${part || 'handL'}"]`) || f.querySelector('[data-hp="handR"]'));
+  if(e){ let r = e.getBoundingClientRect(); if(tip && e.getAttribute('data-hp') === part){ const m = e.getScreenCTM(); if(m) return {x:m.a * tip[0] + m.c * tip[1] + m.e, y:m.b * tip[0] + m.d * tip[1] + m.f, r:sp.r}; }
+    if(r.width) return {x:r.left + r.width / 2, y:r.top + r.height / 2, r:sp.r}; }
+  return {x:sp.x + sp.r.width * .38, y:sp.y + sp.r.height * .1, r:sp.r};
+};
 function cardFly(u, cards, noHand){
   if(!cards.length) return;
   const toHand = !noHand && viewHeroSafe() === u && $('#hand') && $('#hand').offsetWidth;
-  const k = stageScale(), L = layer(1100), from = sprMid(u);
+  const k = stageScale(), L = layer(1100), from = handPt(u);
   cards.slice(0, 3).forEach((c, i) => {
     let el; try { el = makeCard(c); } catch(e){ return; }
     const w = document.createElement('div'); w.className = 'fx2card'; w.appendChild(el); L.appendChild(w);
@@ -137,12 +145,12 @@ function cardFly(u, cards, noHand){
       const he = [...$('#hand').querySelectorAll('.card')].find(x => x._card === c);
       to = he ? mid(he) : mid($('#hand'));
       if(he) setTimeout(() => { he.classList.remove('fx2new'); void he.offsetWidth; he.classList.add('fx2new'); setTimeout(() => he.classList.remove('fx2new'), 600); }, 560 + i * 90);
-    } else to = {x:from.x + (i - (Math.min(3, cards.length) - 1) / 2) * 26 * k, y:from.y - 90 * k};
-    const xm = (from.x + to.x) / 2, ym = Math.min(from.y, to.y) - 70 * k;
+    } else to = {x:from.x + (12 + i * 26) * k, y:from.y - 78 * k};   // neben dem Kopf, nicht davor
+    const xm = (from.x + to.x) / 2, ym = from.y + (to.y - from.y) * .3;   // von der Hand hinunter ins Blatt, nie über ein Gesicht
     const T = (x, y, s, r) => `translate(${x - W * s / 2}px,${y - H * s / 2}px) rotate(${r}deg) scale(${s})`;
     w.style.opacity = 0;
     w.animate(toHand
-      ? [{transform:T(from.x, from.y, s0, -8), opacity:0}, {transform:T(from.x, from.y - 30 * k, s0 * 1.4, -4), opacity:1, offset:.18}, {transform:T(xm, ym, (s0 + s1) / 1.6, 4), opacity:1, offset:.55}, {transform:T(to.x, to.y, s1, 0), opacity:.9, offset:.92}, {transform:T(to.x, to.y, s1, 0), opacity:0}]
+      ? [{transform:T(from.x, from.y, s0, -8), opacity:0}, {transform:T(from.x + 6 * k, from.y - 10 * k, s0 * 1.4, -4), opacity:1, offset:.18}, {transform:T(xm, ym, (s0 + s1) / 1.6, 4), opacity:1, offset:.55}, {transform:T(to.x, to.y, s1, 0), opacity:.9, offset:.92}, {transform:T(to.x, to.y, s1, 0), opacity:0}]
       : [{transform:T(from.x, from.y, s0, -6), opacity:0}, {transform:T(to.x, (from.y + to.y) / 2, s1, 0), opacity:1, offset:.35}, {transform:T(to.x, to.y, s1, 3), opacity:1, offset:.75}, {transform:T(to.x, to.y - 14 * k, s1 * .9, 3), opacity:0}],
       {duration:680, delay:i * 90, easing:'cubic-bezier(.3,.6,.4,1)', fill:'both'});
   });

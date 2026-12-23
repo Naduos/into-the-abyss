@@ -9,9 +9,10 @@ const rbL = (L, p) => [(p[0] - L._x) / L._k, (p[1] - L._y) / L._k];
 const rbSp = () => Math.max(1, (typeof OPT !== 'undefined' && OPT.speed) || 1);
 const rbAnim = (el, kf, o) => { const a = el.animate(kf, Object.assign({fill:'both', easing:'ease-out'}, o)); return a; };
 /* ---------- Funkenflug ---------- */
+/* Bahn: läuft unter den Gesichtern durch, zur Handkarte gleichmäßig hinunter, zu einem Helden in einem flachen Bogen über die Beine */
 function rbSpark(P0, P1, col, onArrive){
   const L = rbLayer(), k = L._k, T = ms => ms / rbSp(), a = rbL(L, P0), b = rbL(L, P1);
-  const C = [(a[0] + b[0]) / 2, Math.max(8, Math.min(a[1], b[1]) - 70 - Math.abs(a[0] - b[0]) * .12)];
+  const C = [(a[0] + b[0]) / 2, b[1] > a[1] + 120 ? a[1] + (b[1] - a[1]) * .25 : Math.max(a[1], b[1]) + 34 + Math.abs(a[0] - b[0]) * .1];
   const bz = u => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * C[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * C[1] + u * u * b[1]];
   const path = () => Array.from({length:17}, (_, i) => { const p = bz(i / 16); return {transform:`translate(${p[0]}px,${p[1]}px)`}; });
   const dur = T(620 + Math.min(300, Math.hypot(b[0] - a[0], b[1] - a[1]) * .35)), nodes = [];
@@ -25,17 +26,18 @@ function rbSpark(P0, P1, col, onArrive){
     if(onArrive) onArrive(); } catch(e){} }, dur + T(190));
   setTimeout(() => nodes.forEach(n => n.remove()), dur + T(900));
 }
+const RB_NIB = [0, 18.6];   // Federspitze im Koordinatensystem von part('quill') (hero_rev/runebinder.js)
 function rbFly(c, t, o){
   if(PREVIEW || window.__SIM || !RBI[t]) return;
   const col = RBI[t].col, by = o.by != null && S.heroes ? S.heroes[o.by] : null, sp = rbSp(), now = performance.now();
   rbFly.q = Math.max(rbFly.q || 0, now); const wait = rbFly.q - now; rbFly.q += 140 / sp;
   setTimeout(() => { try {
     const src = by && by.el && by.el.querySelector('.sprite'); if(!src || !src.isConnected) return;
-    const ow = o.hero || (c ? rbOwner(c) : null), sr = src.getBoundingClientRect(), P0 = [sr.x + sr.width * .55, sr.y + sr.height * .3];
+    const ow = o.hero || (c ? rbOwner(c) : null), q0 = heroHandPt(by, 'quill', RB_NIB), P0 = [q0.x, q0.y];   // Federspitze, sonst Hand
     let P1 = null;
     if(c){ const ce = [...document.querySelectorAll('#hand .card')].find(e => e._card && e._card.id === c.id); if(ce){ const sg = ce.querySelector('.rbsl.' + RBI[t].slot[0]) || ce.querySelector('.rbst');   // 16.12. v2: Ziel = Mitte des Siegels (Kapsel oben neben der Kugel)
       if(sg){ const r = sg.getBoundingClientRect(); P1 = [r.x + r.width / 2, r.y + r.height / 2]; } else { const r = ce.getBoundingClientRect(); P1 = [r.x + 36 * r.width / (ce.offsetWidth || r.width), r.y]; } } }
-    if(!P1 && ow && ow.el){ const sp2 = ow.el.querySelector('.sprite'); if(sp2){ const r = sp2.getBoundingClientRect(); P1 = [r.x + r.width / 2, r.y + r.height * .3]; } }
+    if(!P1 && ow && ow.el){ const sp2 = ow.el.querySelector('.sprite'); if(sp2){ const r = sp2.getBoundingClientRect(); P1 = [r.x + r.width / 2, r.y + r.height * .62]; } }   // Brust, nicht Gesicht
     if(!P1 || Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) < 30) return;
     rbSpark(P0, P1, col);
   } catch(e){ console.error(e); } }, 240 / sp + wait);
