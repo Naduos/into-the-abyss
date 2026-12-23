@@ -5,10 +5,9 @@ Die Noten sind eine Selbsteinschätzung des Grafikers, keine Freigabe. "gesehen"
 
 ## So läuft ein Gegnerangriff
 - `enemyTurn`: 200 ms Pause, dann je Treffer `retrigger(e.el, 'lunge')`, nach 130 ms Schaden und `slashFx`. Mehrfachtreffer im Abstand von 350 ms, `OPT.speed` skaliert alles.
-- Normale Gegner aller Biome und Wilderer: `ev2/c30/enemyfx.js`, `CFG[key]` ab Z. 372, 13 gemeinsame Bewegungen.
-- Normale Citadel-Gegner: `ev2/c30/citadel_fx.js` (Tabelle ab Z. 163).
-- Elites, Bosse, Event-Elites: `EATK` in `ev2/c30/eliteatk.js`. Citadel überschreibt oder ergänzt in `citadel_p3atk.js` und `citadel_conductor.js`, Events in `ev_0812.js` und `ev_art_0812.js`.
-- Neue Fassung: `ev2/c30/enemy_atk/` (`core.js` Zeitleiste und Gelenke, `fx.js` Effekte, `forest.js` Wald Gelenke und Nahkampf, `forest_cast.js` Wald Fernkampf und Zauber). Noch nicht eingehängt.
+- Angriffe: `ev2/c30/enemy_atk/` (`core.js` Zeitleiste und Gelenke, `fx.js` Effekte, dann je Gruppe eine Grunddatei und eine `_cast`-Datei). Seit 23.12. eingehängt über `ev2/enemy_atk.py` (eigenes Skript am Ende der Seite, Reihenfolge in `_EA`).
+- `enemyfx.js` und `citadel_fx.js` enthalten nur noch Tod, Klang und die Wartezeit der Citadel-Schützen. Ausnahme: fünf Einträge in `ENEMYFX.CFG` (thornstalker, reedarcher, pinesniper, sporeshaman, imp) behalten den alten Angriff für die Sonderfiguren mit anderem Bild: Spirit Hunt (Wolf, Falke, Schlange) und Malgraths Herald.
+- `eliteatk.js`: nur noch Khepri und Schutz-Züge ohne Schaden, `citadel_p3atk.js`: nur noch Gearheart samt Armen und die Todes-Animationen.
 
 ## Gemeinsame Schwächen der alten Fassung
 - Nahkampf: Die Figur ruckt rund 60 px, Waffe und Held berühren sich nie. Der Treffer erscheint ohne Ursache am Helden.
@@ -16,7 +15,7 @@ Die Noten sind eine Selbsteinschätzung des Grafikers, keine Freigabe. "gesehen"
 - Alle Züge eines Gegners sehen gleich aus, egal wie sie heißen. Mehrfachtreffer wiederholen denselben Ruck.
 - Fernkampf: Der Schütze bewegt sich kaum (6-px-Rückstoß), Geschosse sind klein. Sonnenstrahlen legen einen breiten Balken über die Helden.
 
-## Gruppe 1: Wald (neu, wartet auf Freigabe)
+## Gruppe 1: Wald (eingehängt 23.12.)
 Alt: `enemyfx.js` Z. 372 bis 388, gesehen. Neu: `enemy_atk/forest.js` und `forest_cast.js`. Fernkampf und Zauber holen in den 200 ms Pause sichtbar aus (`clip.pre`), lösen bei -50 ms und treffen unverändert bei 130 ms.
 
 | Gegner | Alt | Note alt | Züge neu (Note) |
@@ -39,7 +38,7 @@ Alt: `enemyfx.js` Z. 372 bis 388, gesehen. Neu: `enemy_atk/forest.js` und `fores
 | Moss Mender | Wölkchen trotz "Cap Bonk" | 2,2 | Cap Bonk: Sprung mit Hut voran (4,8), Spore Splash (4,8) |
 | Sprout (Diener) | Körperruck | 2,3 | Nibble (4,7) |
 
-## Gruppe 2: Nacht (neu, wartet auf Freigabe)
+## Gruppe 2: Nacht (eingehängt 23.12.)
 Alt: `enemyfx.js` Z. 390 bis 406, gesehen. Neu: `enemy_atk/night.js` (Gelenke, Nahkampf) und `night_cast.js` (Fernkampf, Zauber, Flüche). Zeiten wie im Wald: Abschuss bei -50 ms, Treffer bei 130 ms.
 
 | Gegner | Alt | Note alt | Züge neu (Note) |
@@ -62,7 +61,7 @@ Alt: `enemyfx.js` Z. 390 bis 406, gesehen. Neu: `enemy_atk/night.js` (Gelenke, N
 | Crypt Stalker | Drei gleiche Dolchstöße | 2,0 | Backstab (4,8), Expose Weakness: Zielkreuz (4,8), Cursed Blade: Fluchrune (4,7), Grave Daggers: drei Geisterdolche (4,8) |
 | Vampire Bat (Diener) | Kein Kontakt | 2,0 | Swoop von hinten (4,7), Blood Bite saugt sich fest (4,7), Screech: Schwindelspirale (4,7) |
 
-## Gruppe 3: Berge (neu, wartet auf Freigabe)
+## Gruppe 3: Berge (eingehängt 23.12.)
 Alt: `enemyfx.js` Z. 408 bis 424, gesehen. Neu: `enemy_atk/mountain.js` (Nahkampf, Bausteine) und `mountain_cast.js` (Fernkampf, Zauber), in dieser Reihenfolge nach `fx.js` laden. Zeiten wie im Wald, Schaden unverändert bei 330 und 680 ms.
 
 | Gegner | Alt | Note alt | Züge neu (Note) |
@@ -85,7 +84,7 @@ Alt: `enemyfx.js` Z. 408 bis 424, gesehen. Neu: `enemy_atk/mountain.js` (Nahkamp
 | Dwarf Cutthroat | Ruck am Platz | 2,0 | Ambush: Rauch, taucht hinter der Reihe auf (4,7), Twin Axes: zwei Hiebe, zwei Äxte (4,7), Throat Cut: löst sich in Schattenfetzen auf, bricht am Ziel heraus (4,7); ist hinter dem Helden kein Platz (4 Helden), taucht er davor auf |
 | Pebble Golem (Diener) | Wirft nichts | 1,9 | Pebble Toss: Kiesel springt über den Boden (4,7) |
 
-## Gruppe 4: Wüste (neu, wartet auf Freigabe)
+## Gruppe 4: Wüste (eingehängt 23.12.)
 Alt: `enemyfx.js` Z. 426 bis 442, gesehen. Neu: `enemy_atk/desert.js` (Nahkampf, Bausteine) und `desert_cast.js` (Fernkampf, Zauber), in dieser Reihenfolge nach `fx.js` laden. Zeiten wie im Wald, Schaden unverändert bei 330, 680 und 1030 ms.
 
 | Gegner | Alt | Note alt | Züge neu (Note) |
@@ -110,7 +109,7 @@ Alt: `enemyfx.js` Z. 426 bis 442, gesehen. Neu: `enemy_atk/desert.js` (Nahkampf,
 
 Dune Burrower und Dune Stalker tauchen vor dem Helden auf, wenn dahinter kein Platz ist (4 Helden).
 
-## Gruppe 5: Citadel (neu, wartet auf Freigabe)
+## Gruppe 5: Citadel (eingehängt 23.12.)
 Alt: `citadel_fx.js` ab Z. 163, gesehen. Neu: `enemy_atk/citadel.js` (Nahkampf, Bausteine) und `citadel_cast.js` (Fernkampf, Zauber), in dieser Reihenfolge nach `fx.js` laden. Schaden unverändert: Nahkampf und Spark Shower 330, 680, 1030 ms, Schützen 480 ms (150 ms Zielzeit in `citadel_fx.js`).
 Haken in `citadel_fx.js`: `curseFx` wartet nur noch (320 ms, Rost 360 ms), wenn `ENATK.takes(e, it)` gilt, und die Klasse `citwind` entfällt dann.
 
@@ -134,7 +133,7 @@ Haken in `citadel_fx.js`: `curseFx` wartet nur noch (320 ms, Rost 360 ms), wenn 
 | Workmaster | Wurf ohne Arm | 3,0 | Wrench Throw: Schlüssel packt das Ziel wie eine Mutter und dreht (4,8) |
 | Drone (Diener) | Nadel und dünner Blitz | 2,7 | Zap: Sturzflug, große Blitzscheibe, starker Rückstoß (4,7), Needle Drop: fliegt hoch heran und wirft die Riesenspritze schräg durch beide (4,7) |
 
-## Gruppe 6: Wilderer, Diener und Event-Gegner (neu, wartet auf Freigabe)
+## Gruppe 6: Wilderer, Diener und Event-Gegner (eingehängt 23.12.)
 Alt: Wilderer, Imp und Bones `enemyfx.js` Z. 444 bis 450, der Rest `eliteatk.js` Z. 596 bis 632, `ev_0812.js` Z. 201, `citadel_conductor.js` Z. 136. Neu: `enemy_atk/event.js` (Bausteine, Wilderer, Diener) und `event_cast.js` (Event-Elites, Weiche, Zustandsbilder). Ladereihenfolge: `event_pre.js` vor `core.js`, dann `fx.js`, Biome, `event.js`, `event_cast.js`. Schaden unverändert bei 330 und 680 ms. Noten nach eigener Durchsicht.
 Haken in `citadel_conductor.js`: Abbruchbedingung in `enemyAction` um `(window.ENATK && ENATK.takes(e, it))` ergänzen, sonst laufen beide Fassungen.
 Haltungen mit eigenem Bild haben eigene Bewegungen und kehren dorthin zurück: Marksman mit Quarry (`poacharcher1`), Conductor geduckt in der Brückenrunde (`conductor1`), Bell Warden ohne Glocke (`bellwarden1`).
@@ -156,7 +155,7 @@ Haltungen mit eigenem Bild haben eigene Bewegungen und kehren dorthin zurück: M
 | Bell Warden | Wellen aus der Glocke | 3,2 | Clapper Swing: Glocke über dem Helden, Hammer als Klöppel (4,8), Lantern Strike: dreht sich, Laterne am Stab trifft, Glut (4,7), Dirge Sweep: tiefer Rundschlag, Handglocken springen zum Nachbarn (4,7). Ohne Glocke holt er gebeugt von unten aus |
 | The Conductor | Stampfer mit Zug | 3,4 | Ticket Punch: locht die Fahrkarte (4,8), Brake Lever: Hebel und Stoppschild (4,8), All Aboard!: Bahn fährt durch die Reihe (4,8) |
 
-## Gruppe 7: Elites Wald und Nacht (neu, wartet auf Freigabe)
+## Gruppe 7: Elites Wald und Nacht (eingehängt 23.12.)
 Alt: `eliteatk.js` Z. 340 bis 436. Neu: `enemy_atk/elite_fn.js` (Anschluss, Gelenke, Nahkampf) und `elite_fn_cast.js` (Fernkampf, Zauber, Gimmick-Züge). Gimmick-Züge ohne Schaden laufen im selben Zeitraster wie Flüche. Wechselt die Figur mitten im Zug ihr Bild (Kelch, Griff, Jahresring, Phantomgestalt), läuft die Bewegung weiter. Noten nach eigener Durchsicht.
 
 | Gegner | Alt | Note alt | Züge neu (Note) |
@@ -173,7 +172,7 @@ Alt: `eliteatk.js` Z. 340 bis 436. Neu: `enemy_atk/elite_fn.js` (Anschluss, Gele
 
 Beim Einhängen: `event_pre.js` muss vor `core.js` laden; in `eliteatk.js` die Abbruchbedingung zu `if(!cfg || (window.ENATK && ENATK.takes(e, it)))` ergänzen.
 
-## Gruppe 8: Elites Berge und Wüste
+## Gruppe 8: Elites Berge und Wüste (eingehängt 23.12.)
 Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citadel_p3atk.js` Z. 306 und 325. Neu: `enemy_atk/elite_md.js` (Zerlegung, Nahkampf) und `enemy_atk/elite_md_cast.js` (Fernkampf, Zauber, Gimmick-Züge), beide in dieser Reihenfolge **nach** `elite_fn.js` laden. Noch nicht eingehängt. Alle 31 Züge, Schadenszeiten unverändert.
 
 | Gegner | Alt | Neue Darstellung je Zug | Note neu |
@@ -190,26 +189,30 @@ Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citade
 
 Hinweise: Wechselt ein Bild mitten im Zug ohne `updateUnit` (Schildwall des Thane), zieht ein Beobachter in `elite_md.js` die Bewegung ins neue Bild. Stehen zwei Elites nebeneinander, ruht `fgEliteSpriteFit` (Größenanpassung an den Abstand), solange eine von ihnen selbst einen Zug spielt (siehe Einhängen). Bei vier Helden steht der Djinn für Mirage Strike vor dem Nachbarn des Ziels (kein Platz am Rand).
 
-## Gruppe 9: Elites Citadel
-Alt: `eliteatk.js`, `citadel_p3atk.js` Z. 112 bis 304. Neue Datei: `enemy_atk/elites_c.js`.
+## Gruppe 9: Elites Citadel (eingehängt 23.12.)
+Alt: `eliteatk.js`, `citadel_p3atk.js` Z. 112 bis 304. Neu: `enemy_atk/elite_ct.js` (Zerlegung, Dreadnought, Nahkampf der Zwillinge) und `elite_ct_cast.js` (Fernzüge der Zwillinge, Marionettist, Great Clock), beide nach `elite_fn.js`. The Conductor steht in Gruppe 5. Noten nach eigener Durchsicht.
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| The Steam Dreadnought (`juggernaut`) | Grind, Piston Punch, Steamroll, Full Steam! | Kolbenfaust fährt aus, Weg lesbar; weißer Balken wirkt unfertig | 3,4 | gesehen |
-| The Grand Marionettist | siehe `gegnerliste.md` | Eigene Züge mit Fäden | 3,5 | Code |
-| Tick und Tock | siehe `gegnerliste.md` | Gespiegelte Zwillingszüge | 3,4 | Code |
-| The Great Clock | siehe `gegnerliste.md` | Zeiger und Pendel | 3,5 | Code |
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| The Steam Dreadnought | Kolbenfaust mit weißem Balken | 3,4 | Grind: stampft hin, zwei Zahnräder mahlen (4,8), Piston Punch: Faust an der Messingschere durch beide Ziele (4,8), Steamroll: Walze klappt vor, glüht ab Druck 2 (4,8), Full Steam!: Dampfstier, Größe nach Druck (4,7), Venting: Helm tanzt als Kesseldeckel (4,7) |
+| The Grand Marionettist | Fäden quer übers Feld | 3,5 | Tangle: Spielkreuze wirbeln, Kordeln schnappen zu (4,7), Jig: Steptanz, Tritt mit Federknie, Pirouette (4,8), Curtain Call: reißt je Schlag am Kreuz, Pritsche trifft, geraffter Vorhang fährt von beiden Seiten herein und hinaus, Verbeugung im letzten Ruck (4,7) |
+| Tick und Tock | Rücken nur am Platz | 3,4 | Pincer: Tick von vorn mit Kupferzange, Tock rollt nach hinten mit Silberzange (4,8), Crossfire: Federklinge und Zeigerkreuz (4,7), Mainspring: Spiralfeder und Metronom (4,7). Tempo vergrößert die Treffer, Off Beat lässt Kopf und Zeiger ruckeln |
+| The Great Clock | Zeiger und Pendel | 3,5 | Pendulum Swing: Pendel schwingt aus dem Kasten, Ziffer zeigt die Reststunden (4,8), Cog Spit: Kuckuck speit ein Zahnrad, Teile treffen die Nachbarn (4,8), Chime: Glocke, Schranktüren fallen zu (4,7), Midnight Toll: Boden-Zifferblätter, Zeiger schlägt auf Zwölf (4,8) |
+
+Beim Einhängen: in `eliteatk.js` die Bedingung aus Gruppe 7; in `citadel_p3atk.js` (tollWind, um Z. 345) `&& !(window.ENATK && ENATK.takes(e, e.intent))` ergänzen, sonst stellen beide die Uhr.
 
 ## Gruppe 10: Biom-Bosse
 Alt: `eliteatk.js` Z. 530 bis 595, Gearheart `citadel_p3atk.js` Z. 187 bis 274, dazu `bossart5.js` und `citadel_boss.js`. Neue Datei: `enemy_atk/bosses.js`. Gesehen wurden nur die Züge der ersten Phase.
+Morrgan, Malgrath und Vaelor: `enemy_atk/boss_a.js` und `boss_a_cast.js`, in dieser Reihenfolge nach `elite_fn.js` geladen, seit 23.12. eingehängt. Neue Bosse hängen sich über `ENFX.BO.DEF` an (Schlüssel = Anfang von `dataset.eaSig`).
+
 
 | Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
 |---|---|---|---|---|
-| Morrgan the Shapeshifter (`morrgan`) | Flanking Pounce | Wolf bleibt beim "Pounce" am Platz | 2,9 | gesehen |
-| Malgrath, the Hollow King (`malgrath`) | Sovereign's Edge, Dread Command, Royal Execution | Schwert schwingt schwer, trifft weit vor dem Helden | 3,3 | gesehen |
-| Vaelor, the Aegis Colossus (`vaelor`) | Raise Aegis, Annihilation Beam, Shield Bash | Laser stark, aber breit über beide Helden; Schildstoß ohne Kontakt | 3,4 | gesehen |
+| Morrgan the Shapeshifter (`morrgan`), Wolf | Flanking Pounce | Wolf blieb am Platz, 2,9. Neu: springt geduckt über die Reihe zum Letzten, Pranken, Biss mit Kieferabdruck, Prankenhieb, Sprung zurück mit Blick nach vorn | 4,8 | neu, `boss_a.js` |
+| Malgrath, the Hollow King (`malgrath`) | alle Züge, 3 Phasen | Schwert traf weit vor dem Helden, 3,3. Neu: Sovereign's Edge Stoß mit der echten Spitze (4,8), Dread Command Königssiegel aus der Rolle (4,7), Royal Execution Geisterfallbeil je Marke (4,8), ohne Marken Geisterkrone (4,7), Call the Shadows Pfuhl mit Krallenhänden (4,7), Molten Cleave Glutklinge und Lavakamm (4,8), Hellfire Glutspalten und Feuerkronen (4,8), Gathering Doom Seelen und Geisterplatten (4,7), Cataclysm Geisterklingen aus dem Boden (4,8) | 4,7 | neu, `boss_a_cast.js` |
+| Vaelor, the Aegis Colossus (`vaelor`) | alle Züge | Laser breit über beide Helden, Schildstoß ohne Kontakt, 3,4. Neu: Raise Aegis Sechseckplatten und Eiskamm (4,8), Charging Sechseckringe in den Kern, unter halbem Leben Reif (4,7), Annihilation Beam Kristallprisma aus dem weißglühenden Brustkern (am Kern breit und rötlich, dann eisblau), Schild unten auf den Boden gestemmt, schräg durch alle Helden bis in den Boden dahinter, Ringe je Schicht (4,7), Shield Bash Schildfläche, dann Schildkante (4,8), Staggered (4,7) | 4,7 | neu, `boss_a_cast.js` |
 | Khepri, the Sun Devourer (`khepri`) | Solar Beam, Sun Flare, Sunset | Sonnenlauf und Sunset stark; Solar Beam endet beim Treffer in der Luft | 3,5 | gesehen |
-| Morrgan als Bär, Schlange, Falke | je Hauptangriff | Eigene Funktionen | 3,2 | Code |
+| Morrgan als Bär, Schlange, Falke | Maul, Venom Fang, Diving Talons | Vorher eigene Funktionen, 3,2. Neu: Bär brüllt, stapft heran, beide Pranken, danach Rindenplatten (4,7); Schlange gleitet heran, Hals stößt vor, Fänge, Gift spritzt auf Nachbarn (4,8); Falke stürzt zweimal mit den Fängen, Risse bei Brittle (4,8) | 4,7 | neu, `boss_a.js` |
 | Archimedes Gearheart, Arme und Kern | siehe `gegnerliste.md` | Eigene Funktionen je Arm | 3,6 | Code |
 
 ## Gruppe 11: Ommathra
@@ -218,10 +221,9 @@ Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`.
 ## Aufteilung
 Jede Gruppe schreibt nur in ihre eigene Datei. `core.js` und `fx.js` bleiben für alle gesperrt; fehlt ein Baustein, kommt er in die eigene Datei. Parallel möglich: 2, 3, 4, 5, 6 sowie 7, 8, 9, 10. Empfohlene Reihenfolge: erst 2 bis 5 (schwächste Noten, häufigste Gegner), dann 10, 7, 8, 9, 6, 11.
 
-## Einhängen (erst nach Freigabe)
-1. `core.js`, `fx.js` und die Biom-Dateien in `ev2/c30.py` nach `enemyfx.js` laden.
-2. In `enemyTurn` direkt vor `await sleep(200);` aufrufen: `if(window.ENATK) ENATK.ready(e);`
-3. In `enemyfx.js` die Abbruchbedingung um `(window.ENATK && ENATK.takes(e, it))` ergänzen, damit nicht beide Fassungen laufen.
-4. Für Elites und Bosse braucht `eliteatk.js` später dieselbe Abfrage, für die Citadel `citadel_fx.js`.
-5. `elite_md.js` umhüllt `fgEliteSpriteFit` und muss nach `elite_fn.js` und nach der Definition im Spiel laden. Die Anpassung ruht nur, solange eine lebende Elite dieser Gegnerseite selbst einen Zug spielt (sonst wächst und springt sie mitten im Angriff). Sie wird sofort nachgeholt bei Zugende, Abbruch, Tod oder Bildwechsel, spätestens nach 5 s. Züge normaler Gegner halten nichts an.
-6. Nach Freigabe aller Gruppen die alten `CFG`-Angriffsdaten und ungenutzten Bewegungen löschen (Regel "Ersetzen heißt löschen"). Die Todesdaten `d:` in `CFG` bleiben.
+## Anschluss im Spiel
+1. `ev2/enemy_atk.py` (letzter Schritt in `post29.py`) lädt die Dateien aus `_EA`: `event_pre` vor `core`, jede `_cast` nach ihrer Grunddatei, `elite_fn` vor allen anderen Elites und Bossen. Khepri und Archimedes: die vorbereitete Zeile `boss_b` einschalten, danach `A.khepri` in `eliteatk.js` und `A.gearheart`, `A.gearArm` in `citadel_p3atk.js` löschen.
+2. `enemyTurn` ruft vor `await sleep(200);` `ENATK.ready(e)` auf (setzt dieselbe Datei ein).
+3. Wo `ENATK.takes(e, it)` wahr ist, treten `enemyfx.js` und `eliteatk.js` zurück. Ein Gegner mit anders gebautem Bild fällt so von selbst auf die alte Fassung zurück.
+4. `elite_md.js` umhüllt `fgEliteSpriteFit` und muss nach `elite_fn.js` und nach der Definition im Spiel laden. Die Anpassung ruht nur, solange eine lebende Elite dieser Gegnerseite selbst einen Zug spielt. Sie wird sofort nachgeholt bei Zugende, Abbruch, Tod oder Bildwechsel, spätestens nach 5 s.
+5. Klang: `clip.snd`, sonst `ENEMYFX.CFG[key].snd`; Flüche ohne Schaden spielen `clip.snd` oder `'curse'`.
