@@ -1,5 +1,3 @@
-/* Paladin: Dornen-Stufen, Aufleuchten bei Treffern, Splitter beim Zurückschlagen, Runen am Hammer */
-function plThornTier(u){ const t = (u && u.status && u.status.thorns) || 0; return t >= 12 ? 3 : t >= 5 ? 2 : t > 0 ? 1 : 0; }
 function plGroundCrack(u, dx, k = 1){ if(PREVIEW || FASTFWD) return;   // Bodenriss, der vom Einschlag nach außen aufbricht und golden glüht
   const P = [['M0 0 L-9 2 L-16 -1 L-26 3 L-34 1', 0], ['M0 0 L8 3 L15 0 L24 4 L33 2', 30], ['M-9 2 L-12 7 M15 0 L18 -4 M24 4 L27 8', 120], ['M0 0 L-3 4 L1 7', 60]];
   const e = AX.put(u, `<svg viewBox="-40 -10 80 20" width="${96 * k}" height="${24 * k}" style="overflow:visible">${P.map(([d]) => `<path d="${d}" stroke="#14100c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="gc" d="${d}" stroke="#ffd76a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px #ffb03a)"/>`).join('')}</svg>`, {at:'feet', dx, z:3});
@@ -7,17 +5,11 @@ function plGroundCrack(u, dx, k = 1){ if(PREVIEW || FASTFWD) return;   // Bodenr
   e.querySelectorAll('path').forEach((p, i) => { const L = p.getTotalLength(), dl = P[i >> 1][1]; p.style.strokeDasharray = L; p.animate([{strokeDashoffset:L}, {strokeDashoffset:L, offset:dl / 520}, {strokeDashoffset:0}], {duration:520, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'}); });
   e.querySelectorAll('.gc').forEach(p => p.animate([{opacity:1}, {opacity:1, offset:.35}, {opacity:.55, offset:.7}, {opacity:0}], {duration:1700, fill:'forwards'}));
   e.animate([{opacity:1}, {opacity:1, offset:.7}, {opacity:0}], {duration:2200, fill:'forwards'}); setTimeout(() => e.remove(), 2300); }
-function plDeathFx(u){ if(PREVIEW || FASTFWD || !u.el) return;      // Tod: Schild schlägt auf, dann fällt der Körper wuchtig zu Boden
-  setTimeout(() => { try { AX.sparks(u, ['#6a5e50', '#4e463c'], 6, {at:'feet', dx:46, dir:-Math.PI / 2, spread:2.4, dist:30, sz:16, shape:'dust', grow:true, dur:600}); } catch(e){} }, 520);
-  setTimeout(() => { try { AX.sparks(u, ['#6a5e50', '#4e463c', '#8a7a64'], 12, {at:'feet', dx:40, dir:-Math.PI / 2, spread:3, dist:56, sz:22, shape:'dust', grow:true, dur:800});
-    AX.ring(u, '#8a7a64', 120, {at:'feet', dx:40, flat:true, dur:600, s:2}); plGroundCrack(u, 40, 1.3);
-    const st = document.getElementById('stage') || document.body; st.animate([{transform:'translate(0,0)'}, {transform:'translate(-3px,5px)'}, {transform:'translate(3px,-2px)'}, {transform:'translate(-1px,1px)'}, {transform:'translate(0,0)'}], {duration:300, composite:'add'}); } catch(e){} }, 900); }
-function plThornSync(u, el){ if(!u.hero || u.spec !== 'templar') return; const k = u.dead ? 0 : plThornTier(u); for(let i = 1; i <= 3; i++) el.classList.toggle('pl-th' + i, k >= i); }
 function plPulse(u, cls, ms){ if(PREVIEW || FASTFWD || !u || !u.el) return; const el = u.el; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el['_t' + cls]); el['_t' + cls] = setTimeout(() => el.classList.remove(cls), ms); }
 function plThornHitFx(h){ if(h.spec === 'templar' && h.status && h.status.thorns) plPulse(h, 'pl-thhit', 450); }
 function plRuneFx(u){ if(u && u.hero && u.spec === 'templar') plPulse(u, 'pl-runeon', 900); }
 function plThornFx(h, e){ if(PREVIEW || FASTFWD || !h || !e || !h.el || !e.el || h.spec !== 'templar') return;   // gespeicherte Energie fliegt als goldene Splitter zum Angreifer
-  const a = AX.mid(h), b = AX.mid(e), n = Math.min(9, 3 + plThornTier(h) * 2), L = document.createElement('div'); L.className = 'pl-shards'; document.body.appendChild(L);
+  const a = AX.mid(h), b = AX.mid(e), n = Math.min(9, 3 + HR6.templarThornStage(h.status.thorns || 0) * 2), L = document.createElement('div'); L.className = 'pl-shards'; document.body.appendChild(L);
   for(let i = 0; i < n; i++){ const s = document.createElement('i'); const sx = a.x + 18 + (Math.random() - .5) * 26, sy = a.y + (Math.random() - .5) * 60, tx = b.x + (Math.random() - .5) * 30, ty = b.y + (Math.random() - .5) * 40, ang = Math.atan2(ty - sy, tx - sx);
     s.style.left = sx + 'px'; s.style.top = sy + 'px'; L.appendChild(s);
     s.animate([{transform:`translate(-50%,-50%) rotate(${ang}rad) scale(.3)`, opacity:0}, {transform:`translate(-50%,-50%) rotate(${ang}rad) scale(1)`, opacity:1, offset:.18},
@@ -47,24 +39,4 @@ const AXS_OATH = `<svg viewBox="-34 -64 68 128" width="64" height="120"><rect x=
       if(!o.n) setTimeout(() => { try { const st = document.getElementById('stage') || document.body; st.animate([{transform:'translate(0,0)'}, {transform:'translate(0,3px)'}, {transform:'translate(0,-1px)'}, {transform:'translate(0,0)'}], {duration:220, composite:'add'}); } catch(e){} }, hd);
     } };
   try { ATK_FX.templar = axSpec(ATK_DEFS.templar); } catch(e){}
-  /* Ruhe-Moment: hebt den Hammer und setzt ihn schwer auf, goldene Welle läuft durch die Risse */
-  IDLE.templar = function(h){
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'), hm = svg && svg.querySelector('g.pl-hammer'); if(!svg) return null;
-    const D = 2400;
-    if(hm){ hm.style.transformBox = 'view-box'; hm.style.transformOrigin = '28px 102px';
-      const slam = hm.animate([{transform:'translate(0,0) rotate(0deg)'}, {transform:'translate(-3px,-30px) rotate(-10deg)', offset:.55, easing:'ease-in-out'}, {transform:'translate(-3px,-32px) rotate(-12deg)', offset:.85, easing:'cubic-bezier(.75,0,1,.6)'}, {transform:'translate(0,2px) rotate(1deg)'}], {duration:Math.round(D * .66), fill:'forwards'});
-      slam.onfinish = () => { hm.animate([{transform:'translate(0,2px) rotate(1deg)'}, {transform:'translate(0,-3px) rotate(0deg)', offset:.35}, {transform:'translate(0,0) rotate(0deg)'}], {duration:300}); slam.cancel(); hm._hit && hm._hit(); }; }
-    { const body = svg.querySelector('.pl-body'); if(body){ body.style.transformBox = 'view-box'; body.style.transformOrigin = '70px 160px'; body.animate([{transform:'none'}, {transform:'translateY(-1px)', offset:.6}, {transform:'translateY(-1px)', offset:.9}, {transform:'none'}], {duration:Math.round(D * .66)}); } }
-    const vb = svg.viewBox.baseVal, b = AX.box(h), hx = ((28 - vb.x) / vb.width - .5) * b.w + 2;
-    const impact = () => { if(h.dead || !h.el || !h.el.isConnected) return; plGroundCrack(h, hx, 1);   // erst wenn der Hammer den Boden berührt
-      svg.querySelectorAll('.pl-gold, .plth').forEach(g => g.animate([{filter:'none'}, {filter:'brightness(2.2) drop-shadow(0 0 3px #ffd76a) drop-shadow(0 0 6px #ffb03a)', offset:.15}, {filter:'brightness(1.4) drop-shadow(0 0 2px #ffd76a)', offset:.5}, {filter:'none'}], {duration:900}));
-      AX.ring(h, '#e8cf8a', 70, {at:'feet', dx:hx, flat:true, dur:640, s:2.3}); AX.ring(h, '#B99A53', 50, {at:'feet', dx:hx, flat:true, delay:110, dur:600, s:2.1});
-      AX.sparks(h, ['#7a6a56', '#5e5448'], 6, {at:'feet', dx:hx, dir:-Math.PI / 2, spread:2.6, dist:24, sz:14, shape:'dust', grow:true, dur:620});
-      AX.sparks(h, ['#e8cf8a', '#fff4c8'], 4, {at:'feet', dx:hx, dir:-Math.PI / 2, spread:1.4, dist:30, sz:3, shape:'glint', grav:-8, dur:900}); };
-    if(hm) hm._hit = () => setTimeout(impact, 40); else setTimeout(impact, Math.round(D * .66) + 40);
-    return null; };
-  /* Tod: sinkt hinter dem stehenden Schild auf die Knie, der Hammer fällt, das Gold erlischt */
-  DEATH_STYLE.templar = 'bastion';
-  DEATH_PROPS.bastion = {b:`<ellipse cx="72" cy="168" rx="56" ry="6" fill="#000" opacity=".38"/>`,
-    f:`<g opacity=".9">${[[90, 120, 0], [110, 96, 1.2], [70, 110, 2.1], [124, 130, .6]].map(([x, y, b]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#e8cf8a" opacity="0"><animate attributeName="cy" values="${y};${y - 50}" dur="3.6s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="3.6s" begin="${b}s" repeatCount="indefinite"/></circle>`).join('')}</g>`};
-})();
+      })();

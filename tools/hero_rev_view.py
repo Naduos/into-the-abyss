@@ -8,7 +8,7 @@ Kopie des Spiels: GAME=/pfad/g.html (Standard /home/claude/src/game.html, wird n
 import asyncio, base64, glob, json, os, subprocess, sys
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = ROOT + '/ev2/c30/hero_rev/'
-_FS = [D + 'core.js'] + sorted((x for x in glob.glob(D + '*.js') if not x.endswith('core.js')), key=lambda x: (not x.endswith('spirits.js'), x))
+_FS = [D + 'core.js'] + sorted((x for x in glob.glob(D + '*.js') if os.path.basename(x) not in ("core.js", "hook.js", "snd.js", "servants.js", "spotlight.js")), key=lambda x: (not x.endswith('spirits.js'), x))
 if os.environ.get('ONLY'): _FS = [x for x in _FS if os.path.basename(x)[:-3] in ['core'] + os.environ['ONLY'].split(',')]   # ONLY=gladiator,barbarian laedt nur diese Dateien
 _OK = [f for f in _FS if subprocess.run(['node', '--check', f], capture_output=True).returncode == 0]   # gerade unfertige Dateien anderer Zeichner ueberspringen
 if len(_OK) < len(_FS): print('uebersprungen (Syntaxfehler):', [os.path.basename(f) for f in _FS if f not in _OK])

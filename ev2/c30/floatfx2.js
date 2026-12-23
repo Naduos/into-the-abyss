@@ -238,7 +238,7 @@ function play(u, t, m, arg){
     case 'nodraw': return cardOut(u, '#8a8a9a');
     case 'servant': { try { U().pulseServants(u); } catch(e){} return spark(u, '#ffd070', {n:5, shape:'dot'}); }
     case 'sing': return singFx(u, arg === 'remix');
-    case 'spirit': { const g = u.el.querySelector('.m2spirit'); if(g) g.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'translateX(0)'}], {duration:300}); try { U().ufxRing(u, '#c8c0d8'); } catch(e){} return; }
+    case 'spirit': { const g = u.el.querySelector('.m2spi'); if(g) g.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'translateX(0)'}], {duration:300}); try { U().ufxRing(u, '#c8c0d8'); } catch(e){} return; }
     case 'cleanse1': { try { U().ufxGlitter(u, '#9fffd0', 6); } catch(e){} return pulse(u, [labKey(m[1])]); }
     case 'allies': { for(const x of living()) if(x !== u) try { U().ufxRing(x, '#ffe08a'); } catch(e){} return; }
     case 'trig': {

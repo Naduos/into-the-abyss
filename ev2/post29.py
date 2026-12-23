@@ -49,6 +49,7 @@ exec(open('/home/claude/ev2/starters.py').read())
 exec(open('/home/claude/ev2/artv2.py').read())
 exec(open('/home/claude/ev2/artprune.py').read())
 exec(open('/home/claude/ev2/art4.py').read())     # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental, Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master; alte Modelle/Tode/Klänge entfernt
+exec(open('/home/claude/ev2/hero_rev.py').read())      # Neue Heldenmodelle (23.12.): c30/hero_rev, nach art4.py
 exec(open('/home/claude/ev2/archer.py').read())      # Archer-Umbau (03.12.): alte Archer-Karten raus, neue Module (c30/archer*.js)
 exec(open('/home/claude/ev2/druid_del.py').read())       # Druid-Karten entfernt (06.12.): Antler Charge, Predatory Vines, Thorn Armor, Ravenous Roots, Feral Ascension, Living Sanctuary
 exec(open('/home/claude/ev2/soulbinder_del.py').read())      # Soulbinder-Karten entfernt (07.12.): allgemeine + Chainweaver + Runebinder + Soulforger
@@ -64,4 +65,5 @@ exec(open('/home/claude/ev2/enemy_del.py').read())      # 20.12.: alte Gegner (N
 exec(open('/home/claude/ev2/artprune_rev.py').read())      # 22.12.: alte Kartenbilder hinter cardart_rev1/2 streichen
 exec(open('/home/claude/ev2/evgain_cut.py').read())      # 22.12.: alte Event-Ergebnisfenster raus (nur wenn c30/evgain.js eingehaengt ist)
 if __import__('os').environ.get('LAZY', '1') != '0': exec(open('/home/claude/ev2/lazyart.py').read())      # Ladezeit (08.12.): Gegnerbilder erst bei Bedarf
+exec(open('/home/claude/ev2/enemy_atk.py').read())      # 23.12.: Angriffe der Gegner (c30/enemy_atk/), immer als Letztes
 open(P, 'w').write(s); print('post29 ok')

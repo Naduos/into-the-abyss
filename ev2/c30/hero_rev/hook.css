@@ -1,0 +1,9 @@
+/* 23.12.: neue Heldenfiguren bewegen sich selbst, die alte Atem- und Sturz-Animation des Sprites gilt fuer sie nicht */
+.sprite>svg.hr-fig{animation:none!important}
+#playerSide .unit.player.dead .sprite>svg.hr-fig{transform:none;filter:none;transition:filter .9s}
+#playerSide .unit.player.dead .sprite>svg.hr-fig.hr-gone{filter:grayscale(.5) brightness(.8)}
+/* Druide: aktueller Geist als Symbol in der Leiste (statt Begleiter), Punkt = Rabe hat diese Runde noch nicht gezogen */
+.m2spi{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(8,14,16,.72);border:1px solid var(--c);display:grid;place-items:center}
+.m2spi svg{display:block;width:22px;height:22px}
+.m2spi i{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#7ab4ff;border:1.5px solid #0c1424}.m2spi.used{opacity:.62}
+.m2spi.m2flash{animation:m2spf .7s ease-out}@keyframes m2spf{35%{transform:scale(1.3)}}

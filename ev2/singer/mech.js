@@ -273,7 +273,7 @@ function sgSpotSet(hero, by){
   sgSnd('sgspot'); sgFx(() => sgSpotFx(hero));
   if(typeof piShareSync === 'function') piShareSync();
 }
-function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ if(SG_SPOT_HOLD.has(x.id)) continue; const on = sgInSpot(x); if(x.el) x.el.classList.toggle('sg-spot', on); } }
+function sgSpotSync(){ if(!PREVIEW) SGL.syncAll(); }   // Lichter: c30/hero_rev/spotlight.js
 function sgEncCost(h, c){
   const s = stats(c), n = (s.ax && s.ax.sgEncore) || 0; if(!n) return 0;
   return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));               // mindestens 1 (Viral Hit macht sie gratis)

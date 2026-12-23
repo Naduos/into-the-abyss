@@ -40,6 +40,7 @@ window.SGL = (() => {
   const css = () => { if(document.getElementById('splCss')) return; const s = document.createElement('style'); s.id = 'splCss'; s.textContent = CSS; document.head.append(s); };
   const lvl = () => { const l = typeof OPT !== 'undefined' && OPT.light; return l === 0 ? 0 : l === 1 ? 1 : 2; };
   const kind = u => { try { if(!u || u.dead || !inCombat() || !sgInSpot(u)) return ''; const s = u.status || {}; return u.spec === 'popidol' ? 'idol' : s.sgStarMade ? 'star' : (S.sgSpot || []).includes(u.id) ? 'main' : s.sgSpotT > 0 ? 'timed' : 'main'; } catch(e){ return ''; } };
+  const units = () => { const g = typeof allyGolem === 'function' && allyGolem(); return g ? [...heroList(), g] : heroList(); };   // auch der verbuendete Golem kann ein Timed Spotlight haben
   const lit = u => u.el && u.el.querySelector(':scope > .spl:not(.out)');
   const spr = u => u.el && u.el.querySelector('.sprite');
   /* Bodenlinie: alle Heldenbilder stehen auf y = 157 ihrer viewBox */
@@ -74,6 +75,6 @@ window.SGL = (() => {
       const p = e.querySelector('.po'), c = COL[e.dataset.k]; p.animate([{transform:'none'}, {transform:'scale(1.14)', offset:.35}, {transform:'none'}], {duration:620, easing:'ease-out'});      // kurzes Atmen des Flecks, dazu ein paar Lichtfunken aus dem Staub
       if(lvl()) for(let i = 0; i < 6; i++){ const d = document.createElement('i'), x = (i - 2.5) * 13, y = -30 - (i * 37) % 90; d.className = 'du'; d.style.cssText = `--c:${c.join(' ')};width:6px;height:6px;margin:-3px;animation:none`; e.append(d); d.animate([{transform:`translate(${x}px,${y}px) scale(.4)`, opacity:0}, {transform:`translate(${x * 1.1}px,${y - 14}px)`, opacity:.9, offset:.35}, {transform:`translate(${x * 1.2}px,${y - 34}px) scale(.5)`, opacity:0}], {duration:760, delay:180 + i * 45, easing:'ease-out', fill:'both'}).onfinish = () => d.remove(); } };
     if(t){ if(from && !from.dead && from.el){ last = id; const old = lit(from); if(old && kind(from) !== old.dataset.k){ drop(old); from._spl = ''; } u._land = 1; setTimeout(go, travel(from, u, 'main') * .97); return; /* der Fleck ist schon da, nur der Kegel geht an */ } last = id; } go(); }
-  function syncAll(){ for(const u of heroList()) sync(u); if(!(S.sgSpot || []).length) last = null; linkSoon(); }
+  function syncAll(){ for(const u of units()) sync(u); if(!(S.sgSpot || []).length) last = null; linkSoon(); }
   return {sync, syncAll, fx, kind, link, img};
 })();

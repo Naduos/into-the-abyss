@@ -1059,7 +1059,7 @@ const c3HandEl = id => [...document.querySelectorAll('#hand .card')].find(el => 
     const done = () => { if(C3_RAVEN_HIDE === card.id) C3_RAVEN_HIDE = null; const el = c3HandEl(card.id); if(el) el.style.visibility = ''; };
     setTimeout(() => { try {
       if(!h.el || !h.el.isConnected){ done(); return; }
-      const src = (h.el.querySelector('.m2spirit') || h.el).getBoundingClientRect(), x0 = src.left + src.width / 2, y0 = src.top + src.height / 2;
+      const src = (h.el.querySelector('.sprite') || h.el).getBoundingClientRect(), x0 = src.left + src.width / 2, y0 = src.top + src.height / 2;
       const xm = innerWidth / 2, ym = innerHeight * .42;
       const w = document.createElement('div'); w.className = 'm2rbig'; w.appendChild(makeCard(card)); document.body.appendChild(w);
       w.style.transform = `translate(${xm}px,${ym}px) translate(-50%,-50%)`; const base = w.getBoundingClientRect();   // Grundgröße der Karte

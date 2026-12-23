@@ -40,6 +40,7 @@ window.piShareSync = function(){ try {
   const on = S.piShare && S.piShare.round === S.round && inCombat();
   for(const u of heroList()){ if(!u.status) continue; const want = on && sgInSpot(u) ? S.piShare.pct : 0;
     if(want ? u.status.sgShare !== want : u.status.sgShare){ if(want) u.status.sgShare = want; else delete u.status.sgShare; if(!PREVIEW) updateUnit(u); } }
+  if(!PREVIEW) SGL.link();   // Lichtband zwischen den Spotlight-Helden
 } catch(e){ console.error(e); } };
 
 /* ---------- Timed Spotlight ---------- */
