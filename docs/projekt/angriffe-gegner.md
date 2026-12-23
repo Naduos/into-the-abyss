@@ -6,7 +6,7 @@ Die Noten sind eine Selbsteinschätzung des Grafikers, keine Freigabe. "gesehen"
 ## So läuft ein Gegnerangriff
 - `enemyTurn`: 200 ms Pause, dann je Treffer `retrigger(e.el, 'lunge')`, nach 130 ms Schaden und `slashFx`. Mehrfachtreffer im Abstand von 350 ms, `OPT.speed` skaliert alles.
 - Angriffe: `ev2/c30/enemy_atk/` (`core.js` Zeitleiste und Gelenke, `fx.js` Effekte, dann je Gruppe eine Grunddatei und eine `_cast`-Datei). Seit 23.12. eingehängt über `ev2/enemy_atk.py` (eigenes Skript am Ende der Seite, Reihenfolge in `_EA`).
-- `enemyfx.js` und `citadel_fx.js` enthalten nur noch Tod, Klang und die Wartezeit der Citadel-Schützen. Ausnahme: fünf Einträge in `ENEMYFX.CFG` (thornstalker, reedarcher, pinesniper, sporeshaman, imp) behalten den alten Angriff für die Sonderfiguren mit anderem Bild: Spirit Hunt (Wolf, Falke, Schlange) und Malgraths Herald.
+- `enemyfx.js` und `citadel_fx.js` enthalten nur noch Tod, Klang und die Wartezeit der Citadel-Schützen. Ausnahme: sechs Einträge in `ENEMYFX.CFG` (thornstalker, reedarcher, pinesniper, sporeshaman, imp, scarab) behalten den alten Angriff für die Sonderfiguren mit anderem Bild: Spirit Hunt (Wolf, Falke, Schlange), Malgraths Herald, Royal Scarab und Sunroller.
 - `eliteatk.js`: nur noch Khepri und Schutz-Züge ohne Schaden, `citadel_p3atk.js`: nur noch Gearheart samt Armen und die Todes-Animationen.
 
 ## Gemeinsame Schwächen der alten Fassung

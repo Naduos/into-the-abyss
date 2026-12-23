@@ -1,7 +1,7 @@
 /* ===== ENEMYFX (06.12.): Todes-Animationen und Klänge der normalen Gegner (Wald, Nacht, Berge, Wüste), Diener und Wilderer =====
    Die Angriffe stehen seit 23.12. in enemy_atk/ (ENATK). Hier läuft nur noch der Angriff der Sonderfiguren, die sich einen Schlüssel mit einem
    normalen Gegner teilen, aber ein anders gebautes Bild haben (ENATK.takes ist dann falsch): Spirit Hunt (wolfstalker, falconarcher, falconsniper,
-   serpentshaman) und Malgraths Herald (imp). Nur diese fünf Einträge in CFG haben noch m/p/proj/imp/band.
+   serpentshaman), Malgraths Herald (imp), Royal Scarab und Sunroller (scarab). Nur diese sechs Einträge in CFG haben noch m/p/proj/imp/band.
    Technik wie citadel_fx.js: Arm + Waffe liegen in den Figuren als eigene Gruppen mit Drehpunkt (eart/enemy/*.js, EA2.grp):
      .ewf vorderer Arm/Waffe, .ewb hinterer, .eww Waffe, .ewo Schild/Nebenhand, .edp eigenes Todes-Teil.
    - Tod: Figur vergeht im Thema des Bioms (Wald welkt, Nacht verraucht, Berge bröckeln, Wüste rieselt weg),
@@ -95,6 +95,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
     sand:(s, c = '#d8b070') => sv(40 * s, 30 * s, S(s, `<g fill="${c}" stroke="${OL}" stroke-width="1.1" opacity=".85"><circle cx="-6" cy="2" r="6"/><circle cx="5" cy="3" r="6.4"/><circle cx="0" cy="-3" r="7"/></g>${[[-12, -6], [12, -5], [-10, 8], [13, 7]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${dk(c, .2)}"/>`).join('')}`)),
     grain:(s, c = '#d8b070') => sv(8 * s, 8 * s, `<circle r="${1.6 * s}" fill="${c}"/>`),
     snow:(s, c = '#f2f8ff') => sv(16 * s, 16 * s, `<circle r="${3.4 * s}" fill="${c}" stroke="${mix(c, '#5a7a9a', .5)}" stroke-width="1"/>`),
+    bite:(s, c) => sv(50 * s, 50 * s, S(s, `${[-1, 1].map(k => `<path d="M-14 ${k * 4} Q0 ${k * 16} 14 ${k * 4}" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-14 ${k * 4} Q0 ${k * 16} 14 ${k * 4}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${[-8, 0, 8].map(x => `<path d="M${x - 2.4} ${k * (7 + (x ? 0 : 3))} L${x} ${k * (2 + (x ? 0 : 3))} L${x + 2.4} ${k * (7 + (x ? 0 : 3))}Z" fill="#f2f0d8" stroke="${OL}" stroke-width=".9"/>`).join('')}`).join('')}`)),
     spike:(s, c = '#e0d0a0') => sv(20 * s, 12 * s, S(s, `<path d="M-8 0 L6 -3 Q8 0 6 3Z" fill="${c}" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/>`)),
     bat:(s, c = '#3a2a3a') => { const k = lt(c, .14); return sv(56 * s, 104 * s, S(s, `<g transform="scale(-.6 .6)">${FAUNA.bat({o:OL, sw:2, T:.22, b:Math.random(), pal:{c:k, s:c, lt:lt(k, .14), m:c, mf:dk(c, .25)}})}</g>`)); },   // Seitenansicht, Kopf voran nach links; Flug nach rechts wird gespiegelt
     soul:(s, c = '#bfe8ff') => sv(30 * s, 46 * s, S(s, `<path d="M0 -6 Q7 -4 6 4 Q4 12 0 20 Q-4 12 -6 4 Q-7 -4 0 -6Z" fill="${c}" opacity=".35"/><circle r="5.5" fill="${c}" stroke="${OL}" stroke-width="1.1"/><circle cx="-1.6" cy="-1.6" r="2" fill="#fff" opacity=".7"/>`)),
@@ -121,6 +122,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
     const [kind, c = '#ffd84a'] = im || ['thud'], z = s * 1.3;
     if(kind === 'thud'){ pop(L, IMG.ring(.8 * z, c), x, y, T(280), {s0:.3, s1:1.1}); for(let i = 0; i < 3; i++) pop(L, IMG.chip(1 * z, c), x, y, T(300), {s0:1, s1:.6, dx:(i - 1) * 16 * z, dy:(-14 + i * 6) * z, rot:200}); }
     else if(kind === 'stab'){ pop(L, IMG.spark(.85 * z, c), x, y, T(220), {s0:.5, s1:1.05}); }
+    else if(kind === 'bite'){ pop(L, IMG.bite(1 * z, c), x, y, T(280), {s0:1.3, s1:.85}); }
     else if(kind === 'puff'){ pop(L, IMG.puff(1.05 * z, c), x, y, T(420), {s0:.4, s1:1.45, dy:-10 * z}); pop(L, IMG.ring(.7 * z, c), x, y, T(280), {s0:.3, s1:1.1}); }
     else if(kind === 'fire'){ pop(L, IMG.puff(1 * z, '#5a4a48'), x, y - 6 * z, T(420), {s0:.4, s1:1.3, dy:-14 * z, o0:.7}); pop(L, IMG.spark(1 * z, c), x, y, T(260), {s0:.5, s1:1.2}); for(let i = 0; i < 3; i++) pop(L, IMG.ember(1 * z, c), x, y, T(380), {s0:1, s1:.5, dx:(i - 1) * 14 * z, dy:-20 * z, delay:T(i * 30)}); }
   }
@@ -157,7 +159,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
   function hitFx(e, it, k, n){
     if(off()) return; const key = keyOf(e), c = CFG[key]; if(!c) return;
     const tg = tgOf(e, it); if(!tg.length) return;
-    const z = zz(), last = n > 1 && k === n - 1, s = z * (last ? 1.18 : 1), type = atkOf(it) || 'normal', flight = 128;
+    const z = zz(), last = n > 1 && k === n - 1, s = z * (last ? 1.18 : 1) * (c.s || 1), type = atkOf(it) || 'normal', flight = 128;
     const L = layer(1000); note('hit', key + ':' + type + ':' + k);
     if(k === 0) snd(c.snd, c);
     const src = muzzle(e, c) || ctr(e), P1 = ctr(tg[0][0], .45);
@@ -303,7 +305,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
    snd Grundklang der Angriffe,
    d Tod: t Thema (wood/night/bones/stone/sand), css Figur-Animation, bits [[Bild, Anzahl, Farbe(n)]], part Teil-Klasse, mv Bewegung, v Klang-Variante.
    Nur Sonderfiguren (siehe oben): m Bewegung der Arm-/Waffengruppe (MOVES), p Gruppe f/b/fb, proj/proj2 Geschoss [Bild, Farbe] (proj2 bei Splash),
-   imp Treffer, band Area-Band [rain|wave, Farbe, Bild], mz Mündung im Figurenrechteck. */
+   imp Treffer, band Area-Band [rain|wave, Farbe, Bild], mz Mündung im Figurenrechteck, s Größe. */
 Object.assign(ENEMYFX.CFG, {
   /* ---------- Der Wütende Wald ---------- */
   oakshield:   {snd:'chop', d:{t:'wood', bits:[['leaf', 6, ['#5aa83a', '#3a7a22']], ['splinter', 3, '#8a6236']], part:'ewo', mv:'roll', v:'crack'}},
@@ -376,7 +378,7 @@ Object.assign(ENEMYFX.CFG, {
   sandworm:     {snd:'bite', d:{t:'sand', bits:[['sand', 5, '#c8a07a'], ['grain', 16, '#d8b070']], part:null, v:'wind'}},
   burrower:     {snd:'bite', d:{t:'sand', bits:[['sand', 4, '#a87a4a'], ['grain', 14, '#d8b070']], part:null}},
   dunestalker:  {snd:'sting', d:{t:'sand', bits:[['shard', 5, '#7a6a4a'], ['grain', 12, '#d8b070']], part:'edp', v:'shell'}},
-  scarab:       {snd:'skitter', d:{t:'sand', bits:[['shard', 4, ['#2a7a6a', '#5ad8b8']], ['grain', 8, '#d8b070']], part:null, v:'shell'}},
+  scarab:       {m:'stab', p:'f', imp:['bite', '#5ad8b8'], snd:'skitter', s:.8, d:{t:'sand', bits:[['shard', 4, ['#2a7a6a', '#5ad8b8']], ['grain', 8, '#d8b070']], part:null, v:'shell'}},
   /* ---------- Event-Gegner (Wilderer; Geister-Jagd nutzt die Wald-Rezepte über ihren Schlüssel) ---------- */
   poachbrute:   {snd:'chop', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 3, '#5a8a3a'], ['splinter', 2, '#a87a46']], part:'ewo', mv:'roll', v:'crack'}},
   poacharcher:  {snd:'twang', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 4, '#3a6a2a']], part:'eww', mv:'drop'}},
