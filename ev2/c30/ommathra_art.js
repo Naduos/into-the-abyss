@@ -12,30 +12,14 @@
                                            wird automatisch in updateUnit fuer Gegner mit u.omma === true oder key 'ommathra'/'b_ommathra' gerufen.
    OMMA.pose(svgOrEl, st) / OMMA.idle(phase, t)  Pose setzen / Idle-Pose zur Zeit t (Atmen, Blinzeln, Zucken je Phase steigend).
    Idle laeuft automatisch fuer jedes sichtbare .om-svg (Pupille folgt in Phase 1 dem Helden mit Status omWatched).
-   --- Angriffe (boss = Einheit oder Element; targets = Helden-Einheiten; opts.onHit(hero, i) zum Treffer-Zeitpunkt) ---
-   ommaCharge(boss)                         Aufladen (Lid verengt sich, Lichtstaub stroemt ins Auge), 0,65 s.
-   ommaStare(boss, target, opts)            Einzel: Aufladen + flackernder Goldstrahl mit dunklem Kern + Lichtring am Ziel. Treffer bei 0,9 s.
-   ommaGrasp(boss, targets, opts)           Area: Dunkel-Lachen unter allen Helden, Krallenhaende greifen. Treffer bei 0,8 s.
-   ommaShardStorm(boss, targets, opts)      Multi: Splitter kreisen ums Auge, zwei Wellen auf alle Helden (onHit(hero, welle)).
-   ommaLance(boss, targets, opts)           Pierce: Glassplitter sammeln sich zur Lanze, durch die ganze Reihe. Treffer je Held nacheinander.
-   ommaBlink(boss)                          Block/Recall/Slow Blink: Lider schliessen langsam, dunkler Schleier.
-   ommaWatch(boss, hero, kind)              Goldfaden Auge -> Held + Symbol darueber; kind 'watched' | 'fixated'.
-   --- Gedaechtnis ---
-   ommaLearn(boss, list)                    list = [{hero, card:'cardKey'} | {hero, status:'burn'} , notch:0..7, level:1..3]; Helden nacheinander,
-                                           je <= 0,9 s, gesamt <= 2,5 s; Kerbe brennt Gold, dann Tuerkis. Phase 4 (kein Ring): Ziel ist die Pupille.
-   ommaForget(shard, hero, notches)         Kristall (Einheit/Element) zerspringt, alle Lichtpunkte fliegen zum Helden, Kerben (Array) erloeschen.
-   ommaShardAbsorb(shards, boss)            Phase 3->4: uebrige Kristalle werden ins Auge gesaugt.
+   --- Szenen: Angriffe, Lernen, Vergessen, Echo rein/raus, Phasenwechsel, Auftritt, Tod, Finale ---
+   Grafik in enemy_atk/ommathra.js (setzt ommaCharge … ommaFinale); hier nur Zeitgeber und Bausteine:
+   OMMA.run(sek, frame, {end})              ruft frame(T, ctx) je Bild (Tempo eingerechnet), ctx.at(t, fn), ctx.pose(boss, st).
+   OMMA.vb / ctr / eyeP / ringPos           Punkte in Buehneneinheiten (1280 breit). OMMA.swapArt, lightNotch, srcTile: Bild tauschen, Kerbe leuchtet, Quellen-Kachel.
    --- Echoes / Kristalle ---
    OMMA.echoSvg(spec)                       Helden-Avatar als Spiegelbild (gespiegelt, dunkel getoent, Glasrisse, Augenleuchten an OMMA.EYES[spec]).
    OMMA.shardSvg(srcs, spec)                Memory Shard; srcs = [{card:'key'} | {status:'burn'}], max. 4 sichtbar, sonst +N.
-   ommaEchoIn(el, {reform})                 Glasflaeche, Abbild tritt heraus (reform: setzt sich aus Scherben zusammen).
-   ommaEchoOut(el)                          Echo zerspringt.
-   --- Phasen / Tod ---
-   ommaPhase(boss, to, {echoes, shards})    Phasenwechsel 1->2, 2->3, 3->4 (tauscht das Bild selbst; echoes/shards = Elemente, die mit zerspringen bzw. eingesaugt werden).
-   ommaIntro(boss)                          Schwarz, Auge oeffnet sich, Masse formt sich, Titel.
-   ommaDeath(boss)                          Tod (Zucken, Lider reissen, Iris zerbricht, Asche, letztes Blinzeln, Gluehwuermchen zu den Helden) + "The abyss falls silent."
    ommaBlackout(ms = 3000) / ommaBlackoutLift(ms = 1400)   langsames Abdunkeln ueber alles, Ton blendet mit aus / wieder einblenden.
-   ommaFinale(boss, showRecap)              Tod -> Text -> Blackout -> showRecap() (Run-Zusammenfassung) -> aus dem Schwarz einblenden.
    --- Hintergrund / Symbole / Menue ---
    setBiomeBg('deep')                       Kampfhintergrund "The Deep" (BIOME_BG.deep + Boden fl-deep). ommaBgPhase(ph): Phase 4 dunkler, Truemmer driften ins Zentrum.
    OMMA.IC / SVG.om*Icon                    Statussymbole 19x18: omMemoryIcon, omRememberedIcon, omGazeIcon, omWatchedIcon, omReflectionIcon, omShardIcon,
@@ -54,10 +38,7 @@ const pv = (cx, cy, s) => `translate(${cx} ${cy}) ${s} translate(${-cx} ${-cy})`
 const hsh = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const flick = t => { const a = Math.sin(t * 11.3) * .5 + .5, b = hsh(Math.floor(t * 6.5)), c = hsh(Math.floor(t * 2.1) + 50); return Math.max(0, Math.min(1, .55 + .3 * a * (b > .25 ? 1 : .3) - (c > .86 ? .35 : 0))); };
 const CX = 150, CY = 128, SC = .9;
-const cl = v => Math.max(0, Math.min(1, v)), seg = (T, a, b) => cl((T - a) / (b - a));
-const eo = x => 1 - Math.pow(1 - x, 3), ei = x => x * x * x, eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const bell = (T, a, b) => Math.sin(seg(T, a, b) * Math.PI);
-const quad = (a, c, b, k) => { const u = 1 - k; return [u * u * a[0] + 2 * u * k * c[0] + k * k * b[0], u * u * a[1] + 2 * u * k * c[1] + k * k * b[1]]; };
+const cl = v => Math.max(0, Math.min(1, v));
 
 /* ======================= 1. Boss-SVG (v3) ======================= */
 const IRIS = {1:['#fff0b8', '#f0d070', '#d8a840', '#7a5018'], 2:['#f2e6b4', '#e0c474', '#bc963e', '#5e4216'], 3:['#e8dca0', '#ccb866', '#a08a38', '#4e3e14'], 4:['#e6da98', '#ccbc64', '#9a8a36', '#3a2e10']};
@@ -438,28 +419,19 @@ function snd(kind){
   } catch(x){}
 }
 
-/* ======================= 6. Effekt-Ebene + Zeitgeber ======================= */
-const NS = 'http://www.w3.org/2000/svg';
+/* ======================= 6. Lage auf der Buehne + Zeitgeber ======================= */
 const spd = () => (typeof OPT !== 'undefined' && OPT.speed) || 1;
 const off = () => { try { return typeof gxOff === 'function' ? gxOff() : !!PREVIEW; } catch(x){ return true; } };
 const stage = () => document.getElementById('stage');
 function stg(){ const s = stage(); const r = s ? s.getBoundingClientRect() : {left:0, top:0, width:innerWidth, height:innerHeight}; return {r, k:1280 / (r.width || 1280)}; }
-function layer(){
-  let s = document.getElementById('omFxL'); if(!s){ s = document.createElementNS(NS, 'svg'); s.id = 'omFxL'; s.setAttribute('class', 'om-fxl'); document.body.appendChild(s); }
-  const {r, k} = stg(); s.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;overflow:visible;z-index:9996`;
-  s.setAttribute('viewBox', `0 0 1280 ${r2(r.height * k)}`); return s;
-}
 const elOf = u => u && (u.el || u);
 const svgOf = u => { const e = elOf(u); return e && (e.matches && e.matches('svg.om-svg') ? e : e.querySelector && e.querySelector('svg.om-svg')); };
 function ctr(el, fy = .5, fx = .5){ if(!el) return [640, 300]; const r = el.getBoundingClientRect(), {r: s, k} = stg(); return [(r.left - s.left + r.width * fx) * k, (r.top - s.top + r.height * fy) * k]; }
-const spr = h => { const e = elOf(h); return e && (e.querySelector('.sprite > svg') || e.querySelector('.sprite') || e); };
-const hc = (h, fy = .5) => ctr(spr(h), fy);
 function vb(b, x, y){ const s = svgOf(b); if(!s) return [900, 230]; const r = s.getBoundingClientRect(), {r: st, k} = stg();
   return [(r.left - st.left + r.width * (150 + (x - 150) * SC) / 300) * k, (r.top - st.top + r.height * (128 + (y - 128) * SC) / 286) * k]; }
 const eyeP = b => vb(b, 150, 128);
 const ringPos = (b, i) => { const a = (-90 + i * 45) * Math.PI / 180; return vb(b, RING.cx + Math.cos(a) * RING.R, RING.cy + Math.sin(a) * RING.R); };
-const phOf = b => { const s = svgOf(b); return s ? +s.dataset.ph : 1; };
-/* run(sekunden, frame): frame(T, ctx) liefert SVG-Text; ctx.at(t, fn) einmalig; ctx.pose(b, over) Boss-Pose aus Idle + Abweichungen */
+/* run(sekunden, frame): frame(T, ctx) je Bild; ctx.at(t, fn) einmalig; ctx.pose(b, over) Boss-Pose aus Idle + Abweichungen */
 function run(dur, frame, o = {}){
   return new Promise(res => {
     const hits = [];
@@ -467,237 +439,32 @@ function run(dur, frame, o = {}){
       pose:(b, over) => { const s = svgOf(b); if(!s) return; s._omBusy = 1; ctx.busy.add(s); const ph = +s.dataset.ph, t0 = performance.now() / 1000 + (+s.dataset.seed || 0); pose(s, Object.assign(idle(ph, t0), over || {})); }};
     const fire = T => hits.forEach(h => { if(!h.done && T >= h.t){ h.done = true; try { h.fn(); } catch(x){ console.warn(x); } } });
     if(off()){ try { frame(dur, ctx); } catch(x){} fire(1e9); ctx.busy.forEach(s => s._omBusy = 0); if(o.end) try { o.end(); } catch(x){} res(); return; }
-    const L = layer(), g = document.createElementNS(NS, 'g'); L.appendChild(g);
     const D = dur * 1000 / spd(), t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / D), T = k * dur; let out = '';
-      try { out = frame(T, ctx) || ''; } catch(x){ console.warn('omma fx', x); }
-      g.innerHTML = out; fire(T);
+    const step = now => { const k = Math.min(1, (now - t0) / D), T = k * dur;
+      try { frame(T, ctx); } catch(x){ console.warn('omma fx', x); }
+      fire(T);
       if(k < 1) requestAnimationFrame(step);
-      else { g.remove(); fire(1e9); ctx.busy.forEach(s => s._omBusy = 0); if(o.end) try { o.end(); } catch(x){} res(); } };
+      else { fire(1e9); ctx.busy.forEach(s => s._omBusy = 0); if(o.end) try { o.end(); } catch(x){} res(); } };
     requestAnimationFrame(step);
   });
 }
-const ring = (x, y, r, col, op, w = 3) => op <= 0 ? '' : `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(Math.max(0, r))}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${r2(op)}"/>`;
-function shatter(x, y, k, n, col, spread = 70, seed = 1){ let o = ''; if(k <= 0 || k >= 1) return o;
-  for(let i = 0; i < n; i++){ const a = hsh(i * 3.1 + seed) * Math.PI * 2, d = spread * eo(k) * (.5 + hsh(i + seed) * .7), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d + 40 * k * k, s = 5 + hsh(i * 7 + seed) * 6;
-    o += `<path d="M${r2(px - s)} ${r2(py)} L${r2(px)} ${r2(py - s * 1.3)} L${r2(px + s * .8)} ${r2(py + s * .5)} Z" fill="${col}" stroke="${KO}" stroke-width="1.2" opacity="${r2(1 - k)}" transform="rotate(${r2(k * 300 * (i % 2 ? 1 : -1))} ${r2(px)} ${r2(py)})"/>`; }
-  return o; }
-const icon = (x, y, svgStr, sz, s, op) => op <= 0 ? '' : `<g transform="translate(${r2(x)} ${r2(y)}) scale(${r2(s)})" opacity="${r2(op)}">${svgStr.replace(/^<svg[^>]*?(viewBox="[^"]*")[^>]*>/, `<svg x="${-sz / 2}" y="${-sz / 2}" width="${sz}" height="${sz}" $1>`)}</g>`;
 function cardTile(key){ let c = typeof CARD_ART !== 'undefined' && CARD_ART[key]; if(typeof c === 'function') c = c(); if(!c) return '';
   return `<svg viewBox="0 0 48 48"><rect x="1.5" y="1.5" width="45" height="45" rx="8" fill="#2a1830" stroke="${KO}" stroke-width="2.5"/><svg x="4" y="4" width="40" height="40" viewBox="0 0 54 54">${inner(uidS(c))}</svg><rect x="1.5" y="1.5" width="45" height="45" rx="8" fill="none" stroke="#c8a850" stroke-width="1" opacity=".55"/></svg>`; }
 function statusTile(k){ const st = typeof STATUS !== 'undefined' && STATUS[k], s = (st && SVG[st.icon]) || ''; if(!s) return '';
   return `<svg viewBox="0 0 48 48"><rect x="1.5" y="1.5" width="45" height="45" rx="8" fill="#2a1830" stroke="${KO}" stroke-width="2.5"/>${s.replace(/^<svg[^>]*?(viewBox="[^"]*")[^>]*>/, '<svg x="8" y="8" width="32" height="32" $1>')}<rect x="1.5" y="1.5" width="45" height="45" rx="8" fill="none" stroke="#c8a850" stroke-width="1" opacity=".55"/></svg>`; }
 const srcTile = s => s.card ? cardTile(s.card) : s.status ? statusTile(s.status) : '';
-const goldDust = (ex, ey, ck) => { let o = ''; for(let i = 0; i < 10; i++){ const a = hsh(i * 2.7) * 6.28, k = (ck * 1.6 + hsh(i * 5.1)) % 1, r = 130 * (1 - eo(k));
-  o += `<circle cx="${r2(ex + Math.cos(a) * r)}" cy="${r2(ey + Math.sin(a) * r * .7)}" r="${r2(1.4 + 1.6 * k)}" fill="${i % 3 ? '#c8a850' : '#05030a'}" stroke="#05030a" stroke-width=".8" opacity="${r2(Math.sin(k * Math.PI) * Math.min(1, ck * 4))}"/>`; }
-  return o + ring(ex, ey, 70 - 46 * eo(ck), '#05030a', .55 * ck, 6) + ring(ex, ey, 70 - 46 * eo(ck), '#c8a850', .5 * ck, 1.4); };
-const list = t => (Array.isArray(t) ? t : t ? [t] : []).filter(h => elOf(h));
 
-/* ======================= 7. Angriffe ======================= */
-function charge(b){ snd('charge');
-  return run(.7, (T, c) => { const ck = seg(T, 0, .65), [ex, ey] = eyeP(b); c.pose(b, {lid:.68 + .22 * eo(ck), pupil:1 - .4 * eo(ck), shake:.9 * ck, glow:1 + 1.4 * ck}); return goldDust(ex, ey, ck); }); }
-function stare(b, target, o = {}){
-  const h = list(target)[0]; snd('charge'); setTimeout(() => snd('beam'), 600 / spd());
-  return run(1.7, (T, c) => {
-    const [ex, ey] = eyeP(b), [tx, ty] = h ? hc(h, .45) : [300, 300], ck = seg(T, 0, .65), rel = seg(T, 1.3, 1.7); let S = '';
-    c.pose(b, {lid:.68 + .22 * eo(ck) * (1 - rel), pupil:1 - .4 * eo(ck) * (1 - rel), shake:T < .65 ? .9 * ck : 0, dx:-9 * bell(T, .65, 1.3), glow:1 + 1.4 * ck * (1 - rel), look:[r2((tx - ex) / 60), 0]});
-    if(T < .75) S += goldDust(ex, ey, ck);
-    const bk = seg(T, .65, .9);
-    if(bk > 0 && T < 1.4){ const f = 1 - seg(T, 1.15, 1.4), fl = .75 + .25 * Math.sin(T * 70), hx = ex + (tx - ex) * eo(bk), hy = ey + (ty - ey) * eo(bk), L = `x1="${r2(ex)}" y1="${r2(ey)}" x2="${r2(hx)}" y2="${r2(hy)}"`;
-      S += `<line ${L} stroke="#a88a40" stroke-width="${r2(34 * fl)}" opacity="${r2(.2 * f)}" stroke-linecap="round"/><line ${L} stroke="#05030a" stroke-width="${r2(20 * fl)}" opacity="${r2(.85 * f)}" stroke-linecap="round"/><line ${L} stroke="#e0c868" stroke-width="${r2(14 * fl)}" opacity="${r2(f)}" stroke-linecap="round"/><line ${L} stroke="#05030a" stroke-width="${r2(6 * fl)}" opacity="${r2(f)}" stroke-linecap="round"/>
-        <circle cx="${r2(ex)}" cy="${r2(ey)}" r="${r2(18 * fl)}" fill="#e0c868" opacity="${r2(.5 * f)}"/><circle cx="${r2(ex)}" cy="${r2(ey)}" r="${r2(8 * fl)}" fill="#05030a" opacity="${r2(f)}"/>`; }
-    const hk = seg(T, .9, 1.7);
-    if(hk > 0 && hk < 1){ S += `<circle cx="${r2(tx)}" cy="${r2(ty)}" r="${r2(30 + 40 * eo(hk))}" fill="#f0e0a8" opacity="${r2(.5 * (1 - hk) * (1 - hk))}"/>` + ring(tx, ty, 20 + 70 * eo(hk), '#c8a850', 1 - hk, 4) + ring(tx, ty, 14 + 44 * eo(hk), '#05030a', (1 - hk) * .8, 3);
-      for(let i = 0; i < 9; i++){ const a = i / 9 * 6.28 + .3, d0 = 18 + 50 * eo(hk), d1 = d0 + 22 * (1 - hk); S += `<path d="M${r2(tx + Math.cos(a - .1) * d0)} ${r2(ty + Math.sin(a - .1) * d0)} L${r2(tx + Math.cos(a) * d1)} ${r2(ty + Math.sin(a) * d1)} L${r2(tx + Math.cos(a + .1) * d0)} ${r2(ty + Math.sin(a + .1) * d0)}Z" fill="#05030a" stroke="#c8a850" stroke-width="1" opacity="${r2(1 - hk)}"/>`; } }
-    if(h && o.onHit) c.at(.9, () => o.onHit(h, 0));
-    return S; });
-}
-function handsAt(fx0, fy0, T, j){
-  const pk = eo(seg(T, .1, .6)) * (1 - seg(T, 1.9, 2.4)), rise = eo(seg(T, .5, .85)), grip = eio(seg(T, .75, 1.05)), sink = seg(T, 1.6, 2.2); let S = '';
-  let pool = ''; for(let i = 0; i < 18; i++){ const a = i / 18 * 6.28, r = (1 + (hsh(i + j * 9) - .5) * .35); pool += (i ? 'L' : 'M') + r2(fx0 + Math.cos(a) * 74 * r * pk) + ' ' + r2(fy0 + Math.sin(a) * 15 * r * pk); }
-  S += `<path d="${pool}Z" fill="#05030a" stroke="#2a2030" stroke-width="1.5" opacity="${r2(.9 * pk)}"/>`;
-  if(rise > 0 && sink < 1) [-1, 1].forEach(side => { const bx = fx0 + side * 40, H = 118 * rise * (1 - sink * .9), top = fy0 - H, wx = bx - side * 12 * rise;
-    let g = `<path d="M${r2(bx - 10)} ${r2(fy0 + 2)} C${r2(bx - 12)} ${r2(fy0 - H * .4)} ${r2(wx - 8)} ${r2(top + 30)} ${r2(wx - 9)} ${r2(top + 8)} L${r2(wx + 9)} ${r2(top + 8)} C${r2(wx + 8)} ${r2(top + 30)} ${r2(bx + 12)} ${r2(fy0 - H * .4)} ${r2(bx + 10)} ${r2(fy0 + 2)}Z" fill="#0e0a12" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M${r2(bx + side * 9)} ${r2(fy0)} C${r2(bx + side * 11)} ${r2(fy0 - H * .4)} ${r2(wx + side * 7)} ${r2(top + 30)} ${r2(wx + side * 8)} ${r2(top + 10)}" fill="none" stroke="#7a6a92" stroke-width="1" opacity=".7"/>
-      <ellipse cx="${r2(wx)}" cy="${r2(top + 2)}" rx="13" ry="11" fill="#0e0a12" stroke="${K}" stroke-width="2.6"/><ellipse cx="${r2(wx)}" cy="${r2(top + 2)}" rx="13" ry="11" fill="none" stroke="#7a6a92" stroke-width=".9" opacity=".75"/>`;
-    [-1.1, -.4, .3, 1].forEach((fa, fi) => { const ang = -Math.PI / 2 + fa * .5 - side * grip * (1.1 + fi * .12), L = 30 - Math.abs(fa) * 6, px = wx + Math.cos(-Math.PI / 2 + fa * .55) * 9, py = top + 2 + Math.sin(-Math.PI / 2 + fa * .55) * 8;
-      let x = px, y = py, a = ang; const pts = []; for(let k = 0; k < 7; k++){ pts.push([x, y]); a += -side * grip * .22 * k * .3 + (fa * .03); x += Math.cos(a) * L / 6; y += Math.sin(a) * L / 6; }
-      const w = (k, f) => { const p0 = pts[k], p1 = pts[Math.min(6, k + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1, ww = 4.2 * (1 - k / 7) + .6; return [p0[0] - dy / l * ww * f, p0[1] + dx / l * ww * f]; };
-      const d = 'M' + pts.map((_, k) => w(k, 1).map(r2).join(' ')).join(' L') + ' L' + pts.map((_, k) => w(6 - k, -1).map(r2).join(' ')).join(' L') + 'Z', tip = `M${r2(pts[5][0])} ${r2(pts[5][1])} L${r2(pts[6][0] + (pts[6][0] - pts[5][0]) * 1.6)} ${r2(pts[6][1] + (pts[6][1] - pts[5][1]) * 1.6)}`;
-      g += `<path d="${d}" fill="#0e0a12" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7a6a92" stroke-width=".9" opacity=".75"/><path d="${tip}" stroke="${K}" stroke-width="4.4" stroke-linecap="round"/><path d="${tip}" stroke="#b0a48e" stroke-width="2.2" stroke-linecap="round"/>`; });
-    S += `<g opacity="${r2(1 - sink)}">${g}</g>`; });
-  if(T > .85 && T < 1.6){ const k = seg(T, .85, 1.6); S += ring(fx0, fy0 - 70, 30 + 50 * eo(k), '#05030a', (1 - k) * .7, 5) + ring(fx0, fy0 - 70, 30 + 50 * eo(k), '#6a5a7a', (1 - k) * .6, 1.4); }
-  for(let i = 0; i < 6; i++){ const k = (seg(T, .3, 2.1) * 2 + hsh(i + j * 4)) % 1; S += `<circle cx="${r2(fx0 + (hsh(i * 3 + j) - .5) * 120)}" cy="${r2(fy0 - k * 90)}" r="1.6" fill="#4a4250" opacity="${r2(Math.sin(k * Math.PI) * .8 * pk)}"/>`; }
-  return S;
-}
-function grasp(b, targets, o = {}){
-  const H = list(targets); snd('grasp');
-  return run(2.4, (T, c) => { c.pose(b, {armA:22 * bell(T, 0, 1.8), tentA:12 * bell(T, 0, 1.8), squash:T < .7 ? -.04 * bell(T, 0, .7) : .05 * bell(T, .6, 1.2)});
-    H.forEach((h, j) => { if(o.onHit) c.at(.8 + j * .04, () => o.onHit(h, 0)); });
-    return H.map((h, j) => { const [x, y] = hc(h, .97); return handsAt(x, y, T, j); }).join(''); });
-}
-function storm(b, targets, o = {}){
-  const H = list(targets); snd('storm');
-  return run(2.3, (T, c) => { const [ex, ey] = eyeP(b), oc = seg(T, 0, .8); let S = ''; c.pose(b, {lid:.2 * oc, pupil:1 - .2 * oc, shake:.5 * oc * (1 - seg(T, 1.6, 2))});
-    for(let w = 0; w < 2; w++){ const t0 = .85 + w * .5;
-      H.forEach((h, j) => { const [hx, hy] = hc(h, .5); for(let i = 0; i < 5; i++){ const id = w * 50 + j * 5 + i, a0 = hsh(id * 1.9) * 6.28 + T * 3.2, rr = 40 + 50 * (1 - eo(oc)) + hsh(id) * 16;
-        const st = [ex + Math.cos(a0) * rr * 1.2, ey + Math.sin(a0) * rr * .75], fk = seg(T, t0 + i * .03, t0 + .38 + i * .03); if(fk >= 1) continue;
-        const tg = [hx + (hsh(id + 3) - .5) * 40, hy + (hsh(id + 5) - .5) * 50], q = quad(st, [(st[0] + tg[0]) / 2, Math.min(st[1], tg[1]) - 60 - i * 8], tg, ei(fk)), ang = fk > 0 ? Math.atan2(tg[1] - st[1], tg[0] - st[0]) * 57.3 : a0 * 57.3 + 90;
-        S += `<g transform="translate(${r2(q[0])} ${r2(q[1])}) rotate(${r2(ang)})" opacity="${r2(Math.min(1, oc * 2.5))}"><path d="M-9 0 L-1 -4 L10 0 L-1 4Z" fill="#4a6a70" stroke="${KO}" stroke-width="1.3" stroke-linejoin="round"/><path d="M-6 -1 L6 -.5" stroke="#a8c4c4" stroke-width=".7" opacity=".6"/></g>`; }
-        const hk = seg(T, t0 + .4, t0 + .9); if(hk > 0 && hk < 1) S += ring(hx, hy, 16 + 40 * eo(hk), '#6a8a90', 1 - hk, 2.4) + shatter(hx, hy, hk, 6, '#4a6a70', 40, t0 * 10 + j);
-        if(o.onHit) c.at(t0 + .4 + j * .05, () => o.onHit(h, w)); }); }
-    if(oc < 1) S += ring(ex, ey, 100 - 50 * eo(oc), '#5a8a8a', .5 * oc, 1.6);
-    return S; });
-}
-function lance(b, targets, o = {}){
-  const H = list(targets); snd('lance');
-  return run(1.6, (T, c) => { const [ex] = eyeP(b), P = H.map(h => hc(h, .5)), y = P.length ? P.reduce((s, p) => s + p[1], 0) / P.length + 10 : 300; let S = '';
-    const mc = seg(T, 0, .65); c.pose(b, {lid:.15 * mc, dx:12 * bell(T, .6, 1.1), wingA:8 * mc});
-    if(T < .7){ const lx = ex - 70; for(let i = 0; i < 9; i++){ const a = hsh(i * 4.3) * 6.28, d = 140 * (1 - eio(mc)), px = lx + 40 + (i - 4) * 12 * eio(mc) + Math.cos(a) * d, py = y + Math.sin(a) * d * .8;
-        S += `<path d="M${r2(px - 7)} ${r2(py)} L${r2(px)} ${r2(py - 5)} L${r2(px + 8)} ${r2(py + 1)} L${r2(px + 1)} ${r2(py + 4)}Z" fill="#6a7684" stroke="${KO}" stroke-width="1.2" opacity="${r2(Math.min(1, mc * 3))}" transform="rotate(${r2((1 - mc) * 400 * (i % 2 ? 1 : -1))} ${r2(px)} ${r2(py)})"/>`; }
-      S += ring(lx + 40, y, 60 * (1 - eo(mc)) + 8, '#8a9aa8', mc * .6, 1.4); }
-    const x0 = ex - 40, x1 = Math.min(40, ...P.map(p => p[0] - 200)), lk = seg(T, .6, 1.4);
-    if(lk > 0 && lk < 1){ const x = x0 + (x1 - x0) * eio(lk);
-      S += `<path d="M${r2(x + 140)} ${r2(y)} L${r2(x + 340)} ${r2(y)}" stroke="#05030a" stroke-width="14" opacity=".5" stroke-linecap="round"/><path d="M${r2(x + 140)} ${r2(y)} L${r2(x + 300)} ${r2(y)}" stroke="#8a9aa8" stroke-width="5" opacity=".3" stroke-linecap="round"/>
-        <g transform="translate(${r2(x)} ${r2(y)})"><path d="M0 0 L46 -9 L150 -4 L168 0 L150 4 L46 9 Z" fill="#6a7684" stroke="${KO}" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 -1 L46 -6 L150 -2" fill="none" stroke="#c8d4dc" stroke-width="1.4" opacity=".55"/><path d="M70 -6 l10 6 l12 -5 M110 4 l8 -5" fill="none" stroke="#05030a" stroke-width="1.4"/><path d="M46 -9 L46 9" stroke="${KO}" stroke-width="1.6"/></g>`;
-      P.forEach(([hx, hy], j) => { const th = (hx - x0) / ((x1 - x0) || -1), tk = th > 0 ? seg(lk, th * .9, th * .9 + .001) : 0; if(tk >= 1 && o.onHit) c.at(T, () => o.onHit(H[j], 0)); }); }
-    P.forEach(([hx, hy], j) => { const tH = .6 + .8 * cl((hx - x0) / ((x1 - x0) || -1)) * .7, k = seg(T, tH, tH + .5);
-      if(k > 0 && k < 1) S += ring(hx, hy, 20 + 50 * eo(k), '#8a9aa8', 1 - k, 3) + shatter(hx, hy, k, 9, '#6a7684', 65, 41 + j * 2);
-      if(o.onHit) c.at(tH, () => o.onHit(H[j], 0)); });
-    return S; });
-}
-function blink(b){ snd('blink');
-  return run(1.6, (T, c) => { const k = bell(T, 0, 1.6), [ex, ey] = eyeP(b); c.pose(b, {lid:Math.max(LID_OPEN[phOf(b)], eio(Math.min(1, k * 1.4))), pupil:1 - .2 * k});
-    return `<ellipse cx="${r2(ex)}" cy="${r2(ey + 20)}" rx="${r2(130 + 30 * k)}" ry="${r2(110 + 20 * k)}" fill="#05030a" opacity="${r2(.35 * k)}"/>`; }); }
-function watch(b, hero, kind = 'watched'){
-  const h = list(hero)[0]; if(!h) return Promise.resolve(); const ic = kind === 'fixated' ? IC.fixated : IC.watched;
-  return run(2.2, (T, c) => { const [ex, ey] = eyeP(b), [tx, ty] = hc(h, .45), wk = seg(T, 0, .8), wf = 1 - seg(T, 1.7, 2.2); let S = '';
-    c.pose(b, {look:[r2(Math.sign(tx - ex) * 11 * eo(wk)), 2]});
-    const ax = ex + (tx - ex) * eo(wk), ay = ey + (ty - 60 - ey) * eo(wk);
-    S += `<path d="M${r2(ex)} ${r2(ey)} Q${r2((ex + tx) / 2)} ${r2(Math.min(ey, ty) - 90)} ${r2(ax)} ${r2(ay)}" fill="none" stroke="#c8a850" stroke-width="2" opacity="${r2(.75 * wf)}" stroke-dasharray="6 4"/>`;
-    if(wk >= 1) S += icon(tx, ty - 120, ic, 36, 1 + .12 * Math.sin(T * 8), wf * Math.min(1, (T - .8) * 6));
-    return S; });
-}
-
-/* ======================= 8. Lernen / Vergessen / Kristalle ======================= */
+/* ======================= 7. Bausteine fuer die Szenen in enemy_atk/ommathra.js: Kerbe leuchtet, Bild der Phase tauschen ======================= */
 function lightNotch(b, i, lv, col){ const s = svgOf(b); if(!s) return; const n = s.querySelector(`.om-notch[data-i="${i}"]`); if(!n) return;
   const g = document.createElement('div'); g.innerHTML = `<svg>${runeRing(Array.from({length:8}, (_, j) => j === i ? lv : 0), false)}</svg>`;
   const nu = g.querySelector(`.om-notch[data-i="${i}"]`); if(!nu) return; n.replaceWith(nu); if(col) nu.querySelectorAll('.om-bar,.om-nglow').forEach(r => r.setAttribute('fill', col)); }
-function learn(b, entries){
-  const E = (entries || []).filter(e => e && e.hero && elOf(e.hero)); if(!E.length) return Promise.resolve();
-  const n = E.length, stp = n > 1 ? Math.min(.6, 1.55 / (n - 1)) : 0, dur = Math.min(2.5, stp * (n - 1) + .9) + .15, hasRing = phOf(b) !== 4;
-  E.forEach((e, i) => setTimeout(() => snd('learn'), (.35 + i * stp) * 1000 / spd()));
-  return run(dur, (T, c) => {
-    const dim = Math.min(1, seg(T, 0, .25)) * (1 - seg(T, dur - .25, dur)); let S = `<rect x="-200" y="-200" width="1680" height="1200" fill="#020103" opacity="${r2(.38 * dim)}"/>`;
-    c.pose(b, {pupil:.82 + .18 * Math.cos(T * 6)});
-    E.forEach((e, i) => { const t0 = .05 + i * stp, k = seg(T, t0, t0 + .9); if(k <= 0) return;
-      const [hx, hy] = hc(e.hero, .15), [rx, ry] = hasRing ? ringPos(b, e.notch || 0) : eyeP(b), rise = seg(T, t0, t0 + .22), pull = seg(T, t0 + .22, t0 + .62), tile = srcTile(e);
-      if(pull < 1){ const st = [hx, hy - 36 * eo(rise)], cp = [(hx + rx) / 2, Math.min(hy, ry) - 120], pt = quad(st, cp, [rx, ry], eio(pull));
-        S += `<path d="M${r2(st[0])} ${r2(st[1])} Q${r2(cp[0])} ${r2(cp[1])} ${r2(rx)} ${r2(ry)}" fill="none" stroke="#c8a850" stroke-width="1.8" stroke-dasharray="5 4" opacity="${r2(.8 * (1 - pull * .6))}"/>`;
-        if(tile) S += icon(pt[0], pt[1], tile, 46, 1 - .6 * eio(pull), Math.min(1, rise * 3)); }
-      const bk = seg(T, t0 + .62, t0 + .9);
-      if(bk > 0 && bk < 1) S += `<circle cx="${r2(rx)}" cy="${r2(ry)}" r="${r2(5 + 20 * eo(bk))}" fill="${bk < .4 ? '#d8c078' : '#6a9a9c'}" opacity="${r2((1 - bk) * .8)}"/>` + ring(rx, ry, 7 + 32 * eo(bk), bk < .5 ? '#c8a850' : '#6ae8e0', 1 - bk, 2.4);
-      if(hasRing) c.at(t0 + .62, () => lightNotch(b, e.notch || 0, Math.max(1, Math.min(3, e.level || 2)), '#ffe9a8'));
-      if(hasRing) c.at(t0 + .8, () => lightNotch(b, e.notch || 0, Math.max(1, Math.min(3, e.level || 2)), null)); });
-    return S; });
-}
-function forget(shard, hero, notches = [], boss){
-  const sEl = elOf(shard), h = elOf(hero) ? hero : null, b = boss || (typeof S !== 'undefined' && S.enemies && S.enemies.find(e => e.boss && svgOf(e))); snd('forget');
-  const sp = sEl && (sEl.querySelector('.sprite') || sEl);
-  return run(2.6, (T, c) => { const [sx, sy] = sp ? ctr(sp.querySelector('svg') || sp, .4) : [900, 300]; let S = '';
-    if(sp){ const dk = seg(T, 0, .3); sp.style.opacity = r2(1 - dk); sp.style.transform = `scale(${r2(1 + .12 * dk)})`; }
-    const dk = seg(T, 0, 1); if(dk > 0 && dk < 1) S += shatter(sx, sy, dk, 16, '#5a7a80', 90, 21) + shatter(sx, sy, dk, 8, '#3a2c48', 70, 33) + ring(sx, sy, 20 + 60 * eo(dk), '#a8c4c4', 1 - dk, 3) + `<circle cx="${r2(sx)}" cy="${r2(sy - 30 * dk)}" r="${r2(10 + 30 * dk)}" fill="#05030a" opacity="${r2(.6 * (1 - dk))}"/>`;
-    if(h){ const [hx, hy] = hc(h, .3), nP = Math.max(3, notches.length * 2);
-      for(let i = 0; i < nP; i++){ const rk = seg(T, .4 + i * .06, 1.8 + i * .06); if(rk <= 0 || rk >= 1) continue; const cp = [(sx + hx) / 2 + (i - nP / 2) * 14, Math.min(sy, hy) - 150 - i * 6], q = quad([sx, sy], cp, [hx, hy], eio(rk));
-        S += `<circle cx="${r2(q[0])}" cy="${r2(q[1])}" r="10" fill="#c8a850" opacity=".28"/><circle cx="${r2(q[0])}" cy="${r2(q[1])}" r="4" fill="#e8dcb0"/>`; }
-      const wk = seg(T, 1.8, 2.6); if(wk > 0 && wk < 1){ const [x, y] = hc(h, .45); S += ring(x, y, 20 + 50 * eo(wk), '#c8a850', 1 - wk, 3) + ring(x, y, 10 + 30 * eo(wk), '#e8dcb0', 1 - wk, 2); } }
-    if(b && notches.length){ const nk = seg(T, .6, 1.4); if(nk > 0 && nk < 1) notches.forEach(i => { const [rx, ry] = ringPos(b, i); S += `<circle cx="${r2(rx)}" cy="${r2(ry - 14 * nk)}" r="${r2(5 + 8 * nk)}" fill="#2a2430" opacity="${r2(.8 * (1 - nk))}"/>`; });
-      c.at(.6, () => notches.forEach(i => lightNotch(b, i, 0))); }
-    return S; }, {end:() => { if(sp){ sp.style.opacity = 0; } }});
-}
-function shardAbsorb(shards, b){
-  const L = (Array.isArray(shards) ? shards : [shards]).map(elOf).filter(Boolean);
-  return run(1.4, (T, c) => { const [ex, ey] = eyeP(b);
-    L.forEach((el, i) => { const sp = el.querySelector('.sprite') || el, [sx, sy] = ctr(sp, .5), sk = seg(T, i * .12, 1.2 + i * .05), {k} = stg();
-      sp.style.transform = `translate(${r2((ex - sx) / k * eio(sk))}px, ${r2((ey - sy) / k * eio(sk))}px) scale(${r2(1 - .9 * sk)}) rotate(${r2(sk * 200)}deg)`; sp.style.opacity = r2(1 - seg(sk, .8, 1)); });
-    return ring(ex, ey, 30 + 30 * bell(T, .8, 1.4), '#6ae8e0', .6 * bell(T, .8, 1.4), 2); });
-}
-
-/* ======================= 9. Echoes ======================= */
-function echoIn(el, o = {}){
-  const e = elOf(el), sp = e && (e.querySelector('.sprite') || e); if(!sp) return Promise.resolve(); snd('echoIn'); sp.style.opacity = 0;
-  return run(1.6, (T, c) => { const k = seg(T, .2, 1.4), pk = bell(T, 0, 1.6), [cx, cy] = ctr(sp, .5); let S = '';
-    sp.style.opacity = r2(eo(k)); sp.style.transform = o.reform ? `scale(${r2(.9 + .1 * eo(k))})` : `translateX(${r2(-26 * (1 - eo(k)))}px) scale(${r2(.85 + .15 * eo(k))})`;
-    if(o.reform){ const rk = seg(T, 0, .9); for(let i = 0; i < 12; i++){ const a = hsh(i * 3.7) * 6.28, d = 90 * (1 - eio(rk)), px = cx + Math.cos(a) * d, py = cy + Math.sin(a) * d * .9, s = 5 + hsh(i) * 5;
-        S += `<path d="M${r2(px - s)} ${r2(py)} L${r2(px)} ${r2(py - s * 1.3)} L${r2(px + s * .8)} ${r2(py + s * .5)} Z" fill="#4a4a5a" stroke="${KO}" stroke-width="1.2" opacity="${r2((1 - k) * Math.min(1, rk * 4))}" transform="rotate(${r2((1 - rk) * 300)} ${r2(px)} ${r2(py)})"/>`; } }
-    else if(pk > 0) S += `<g opacity="${r2(pk)}"><rect x="${r2(cx - 50)}" y="${r2(cy - 80)}" width="100" height="160" rx="12" fill="#5a6a78" opacity=".2" stroke="#8a9aa8" stroke-width="2.5"/><path d="M${r2(cx - 36)} ${r2(cy + 40)} L${r2(cx + 30)} ${r2(cy - 60)}" stroke="#c8d4dc" stroke-width="2.4" opacity=".25"/><path d="M${r2(cx - 10)} ${r2(cy - 20)} l14 10 l-6 14 l12 8" fill="none" stroke="#05030a" stroke-width="1.6"/></g>`;
-    return S; }, {end:() => { sp.style.opacity = ''; sp.style.transform = ''; }});
-}
-function echoOut(el){
-  const e = elOf(el), sp = e && (e.querySelector('.sprite') || e); if(!sp) return Promise.resolve(); snd('echoOut');
-  return run(1.1, (T) => { const dk = seg(T, 0, 1), [cx, cy] = ctr(sp, .5); sp.style.opacity = r2(1 - seg(T, .05, .4)); sp.style.transform = `scale(${r2(1 + .15 * seg(T, 0, .4))})`;
-    return shatter(cx, cy, dk, 14, '#4a4a5a', 90, 7) + shatter(cx, cy - 30, dk, 8, '#6a8a90', 70, 11); }, {end:() => { sp.style.opacity = 0; }});
-}
-
-/* ======================= 10. Phasenwechsel ======================= */
 function swapArt(b, ph, o = {}){ const s = svgOf(b); if(!s) return; const st = Object.assign({}, s._omSt || {}, o, {phase:ph}); const t = document.createElement('div'); t.innerHTML = svg(ph, st); const nu = t.firstElementChild; nu._omSt = st; nu.dataset.omSig = s.dataset.omSig || ''; s.replaceWith(nu); }
-function chainSparks(b, k, seed){ const e = elOf(b), hp = e && e.querySelector('.hp, .hpbar, .bschain'); if(!hp) return ''; const [x, y] = ctr(hp, .3); return shatter(x, y, k, 12, '#5a5462', 60, seed); }
-function phase(b, to, o = {}){
-  const from = phOf(b); snd('phase'); if(to === 4) bgPhase(4);
-  const C = {2:['#c8a850', '#3a2c48'], 3:['#6a9a9c', '#3a2c48'], 4:['#b8a870', '#3a1e2a']}[to] || ['#c8a850', '#3a2c48'];
-  const swapAt = to === 2 ? 1.0 : to === 3 ? 1.2 : 1.6; let swapped = false;
-  if(to === 3 && o.echoes) list(o.echoes).forEach((e, i) => setTimeout(() => echoOut(e), (300 + i * 120) / spd()));
-  if(to === 4 && o.shards) shardAbsorb(o.shards, b);
-  return run(3.2, (T, c) => { const [ex, ey] = eyeP(b), z = bell(T, .1, 2.9); let S = '';
-    if(!swapped && T >= swapAt){ swapped = true; swapArt(b, to); }
-    const p = {scale:1 + .08 * z};
-    if(!swapped){ if(from === 1) p.lid = .68 * (1 - eo(seg(T, .2, 1))); if(from === 2){ p.shake = 2 * bell(T, .2, 1.4); p.wingOp = 1 - seg(T, .4, 1); } if(from === 3){ p.shake = 2.5 * seg(T, 0, 1.6); p.lid = .12 + .88 * eo(seg(T, .6, 1.5)); } }
-    else { if(to === 2){ const k = seg(T, swapAt, swapAt + 1.4); p.wingS = .2 + .8 * eo(k); p.wingOp = seg(T, swapAt, swapAt + .6); p.wingA = -30 * (1 - eo(k)); } if(to === 4) p.rimS = .1 * (1 - eo(seg(T, swapAt, swapAt + 1))); }
-    c.pose(b, p);
-    for(let i = 0; i < 3; i++){ const k = seg(T, .2 + i * .25, 1.5 + i * .25); if(k > 0 && k < 1) S += ring(ex, ey, 40 + 260 * eo(k), i % 2 ? C[1] : C[0], (1 - k) * .9, 5 - i); }
-    const fk = bell(T, .75, 1.45); if(fk > 0) S += `<rect x="-200" y="-200" width="1680" height="1200" fill="#000" opacity="${r2(fk * .42)}"/><circle cx="${r2(ex)}" cy="${r2(ey)}" r="${r2(60 + 70 * fk)}" fill="${C[0]}" opacity="${r2(fk * .22)}"/><circle cx="${r2(ex)}" cy="${r2(ey)}" r="${r2(26 + 30 * fk)}" fill="#05030a" opacity="${r2(fk * .9)}"/>`;
-    S += chainSparks(b, seg(T, 0, .8), to * 7);
-    if(from === 2 && T > .3 && T < 1.6){ const k = seg(T, .4, 1.5); [[20, 100], [280, 100], [150, 10], [20, 175], [280, 175]].forEach(([x, y], i) => { const [px, py] = vb(b, x, y); S += shatter(px, py, k, 7, '#2a2c44', 60, i * 5 + 2); }); }
-    return S; });
-}
 
-/* ======================= 11. Intro / Tod / Blackout ======================= */
+/* ======================= 8. Text-Einblendung und Blackout ======================= */
 function caption(txt, sub, o = {}){
   let c = document.getElementById('omCap'); if(!c){ c = document.createElement('div'); c.id = 'omCap'; document.body.appendChild(c); }
   const {r} = stg(); c.style.left = (r.left + r.width / 2) + 'px'; c.style.top = (r.top + r.height * (o.y || .78)) + 'px'; c.style.fontSize = r2(r.width / 1280 * (o.size || 30)) + 'px';
   c.innerHTML = txt ? `<div class="om-cap-t">${txt}</div>${sub ? `<div class="om-cap-s">${sub}</div>` : ''}` : ''; c.classList.toggle('show', !!txt); return c;
-}
-function intro(b){
-  snd('intro'); const sp = elOf(b) && elOf(b).querySelector('.sprite');
-  return run(6.2, (T, c) => { const [ex, ey] = eyeP(b); let S = `<rect x="-200" y="-200" width="1680" height="1200" fill="#030106" opacity="${r2(1 - seg(T, 4.6, 6.2))}"/>`;
-    c.pose(b, {lid:1 - eo(seg(T, .9, 3.2)) * .32, scale:.55 + .45 * eo(seg(T, 1.8, 4.4)), op:seg(T, 1, 2.6), breath:Math.sin(T * 1.8), look:[0, 0]});
-    if(sp){ sp.style.position = 'relative'; sp.style.zIndex = 9997; }
-    const gs = seg(T, .3, 1.3) * (1 - seg(T, 2.6, 3.4));
-    S += `<ellipse cx="${r2(ex)}" cy="${r2(ey + 4)}" rx="${r2(6 + 70 * eo(seg(T, .3, 1.6)))}" ry="${r2(1.2 + 2.6 * seg(T, .8, 1.6))}" fill="#d8b858" opacity="${r2(gs)}"/><ellipse cx="${r2(ex)}" cy="${r2(ey + 4)}" rx="${r2(110 * eo(seg(T, .3, 1.6)))}" ry="10" fill="#a88a40" opacity="${r2(gs * .25)}"/>`;
-    const tk = seg(T, 3.2, 3.9) * (1 - seg(T, 5.4, 6.1));
-    if(tk > 0) caption('Ommathra, It That Remembers', 'For forty rooms you stared into the abyss. It was watching every one of them.', {y:.8, size:32}).style.opacity = r2(tk); else caption('');
-    return S; }, {end:() => { caption(''); if(sp){ sp.style.position = ''; sp.style.zIndex = ''; } }});
-}
-function death(b){
-  snd('death'); const H = (() => { try { return heroList().filter(h => h.el && !h.dead); } catch(x){ return []; } })(), e = elOf(b);
-  return run(7.4, (T, c) => { const [ex, ey] = eyeP(b), [bx, by] = vb(b, 150, 140); let S = '';
-    const tw = seg(T, 0, 1.7), dk = seg(T, 2.2, 4.4), p = {sog:1 - seg(T, 0, .6), ptOp:1 - seg(T, 0, 1)};
-    if(T < 1.7){ const j = Math.floor(T * 14); p.look = [(hsh(j) - .5) * 12, (hsh(j + 7) - .5) * 6]; p.pupil = 1 + (hsh(j + 3) - .5) * .7; p.shake = 1 + 1.8 * tw; } else p.shake = 1.4 * (1 - dk);
-    p.rimS = .14 * bell(T, .9, 1.9); p.irisOp = 1 - seg(T, 1.65, 1.8); p.op = 1 - eio(dk); p.dy = 16 * dk; p.squash = -.09 * dk; p.ashOp = 1 + 2 * bell(T, 2, 4.6);
-    c.pose(b, p);
-    if(T > 1 && T < 2.6){ const k = seg(T, 1.3, 2.5); S += shatter(ex, ey, k, 14, '#2e1a24', 120, 71) + shatter(ex, ey, k, 6, '#a09480', 90, 73); }
-    if(T > 1.6 && T < 3.2){ const k = seg(T, 1.65, 3.1); S += shatter(ex, ey, k, 18, '#ccbc64', 110, 81) + shatter(ex, ey, k, 8, '#3a2e10', 80, 83) + `<circle cx="${r2(ex)}" cy="${r2(ey)}" r="${r2(20 + 40 * k)}" fill="#05030a" opacity="${r2(.9 * (1 - k))}"/>`; }
-    if(T > 2 && T < 5.8){ for(let i = 0; i < 70; i++){ const s0 = 2 + hsh(i * 1.3) * 2.2, k = seg(T, s0, s0 + 1.6 + hsh(i) * .8); if(k <= 0 || k >= 1) continue;
-        const x0 = bx + (hsh(i * 2.1) - .5) * 230, y0 = by + (hsh(i * 3.7) - .5) * 190; S += `<circle cx="${r2(x0 + Math.sin(i + k * 3) * 14 + k * 30 * (hsh(i + 9) - .3))}" cy="${r2(y0 - 110 * eo(k))}" r="${r2(1 + hsh(i + 2) * 2.2)}" fill="${i % 5 ? '#5a5462' : '#8a7c60'}" opacity="${r2(Math.sin(k * Math.PI) * .9)}"/>`; }
-      for(let i = 0; i < 9; i++){ const s0 = 2.2 + i * .2, k = seg(T, s0, s0 + 1.8); if(k <= 0 || k >= 1) continue; S += `<circle cx="${r2(bx + (hsh(i * 5.5) - .5) * 180)}" cy="${r2(by + (hsh(i * 6.6) - .5) * 120 - 50 * k)}" r="${r2(18 + 34 * eo(k))}" fill="#0a080e" opacity="${r2(.7 * Math.sin(k * Math.PI))}"/>`; } }
-    if(T > 4.5 && T < 5.6){ const k = seg(T, 4.5, 5.5), op = Math.min(1, k * 4) * (1 - Math.max(0, k - .8) / .2), o = Math.max(0, Math.sin(Math.min(1, k * 1.4) * Math.PI)) * .9 + .02;
-      S += `<g transform="translate(${r2(ex)} ${r2(ey)})" opacity="${r2(op * .85)}"><g transform="scale(1 ${r2(o)})"><path d="M-30 0 Q0 -18 30 0 Q0 18 -30 0Z" fill="#140e16" stroke="#05030a" stroke-width="2"/><circle r="10" fill="#9a8a36" stroke="#05030a" stroke-width="1.6"/><ellipse rx="2.4" ry="9" fill="#020103"/></g><path d="M-30 0 Q0 ${r2(-18 * o)} 30 0" fill="none" stroke="#05030a" stroke-width="2.6"/></g>`; }
-    if(T > 5.2 && H.length){ for(let i = 0; i < Math.max(4, H.length * 2); i++){ const h = H[i % H.length], k2 = seg(T, 5.2 + i * .15, 6.4 + i * .15); if(k2 <= 0 || k2 >= 1) continue;
-        const [hx, hy] = hc(h, .35), cp = [(ex + hx) / 2 + (i - 1.5) * 30, Math.min(ey, hy) - 120 - i * 10], q = quad([ex, ey], cp, [hx, hy], eio(k2));
-        S += `<circle cx="${r2(q[0])}" cy="${r2(q[1])}" r="7" fill="#a88a40" opacity="${r2(.2 * (1 - k2 * .5))}"/><circle cx="${r2(q[0])}" cy="${r2(q[1])}" r="2.4" fill="#d8c898" opacity="${r2(.8 * (1 - Math.max(0, k2 - .85) / .15))}"/>`; } }
-    if(e && T > 5.6) e.style.opacity = r2(1 - seg(T, 5.6, 6.2));
-    const ck = seg(T, 6.2, 6.9); if(ck > 0) caption('The abyss falls silent.', '', {y:.42, size:30}).style.opacity = r2(ck);
-    return S; });
 }
 function blackout(ms = 3000){
   let d = document.getElementById('omBlack'); if(!d){ d = document.createElement('div'); d.id = 'omBlack'; document.body.appendChild(d); }
@@ -712,7 +479,6 @@ function blackoutLift(ms = 1400){
   if(!d) return Promise.resolve(); d.style.transition = `opacity ${ms}ms ease-in-out`; d.style.opacity = 0;
   return new Promise(r => setTimeout(() => { d.remove(); r(); }, ms + 60));
 }
-async function finale(b, showRecap){ await death(b); await new Promise(r => setTimeout(r, 900)); await blackout(3000); caption(''); try { if(showRecap) await showRecap(); } catch(x){ console.warn(x); } await blackoutLift(1400); }
 
 /* ======================= 12. Idle-Schleife ======================= */
 /* 13.12. Leistung: Boss-Pose ~25 fps, Hintergrund-Ringe ~12 fps (vorher beides 30 fps: jedes Bild malte Boss + Drop-Shadow und die ganze Wand neu).
@@ -817,9 +583,9 @@ function menuScar(on){ MENU.on = !!on; }
 
 /* Fluss-CSS des Bodens (Hintergrund "The Deep") */
 
-return {svg, pose, idle, flick, LID_OPEN, TW, get EYES(){ return HRH.EYES; }, IC, ICON_KEYS, statusReg, echoSvg, shardSvg, srcIcon, specCol, bgPhase, snd, run, layer, ctr, eyeP, vb, ringPos,
-  charge, stare, grasp, storm, lance, blink, watch, learn, forget, shardAbsorb, echoIn, echoOut, phase, intro, death, blackout, blackoutLift, finale, caption, apply, idleKick, menuScar, MENU, ACH, swapArt};
+return {svg, pose, idle, flick, LID_OPEN, TW, get EYES(){ return HRH.EYES; }, IC, ICON_KEYS, statusReg, echoSvg, shardSvg, srcIcon, specCol, bgPhase, snd, run, ctr, eyeP, vb, ringPos,
+  blackout, blackoutLift, caption, apply, idleKick, menuScar, MENU, ACH, swapArt, lightNotch, srcTile};
 })();
-const ommaApply = OMMA.apply, ommaCharge = OMMA.charge, ommaStare = OMMA.stare, ommaGrasp = OMMA.grasp, ommaShardStorm = OMMA.storm, ommaLance = OMMA.lance, ommaBlink = OMMA.blink, ommaWatch = OMMA.watch,
-  ommaLearn = OMMA.learn, ommaForget = OMMA.forget, ommaShardAbsorb = OMMA.shardAbsorb, ommaEchoIn = OMMA.echoIn, ommaEchoOut = OMMA.echoOut, ommaPhase = OMMA.phase, ommaIntro = OMMA.intro,
-  ommaDeath = OMMA.death, ommaBlackout = OMMA.blackout, ommaBlackoutLift = OMMA.blackoutLift, ommaFinale = OMMA.finale, ommaBgPhase = OMMA.bgPhase, ommaStatusReg = OMMA.statusReg, ommaMenuScar = OMMA.menuScar;
+const ommaApply = OMMA.apply, ommaBlackout = OMMA.blackout, ommaBlackoutLift = OMMA.blackoutLift, ommaBgPhase = OMMA.bgPhase, ommaStatusReg = OMMA.statusReg, ommaMenuScar = OMMA.menuScar;
+/* Szenen (Angriffe, Phasen, Gedaechtnis, Echos, Auftritt, Tod): kommen aus enemy_atk/ommathra.js */
+let ommaCharge, ommaStare, ommaGrasp, ommaShardStorm, ommaLance, ommaBlink, ommaWatch, ommaLearn, ommaForget, ommaShardAbsorb, ommaEchoIn, ommaEchoOut, ommaPhase, ommaIntro, ommaDeath, ommaFinale;

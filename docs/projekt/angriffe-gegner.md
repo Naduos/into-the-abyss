@@ -229,8 +229,8 @@ Khepri und Archimedes: `enemy_atk/boss_b.js` und `boss_b_cast.js`, in dieser Rei
 | Morrgan als Bär, Schlange, Falke | Maul, Venom Fang, Diving Talons | Vorher eigene Funktionen, 3,2. Neu: Bär brüllt, stapft heran, beide Pranken, danach Rindenplatten (4,7); Schlange gleitet heran, Hals stößt vor, Fänge, Gift spritzt auf Nachbarn (4,8); Falke stürzt zweimal mit den Fängen, Risse bei Brittle (4,8) | 4,7 | neu, `boss_a.js` |
 | Archimedes Gearheart (`gearheart`), vier Arme (`armsaw`, `armcannon`, `armgrabber`, `armrepair`) | alle Züge, 3 Phasen, Mk II, Overclocked | Eigene Funktionen je Arm, Säge und Flail vor dem Helden, Kette und Blitze dünn, 3,6. Neu: Directing Lochkarten (4,7), Steam Jet Dampfgeist des fehlenden Arms (4,7), Dome Pulse Glaskuppel je Held (4,8), Spark Spray Feuerräder (4,8), Flail Kettenflegel mit Zahnrad (4,8), Meltdown Glutwelle und Pilzwolken (4,7), Buzzsaw echtes Sägeblatt, Mk II blauer Doppelschnitt (4,8), Back-Row Shell Granate, Mk II drei Teilgranaten (4,7), Haul In Scherengitter mit echter Klaue (4,8), Patch Up fährt hin und nietet Platten auf (4,7). Reactor Core und Standby greifen nicht an | 4,7 | neu, `boss_b_cast.js` |
 
-## Gruppe 11: Ommathra
-Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`. Neu: `enemy_atk/ommathra.js` (alle Züge und Szenen), `enemy_atk/ommathra_echo_atk.js` (Echos schlagen und schießen). Stand 23.12.: fertig, **noch nicht eingehängt** (wartet auf Freigabe). Vergleich: `bilder/pruefung/angriffe/ommathra.mp4`.
+## Gruppe 11: Ommathra (eingehängt 23.12.)
+Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`. Neu: `enemy_atk/ommathra.js` (alle Züge und Szenen), `enemy_atk/ommathra_echo_atk.js` (Echos schlagen und schießen). Seit 23.12. eingehängt; die alten Szenen in `ommathra_art.js` sind gelöscht (dort nur noch Bild, Klang und Zeitgeber). Vergleich: `bilder/pruefung/angriffe/ommathra.mp4`.
 
 | Zug oder Szene | Alt | Neu | Note |
 |---|---|---|---|
@@ -251,7 +251,7 @@ Alt: `ommathra.js`, `ommathra_art.js`, `ommathra_echo.js`, `ommathra_glitch.js`.
 | Auftritt, Tod | 2,4 / 2,6 | Auge öffnet sich im Dunkel, Körper zieht sich heraus; Auge reißt, Körper fällt in sich zusammen, letzter Blick, Erinnerungen kehren heim | 4,8 |
 | Karten-Glitch (`ommathra_glitch.js`) | 4,7 | bleibt | 4,7 |
 
-Einhängen: in `ev2/enemy_atk.py` `_EA += ['ommathra', 'ommathra_echo_atk']`; in `ommathra_art.js` `let ommaApply` statt `const` und in der Rückgabe von `OMMA` zusätzlich `lightNotch, srcTile`. Danach die alten Szenen in `ommathra_art.js` löschen. `flyCard` in `ommathra_echo.js` ruft `OMEA.wind` schon auf und fällt ohne das Modul auf den alten Ruck zurück.
+Aufbau: beide Dateien stehen in `_EA` (`ev2/enemy_atk.py`) am Ende; `ommathra.js` setzt die leeren `let ommaCharge … ommaFinale` aus `ommathra_art.js`. `flyCard` in `ommathra_echo.js` ruft `OMEA.wind`. Klasse `om-gone` an der Einheit blendet Leiste, Absicht, Status und Namensschild zusammen mit der Figur aus. Test: `tests/ommathra_kampf_t.py` (ganzer Kampf, 1 bis 4 Helden, Koop, ruhig).
 Behobene alte Fehler: Die CSS-Animation `omEchoFl` überdeckte das Ein- und Ausblenden der Echos; Echos führten nie eine Angriffsbewegung aus.
 
 ## Aufteilung
