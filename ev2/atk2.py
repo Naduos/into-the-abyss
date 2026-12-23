@@ -151,64 +151,10 @@ const AXS = {
   rune:(c) => `<svg viewBox="-40 -40 80 80" width="76" height="76"><circle r="32" fill="rgba(40,10,70,.35)" stroke="${c}" stroke-width="3"/><circle r="25" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="${c}" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`,
   ghammer:`<svg viewBox="-42 -62 84 124" width="60" height="88" opacity=".8"><rect x="-4.5" y="-30" width="9" height="88" rx="3" fill="rgba(255,190,90,.5)" stroke="#ffe0a0" stroke-width="2"/><rect x="-36" y="-58" width="72" height="32" rx="6" fill="rgba(255,176,58,.55)" stroke="#fff1c8" stroke-width="2.5"/><path d="M-30 -50 H30" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M-36 -42 H36" stroke="#7ae8ff" stroke-width="1.2" opacity=".6"/></svg>`,
   pow:(sz) => `<svg viewBox="-50 -50 100 100" width="${sz}" height="${sz}"><polygon points="${AX.star(11, 50, 30, .3)}" fill="#ffe14a" stroke="#1a0a00" stroke-width="3.5" stroke-linejoin="round"/><polygon points="${AX.star(11, 30, 17, .3)}" fill="#ff5a2a"/><circle r="9" fill="#fff"/></svg>`,
-  tentacle:`<svg viewBox="-20 -100 40 100" width="54" height="134"><defs><linearGradient id="axTg" x1="0" x2="1"><stop offset="0" stop-color="#1e4a30"/><stop offset=".6" stop-color="#3a7a4a"/><stop offset="1" stop-color="#1a3a26"/></linearGradient></defs><path d="M-10 0 C-14 -30 8 -50 -2 -78 C-6 -92 6 -100 10 -92 C4 -82 20 -56 10 0Z" fill="url(#axTg)" stroke="#5aff9a" stroke-width="1.4"/><g fill="#a8ffc8" opacity=".75"><circle cx="5" cy="-12" r="2.4"/><circle cx="6" cy="-28" r="2.1"/><circle cx="5" cy="-44" r="1.8"/><circle cx="3" cy="-60" r="1.5"/></g></svg>`,
-  wave:`<svg viewBox="-70 -50 140 80" width="140" height="80"><defs><linearGradient id="axWv" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#8ae8ff"/><stop offset=".5" stop-color="#2a9ad0"/><stop offset="1" stop-color="#0e4a7a"/></linearGradient></defs><path d="M-68 28 Q-60 -4 -24 -26 Q8 -44 38 -30 Q52 -22 48 -10 Q40 -22 26 -18 Q42 0 34 28Z" fill="url(#axWv)" opacity=".92"/><path d="M-50 4 Q-30 -22 0 -34 Q26 -42 44 -24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 -18 Q40 -20 48 -10" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
 };
 Object.assign(AXS, {
   zap:`<svg viewBox="-40 -40 80 80" width="78" height="78"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L10 -8 L6 -16 L18 -28" stroke="#bfe8ff" stroke-width="3"/><path d="M0 0 L-12 -4 L-14 -14 L-28 -18" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L4 12 L-4 20 L2 32" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L14 6 L22 2 L32 10" stroke="#bfe8ff" stroke-width="2.2"/><path d="M0 0 L10 -8 L6 -16 L18 -28 M0 0 L-12 -4 L-14 -14 L-28 -18 M0 0 L4 12 L-4 20 L2 32 M0 0 L14 6 L22 2 L32 10" stroke="#fff" stroke-width="1"/></g></svg>`,
 });
-let axTid = 0;
-function axTentPath(P, w0, n = 16){                                 // Tentakel-Umriss aus einer Mittellinie (kubische Kurve), läuft spitz zu
-  const B = (t, i) => { const u = 1 - t; return u * u * u * P[0][i] + 3 * u * u * t * P[1][i] + 3 * u * t * t * P[2][i] + t * t * t * P[3][i]; };
-  const D = (t, i) => { const u = 1 - t; return 3 * u * u * (P[1][i] - P[0][i]) + 6 * u * t * (P[2][i] - P[1][i]) + 3 * t * t * (P[3][i] - P[2][i]); };
-  const L = [], R = [], S = [];
-  for(let k = 0; k <= n; k++){ const t = k / n, x = B(t, 0), y = B(t, 1); let dx = D(t, 0), dy = D(t, 1); const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-    const w = w0 * (1 - t * .88), nx = -dy, ny = dx;
-    L.push([x + nx * w, y + ny * w]); R.push([x - nx * w, y - ny * w]); S.push([x + nx * w * .45, y + ny * w * .45]); }
-  const f = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
-  const body = 'M' + f(L[0]) + L.slice(1).map(p => ' L' + f(p)).join('') + ' L' + R.slice().reverse().map(f).join(' L') + ' Z';
-  const suck = 'M' + f(S[1]) + S.slice(2, n - 2).map(p => ' L' + f(p)).join('');
-  return [body, suck];
-}
-function axHoles(t, k, delay, H){                                    // Multihit: drei Löcher im Boden, bleiben bis zum Ende der Serie
-  const now = performance.now();
-  if(!t._axH || !t._axH.isConnected){
-    const hole = x => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="2" rx="${18 * k}" ry="${5.5 * k}" fill="url(#axHg)"/><path d="M${(-15 * k).toFixed(1)} 1 Q0 ${(-5 * k).toFixed(1)} ${(15 * k).toFixed(1)} 1" fill="none" stroke="#5aff9a" stroke-width="1.4" opacity=".75"/></g>`;
-    const el = AX.put(t, `<svg viewBox="-110 -40 220 80" width="220" height="80"><defs><radialGradient id="axHg"><stop offset="0" stop-color="#020806"/><stop offset=".55" stop-color="#0a1a12"/><stop offset=".8" stop-color="#2a7a4a" stop-opacity=".9"/><stop offset="1" stop-color="#5aff9a" stop-opacity="0"/></radialGradient></defs>${H.map(hole).join('')}</svg>`, {at:'feet', dy:2, z:21, cls:'ax-holes'}); el.style.transform = 'translate(-50%,-50%)';
-    [...el.querySelectorAll('g')].forEach((g, i) => g.animate([{transform:`translate(${H[i]}px,0) scale(0)`, opacity:0}, {transform:`translate(${H[i]}px,0) scale(1)`, opacity:1}], {duration:220, delay:delay + i * 60, fill:'both', easing:'cubic-bezier(.2,1.4,.4,1)'}));
-    t._axH = el;
-  }
-  const el = t._axH; clearTimeout(el._rm);
-  el._rm = setTimeout(() => { el.animate([{opacity:1}, {opacity:0}], {duration:300, fill:'forwards'}).onfinish = () => { el.remove(); if(t._axH === el) t._axH = null; }; }, delay + 1300);
-}
-function axTentacle(t, o){
-  const id = 'axT' + (++axTid), sd = o.side || 1, k = o.s || 1, W = 10;
-  const xs = o.xs || 1, pose = q => q.map(([x, y]) => [x * sd * k * xs, y * k]);
-  const P = [ pose([[0, 0], [0, -4], [1, -8], [2, -12]]),                // nur die Spitze schaut heraus
-              pose([[0, 0], [-6, -34], [10, -70], [-2, -104]]),          // richtet sich auf (S-Kurve)
-              pose([[0, 0], [-8, -40], [6, -88], [24, -96]]),            // holt aus, Spitze kippt zum Ziel
-              pose([[0, 0], [-6, -44], [26, -96], [40, -58]]),           // schlägt aufs Ziel
-              pose([[0, 0], [-6, -42], [22, -90], [34, -62]]),           // nachfedern
-              pose([[0, 0], [0, -4], [1, -8], [2, -12]]) ];              // zurück in den Boden
-  const paths = P.map(p => axTentPath(p, W * k));
-  const html = `<svg viewBox="-80 -150 160 300" width="160" height="300"><defs><linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0e2a1c"/><stop offset=".45" stop-color="#2f6a48"/><stop offset=".7" stop-color="#3e8a5a"/><stop offset="1" stop-color="#14382a"/></linearGradient>
-    <radialGradient id="${id}h"><stop offset="0" stop-color="#020806"/><stop offset=".55" stop-color="#0a1a12"/><stop offset=".8" stop-color="#2a7a4a" stop-opacity=".9"/><stop offset="1" stop-color="#5aff9a" stop-opacity="0"/></radialGradient></defs>
-    <ellipse class="axTh" cx="0" cy="2" rx="${18 * k}" ry="${5.5 * k}" fill="url(#${id}h)"/>
-    <path class="axTb" d="${paths[0][0]}" fill="url(#${id})" stroke="#0a1e14" stroke-width="1.6" stroke-linejoin="round"/>
-    <path class="axTs" d="${paths[0][1]}" fill="none" stroke="#b8ffd0" stroke-width="${2.6 * k}" stroke-linecap="round" stroke-dasharray="0.1 ${6 * k}" opacity=".75"/>
-    <path class="axTr" d="M${(-14 * k).toFixed(1)} 1 Q0 ${(-5 * k).toFixed(1)} ${(14 * k).toFixed(1)} 1" fill="none" stroke="#5aff9a" stroke-width="1.4" opacity=".7"/></svg>`;
-  const d = AX.put(t, html, {at:'feet', dx:o.dx || 0, dy:2, z:o.front ? 26 : 22, cls:'ax-tent'});
-  const dur = 760, dl = o.delay || 0, offs = [0, .22, .38, .48, .62, 1];
-  const kf = i => paths.map((p, j) => ({d:`path("${p[i]}")`, offset:offs[j]}));
-  const ease = {easing:'cubic-bezier(.4,0,.3,1)'};
-  d.querySelector('.axTb').animate(kf(0).map(x => Object.assign(x, ease)), {duration:dur, delay:dl, fill:'both'});
-  d.querySelector('.axTs').animate(kf(1).map(x => Object.assign(x, ease)), {duration:dur, delay:dl, fill:'both'});
-  if(o.noHole){ d.querySelector('.axTh').remove(); d.querySelector('.axTr').remove(); }
-  else d.querySelector('.axTh').animate([{transform:'scale(0)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.12}, {transform:'scale(1)', opacity:1, offset:.85}, {transform:'scale(.2)', opacity:0}], {duration:dur + 120, delay:dl, fill:'both'});
-  if(!o.noHole) d.querySelector('.axTr').animate([{opacity:0}, {opacity:.8, offset:.15}, {opacity:.5, offset:.8}, {opacity:0}], {duration:dur + 120, delay:dl, fill:'both'});
-  d.animate([{transform:AXT('')}, {transform:AXT('')}], {duration:dur + 160, delay:dl, fill:'both'}).onfinish = () => d.remove();
-  setTimeout(() => d.remove(), dur + dl + 400);
-}
 const ATK_DEFS = {
   /* templar, barbarian, gladiator: c30/hero_atk/knight.js */
   /* elemental, celestial, druid: c30/hero_atk/mage.js */
@@ -235,28 +181,8 @@ const ATK_DEFS = {
       AX.sparks(t, ['#ffd08a', '#7ae8ff', '#fff'], 10, {dy:-14, dist:50 * s, sz:4, grav:20, delay:hd});
       AX.flash(t, '#ffb03a', {delay:hd}); AX.knock(t, 0, {y:8 * s, delay:hd}); } },
   /* knockout, drunkmaster, nightfighter: c30/hero_atk/brawler.js */
-  acolyte:{ cols:() => ['#5aff9a', '#2a7a5a'], snd:'tentacle',
-    core(h, t, o){ const s = o.big ? 1.25 : 1, d = o.delay, m = o.n % 2 ? -1 : 1, cd = h._atkCard || {};
-      const multi = (cd.hits || 1) > 1 || cd.hitsMax || o.n >= 2;
-      if(multi){                                                      // Multihit: drei Löcher, pro Treffer ein Tentakel aus einem davon
-        const H = [-50, 0, 48]; axHoles(t, 1.15, d, H);
-        const one = (i, dl, kk) => axTentacle(t, {dx:H[i], side:i === 0 ? 1 : i === 2 ? -1 : m, xs:i === 1 ? .45 : 1, s:kk * (i === 1 ? 1.1 : 1), delay:dl, front:i !== 2, noHole:true});
-        if(o.fin) [0, 2, 1].forEach((i, j) => one(i, d + j * 60, 1.3));     // Abschluss: alle drei schlagen gleichzeitig zu
-        else one([0, 2, 1][(o.n - 1) % 3], d + 60, 1.2);
-      } else {                                                        // Einzelhit: zwei Tentakel aus eigenen Löchern
-        axTentacle(t, {dx:-46 * m, side:m, s:s * 1.3, delay:d, front:true});
-        axTentacle(t, {dx:42 * m, side:-m, s:s * 1.1, delay:d + 70, front:false});
-      }
-      const hd = d + (multi ? 390 : 330);
-      AX.sparks(t, ['#5aff9a', '#2a8a5a', '#a8ffc8'], 7, {dist:36 * s, sz:6, shape:'drop', grav:34, delay:hd, dur:520});
-      AX.burst(t, '#3ac87a', 48 * s, {delay:hd, n:7, core:'#c8ffe0'}); AX.flash(t, '#5aff9a', {delay:hd}); AX.knock(t, 6 * m, {y:-3, delay:hd}); } },
+  /* acolyte, tidecaller: c30/hero_atk/eldritch.js */
   /* dreamweaver: c30/hero_atk/dreamweaver.js */
-  tidecaller:{ cols:() => ['#3ac8e0', '#d8fbff'], snd:'water', band:() => ({c1:'#1a6aa0', c2:'#8ae8ff', y:'feet', h:40, cls:'water'}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
-      AX.icon(t, AXS.wave, [{transform:`translate(-70px,10px) scale(${.6 * s})`, opacity:0}, {transform:`translate(-20px,0) scale(${s})`, opacity:1, offset:.45}, {transform:`translate(10px,-4px) scale(${1.05 * s})`, opacity:.9, offset:.7}, {transform:`translate(26px,0) scale(${1.1 * s})`, opacity:0}], 460, {at:'feet', dy:-34, delay:d, z:26, ease:'cubic-bezier(.3,.6,.4,1)'});
-      const hd = d + 220;
-      AX.sparks(t, ['#bff4ff', '#5ac8f0', '#fff'], 10, {dir:-Math.PI / 2, spread:2.2, dist:56 * s, sz:5, shape:'drop', grav:60, delay:hd, dur:600});
-      AX.flash(t, '#3ac8e0', {delay:hd}); AX.knock(t, 8 * s, {delay:hd, dur:240}); } },
 };
 for(const k in ATK_DEFS) ATK_FX[k] = axSpec(ATK_DEFS[k]);
 /* ---------- Kampf-Effekte (29.11.) ---------- */""")
@@ -293,9 +219,9 @@ rep("    rumble(c, g, t){", r"""    atk(c, g, t, o = {}){
         ram:    () => { W(t, 500, 1500, 0.25, 0.1, 0.8); TH(t + 0.26, 160, 60, 0.2, 0.42); RG(t + 0.26, [1568, 2093, 2637], 0.5, 0.035); },
         peck:   () => { W(t, 3000, 900, 0.28, 0.12, 1.5); NZ(t + 0.27, 3500, 4, 0.03, 0.22); NZ(t + 0.36, 3500, 4, 0.03, 0.18); TH(t + 0.27, 300, 120, 0.06, 0.18); },
         venom:  () => { W(t, 1200, 400, 0.26, 0.08, 1); NZ(t + 0.26, 2600, 3, 0.05, 0.2); for(let i = 0; i < 3; i++) TH(t + 0.32 + i * 0.06, 420 + i * 120, 900, 0.06, 0.06); },
+        water:  () => { W(t, 400, 1200, 0.35, 0.16, 0.5); NZ(t + 0.22, 1200, 0.6, 0.35, 0.24, true); for(let i = 0; i < 3; i++) TH(t + 0.28 + i * 0.05, 800 + i * 300, 1400, 0.05, 0.05); },
         zaparrow: () => { NZ(t, 4000, 5, 0.02, 0.14); W(t + 0.02, 2500, 6000, 0.18, 0.12, 2); NZ(t + 0.19, 3000, 0.6, 0.12, 0.3); for(let i = 0; i < 4; i++) TH(t + 0.19 + i * 0.02, 1500 + rnd(0, 900), 400, 0.025, 0.07, 'square'); TH(t + 0.2, 110, 45, 0.16, 0.26); },
         dream:  () => { RG(t, [1047, 1319, 1568, 2093], 0.8, 0.04); W(t, 800, 2000, 0.4, 0.06, 0.8); TH(t + 0.16, 140, 70, 0.2, 0.2); },
-        water:  () => { W(t, 400, 1200, 0.35, 0.16, 0.5); NZ(t + 0.22, 1200, 0.6, 0.35, 0.24, true); for(let i = 0; i < 3; i++) TH(t + 0.28 + i * 0.05, 800 + i * 300, 1400, 0.05, 0.05); },
       };
       (K[o.k] || K.holy)();
       if(o.area) W(t + 0.02, 500, 2600, 0.3, 0.08, 0.9);
@@ -316,10 +242,8 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-streak{position:absolute;display:block;transform-origin:0 50%;pointer-events:none}
 .ax-tracer{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c) 40%,#fff 92%,#fff);filter:drop-shadow(0 0 6px var(--c))}
 .ax-line{display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px #ffe14a}
-.ax-tent{filter:drop-shadow(0 0 5px rgba(90,255,154,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .ax-fire{filter:drop-shadow(0 0 6px #ff8a2a) drop-shadow(0 0 16px #ff4a1a)}
 .ax-band{position:absolute;border-radius:50%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent);filter:blur(1px) drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 18px var(--c2))}
 .ax-band.fin{filter:blur(1px) drop-shadow(0 0 14px var(--c1)) drop-shadow(0 0 28px var(--c2)) brightness(1.3)}
 .ax-band.feet{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);filter:blur(2px) drop-shadow(0 0 10px var(--c2))}
-.ax-band.water{background:linear-gradient(180deg,#fff,var(--c2) 25%,var(--c1) 70%,transparent);filter:drop-shadow(0 0 10px var(--c2))}
 .ax-band.neon{background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent)}""")

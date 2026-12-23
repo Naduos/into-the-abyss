@@ -8,5 +8,5 @@ _HA += ['ranger']   # Deadeye, Stormweaver, Rift Architect
 _HA += ['mage']   # Elemental, Celestial, Druid
 _HA += ['singer']   # Diss Rapper, Melody, Pop Idol
 _HA += ['brawler']   # Knockout Champion, Drunk Kung Fu Master, Street Fighter (braucht KO_SPL aus c30/ko.js)
-_HA += ['dreamweaver']
+_HA += ['dreamweaver', 'eldritch']   # Dreamweaver; Acolyte, Tidecaller und Diener (nach c30/svfx.js)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claude/ev2/c30/hero_atk/' + _f + '.js', encoding='utf-8').read() for _f in _HA) + '\n</script>' + s[_i:]

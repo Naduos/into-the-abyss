@@ -217,6 +217,49 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/brawler.js` . Video: `bilder/pruefung/angri
 **Wein** (Rice Wine Spray, Hangover Breakfast, Flasche, Krug) ist Rosé bis Pflaume (`WI`, `WIl`, `WINES`), nie dunkelrot, sonst wirkt er wie Blut.
 
 
+## Eldritch: Acolyte, Tidecaller und Diener (eingebaut 23.12.)
+Neu: `ev2/c30/hero_atk/eldritch.js` (Dreamweaver steht weiter in `dreamweaver.js`). Video: `bilder/pruefung/angriffe/helden_eldritch.mp4`. D bleibt: Acolyte 330, bei mehreren Treffern 390 (`card()` stellt D wie früher um), Fläche im festen Takt 30 + 80 je Ziel; Tidecaller 220, Fläche als Band.
+
+| Subklasse | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|
+| Acolyte | Einzel (Corrupted Strike) | 3,0 | Packt zu und sticht mit dem Opferdolch, aus der Wunde wachsen kleine Tentakel | 4,7 |
+| Acolyte | Tentacle Lash | 3,0 | Der Arm wird zum Tentakel, rollt sich auf und peitscht zu | 4,8 |
+| Acolyte | Tentacle Smash | 3,0 | Riesiger Rückententakel steigt hinter der Kapuze hoch und kracht nieder, Bodenriss | 4,9 |
+| Acolyte | Tentacle Pull | 3,0 | Tentakel wickelt sich um den Gegner und reißt ihn heran | 4,7 |
+| Acolyte | Mehrfach, Whispers of R'lyeh | 2,8 | Ärmel, Rücken von oben, Rücken von unten, Ärmel im Wechsel | 4,8 |
+| Acolyte | Lucid Terror | 3,0 | Hinter ihm öffnet sich ein Riesenauge, dann zwei verschiedene Tentakelhiebe | 4,8 |
+| Acolyte | Unbroken Faith | 3,0 | Goldenes Auge in der erhobenen Hand, zwei Bodententakel schlagen zusammen | 4,8 |
+| Acolyte | Harbinger of Ruin | 3,0 | Sprungstich, ein gehörnter Schädel jagt hinter dem Gegner durch | 4,8 |
+| Acolyte | Fläche (Tentacles of Order) | 3,0 | Ader läuft durch den Boden, unter jedem Gegner bricht ein Tentakel hervor, beim letzten Treffer zwei | 4,8 |
+| Acolyte | Eldritch Roar | 2,8 | Ein Tiefenwurm steigt hinter ihm auf und brüllt, Schallbögen laufen hinter der Reihe durch | 4,8 |
+| Acolyte | Seal of the Deep | 3,0 | Siegel dreht sich unter dem Ziel auf, Riesententakel schlagen zu | 4,7 |
+| Acolyte | Abyssal Devastation | 3,0 | Auge über der Reihe, Riesententakel umschlingen alle | 4,8 |
+| Acolyte | Durchbohren | 2,8 | Der Ärmeltentakel schießt gerade durch beide Gegner | 4,7 |
+| Tidecaller | Einzel | 2,8 | Gleitet auf seiner Welle heran und stößt mit dem echten Dreizack zu | 4,7 |
+| Tidecaller | Mehrfach | 2,8 | Stoß, Hieb von unten, Hieb von oben, Stoß | 4,7 |
+| Tidecaller | Undertow | 2,8 | Eine Welle baut sich hinter dem Gegner auf und schwemmt ihn heran | 4,8 |
+| Tidecaller | Fläche, Riptide | 2,8 | Drei flache Kämme reißen allen die Beine weg | 4,7 |
+| Tidecaller | Tidal Surge | 2,8 | Mannshoher Brecher rollt durch die Reihe | 4,8 |
+| Tidecaller | Maelstrom | 2,8 | Strudel unter der ganzen Reihe, beim zweiten Treffer Wassersäulen | 4,8 |
+| Tidecaller | Pressure Wave | 2,8 | Kugeln aus Tiefseewasser schließen sich und pressen jeden Gegner zusammen | 4,7 |
+| Tidecaller | Tsunami | 2,8 | Haushohe Wasserwand mit dem Schatten des Leviathans | 4,9 |
+| Tidecaller | Durchbohren | 2,8 | Wirft den Dreizack durch beide, er kehrt in die Hand zurück | 4,7 |
+| Diener | Drowned Spawn | 3,4 | Springt aus seiner Kachel und beißt zu | 4,7 |
+| Diener | Abyssal Assassin | 3,2 | Finne schneidet durch den Boden, er schießt unter dem Hintersten hervor | 4,7 |
+| Diener | Leviathan | 2,6 | Reitet auf seiner Welle durch die Reihe | 4,8 |
+| Diener | The Sleeping One | 2,6 | Ruft Tentakel aus dem Boden, zweiter Treffer von der anderen Seite | 4,7 |
+| Diener | Abyssal Exploder | 2,6 | Springt vor die Reihe, bläht sich auf und platzt, Flammen laufen weiter | 4,7 |
+| Diener | Fling | 3,6 | Der Diener wirbelt durch die Luft, klatscht platt auf und rutscht ab | 4,7 |
+
+Werkzeug in der Datei: `limb()` rechnet Ansatz, Spitze und Krümmung in neun Glieder um, die Tentakelspitze trifft jeden Gegner genau. `gear` hängt sie in die Figur (Ärmel, Rücken), `snake()` und `rootHit()` lassen sie aus dem Boden kommen. `run()` führt Wellen so, dass der Kamm jedes Ziel zu seiner Trefferzeit erreicht. Hohe Teile liegen auf der Ebene `.hatkG` hinter Figuren und Leisten. Flächenkarten behalten ihr Bild auch gegen einen einzelnen Gegner.
+
+**Regeln:** `eldritch.js` lädt nach `svfx.js` und `SERVANTS6` und füllt `SVFX.PLAY` (spawn, assassin, flung, area). `ATK_DEFS` acolyte und tidecaller, die Bodententakel in `atk2.py` und die alten Diener-Bilder in `svfx.js` sind gelöscht. Die Klänge `atk:water` und `atk:tentacle` bleiben, Gegnerangriffe und ein Event spielen sie noch.
+**Formwechsel und Angriff** (Kern, gilt für alle Klassen mit Stufen): Läuft beim Angriff noch eine Verwandlung oder fällt sie mitten hinein, übernimmt sofort die neue Figur samt Zusatzteilen (`cut`, `R.regear` in `core.js`). Vorher schlug bis zu zwei Sekunden niemand sichtbar zu. Test `wandel` in `tests/hero_atk_t.py`.
+**Namensschild:** Bei Bossen stehen die Füße knapp über Schild und BOSS-Marke statt darauf (`goal` in `core.js`).
+**DOM:** Corruption-Stufe 4 hat 462 Elemente mehr als Stufe 0, zurück auf Stufe 0 sind sie weg (kein Leck). Der Test `mem` zählt Heldenkacheln und Handkarten nicht mit, der Rest bleibt über 64 Angriffe gleich.
+**Clip-Prüfung:** Der Dolch liegt vor dem Oberarm und hinter dem Ärmel, das ist die Schichtung der Figur und gewollt.
+
+
 ## Dreamweaver (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
 

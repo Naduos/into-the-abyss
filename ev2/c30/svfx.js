@@ -2,13 +2,7 @@
    Jeder Diener-Treffer (svHit) laeuft ueber die Einschlag-Synchronisation der Helden (t._dq / gxDqPending):
    Schadenszahl + HP-Leiste erscheinen erst im Trefferframe. Je Diener-Art eine eigene kurze Bewegung am Diener-Symbol
    (nur transform/opacity) + Geschoss/Treffer am Ziel + Trefferreaktion (Aufblitzen, Rueckstoss) + leiser eigener Klang:
-     spawn      Ausfallschritt, Wasserkugel im Bogen, Biss (Kiefer schnappen zu)          Einzeltreffer
-     assassin   verschwindet kurz, Schattenstrich zum hintersten Gegner, Kreuzschnitt     Einzeltreffer (Back)
-     leviathan  baeumt sich auf, Flutwelle als Band am Boden ueber alle Gegner            Area
-     sleeper    Augen leuchten, Leere-Band zweimal (2. Treffer nur leicht groesser, kein Extra-Klang)   Area/Multihit
-     exploder   blaeht sich auf, Feuerband ueber alle Gegner                              Area
-     flung      der Diener selbst fliegt drehend zum Ziel und platscht auf                Einzeltreffer
-     Heart of the Abyss (Spawn-Splash) kleine Wellenringe; verstaerkter Treffer (Frenzy/Devour, dmg > atk) roter Schimmer + groesser.
+     Die Bewegungen je Art (spawn, assassin, flung, leviathan, sleeper, exploder) stehen in c30/hero_atk/eldritch.js.
    Feed/Frenzy/Devour am Diener selbst: Angriff steigt -> goldenes Schlucken, naechster Angriff verstaerkt -> roter Puls (nur der betroffene Diener).
    Mehrere Diener: die Logik wartet je Diener 220 ms (unveraendert) -> Treffer kommen einzeln lesbar nacheinander, 5 Diener ~1,2 s.
    Schadenszahlen mehrerer Diener auf demselben Ziel werden versetzt gestapelt. Klang: max. 3 Diener-Klaenge gleichzeitig, jeder leicht verstimmt.
@@ -16,28 +10,11 @@
 var SVFX = (() => {
   const off = () => (typeof FASTFWD !== 'undefined' && FASTFWD) || (typeof PREVIEW !== 'undefined' && PREVIEW);
   const SC = () => { let k = 1; try { k = gxK(); } catch(e){} const sp = (typeof OPT !== 'undefined' && OPT.speed) || 1; return Math.max(.35, k / sp); };
-  const COL = {spawn:['#3fc0b8', '#d8fff6'], assassin:['#8a5ad8', '#efe0ff'], leviathan:['#2a9ac8', '#c8f4ff'], sleeper:['#3ab878', '#d8ffe8'],
-    exploder:['#ff8a2a', '#fff0b0'], healer:['#5ae8c8', '#eafff6'], guardian:['#6a9ae8', '#e0ecff']};
-  const OUT = '#08141a';
   let cur = null, uid = 0;
   const batches = new Map();
   const log = [];
 
-  /* ---------- Bilder ---------- */
-  const GLOB = c => `<svg viewBox="-13 -9 24 18" width="34" height="26"><path d="M-9 0Q-6-7 1-7Q9-6 10 0Q9 6 1 7Q-6 7-9 0Z" fill="${c}" stroke="${OUT}" stroke-width="1.7"/><path d="M-9 0L-13-3M-9 0L-13 3" stroke="${c}" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M-3-4Q2-5.5 6-2.5" stroke="#f2ffff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
-  const JAW = (up, c) => `<svg viewBox="-20 -8 40 16" width="64" height="26"><path d="${up ? 'M-18 6Q0-10 18 6Z' : 'M-18-6Q0 10 18-6Z'}" fill="${c}" stroke="${OUT}" stroke-width="2"/>`
-    + [...Array(5)].map((_, i) => { const x = -12 + i * 6; return up ? `<path d="M${x - 2.4} 5L${x} 10L${x + 2.4} 5Z" fill="#f4fff4" stroke="${OUT}" stroke-width=".9"/>` : `<path d="M${x + .6} -5L${x + 3} -10L${x + 5.4} -5Z" fill="#f4fff4" stroke="${OUT}" stroke-width=".9"/>`; }).join('')
-    + `<path d="${up ? 'M-11 0Q0-6 11 0' : 'M-11 0Q0 6 11 0'}" stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".55"/></svg>`;
-  const RIPPLE = c => `<svg viewBox="-30 -10 60 20" width="84" height="28"><ellipse rx="26" ry="7" fill="none" stroke="${OUT}" stroke-width="4"/><ellipse rx="26" ry="7" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M-18-3Q0-8 18-3" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/></svg>`;
-  const SPLAT = c => `<svg viewBox="-30 -30 60 60" width="84" height="84"><path d="${AX.star(9, 26, 12, .35).replace(/^/, 'M').replace(/ /g, 'L')}Z" fill="${c}" stroke="${OUT}" stroke-width="2.4"/><circle r="8" fill="#f0ffff" opacity=".85"/></svg>`;
-
   /* ---------- Helfer ---------- */
-  const okU = u => u && u.el && u.el.isConnected && u.el.offsetWidth > 0;
-  function svEl(h, sv){                                            // Diener-Symbol im HUD (auch kurz nach Entfernen aus der Liste)
-    try { const R = h._svRendered || [], i = R.indexOf(sv); if(i < 0) return null;
-      const cells = h.el && h.el.querySelectorAll('.servants .svcell .servant'); const el = cells && cells[i]; return el && el.isConnected ? el : null; } catch(e){ return null; }
-  }
-  function srcUnit(h, sv){ const el = svEl(h, sv); return el ? {el, _sv:true} : (okU(h) ? h : null); }
   const move = (el, kf, dur, o = {}) => { try { return el.animate(kf, {duration:dur, delay:o.delay || 0, easing:o.ease || 'ease-out', composite:'add'}); } catch(e){ return null; } };
   function stackFloat(t){                                         // Schadenszahlen mehrerer Diener nicht uebereinander
     try { const now = performance.now(); t._svFl = (t._svFl || []).filter(x => now - x < 650); const n = t._svFl.length; t._svFl.push(now);
@@ -49,7 +26,6 @@ var SVFX = (() => {
     const at = performance.now() + ms; L.forEach(x => x.at = at);
     setTimeout(() => { L.forEach(x => { gxDqRun(t, x); stackFloat(t); }); if(t.el && t.el.isConnected) updateUnit(t); }, ms);
   }
-  function react(t, c, d, big){ AX.flash(t, c, {delay:d, b:big ? 1.8 : 1.6, r:big ? 16 : 12, dur:320}); AX.knock(t, big ? 11 : 8, {delay:d, dur:200}); }
 
   /* ---------- Klang (dezent, Mitten, keine grellen Hoehen) ---------- */
   const voices = [];
@@ -77,63 +53,7 @@ var SVFX = (() => {
   { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n !== 'svatk') return _sfx.apply(this, arguments); if(off()) return; try { synth(o || {}); } catch(e){} }; }
 
   /* ---------- Animationen je Art ---------- */
-  const PLAY = {
-    spawn(h, sv, hits, o){ const [c, c2] = COL.spawn, k = o.k, src = srcUnit(h, sv), t = hits[0].t, big = o.big;
-      if(src && src._sv) move(src.el, [{transform:'translate(0,0) scale(1)'}, {transform:'translate(-3px,1px) scale(.92,1.06)', offset:.4}, {transform:'translate(9px,-3px) scale(1.12,.94)', offset:.8}, {transform:'translate(0,0) scale(1)'}], 260 * k);
-      const W = 100 * k, D = 210 * k, I = W + D;
-      if(src && src._sv) AX.ring(src, c, 26, {delay:W * .6, s:1.8, dur:300 * k});
-      if(src) AX.proj(src, t, GLOB(big ? '#e86a6a' : c), {dur:D, delay:W, arc:46, rot:true, s0:1.15, trail:big ? '#ff9a8a' : '#8ae8e0', cls:'ax-g', c});
-      const s = big ? 1.25 : 1;
-      AX.icon(t, JAW(true, big ? '#c84a4a' : '#2a8a80'), [{transform:`translate(0,-40px) scale(${s})`, opacity:0}, {transform:`translate(0,-22px) scale(${s})`, opacity:1, offset:.3}, {transform:`translate(0,-6px) scale(${s})`, opacity:1, offset:.55}, {transform:`translate(0,-8px) scale(${s * 1.04})`, opacity:0}], 300 * k, {delay:I - 90 * k, z:27});
-      AX.icon(t, JAW(false, big ? '#c84a4a' : '#2a8a80'), [{transform:`translate(0,40px) scale(${s})`, opacity:0}, {transform:`translate(0,22px) scale(${s})`, opacity:1, offset:.3}, {transform:`translate(0,7px) scale(${s})`, opacity:1, offset:.55}, {transform:`translate(0,9px) scale(${s * 1.04})`, opacity:0}], 300 * k, {delay:I - 90 * k, z:27});
-      AX.sparks(t, [c2, c, '#fff'], 10, {shape:'drop', dist:58 * s, sz:6, grav:40, delay:I, dur:420 * k});
-      if(big) AX.ring(t, '#ff6a5a', 60, {delay:I, s:1.6, dur:340 * k});
-      react(t, big ? '#ff6a5a' : c, I, big); fire(t, I);
-      hits.slice(1).forEach((x, i) => { const d = I + (90 + i * 50) * k;                                   // Heart of the Abyss: Wellenringe
-        AX.icon(x.t, RIPPLE(c), [{transform:'scale(.3)', opacity:1}, {transform:'scale(1.3)', opacity:.8, offset:.5}, {transform:'scale(1.7)', opacity:0}], 380 * k, {at:'feet', dy:-6, delay:d, z:24});
-        AX.flash(x.t, c, {delay:d, b:1.35, r:7, dur:260}); fire(x.t, d); });
-      snd('spawn', I / 1000, {v:big ? 1.15 : 1}); return I; },
-    assassin(h, sv, hits, o){ const [c, c2] = COL.assassin, k = o.k, src = srcUnit(h, sv), t = hits[0].t, big = o.big;
-      if(src && src._sv) move(src.el, [{transform:'translate(0,0)', opacity:0}, {transform:'translate(6px,-2px)', opacity:-.85, offset:.35}, {transform:'translate(0,0)', opacity:-.85, offset:.75}, {transform:'translate(0,0)', opacity:0}], 340 * k);
-      const W = 90 * k, D = 170 * k, I = W + D;
-      if(src && src._sv) AX.ring(src, c, 26, {s:1.8, dur:300 * k});
-      if(src) AX.streak(src, t, (L, hh) => `<svg width="${L}" height="${hh}" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5Q50 0 100 5Q50 10 0 5Z" fill="${c}" opacity=".85"/><path d="M20 5Q60 3 100 5Q60 7 20 5Z" fill="${c2}"/></svg>`, {dur:D + 80 * k, delay:W, h:15, c});
-      const s = big ? 1.2 : 1;
-      AX.slash(t, big ? '#d84a6a' : c, {ang:-35, len:130 * s, th:11, delay:I - 30 * k, dur:240 * k, core:c2});
-      AX.slash(t, big ? '#d84a6a' : c, {ang:35, flip:true, len:130 * s, th:11, delay:I + 40 * k, dur:240 * k, core:c2});
-      AX.sparks(t, [c2, c], 8, {shape:'shard', dist:60 * s, sz:6, delay:I, dur:360 * k});
-      react(t, big ? '#ff6a8a' : c, I, big); fire(t, I);
-      snd('assassin', I / 1000, {v:big ? 1.15 : 1}); return I; },
-    flung(h, sv, hits, o){ const [c, c2] = COL[sv.key] || COL.spawn, k = o.k, src = srcUnit(h, sv), t = hits[0].t;
-      const W = 60 * k, D = 300 * k, I = W + D, art = (typeof SERVANT_ART !== 'undefined' && SERVANT_ART[sv.key]) || GLOB(c);
-      if(src) AX.proj(src, t, `<span class="svfx-spin" style="display:block;animation-duration:${Math.round(300 * k)}ms">${art}</span>`, {dur:D, delay:W, arc:70, trail:c2, s0:1.2});
-      AX.icon(t, SPLAT(c), [{transform:'scale(.3) rotate(0deg)', opacity:1}, {transform:'scale(1) rotate(12deg)', opacity:1, offset:.35}, {transform:'scale(1.2) rotate(18deg)', opacity:0}], 360 * k, {delay:I, z:26});
-      AX.sparks(t, [c2, c, '#fff'], 9, {shape:'drop', dist:52, sz:5, grav:60, delay:I, dur:480 * k});
-      react(t, c, I, true); fire(t, I); snd('flung', I / 1000); return I; },
-    area(h, sv, hits, o){ const key = sv.key, [c, c2] = COL[key] || COL.leviathan, k = o.k, src = srcUnit(h, sv), ts = hits.map(x => x.t).filter(okU), n = o.n, big = o.big;
-      if(!ts.length){ hits.forEach(x => fire(x.t, 0)); return 0; }
-      const last = key === 'sleeper' && n >= 2, s = (last ? 1.12 : 1) * (big ? 1.12 : 1);
-      if(src && src._sv){
-        if(key === 'leviathan') move(src.el, [{transform:'translate(0,0) scale(1)'}, {transform:'translate(0,-7px) scale(1.12,1.18)', offset:.45}, {transform:'translate(4px,2px) scale(1.06,.92)', offset:.8}, {transform:'translate(0,0) scale(1)'}], 320 * k);
-        else if(key === 'exploder') move(src.el, [{transform:'scale(1)'}, {transform:'scale(1.35)', offset:.6}, {transform:'scale(.6)', opacity:-.9, offset:.85}, {transform:'scale(1)', opacity:-1}], 300 * k);
-        else move(src.el, [{transform:'scale(1)'}, {transform:'scale(1.15)', offset:.5}, {transform:'scale(1)'}], 300 * k);
-        if(key === 'sleeper' || key === 'leviathan') AX.ring(src, c, 30, {s:1.9, dur:340 * k});
-        if(key === 'exploder'){ AX.ring(src, c, 34, {delay:170 * k, s:2.2, dur:320 * k}); AX.burst(src, c, 40, {delay:170 * k, core:c2, dur:300 * k}); }
-      }
-      const W = (key === 'exploder' ? 190 : 120) * k, dur = 460 * k;
-      const band = key === 'leviathan' ? {c1:'#14506a', c2:'#8ae8ff', y:'feet', h:46 * s, cls:'water'} : key === 'sleeper' ? {c1:'#14402c', c2:'#5affa0', h:52 * s, cls:'svvoid'} : {c1:'#c8501a', c2:'#ffd070', h:58, cls:'svboom'};
-      const fr = AX.band(ts, Object.assign({dur, delay:W}, band));
-      let I0 = 1e9;
-      ts.forEach((t, i) => { const d = W + (50 + 230 * fr[i]) * k; I0 = Math.min(I0, d);
-        if(key === 'leviathan') AX.sparks(t, [c2, c, '#fff'], 7, {dir:-Math.PI / 2, spread:2, shape:'drop', dist:64 * s, sz:7, grav:60, delay:d, dur:520 * k});
-        else if(key === 'sleeper') AX.burst(t, c, 76 * s, {delay:d, core:c2, n:7, dur:340 * k});
-        else { AX.burst(t, c, 88, {delay:d, core:c2, dur:360 * k}); AX.sparks(t, ['#ffd070', '#ff8a2a', '#5a2a10'], 7, {dist:50, sz:5, delay:d, dur:420 * k}); }
-        if(big) AX.ring(t, '#ff6a5a', 56, {delay:d, s:1.5, dur:320 * k});
-        react(t, big ? '#ff6a5a' : c, d, last || key === 'exploder'); fire(t, d); });
-      hits.forEach(x => { if(!ts.includes(x.t)) fire(x.t, W); });
-      if(!(key === 'sleeper' && n >= 2)) snd(key, I0 / 1000);
-      return I0; }
-  };
+  const PLAY = {};                                               // spawn, assassin, flung, area: c30/hero_atk/eldritch.js
 
   function flush(b){
     batches.delete(b.sv);
@@ -180,8 +100,5 @@ var SVFX = (() => {
     move(c, [{transform:'scale(1)'}, {transform:'scale(1.14)', offset:.4}, {transform:'scale(1)'}], 380 * SC());
     try { c.animate([{filter:'none'}, {filter:'brightness(1.3) drop-shadow(0 0 6px #ff4a3a)', offset:.4}, {filter:'none'}], {duration:520 * SC()}); } catch(e){}
   }
-  try { const st = document.createElement('style'); st.textContent = `.svfx-spin{animation:svfxSpin linear infinite}@keyframes svfxSpin{to{transform:rotate(360deg)}}
-.ax-band.svvoid{background:radial-gradient(ellipse at 50% 50%,var(--c2),var(--c1) 55%,transparent 72%);filter:drop-shadow(0 0 8px var(--c2))}
-.ax-band.svboom{background:linear-gradient(180deg,transparent,var(--c2) 30%,var(--c1) 65%,transparent);filter:drop-shadow(0 0 9px var(--c1))}`; document.head.appendChild(st); } catch(e){}
   return {log, PLAY, SC, batches, voices};
 })();

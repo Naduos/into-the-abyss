@@ -24,7 +24,9 @@ CLS = {'templar': ('knight', [('smite', {}), ('Shield Bash', {}), ('Thorns of Ju
        'dreamweaver': ('eldritch', [('dw2_lucidstrike', {}), ('falseawakening', {}), ('echostrike', {}), ('sleepwalk', {}), ('nightterror', {}), ('nighthag', {}), ('whispers', {}), ('dreamermustdie', {}), ('echoingassault', {}), ('wakingnight', {}), ('dw2_lucidstrike', {'hits': 4}), ('dw2_lucidstrike', {'kind': 'splash'})]),
        'knockout':('brawler',[('bloodstorm',{}),('pumpup',{'punch': 1}),('pumpup',{'punch':{'koOverFury':20}}),('pumpup',{'punch':{'status':{'combo':3}}}),('pumpup',{'punch':{'status':{'koSplash':1}},'target':1}),('bloodstorm',{'hits':2}),('bloodstorm',{'kind':'area'}),('bloodstorm',{'kind':'pierce'}),('bloodstorm',{'kind':'splash'})]),
        'drunkmaster':('brawler',[('drunkenfist',{}),('bottlesmash',{}),('dmoopsie',{}),('firebreath',{}),('jugtoss',{}),('winespray',{}),('dmbottlecap',{}),('dmhangover',{}),('dmx_sober',{}),('dmdual',{}),('drunkenfist',{'hits':2}),('drunkenfist',{'kind':'area'}),('drunkenfist',{'kind':'pierce'}),('drunkenfist',{'kind':'splash'})]),
-       'nightfighter':('brawler',[('brassknucks',{}),('boxingstrike',{}),('briefcasebonk',{}),('briefcaseswing',{}),('suckerpunch',{}),('rabbitpunch',{}),('finalnotice',{}),('payday',{}),('wholeblock',{}),('sfg_rain',{}),('brassknucks',{'hits':4}),('brassknucks',{'kind':'area','hits':1}),('brassknucks',{'kind':'pierce'}),('brassknucks',{'kind':'splash'})])}
+       'nightfighter':('brawler',[('brassknucks',{}),('boxingstrike',{}),('briefcasebonk',{}),('briefcaseswing',{}),('suckerpunch',{}),('rabbitpunch',{}),('finalnotice',{}),('payday',{}),('wholeblock',{}),('sfg_rain',{}),('brassknucks',{'hits':4}),('brassknucks',{'kind':'area','hits':1}),('brassknucks',{'kind':'pierce'}),('brassknucks',{'kind':'splash'})]),
+       'acolyte': ('eldritch',[('corruptstrike',{}),('tentaclelash',{}),('tentaclesmash',{}),('tentaclepull',{}),('lucidterror',{}),('whispersrlyeh',{}),('unbrokenfaith',{}),('harbinger',{}),('tentaclesorder',{}),('eldritchroar',{}),('piercingtentacle',{}),('sealdeep',{}),('abyssaldevastation',{}),('corruptstrike',{'hits':3}),('corruptstrike',{'kind':'area'}),('corruptstrike',{'kind':'splash'})]),
+       'tidecaller': ('eldritch',[('undertow',{}),('corruptstrike',{}),('riptide',{}),('tidalsurge',{}),('maelstrom',{}),('pressurewave',{}),('tsunami',{}),('undertow',{'hits':3}),('undertow',{'kind':'pierce'}),('undertow',{'kind':'splash'})])}
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H':'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; }"""
 ERR = []; OK = [0]; FAIL = []
 def chk(n, ok, i=''):
@@ -85,8 +87,8 @@ async def mem(p, specs):
         for i in range(64):
             c, k = cards[i % len(cards)]; await play(pg, {'card': c, 'pre': 'h.block=20', **k}, 1700)
             if i in (3, 23, 43, 63): 
-                await clean(pg, f'{sp} mem{i}', 60); await cd.send('HeapProfiler.collectGarbage'); M.append((await cd.send('Runtime.getHeapUsage'))['usedSize'] / 1e6); M.append(await pg.evaluate("()=>document.getElementsByTagName('*').length"))
-        print(sp, 'Heap MB, DOM nach 4, 24, 44, 64 Angriffen:', M); chk(sp + ' Speicher', M[6] - M[4] < 3 and M[7] - M[1] < 400, M); await b.close()
+                await clean(pg, f'{sp} mem{i}', 90); await cd.send('HeapProfiler.collectGarbage'); M.append((await cd.send('Runtime.getHeapUsage'))['usedSize'] / 1e6); M.append(await pg.evaluate("()=>document.getElementsByTagName('*').length-[...heroList().map(h=>h.el),document.getElementById('hand')].reduce((n,e)=>n+(e?e.getElementsByTagName('*').length:0),0)"))   # ohne Heldenkacheln und Hand: Stufen-Figur, Diener, Handkarten duerfen wachsen
+        print(sp, 'Heap MB, DOM ausserhalb der Helden nach 4, 24, 44, 64 Angriffen:', M); chk(sp + ' Speicher', M[6] - M[4] < 3 and M[7] - M[1] < 400, M); await b.close()
 async def tod(p, specs):   # Held stirbt durch einen echten Gegnerzug, direkt nach dem Zug beendet (Angriff laeuft noch)
     for sp in specs:
         hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await play(pg, {'card': cards[0][0]}, 200)
@@ -127,8 +129,34 @@ async def vier(p, specs):
         b, pg = await fight(p, {'party': [oth[0][0], hero, oth[1][0], oth[2][0]], 'specs': [oth[0][1], sp, oth[1][1], oth[2][1]], 'foes': ['oakshield', 'dewlily', 'reedarcher', 'thornhide']})
         for c, k in cards[:9]: L = await play(pg, {'card': c, 'hero': sp, **k}, 2400); chk(f'{sp} 4 Helden {c} {k}', num(L), L)
         await clean(pg, sp + ' 4 Helden'); await b.close()
+async def diener(p, specs):   # Diener des Tidecallers (SVFX.PLAY): Schaden und Trefferzeit gegen GAME_OLD, danach sauber
+    JS = "void (async()=>{ const h=heroList()[0]; h.servants=[{key:'%s',atk:7,id:'s0'}]; updateUnit(h); await sleep(1); const sv=h.servants[0]; for(let q=0;q<%d;q++){ const E=S.enemies.filter(e=>!e.dead), T=%s; sv._svFlung=%s; T.forEach(e=>svHit(h,sv,e,7)); sv._svFlung=false; if(q+1<%d) await sleep(200); } })()"; R = {}
+    for old in ([1, 0] if os.environ.get('GAME_OLD') else [0]):
+        for spd in (1, 2):
+            b, pg = await fight(p, {'party': ['eldritch'], 'specs': ['tidecaller'], 'old': old, 'speed': spd})
+            for k, h, T, f in [('spawn', 1, 'E.slice(0,1)', 'false'), ('assassin', 1, 'E.slice(-1)', 'false'), ('spawn', 1, 'E.slice(0,1)', 'true'), ('leviathan', 1, 'E', 'false'), ('sleeper', 2, 'E', 'false'), ('exploder', 1, 'E', 'false')]:
+                await pg.evaluate("()=>{ LG.length=0; LG.t0=CLK.t(); }"); await pg.evaluate(JS % (k, h, T, f, h))
+                for _ in range(80): await pg.evaluate('()=>CLK.step(1000/60)')
+                R[old, spd, k, f] = num(await pg.evaluate('()=>LG.slice()'))
+            if not old: await clean(pg, f'Diener x{spd}')
+            await b.close()
+    for (old, spd, k, f), L in R.items():
+        if old: continue
+        O = R.get((1, spd, k, f)); chk(f'Diener {k} {f} x{spd} trifft', L, L)
+        if O: chk(f'Diener {k} {f} x{spd} wie vorher', [x[1:] for x in L] == [x[1:] for x in O] and max(abs(a[0] - b[0]) for a, b in zip(L, O)) <= 34, (O, L))
+WANDEL = {'acolyte': ('h.sanity=50;h.corruption=0;', 'h.corruption=60;'), 'celestial': ('h.m2.wrath=0;', 'h.m2.wrath=1;'), 'druid': ("m2SetSpirit(h,'wolf');", "m2SetSpirit(h,'raven');")}
+async def wandel(p, specs):   # Formwechsel vor und mitten im Angriff: die schlagende Figur bleibt sichtbar, steht beim Treffer vorn, danach sauber
+    V1 = "()=>{ const h=heroList()[0], s=h.el.querySelector('.sprite>svg.hr-fig'); return [+getComputedStyle(s).opacity, Math.round(HATK._rec(h).g[0]), h.el.querySelectorAll('.hr-old').length, s.dataset.hr]; }"
+    for sp in [x for x in specs if x in WANDEL]:
+        hero, cards = CLS[sp]; a, z = WANDEL[sp]
+        for n, at in (('davor', 0), ('mitten', 560)):
+            b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await play(pg, {'card': cards[0][0], 'pre': a + 'updateUnit(h);'}, 200); await clean(pg, sp, 120)
+            k0 = (await pg.evaluate(V1))[3]; O = []; await play(pg, {'card': cards[0][0], 'pre': a + ('' if at else z) + 'updateUnit(h);'}, 520, []); O.append(await pg.evaluate(V1))
+            if at: await pg.evaluate("s=>{ const h=heroList()[0]; eval(s); updateUnit(h); }", z)
+            for _ in range(10): await pg.evaluate('()=>CLK.step(17)'); O.append(await pg.evaluate(V1))
+            chk(f'{sp} Wandel {n}', O[-1][3] != k0 and all(o[0] > .95 for o in O[:1] + O[3:]) and all(o[2] == 0 for o in O[3:]) and (abs(O[-1][1]) > 6 or abs(O[0][1]) < 6), (k0, O)); await clean(pg, f'{sp} Wandel {n}', 120); await b.close()
 async def main():
-    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe', 'zugabe')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe', 'zugabe']; specs = [x for x in a if x in CLS] or list(CLS)
+    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe', 'zugabe', 'diener', 'wandel')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe', 'zugabe', 'diener', 'wandel']; specs = [x for x in a if x in CLS] or list(CLS)
     async with async_playwright() as p:
         for x in parts: await globals()[x](p, specs)
     chk('keine Konsolenfehler', not ERR, ERR[:5]); print('OK', OK[0], 'FAIL', len(FAIL)); sys.exit(bool(FAIL))
