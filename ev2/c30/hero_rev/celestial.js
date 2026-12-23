@@ -116,9 +116,12 @@ function mk(w){ const K = PAL(w), pr = w ? 'cw' : 'cl', g = k => `url(#${pr}${k}
 
   /* Grundhaltung je Form (im Wandel neutral) */
   const REST = w ? {hx:-1, hy:3, tw:7, hd:3, hdx:2, hdy:1, lx:-3, ly:4, la:4, ry:0, flx:2, frx:-1, wla:5, wra:-4, wlh:4, wrh:-4, wf:.3} : {wf:.34, wla:4, wra:-4, hx:0, hy:-9, tw:-1, hd:-2, fra:46, fla:40, flx:-4, frx:2, fly:-3, ra:-4, hov:1};
+  const FTP = [[-4, 8], [1, 7.4], [12, 7], [17, 6]];   // Fussumriss (Ferse, Ballen, Zehen) ab Knoechel
   function solve(c0){ const u = 1 - Math.max(0, Math.min(1, c0.neu || 0)), c = {...c0}; for(const k in REST) c[k] = (c[k] || 0) + REST[k] * u;
     const v = k => c[k] || 0, ph = c.ph * W2, hov = v('hov'); if(!w){ c.fry = v('fry') + v('hy') * hov; c.fly = v('fly') + v('hy') * hov; c.frx = v('frx') + v('hx') * hov + v('cloth') * hov * .16; c.flx = v('flx') + v('hx') * hov + v('cloth') * hov * .22; c.fra += v('cloth') * hov * .6; c.fla += v('cloth') * hov * .8; }
     const pl = w ? 1 - v('unp') : 1 - hov, T = body(J, c, {plR:pl}), H = T.torso, sgn = a => ((a + 540) % 360) - 180, hd = T.head;
+    /* Licht: die haengenden Fuesse setzen beim Landen auf und tauchen nie unter die Bodenlinie (der Rest bleibt unter dem Kleid) */
+    if(!w) for(const s of ['R', 'L']){ const f = T['foot' + s], a = J['an' + s], y = Math.max(...FTP.map(q => on(f, [a[0] + q[0], a[1] + q[1]])[1])), d = Math.max(0, y - 157.6); if(d){ f.P = [f.P[0], f.P[1] - d]; const k = T['shank' + s]; k.P = [k.P[0], k.P[1] - d]; } }
     T.staff = {p:J.haR, P:T.handR.P, a:T.handR.a};
     /* Zorn: Bein bleibt unter der Robe gestreckt und wird in der Hocke nur kuerzer (Knie nach vorn), knickt nie seitlich aus dem Stoff */
     if(w) for(const s of ['R', 'L']){ const h0 = J['hip' + s], a0 = J['an' + s], S = on(T.hips, h0), E = T['foot' + s].P; T['thigh' + s] = {p:h0, P:S, a:ang(S, E) - ang(h0, a0), sx:1, sy:len(S, E) / len(h0, a0)}; T['shank' + s] = {...T['thigh' + s]}; }

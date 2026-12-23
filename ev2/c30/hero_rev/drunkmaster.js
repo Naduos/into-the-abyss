@@ -84,7 +84,7 @@ function solve(c){ const g = k => c[k] || 0, T = lift(turn(body(J, {...c, fly:g(
   for(let i = 0; i < 3; i++){ const u = cl((g('drp') - i * .16) / .6); T['dr' + i] = {p:[0, 0], P:[g('dpx') + (i - 1) * 3 + u * (i - .6) * 7, g('dpy') + u * u * 30 - u * (6 + i * 3)], a:0, op:u > 0 && u < 1 ? 1 : 0}; }
   T.shw = {p:[62, 157], P:[62 + g('hx') * .6 + g('shx'), 157], a:0, sx:1 + g('shs')}; return T; }
 const add = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'drunkmaster', T:4.4, J, solve, svg,
+const FIG = {key:'drunkmaster', face:[['eye', 'wide']], T:4.4, J, solve, svg,
   /* Schwanken: der Koerper beschreibt eine weiche Acht ueber den stehenden Fuessen, Kopf und Arme laufen nach */
   breath(c, k){ const w = c.ph * W, b = (1 - Math.cos(w * 2)) / 2; add(c, 'hx', 3 * Math.sin(w) * k); add(c, 'hy', (.5 + 1.1 * Math.sin(w * 2 + .6)) * k); add(c, 'tw', -2.6 * Math.sin(w - .5) * k); add(c, 'ts', .018 * b * k); add(c, 'hd', (5 + 4 * Math.sin(w - 1.3)) * k); add(c, 'hdx', 1.2 * Math.sin(w - 1) * k); add(c, 'sur', .6 * b * k); add(c, 'sul', .6 * b * k);
     add(c, 'rx', 2 * Math.sin(w - 1.1) * k); add(c, 'ry', 1.8 * Math.cos(w - .6) * k); add(c, 'ra', 5 * Math.sin(w - 1.6) * k); add(c, 'lx', 1.8 * Math.sin(w - .9) * k); add(c, 'ly', 2 * Math.sin(w * 2 - .8) * k); add(c, 'la', 6 * Math.sin(w - 1.5) * k); const q = c.ph % 1; add(c, 'lid', (q > .5 && q < .56 ? 1 : 0) * k); },

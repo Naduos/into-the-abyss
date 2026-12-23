@@ -100,7 +100,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, c, {plL:1}), H = T.tors
   return T; }
 const W = Math.PI * 2;
 /* Haltung je Stufe: tiefer geduckt, Kopf vor, Faust weiter ab */
-const FIG = {key, T:[3.6, 3, 2.4, 2][st], J, solve, svg, stage:st,
+const FIG = {key, face:[['eye']], T:[3.6, 3, 2.4, 2][st], J, solve, svg, stage:st,
   breath(c, k){ const w = c.ph * W, b = (1 - Math.cos(w)) / 2, A = [1, 1.15, 1.4, 1.7][st]; c.hy = (c.hy || 0) + (rage * 3.4 - .3 * b) * k; c.tw = (c.tw || 0) + (rage * 3 + .7 * Math.sin(w - .3) * A) * k; c.ts = (c.ts || 0) + .024 * b * A * k; c.hd = (c.hd || 0) + (rage * -2 + 1.1 * Math.sin(w - .9) * A) * k; c.hdy = (c.hdy || 0) + (rage * 3 + .4 * b) * k; c.hdx = (c.hdx || 0) - rage * k;
     c.sur = (c.sur || 0) + (rage * 2.4 + .9 * b * A) * k; c.sul = (c.sul || 0) + (rage * 1.6 + .8 * b * A) * k; c.rx = (c.rx || 0) + (-rage * 5 + .8 * Math.sin(w - .6)) * k; c.ry = (c.ry || 0) - (.8 * b * A + rage * 2) * k; c.ra = (c.ra || 0) + (rage * 8 + 2 * Math.sin(w - 1)) * k; c.sw = [0, 1, 2].map(i => 1.3 * Math.sin(w - .9 - i * .6) * k); const q = c.ph % 1; c.lid = (c.lid || 0) + (st < 3 && q > .62 && q < .67 ? 1 : 0) * k; },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .5, w:9, z:.34, g:1.4}, hair:{src:c => (c.hx || 0) + (c.tw || 0) * .5 + (c.hd || 0) * .8 + (c.hdx || 0), w:9, z:.24, g:1.5}},

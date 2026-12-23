@@ -73,12 +73,16 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   /* Spur [[Zeit s, Wert, Kurve zum Punkt hin]]: q weich (Standard), s staerker, i beschleunigt (Fall), o abbremsend, b leicht ueberschwingend, h Sprung */
   const val = (tr, t) => { if(typeof tr === 'number') return tr; if(typeof tr === 'function') return tr(t); if(t <= tr[0][0]) return tr[0][1]; for(let i = 1; i < tr.length; i++) if(t <= tr[i][0]){ const [a, va] = tr[i - 1], [b, vb, e] = tr[i]; return va + (vb - va) * ES[e || 'q']((t - a) / (b - a || 1)); } return tr[tr.length - 1][1]; };
   const FIG = {};
+  /* Gesicht: von Teilen, die sich gegenseitig ersetzen (Muender, Lider, Brauen), ist immer genau eines ganz zu sehen, auch wenn ein Clip mit einer Rampe umschaltet. fig.face = weitere Gruppen, z. B. [['eye','daz']]; ein einzelnes Teil schaltet bei .5 */
+  const FACE = [['mth', 'mth2', 'mthL', 'mO', 'mo', 'mE', 'mS', 'mx'], ['lidh', 'lid', 'wide'], ['brow', 'brow2']];
+  const face = (fig, T) => { if(!fig._fc) fig._fc = FACE.concat(fig.face || []).map((g, i) => g.filter(k => T[k] && T[k].op != null)).filter((g, i) => g.length > 1 || (g.length && (g[0] === 'lid' || i >= FACE.length)));
+    for(const g of fig._fc){ if(g.length === 1){ const q = T[g[0]]; q.op = q.op >= .5 ? 1 : 0; continue; } let b = null, m = .02; for(const k of g) if(T[k].op >= m){ m = T[k].op; b = k; } for(const k of g) T[k].op = k === b ? 1 : 0; } return T; };
   const tf = T => `translate(${n(T.P[0])}px,${n(T.P[1])}px) rotate(${n(T.a || 0)}deg)${T.k ? ` skewX(${n(T.k)}deg)` : ''}${T.sx != null || T.sy != null ? ` scale(${n(T.sx == null ? 1 : T.sx)},${n(T.sy == null ? 1 : T.sy)})` : ''} translate(${n(-T.p[0])}px,${n(-T.p[1])}px)`;
   /* Steuerwerte abtasten; lag = Stoff-Federn {ziel:{src:c=>Zahl, w:Eigenfrequenz, z:Daempfung, g:Staerke}} */
   function frames(fig, clip, ph0, fps, loop){ const D = clip.D, N = Math.max(2, Math.round(D * fps)), out = [], st = {}, dt = D / N, go = (t, keep) => { const c = {t, ph:(ph0 + t) / fig.T}, br = 1 - val(clip.calm || 0, t); fig.breath(c, br); const c0 = !loop && !clip.hold && t > D - .7 ? {...c} : null, u = c0 ? ES.q(Math.min(1, (t - D + .7) / .65)) : 0;   // Stoff laeuft am Clip-Ende ohne Sprung in die Grundbewegung aus
         for(const k in clip.tr) c[k] = (c[k] || 0) + val(clip.tr[k], t);
         for(const k in fig.lag || {}){ const L = fig.lag[k], s = L.src(c), q = st[k] || (st[k] = {y:s, v:0}), h = dt / 4; for(let i = 0; i < 4; i++){ q.v += (L.w * L.w * (s - q.y) - 2 * L.z * L.w * q.v) * h; q.y += q.v * h; } let w = (q.y - s) * L.g; if(!loop && !clip.hold){ if(!c0) q.b = null; else { const sb = L.src(c0), b = q.b || (q.b = {y:sb, v:0}); for(let i = 0; i < 4; i++){ b.v += (L.w * L.w * (sb - b.y) - 2 * L.z * L.w * b.v) * h; b.y += b.v * h; } w += ((b.y - sb) * L.g - w) * u; } } c[k] = (c[k] || 0) + w; }
-        if(clip.fn) clip.fn(c, t); if(keep) out.push(fig.solve(c)); };
+        if(clip.fn) clip.fn(c, t); if(keep) out.push(face(fig, fig.solve(c))); };
     if(loop) for(let i = 0; i < N * 2; i++) go(i * dt, false); else for(let i = Math.ceil(1.4 / dt); i > 0; i--) go(-i * dt, false);   // Federn eingeschwungen, sonst Sprung am Clip-Anfang
     for(let i = 0; i <= N; i++) go(i * dt, true); return out; }
   function tracks(fr){ const T = {}; for(const k in fr[0]){ let pa = null; T[k] = fr.map(f => { const q = f[k]; if(!q) return null; if(q.P){ let a = q.a || 0; if(pa != null){ while(a - pa > 180) a -= 360; while(a - pa < -180) a += 360; } else a = ((a + 540) % 360) - 180; pa = a; q.a = a; }
@@ -87,11 +91,11 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   const part = (name, svg, o = {}) => `<g data-hp="${name}"${o.cls ? ` class="${o.cls}"` : ''}${o.op != null ? ` opacity="${o.op}"` : ''}>${svg}</g>`;
   /* Harte Teile (Lider, offene Augen, Haende, Muender): kennen nur an und aus und schalten ohne halb durchsichtiges Zwischenbild.
      hard(fig).t = Teil -> Stufen [[Anteil der Atemdauer, 0|1], ...] in 1/60 s, von selbst erkannt (Deckkraft in der Grundbewegung genau 0 oder 1). Weiches (Leuchten, Nebel) hat Zwischenwerte und bleibt weich.
-     fig.hard = Muster fuer weitere Teile, die nur in Clips schalten (Handwechsel, Requisiten). */
+     Dazu alles aus face(). fig.hard = Muster fuer weitere Teile, die nur in Clips schalten (Handwechsel, Requisiten). */
   const hard = fig => fig._hd || (fig._hd = (() => { const N = Math.round(fig.T * 60), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), t = {}, j = {};
     for(const k in fr[0]){ if(!fr[0][k] || fr[0][k].op == null) continue; const v = fr.map(f => f[k] ? f[k].op : null), q = []; if(!v.every(o => o === 0 || o === 1) || v.every(o => o === v[0])) continue; v.forEach((o, i) => { if(!i || i === N || o !== v[i - 1]) q.push([i / N, o]); }); t[k] = q;
       if(fr[0][k].P) for(let i = 1; i <= N; i++){ const a = fr[i - 1][k], b = fr[i][k]; if(a && b && len(a.P, b.P) > 3) (j[k] = j[k] || []).push([(i - 1) / N, tf(a)], [(i - .5) / N, tf(b)]); } }   // unsichtbarer Ruecksprung (Tropfen): eigene Stuetzstellen, sonst zieht die Mischung das Teil sichtbar zurueck
-    return {t, j, is:k => !!t[k] || !!(fig.hard && fig.hard.test(k))}; })());
+    return {t, j, is:k => !!t[k] || (fig._fc || []).some(g => g.includes(k)) || !!(fig.hard && fig.hard.test(k))}; })());
   let css = ''; const done = new Set();
   function baseCss(fig){ if(done.has(fig.key) || typeof document === 'undefined') return; if(live) return; done.add(fig.key); if(still()) return;
     const fps = 14 / fig.T,   // 14 Stuetzstellen mit je 7 Schritten: rund 21 Bilder/s, spart Neuzeichnen
@@ -117,8 +121,9 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
       put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
     L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
   function run(){ if(live || still() || typeof document === 'undefined') return; live = {list:document.getElementsByClassName('hr-fig'), n:0}; const e = document.getElementById('hrCss'); if(e) e.remove(); document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); }); tick(); }
-  /* Figur anmelden: {key, T:Atemdauer s, hard:Muster harter Teile, breath(c, k), solve(c), lag, clips:{name:{D, tr, calm, ev}}, svg()} -> fertiges SVG (IDs fest; svgUid des Spiels macht sie je Exemplar eindeutig) */
-  function reg(fig){ FIG[fig.key] = fig; baseCss(fig); scope('h' + fig.key.replace(/\W/g, '') + '_'); fig.html = `<svg class="hr-fig hr-${fig.key}" data-hr="${fig.key}" width="150" height="176" viewBox="-13 -8 150 176" style="overflow:visible">${fig.svg()}</svg>`; return fig.html; }
+  /* Figur anmelden: {key, T:Atemdauer s, hard:Muster harter Teile, face:Gruppen, breath(c, k), solve(c), lag, clips:{name:{D, tr, calm, ev}}, svg()} -> fertiges SVG (IDs fest; svgUid des Spiels macht sie je Exemplar eindeutig) */
+  function reg(fig){ FIG[fig.key] = fig; fig._hd = fig._fc = fig._bk = null;   // nie die Zwischenspeicher einer kopierten Figur erben
+    baseCss(fig); scope('h' + fig.key.replace(/\W/g, '') + '_'); fig.html = `<svg class="hr-fig hr-${fig.key}" data-hr="${fig.key}" width="150" height="176" viewBox="-13 -8 150 176" style="overflow:visible">${fig.svg()}</svg>`; return fig.html; }
   const phase = svg => { if(live) return time(svg, FIG[svg.dataset.hr]); for(const e of svg.querySelectorAll('[data-hp]')){ const a = e.getAnimations && e.getAnimations().find(x => x.animationName); if(a && a.currentTime != null) return a.currentTime / 1000; } return 0; };
   /* Clip auf einem SVG abspielen. o.end = nur Endbild (Tod nach Neuaufbau), o.hold = Endbild halten. Liefert Dauer in ms (0 = nichts). ev(name) wird zu den im Clip genannten Zeiten gerufen (Klang, Bodeneffekte). */
   function play(svg, name, o = {}){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl) return 0; const hold = o.hold || cl.hold; if(still() && !hold) return 0; stop(svg);

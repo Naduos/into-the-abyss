@@ -62,7 +62,8 @@ function svg(){
 /* Dreht den Rumpf um die Laengsachse (tsx < 1 = schmaler): Schultern und Kopf wandern mit, die Arme werden neu gerechnet. Fuer das Liegen auf dem Ruecken */
 function turn(T, c){ if(!c.tsx) return T; const g = k => c[k] || 0; T.torso.sx = 1 - c.tsx; T.head.P = HR.add(on(T.torso, J.neck), [g('hdx'), g('hdy')]);
   for(const [s, f] of [['R', 'r'], ['L', 'l']]){ const S0 = J['sh' + s], K0 = J['el' + s], W0 = J['ha' + s], pl = g('pl' + s), S = HR.add(on(T.torso, S0), [g('sx' + f), -g('su' + f)]), h = on(T.torso, W0), q = HR.ik(S0, K0, W0, S, [h[0] + (W0[0] - h[0]) * pl + g(f + 'x'), h[1] + (W0[1] - h[1]) * pl + g(f + 'y')]);
-    T['arm' + s] = {p:S0, P:S, a:q.a1}; T['fore' + s] = {p:K0, P:q.K, a:q.a2}; T['hand' + s].P = q.W; } return T; }
+    T['arm' + s] = {p:S0, P:S, a:q.a1}; T['fore' + s] = {p:K0, P:q.K, a:q.a2}; T['hand' + s].P = q.W;
+      const d = Math.max(0, q.K[1] + 9.3 - 158.6); if(d) for(const k of ['arm', 'fore', 'hand']){ const p = T[k + s]; p.P = [p.P[0], p.P[1] - d]; } } return T; }   // Ellbogen schlaegt auf, nie unter der Bodenlinie
 /* Hebt die ganze Figur (gup), damit im Liegen kein Teil unter die Bodenlinie sinkt */
 function lift(T, d){ if(d) for(const k in T) if(T[k] && T[k].P) T[k] = {...T[k], P:[T[k].P[0], T[k].P[1] - d]}; return T; }
 function solve(c){ const g = k => c[k] || 0, T = lift(turn(body(J, {...c, fry:g('fry') - 4}, {plR:g('plR'), plL:g('plL')}), c), g('gup')), hd = T.head;
@@ -77,7 +78,7 @@ function solve(c){ const g = k => c[k] || 0, T = lift(turn(body(J, {...c, fry:g(
   T.shw = {p:[60, 157], P:[60 + g('hx') * .5 + g('shx'), 157], a:0, sx:1 + g('shs')};
   return T; }
 const add = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'knockout', T:2.8, J, solve, svg,
+const FIG = {key:'knockout', face:[['eye', 'daz']], T:2.8, J, solve, svg,
   /* Federn im Stand: zwei Wipper je Atemzug, Gewicht pendelt zwischen den Beinen, die Fauste kreisen leicht */
   breath(c, k){ const w = c.ph * W, b = (1 - Math.cos(w)) / 2, bo = (1 - Math.cos(w * 2)) / 2; add(c, 'hx', 1.8 * Math.sin(w) * k); add(c, 'hy', (2.2 * bo - .4) * k); add(c, 'tw', 1.1 * Math.sin(w - .4) * k); add(c, 'ts', .02 * b * k); add(c, 'hd', -1.6 * Math.sin(w - .8) * k); add(c, 'hdy', .8 * bo * k); add(c, 'sur', (.7 * b) * k); add(c, 'sul', (.7 * b) * k);
     add(c, 'rx', 1.1 * Math.sin(w * 2 - .6) * k); add(c, 'ry', 1.3 * Math.cos(w * 2 - .9) * k); add(c, 'lx', 1.5 * Math.sin(w * 2 + 1) * k); add(c, 'ly', 1.6 * Math.cos(w * 2 + .6) * k); add(c, 'fra', 3 * Math.sin(w) * k); const q = c.ph % 1; add(c, 'lid', (q > .6 && q < .65 ? 1 : 0) * k); },
