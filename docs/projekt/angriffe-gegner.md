@@ -85,51 +85,54 @@ Alt: `enemyfx.js` Z. 408 bis 424, gesehen. Neu: `enemy_atk/mountain.js` (Nahkamp
 | Dwarf Cutthroat | Ruck am Platz | 2,0 | Ambush: Rauch, taucht hinter der Reihe auf (4,7), Twin Axes: zwei Hiebe, zwei Äxte (4,7), Throat Cut: löst sich in Schattenfetzen auf, bricht am Ziel heraus (4,7); ist hinter dem Helden kein Platz (4 Helden), taucht er davor auf |
 | Pebble Golem (Diener) | Wirft nichts | 1,9 | Pebble Toss: Kiesel springt über den Boden (4,7) |
 
-## Gruppe 4: Wüste, normale Gegner
-Alt: `enemyfx.js` Z. 426 bis 442. Neue Datei: `enemy_atk/desert.js`.
+## Gruppe 4: Wüste (neu, wartet auf Freigabe)
+Alt: `enemyfx.js` Z. 426 bis 442, gesehen. Neu: `enemy_atk/desert.js` (Nahkampf, Bausteine) und `desert_cast.js` (Fernkampf, Zauber), in dieser Reihenfolge nach `fx.js` laden. Zeiten wie im Wald, Schaden unverändert bei 330, 680 und 1030 ms.
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Barrel Cactus Guard (`cactusguard`) | Needle Ram, Spine Swipe | Ruck am Platz, Waffe erreicht den Helden nicht | 2,2 | gesehen |
-| Scarab Shieldback (`scarabshield`) | Horn Charge, Pinch | Hornstoß bleibt am Platz | 2,2 | gesehen |
-| Oasis Bloom (`oasisbloom`) | Thorn, Pollen Splash | Figur fast still, kleines Geschoss (Tropfen) | 2,6 | gesehen |
-| Aloe Healer (`aloehealer`) | Sap Splash | Figur fast still, kleines Geschoss | 2,7 | gesehen |
-| Scorpion Hexer (`scorphexer`) | Venom Hex, Paralyzing Sting, Sting Splash | Schwanz zuckt, Tropfen klein | 2,7 | gesehen |
-| Dust Djinn (`dustdjinn`) | Dust Curse, Sand Splash, Whirl | Sandwölkchen, Fluch kaum sichtbar | 2,4 | gesehen |
-| Sun Cactus Mage (`suncactus`) | Solar Flare, Sun Bolt | Solar Flare: breiter gelber Balken über den Helden | 1,7 | gesehen |
-| Dust Devil (`dustdevil`) | Gale Bolt, Sandblast | Wirbelt kaum, kleine Wolke | 2,5 | gesehen |
-| Needle Cactus (`needlecactus`) | Needle Shot, Long Needle, Needle Spray | Schießt ohne sichtbares Spannen, kleines Geschoss | 2,6 | gesehen |
-| Scorpion Stinger (`scorpstinger`) | Impaling Sting, Tail Strike, Barb Rain | "Tail Strike" schießt eine Nadel statt zu stechen | 2,5 | gesehen |
-| Brood Worm (`broodworm`) | Sand Spit, Bite | Biss ohne Kontakt | 2,2 | gesehen |
-| Scarab Caller (`scarabcaller`) | Dung Bomb, Mandible | "Mandible" ist eine Lichtkugel, "Dung Bomb" kleine Käfer | 2,2 | gesehen |
-| Saguaro Brute (`saguarobrute`) | Spine Impale, Scimitar Cleave, Flurry | Säbel schwingt weit vom Helden | 2,2 | gesehen |
-| Sandworm Ravager (`sandworm`) | Engulf, Thrash, Burrow Strike | "Engulf" und "Burrow Strike" gleich, kein Graben | 2,0 | gesehen |
-| Dune Burrower (`burrower`) | Ambush, Sand Fangs | Hinterhalt ohne Abtauchen | 2,0 | gesehen |
-| Dune Stalker (`dunestalker`) | Back Sting, Sand in the Eyes, Sand Slash, Find the Gap | Stachel erreicht hintere Reihe nicht | 2,1 | gesehen |
-| Scarab (`scarab`) | Frenzied Bite, Pinch | Ruck am Platz, Waffe erreicht den Helden nicht | 2,1 | gesehen |
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| Barrel Cactus Guard | Ruck am Platz, kein Kontakt | 2,2 | Needle Ram: hüpft mit dem Fass, Helm voran (4,8), Spine Swipe: Kreisel, Stachelarm (4,7) |
+| Scarab Shieldback | Hornstoß am Platz | 2,2 | Horn Charge: scharrt, galoppiert, hebelt aus (4,8), Pinch: bäumt sich auf, Kiefer (4,7) |
+| Oasis Bloom | Figur fast still, Tropfen | 2,6 | Thorn: Lotosstern schließt sich als Dornenknospe (4,8), Pollen Splash: Kugel wird zu Schirmchen (4,7) |
+| Aloe Healer | Figur fast still | 2,7 | Sap Splash: schießt ein Blatt ab, es bricht auf, Gel läuft herunter (4,8) |
+| Scorpion Hexer | Schwanz zuckt, Tropfen klein | 2,7 | Venom Hex: Giftskorpion sticht (4,7), Sting Splash: Kristall zerspringt (4,8), Paralyzing Sting: Geisterschwanz aus dem Sand (4,7) |
+| Dust Djinn | Sandwölkchen | 2,4 | Dust Curse: Sanduhr kippt und zerbricht (4,8), Sand Splash: Sandfaust (4,8), Whirl: Unterleib wird zur blauen Windhose, Oberkörper kreiselt, danach Rückverwandlung (4,8) |
+| Sun Cactus Mage | Gelber Balken über den Helden | 1,7 | Solar Flare: wirft die eigene Kopfblüte, sie platzt in ein Flammenblatt je Held, Feuerblume darunter (4,8), Sun Bolt: Sonnenrad (4,8) |
+| Dust Devil | Wirbelt kaum, kleine Wolke | 2,5 | Gale Bolt: Windrad (4,7), Sandblast: Steppenläufer springen heran (4,8) |
+| Needle Cactus | Schießt ohne Spannen | 2,6 | Needle Shot (4,7), Long Needle: Hut fliegt, Nadel durch beide (4,8), Needle Spray: fünf Nadeln (4,7) |
+| Scorpion Stinger | Tail Strike schoss eine Nadel | 2,5 | Tail Strike: Schwanz sticht wirklich (4,8), Impaling Sting: Stachel löst sich, durchbohrt beide (4,7), Barb Rain (4,7) |
+| Brood Worm | Biss ohne Kontakt | 2,2 | Bite: pflügt heran, Maul schnappt (4,7), Sand Spit: Schleimballen teilt sich je Held (4,7) |
+| Scarab Caller | Lichtkugel, kleine Käfer | 2,2 | Dung Bomb: Kugel zerplatzt, Fliegen (4,7), Mandible: goldene Kiefer aus dem Sand (4,8) |
+| Saguaro Brute | Säbel weit vom Helden | 2,2 | Scimitar Cleave (4,7), Spine Impale: Stachelbohrer durch beide (4,8), Flurry: Säbel, dann Stachelarm (4,7) |
+| Sandworm Ravager | Kein Graben, zwei Züge gleich | 2,0 | Engulf: taucht ab, Schlund von oben, Zahntrichter unten (4,8), Burrow Strike: Rücken bricht unter jedem Helden durch (4,7), Thrash: drei verschiedene Schläge (4,7) |
+| Dune Burrower | Hinterhalt ohne Abtauchen | 2,0 | Ambush: bricht hinter dem Ziel hervor (4,8), Sand Fangs: zwei Giftbisse (4,7) |
+| Dune Stalker | Stachel erreicht hintere Reihe nicht | 2,1 | Back Sting aus dem Sand (4,8), Sand in the Eyes: Schwanz fegt Sand hoch (4,7), Sand Slash: zwei Klingenhiebe (4,7), Find the Gap: Schere bricht den Schild auf (4,7) |
+| Scarab (Diener) | Ruck am Platz | 2,1 | Frenzied Bite: drei Bisse aus wechselnder Höhe (4,7), Pinch (4,7) |
 
-## Gruppe 5: Citadel, normale Gegner
-Alt: `citadel_fx.js` ab Z. 163. Neue Datei: `enemy_atk/citadel.js`. Achtung: Fernschüsse sind hier bei 430 ms noch in der Luft, Schadenszeitpunkt vor der Arbeit eigens messen.
+Dune Burrower und Dune Stalker tauchen vor dem Helden auf, wenn dahinter kein Platz ist (4 Helden).
 
-| Gegner | Schadenszüge und Flüche | Heutige Darstellung | Note | Grundlage |
-|---|---|---|---|---|
-| Brass Golem (`brassgolem`) | Hammer Arm | Hammerarm holt aus, trifft in der Luft | 2,6 | gesehen |
-| Gatehouse Automaton (`gatehouse`) | Portcullis Slam | Faust am Platz | 2,5 | gesehen |
-| Sawrunner (`sawrunner`) | Saw Frenzy, Buzzsaw | Sägen drehen, kein Kontakt, drei gleiche Hiebe | 2,4 | gesehen |
-| Piston Brute (`pistonbrute`) | Ramrod, Piston Slam, Double Stroke | Kolbenarm schwingt klar, kein Kontakt | 2,7 | gesehen |
-| Clockwork Spider (`clockspider`) | Needle Bite, Wire Snare | Ruck am Platz, Waffe erreicht den Helden nicht, hintere Reihe | 2,1 | gesehen |
-| Spring-Heel Stalker (`springheel`) | Spring Leap, Rusty Shiv | "Spring Leap" springt nicht zum Ziel | 2,1 | gesehen |
-| Rivet Gunner (`rivetgunner`) | Rivet Spray, Through-Rivet, Rivet Shot | Mündung und Niete klein | 2,9 | gesehen |
-| Steam Harpooner (`harpooner`) | Scattershot, Chain Harpoon, Harpoon | Harpune mit Kette gut lesbar, Körper starr | 3,2 | gesehen |
-| Rust Alchemist (`rustalchemist`) | Vial Toss, Acid Flask | Phiole fliegt im Bogen, gut lesbar | 3,1 | gesehen |
-| Smog Weaver (`smogweaver`) | Gas Jet, Soot Splash, Choking Smog | Kleine grüne Wölkchen | 2,6 | gesehen |
-| Tesla Coil (`teslacoil`) | Lightning Arc, Arc Storm | Blitz klar, dünn | 3,1 | gesehen |
-| Boiler Imp (`boilerimp`) | Steam Bolt, Scald | Dampfkugel klein, Scald ordentlich | 2,8 | gesehen |
-| Workmaster (`workmaster`) | Wrench Throw | Schraubenschlüssel fliegt, Wurf ohne Arm | 3,0 | gesehen |
-| Assembly Line (`assemblyline`) | Spark Shower, Conveyor Slam | Funken gut, "Conveyor Slam" ohne Kontakt | 2,5 | gesehen |
-| Oilcan Mechanic (`oilcan`) | Spanner Tap | Schlüssel tippt in die Luft | 2,2 | gesehen |
-| Steam Medic (`steammedic`) | Bellows Puff | Kleine Dampfwolke | 2,6 | gesehen |
-| Drone (`drone`) | Needle Drop, Zap | Nadel und dünner Blitz | 2,7 | gesehen |
+## Gruppe 5: Citadel (neu, wartet auf Freigabe)
+Alt: `citadel_fx.js` ab Z. 163, gesehen. Neu: `enemy_atk/citadel.js` (Nahkampf, Bausteine) und `citadel_cast.js` (Fernkampf, Zauber), in dieser Reihenfolge nach `fx.js` laden. Schaden unverändert: Nahkampf und Spark Shower 330, 680, 1030 ms, Schützen 480 ms (150 ms Zielzeit in `citadel_fx.js`).
+Haken in `citadel_fx.js`: `curseFx` wartet nur noch (320 ms, Rost 360 ms), wenn `ENATK.takes(e, it)` gilt, und die Klasse `citwind` entfällt dann.
+
+| Gegner | Alt | Note alt | Züge neu (Note) |
+|---|---|---|---|
+| Brass Golem | Hammerarm trifft in der Luft | 2,6 | Hammer Arm: holt über den Kopf aus, Schlag auf Schildhöhe, Zahnrad-Prall (4,7) |
+| Gatehouse Automaton | Faust am Platz | 2,5 | Portcullis Slam: Tor öffnet sich, Faust und Fallgitter schlagen zu (4,8) |
+| Oilcan Mechanic | Schlüssel tippt in die Luft | 2,2 | Spanner Tap: Hüpfer, Schlüssel trifft, Deckel springt auf, Ölklecks (4,7) |
+| Sawrunner | Kein Kontakt, drei gleiche Hiebe | 2,4 | Buzzsaw: sägt am Schild, Funken (4,7), Saw Frenzy: große Säge, kleine Säge, Biss (4,7) |
+| Piston Brute | Kein Kontakt | 2,7 | Piston Slam: Kolbenschlag von oben mit Dampf (4,7), Double Stroke: linker, dann rechter Kolben (4,7), Ramrod: Teleskoparm fährt durch zwei Helden (4,7) |
+| Clockwork Spider | Ruck am Platz | 2,1 | Verschwindet in einer Zahnradluke, taucht hinter dem Ziel auf (bei 4 Helden davor): Needle Bite (4,7), Wire Snare wickelt das Ziel in Draht (4,8) |
+| Spring-Heel Stalker | Springt nicht zum Ziel | 2,1 | Spring Leap: Federsprung hinter das Ziel, Dolchhieb (4,7), Rusty Shiv: Rostwunde (4,7) |
+| Assembly Line | Conveyor Slam ohne Kontakt | 2,5 | Conveyor Slam: rollt an, bäumt sich auf (4,8), Spark Shower: schweißt, glühende Zahnräder regnen auf alle (4,7) |
+| Steam Medic | Kleine Dampfwolke | 2,6 | Bellows Puff: Blasebalg stößt einen Dampfring aus, springt weiter (4,7) |
+| Rust Alchemist | Phiole im Bogen, gut lesbar | 3,1 | Vial Toss: orange Phiole zerspringt (4,8), Acid Flask: grüne Säure läuft herunter (4,7), Corroding Mist: flacher Rostschwaden rollt durch die Reihe und quillt an jedem Helden hoch (4,7) |
+| Smog Weaver | Kleine grüne Wölkchen | 2,6 | Gas Jet: Kette grüner Flammen (4,7), Soot Splash: Rußklumpen aus dem Hut (4,7), Choking Smog: Smoghände drücken zu (4,7) |
+| Tesla Coil | Blitz klar, dünn | 3,1 | Lightning Arc: verzweigter Blitz tastet sich vor und wechselt dreimal hart die Form, Funken springen an Kugel und Ziel über (4,8), Arc Storm: ein Kugelblitz je Held (4,7) |
+| Boiler Imp | Dampfkugel klein | 2,8 | Steam Bolt: Dampfkomet mit Glutkern (4,8), Scald: Ventilrohr fährt vor jedem Helden aus dem Boden (4,7) |
+| Rivet Gunner | Mündung und Niete klein | 2,9 | Rivet Shot: große Niete steckt fest (4,7), Rivet Spray: Garbe aus der Trommel (4,7), Through-Rivet: glühende Niete durch beide (4,8) |
+| Steam Harpooner | Harpune lesbar, Körper starr | 3,2 | Harpoon: steckt und schwingt nach (4,8), Chain Harpoon: Kette durch beide, wird eingezogen (4,8), Scattershot: kleine Anker (4,7) |
+| Workmaster | Wurf ohne Arm | 3,0 | Wrench Throw: Schlüssel packt das Ziel wie eine Mutter und dreht (4,8) |
+| Drone (Diener) | Nadel und dünner Blitz | 2,7 | Zap: Sturzflug, große Blitzscheibe, starker Rückstoß (4,7), Needle Drop: fliegt hoch heran und wirft die Riesenspritze schräg durch beide (4,7) |
 
 ## Gruppe 6: Wilderer, Diener und Event-Gegner
 Alt: Wilderer, Imp und Bones `enemyfx.js` Z. 444 bis 450, der Rest `eliteatk.js` Z. 596 bis 632, `ev_0812.js` Z. 201, `ev_art_0812.js` Z. 428, `citadel_conductor.js` Z. 136. Neue Datei: `enemy_atk/events.js`. In meiner Aufnahme fehlte bei drei Wilderern das Figurenbild (nur mit Prüfaufbau in fremdem Biom gesehen, nicht im echten Event geprüft).
