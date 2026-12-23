@@ -143,7 +143,7 @@ def plain(h):
     h = _html.unescape(h).replace('\xa0', ' ')
     lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in h.split('\n')]
     t = '\n'.join(l for l in lines if l)
-    return t.replace(' · ', ', ')
+    return re.sub(r'\s*Now: \+?\d+$', '', t.replace(' · ', ', '))  # Live-Stand („Now: +2“) gehört nicht in die Tabelle
 
 
 def target_of(v, typ):

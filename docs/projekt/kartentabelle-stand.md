@@ -2,6 +2,13 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 23.12.2026
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
+- 484 Zellen an den Spielstand angeglichen (Kontrolle per Download: 0 Abweichungen, sonst nichts verändert). Schwerpunkte: „The hero gains X Block“ bei Karten mit Heldenziel, „damage card“ statt „Attack“ bei Barbarian, Warrior und Gladiator, Guard bei 6 Karten des Knockout Champion entfernt, Werte bei Nightblade, Acolyte, Plaguedoctor, Druid und Chainweaver, Passive von Barbarian, Gladiator und Nightblade, ein Barbarian-Gift.
+- Keine neuen Karten oder Subklassen, Summe weiter 1257.
+- `tools/cardxl.py` lässt den Live-Stand („Now: +2“) der Stormweaver-Karten jetzt weg. Der Export-Diff meldet die 48 Gifts weiter fälschlich als neu (Kopfzeile nicht erkannt), Vergleich lief über die Referenzdatei.
+- Nicht übernommen (Export-Artefakte): „(40)“ bei Belt It Out, Zustandstext bei Remember This, Schaden 1 bei Rap Sheet und Exposed.
+
 ## Abgleich 20.12.2026
 - Quelle: Export aus der gebauten HTML (1257 Karten, 48 Gifts, 31 Karten-Blätter, alle Subklassen inkl. Chainweaver und Runebinder; `SB_LOCKED` in cardxl.py entfernt).
 - Karten (Kosten, Werte, Texte, Seltenheit, Ziel, alle 4 Varianten): in allen Blättern deckungsgleich, bis auf 2 Karten in Diss Rapper (Treffer 1 ergänzt: Rap Sheet, Exposed).

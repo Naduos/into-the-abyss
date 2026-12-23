@@ -223,7 +223,7 @@
      "name": "Slip Away",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "sturdybody",
@@ -325,7 +325,7 @@
      "name": "Protect the Weak",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 7 Block."
+     "text": "The hero gains 7 Block."
     },
     {
      "key": "retribution",
@@ -347,7 +347,7 @@
   },
   "Barbarian": {
    "passiveName": "Bloodied Fury",
-   "passive": "Below 75% HP: +2 damage on all Attacks.\nBelow 50% HP: +4 more.\nBelow 25% HP: all his Attacks Crit.\nThe bonuses stack.",
+   "passive": "Below 75% HP: +2 damage on all damage cards.\nBelow 50% HP: +4 more.\nBelow 25% HP: all his damage cards Crit.\nThe bonuses stack.",
    "starter": [
     {
      "key": "axecleave",
@@ -387,7 +387,7 @@
      "name": "Savage Roar",
      "cost": 1,
      "type": "Skill",
-     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next Attack gains +3 damage."
+     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next damage card gains +3 damage."
     },
     {
      "key": "bloodfeast",
@@ -409,7 +409,7 @@
   },
   "Gladiator": {
    "passiveName": "Counterstrike",
-   "passive": "At the end of each round, 50% of his unused Block turns into bonus damage for his first Attack of the next turn (added once, to its first hit).",
+   "passive": "At the end of his turn, 33% of his Block turns into bonus damage for his first Attack of the next turn (added once, to its first hit).",
    "starter": [
     {
      "key": "gcounterattack",
@@ -441,7 +441,7 @@
      "name": "Defensive Stance",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 10 Block.\nYour next Attack gains +3 damage."
+     "text": "Gain 10 Block.\nYour next damage card gains +3 damage."
     },
     {
      "key": "gshieldbash",
@@ -457,7 +457,7 @@
      "name": "Crowd Favorite",
      "cost": 1,
      "type": "Skill",
-     "text": "Your next Attack gains +4 damage.\nIf it kills an enemy: gain 8 Gold."
+     "text": "Your next damage card gains +4 damage.\nIf it kills an enemy: gain 8 Gold."
     }
    ]
   },
@@ -511,7 +511,7 @@
      "name": "Evade",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block."
+     "text": "The hero gains 5 Block."
     },
     {
      "key": "duckroll",
@@ -519,7 +519,7 @@
      "name": "Duck and Roll",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block.\nIf you have 100+ Gold: +2 Block.\nIf you have 300+ Gold: +4 Block instead."
+     "text": "The hero gains 5 Block.\nIf you have 100+ Gold: +2 Block.\nIf you have 300+ Gold: +4 Block instead."
     },
     {
      "key": "th2_luckydodge",
@@ -527,7 +527,7 @@
      "name": "Lucky Dodge",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 3 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card."
+     "text": "The hero gains 3 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card."
     },
     {
      "key": "cointoss",
@@ -549,7 +549,7 @@
   },
   "Nightblade": {
    "passiveName": "Shadow Kill",
-   "passive": "When the Nightblade kills an enemy, he becomes Invisible.",
+   "passive": "When the Nightblade kills an enemy, he becomes Invisible. Starts each fight Invisible.",
    "starter": [
     {
      "key": "stab",
@@ -581,7 +581,7 @@
      "name": "Throat Slit",
      "cost": 2,
      "type": "Attack",
-     "text": "Deal 7 damage. Apply 2 Bleed.\nIf you are Invisible: +6 damage."
+     "text": "Deal 9 damage. Apply 2 Bleed.\nIf you are Invisible: +6 damage."
     },
     {
      "key": "sq_main",
@@ -667,7 +667,7 @@
      "name": "Evade",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block."
+     "text": "The hero gains 5 Block."
     },
     {
      "key": "db2_poxcloak",
@@ -753,7 +753,7 @@
      "name": "Light Feet",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block.\nGain 1 Momentum."
+     "text": "The hero gains 6 Block.\nGain 1 Momentum."
     },
     {
      "key": "ar_crouch",
@@ -761,7 +761,7 @@
      "name": "Hunter's Crouch",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     }
    ]
   },
@@ -815,7 +815,7 @@
      "name": "Spark Screen",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block.\nAdd 1 Spark Arrow to your hand."
+     "text": "The hero gains 5 Block.\nAdd 1 Spark Arrow to your hand."
     },
     {
      "key": "sw_rainshield",
@@ -823,7 +823,7 @@
      "name": "Rain Shield",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block.\nYou gain 2 Thundercloud."
+     "text": "The hero gains 5 Block.\nYou gain 2 Thundercloud."
     },
     {
      "key": "ar_crouch",
@@ -831,7 +831,7 @@
      "name": "Hunter's Crouch",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     }
    ]
   },
@@ -877,7 +877,7 @@
      "name": "Hunter's Crouch",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "ra_crystalward",
@@ -893,7 +893,7 @@
      "name": "Waystone",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block.\nThe hero gains 2 Portal."
+     "text": "The hero gains 6 Block.\nThe hero gains 2 Portal."
     },
     {
      "key": "ra_measure",
@@ -931,7 +931,7 @@
      "name": "Mana Barrier",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "efrostarmor",
@@ -939,7 +939,7 @@
      "name": "Frost Armor",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block. The next enemy that hits the target gets 2 Ice."
+     "text": "The hero gains 6 Block. The next enemy that hits the target gets 2 Ice."
     },
     {
      "key": "sparkinit",
@@ -971,7 +971,7 @@
      "name": "Fire Armor",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block. The next enemy that hits the target gets 3 Burn."
+     "text": "The hero gains 6 Block. The next enemy that hits the target gets 3 Burn."
     },
     {
      "key": "estaticarmor",
@@ -979,7 +979,7 @@
      "name": "Static Armor",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block. The next enemy that hits the target takes 4–7 damage."
+     "text": "The hero gains 6 Block. The next enemy that hits the target takes 4–7 damage."
     }
    ]
   },
@@ -1001,7 +1001,7 @@
      "name": "Mana Barrier",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "naturestouch",
@@ -1031,7 +1031,7 @@
      "name": "Mana Barrier",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "celmend",
@@ -1311,7 +1311,7 @@
      "name": "Corrupted Strike",
      "cost": 2,
      "type": "Attack",
-     "text": "Deal 6 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage"
+     "text": "Deal 7 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage"
     },
     {
      "key": "eldritchbite",
@@ -1351,7 +1351,7 @@
      "name": "Muttering Ward",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block.\nWhisper: the hero with the least Block gains 4 Block."
+     "text": "The hero gains 6 Block.\nWhisper: the hero with the least Block gains 4 Block."
     },
     {
      "key": "abyssalward",
@@ -1359,7 +1359,7 @@
      "name": "Abyssal Ward",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "clarity",
@@ -1413,7 +1413,7 @@
      "name": "Pillow Fort",
      "cost": 2,
      "type": "Block",
-     "text": "Gain 6 Block.\nApply 1 Dream to ALL enemies."
+     "text": "The hero gains 6 Block.\nApply 1 Dream to ALL enemies."
     },
     {
      "key": "dw2_hazyshelter",
@@ -1421,7 +1421,7 @@
      "name": "Hazy Shelter",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 4 Block.\nReverie."
+     "text": "The hero gains 4 Block.\nReverie."
     },
     {
      "key": "abyssalward",
@@ -1429,7 +1429,7 @@
      "name": "Abyssal Ward",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "dreamseed",
@@ -1467,7 +1467,7 @@
      "name": "Brine Shield",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block.\nGain 1 Depth."
+     "text": "The hero gains 6 Block.\nGain 1 Depth."
     },
     {
      "key": "undertow",
@@ -1491,7 +1491,7 @@
      "name": "Abyssal Ward",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 6 Block."
+     "text": "The hero gains 6 Block."
     },
     {
      "key": "eldritchbite",
@@ -1521,7 +1521,7 @@
      "name": "Soft Chord",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block."
+     "text": "The hero gains 5 Block."
     },
     {
      "key": "sgprelude",
@@ -1529,7 +1529,7 @@
      "name": "Prelude",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 3 Block.\nDraw 1 card."
+     "text": "The hero gains 3 Block.\nDraw 1 card."
     },
     {
      "key": "sgcleansing",
@@ -1575,7 +1575,7 @@
      "name": "Duck",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block."
+     "text": "The hero gains 5 Block."
     },
     {
      "key": "sghook",
@@ -1629,7 +1629,7 @@
      "name": "Fan Wall",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 4 Block.\nIf the hero is in the Spotlight: +4 Block."
+     "text": "The hero gains 4 Block.\nIf the hero is in the Spotlight: +4 Block."
     },
     {
      "key": "sgpose",
@@ -1637,7 +1637,7 @@
      "name": "Pose",
      "cost": 1,
      "type": "Block",
-     "text": "Gain 5 Block."
+     "text": "The hero gains 5 Block."
     },
     {
      "key": "sgwarmup",
@@ -2049,11 +2049,11 @@
    "forspec": "Barbarian",
    "type": "Skill",
    "target": "Self only",
-   "temp": "Your Attacks this turn gain +5 damage.\nBelow 50% HP: +5 more.\nVanish",
+   "temp": "Your damage cards this turn gain +5 damage.\nBelow 50% HP: +5 more.\nVanish",
    "v": {
     "N": {
      "cost": 0,
-     "text": "Your Attacks this turn gain +3 damage.\nBelow 50% HP: +3 more.\nVanish",
+     "text": "Your damage cards this turn gain +3 damage.\nBelow 50% HP: +3 more.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -2062,7 +2062,7 @@
     },
     "U": {
      "cost": 0,
-     "text": "Your Attacks this turn gain +4 damage.\nBelow 50% HP: +3 more.\nVanish",
+     "text": "Your damage cards this turn gain +4 damage.\nBelow 50% HP: +3 more.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -2071,7 +2071,7 @@
     },
     "F": {
      "cost": 0,
-     "text": "Your Attacks this turn gain +5 damage.\nBelow 50% HP: +3 more.\nVanish",
+     "text": "Your damage cards this turn gain +5 damage.\nBelow 50% HP: +3 more.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -2080,7 +2080,7 @@
     },
     "FU": {
      "cost": 0,
-     "text": "Your Attacks this turn gain +6 damage.\nBelow 50% HP: +3 more.\nVanish",
+     "text": "Your damage cards this turn gain +6 damage.\nBelow 50% HP: +3 more.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -5559,39 +5559,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 1 Guard. Gain 1 Might. Next Counter Punch ignores Block and Aegis.",
+     "text": "Gain 1 Might.\nNext Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 1, Might 1"
+     "status": "Might 1"
     },
     "U": {
      "cost": 2,
-     "text": "Gain 2 Guard. Gain 2 Might. Next Counter Punch ignores Block and Aegis.",
+     "text": "Gain 2 Might.\nNext Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "F": {
      "cost": 2,
-     "text": "Gain 2 Guard. Gain 2 Might. Next Counter Punch ignores Block and Aegis.",
+     "text": "Gain 2 Might.\nNext Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 3 Guard. Gain 3 Might. Next Counter Punch ignores Block and Aegis.",
+     "text": "Gain 3 Might.\nNext Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 3, Might 3"
+     "status": "Might 3"
     }
    }
   },
@@ -5919,39 +5919,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 1, Might 1"
+     "status": "Might 1"
     },
     "U": {
      "cost": 2,
-     "text": "Delayed. Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Delayed. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 1, Might 1"
+     "status": "Might 1"
     },
     "F": {
      "cost": 1,
-     "text": "Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 1, Might 1"
+     "status": "Might 1"
     },
     "FU": {
      "cost": 1,
-     "text": "Delayed. Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Delayed. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 1, Might 1"
+     "status": "Might 1"
     }
    }
   },
@@ -6009,39 +6009,39 @@
    "v": {
     "N": {
      "cost": 5,
-     "text": "Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "U": {
      "cost": 4,
-     "text": "Delayed. Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Delayed. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "F": {
      "cost": 4,
-     "text": "Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "FU": {
      "cost": 3,
-     "text": "Delayed. Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Delayed. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     }
    }
   },
@@ -6189,39 +6189,39 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 4 Fury.",
+     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 4 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "U": {
      "cost": 3,
-     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 6 Fury.",
+     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 6 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "F": {
      "cost": 3,
-     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 6 Fury.",
+     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 6 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     },
     "FU": {
      "cost": 3,
-     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 9 Fury.",
+     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 9 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Guard 2, Might 2"
+     "status": "Might 2"
     }
    }
   },
@@ -6423,7 +6423,7 @@
     },
     "U": {
      "cost": 0,
-     "text": "Offensive: At 10 Fury: 20 damage + 10% of your Max HP to the highest-HP enemy. Defensive: 10 damage + 10% of your Max HP + 5 per Guard you have. +1 Max HP per hit.",
+     "text": "At 10 Fury: 20 damage + 10% of your Max HP to the highest-HP enemy. +1 Max HP per hit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6441,7 +6441,7 @@
     },
     "FU": {
      "cost": 0,
-     "text": "Offensive: At 10 Fury: 25 damage + 10% of your Max HP to the highest-HP enemy. Defensive: 10 damage + 10% of your Max HP + 7 per Guard you have. +1 Max HP per hit.",
+     "text": "At 10 Fury: 25 damage + 10% of your Max HP to the highest-HP enemy. +1 Max HP per hit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6459,7 +6459,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Double your Might and Guard (max +15).",
+     "text": "Double your Might (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6468,7 +6468,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Double your Might and Guard (max +15).",
+     "text": "Double your Might (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6477,7 +6477,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Double your Might and Guard (max +15).",
+     "text": "Double your Might (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6486,7 +6486,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Delayed.\nDouble your Might and Guard (max +15).",
+     "text": "Delayed.\nDouble your Might (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6594,7 +6594,7 @@
    "v": {
     "N": {
      "cost": 5,
-     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
+     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6603,7 +6603,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
+     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6612,7 +6612,7 @@
     },
     "F": {
      "cost": 4,
-     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
+     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6621,7 +6621,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
+     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6995,11 +6995,11 @@
    "name": "Bottle Smash",
    "rarity": "Uncommon",
    "type": "Attack",
-   "target": "Random enemy",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 3,
-     "text": "Deal 8 damage. Offensive.\nIf it kills an enemy: create a Poison gem.",
+     "text": "Deal 8 damage to the enemy with the lowest HP. Offensive.\nIf it kills an enemy: create a Poison gem.",
      "dmg": 8,
      "hits": 1,
      "block": "",
@@ -7008,7 +7008,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Deal 11 damage. Offensive.\nIf it kills an enemy: create a Poison gem.",
+     "text": "Deal 11 damage to the enemy with the lowest HP. Offensive.\nIf it kills an enemy: create a Poison gem.",
      "dmg": 11,
      "hits": 1,
      "block": "",
@@ -7017,7 +7017,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Deal 12 damage. Offensive.\nIf it kills an enemy: create a Poison gem.",
+     "text": "Deal 12 damage to the enemy with the lowest HP. Offensive.\nIf it kills an enemy: create a Poison gem.",
      "dmg": 12,
      "hits": 1,
      "block": "",
@@ -7026,7 +7026,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Deal 17 damage. Offensive.\nIf it kills an enemy: create a Poison gem.",
+     "text": "Deal 17 damage to the enemy with the lowest HP. Offensive.\nIf it kills an enemy: create a Poison gem.",
      "dmg": 17,
      "hits": 1,
      "block": "",
@@ -7449,7 +7449,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Until the end of the fight: Absorb gives you 50% more Block.\nVanish",
+     "text": "Until the end of the fight: Absorb gives you 50% more Block, up to 7 per hit.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -7458,7 +7458,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Until the end of the fight: Absorb gives you 50% more Block. Draw 1 card.\nVanish",
+     "text": "Until the end of the fight: Absorb gives you 50% more Block, up to 7 per hit. Draw 1 card.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -7467,7 +7467,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Until the end of the fight: Absorb gives you 50% more Block.\nVanish",
+     "text": "Until the end of the fight: Absorb gives you 50% more Block, up to 7 per hit.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -7476,7 +7476,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Until the end of the fight: Absorb gives you 50% more Block. Draw 1 card.\nVanish",
+     "text": "Until the end of the fight: Absorb gives you 50% more Block, up to 7 per hit. Draw 1 card.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -8799,7 +8799,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.",
+     "text": "The hero gains 6 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -8808,7 +8808,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -8817,7 +8817,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -8826,7 +8826,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 14 Block.",
+     "text": "The hero gains 14 Block.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -9069,7 +9069,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 10 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
+     "text": "The hero gains 10 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -9078,7 +9078,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 14 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
+     "text": "The hero gains 14 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -9087,7 +9087,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 15 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
+     "text": "The hero gains 15 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -9096,7 +9096,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 21 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
+     "text": "The hero gains 21 Block.\nIf you have 5+ Gold: pay 5, a random enemy gets 1 Bribed.",
      "dmg": "",
      "hits": "",
      "block": 21,
@@ -10419,7 +10419,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Your next Attack this turn gains +8 damage.",
+     "text": "Your next damage card this turn gains +8 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10428,7 +10428,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Your next Attack this turn gains +13 damage.",
+     "text": "Your next damage card this turn gains +13 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10437,7 +10437,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Your next Attack this turn gains +12 damage.",
+     "text": "Your next damage card this turn gains +12 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10446,7 +10446,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Your next Attack this turn gains +20 damage.",
+     "text": "Your next damage card this turn gains +20 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10599,7 +10599,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 1 Energy.\nYour next Attack costs 1 less.",
+     "text": "Gain 1 Energy.\nYour next damage card costs 1 less.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10608,7 +10608,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 2 Energy.\nYour next Attack costs 1 less.",
+     "text": "Gain 2 Energy.\nYour next damage card costs 1 less.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10617,7 +10617,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 2 Energy.\nYour next Attack costs 1 less.",
+     "text": "Gain 2 Energy.\nYour next damage card costs 1 less.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10626,7 +10626,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 3 Energy.\nYour next Attack costs 1 less.",
+     "text": "Gain 3 Energy.\nYour next damage card costs 1 less.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -10689,7 +10689,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 16 Block.\nYour next Attack this turn gains +4 damage.",
+     "text": "Gain 16 Block. Your next damage card this turn gains +4 damage.",
      "dmg": "",
      "hits": "",
      "block": 16,
@@ -10698,7 +10698,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 22 Block.\nYour next Attack this turn gains +6 damage.",
+     "text": "Gain 22 Block. Your next damage card this turn gains +6 damage.",
      "dmg": "",
      "hits": "",
      "block": 22,
@@ -10707,7 +10707,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 24 Block.\nYour next Attack this turn gains +6 damage.",
+     "text": "Gain 24 Block. Your next damage card this turn gains +6 damage.",
      "dmg": "",
      "hits": "",
      "block": 24,
@@ -10716,7 +10716,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 33 Block.\nYour next Attack this turn gains +9 damage.",
+     "text": "Gain 33 Block. Your next damage card this turn gains +9 damage.",
      "dmg": "",
      "hits": "",
      "block": 33,
@@ -11004,7 +11004,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 7 Block.",
+     "text": "The hero gains 7 Block.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -11013,7 +11013,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 10 Block.",
+     "text": "The hero gains 10 Block.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -11022,7 +11022,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 11 Block.",
+     "text": "The hero gains 11 Block.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -11031,7 +11031,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 15 Block.",
+     "text": "The hero gains 15 Block.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -11634,7 +11634,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 9 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 8).",
+     "text": "The hero gains 9 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 8).",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -11643,7 +11643,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 12 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 10).",
+     "text": "The hero gains 12 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 10).",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -11652,7 +11652,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 14 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 8).",
+     "text": "The hero gains 14 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 8).",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -11661,7 +11661,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 18 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 10).",
+     "text": "The hero gains 18 Block. At the start of your next turn: heal the hero 1 HP for every 2 Block left (max 10).",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -11859,7 +11859,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Until the end of the fight: Protect an ally. Take half its damage; enemies hitting it take your Thorns.\nVanish",
+     "text": "Until the end of the fight: Protect an ally. Take half of the ally's damage; enemies hitting the ally take your Thorns.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -11868,7 +11868,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Initiate. Until the end of the fight: Protect an ally. Take half its damage; enemies hitting it take your Thorns.\nVanish",
+     "text": "Initiate. Until the end of the fight: Protect an ally. Take half of the ally's damage; enemies hitting the ally take your Thorns.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -11877,7 +11877,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Until the end of the fight: Protect an ally. Take half its damage; enemies hitting it take your Thorns.\nVanish",
+     "text": "Until the end of the fight: Protect an ally. Take half of the ally's damage; enemies hitting the ally take your Thorns.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -11886,7 +11886,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Initiate. Until the end of the fight: Protect an ally. Take half its damage; enemies hitting it take your Thorns.\nVanish",
+     "text": "Initiate. Until the end of the fight: Protect an ally. Take half of the ally's damage; enemies hitting the ally take your Thorns.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13029,7 +13029,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next Attack gains +3 damage.",
+     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next damage card gains +3 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13038,7 +13038,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "War Cry. ALL enemies deal 3 less damage on their next attack. Your next Attack gains +5 damage.",
+     "text": "War Cry. ALL enemies deal 3 less damage on their next attack. Your next damage card gains +5 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13047,7 +13047,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next Attack gains +5 damage.",
+     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next damage card gains +5 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13056,7 +13056,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "War Cry. ALL enemies deal 3 less damage on their next attack. Your next Attack gains +8 damage.",
+     "text": "War Cry. ALL enemies deal 3 less damage on their next attack. Your next damage card gains +8 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13119,7 +13119,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "War Cry.\nYour next 2 Attacks this turn gain +4 damage.",
+     "text": "War Cry.\nYour next 2 damage cards this turn gain +4 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13128,7 +13128,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "War Cry.\nYour next 2 Attacks this turn gain +6 damage.",
+     "text": "War Cry.\nYour next 2 damage cards this turn gain +6 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13137,7 +13137,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "War Cry.\nYour next 2 Attacks this turn gain +6 damage.",
+     "text": "War Cry.\nYour next 2 damage cards this turn gain +6 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13146,7 +13146,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "War Cry.\nYour next 2 Attacks this turn gain +9 damage.",
+     "text": "War Cry.\nYour next 2 damage cards this turn gain +9 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13254,7 +13254,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Draw 2 cards. Apply 6 Bleed to yourself. Your next Attack gains Lifesteal 33%.\nBelow 50% HP: gain 1 Energy.",
+     "text": "Draw 2 cards. Apply 6 Bleed to yourself. Your next damage card gains Lifesteal 33%.\nBelow 50% HP: gain 1 Energy.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13263,7 +13263,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Draw 3 cards. Apply 8 Bleed to yourself. Your next Attack gains Lifesteal 50%.\nBelow 50% HP: gain 2 Energy.",
+     "text": "Draw 3 cards. Apply 8 Bleed to yourself. Your next damage card gains Lifesteal 50%.\nBelow 50% HP: gain 2 Energy.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13272,7 +13272,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Draw 3 cards. Apply 6 Bleed to yourself. Your next Attack gains Lifesteal 50%.\nBelow 50% HP: gain 1 Energy.",
+     "text": "Draw 3 cards. Apply 6 Bleed to yourself. Your next damage card gains Lifesteal 50%.\nBelow 50% HP: gain 1 Energy.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13281,7 +13281,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Draw 5 cards. Apply 8 Bleed to yourself. Your next Attack gains Lifesteal 75%.\nBelow 50% HP: gain 2 Energy.",
+     "text": "Draw 5 cards. Apply 8 Bleed to yourself. Your next damage card gains Lifesteal 75%.\nBelow 50% HP: gain 2 Energy.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13749,7 +13749,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you lose HP, your next Attack gains +2 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you lose HP, your next damage card gains +2 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13758,7 +13758,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you lose HP, your next Attack gains +3 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you lose HP, your next damage card gains +3 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13767,7 +13767,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you lose HP, your next Attack gains +3 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you lose HP, your next damage card gains +3 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13776,7 +13776,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you lose HP, your next Attack gains +5 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you lose HP, your next damage card gains +5 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13839,7 +13839,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Until the end of the fight: Below 50% HP, all your Attacks gain +6 damage.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, all your damage cards gain +6 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13848,7 +13848,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Until the end of the fight: Below 50% HP, all your Attacks gain +8 damage.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, all your damage cards gain +8 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13857,7 +13857,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Until the end of the fight: Below 50% HP, all your Attacks gain +9 damage.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, all your damage cards gain +9 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13866,7 +13866,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Until the end of the fight: Below 50% HP, all your Attacks gain +12 damage.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, all your damage cards gain +12 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14019,7 +14019,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Lose 10 HP. Gain 3 Energy. Your next Attack deals +50% damage.",
+     "text": "Lose 10 HP. Gain 3 Energy. Your next damage card deals +50% damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14028,7 +14028,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Lose 6 HP. Gain 3 Energy. Your next Attack deals +75% damage.",
+     "text": "Lose 6 HP. Gain 3 Energy. Your next damage card deals +75% damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14037,7 +14037,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Lose 10 HP. Gain 3 Energy. Your next Attack deals +75% damage.",
+     "text": "Lose 10 HP. Gain 3 Energy. Your next damage card deals +75% damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14046,7 +14046,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Lose 6 HP. Gain 3 Energy. Your next Attack deals +100% damage.",
+     "text": "Lose 6 HP. Gain 3 Energy. Your next damage card deals +100% damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14109,7 +14109,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "War Cry. ALL enemies deal 30% less damage this turn.\nBelow 50% HP: your next Attack gains +5 damage.",
+     "text": "War Cry. ALL enemies deal 30% less damage this turn.\nBelow 50% HP: your next damage card gains +5 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14118,7 +14118,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "War Cry. ALL enemies deal 40% less damage this turn.\nBelow 50% HP: your next Attack gains +8 damage.",
+     "text": "War Cry. ALL enemies deal 40% less damage this turn.\nBelow 50% HP: your next damage card gains +8 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14127,7 +14127,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "War Cry. ALL enemies deal 30% less damage this turn.\nBelow 50% HP: your next Attack gains +5 damage.",
+     "text": "War Cry. ALL enemies deal 30% less damage this turn.\nBelow 50% HP: your next damage card gains +5 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14136,7 +14136,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "War Cry. ALL enemies deal 40% less damage this turn.\nBelow 50% HP: your next Attack gains +8 damage.",
+     "text": "War Cry. ALL enemies deal 40% less damage this turn.\nBelow 50% HP: your next damage card gains +8 damage.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14514,7 +14514,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next Attack gains +4 damage per stack.\nVanish",
+     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next damage card gains +4 damage per stack.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14523,7 +14523,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next Attack gains +5 damage per stack.\nVanish",
+     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next damage card gains +5 damage per stack.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14532,7 +14532,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next Attack gains +6 damage per stack.\nVanish",
+     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next damage card gains +6 damage per stack.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14541,7 +14541,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next Attack gains +8 damage per stack.\nVanish",
+     "text": "Until the end of the fight: Whenever you apply Bleed to yourself, your next damage card gains +8 damage per stack.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14694,7 +14694,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Until the end of the fight: Every time you lose HP, your next Attack gains +3 damage. The first time each turn you fall below 25% HP: gain 1 Energy.\nVanish",
+     "text": "Until the end of the fight: Every time you lose HP, your next damage card gains +3 damage. The first time each turn you fall below 25% HP: gain 1 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14703,7 +14703,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Until the end of the fight: Every time you lose HP, your next Attack gains +4 damage. The first time each turn you fall below 25% HP: gain 1 Energy.\nVanish",
+     "text": "Until the end of the fight: Every time you lose HP, your next damage card gains +4 damage. The first time each turn you fall below 25% HP: gain 1 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14712,7 +14712,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Until the end of the fight: Every time you lose HP, your next Attack gains +5 damage. The first time each turn you fall below 25% HP: gain 2 Energy.\nVanish",
+     "text": "Until the end of the fight: Every time you lose HP, your next damage card gains +5 damage. The first time each turn you fall below 25% HP: gain 2 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -14721,7 +14721,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Until the end of the fight: Every time you lose HP, your next Attack gains +6 damage. The first time each turn you fall below 25% HP: gain 2 Energy.\nVanish",
+     "text": "Until the end of the fight: Every time you lose HP, your next damage card gains +6 damage. The first time each turn you fall below 25% HP: gain 2 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15009,7 +15009,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "War Cry. Lose 5 HP. Your Attacks this turn gain +8 damage.\nBelow 50% HP: draw 2 cards.",
+     "text": "War Cry. Lose 5 HP. Your damage cards this turn gain +8 damage.\nBelow 50% HP: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15018,7 +15018,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "War Cry. Lose 3 HP. Your Attacks this turn gain +12 damage.\nBelow 50% HP: draw 2 cards.",
+     "text": "War Cry. Lose 3 HP. Your damage cards this turn gain +12 damage.\nBelow 50% HP: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15027,7 +15027,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "War Cry. Lose 5 HP. Your Attacks this turn gain +12 damage.\nBelow 50% HP: draw 2 cards.",
+     "text": "War Cry. Lose 5 HP. Your damage cards this turn gain +12 damage.\nBelow 50% HP: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15036,7 +15036,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "War Cry. Lose 3 HP. Your Attacks this turn gain +18 damage.\nBelow 50% HP: draw 2 cards.",
+     "text": "War Cry. Lose 3 HP. Your damage cards this turn gain +18 damage.\nBelow 50% HP: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15189,7 +15189,7 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Heal 35 HP. Your next 3 Attacks gain +2 damage for every 10 HP you were missing.",
+     "text": "Heal 35 HP. Your next 3 damage cards gain +2 damage for every 10 HP you were missing.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15198,7 +15198,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Heal 45 HP. Your next 3 Attacks gain +3 damage for every 10 HP you were missing.",
+     "text": "Heal 45 HP. Your next 3 damage cards gain +3 damage for every 10 HP you were missing.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15207,7 +15207,7 @@
     },
     "F": {
      "cost": 4,
-     "text": "Heal 53 HP. Your next 3 Attacks gain +3 damage for every 10 HP you were missing.",
+     "text": "Heal 53 HP. Your next 3 damage cards gain +3 damage for every 10 HP you were missing.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15216,7 +15216,7 @@
     },
     "FU": {
      "cost": 4,
-     "text": "Heal 68 HP. Your next 3 Attacks gain +5 damage for every 10 HP you were missing.",
+     "text": "Heal 68 HP. Your next 3 damage cards gain +5 damage for every 10 HP you were missing.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15279,7 +15279,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 15 HP and gain 2 Energy. Attacks gain Lifesteal 10%.\nVanish",
+     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 15 HP and gain 2 Energy. Damage cards gain Lifesteal 10%.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15288,7 +15288,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 25 HP and gain 3 Energy. Attacks gain Lifesteal 15%.\nVanish",
+     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 25 HP and gain 3 Energy. Damage cards gain Lifesteal 15%.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15297,7 +15297,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 23 HP and gain 3 Energy. Attacks gain Lifesteal 15%.\nVanish",
+     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 23 HP and gain 3 Energy. Damage cards gain Lifesteal 15%.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15306,7 +15306,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 38 HP and gain 5 Energy. Attacks gain Lifesteal 23%.\nVanish",
+     "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 38 HP and gain 5 Energy. Damage cards gain Lifesteal 23%.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15369,7 +15369,7 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Until the end of the fight: Below 50% HP, your Attacks deal +25% damage. Below 25% HP, +50% instead.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, your damage cards deal +25% damage. Below 25% HP, +50% instead.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15378,7 +15378,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Until the end of the fight: Below 50% HP, your Attacks deal +40% damage. Below 25% HP, +75% instead.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, your damage cards deal +40% damage. Below 25% HP, +75% instead.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15387,7 +15387,7 @@
     },
     "F": {
      "cost": 4,
-     "text": "Until the end of the fight: Below 50% HP, your Attacks deal +38% damage. Below 25% HP, +75% instead.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, your damage cards deal +38% damage. Below 25% HP, +75% instead.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15396,7 +15396,7 @@
     },
     "FU": {
      "cost": 4,
-     "text": "Until the end of the fight: Below 50% HP, your Attacks deal +60% damage. Below 25% HP, +100% instead.\nVanish",
+     "text": "Until the end of the fight: Below 50% HP, your damage cards deal +60% damage. Below 25% HP, +100% instead.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15639,7 +15639,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Your next Attack gains +4 damage.\nIf it kills an enemy: gain 8 Gold.",
+     "text": "Your next damage card gains +4 damage.\nIf it kills an enemy: gain 8 Gold.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15648,7 +15648,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Your next Attack gains +6 damage.\nIf it kills an enemy: gain 12 Gold.",
+     "text": "Your next damage card gains +6 damage.\nIf it kills an enemy: gain 12 Gold.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15657,7 +15657,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Your next Attack gains +6 damage.\nIf it kills an enemy: gain 12 Gold.",
+     "text": "Your next damage card gains +6 damage.\nIf it kills an enemy: gain 12 Gold.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15666,7 +15666,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Your next Attack gains +9 damage.\nIf it kills an enemy: gain 18 Gold.",
+     "text": "Your next damage card gains +9 damage.\nIf it kills an enemy: gain 18 Gold.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -15729,7 +15729,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 10 Block.\nYour next Attack gains +3 damage.",
+     "text": "Gain 10 Block.\nYour next damage card gains +3 damage.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -15738,7 +15738,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 14 Block.\nYour next Attack gains +5 damage.",
+     "text": "Gain 14 Block.\nYour next damage card gains +5 damage.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -15747,7 +15747,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 15 Block.\nYour next Attack gains +5 damage.",
+     "text": "Gain 15 Block.\nYour next damage card gains +5 damage.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -15756,7 +15756,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 21 Block.\nYour next Attack gains +8 damage.",
+     "text": "Gain 21 Block.\nYour next damage card gains +8 damage.",
      "dmg": "",
      "hits": "",
      "block": 21,
@@ -16134,7 +16134,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Your next 2 Attacks this turn gain +3 damage. If the first one hits: draw 1 card.",
+     "text": "Your next 2 damage cards this turn gain +3 damage. If the first one hits: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16143,7 +16143,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Your next 2 Attacks this turn gain +5 damage. If the first one hits: draw 1 card.",
+     "text": "Your next 2 damage cards this turn gain +5 damage. If the first one hits: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16152,7 +16152,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Your next 2 Attacks this turn gain +5 damage. If the first one hits: draw 1 card.",
+     "text": "Your next 2 damage cards this turn gain +5 damage. If the first one hits: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16161,7 +16161,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Your next 2 Attacks this turn gain +8 damage. If the first one hits: draw 1 card.",
+     "text": "Your next 2 damage cards this turn gain +8 damage. If the first one hits: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16584,7 +16584,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Your next Attack gains +5 damage.\nIf you have at least 15 Block: it also gains Crit.",
+     "text": "Your next damage card gains +5 damage.\nIf you have at least 15 Block: it also gains Crit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16593,7 +16593,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Your next Attack gains +8 damage.\nIf you have at least 12 Block: it also gains Crit.",
+     "text": "Your next damage card gains +8 damage.\nIf you have at least 12 Block: it also gains Crit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16602,7 +16602,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Your next Attack gains +8 damage.\nIf you have at least 15 Block: it also gains Crit.",
+     "text": "Your next damage card gains +8 damage.\nIf you have at least 15 Block: it also gains Crit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16611,7 +16611,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Your next Attack gains +12 damage.\nIf you have at least 12 Block: it also gains Crit.",
+     "text": "Your next damage card gains +12 damage.\nIf you have at least 12 Block: it also gains Crit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16719,7 +16719,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Choose one: your next 2 Attacks deal +6 damage, or gain 20 Block.",
+     "text": "Choose one: your next 2 damage cards deal +6 damage, or gain 20 Block.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16728,7 +16728,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Choose one: your next 2 Attacks deal +9 damage, or gain 26 Block.",
+     "text": "Choose one: your next 2 damage cards deal +9 damage, or gain 26 Block.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16737,7 +16737,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Choose one: your next 2 Attacks deal +6 damage, or gain 20 Block.",
+     "text": "Choose one: your next 2 damage cards deal +6 damage, or gain 20 Block.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16746,7 +16746,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Choose one: your next 2 Attacks deal +9 damage, or gain 26 Block.",
+     "text": "Choose one: your next 2 damage cards deal +9 damage, or gain 26 Block.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16944,7 +16944,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you gain Block, your next Attack gains +2 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you gain Block, your next damage card gains +2 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16953,7 +16953,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you gain Block, your next Attack gains +4 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you gain Block, your next damage card gains +4 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16962,7 +16962,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you gain Block, your next Attack gains +3 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you gain Block, your next damage card gains +3 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16971,7 +16971,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Until the end of the fight: Whenever you gain Block, your next Attack gains +6 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you gain Block, your next damage card gains +6 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -16989,7 +16989,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 25 Block. Your next Attack gains +10 damage. Only if you still have Block when you play that Attack. End your turn.",
+     "text": "Gain 25 Block. Your next damage card gains +10 damage. Only if you still have Block when you play that Attack. End your turn.",
      "dmg": "",
      "hits": "",
      "block": 25,
@@ -16998,7 +16998,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 32 Block. Your next Attack gains +14 damage. Only if you still have Block when you play that Attack. End your turn.",
+     "text": "Gain 32 Block. Your next damage card gains +14 damage. Only if you still have Block when you play that Attack. End your turn.",
      "dmg": "",
      "hits": "",
      "block": 32,
@@ -17007,7 +17007,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 38 Block. Your next Attack gains +15 damage. Only if you still have Block when you play that Attack. End your turn.",
+     "text": "Gain 38 Block. Your next damage card gains +15 damage. Only if you still have Block when you play that Attack. End your turn.",
      "dmg": "",
      "hits": "",
      "block": 38,
@@ -17016,7 +17016,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 48 Block. Your next Attack gains +21 damage. Only if you still have Block when you play that Attack. End your turn.",
+     "text": "Gain 48 Block. Your next damage card gains +21 damage. Only if you still have Block when you play that Attack. End your turn.",
      "dmg": "",
      "hits": "",
      "block": 48,
@@ -17124,7 +17124,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Spend 10 Gold. Gain 12 Block. Your next Attack gains +8 damage.",
+     "text": "Spend 10 Gold. Gain 12 Block. Your next damage card gains +8 damage.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -17133,7 +17133,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Spend 10 Gold. Gain 16 Block. Your next Attack gains +10 damage.",
+     "text": "Spend 10 Gold. Gain 16 Block. Your next damage card gains +10 damage.",
      "dmg": "",
      "hits": "",
      "block": 16,
@@ -17142,7 +17142,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Spend 10 Gold. Gain 18 Block. Your next Attack gains +12 damage.",
+     "text": "Spend 10 Gold. Gain 18 Block. Your next damage card gains +12 damage.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -17151,7 +17151,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Spend 10 Gold. Gain 24 Block. Your next Attack gains +15 damage.",
+     "text": "Spend 10 Gold. Gain 24 Block. Your next damage card gains +15 damage.",
      "dmg": "",
      "hits": "",
      "block": 24,
@@ -17304,7 +17304,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you kill an enemy: gain 20 Block, your next Attack deals +20 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you kill an enemy: gain 20 Block, your next damage card deals +20 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17313,7 +17313,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you kill an enemy: gain 25 Block, your next Attack deals +25 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you kill an enemy: gain 25 Block, your next damage card deals +25 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17322,7 +17322,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you kill an enemy: gain 30 Block, your next Attack deals +30 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you kill an enemy: gain 30 Block, your next damage card deals +30 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17331,7 +17331,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Until the end of the fight: Whenever you kill an enemy: gain 38 Block, your next Attack deals +38 damage.\nVanish",
+     "text": "Until the end of the fight: Whenever you kill an enemy: gain 38 Block, your next damage card deals +38 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17439,7 +17439,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Gain 15 Block. Your Attacks this turn gain +8 damage.\nIf you then have at least 20 Block: draw 2 cards.",
+     "text": "Gain 15 Block. Your damage cards this turn gain +8 damage.\nIf you then have at least 20 Block: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -17448,7 +17448,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Gain 20 Block. Your Attacks this turn gain +12 damage.\nIf you then have at least 20 Block: draw 2 cards.",
+     "text": "Gain 20 Block. Your damage cards this turn gain +12 damage.\nIf you then have at least 20 Block: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 20,
@@ -17457,7 +17457,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Gain 23 Block. Your Attacks this turn gain +12 damage.\nIf you then have at least 20 Block: draw 2 cards.",
+     "text": "Gain 23 Block. Your damage cards this turn gain +12 damage.\nIf you then have at least 20 Block: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 23,
@@ -17466,7 +17466,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Gain 30 Block. Your Attacks this turn gain +18 damage.\nIf you then have at least 20 Block: draw 2 cards.",
+     "text": "Gain 30 Block. Your damage cards this turn gain +18 damage.\nIf you then have at least 20 Block: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 30,
@@ -17844,7 +17844,7 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Until the end of the fight: Gaining Block gives your next Attack +3 damage. Dealing Attack damage gives 4 Block. Kills give 1 Energy.\nVanish",
+     "text": "Until the end of the fight: Gaining Block gives your next damage card +3 damage. Dealing Attack damage gives 4 Block. Kills give 1 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17853,7 +17853,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Until the end of the fight: Gaining Block gives your next Attack +4 damage. Dealing Attack damage gives 6 Block. Kills give 2 Energy.\nVanish",
+     "text": "Until the end of the fight: Gaining Block gives your next damage card +4 damage. Dealing Attack damage gives 6 Block. Kills give 2 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17862,7 +17862,7 @@
     },
     "F": {
      "cost": 4,
-     "text": "Until the end of the fight: Gaining Block gives your next Attack +5 damage. Dealing Attack damage gives 6 Block. Kills give 2 Energy.\nVanish",
+     "text": "Until the end of the fight: Gaining Block gives your next damage card +5 damage. Dealing Attack damage gives 6 Block. Kills give 2 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17871,7 +17871,7 @@
     },
     "FU": {
      "cost": 4,
-     "text": "Until the end of the fight: Gaining Block gives your next Attack +6 damage. Dealing Attack damage gives 9 Block. Kills give 3 Energy.\nVanish",
+     "text": "Until the end of the fight: Gaining Block gives your next damage card +6 damage. Dealing Attack damage gives 9 Block. Kills give 3 Energy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -17934,7 +17934,7 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Gain 35 Block. Your next 3 Attacks gain +10 damage.\nIf one of them kills an enemy: draw 2 cards.",
+     "text": "Gain 35 Block. Your next 3 damage cards gain +10 damage.\nIf one of them kills an enemy: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 35,
@@ -17943,7 +17943,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Gain 45 Block. Your next 3 Attacks gain +14 damage.\nIf one of them kills an enemy: draw 2 cards.",
+     "text": "Gain 45 Block. Your next 3 damage cards gain +14 damage.\nIf one of them kills an enemy: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 45,
@@ -17952,7 +17952,7 @@
     },
     "F": {
      "cost": 4,
-     "text": "Gain 53 Block. Your next 3 Attacks gain +15 damage.\nIf one of them kills an enemy: draw 2 cards.",
+     "text": "Gain 53 Block. Your next 3 damage cards gain +15 damage.\nIf one of them kills an enemy: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 53,
@@ -17961,7 +17961,7 @@
     },
     "FU": {
      "cost": 4,
-     "text": "Gain 68 Block. Your next 3 Attacks gain +21 damage.\nIf one of them kills an enemy: draw 2 cards.",
+     "text": "Gain 68 Block. Your next 3 damage cards gain +21 damage.\nIf one of them kills an enemy: draw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 68,
@@ -18114,7 +18114,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.",
+     "text": "The hero gains 5 Block.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -18123,7 +18123,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -18132,7 +18132,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -18141,7 +18141,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.",
+     "text": "The hero gains 12 Block.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -18564,7 +18564,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.\nIf you have 100+ Gold: +2 Block.\nIf you have 300+ Gold: +4 Block instead.",
+     "text": "The hero gains 5 Block.\nIf you have 100+ Gold: +2 Block.\nIf you have 300+ Gold: +4 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -18573,7 +18573,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block.\nIf you have 100+ Gold: +3 Block.\nIf you have 300+ Gold: +5 Block instead.",
+     "text": "The hero gains 7 Block.\nIf you have 100+ Gold: +3 Block.\nIf you have 300+ Gold: +5 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -18582,7 +18582,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.\nIf you have 100+ Gold: +3 Block.\nIf you have 300+ Gold: +6 Block instead.",
+     "text": "The hero gains 8 Block.\nIf you have 100+ Gold: +3 Block.\nIf you have 300+ Gold: +6 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -18591,7 +18591,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block.\nIf you have 100+ Gold: +5 Block.\nIf you have 300+ Gold: +8 Block instead.",
+     "text": "The hero gains 11 Block.\nIf you have 100+ Gold: +5 Block.\nIf you have 300+ Gold: +8 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -18744,7 +18744,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 3 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
+     "text": "The hero gains 3 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 3,
@@ -18753,7 +18753,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 5 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
+     "text": "The hero gains 5 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -18762,7 +18762,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 5 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
+     "text": "The hero gains 5 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -18771,7 +18771,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 8 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
+     "text": "The hero gains 8 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -19959,7 +19959,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Gain 12 Block.\nIf you have 100+ Gold: +4 Block.\nIf you have 300+ Gold: +8 Block instead.",
+     "text": "The hero gains 12 Block.\nIf you have 100+ Gold: +4 Block.\nIf you have 300+ Gold: +8 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -19968,7 +19968,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Gain 16 Block.\nIf you have 100+ Gold: +5 Block.\nIf you have 300+ Gold: +10 Block instead.",
+     "text": "The hero gains 16 Block.\nIf you have 100+ Gold: +5 Block.\nIf you have 300+ Gold: +10 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 16,
@@ -19977,7 +19977,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Gain 18 Block.\nIf you have 100+ Gold: +6 Block.\nIf you have 300+ Gold: +12 Block instead.",
+     "text": "The hero gains 18 Block.\nIf you have 100+ Gold: +6 Block.\nIf you have 300+ Gold: +12 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -19986,7 +19986,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Gain 24 Block.\nIf you have 100+ Gold: +8 Block.\nIf you have 300+ Gold: +15 Block instead.",
+     "text": "The hero gains 24 Block.\nIf you have 100+ Gold: +8 Block.\nIf you have 300+ Gold: +15 Block instead.",
      "dmg": "",
      "hits": "",
      "block": 24,
@@ -21444,8 +21444,8 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Deal 7 damage. Apply 2 Bleed.\nIf you are Invisible: +6 damage.",
-     "dmg": 7,
+     "text": "Deal 9 damage. Apply 2 Bleed.\nIf you are Invisible: +6 damage.",
+     "dmg": 9,
      "hits": 1,
      "block": "",
      "heal": "",
@@ -21453,8 +21453,8 @@
     },
     "U": {
      "cost": 2,
-     "text": "Deal 9 damage. Apply 3 Bleed.\nIf you are Invisible: +8 damage.",
-     "dmg": 9,
+     "text": "Deal 11 damage. Apply 3 Bleed.\nIf you are Invisible: +8 damage.",
+     "dmg": 11,
      "hits": 1,
      "block": "",
      "heal": "",
@@ -21462,8 +21462,8 @@
     },
     "F": {
      "cost": 2,
-     "text": "Deal 11 damage. Apply 3 Bleed.\nIf you are Invisible: +9 damage.",
-     "dmg": 11,
+     "text": "Deal 14 damage. Apply 3 Bleed.\nIf you are Invisible: +9 damage.",
+     "dmg": 14,
      "hits": 1,
      "block": "",
      "heal": "",
@@ -21471,8 +21471,8 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Deal 14 damage. Apply 5 Bleed.\nIf you are Invisible: +12 damage.",
-     "dmg": 14,
+     "text": "Deal 17 damage. Apply 5 Bleed.\nIf you are Invisible: +12 damage.",
+     "dmg": 17,
      "hits": 1,
      "block": "",
      "heal": "",
@@ -21759,36 +21759,36 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Deal 4 damage to a random enemy 3 times.\nAssassinate.",
+     "text": "Deal 4 damage to a random enemy 4 times.\nAssassinate.",
      "dmg": 4,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
     },
     "U": {
      "cost": 2,
-     "text": "Deal 5 damage to a random enemy 3 times.\nAssassinate.",
+     "text": "Deal 5 damage to a random enemy 4 times.\nAssassinate.",
      "dmg": 5,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
     },
     "F": {
      "cost": 2,
-     "text": "Deal 6 damage to a random enemy 3 times.\nAssassinate.",
+     "text": "Deal 6 damage to a random enemy 4 times.\nAssassinate.",
      "dmg": 6,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
     },
     "FU": {
      "cost": 2,
-     "text": "Deal 8 damage to a random enemy 3 times.\nAssassinate.",
+     "text": "Deal 8 damage to a random enemy 4 times.\nAssassinate.",
      "dmg": 8,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
@@ -22434,7 +22434,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Back Attack. Deal 7 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 14).\nExecute: chain, max 2.",
+     "text": "Back Attack. Deal 7 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 14).\nExecute or kill: chain to the rearmost enemy, max 2.",
      "dmg": 7,
      "hits": 1,
      "block": "",
@@ -22443,7 +22443,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Back Attack. Deal 9 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 18).\nExecute: chain, max 2.",
+     "text": "Back Attack. Deal 9 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 18).\nExecute or kill: chain to the rearmost enemy, max 2.",
      "dmg": 9,
      "hits": 1,
      "block": "",
@@ -22452,7 +22452,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Back Attack. Deal 11 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 21).\nExecute: chain, max 2.",
+     "text": "Back Attack. Deal 11 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 21).\nExecute or kill: chain to the rearmost enemy, max 2.",
      "dmg": 11,
      "hits": 1,
      "block": "",
@@ -22461,7 +22461,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Back Attack. Deal 14 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 27).\nExecute: chain, max 2.",
+     "text": "Back Attack. Deal 14 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 27).\nExecute or kill: chain to the rearmost enemy, max 2.",
      "dmg": 14,
      "hits": 1,
      "block": "",
@@ -22974,36 +22974,36 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Deal 5 damage to a random enemy 3 times. Assassinate. Become Invisible.",
+     "text": "Deal 5 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 5,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
     },
     "U": {
      "cost": 3,
-     "text": "Deal 8 damage to a random enemy 3 times. Assassinate. Become Invisible.",
+     "text": "Deal 8 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 8,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
     },
     "F": {
      "cost": 3,
-     "text": "Deal 8 damage to a random enemy 3 times. Assassinate. Become Invisible.",
+     "text": "Deal 8 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 8,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
     },
     "FU": {
      "cost": 3,
-     "text": "Deal 12 damage to a random enemy 3 times. Assassinate. Become Invisible.",
+     "text": "Deal 12 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 12,
-     "hits": 3,
+     "hits": 4,
      "block": "",
      "heal": "",
      "status": ""
@@ -23334,7 +23334,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Area Attack. Deal 10 damage. Assassinate.\nExecute all below 25% HP (bosses take 30).\nExecute: +1 Energy\nVanish",
+     "text": "Area Attack. Deal 10 damage. Assassinate.\nExecute all below 25% HP (bosses take 30).\nExecute or kill: +1 Energy\nVanish",
      "dmg": 10,
      "hits": 1,
      "block": "",
@@ -23343,7 +23343,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Area Attack. Deal 13 damage. Assassinate.\nExecute all below 30% HP (bosses take 40).\nExecute: +1 Energy\nVanish",
+     "text": "Area Attack. Deal 13 damage. Assassinate.\nExecute all below 30% HP (bosses take 40).\nExecute or kill: +1 Energy\nVanish",
      "dmg": 13,
      "hits": 1,
      "block": "",
@@ -23352,7 +23352,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Area Attack. Deal 15 damage. Assassinate.\nExecute all below 30% HP (bosses take 45).\nExecute: +1 Energy\nVanish",
+     "text": "Area Attack. Deal 15 damage. Assassinate.\nExecute all below 30% HP (bosses take 45).\nExecute or kill: +1 Energy\nVanish",
      "dmg": 15,
      "hits": 1,
      "block": "",
@@ -23361,7 +23361,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Area Attack. Deal 20 damage. Assassinate.\nExecute all below 35% HP (bosses take 60).\nExecute: +1 Energy\nVanish",
+     "text": "Area Attack. Deal 20 damage. Assassinate.\nExecute all below 35% HP (bosses take 60).\nExecute or kill: +1 Energy\nVanish",
      "dmg": 20,
      "hits": 1,
      "block": "",
@@ -24999,7 +24999,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 8 Block.\nApply 1 Poison to ALL enemies.\nHeal 2 HP.",
+     "text": "The hero gains 8 Block. Apply 1 Poison to ALL enemies. Heal 2 HP.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -25008,7 +25008,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 11 Block.\nApply 2 Poison to ALL enemies.\nHeal 2 HP.",
+     "text": "The hero gains 11 Block. Apply 2 Poison to ALL enemies. Heal 2 HP.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -25017,7 +25017,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 12 Block.\nApply 2 Poison to ALL enemies.\nHeal 3 HP.",
+     "text": "The hero gains 12 Block. Apply 2 Poison to ALL enemies. Heal 3 HP.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -25026,7 +25026,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 17 Block.\nApply 3 Poison to ALL enemies.\nHeal 3 HP.",
+     "text": "The hero gains 17 Block. Apply 3 Poison to ALL enemies. Heal 3 HP.",
      "dmg": "",
      "hits": "",
      "block": 17,
@@ -25691,8 +25691,8 @@
      "status": ""
     },
     "F": {
-     "cost": 3,
-     "text": "Until the end of the fight: After an Outbreak, the Infection starts over with 150% of its Virulence.\nVanish",
+     "cost": 2,
+     "text": "Until the end of the fight: After an Outbreak, the Infection starts over with 100% of its Virulence.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -25700,8 +25700,8 @@
      "status": ""
     },
     "FU": {
-     "cost": 2,
-     "text": "Until the end of the fight: After an Outbreak, the Infection starts over with 150% of its Virulence.\nVanish",
+     "cost": 1,
+     "text": "Until the end of the fight: After an Outbreak, the Infection starts over with 100% of its Virulence.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -26052,7 +26052,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Until the end of the fight: Infected enemies deal 1.5% less damage per Virulence (max 45%).\nVanish",
+     "text": "Until the end of the fight: Infected enemies deal 2% less damage per Virulence (max 45%).\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -26061,7 +26061,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Until the end of the fight: Infected enemies deal 1.5% less damage per Virulence (max 60%).\nVanish",
+     "text": "Until the end of the fight: Infected enemies deal 2% less damage per Virulence (max 60%).\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -26079,7 +26079,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.",
+     "text": "The hero gains 6 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -26088,7 +26088,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26097,7 +26097,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26106,7 +26106,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 14 Block.",
+     "text": "The hero gains 14 Block.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -26124,7 +26124,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 4 Block.\nDraw 1 card.",
+     "text": "The hero gains 4 Block.\nDraw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -26133,7 +26133,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 6 Block.\nDraw 1 card.",
+     "text": "The hero gains 6 Block.\nDraw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -26142,7 +26142,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 6 Block.\nDraw 2 cards.",
+     "text": "The hero gains 6 Block.\nDraw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -26151,7 +26151,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 9 Block.\nDraw 2 cards.",
+     "text": "The hero gains 9 Block.\nDraw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26304,7 +26304,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 9 Block.\nHeal 3 HP.",
+     "text": "The hero gains 9 Block.\nHeal 3 HP.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26313,7 +26313,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 12 Block.\nHeal 3 HP.",
+     "text": "The hero gains 12 Block.\nHeal 3 HP.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -26322,7 +26322,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 14 Block.\nHeal 5 HP.",
+     "text": "The hero gains 14 Block.\nHeal 5 HP.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -26331,7 +26331,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 18 Block.\nHeal 5 HP.",
+     "text": "The hero gains 18 Block.\nHeal 5 HP.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -26574,7 +26574,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nGain 1 Momentum.",
+     "text": "The hero gains 6 Block.\nGain 1 Momentum.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -26583,7 +26583,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.\nGain 1 Momentum.",
+     "text": "The hero gains 8 Block.\nGain 1 Momentum.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -26592,7 +26592,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nGain 2 Momentum.",
+     "text": "The hero gains 9 Block.\nGain 2 Momentum.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26601,7 +26601,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.\nGain 2 Momentum.",
+     "text": "The hero gains 12 Block.\nGain 2 Momentum.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -26619,7 +26619,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nApply 5 Mark to a random enemy.",
+     "text": "The hero gains 6 Block.\nApply 5 Mark to a random enemy.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -26628,7 +26628,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.\nApply 5 Mark to a random enemy.",
+     "text": "The hero gains 8 Block.\nApply 5 Mark to a random enemy.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -26637,7 +26637,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nApply 8 Mark to a random enemy.",
+     "text": "The hero gains 9 Block.\nApply 8 Mark to a random enemy.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26646,7 +26646,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.\nApply 8 Mark to a random enemy.",
+     "text": "The hero gains 12 Block.\nApply 8 Mark to a random enemy.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -26754,7 +26754,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.\nThe hero gains 5 Cover.",
+     "text": "The hero gains 5 Block.\nThe hero gains 5 Cover.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -26763,7 +26763,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block.\nThe hero gains 6 Cover.",
+     "text": "The hero gains 7 Block.\nThe hero gains 6 Cover.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -26772,7 +26772,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.\nThe hero gains 8 Cover.",
+     "text": "The hero gains 8 Block.\nThe hero gains 8 Cover.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -26781,7 +26781,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block.\nThe hero gains 9 Cover.",
+     "text": "The hero gains 11 Block.\nThe hero gains 9 Cover.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -27339,7 +27339,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block. Apply 10 Mark to every enemy that intends to attack the hero.",
+     "text": "The hero gains 5 Block. Apply 10 Mark to every enemy that intends to attack the hero.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -27348,7 +27348,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block. Apply 15 Mark to every enemy that intends to attack the hero.",
+     "text": "The hero gains 7 Block. Apply 15 Mark to every enemy that intends to attack the hero.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -27357,7 +27357,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block. Apply 15 Mark to every enemy that intends to attack the hero.",
+     "text": "The hero gains 8 Block. Apply 15 Mark to every enemy that intends to attack the hero.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -27366,7 +27366,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block. Apply 23 Mark to every enemy that intends to attack the hero.",
+     "text": "The hero gains 11 Block. Apply 23 Mark to every enemy that intends to attack the hero.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -27699,7 +27699,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 10 Block. At the start of your next turn: gain 1 Energy.",
+     "text": "The hero gains 10 Block. At the start of your next turn: gain 1 Energy.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -27708,7 +27708,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 13 Block. At the start of your next turn: gain 1 Energy.",
+     "text": "The hero gains 13 Block. At the start of your next turn: gain 1 Energy.",
      "dmg": "",
      "hits": "",
      "block": 13,
@@ -27717,7 +27717,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 15 Block. At the start of your next turn: gain 1 Energy.",
+     "text": "The hero gains 15 Block. At the start of your next turn: gain 1 Energy.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -27726,7 +27726,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 20 Block. At the start of your next turn: gain 1 Energy.",
+     "text": "The hero gains 20 Block. At the start of your next turn: gain 1 Energy.",
      "dmg": "",
      "hits": "",
      "block": 20,
@@ -29274,7 +29274,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.\nYou gain 2 Thundercloud.",
+     "text": "The hero gains 5 Block.\nYou gain 2 Thundercloud.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -29283,7 +29283,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block.\nYou gain 2 Thundercloud.",
+     "text": "The hero gains 7 Block.\nYou gain 2 Thundercloud.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -29292,7 +29292,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.\nYou gain 3 Thundercloud.",
+     "text": "The hero gains 8 Block.\nYou gain 3 Thundercloud.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -29301,7 +29301,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block.\nYou gain 3 Thundercloud.",
+     "text": "The hero gains 11 Block.\nYou gain 3 Thundercloud.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -29364,7 +29364,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.\nAdd 1 Spark Arrow to your hand.",
+     "text": "The hero gains 5 Block.\nAdd 1 Spark Arrow to your hand.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -29373,7 +29373,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block.\nAdd 1 Spark Arrow to your hand.",
+     "text": "The hero gains 7 Block.\nAdd 1 Spark Arrow to your hand.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -29382,7 +29382,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.\nAdd 1 Spark Arrow to your hand.",
+     "text": "The hero gains 8 Block.\nAdd 1 Spark Arrow to your hand.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -29391,7 +29391,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block.\nAdd 1 Spark Arrow to your hand.",
+     "text": "The hero gains 11 Block.\nAdd 1 Spark Arrow to your hand.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -29409,7 +29409,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 4 Block.\n+2 Block for every card you played this turn.",
+     "text": "The hero gains 4 Block. +2 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -29418,7 +29418,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 6 Block.\n+2 Block for every card you played this turn.",
+     "text": "The hero gains 6 Block. +2 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -29427,7 +29427,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 6 Block.\n+3 Block for every card you played this turn.",
+     "text": "The hero gains 6 Block. +3 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -29436,7 +29436,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 9 Block.\n+3 Block for every card you played this turn.",
+     "text": "The hero gains 9 Block. +3 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -29454,7 +29454,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block. You gain 1 Thundercloud for every Spark Arrow you played this turn.",
+     "text": "The hero gains 6 Block. You gain 1 Thundercloud for every Spark Arrow you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -29463,7 +29463,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block. You gain 1 Thundercloud for every Spark Arrow you played this turn.",
+     "text": "The hero gains 8 Block. You gain 1 Thundercloud for every Spark Arrow you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -29472,7 +29472,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block. You gain 2 Thundercloud for every Spark Arrow you played this turn.",
+     "text": "The hero gains 9 Block. You gain 2 Thundercloud for every Spark Arrow you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -29481,7 +29481,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block. You gain 2 Thundercloud for every Spark Arrow you played this turn.",
+     "text": "The hero gains 12 Block. You gain 2 Thundercloud for every Spark Arrow you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -30489,7 +30489,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 9 Block.\n+2 Block for every Spark Arrow in your hand.",
+     "text": "The hero gains 9 Block. +2 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -30498,7 +30498,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 12 Block.\n+2 Block for every Spark Arrow in your hand.",
+     "text": "The hero gains 12 Block. +2 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -30507,7 +30507,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 14 Block.\n+3 Block for every Spark Arrow in your hand.",
+     "text": "The hero gains 14 Block. +3 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -30516,7 +30516,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 18 Block.\n+3 Block for every Spark Arrow in your hand.",
+     "text": "The hero gains 18 Block. +3 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -30624,7 +30624,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain Block equal to twice your Thundercloud (at least 8, max 40). Now: 8",
+     "text": "Gain Block equal to twice your Thundercloud (at least 8, max 40).",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -30633,7 +30633,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain Block equal to twice your Thundercloud (at least 12, max 40). Now: 12",
+     "text": "Gain Block equal to twice your Thundercloud (at least 12, max 40).",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -30642,7 +30642,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain Block equal to 3x your Thundercloud (at least 8, max 40). Now: 8",
+     "text": "Gain Block equal to 3x your Thundercloud (at least 8, max 40).",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -30651,7 +30651,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain Block equal to 3x your Thundercloud (at least 12, max 40). Now: 12",
+     "text": "Gain Block equal to 3x your Thundercloud (at least 12, max 40).",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -30984,7 +30984,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "ALL heroes gain 3 Block for every Spark Arrow you played this turn (at least 6). Now: 6",
+     "text": "ALL heroes gain 3 Block for every Spark Arrow you played this turn (at least 6).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -30993,7 +30993,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "ALL heroes gain 4 Block for every Spark Arrow you played this turn (at least 6). Now: 6",
+     "text": "ALL heroes gain 4 Block for every Spark Arrow you played this turn (at least 6).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31002,7 +31002,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "ALL heroes gain 5 Block for every Spark Arrow you played this turn (at least 6). Now: 6",
+     "text": "ALL heroes gain 5 Block for every Spark Arrow you played this turn (at least 6).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31011,7 +31011,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "ALL heroes gain 6 Block for every Spark Arrow you played this turn (at least 6). Now: 6",
+     "text": "ALL heroes gain 6 Block for every Spark Arrow you played this turn (at least 6).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31164,7 +31164,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Spend all Momentum: add 1 Spark Arrow and gain 1 Thundercloud per Momentum.\nVanish",
+     "text": "Spend all Momentum. For each Momentum spent: add 1 Spark Arrow and gain 1 Thundercloud.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31173,7 +31173,7 @@
     },
     "U": {
      "cost": 0,
-     "text": "Spend all Momentum: add 1 Spark Arrow and gain 1 Thundercloud per Momentum.\nVanish",
+     "text": "Spend all Momentum. For each Momentum spent: add 1 Spark Arrow and gain 1 Thundercloud.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31182,7 +31182,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Spend all Momentum: add 1 Spark Arrow and gain 2 Thundercloud per Momentum.\nVanish",
+     "text": "Spend all Momentum. For each Momentum spent: add 1 Spark Arrow and gain 2 Thundercloud.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31191,7 +31191,7 @@
     },
     "FU": {
      "cost": 0,
-     "text": "Spend all Momentum: add 1 Spark Arrow and gain 2 Thundercloud per Momentum.\nVanish",
+     "text": "Spend all Momentum. For each Momentum spent: add 1 Spark Arrow and gain 2 Thundercloud.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -31794,7 +31794,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 11 Block.",
+     "text": "The hero gains 11 Block.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -31803,7 +31803,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 14 Block.",
+     "text": "The hero gains 14 Block.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -31812,7 +31812,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 17 Block.",
+     "text": "The hero gains 17 Block.",
      "dmg": "",
      "hits": "",
      "block": 17,
@@ -31821,7 +31821,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 21 Block.",
+     "text": "The hero gains 21 Block.",
      "dmg": "",
      "hits": "",
      "block": 21,
@@ -31974,7 +31974,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nThe hero gains 2 Portal.",
+     "text": "The hero gains 6 Block.\nThe hero gains 2 Portal.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -31983,7 +31983,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.\nThe hero gains 2 Portal.",
+     "text": "The hero gains 8 Block.\nThe hero gains 2 Portal.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -31992,7 +31992,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nThe hero gains 3 Portal.",
+     "text": "The hero gains 9 Block.\nThe hero gains 3 Portal.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -32001,7 +32001,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.\nThe hero gains 3 Portal.",
+     "text": "The hero gains 12 Block.\nThe hero gains 3 Portal.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -32694,7 +32694,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 8 Block.\nIf the hero is an ally, you gain 8 Block too.",
+     "text": "The hero gains 8 Block. If the hero is an ally, you gain 8 Block too.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -32703,7 +32703,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 11 Block. If the hero is an ally, you gain 11 Block too.",
+     "text": "The hero gains 11 Block. If the hero is an ally, you gain 11 Block too.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -32712,7 +32712,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 12 Block. If the hero is an ally, you gain 12 Block too.",
+     "text": "The hero gains 12 Block. If the hero is an ally, you gain 12 Block too.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -32721,7 +32721,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 17 Block. If the hero is an ally, you gain 17 Block too.",
+     "text": "The hero gains 17 Block. If the hero is an ally, you gain 17 Block too.",
      "dmg": "",
      "hits": "",
      "block": 17,
@@ -32784,7 +32784,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 7 Block. At the start of your next turn, the hero gains 7 Block.",
+     "text": "The hero gains 7 Block. At the start of your next turn, the hero gains 7 Block.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -32793,7 +32793,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 9 Block. At the start of your next turn, the hero gains 9 Block.",
+     "text": "The hero gains 9 Block. At the start of your next turn, the hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -32802,7 +32802,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 11 Block. At the start of your next turn, the hero gains 11 Block.",
+     "text": "The hero gains 11 Block. At the start of your next turn, the hero gains 11 Block.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -32811,7 +32811,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 14 Block. At the start of your next turn, the hero gains 14 Block.",
+     "text": "The hero gains 14 Block. At the start of your next turn, the hero gains 14 Block.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -33999,7 +33999,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.",
+     "text": "The hero gains 6 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -34008,7 +34008,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -34017,7 +34017,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -34026,7 +34026,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 14 Block.",
+     "text": "The hero gains 14 Block.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -34179,7 +34179,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 8 Block.\nRemove 1 debuff from the target.",
+     "text": "The hero gains 8 Block.\nRemove 1 debuff from the target.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -34188,7 +34188,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 12 Block.\nRemove 1 debuff from the target.",
+     "text": "The hero gains 12 Block.\nRemove 1 debuff from the target.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -34197,7 +34197,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 12 Block.\nRemove 1 debuff from the target.",
+     "text": "The hero gains 12 Block.\nRemove 1 debuff from the target.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -34206,7 +34206,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 18 Block.\nRemove 1 debuff from the target.",
+     "text": "The hero gains 18 Block.\nRemove 1 debuff from the target.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -34494,7 +34494,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block. The next enemy that hits the target gets 3 Burn.",
+     "text": "The hero gains 6 Block. The next enemy that hits the target gets 3 Burn.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -34503,7 +34503,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 10 Block. The next enemy that hits the target gets 5 Burn.",
+     "text": "The hero gains 10 Block. The next enemy that hits the target gets 5 Burn.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -34512,7 +34512,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block. The next enemy that hits the target gets 5 Burn.",
+     "text": "The hero gains 9 Block. The next enemy that hits the target gets 5 Burn.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -34521,7 +34521,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 15 Block. The next enemy that hits the target gets 8 Burn.",
+     "text": "The hero gains 15 Block. The next enemy that hits the target gets 8 Burn.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -34539,7 +34539,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block. The next enemy that hits the target gets 2 Ice.",
+     "text": "The hero gains 6 Block. The next enemy that hits the target gets 2 Ice.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -34548,7 +34548,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 10 Block. The next enemy that hits the target gets 3 Ice.",
+     "text": "The hero gains 10 Block. The next enemy that hits the target gets 3 Ice.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -34557,7 +34557,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block. The next enemy that hits the target gets 3 Ice.",
+     "text": "The hero gains 9 Block. The next enemy that hits the target gets 3 Ice.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -34566,7 +34566,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 15 Block. The next enemy that hits the target gets 5 Ice.",
+     "text": "The hero gains 15 Block. The next enemy that hits the target gets 5 Ice.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -34719,7 +34719,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block. The next enemy that hits the target takes 4–7 damage.",
+     "text": "The hero gains 6 Block. The next enemy that hits the target takes 4–7 damage.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -34728,7 +34728,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 10 Block. The next enemy that hits the target takes 6–10 damage.",
+     "text": "The hero gains 10 Block. The next enemy that hits the target takes 6–10 damage.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -34737,7 +34737,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block. The next enemy that hits the target takes 6–11 damage.",
+     "text": "The hero gains 9 Block. The next enemy that hits the target takes 6–11 damage.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -34746,7 +34746,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 15 Block. The next enemy that hits the target takes 9–15 damage.",
+     "text": "The hero gains 15 Block. The next enemy that hits the target takes 9–15 damage.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -35214,7 +35214,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 16 Block.\nIf an enemy is Frozen: +8 Block.",
+     "text": "The hero gains 16 Block.\nIf an enemy is Frozen: +8 Block.",
      "dmg": "",
      "hits": "",
      "block": 16,
@@ -35223,7 +35223,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 20 Block.\nIf an enemy is Frozen: +12 Block.",
+     "text": "The hero gains 20 Block.\nIf an enemy is Frozen: +12 Block.",
      "dmg": "",
      "hits": "",
      "block": 20,
@@ -35232,7 +35232,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 24 Block.\nIf an enemy is Frozen: +12 Block.",
+     "text": "The hero gains 24 Block.\nIf an enemy is Frozen: +12 Block.",
      "dmg": "",
      "hits": "",
      "block": 24,
@@ -35241,7 +35241,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 30 Block.\nIf an enemy is Frozen: +18 Block.",
+     "text": "The hero gains 30 Block.\nIf an enemy is Frozen: +18 Block.",
      "dmg": "",
      "hits": "",
      "block": 30,
@@ -35754,7 +35754,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Gain 18 Block. Your next 3 elemental cards gain 2 to their element (Burn, Ice or Lightning damage per hit).",
+     "text": "The hero gains 18 Block. Your next 3 elemental cards gain 2 to their element (Burn, Ice or Lightning damage per hit).",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -35763,7 +35763,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Gain 24 Block. Your next 3 elemental cards gain 3 to their element (Burn, Ice or Lightning damage per hit).",
+     "text": "The hero gains 24 Block. Your next 3 elemental cards gain 3 to their element (Burn, Ice or Lightning damage per hit).",
      "dmg": "",
      "hits": "",
      "block": 24,
@@ -35772,7 +35772,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Gain 27 Block. Your next 3 elemental cards gain 2 to their element (Burn, Ice or Lightning damage per hit).",
+     "text": "The hero gains 27 Block. Your next 3 elemental cards gain 2 to their element (Burn, Ice or Lightning damage per hit).",
      "dmg": "",
      "hits": "",
      "block": 27,
@@ -35781,7 +35781,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Gain 36 Block. Your next 3 elemental cards gain 3 to their element (Burn, Ice or Lightning damage per hit).",
+     "text": "The hero gains 36 Block. Your next 3 elemental cards gain 3 to their element (Burn, Ice or Lightning damage per hit).",
      "dmg": "",
      "hits": "",
      "block": 36,
@@ -36159,7 +36159,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nIn Bear Spirit: +4 Block.",
+     "text": "The hero gains 6 Block.\nIn Bear Spirit: +4 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -36168,7 +36168,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 10 Block.\nIn Bear Spirit: +5 Block.",
+     "text": "The hero gains 10 Block.\nIn Bear Spirit: +5 Block.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -36177,7 +36177,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nIn Bear Spirit: +6 Block.",
+     "text": "The hero gains 9 Block.\nIn Bear Spirit: +6 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -36186,7 +36186,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 15 Block.\nIn Bear Spirit: +8 Block.",
+     "text": "The hero gains 15 Block.\nIn Bear Spirit: +8 Block.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -36699,7 +36699,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nIn Raven Spirit: the target also draws 1 card.",
+     "text": "The hero gains 6 Block.\nIn Raven Spirit: the target also draws 1 card.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -36708,7 +36708,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 9 Block.\nIn Raven Spirit: the target also draws 1 card.",
+     "text": "The hero gains 9 Block.\nIn Raven Spirit: the target also draws 1 card.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -36717,7 +36717,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nIn Raven Spirit: the target also draws 1 card.",
+     "text": "The hero gains 9 Block.\nIn Raven Spirit: the target also draws 1 card.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -36726,7 +36726,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 14 Block.\nIn Raven Spirit: the target also draws 1 card.",
+     "text": "The hero gains 14 Block.\nIn Raven Spirit: the target also draws 1 card.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -37194,7 +37194,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Next Spirit Card (also in hand) gets: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.",
+     "text": "The next Spirit Card you play gets: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -37203,7 +37203,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Next 2 Spirit Cards (also in hand) get: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.",
+     "text": "The next 2 Spirit Cards you play get: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -37211,8 +37211,8 @@
      "status": ""
     },
     "F": {
-     "cost": 0,
-     "text": "Next Spirit Card (also in hand) gets: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.",
+     "cost": 1,
+     "text": "The next Spirit Card you play gets: Wolf +2 Weak and Vulnerable; Bear +12 Block; Deer +11 heal; Raven +3 draw; Spider +9 Poison.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -37220,8 +37220,8 @@
      "status": ""
     },
     "FU": {
-     "cost": 0,
-     "text": "Next 2 Spirit Cards (also in hand) get: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.",
+     "cost": 1,
+     "text": "The next 2 Spirit Cards you play get: Wolf +2 Weak and Vulnerable; Bear +12 Block; Deer +11 heal; Raven +3 draw; Spider +9 Poison.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -37914,7 +37914,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 12 Block.\nIn Spider Spirit: apply 3 Poison to ALL enemies.",
+     "text": "The hero gains 12 Block.\nIn Spider Spirit: apply 3 Poison to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -37923,7 +37923,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 16 Block.\nIn Spider Spirit: apply 3 Poison to ALL enemies.",
+     "text": "The hero gains 16 Block.\nIn Spider Spirit: apply 3 Poison to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 16,
@@ -37932,7 +37932,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 18 Block.\nIn Spider Spirit: apply 5 Poison to ALL enemies.",
+     "text": "The hero gains 18 Block.\nIn Spider Spirit: apply 5 Poison to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -37941,7 +37941,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 24 Block.\nIn Spider Spirit: apply 5 Poison to ALL enemies.",
+     "text": "The hero gains 24 Block.\nIn Spider Spirit: apply 5 Poison to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 24,
@@ -38958,7 +38958,7 @@
     },
     "U": {
      "cost": 0,
-     "text": "Choose a Primal Card and add it to your hand.",
+     "text": "Choose an upgraded Primal Card and add it to your hand.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -40974,7 +40974,7 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Until the end of the fight: Heal the hero 5% max HP each turn, +5% every 2nd tick. At full HP: next attack +5 damage.\nVanish",
+     "text": "Until the end of the fight: Heal the hero 5% max HP each turn, +5% every 2nd turn. At full HP: next attack +5 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -40983,7 +40983,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Until the end of the fight: Heal the hero 7% max HP each turn, +7% every 2nd tick. At full HP: next attack +8 damage.\nVanish",
+     "text": "Until the end of the fight: Heal the hero 7% max HP each turn, +7% every 2nd turn. At full HP: next attack +8 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -40992,7 +40992,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Until the end of the fight: Heal the hero 5% max HP each turn, +5% every 2nd tick. At full HP: next attack +5 damage.\nVanish",
+     "text": "Until the end of the fight: Heal the hero 5% max HP each turn, +5% every 2nd turn. At full HP: next attack +5 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -41001,7 +41001,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Until the end of the fight: Heal the hero 7% max HP each turn, +7% every 2nd tick. At full HP: next attack +8 damage.\nVanish",
+     "text": "Until the end of the fight: Heal the hero 7% max HP each turn, +7% every 2nd turn. At full HP: next attack +8 damage.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -43188,7 +43188,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Until the end of the fight: Deal 50% of HP you restore as damage to the front enemy.\nVanish",
+     "text": "Until the end of the fight: Deal 60% of HP you restore as damage to the front enemy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -43206,7 +43206,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Until the end of the fight: Deal 75% of HP you restore as damage to the front enemy.\nVanish",
+     "text": "Until the end of the fight: Deal 90% of HP you restore as damage to the front enemy.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -47814,7 +47814,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.",
+     "text": "The hero gains 6 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -47823,7 +47823,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -47832,7 +47832,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.",
+     "text": "The hero gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -47841,7 +47841,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 14 Block.",
+     "text": "The hero gains 14 Block.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -47994,23 +47994,14 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Deal 6 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
-     "dmg": 6,
+     "text": "Deal 7 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
+     "dmg": 7,
      "hits": 1,
      "block": "",
      "heal": "",
      "status": "Corruption 1"
     },
     "U": {
-     "cost": 2,
-     "text": "Deal 8 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
-     "dmg": 8,
-     "hits": 1,
-     "block": "",
-     "heal": "",
-     "status": "Corruption 1"
-    },
-    "F": {
      "cost": 2,
      "text": "Deal 9 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
      "dmg": 9,
@@ -48019,10 +48010,19 @@
      "heal": "",
      "status": "Corruption 1"
     },
+    "F": {
+     "cost": 2,
+     "text": "Deal 11 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
+     "dmg": 11,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": "Corruption 1"
+    },
     "FU": {
      "cost": 2,
-     "text": "Deal 12 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
-     "dmg": 12,
+     "text": "Deal 14 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage",
+     "dmg": 14,
      "hits": 1,
      "block": "",
      "heal": "",
@@ -48264,7 +48264,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nWhisper: the hero with the least Block gains 4 Block.",
+     "text": "The hero gains 6 Block.\nWhisper: the hero with the least Block gains 4 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -48273,7 +48273,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.\nWhisper: the hero with the least Block gains 6 Block.",
+     "text": "The hero gains 8 Block.\nWhisper: the hero with the least Block gains 6 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -48282,7 +48282,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nWhisper: the hero with the least Block gains 6 Block.",
+     "text": "The hero gains 9 Block.\nWhisper: the hero with the least Block gains 6 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -48291,7 +48291,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.\nWhisper: the hero with the least Block gains 9 Block.",
+     "text": "The hero gains 12 Block.\nWhisper: the hero with the least Block gains 9 Block.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -48597,7 +48597,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Follow up (50%): Evil Thoughts. Draw 2 cards. +2 Corruption\n100: Corruption → draw 2",
+     "text": "Follow up (50%): Evil Thoughts. Draw 2 cards. +2 Corruption\n100: Corruption → draw 3",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -48606,7 +48606,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Follow up (70%): Evil Thoughts+. Draw 2 cards. +2 Corruption\n100: Corruption → draw 2",
+     "text": "Follow up (70%): Evil Thoughts+. Draw 2 cards. +2 Corruption\n100: Corruption → draw 3",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -48668,7 +48668,7 @@
    "target": "Self only",
    "v": {
     "N": {
-     "cost": 3,
+     "cost": 2,
      "text": "Gain 14 Block.\n−5 Corruption",
      "dmg": "",
      "hits": "",
@@ -48677,7 +48677,7 @@
      "status": "Corruption -5"
     },
     "U": {
-     "cost": 3,
+     "cost": 2,
      "text": "Gain 16 Block.\n−6 Corruption",
      "dmg": "",
      "hits": "",
@@ -48686,7 +48686,7 @@
      "status": "Corruption -6"
     },
     "F": {
-     "cost": 3,
+     "cost": 2,
      "text": "Gain 21 Block.\n−5 Corruption",
      "dmg": "",
      "hits": "",
@@ -48695,7 +48695,7 @@
      "status": "Corruption -5"
     },
     "FU": {
-     "cost": 3,
+     "cost": 2,
      "text": "Gain 24 Block.\n−6 Corruption",
      "dmg": "",
      "hits": "",
@@ -50154,7 +50154,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Until the end of the fight: All your cards gain Vanish and deal +0.5% damage per Corruption.\nVanish",
+     "text": "Until the end of the fight: All your cards gain Vanish and deal +2% damage per 4 Corruption.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -50163,7 +50163,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Initiate. Until the end of the fight: All your cards gain Vanish and deal +0.5% damage per Corruption.\nVanish",
+     "text": "Initiate. Until the end of the fight: All your cards gain Vanish and deal +2% damage per 4 Corruption.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -50172,7 +50172,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Until the end of the fight: All your cards gain Vanish and deal +0.75% damage per Corruption.\nVanish",
+     "text": "Until the end of the fight: All your cards gain Vanish and deal +3% damage per 4 Corruption.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -50181,7 +50181,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Initiate. Until the end of the fight: All your cards gain Vanish and deal +0.75% damage per Corruption.\nVanish",
+     "text": "Initiate. Until the end of the fight: All your cards gain Vanish and deal +3% damage per 4 Corruption.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -50334,7 +50334,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 4 Block.\nReverie.",
+     "text": "The hero gains 4 Block.\nReverie.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -50343,7 +50343,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 6 Block.\nReverie.",
+     "text": "The hero gains 6 Block.\nReverie.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -50352,7 +50352,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 6 Block.\nReverie.",
+     "text": "The hero gains 6 Block.\nReverie.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -50361,7 +50361,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 9 Block.\nReverie.",
+     "text": "The hero gains 9 Block.\nReverie.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -50469,7 +50469,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 6 Block.\nApply 1 Dream to ALL enemies.",
+     "text": "The hero gains 6 Block.\nApply 1 Dream to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -50478,7 +50478,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 8 Block.\nApply 2 Dream to ALL enemies.",
+     "text": "The hero gains 8 Block.\nApply 2 Dream to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -50487,7 +50487,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 9 Block.\nApply 2 Dream to ALL enemies.",
+     "text": "The hero gains 9 Block.\nApply 2 Dream to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -50496,7 +50496,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 12 Block.\nApply 3 Dream to ALL enemies.",
+     "text": "The hero gains 12 Block.\nApply 3 Dream to ALL enemies.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -50604,7 +50604,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block. At the start of the next round the hero draws 1 extra card.",
+     "text": "The hero gains 5 Block. At the start of the next round the hero draws 1 extra card.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -50613,7 +50613,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block. At the start of the next round the hero draws 1 extra card.",
+     "text": "The hero gains 7 Block. At the start of the next round the hero draws 1 extra card.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -50622,7 +50622,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block. At the start of the next round the hero draws 1 extra card.",
+     "text": "The hero gains 8 Block. At the start of the next round the hero draws 1 extra card.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -50631,7 +50631,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block. At the start of the next round the hero draws 1 extra card.",
+     "text": "The hero gains 11 Block. At the start of the next round the hero draws 1 extra card.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -52719,7 +52719,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 6 Block.\nGain 1 Depth.",
+     "text": "The hero gains 6 Block.\nGain 1 Depth.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -52728,7 +52728,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 9 Block.\nGain 2 Depth.",
+     "text": "The hero gains 9 Block.\nGain 2 Depth.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -52737,7 +52737,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 9 Block.\nGain 2 Depth.",
+     "text": "The hero gains 9 Block.\nGain 2 Depth.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -52746,7 +52746,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 14 Block.\nGain 3 Depth.",
+     "text": "The hero gains 14 Block.\nGain 3 Depth.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -53889,7 +53889,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 7 Block.\nGain 5 Depth.",
+     "text": "The hero gains 7 Block.\nGain 5 Depth.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -53898,7 +53898,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 10 Block.\nGain 6 Depth.",
+     "text": "The hero gains 10 Block.\nGain 6 Depth.",
      "dmg": "",
      "hits": "",
      "block": 10,
@@ -53907,7 +53907,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 11 Block.\nGain 8 Depth.",
+     "text": "The hero gains 11 Block.\nGain 8 Depth.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -53916,7 +53916,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 15 Block.\nGain 9 Depth.",
+     "text": "The hero gains 15 Block.\nGain 9 Depth.",
      "dmg": "",
      "hits": "",
      "block": 15,
@@ -54879,7 +54879,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 4 Block. The hero gains 1 Ward.\nIn Melancholy: 1 more Ward.",
+     "text": "The hero gains 4 Block. The hero gains 1 Ward.\nIn Melancholy: 1 more Ward.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -54888,7 +54888,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 4 Block. The hero gains 2 Ward.\nIn Melancholy: 1 more Ward.",
+     "text": "The hero gains 4 Block. The hero gains 2 Ward.\nIn Melancholy: 1 more Ward.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -54897,7 +54897,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 6 Block. The hero gains 1 Ward.\nIn Melancholy: 1 more Ward.",
+     "text": "The hero gains 6 Block. The hero gains 1 Ward.\nIn Melancholy: 1 more Ward.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -54906,7 +54906,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 6 Block. The hero gains 2 Ward.\nIn Melancholy: 1 more Ward.",
+     "text": "The hero gains 6 Block. The hero gains 2 Ward.\nIn Melancholy: 1 more Ward.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -54924,7 +54924,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 5 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
+     "text": "The hero gains 5 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -54933,7 +54933,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 8 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
+     "text": "The hero gains 8 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -54942,7 +54942,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 8 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
+     "text": "The hero gains 8 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -54951,7 +54951,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 12 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
+     "text": "The hero gains 12 Block.\nIn Melancholy: also remove 1 debuff from the hero.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -55194,7 +55194,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 3 Block.\nDraw 1 card.",
+     "text": "The hero gains 3 Block.\nDraw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 3,
@@ -55203,7 +55203,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 5 Block.\nDraw 1 card.",
+     "text": "The hero gains 5 Block.\nDraw 1 card.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -55212,7 +55212,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 5 Block.\nDraw 2 cards.",
+     "text": "The hero gains 5 Block.\nDraw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -55221,7 +55221,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 8 Block.\nDraw 2 cards.",
+     "text": "The hero gains 8 Block.\nDraw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -55239,7 +55239,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.",
+     "text": "The hero gains 5 Block.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -55248,7 +55248,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 7 Block.",
+     "text": "The hero gains 7 Block.",
      "dmg": "",
      "hits": "",
      "block": 7,
@@ -55257,7 +55257,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -55266,7 +55266,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 11 Block.",
+     "text": "The hero gains 11 Block.",
      "dmg": "",
      "hits": "",
      "block": 11,
@@ -56724,7 +56724,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.",
+     "text": "The hero gains 5 Block.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -56733,7 +56733,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -56742,7 +56742,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -56751,7 +56751,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.",
+     "text": "The hero gains 12 Block.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -58614,7 +58614,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 4 Block.\nIf the hero is in the Spotlight: +4 Block.",
+     "text": "The hero gains 4 Block.\nIf the hero is in the Spotlight: +4 Block.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -58623,7 +58623,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 6 Block.\nIf the hero is in the Spotlight: +5 Block.",
+     "text": "The hero gains 6 Block.\nIf the hero is in the Spotlight: +5 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -58632,7 +58632,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 6 Block.\nIf the hero is in the Spotlight: +6 Block.",
+     "text": "The hero gains 6 Block.\nIf the hero is in the Spotlight: +6 Block.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -58641,7 +58641,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 9 Block.\nIf the hero is in the Spotlight: +8 Block.",
+     "text": "The hero gains 9 Block.\nIf the hero is in the Spotlight: +8 Block.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -58839,7 +58839,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 5 Block.",
+     "text": "The hero gains 5 Block.",
      "dmg": "",
      "hits": "",
      "block": 5,
@@ -58848,7 +58848,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -58857,7 +58857,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 8 Block.",
+     "text": "The hero gains 8 Block.",
      "dmg": "",
      "hits": "",
      "block": 8,
@@ -58866,7 +58866,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 12 Block.",
+     "text": "The hero gains 12 Block.",
      "dmg": "",
      "hits": "",
      "block": 12,
