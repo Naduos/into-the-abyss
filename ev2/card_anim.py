@@ -7,6 +7,7 @@ _CA += ['barbarian', 'gladiator']   # braucht templar.js (gemeinsame Ritterkarte
 _CA += ['assassin']   # Nightblade samt gemeinsamen Assassin-Karten in eigener Fassung
 _CA += ['celestial']   # samt gemeinsamen Mage-Karten in eigener Fassung
 _CA += ['thief']   # samt gemeinsamen Assassin-Karten in eigener Fassung
+_CA += ['knockout']   # samt gemeinsamen Brawler-Karten und Baukasten CABR fuer Drunken Master und Nightfighter (beide noch nicht eingebaut)
 _CA += ['buddy']   # neutrale Karte Buddy, ein Eintrag fuer alle Figuren
 _CA += ['../trapart']   # Fallen am Boden: nach allen Klassen (haengt sich an deren Fallenkarten), neue Klassen davor eintragen
 _CA += ['dim']   # zuletzt: wartende Helden erst nach ihrer Animation abdunkeln

@@ -462,6 +462,77 @@ Gemeinsame Mage-Karten in dieser Fassung:
 
 Funke, Blitz und Kartenflug starten an Hand oder Werkzeug (`heroHandPt` in `floatfx2.js`), nie auf dem Gesicht; die Bahnen laufen unter den Gesichtern durch.
 
+## Noten Knockout Champion und gemeinsame Brawler-Karten (`card_anim/knockout.js`)
+
+64 Karten. Je Karte 5 bis 10 Bilder angesehen, danach Video mit Mitspieler und drei Gegnern, Wald und Nacht im Wechsel. Schläge nach Regel 1f, Ebenen nach Regel 8b. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Ebene | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Chokehold | chokehold | Common | 4,7 | vorn | packt den Gegner mit beiden Fäusten am Kragen und drückt zu, bis ihm schwindlig wird |  |
+| Deep Breath | deepbreath | Common | 4,7 | vorn | zieht die Luft in Strömen ein, die Brust schwillt, dann stößt er sie weit nach vorn aus |  |
+| Grit Teeth | grit | Common | 4,8 | vorn | beißt auf eine Eisenstange und zieht beide Enden nach unten: sie biegt sich, die Zähne halten, und dann ist sie durch |  |
+| Iron Jaw | ironjaw | Common | 4,8 | vorn | schlägt sich selbst ans Kinn: es klingt nach Eisen, und eine genietete Kieferplatte sitzt da, wo der Schlag traf |  |
+| Planning Ahead | planahead | Common | 4,7 | vorn | hebt eine große Sanduhr vor die Brust, dreht sie um und stellt sie neben sich: der grüne Sand läuft schon für die nächste Runde |  |
+| Provoke | provoke | Common | 4,7 | vorn | schwingt ein rotes Tuch wie ein Stierkämpfer: die Gegner schauen nur noch darauf | ruhige Geste |
+| Sturdy Body | sturdybody | Common | 4,9 | vorn | spannt den Rumpf an, und Ziegel für Ziegel mauert sich eine Wand auf seinem Bauch auf |  |
+| Drop the Guard | dropguard | Common | 4,7 | vorn | er läßt die Fäuste sinken, der Schild, der vor ihm schwebte, kippt um und scheppert auf den Boden |  |
+| Flex | flexcard | Common | 4,8 | vorn | spannt erst den einen, dann beide Arme an, der Bizeps wächst zu einem Berg |  |
+| Hand Wraps | handwraps | Common | 4,7 | vorn | wickelt sich die weiße Bandage um die Faust, Lage für Lage, und zieht sie fest |  |
+| Cover Up | ko_cover | Common | 4,8 | vorn | Doppeldeckung: drei Schläge prallen an den Unterarmen ab, jeder schiebt ihn ein Stück, dahinter glüht grün das Herz |  |
+| Ring Entrance | ko_entrance | Common | 4,8 | geteilt | Einmarsch: verhüllt in der roten Kapuzenrobe unter dem Scheinwerfer, dann reißt er sie herunter |  |
+| New Boxing-Gloves | ko_gloves | Common | 4,7 | vorn | ein nagelneues Paar pinker Handschuhe schwebt an der Schnur herab, er fährt hinein und schlägt sie zusammen |  |
+| Jump Rope | ko_jumprope | Common | 4,8 | geteilt | springt Seil: der Bogen läuft vor den Füßen durch und hinter dem Kopf wieder hoch |  |
+| Rope-a-Dope | ko_rope | Common | 4,8 | geteilt | läßt sich in die Ringseile fallen und deckt sich: kommt ruhig, ich warte |  |
+| Mouthguard | mouthguard | Common | 4,7 | vorn | schiebt den türkisen Mundschutz ein, beißt zu, und die Zähne blitzen |  |
+| Curfew | curfew | Uncommon | 4,8 | geteilt | zieht die nächtliche Straße hoch: Häuser mit warmen Fenstern stehen hinter der Gruppe, er zeigt „Ruhe“, und ein Licht nach dem anderen geht aus |  |
+| Fire Escape | fireescape | Uncommon | 4,8 | geteilt | eine Feuerleiter rasselt herab, er springt hinauf, unter ihm züngeln die Flammen, und er landet daneben |  |
+| Ice Bath | icebath | Uncommon | 4,8 | geteilt | lässt sich in eine Wanne voll Eiswasser fallen, das Wasser schwappt über den Rand, er schlottert und strahlt danach |  |
+| Again | ko_again | Uncommon | 4,7 | vorn | haut zu; sein violettes Abbild tritt aus ihm heraus und haut an seiner Stelle noch einmal zu, weiter vorn und härter |  |
+| Big Talk | ko_bigtalk | Uncommon | 4,8 | geteilt | das Mikrofon fährt hoch, er brüllt, und mit jedem Wort wird die Sprechblase größer, bis sie lichterloh brennt und die Gegner zurückdrückt |  |
+| Driven into a Corner | ko_corner | Uncommon | 4,8 | geteilt | taumelt in die Ringecke, ist am Ende, da glüht die Ecke golden und hält ihn |  |
+| Stare Down | ko_focus | Uncommon | 4,8 | vorn | Kopf vor, Blick starr: sein Schatten wird schmal, aus den Augen fällt das Zielkreuz auf den Gegner und rastet ein |  |
+| Your Mate Too! | ko_mate | Uncommon | 4,8 | vorn | ein Schlag, drei Fäuste: der Hieb platzt auf und schießt auf jeden Kumpel einzeln los |  |
+| Preparation | ko_prep | Uncommon | 4,7 | geteilt | setzt sich auf den Hocker in der Pause, Handtuch um den Hals, Wasser über den Kopf, Atem geht |  |
+| Showboat | ko_showboat | Uncommon | 4,8 | geteilt | Ali-Shuffle: die Füße fliegen, der rechte Arm dreht das Schaufelrad, Wellen schäumen um die Stiefel |  |
+| Thick Skin | ko_skin | Uncommon | 4,8 | vorn | verschränkt die Arme, ein Pfeil trifft die nackte Brust und zerbricht wie ein Zahnstocher |  |
+| Standing Strong | ko_standing | Uncommon | 4,8 | geteilt | stampft sich auf einen Felssockel und stemmt sich in einen Orkan: Böen, Bretter und Blätter jagen an ihm vorbei, er rückt keinen Fingerbreit |  |
+| I Am Strong | ko_strong | Uncommon | 4,8 | geteilt | reißt eine Langhantel vom Boden über den Kopf, die Knie zittern, dann steht er |  |
+| Taped Up | sf_gift_ko_def | Uncommon | 4,8 | geteilt | wickelt Silberklebeband um die Rippen: die Rolle umkreist ihn vorn und hinten |  |
+| Ringside Roar | sf_gift_ko_off | Uncommon | 4,8 | geteilt | reißt die Faust hoch, sie fängt Feuer, sein Gebrüll läßt den Ring beben |  |
+| Bring It | bringit | Rare | 4,8 | vorn | scharrt mit dem Fuß wie ein Nashorn, schnaubt Dampf und senkt die Stirn: kommt schon |  |
+| Chokeslam | chokeslam | Rare | 4,8 | geteilt | packt den Gegner am Hals, stemmt ihn über den Kopf und schmettert ihn in den Boden, daß die Nachbarn springen |  |
+| Push Back | pushback | Rare | 4,8 | vorn | stemmt sich mit beiden Händen gegen den vordersten Gegner und schiebt ihn durch den zweiten hindurch |  |
+| Safety Net | safetynet | Rare | 4,8 | geteilt | zwischen zwei Pfosten schnellt ein Netz hoch, er wirft sich hinein und wird weich zurückgefedert |  |
+| Roaring Crowd | ko_crowd | Rare | 4,8 | geteilt | Arme hoch: hinter ihm springt das Publikum auf, Schaumfinger, Fahnen, Konfetti |  |
+| Feint | ko_feint | Rare | 4,8 | geteilt | sein rotes Trugbild schlägt eine Gerade, er selbst taucht darunter ab und kommt mit dem Haken hoch |  |
+| Hard Choice | ko_hard | Rare | 4,8 | vorn | in der einen Faust lodert die Wut, in der anderen wächst der Schild, beide werden schwer wie Waagschalen; dann schlägt er beides vor der Brust zusammen |  |
+| Hit Me Baby | ko_hitme | Rare | 4,8 | vorn | zeigt aufs Kinn, breitet die Arme aus, kassiert die Riesenfaust und lacht: die Faust ist platt |  |
+| Quick Jab | ko_jab | Rare | 4,7 | vorn | drei Geraden so schnell, daß die Fäuste wie ein Fächer in der Luft stehen |  |
+| Tough as Nails | ko_nails | Rare | 4,8 | vorn | Eisennägel schieben sich aus dem Handschuh, eine graue Faust prallt drauf, die Nägel verbiegen, sein Herz lacht |  |
+| Battle Tactics | ko_tactics | Rare | 4,8 | geteilt | die Kreidetafel klappt auf, er zeigt drauf: Kreuz, Pfeil, Treffer, alles nach Plan |  |
+| Transfer | ko_transfer | Rare | 4,8 | geteilt | der rechte Handschuh ist prall und glüht; er presst, und die ganze Kraft wandert über die Schultern in den linken, der zur stählernen Riesenfaust anschwillt |  |
+| Turtle Up | ko_turtle | Rare | 4,7 | geteilt | duckt sich tief zusammen, der Panzer klappt über ihn, zwei Schläge kullern ab, dann lugt er heraus |  |
+| Come At Me | comeatme | Epic | 4,8 | vorn | breitet die Arme aus, und rund um ihn fahren Igelstacheln auf: wer zuschlägt, tut sich selbst weh |  |
+| Get Up | getup | Epic | 4,8 | geteilt | der Ringrichter zählt mit der flachen Hand auf dem Boden: sieben, acht, neun. Beim neunten Schlag steht er wieder |  |
+| Immovable | immovable | Epic | 4,8 | vorn | stampft sich fest: Steine türmen sich um die Füße, der Körper wird grauer Fels, und ein Stoß geht einfach an ihm zu Bruch |  |
+| Down With All of You | ko_down | Epic | 4,8 | vorn | holt aus wie beim Kegeln: die violette Kugel rollt durch alle Gegner, die Reihe fliegt hoch wie Kegel |  |
+| FURY FURY FURY | ko_fff | Epic | 4,8 | geteilt | Hau den Lukas: dreimal schmettert er die Faust von oben auf den Block, der Zeiger schießt höher und höher, beim dritten Mal schlägt oben die Glocke und der Turm speit Feuer |  |
+| Granite Chin | ko_granite | Epic | 4,9 | vorn | der Kopf wird zu Granit; die Faust, die ihn trifft, zerbröselt |  |
+| Muscle Memory | ko_muscle | Epic | 4,8 | geteilt | der Sandsack kracht herab, vier Schläge aus dem Gedächtnis: die alten Schläge schlagen als Schatten mit |  |
+| Overcharge | ko_overcharge | Epic | 4,8 | geteilt | zieht Blitze aus der Luft zwischen seine Fäuste, die Kugel wächst und zittert, er hält sie gerade noch |  |
+| Second Round | ko_round2 | Epic | 4,8 | geteilt | der Gong, die Rundentafel: er stemmt das Schild mit der großen Zwei hoch, geht damit auf und ab und kommt mit der Faust zurück |  |
+| Tricked You | ko_tricked | Epic | 4,8 | geteilt | stellt das Geschenk hin, klopft an, und statt Schleife springt die Federfaust heraus: reingelegt |  |
+| Double, No Triple | ko_triple | Epic | 4,9 | vorn | ein Schlag, noch einer, und der dritte kommt als Fächer aus drei Riesenfäusten |  |
+| Unleash | ko_unleash | Epic | 4,8 | vorn | Ketten halten beide Handgelenke und die Brust; er reißt die Arme auseinander, die Glieder ziehen sich lang, und dann bersten alle Ketten |  |
+| Unbreakable Will | unbreakable | Legendary | 4,8 | geteilt | ein Felsblock kracht auf seine Hände und drückt ihn in die Knie; er zittert, stemmt sich hoch, und der Fels bricht über ihm entzwei |  |
+| Counter Punch | knockout | Legendary | 4,8 | geteilt | bestehender flammender Counter Punch, unverändert (freigegeben) |  |
+| Come and Get It | ko_comeget | Legendary | 4,8 | geteilt | der ganze Ring klappt um die Gruppe auf, Scheinwerfer an, er winkt sie alle zu sich und steckt jeden Schlag weg |  |
+| I Knock You Out | ko_knockyou | Legendary | 4,8 | geteilt | hinter ihm wächst er selbst als goldener Riese und führt jeden Schlag mit; der letzte wirft Sterne |  |
+| Last Resort | ko_lastresort | Legendary | 4,8 | geteilt | letzter Ausweg: er schlägt die Scheibe des roten Notfallkastens ein, zieht die brennende Faust heraus und rammt sie in den Boden, der Riss läuft zu allen Gegnern |  |
+| Megaton Punch | ko_megaton | Legendary | 4,9 | geteilt | stemmt einen Handschuh in die Luft, der dreimal größer wird, bis er wie ein Komet brennt, und zieht ihn in die Faust |  |
+| All Mighty | ko_mighty | Legendary | 4,9 | geteilt | Faust gen Himmel: eine Lichtsäule fällt herab, die Krone setzt sich auf den Handschuh, Funken strömen in die Faust |  |
+| Round One K.O. | ko_round1 | Legendary | 4,9 | geteilt | geht hin, ein Aufwärtshaken von ganz unten, der Gegner fliegt; über ihm läutet der goldene Gong |  |
+
 ## Stand je Subklasse
 
 Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).

@@ -66,12 +66,8 @@ function turn(T, c){ if(!c.tsx) return T; const g = k => c[k] || 0; T.torso.sx =
       const d = Math.max(0, q.K[1] + 9.3 - 158.6); if(d) for(const k of ['arm', 'fore', 'hand']){ const p = T[k + s]; p.P = [p.P[0], p.P[1] - d]; } } return T; }   // Ellbogen schlaegt auf, nie unter der Bodenlinie
 /* Hebt die ganze Figur (gup), damit im Liegen kein Teil unter die Bodenlinie sinkt */
 function lift(T, d){ if(d) for(const k in T) if(T[k] && T[k].P) T[k] = {...T[k], P:[T[k].P[0], T[k].P[1] - d]}; return T; }
-/* Elle und Oberarm des Schlagarms klappen bei angelegter Faust auf die andere Seite (ebr 0..1), damit der Arm aussen am Kopf vorbei nach oben geht */
-function swing(T, e){ if(!e) return T; const [S0, K0, W0] = [J.shR, J.elR, J.haR], S = T.armR.P, W = T.handR.P, D = Math.PI / 180, a = Math.hypot(K0[0] - S0[0], K0[1] - S0[1]), b = Math.hypot(W0[0] - K0[0], W0[1] - K0[1]), d = Math.hypot(W[0] - S[0], W[1] - S[1]), wr = x => ((x + 540) % 360 + 360) % 360 - 180;
-  const phi = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d)))) / D, t = ang(S, W) + phi + e * (360 - 2 * phi), K = [S[0] + a * Math.cos(t * D), S[1] + a * Math.sin(t * D)], q = ang(K, W);
-  T.armR = {...T.armR, a:wr(t - ang(S0, K0))}; T.foreR = {...T.foreR, P:K, a:wr(q - ang(K0, W0))}; T.handR = {...T.handR, P:[K[0] + b * Math.cos(q * D), K[1] + b * Math.sin(q * D)]}; return T; }
-function solve(c){ const g = k => c[k] || 0, T = swing(lift(turn(body(J, {...c, fry:g('fry') - 4}, {plR:g('plR'), plL:g('plL')}), c), g('gup')), g('ebr')), hd = T.head;
-  for(const s of ['R', 'L']){ T['hand' + s].a = T['fore' + s].a + g((s === 'R' ? 'r' : 'l') + 'a'); T['short' + s] = {p:J['hip' + s], P:T['thigh' + s].P, a:T['thigh' + s].a}; delete T['elb' + s]; delete T['pau' + s]; delete T['knee' + s]; }
+function solve(c){ const g = k => c[k] || 0, T = HR.arms(lift(turn(body(J, {...c, fry:g('fry') - 4}, {plR:g('plR'), plL:g('plL')}), c), g('gup')), J, {vR:c.bfr, vL:c.bfl}), hd = T.head;
+  for(const s of ['R', 'L']){ T['hand' + s].a = HR.elle(T, s) + g((s === 'R' ? 'r' : 'l') + 'a'); T['short' + s] = {p:J['hip' + s], P:T['thigh' + s].P, a:T['thigh' + s].a}; delete T['elb' + s]; delete T['pau' + s]; delete T['knee' + s]; }
   T.pelv = {p:J.pel, P:T.hips.P, a:g('pr') + g('tw') * (.35 + .55 * Math.min(1, g('tsx') * 3)), sx:1 - g('tsx') * .9};
   const cl = v => Math.max(0, Math.min(1, v)), dz = cl(g('daz')), ld = cl(g('lid')), jw = cl(g('jaw') * 3), dd = cl(g('ded'));
   T.eye = {op:1 - dz}; T.daz = {op:dz}; T.lid = {op:ld}; T.mO = {op:jw * (1 - dd)}; T.mth = {op:(1 - jw) * (1 - dd)}; T.mx = {op:dd}; T.shin = {op:cl(g('brz'))}; T.brow = {p:[73, 36], P:[73, 36 + g('brw')], a:0, op:1 - cl(g('wor'))}; T.brow2 = {op:cl(g('wor'))};
@@ -82,7 +78,7 @@ function solve(c){ const g = k => c[k] || 0, T = swing(lift(turn(body(J, {...c, 
   T.shw = {p:[60, 157], P:[60 + g('hx') * .5 + g('shx'), 157], a:0, sx:1 + g('shs')};
   return T; }
 const add = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'knockout', face:[['eye', 'daz']], T:2.8, J, solve, svg,
+const FIG = {key:'knockout', arms:1, face:[['eye', 'daz']], T:2.8, J, solve, svg,
   /* Federn im Stand: zwei Wipper je Atemzug, Gewicht pendelt zwischen den Beinen, die Fauste kreisen leicht */
   breath(c, k){ const w = c.ph * W, b = (1 - Math.cos(w)) / 2, bo = (1 - Math.cos(w * 2)) / 2; add(c, 'hx', 1.8 * Math.sin(w) * k); add(c, 'hy', (2.2 * bo - .4) * k); add(c, 'tw', 1.1 * Math.sin(w - .4) * k); add(c, 'ts', .02 * b * k); add(c, 'hd', -1.6 * Math.sin(w - .8) * k); add(c, 'hdy', .8 * bo * k); add(c, 'sur', (.7 * b) * k); add(c, 'sul', (.7 * b) * k);
     add(c, 'rx', 1.1 * Math.sin(w * 2 - .6) * k); add(c, 'ry', 1.3 * Math.cos(w * 2 - .9) * k); add(c, 'lx', 1.5 * Math.sin(w * 2 + 1) * k); add(c, 'ly', 1.6 * Math.cos(w * 2 + .6) * k); add(c, 'fra', 3 * Math.sin(w) * k); const q = c.ph % 1; add(c, 'lid', (q > .6 && q < .65 ? 1 : 0) * k); },
@@ -105,7 +101,7 @@ K.gloves = {D:4, calm:[[0, 0], [.3, 1], [3.4, 1], [4, 0]], ev:[[.55, 'bump'], [.
   lid:[[0, 0], [1.4, 0], [1.6, 1], [2.75, 1], [2.9, 0], [4, 0]], htx:97, hty:60, hts:[[0, 0], [.53, 0], [.75, .5, 'o'], [.92, 0, 'h'], [1.15, .6, 'o'], [4, .6]], hto:[[0, 0], [.54, 0], [.56, 1], [.75, 0], [.94, 0], [.96, 1], [1.15, 0], [4, 0]]}};
 /* Ruhe 3: Siegerpose: reisst die Faust zweimal hoch, bruellt in die Menge, zeigt dann mit der Fuehrhand auf den naechsten Gegner */
 K.champ = {D:4, calm:[[0, 0], [.3, 1], [3.4, 1], [4, 0]], ev:[[.62, 'cheer'], [1.12, 'cheer'], [2.2, 'point']], tr:{
-  rx:[[0, 0], [.24, -5, 's'], [.38, -7], [.64, -34, 's'], [.88, -36], [1.12, -34, 's'], [1.62, -34], [1.9, -8, 's'], [2.04, -6], [2.4, -2], [2.8, -2], [3.5, 0], [4, 0]], ry:[[0, 0], [.24, 0, 's'], [.38, -3], [.64, -48, 's'], [.88, -32], [1.12, -49, 's'], [1.62, -48], [1.9, -3, 's'], [2.04, 0], [2.4, 2], [2.8, 2], [3.5, 0], [4, 0]], ebr:[[0, 0], [.2, 0], [.4, 1, 's'], [1.88, 1], [2.08, 0, 's'], [4, 0]],
+  rx:[[0, 0], [.24, -5, 's'], [.38, -7], [.64, -34, 's'], [.88, -36], [1.12, -34, 's'], [1.62, -34], [1.9, -8, 's'], [2.04, -6], [2.4, -2], [2.8, -2], [3.5, 0], [4, 0]], ry:[[0, 0], [.24, 0, 's'], [.38, -3], [.64, -48, 's'], [.88, -32], [1.12, -49, 's'], [1.62, -48], [1.9, -3, 's'], [2.04, 0], [2.4, 2], [2.8, 2], [3.5, 0], [4, 0]],
   lx:[[0, 0], [.4, -3], [.7, -4, 's'], [1.7, -4], [2.2, 23, 's'], [2.8, 22], [3.4, 0, 's'], [4, 0]], ly:[[0, 0], [.4, 16], [.7, 34, 's'], [1.7, 34], [2.2, -4, 's'], [2.8, -3], [3.4, 0, 's'], [4, 0]],
   hy:[[0, 0], [.3, 5, 's'], [.62, -2, 's'], [.88, 2], [1.12, -2.4, 's'], [1.6, -1.6], [2.1, 2], [2.8, 2], [3.4, 0], [4, 0]], hx:[[0, 0], [.3, 0], [.62, -2, 's'], [1.6, -2], [2.2, 4, 's'], [2.8, 4], [3.5, 0], [4, 0]], tw:[[0, 0], [.3, 4], [.62, -6, 's'], [.88, -3], [1.12, -7, 's'], [1.6, -6], [2.2, 5, 's'], [2.8, 4], [3.5, 0], [4, 0]],
   hdx:[[0, 0], [.3, 2], [.62, 4], [1.6, 4], [2.1, 0], [4, 0]], hd:[[0, 0], [.3, 4], [.62, -4, 's'], [.88, 0], [1.12, -5, 's'], [1.6, -4], [2.2, 2, 's'], [2.8, 2], [3.5, 0], [4, 0]], jaw:[[0, 0], [.4, 0], [.6, 1], [1.7, 1], [1.95, 0], [4, 0]], brw:[[0, 0], [.5, 0], [.65, -1.6], [1.7, -1.4], [2.1, 0], [4, 0]], sur:[[0, 0], [.62, 4], [1.6, 4], [2.1, 0], [4, 0]], sxl:[[0, 0], [1.7, 0], [2.2, 5], [2.8, 5], [3.4, 0], [4, 0]]}};
