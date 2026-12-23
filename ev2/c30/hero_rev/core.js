@@ -9,9 +9,9 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   let cnt = 0, pre = 'hr'; const uid = () => pre + (cnt++).toString(36), scope = p => { pre = p; cnt = 0; };
   const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   const lt = (c, t = .25) => mix(c, '#ffffff', t), dk = (c, t = .3) => mix(c, '#0c0612', t);
-  const F = (d, c, op = 1) => `<path d="${d}" fill="${c}"${op < 1 ? ` opacity="${op}"` : ''}/>`;
+  const F = (d, c, op = 1) => `<path d="${d}" fill="${c}"${op < 1 ? ` fill-opacity="${op}"` : ''}/>`;   // nie opacity: das kostet je Flaeche eine eigene Ebene beim Neuzeichnen
   const P = (d, c, sw = 1.6, ol = OL) => `<path d="${d}" fill="${c}" stroke="${ol}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const L = (d, c, w = 1.2, op = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op < 1 ? ` opacity="${op}"` : ''}/>`;
+  const L = (d, c, w = 1.2, op = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op < 1 ? ` stroke-opacity="${op}"` : ''}/>`;
   const C = (x, y, r, c, sw = 0) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${c}"${sw ? ` stroke="${OL}" stroke-width="${sw}"` : ''}/>`;
   const EL = (x, y, rx, ry, c, sw = 0, x2 = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${c}"${sw ? ` stroke="${OL}" stroke-width="${sw}"` : ''}${x2}/>`;
   const sd = (d, op = .26) => F(d, '#08020e', op), hl = (d, w = 1.2, op = .28) => L(d, '#fff', w, op);
@@ -40,7 +40,7 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
       /* Schatten- und Lichtstreifen genau bis zur Kante (kein clipPath noetig: die Kontur deckt den Rand) */
       const ex = i ? [Math.max(0, t0 - .5 * rA / (len(a, b) + len(b, e) + len(e, d))), ...ts] : ts, rv = ex.slice().reverse(), belly = `M${ex.map(t => pt(t, s0 * .96)).join(' L')} L${rv.map(t => pt(t, s0 * .32)).join(' L')}Z`, back = `M${ex.map(t => pt(t, -s0 * .96)).join(' L')} L${rv.map(t => pt(t, -s0 * .5)).join(' L')}Z`;
       let cups = ''; if(o.cups){ const m = o.cups; for(let j = 0; j < m; j++){ const t = t0 + (t1 - t0) * (j + (i ? .4 : .7)) / m; if(t > .93) break; const p = bz(t), q = nm(t), r = w(t); if(r < 1) continue; cups += `<circle cx="${n(p[0] + q[0] * s0 * r * .66)}" cy="${n(p[1] + q[1] * s0 * r * .66)}" r="${n(r * .3)}" fill="${o.cup || '#e8b8d0'}" stroke="${o.cupS || '#4a1a4a'}" stroke-width=".6"/>`; } }
-      out.push({p:p0, svg:F(full, c) + F(belly, o.belly || dk(c, .35), .75) + F(back, o.top || lt(c, .22), .5) + cups + L(open, OL, sw) + (last && o.glow ? `<circle cx="${n(d[0])}" cy="${n(d[1])}" r="${n(w1 + 1.6)}" fill="${o.glow}" opacity=".35"/><circle cx="${n(d[0])}" cy="${n(d[1])}" r="${n(w1 * .8)}" fill="${o.glow}"/>` : '')}); }
+      out.push({p:p0, svg:F(full, c) + F(belly, o.belly || dk(c, .35), .75) + F(back, o.top || lt(c, .22), .5) + cups + L(open, OL, sw) + (last && o.glow ? `<circle cx="${n(d[0])}" cy="${n(d[1])}" r="${n(w1 + 1.6)}" fill="${o.glow}" fill-opacity=".35"/><circle cx="${n(d[0])}" cy="${n(d[1])}" r="${n(w1 * .8)}" fill="${o.glow}"/>` : '')}); }
     return out; };
   /* ---------- Rechnen ---------- */
   const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) / R, rot = (p, a) => { const c = Math.cos(a * R), s = Math.sin(a * R); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; };
@@ -75,31 +75,50 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   const FIG = {};
   const tf = T => `translate(${n(T.P[0])}px,${n(T.P[1])}px) rotate(${n(T.a || 0)}deg)${T.k ? ` skewX(${n(T.k)}deg)` : ''}${T.sx != null || T.sy != null ? ` scale(${n(T.sx == null ? 1 : T.sx)},${n(T.sy == null ? 1 : T.sy)})` : ''} translate(${n(-T.p[0])}px,${n(-T.p[1])}px)`;
   /* Steuerwerte abtasten; lag = Stoff-Federn {ziel:{src:c=>Zahl, w:Eigenfrequenz, z:Daempfung, g:Staerke}} */
-  function frames(fig, clip, ph0, fps, loop){ const D = clip.D, N = Math.max(2, Math.round(D * fps)), out = [], st = {}, dt = D / N, go = (t, keep) => { const c = {t, ph:(ph0 + t) / fig.T}, br = 1 - val(clip.calm || 0, t); fig.breath(c, br);
+  function frames(fig, clip, ph0, fps, loop){ const D = clip.D, N = Math.max(2, Math.round(D * fps)), out = [], st = {}, dt = D / N, go = (t, keep) => { const c = {t, ph:(ph0 + t) / fig.T}, br = 1 - val(clip.calm || 0, t); fig.breath(c, br); const c0 = !loop && !clip.hold && t > D - .7 ? {...c} : null, u = c0 ? ES.q(Math.min(1, (t - D + .7) / .65)) : 0;   // Stoff laeuft am Clip-Ende ohne Sprung in die Grundbewegung aus
         for(const k in clip.tr) c[k] = (c[k] || 0) + val(clip.tr[k], t);
-        for(const k in fig.lag || {}){ const L = fig.lag[k], s = L.src(c), q = st[k] || (st[k] = {y:s, v:0}), h = dt / 4; for(let i = 0; i < 4; i++){ q.v += (L.w * L.w * (s - q.y) - 2 * L.z * L.w * q.v) * h; q.y += q.v * h; } c[k] = (c[k] || 0) + (q.y - s) * L.g; }
+        for(const k in fig.lag || {}){ const L = fig.lag[k], s = L.src(c), q = st[k] || (st[k] = {y:s, v:0}), h = dt / 4; for(let i = 0; i < 4; i++){ q.v += (L.w * L.w * (s - q.y) - 2 * L.z * L.w * q.v) * h; q.y += q.v * h; } let w = (q.y - s) * L.g; if(!loop && !clip.hold){ if(!c0) q.b = null; else { const sb = L.src(c0), b = q.b || (q.b = {y:sb, v:0}); for(let i = 0; i < 4; i++){ b.v += (L.w * L.w * (sb - b.y) - 2 * L.z * L.w * b.v) * h; b.y += b.v * h; } w += ((b.y - sb) * L.g - w) * u; } } c[k] = (c[k] || 0) + w; }
         if(clip.fn) clip.fn(c, t); if(keep) out.push(fig.solve(c)); };
-    if(loop) for(let i = 0; i < N * 2; i++) go(i * dt, false); else for(let i = 10; i > 0; i--) go(-i * dt, false);
+    if(loop) for(let i = 0; i < N * 2; i++) go(i * dt, false); else for(let i = Math.ceil(1.4 / dt); i > 0; i--) go(-i * dt, false);   // Federn eingeschwungen, sonst Sprung am Clip-Anfang
     for(let i = 0; i <= N; i++) go(i * dt, true); return out; }
   function tracks(fr){ const T = {}; for(const k in fr[0]){ let pa = null; T[k] = fr.map(f => { const q = f[k]; if(!q) return null; if(q.P){ let a = q.a || 0; if(pa != null){ while(a - pa > 180) a -= 360; while(a - pa < -180) a += 360; } else a = ((a + 540) % 360) - 180; pa = a; q.a = a; }
       const o = {}; if(q.P) o.transform = tf(q); if(q.op != null) o.opacity = n(Math.max(0, Math.min(1, q.op))); return o; }); } return T; }
   /* Teil-Huelle im SVG. o.op = Anfangsdeckkraft (fuer Effekte, die in Ruhe unsichtbar sind) */
   const part = (name, svg, o = {}) => `<g data-hp="${name}"${o.cls ? ` class="${o.cls}"` : ''}${o.op != null ? ` opacity="${o.op}"` : ''}>${svg}</g>`;
   let css = ''; const done = new Set();
-  function baseCss(fig){ if(done.has(fig.key) || typeof document === 'undefined') return; done.add(fig.key); if(still()) return;
+  function baseCss(fig){ if(done.has(fig.key) || typeof document === 'undefined') return; if(live) return; done.add(fig.key); if(still()) return;
     const fps = 14 / fig.T,   // 14 Stuetzstellen mit je 7 Schritten: rund 21 Bilder/s, spart Neuzeichnen
       T = tracks(frames(fig, {D:fig.T, tr:{}}, 0, fps, true)); let s = '';
     for(const k in T){ const q = T[k]; if(!q[0]) continue; const nm = `hr-${fig.key}-${k}`, same = q.every(x => x.transform === q[0].transform && x.opacity === q[0].opacity);
       if(same){ continue; } s += `@keyframes ${nm}{${q.map((x, i) => `${n(i * 100 / (q.length - 1))}%{${x.transform ? `transform:${x.transform};` : ''}${x.opacity != null ? `opacity:${x.opacity}` : ''}}`).join('')}}.hr-${fig.key} [data-hp="${k}"]{animation:${nm} ${fig.T}s steps(7,jump-none) infinite}`; }
     css += s; let e = document.getElementById('hrCss'); if(!e){ e = document.createElement('style'); e.id = 'hrCss'; (document.head || document.documentElement).appendChild(e); } e.textContent = css; }
+  /* ---------- Grundbewegung im Spiel: EINE gemeinsame Schleife statt ueber 100 CSS-Animationen ----------
+     HR6.run() direkt nach core.js (vor den Figuren) rufen. Alle Figuren werden im selben Takt (15/s) weitergesetzt, geschrieben wird nur, was sich sichtbar aendert.
+     Verdeckte Fenster und unsichtbare Figuren stehen. Ohne run() laeuft die Grundbewegung wie bisher als CSS (Werkzeug, Testseiten). data-hoff="s" am SVG = Phasenversatz. */
+  let live = null; const FPS = 15, now = () => performance.now() / 1000;
+  const baked = fig => fig._bk || (fig._bk = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), T = tracks(fr), o = {N, k:{}};
+    for(const k in T){ if(!T[k][0]) continue; const v = []; let ref = null, id = -1; for(let i = 0; i < N; i++){ const q = fr[i][k], m = [q.P ? q.P[0] : 0, q.P ? q.P[1] : 0, (q.a || 0) * .7, (q.k || 0) * 1.2, (q.sx == null ? 1 : q.sx) * 60, (q.sy == null ? 1 : q.sy) * 60, (q.op == null ? 1 : q.op) * 3];
+        if(!ref || m.some((x, j) => Math.abs(x - ref[j]) > .06)){ ref = m; id = i; } v.push(id); } o.k[k] = {v, q:T[k]}; } return o; })());
+  const put = (h, i) => { for(const b of h.b){ const id = b.t.v[i]; if(id === b.id) continue; b.id = id; const q = b.t.q[id]; if(q.transform !== b.tr) b.e.style.transform = b.tr = q.transform; if(q.opacity !== b.op) b.e.style.opacity = b.op = q.opacity; } };
+  const time = (svg, fig) => (now() + (+svg.dataset.hoff || 0)) % fig.T;
+  function tick(force){ const L = live; if(!L) return; clearTimeout(L.tm); if(document.hidden) return; L.n++;
+    for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n}; }
+      else if((L.n + h.at) % 8 === 0) h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
+      if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
+      put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
+    L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
+  function run(){ if(live || still() || typeof document === 'undefined') return; live = {list:document.getElementsByClassName('hr-fig'), n:0}; const e = document.getElementById('hrCss'); if(e) e.remove(); document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); }); tick(); }
   /* Figur anmelden: {key, T:Atemdauer s, breath(c, k), solve(c), lag, clips:{name:{D, tr, calm, ev}}, svg()} -> fertiges SVG (IDs fest; svgUid des Spiels macht sie je Exemplar eindeutig) */
   function reg(fig){ FIG[fig.key] = fig; baseCss(fig); scope('h' + fig.key.replace(/\W/g, '') + '_'); fig.html = `<svg class="hr-fig hr-${fig.key}" data-hr="${fig.key}" width="150" height="176" viewBox="-13 -8 150 176" style="overflow:visible">${fig.svg()}</svg>`; return fig.html; }
-  const phase = svg => { for(const e of svg.querySelectorAll('[data-hp]')){ const a = e.getAnimations && e.getAnimations().find(x => x.animationName); if(a && a.currentTime != null) return a.currentTime / 1000; } return 0; };
+  const phase = svg => { if(live) return time(svg, FIG[svg.dataset.hr]); for(const e of svg.querySelectorAll('[data-hp]')){ const a = e.getAnimations && e.getAnimations().find(x => x.animationName); if(a && a.currentTime != null) return a.currentTime / 1000; } return 0; };
   /* Clip auf einem SVG abspielen. o.end = nur Endbild (Tod nach Neuaufbau), o.hold = Endbild halten. Liefert Dauer in ms (0 = nichts). ev(name) wird zu den im Clip genannten Zeiten gerufen (Klang, Bodeneffekte). */
   function play(svg, name, o = {}){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl) return 0; const hold = o.hold || cl.hold; if(still() && !hold) return 0; stop(svg);
     const ph = phase(svg) % fig.T, T = tracks(frames(fig, cl, ph, o.fps || 24)), an = [], ms = cl.D * 1000, end = o.end || still();
     svg.querySelectorAll('[data-hp]').forEach(e => { const q = T[e.dataset.hp]; if(!q || !q[0]) return; const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); an.push(a); });
     svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, t * 1000))}; return ms; }
   function stop(svg){ const h = svg && svg._hr; if(h){ h.an.forEach(a => a.cancel()); h.tm.forEach(clearTimeout); svg._hr = null; } }
-  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, body, skirt, chain, val, frames, tracks, part, reg, play, stop, FIG, still};
+  /* Formwechsel: neu liegt deckungsgleich ueber alt (gleicher Elternknoten). Beide spielen den Wandel (Clips morph, morphIn, morphOut, gleiche Dauer), am tiefsten Punkt a..b blendet neu ein. Dauer in ms, danach alt entfernen */
+  function swap(old, nu, up, a = .25, b = .36){ const cl = FIG[nu.dataset.hr].clips, nn = up && cl.morphIn ? 'morphIn' : 'morph', D = cl[nn].D * 1000, fade = (e, k, h) => e.animate(k, {duration:D, fill:h ? 'forwards' : 'none'}); play(old, !up && FIG[old.dataset.hr].clips.morphOut ? 'morphOut' : 'morph', {hold:true}); const ms = play(nu, nn); if(!ms) return 0;
+    fade(nu, [{opacity:0}, {opacity:0, offset:a}, {opacity:1, offset:b}, {opacity:1}]); fade(old, [{opacity:1}, {opacity:1, offset:b}, {opacity:0, offset:b + .06}, {opacity:0}], true); return ms; }
+  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, body, skirt, chain, val, frames, tracks, part, reg, play, stop, run, swap, FIG, still};
 })();
