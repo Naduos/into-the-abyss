@@ -12,7 +12,7 @@ import asyncio
 from playwright.async_api import async_playwright
 async def keys():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page(); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:300])); await pg.set_content('<meta charset=utf-8><body>'); await pg.add_script_tag(content=rd(C + 'hero_rev/core.js') + body); r = await pg.evaluate('()=>window.CAN'); await b.close(); return r
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); pg = await b.new_page(); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:300])); await pg.set_content('<meta charset=utf-8><body>'); await pg.add_script_tag(content=rd(C + 'hero_rev/core.js') + body); r = await pg.evaluate('()=>window.CAN'); await b.close(); return r
 K = asyncio.run(keys()); print(len(K), 'Clips', ' '.join(K))
 with tempfile.TemporaryDirectory() as d:
     open(d + '/core.js', 'w').write(rd(C + 'hero_rev/core.js')); open(f'{d}/{spec}.js', 'w').write(body)

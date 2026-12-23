@@ -1,6 +1,6 @@
 """Kartenanimationen in echter Zeit: Bildrate mit und ohne, Licht 0/1/2, reduzierte Bewegung, 4 Helden.
 usage: GAME=/tmp/x/g.html python3 tests/card_anim_real_t.py <subklasse> <held> [karten,...]"""
-import asyncio, os, sys
+import asyncio, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 import hero_atk_view as V
 from playwright.async_api import async_playwright
@@ -10,9 +10,9 @@ RUN = """async ([K,lv])=>{ OPT.light=lv; const h=heroList()[0], T=[], see=new Se
  await w(2600); on=0; T.sort((a,b)=>a-b); return {fps:Math.round(1000/(T.reduce((q,x)=>q+x,0)/T.length)), p95:Math.round(T[T.length*.95|0]), lang:T.filter(x=>x>50).length, see:see.size, blind:K.filter(k=>!see.has(k)&&window.CANIM&&CANIM.DEF[(CARDS[k]||{}).spec]&&CANIM.DEF[(CARDS[k]||{}).spec][k]), je:Object.entries(M).filter(e=>e[0]).map(([k,v])=>[k,Math.round(1000*v.length/v.reduce((a,b)=>a+b,0))]).sort((a,b)=>a[1]-b[1]), rest:document.querySelectorAll('.ca-l,.ca-in').length, dmg}; }"""
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); bad = 0; D = set()
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); bad = 0; D = set()
         for name, g, lv, red, party in [x for x in [('ohne, Licht 2', OFF, 2, 0, 1), ('mit, Licht 2', GAME, 2, 0, 1), ('mit, Licht 1', GAME, 1, 0, 1), ('mit, Licht 0', GAME, 0, 0, 1), ('ohne, 4 Helden', OFF, 2, 0, 4), ('mit, 4 Helden', GAME, 2, 0, 4), ('mit, reduzierte Bewegung', GAME, 2, 1, 1)] if os.environ.get('NUR', '') in x[0]]:
-            c = await b.new_context(viewport={'width': 1280, 'height': 720}, reduced_motion='reduce' if red else 'no-preference'); pg = await c.new_page(); err = []; pg.on('pageerror', lambda e: err.append(str(e)[:200])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and err.append(m.text[:200])); await pg.goto('file://' + g); await pg.wait_for_timeout(2500)
+            c = await b.new_context(viewport={'width': 1280, 'height': 720}, reduced_motion='reduce' if red else 'no-preference'); await c.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort()); pg = await c.new_page(); err = []; pg.on('pageerror', lambda e: err.append(str(e)[:200])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and err.append(m.text[:200])); await pg.goto('file://' + g); await pg.wait_for_timeout(2500)
             await pg.evaluate(V.FIGHT, {'biome': 'forest', 'party': [HERO] + [x for x in ('mage', 'ranger', 'singer', 'knight') if x != HERO][:3 if party == 4 else 0], 'specs': [SPEC], 'foes': ['oakshield', 'dewlily', 'reedarcher']}); await pg.wait_for_timeout(4500)
             K = sys.argv[3].split(',') if len(sys.argv) > 3 else None
             if not K: K = globals().setdefault('KK', None) or await pg.evaluate("s=>window.CANIM?Object.keys(CANIM.DEF[s]):Object.keys(CARDS).filter(k=>CARDS[k].spec===s&&['common','rare','legendary'].includes(CARDS[k].rarity))", SPEC); globals()['KK'] = K = K[::max(1, len(K) // 14)][:14] if len(K) > 14 else K
