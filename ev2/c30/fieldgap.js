@@ -65,7 +65,7 @@ function fgNeighbourGap(side){                                         // Abstan
 }
 /* Doppel-Elites (Arena hard): ragen die Figuren zweier benachbarter Elites ineinander, werden nur diese beiden Sprites (nicht verschoben, nur in diesem Kampf) gerade so weit verkleinert, dass sie sich nicht mehr beruehren.
    Balken, Intents, Statusicons und Links bleiben unveraendert (nur .sprite bekommt die Einzel-Eigenschaft scale). */
-function fgSpriteExtent(u){
+function fgSpriteExtent(u){                                            // ohne Schlagschatten der Lichteffekte (.lt-sh), sonst schrumpfen Doppel-Elites auf 60 %
   const sp = u.querySelector('.sprite'); if(!sp || sp.offsetParent === null) return null;
   const ur = u.getBoundingClientRect(), k = ur.width / (u.offsetWidth || ur.width) || 1;
   const txOf = el => { let v = 0; const cs = getComputedStyle(el);
@@ -73,7 +73,7 @@ function fgSpriteExtent(u){
     if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) v += n; }
     return v * k; };
   const dx = txOf(u) + txOf(sp); let l = 1e9, r = -1e9;
-  sp.querySelectorAll('*').forEach(x => { const b = x.getBoundingClientRect(); if(b.width < 1 || b.height < 1 || b.width > 420) return; l = Math.min(l, b.left); r = Math.max(r, b.right); });
+  sp.querySelectorAll('*').forEach(x => { if(x.classList.contains('lt-sh')) return; const b = x.getBoundingClientRect(); if(b.width < 1 || b.height < 1 || b.width > 420) return; l = Math.min(l, b.left); r = Math.max(r, b.right); });
   return l > r ? null : {l:l - dx, r:r - dx, k};
 }
 function fgEliteSpriteFit(side){
