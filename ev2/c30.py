@@ -1317,3 +1317,4 @@ R("""    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""", """    if(krBleedTick(e)){ await sleep(350); if(e.hp <= 0){ killEnemy(e); await sleep(300); continue; } if(e.boss) await checkBossPhase(e); }
     if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""")
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen
