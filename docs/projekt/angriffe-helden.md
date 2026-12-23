@@ -110,6 +110,38 @@ Regeln
 - `react()` kippt den Gegner immer in Schubrichtung (`dx`), auch bei Treffern von hinten.
 - `c.at()` nur in `fx` rufen: in `hit` zählt es ab Schlagbeginn, der Effekt käme um D zu spät.
 
+## Mage (eingebaut 23.12.)
+Alt: gesehen. Neu: `ev2/c30/hero_atk/mage.js` (eingehängt über `ev2/hero_atk.py`, alte Daten gelöscht). Video: `bilder/pruefung/angriffe/helden_mage.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Elemental | Feuer 280, Eis 220, Blitz 40 | Feuer Einzel | 3,0 | Reißt den Stab zurück und stößt ihn vor, der Feuerball löst sich an der Stabspitze, Flammen am Boden | 4,8 |
+| | | Eis Einzel | 3,0 | Eislanze wächst an der Stabspitze und schießt flach los, Splitter am Boden | 4,8 |
+| | | Blitz Einzel | 3,0 | Wirft den Blitz aus der Hand in den Himmel, reißt den Arm herunter, gezackter Einschlag | 4,7 |
+| | | Mehrfach | 2,9 | Feuer und Eis: Stab stößt abwechselnd hoch und tief. Blitz: jeder Armhieb ruft einen Einschlag | 4,7 |
+| | | Fläche | 2,8 | Stab in den Boden, eine Glutspalte (Eis: Zackenreihe) läuft durch die Reihe. Blitz springt von Ziel zu Ziel | 4,8 |
+| | | Durchbohren | 2,8 | Geschoss fliegt durch den ersten Gegner in den zweiten | 4,7 |
+| | | Inferno Spiral, Sunfall, Absolute Zero, Icebreaker, Thunderstorm | 2,9 | Feuerspirale, Sonne über der Reihe, große Eislanze mit Eisblock, Zackenspur mit Kristallbruch, Wolke über jedem Gegner | 4,7 |
+| Celestial | 120 | Licht Einzel | 2,8 | Der Stern in der Hand wächst, die Flügel öffnen sich, sie wirft ihn | 4,7 |
+| | | Sacred Flame, Light of Conviction, Wrath of Heaven, Starfall | 2,8 | Weißgoldenes Feuer unter dem Ziel, Lichtklinge vom Himmel, drei Klingen dicht hintereinander, ein ganzer Stern fällt | 4,7 |
+| | | Licht Mehrfach, Fläche, Durchbohren | 2,7 | Sterne aus der Hand im Wechsel (letzter als Klinge), ein Flügelschlag schickt Schwungfedern durch die Reihe, Stern durch beide | 4,7 |
+| | | Zorn Einzel, Mehrfach | 2,7 | Ein Flügelschlag trägt sie zum Gegner, die brennende Hand schlägt zu. Mehrfach: Hand, Rückhand, Flügelhieb | 4,7 |
+| | | Zorn Fläche, Durchbohren, Wrathful Judgment, Starfall | 2,7 | Stab in den Boden, Glutrisse laufen durch die Reihe. Fegt durch beide hindurch. Flammenschwert vom Himmel, Meteor | 4,7 |
+| Druid | Wolf, Bär, Hirsch 190, Spinne 260, Rabe 270 | Ohne Geist | | Kommt nicht vor (der Druide hat immer einen Geist), zur Absicherung ruft der Stab den Wolf | |
+| | | Wolf | 2,8 | Springt, Krallenhieb, Biss mit vier Reißzähnen | 4,7 |
+| | | Bär | 2,8 | Richtet sich auf, schwerer Prankenhieb, Boden bebt | 4,8 |
+| | | Hirsch | 2,8 | Senkt den Kopf und stößt mit dem Geweih | 4,7 |
+| | | Rabe | 2,8 | Steigt auf, Sturzflug, Krallen, Federn fallen | 4,8 |
+| | | Spinne | 2,7 | Beine stechen nacheinander, Giftbiss | 4,7 |
+| | | Karte eines anderen Tieres | 2,6 | Stab ruft das Geistertier aus dem Nebel, es greift statt des Druiden an | 4,8 |
+| | | Fläche, Howling Rush, Spider Swarm, Durchbohren | 2,6 | Rudel oder Schwarm läuft durch die Reihe, beim Durchbohren springt ein Tier durch beide | 4,7 |
+
+Regeln
+- D ist bei Elemental und Druid ein Getter, `card()` setzt ihn vor jeder Abfrage (je Element und Gestalt wie bisher).
+- Fläche im festen Takt 30, 110, 190 ms nach D (`area: step`). Splash meldet das Hauptziel zuerst: was durch die Reihe läuft (Naht, Sonne, Rudel), nimmt `sweep(c)` und läuft trotzdem von links nach rechts.
+- Gewitterwolken liegen über Absicht und HP-Leiste (`cloudY`), ihre Blitze laufen hinter den Anzeigen.
+- Heil-, Block- und Schwebezahlen gehen im Kern mit dem Helden mit, wenn er beim Zuschlagen vorn steht (`ride`).
+
 ## Dreamweaver (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
 

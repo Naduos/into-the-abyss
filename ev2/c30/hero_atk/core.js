@@ -133,8 +133,9 @@ const HATK = window.HATK = (() => {
     const D = d.D, tm = times(d, ts, m, false); ts.forEach((t, i) => { ATM.set(t, D + tm[i]); if(!MISS.delete(t)) setTimeout(() => { if(t.el && t.el.isConnected && !t.dead){ retrigger(t.el, 'hit'); slashFx(t); if(!i) AUDIO.sfx('hit', {}); } }, D + tm[i]); }); }
   /* Wird der Held getroffen, während er vorn steht: Zahl, Schlagspur und Effekte erscheinen dort, wo er gerade ist */
   const off0 = u => { const R = u && u.hero && RS.get(u); return R && RUN.has(R) && Math.hypot(R.g[0], R.g[1]) > 6 && R.css ? R : null; }, shift = (R, e) => { if(e && e.style) e.style.translate = `${n(R.g[0] / R.css)}px ${n(R.g[1] / R.css)}px`; };
-  const follow = f => function(u){ const R = off0(u), a = R && u.el && u.el.childElementCount && u.el.lastElementChild, r = f.apply(this, arguments); if(R && u.el && u.el.lastElementChild !== a) shift(R, u.el.lastElementChild); return r; };
-  floatText = follow(floatText); slashFx = follow(slashFx);
+  const ride = (u, e) => { const go = () => { if(!e.isConnected) return; const R = off0(u); if(R) shift(R, e); else { e.style.transition = `translate ${T_(200)}ms ease-out`; e.style.translate = '0px 0px'; return; } requestAnimationFrame(go); }; requestAnimationFrame(go); };     // die Zahl geht mit, wenn der Held zurückspringt
+  const follow = (f, go) => function(u){ const R = off0(u), a = R && u.el && new Set(u.el.children), r = f.apply(this, arguments); if(a) for(const e of u.el.children) if(!a.has(e)){ shift(R, e); if(go) ride(u, e); } return r; };
+  floatText = follow(floatText, 1); gxHealFx = follow(gxHealFx, 1); gxBlockFx = follow(gxBlockFx, 1); slashFx = follow(slashFx);
   { const _p = AX.put; AX.put = function(u){ const r = _p.apply(this, arguments), R = off0(u); if(R) shift(R, r); return r; }; }
   { const _m = AX.mid; AX.mid = function(u){ const r = _m.apply(this, arguments), R = off0(u); if(R){ r.x += R.g[0]; r.y += R.g[1]; } return r; }; }
 

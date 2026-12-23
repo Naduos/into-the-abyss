@@ -1,5 +1,5 @@
 """Heldenangriffe im gebauten Spiel (HATK): Schaden und Trefferzeit gegen eine aeltere Fassung, Sonderfaelle, Aufraeumen.
-usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|tod|vier|fehl] [Subklasse ...]
+usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|tod|vier|fehl|ruhe] [Subklasse ...]
 Uhr von Hand (tools/hero_atk_view.py), ein Browser zur Zeit, je Kampf neu gestartet. Neue Klasse: Eintrag in CLS."""
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
@@ -15,6 +15,9 @@ CLS = {'templar': ('knight', [('smite', {}), ('Shield Bash', {}), ('Thorns of Ju
        'deadeye': ('ranger', [('de_deadlyprec', {}), ('de_headshot', {}), ('de_blastarrow', {}), ('de_deadlyprec', {'hits': 2}), ('de_deadlyprec', {'hits': 4}), ('de_granddet', {}), ('de_deadlyprec', {'kind': 'area'}), ('de_deadlyprec', {'kind': 'pierce'}), ('de_deadlyprec', {'kind': 'splash'})]),
        'stormweaver': ('ranger', [('sw_galeshot', {}), ('sw_forkedlightning', {}), ('sw_rollingthunder', {}), ('sw_skybreaker', {}), ('sw_hurricanevolley', {}), ('sw_galeforce', {}), ('sw_skyfall', {}), ('sw_galeshot', {'hits': 3}), ('sw_galeshot', {'kind': 'pierce'}), ('sw_galeshot', {'kind': 'splash'}), ('sparkarrow', {'kind': 'area'})]),
        'rift': ('ranger', [('ra_rifthook', {}), ('ra_riftlance', {}), ('ra_breach', {}), ('ra_singularity', {}), ('ra_rifthook', {'hits': 3}), ('ra_rifthook', {'kind': 'area'}), ('ra_rifthook', {'kind': 'pierce'}), ('ra_rifthook', {'kind': 'splash'})]),
+       'elemental': ('mage', [('embershot', {}), ('frostneedle', {}), ('sparkinit', {}), ('chainflicker', {}), ('cindertoss', {}), ('infernospiral', {}), ('icebreaker', {}), ('zeroabsolute', {}), ('thunderstorm', {}), ('sunfall', {}), ('magmaeruption', {}), ('embershot', {'kind': 'area'}), ('frostneedle', {'kind': 'area'}), ('sparkinit', {'kind': 'area'}), ('embershot', {'kind': 'pierce'}), ('embershot', {'kind': 'splash'}), ('frostneedle', {'kind': 'splash'}), ('sparkinit', {'kind': 'splash'})]),
+       'celestial': ('mage', [('holyspark', {}), ('sacredflame', {}), ('lightconviction', {}), ('wrathjudg', {}), ('wrathheaven', {}), ('starfall', {}), ('holyspark', {'hits': 3}), ('holyspark', {'kind': 'area'}), ('holyspark', {'kind': 'pierce'}), ('holyspark', {'kind': 'splash'}), ('holyspark', {'pre': 'h.m2.wrath=1'}), ('wrathjudg', {'pre': 'h.m2.wrath=1'}), ('starfall', {'pre': 'h.m2.wrath=1'}), ('holyspark', {'pre': 'h.m2.wrath=1', 'hits': 3}), ('holyspark', {'pre': 'h.m2.wrath=1', 'kind': 'area'}), ('holyspark', {'pre': 'h.m2.wrath=1', 'kind': 'pierce'}), ('holyspark', {'pre': 'h.m2.wrath=1', 'kind': 'splash'})]),
+       'druid': ('mage', [('thornwhip', {'pre': "h.m2.spirit='wolf'"}), ('c3_snapjaws', {'pre': "h.m2.spirit='wolf'"}), ('c3_bloodfangs', {'pre': "h.m2.spirit='wolf'"}), ('thornwhip', {'pre': "h.m2.spirit='bear'"}), ('c3_ursswipe', {'pre': "h.m2.spirit='bear'"}), ('c3_hoofstrike', {'pre': "h.m2.spirit='deer'"}), ('thornwhip', {'pre': "h.m2.spirit='raven'"}), ('c3_talons', {'pre': "h.m2.spirit='raven'"}), ('c3_widowkiss', {'pre': "h.m2.spirit='spider'"}), ('spiderswarm', {'pre': "h.m2.spirit='spider'"}), ('sp_wolf', {'pre': "h.m2.spirit='bear'"}), ('c3_howlrush', {'pre': "h.m2.spirit='wolf'"}), ('c3_howlrush', {'pre': "h.m2.spirit='raven'"}), ('c3_wildleap', {'pre': "h.m2.spirit='wolf'"}), ('c3_spw_frenzy', {'pre': "h.m2.spirit='deer'"}), ('thornwhip', {'pre': "h.m2.spirit='raven'", 'kind': 'pierce'})]),
        'dreamweaver': ('eldritch', [('dw2_lucidstrike', {}), ('falseawakening', {}), ('echostrike', {}), ('sleepwalk', {}), ('nightterror', {}), ('nighthag', {}), ('whispers', {}), ('dreamermustdie', {}), ('echoingassault', {}), ('wakingnight', {}), ('dw2_lucidstrike', {'hits': 4}), ('dw2_lucidstrike', {'kind': 'splash'})])}
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H':'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; }"""
 ERR = []; OK = [0]; FAIL = []
@@ -91,8 +94,20 @@ async def fehl(p, specs):   # Miss! (Sandsturm): Wort erst zur Trefferzeit, kein
     for sp in specs:
         hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await play(pg, {'card': cards[0][0]}, 2400); D = await pg.evaluate('s=>HATK.SPEC[s].D', sp)
         for c, k in [cards[0], (cards[0][0], {'hits': 3}), (cards[0][0], {'kind': 'area'})]:
-            L = await play(pg, {'card': c, 'pre': "S.affix='sandstorm'; rng=()=>0", **k}, 2400); M = [x for x in L if x[2] == 'Miss!']; chk(f'{sp} Fehlschlag {k}', len(M) == (3 if k else 1) and M[0][0] > D + 200 and not num(L), L)
+            L = await play(pg, {'card': c, **k, 'pre': "S.affix='sandstorm'; rng=()=>0;" + k.get('pre', '')}, 2400); M = [x for x in L if x[2] == 'Miss!']; chk(f'{sp} Fehlschlag {k}', len(M) == (3 if 'hits' in k or 'kind' in k else 1) and M[0][0] > D + 200 and not num(L), L)
         await clean(pg, sp + ' Fehlschlag'); await b.close()
+async def ruhe(p, specs):   # reduzierte Bewegung: keine Bewegung der Figur, Zahl zur selben Zeit wie sonst
+    for sp in specs:
+        hero, cards = CLS[sp]; R = {}
+        for still in (0, 1):
+            b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await pg.emulate_media(reduced_motion='reduce' if still else 'no-preference')
+            for c, k in cards[:3] + [(cards[0][0], {'kind': 'area'}), (cards[0][0], {'hits': 3})]:
+                if still: await pg.evaluate("()=>{ window.MV=0; const f=()=>{ const h=heroList()[0], v=h.el.querySelector('.sprite > svg'); if(v && v.style.transform && !/^translate\\(0px, ?0px\\)$/.test(v.style.transform)) MV++; if(!window.MVX) requestAnimationFrame(f); }; f(); }")
+                R[still, c, json.dumps(k)] = num(await play(pg, {'card': c, **k}, 2600))
+                if still: mv = await pg.evaluate('()=>{ window.MVX=1; const m=MV; setTimeout(()=>window.MVX=0,60); return m; }'); chk(f'{sp} {c} {k} steht still', not mv, mv)
+            await clean(pg, f'{sp} ruhe {still}'); await b.close()
+        for (st, c, k), L in R.items():
+            if st: O = sorted(R[0, c, k]); N = sorted(L); chk(f'{sp} {c} {k} gleiche Zahlen, gleiche Zeit', len(O) == len(N) > 0 and sorted(x[1:] for x in O) == sorted(x[1:] for x in N) and max(abs(x[0] - y[0]) for x, y in zip(O, N)) <= 34, (O, N))
 async def vier(p, specs):
     for sp in specs:
         hero, cards = CLS[sp]; oth = [x for x in [('knight', 'gladiator'), ('mage', 'elemental'), ('ranger', 'deadeye'), ('brawler', 'knockout')] if x[0] != hero][:3]
@@ -100,7 +115,7 @@ async def vier(p, specs):
         for c, k in cards[:9]: L = await play(pg, {'card': c, 'hero': sp, **k}, 2400); chk(f'{sp} 4 Helden {c} {k}', num(L), L)
         await clean(pg, sp + ' 4 Helden'); await b.close()
 async def main():
-    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl']; specs = [x for x in a if x in CLS] or list(CLS)
+    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe')] or ['zeit', 'sonder', 'bosse', 'mem', 'tod', 'vier', 'fehl', 'ruhe']; specs = [x for x in a if x in CLS] or list(CLS)
     async with async_playwright() as p:
         for x in parts: await globals()[x](p, specs)
     chk('keine Konsolenfehler', not ERR, ERR[:5]); print('OK', OK[0], 'FAIL', len(FAIL)); sys.exit(bool(FAIL))

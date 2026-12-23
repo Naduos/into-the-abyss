@@ -117,15 +117,6 @@ const AX = {
       const [x, y] = P(i / 7), e = document.createElement('b'); e.className = 'ax-trail'; e.style.cssText = `left:${A.x + x}px;top:${A.y + y}px;background:${o.trail};box-shadow:0 0 8px ${o.trail};width:${10 * sc}px;height:${10 * sc}px`; Ly.appendChild(e);
       e.animate([{transform:'translate(-50%,-50%) scale(1)', opacity:.8}, {transform:'translate(-50%,-50%) scale(.2)', opacity:0}], {duration:260, fill:'forwards'}); }, (o.delay || 0) + dur * i / 7);
     return dur + (o.delay || 0); },
-  bolt(h, t, c, o = {}){                                             // Blitz: zackige Linie, zweimal neu gezuckt
-    const A = AX.mid(h), B = AX.mid(t), Ly = AX.layer(520 + (o.delay || 0)), sc = AX.sc(t);
-    const mk = () => { const n = 9, p = []; for(let i = 0; i <= n; i++){ const f = i / n, j = (i && i < n) ? (Math.random() - .5) * 34 * sc : 0; p.push(`${A.x + (B.x - A.x) * f + j * .3},${A.y + (B.y - A.y) * f + j}`); } return p.join(' '); };
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'ax-bolt'); svg.setAttribute('width', innerWidth); svg.setAttribute('height', innerHeight);
-    svg.innerHTML = `<polyline points="${mk()}" stroke="${c}" stroke-width="${7 * sc}" fill="none" stroke-linejoin="round" opacity=".75"/><polyline points="${mk()}" stroke="#fff" stroke-width="${2.5 * sc}" fill="none" stroke-linejoin="round"/>`;
-    Ly.appendChild(svg); svg.style.opacity = 0;
-    setTimeout(() => { svg.style.opacity = 1; }, o.delay || 0);
-    setTimeout(() => { svg.querySelectorAll('polyline').forEach(pl => pl.setAttribute('points', mk())); }, (o.delay || 0) + 60);
-    setTimeout(() => svg.animate([{opacity:1}, {opacity:0}], {duration:160, fill:'forwards'}), (o.delay || 0) + 120); },
   band(ts, o = {}){                                                  // Area: Band über alle Ziele, gibt die Position jedes Ziels (0..1) zurück
     const rs = ts.map(t => AX.sp(t).getBoundingClientRect()), sc = AX.sc(ts[0]), pad = (o.fin ? 50 : 30) * sc;
     const x0 = Math.min(...rs.map(r => r.left)) - pad, x1 = Math.max(...rs.map(r => r.right)) + pad;
@@ -157,12 +148,6 @@ function axSpec(def){                                                // Einheitl
 }
 const AXS = {
   axe:`<svg viewBox="-40 -62 80 124" width="70" height="108"><rect x="-3.5" y="-52" width="7" height="110" rx="3" fill="#7a4a22" stroke="#2a1608" stroke-width="2"/><path d="M3 -50 Q38 -52 40 -20 Q38 8 3 6 Q14 -22 3 -50Z" fill="#c9ced6" stroke="#26262c" stroke-width="2.5"/><path d="M32 -42 Q40 -22 33 -2" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/><rect x="-5" y="-12" width="10" height="16" rx="2" fill="#3a2410"/></svg>`,
-  fireball:`<i class="ax-fb"></i>`,
-  shard:`<svg viewBox="-22 -8 44 16" width="44" height="16"><path d="M-20 0 L-5 -7 L20 0 L-5 7Z" fill="#bff4ff" stroke="#fff" stroke-width="1.5"/><path d="M-5 -7 L-2 0 L-5 7" stroke="#6ad0f0" stroke-width="1.2" fill="none"/></svg>`,
-  claws:(c) => `<svg viewBox="-50 -50 100 100" width="92" height="92">${[-20, 0, 20].map(x => `<path d="M${x - 14} -42 Q${x + 6} -4 ${x - 4} 42" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${x - 14} -42 Q${x + 6} -4 ${x - 4} 42" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('')}</svg>`,
-  vines:`<svg viewBox="-50 -100 100 100" width="120" height="120"><g fill="none" stroke-linecap="round"><path d="M-22 0 C-32 -30 8 -42 -6 -74 C-12 -88 4 -96 7 -86" stroke="#2f7a3a" stroke-width="6"/><path d="M20 0 C30 -24 -6 -46 12 -70 C18 -80 9 -88 2 -82" stroke="#2f7a3a" stroke-width="6"/><path d="M0 0 C-6 -20 9 -36 0 -56" stroke="#3a8a3a" stroke-width="5"/><path d="M-22 0 C-32 -30 8 -42 -6 -74" stroke="#8ae08a" stroke-width="1.6"/><path d="M20 0 C30 -24 -6 -46 12 -70" stroke="#8ae08a" stroke-width="1.6"/></g><g fill="#5ac85a"><ellipse cx="-16" cy="-40" rx="7" ry="3.5" transform="rotate(-30 -16 -40)"/><ellipse cx="17" cy="-52" rx="7" ry="3.5" transform="rotate(25 17 -52)"/><ellipse cx="4" cy="-30" rx="6" ry="3" transform="rotate(-15 4 -30)"/><ellipse cx="-4" cy="-76" rx="6" ry="3" transform="rotate(40 -4 -76)"/></g></svg>`,
-  beam:`<i class="ax-beam"></i>`,
-  halo:`<svg viewBox="-40 -12 80 24" width="84" height="26"><ellipse rx="34" ry="8" fill="none" stroke="currentColor" stroke-width="4"/><ellipse rx="34" ry="8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>`,
   cross2:(c) => `<svg viewBox="-40 -40 80 80" width="74" height="74"><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M-30 -30 L30 30 M30 -30 L-30 30" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
   crosshair:(c) => `<svg viewBox="-30 -30 60 60" width="62" height="62"><circle r="19" fill="none" stroke="${c}" stroke-width="3"/><circle r="3" fill="${c}"/><path d="M0 -28 V-12 M0 12 V28 M-28 0 H-12 M12 0 H28" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`,
   swirl:(c) => `<svg viewBox="-50 -50 100 100" width="104" height="104"><g fill="none" stroke-linecap="round"><path d="M-40 0 A40 22 0 0 1 30 -14" stroke="${c}" stroke-width="5"/><path d="M38 6 A40 22 0 0 1 -26 18" stroke="${c}" stroke-width="4" opacity=".8"/><path d="M-26 -10 A26 14 0 0 1 22 -6" stroke="#fff" stroke-width="2.2"/><path d="M24 4 A26 14 0 0 1 -18 10" stroke="#fff" stroke-width="1.6" opacity=".7"/></g></svg>`,
@@ -177,8 +162,6 @@ const AXS = {
   wave:`<svg viewBox="-70 -50 140 80" width="140" height="80"><defs><linearGradient id="axWv" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#8ae8ff"/><stop offset=".5" stop-color="#2a9ad0"/><stop offset="1" stop-color="#0e4a7a"/></linearGradient></defs><path d="M-68 28 Q-60 -4 -24 -26 Q8 -44 38 -30 Q52 -22 48 -10 Q40 -22 26 -18 Q42 0 34 28Z" fill="url(#axWv)" opacity=".92"/><path d="M-50 4 Q-30 -22 0 -34 Q26 -42 44 -24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 -18 Q40 -20 48 -10" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
 };
 Object.assign(AXS, {
-  jaw:(c) => `<svg viewBox="-32 -14 64 28" width="66" height="29"><path d="M-30 4 Q0 -16 30 4" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-30 4 Q0 -16 30 4" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M-21 -2 L-17 10 L-13 -5Z M-6 -6 L-2 8 L2 -6Z M9 -5 L13 10 L17 -2Z" fill="#fff8f0" stroke="#3a0a0a" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
-  web:`<svg viewBox="-40 -40 80 80" width="84" height="84"><g fill="none" stroke="#e0ffd8" stroke-width="1.3" opacity=".9">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M0 0 L${(Math.cos(i * Math.PI / 4) * 38).toFixed(1)} ${(Math.sin(i * Math.PI / 4) * 38).toFixed(1)}"/>`).join('')}${[12, 22, 32].map(r => `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7].map(i => (Math.cos(i * Math.PI / 4) * r).toFixed(1) + ',' + (Math.sin(i * Math.PI / 4) * r).toFixed(1)).join(' ')}"/>`).join('')}</g></svg>`,
   zap:`<svg viewBox="-40 -40 80 80" width="78" height="78"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L10 -8 L6 -16 L18 -28" stroke="#bfe8ff" stroke-width="3"/><path d="M0 0 L-12 -4 L-14 -14 L-28 -18" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L4 12 L-4 20 L2 32" stroke="#bfe8ff" stroke-width="2.6"/><path d="M0 0 L14 6 L22 2 L32 10" stroke="#bfe8ff" stroke-width="2.2"/><path d="M0 0 L10 -8 L6 -16 L18 -28 M0 0 L-12 -4 L-14 -14 L-28 -18 M0 0 L4 12 L-4 20 L2 32 M0 0 L14 6 L22 2 L32 10" stroke="#fff" stroke-width="1"/></g></svg>`,
 });
 let axTid = 0;
@@ -233,67 +216,9 @@ function axTentacle(t, o){
   d.animate([{transform:AXT('')}, {transform:AXT('')}], {duration:dur + 160, delay:dl, fill:'both'}).onfinish = () => d.remove();
   setTimeout(() => d.remove(), dur + dl + 400);
 }
-const axEl = h => { const d = h._atkCard; if(d && d.el) return d.el; if(d && d.giftEl) return ['fire', 'ice', 'light'][(h._atkN || 0) % 3]; return 'fire'; };
-const AX_EL = {fire:['#ff7a1a', '#ffd24a'], ice:['#8fe8ff', '#e8fbff'], light:['#ffe94a', '#bfe8ff']};
-const axCel = h => !!(h.m2 && h.m2.wrath) ? ['#ff5a3a', '#ffd76a'] : ['#ffe9a8', '#ffffff'];
-const axSpi = h => h.m2 && h.m2.spirit;
 const ATK_DEFS = {
   /* templar, barbarian, gladiator: c30/hero_atk/knight.js */
-  elemental:{ cols:h => AX_EL[axEl(h)], snd:h => axEl(h), travel:true, pierceDelay:240,
-    core(h, t, o){ const el = axEl(h), [c1, c2] = AX_EL[el], s = o.big ? 1.35 : 1;
-      const impact = d => {
-        if(el === 'fire'){ AX.burst(t, '#ff6a1a', 70 * s, {delay:d, core:'#ffe9a0'}); AX.sparks(t, ['#ff9a2a', '#ffd24a', '#ff4a1a'], 10, {dist:48 * s, sz:5, grav:-14, delay:d}); AX.sparks(t, ['#5a4a4a'], 3, {dir:-Math.PI / 2, spread:1.5, dist:30, sz:22, shape:'dust', grow:true, delay:d + 60, dur:520}); }
-        else if(el === 'ice'){ AX.ring(t, '#bff4ff', 70 * s, {delay:d, dur:360}); AX.sparks(t, ['#bff4ff', '#fff', '#8fe8ff'], 9, {dist:50 * s, sz:5, shape:'shard', spin:4, grav:20, delay:d}); AX.burst(t, '#8fe8ff', 50 * s, {n:6, r0:10, delay:d, core:'#fff'}); }
-        else { AX.burst(t, '#ffe94a', 60 * s, {n:10, r0:10, delay:d, core:'#fff'}); AX.sparks(t, ['#fff', '#ffe94a', '#bfe8ff'], 8, {dist:44 * s, sz:3, delay:d, dur:240}); }
-        AX.flash(t, c1, {delay:d}); AX.knock(t, 7 * s, {delay:d}); };
-      if(o.fin) return impact(o.delay);
-      const src = o.from || h;
-      if(el === 'light'){ AX.bolt(src, t, c1, {delay:o.delay}); return impact(o.delay + 40); }
-      const dur = AX.proj(src, t, el === 'fire' ? AXS.fireball : AXS.shard, {delay:o.delay, dur:el === 'ice' ? 220 : 280, arc:el === 'ice' ? 8 : 34, rot:true, trail:el === 'fire' ? '#ff7a1a' : '#bff4ff', cls:'ax-g', c:c1, ox:(o.n % 2 ? 1 : -1) * 4});
-      impact(dur); } },
-  druid:{ cols:h => { const k = axSpi(h); return k && M2_FLASH[k] ? [M2_FLASH[k], '#e8fff8'] : ['#5ad89a', '#c8ffd8']; },
-    snd:h => ({wolf:'bite', bear:'maul', deer:'ram', raven:'peck', spider:'venom'})[axSpi(h)] || 'vine', pierceDelay:230,
-    core(h, t, o){ const k = axSpi(h), s = o.big ? 1.3 : 1, d = o.delay, m = o.n % 2;
-      if(!k || !M2_FLASH[k]){                                        // ohne Geist: Ranken aus dem Boden
-        AX.icon(t, AXS.vines, [{transform:`scaleX(${m ? -1 : 1}) scale(${s})`, clipPath:'inset(100% -20% 0 -20%)', opacity:1}, {transform:`scaleX(${m ? -1 : 1}) scale(${s})`, clipPath:'inset(-20% -20% 0 -20%)', opacity:1, offset:.35}, {transform:`scaleX(${m ? -1 : 1}) scale(${s})`, clipPath:'inset(-20% -20% 0 -20%)', opacity:1, offset:.7}, {transform:`scaleX(${m ? -1 : 1}) scale(${s * 1.04})`, clipPath:'inset(-20% -20% 0 -20%)', opacity:0}], 560, {at:'feet', dy:-58 * s, delay:d, z:26, ease:'cubic-bezier(.2,.8,.3,1)'});
-        AX.sparks(t, ['#5ac85a', '#8ae08a'], 6, {at:'feet', dy:-20, dir:-Math.PI / 2, spread:2.4, dist:50 * s, sz:5, shape:'leaf', spin:6, grav:16, delay:d + 160, dur:560});
-        AX.flash(t, '#5ad89a', {delay:d + 170}); AX.knock(t, 0, {y:-4, rot:m ? 3 : -3, delay:d + 170, dur:240}); return; }
-      const c = M2_FLASH[k], head = `<svg viewBox="0 0 54 54" width="${k === 'raven' || k === 'spider' ? 74 : 64}" height="${k === 'raven' || k === 'spider' ? 74 : 64}">${(M2_ART.spirit && M2_ART.spirit[k]) ? M2_ART.spirit[k](c) : ''}</svg>`;
-      let hd = d;
-      if(k === 'raven'){                                             // Rabe stößt von oben herab
-        AX.icon(t, head, [{transform:`translate(${m ? 80 : -80}px,-150px) rotate(${m ? 25 : -25}deg) scale(.7)`, opacity:0}, {transform:`translate(${m ? 26 : -26}px,-56px) rotate(${m ? 12 : -12}deg) scale(.95)`, opacity:.95, offset:.6}, {transform:'translate(0,-4px) scale(1.08)', opacity:.95, offset:.85}, {transform:'translate(0,4px) scale(1.2)', opacity:0}], 320, {cls:'ax-g', c, delay:d, z:27, ease:'cubic-bezier(.5,0,.9,.6)'});
-        hd = d + 270;
-      } else if(k === 'spider'){                                     // Spinne seilt sich am Faden ab
-        AX.icon(t, '<b class="ax-thread"></b>', [{transform:'scaleY(0)', opacity:.9}, {transform:'scaleY(1)', opacity:.9, offset:.55}, {transform:'scaleY(1)', opacity:0}], 460, {dy:-56, delay:d, z:25});
-        AX.icon(t, head, [{transform:'translate(0,-92px) scale(.6)', opacity:0}, {transform:'translate(0,-10px) scale(.9)', opacity:.95, offset:.55}, {transform:'translate(0,0) scale(1)', opacity:.9, offset:.75}, {transform:'translate(0,4px) scale(1.1)', opacity:0}], 380, {cls:'ax-g', c, delay:d, z:27, ease:'cubic-bezier(.4,0,.6,1)'});
-        hd = d + 260;
-      } else if(!o.fin){ AX.icon(t, head, [{transform:'scale(.75)', opacity:0}, {transform:'scale(1)', opacity:.9, offset:.45}, {transform:'scale(1.04)', opacity:.85, offset:.7}, {transform:'scale(1.15)', opacity:0}], 440, {cls:'ax-g', c, delay:d, dy:-6, z:24}); hd = d + 190; }   // Geist erscheint direkt am Ziel (fliegt nicht hin)
-      if(k === 'wolf'){                                              // Biss: Kiefer schnappen zu
-        [[-1, 'translate(0,-26px)', 'translate(0,-6px)'], [1, 'translate(0,26px) scaleY(-1)', 'translate(0,6px) scaleY(-1)']].forEach(([f, a, b]) =>
-          AX.icon(t, AXS.jaw(c), [{transform:`${a} scale(${s})`, opacity:0}, {transform:`${b} scale(${s})`, opacity:1, offset:.45}, {transform:`${b} scale(${s * 1.04})`, opacity:1, offset:.7}, {transform:`${b} scale(${s * 1.1})`, opacity:0}], 300, {cls:'ax-g', c, delay:hd - 120, z:27, ease:'cubic-bezier(.6,0,.9,.5)'}));
-        AX.burst(t, c, 50 * s, {delay:hd + 10, n:6, core:'#fff'}); AX.sparks(t, [c, '#fff'], 7, {dist:40 * s, sz:4, delay:hd + 10});
-      } else if(k === 'bear'){                                       // Prankenhieb, Boden bebt
-        AX.icon(t, AXS.claws(c), [{transform:`rotate(${m ? 22 : -22}deg) scaleX(${m ? -1 : 1}) scale(${1.35 * s})`, clipPath:'inset(-10% -10% 100% -10%)', opacity:1}, {transform:`rotate(${m ? 22 : -22}deg) scaleX(${m ? -1 : 1}) scale(${1.35 * s})`, clipPath:'inset(-10% -10% -10% -10%)', opacity:1, offset:.45}, {transform:`rotate(${m ? 22 : -22}deg) scaleX(${m ? -1 : 1}) scale(${1.4 * s})`, clipPath:'inset(100% -10% -10% -10%)', opacity:.3}], 300, {cls:'ax-g', c:'#6a8aff', delay:hd - 40, z:26, ease:'cubic-bezier(.3,0,.3,1)'});
-        AX.ring(t, '#6a8aff', 110 * s, {at:'feet', flat:true, delay:hd + 60, dur:460, s:1.6}); AX.sparks(t, ['#8a7a6a', '#6a5a4a'], 6, {at:'feet', dir:-Math.PI / 2, spread:2.8, dist:34, sz:16, shape:'dust', grow:true, delay:hd + 60, dur:500});
-        AX.knock(t, 0, {y:8 * s, delay:hd + 60, dur:220});
-      } else if(k === 'deer'){                                       // Geweih-Stoß mit Blüten
-        AX.burst(t, c, 56 * s, {delay:hd, n:7, core:'#fff'}); AX.sparks(t, ['#ffb8d8', '#ffe0ee', '#8ae0a0'], 9, {dist:52 * s, sz:5, shape:'leaf', spin:10, grav:14, delay:hd, dur:620});
-        AX.knock(t, 13 * s, {delay:hd, dur:240});
-      } else if(k === 'raven'){                                      // Schnabelhieb, Federn
-        AX.burst(t, c, 46 * s, {delay:hd, n:5, r0:10, core:'#fff'}); AX.burst(t, c, 34 * s, {delay:hd + 90, n:5, r0:10, dx:10, dy:8, core:'#fff'});
-        AX.sparks(t, ['#1a2448', '#2a3a7a', '#4a6ab8'], 8, {dist:50 * s, sz:6, shape:'leaf', spin:9, grav:22, delay:hd, dur:640});
-      } else if(k === 'spider'){                                     // Netz + Giftbiss
-        AX.icon(t, AXS.web, [{transform:'scale(.3) rotate(-30deg)', opacity:0}, {transform:`scale(${s}) rotate(0deg)`, opacity:.85, offset:.35}, {transform:`scale(${1.05 * s}) rotate(4deg)`, opacity:.8, offset:.75}, {transform:`scale(${1.1 * s})`, opacity:0}], 560, {delay:hd - 40, z:24});
-        AX.burst(t, c, 46 * s, {delay:hd, n:4, r0:8, core:'#e0ffd0'}); AX.sparks(t, ['#5adc3a', '#2a8a1a', '#b8ff8a'], 6, {dir:Math.PI / 2, spread:1.6, dist:24, sz:6, shape:'drop', grav:38, delay:hd + 60, dur:600});
-      }
-      AX.flash(t, c, {delay:hd}); if(k !== 'bear' && k !== 'deer') AX.knock(t, 7 * s, {delay:hd}); } },
-  celestial:{ cols:axCel, snd:'beam',
-    core(h, t, o){ const [c, c2] = axCel(h), s = o.big ? 1.35 : 1, d = o.delay;
-      const b = AX.put(t, AXS.beam, {c, dy:-150, z:1}); b.style.setProperty('--c2', c2);
-      AX.go(b, [{transform:`scaleX(${.4 * s}) scaleY(0)`, opacity:.85}, {transform:`scaleX(${1.1 * s}) scaleY(1)`, opacity:.85, offset:.3}, {transform:`scaleX(${.8 * s}) scaleY(1)`, opacity:.7, offset:.6}, {transform:`scaleX(0) scaleY(1)`, opacity:0}], 460, {delay:d, ease:'cubic-bezier(.3,0,.3,1)'});
-      const hl = AX.put(t, AXS.halo, {at:'feet', z:3}); hl.style.color = c; AX.go(hl, [{transform:'scale(.3)', opacity:0}, {transform:`scale(${s})`, opacity:1, offset:.35}, {transform:`scale(${1.3 * s})`, opacity:0}], 520, {delay:d + 100});
-      AX.burst(t, c, 58 * s, {n:6, r0:9, delay:d + 120, core:'#fff'}); AX.sparks(t, [c, '#fff'], 7, {dir:-Math.PI / 2, spread:2, dist:50 * s, sz:4, shape:'glint', delay:d + 120, dur:460, grav:-10});
-      AX.flash(t, c, {delay:d + 120, b:1.8}); AX.knock(t, 0, {y:5 * s, delay:d + 120}); } },
+  /* elemental, celestial, druid: c30/hero_atk/mage.js */
   /* thief, assassin, deathbringer: c30/hero_atk/assassin.js */
   /* deadeye, stormweaver, rift: c30/hero_atk/ranger.js */
   chainweaver:{ cols:() => ['#5ff0e0', '#e0fffb'], snd:'chain', travel:true, pierceDelay:200,
@@ -364,7 +289,6 @@ const ATK_DEFS = {
       AX.sparks(t, ['#bff4ff', '#5ac8f0', '#fff'], 10, {dir:-Math.PI / 2, spread:2.2, dist:56 * s, sz:5, shape:'drop', grav:60, delay:hd, dur:600});
       AX.flash(t, '#3ac8e0', {delay:hd}); AX.knock(t, 8 * s, {delay:hd, dur:240}); } },
 };
-ATK_DEFS.fire = ATK_DEFS.ice = ATK_DEFS.storm = ATK_DEFS.elemental;
 for(const k in ATK_DEFS) ATK_FX[k] = axSpec(ATK_DEFS[k]);
 ATK_FX.nightfighter.pierce = (h, ts, n, last) => { const [a, b] = ts; ATK_FX.nightfighter.hit(h, a, n, last);
   AX.streak(a, b, AXS.tracer(NF_COL[n % 2]), {h:9, delay:120, dur:220, c:NF_COL[n % 2]}); setTimeout(() => { if(b.el && b.el.isConnected) ATK_FX.nightfighter.hit(h, b, n + 1, last, true); }, 190); };   // 2. Ziel ohne eigenen Schlag-Sound
@@ -384,9 +308,6 @@ rep("    nffinish(c, g, t){", r"""    atk(c, g, t, o = {}){
         axe:    () => { W(t, 300, 1200, 0.2, 0.14, 0.8); TH(t + 0.19, 110, 38, 0.32, 0.5); NZ(t + 0.19, 420, 0.8, 0.26, 0.24); },
         spear:  () => { W(t, 1500, 4200, 0.12, 0.13, 2); NZ(t + 0.13, 3000, 3, 0.08, 0.2); RG(t + 0.13, [1900, 2850], 0.25, 0.04, 'triangle'); TH(t + 0.13, 160, 70, 0.1, 0.2); },
         fire:   () => { W(t, 400, 900, 0.26, 0.12, 0.8); NZ(t + 0.26, 800, 0.7, 0.35, 0.28, true); TH(t + 0.26, 140, 50, 0.3, 0.32); },
-        ice:    () => { W(t, 2000, 5000, 0.18, 0.09, 3); RG(t + 0.2, [2637, 3520, 4186], 0.3, 0.05, 'triangle'); NZ(t + 0.2, 5000, 2, 0.1, 0.2); TH(t + 0.2, 180, 80, 0.1, 0.18); },
-        light:  () => { NZ(t, 3000, 0.5, 0.14, 0.32); for(let i = 0; i < 4; i++) TH(t + i * 0.025, 1200 + rnd(0, 800), 300, 0.03, 0.08, 'square'); TH(t + 0.04, 90, 40, 0.2, 0.3); },
-        vine:   () => { W(t, 200, 600, 0.25, 0.12, 0.7); NZ(t + 0.15, 1200, 4, 0.18, 0.14); TH(t + 0.18, 160, 70, 0.15, 0.24); },
         claw:   () => { W(t, 1000, 3500, 0.1, 0.18, 1.5); W(t + 0.05, 1200, 3800, 0.1, 0.15, 1.5); NZ(t + 0.12, 2500, 1, 0.12, 0.18); TH(t + 0.12, 150, 60, 0.14, 0.22); },
         beam:   () => { TH(t, 300, 1200, 0.22, 0.08, 'triangle'); RG(t + 0.12, [523, 784, 1046, 1568], 0.7, 0.06); TH(t + 0.12, 120, 45, 0.25, 0.36); },
         dagger: () => { W(t, 2000, 6000, 0.08, 0.15, 2); W(t + 0.08, 2200, 6500, 0.08, 0.15, 2); RG(t + 0.17, [2093, 3136], 0.35, 0.035, 'triangle'); TH(t + 0.09, 170, 80, 0.08, 0.16); },
@@ -401,10 +322,6 @@ rep("    nffinish(c, g, t){", r"""    atk(c, g, t, o = {}){
         tentacle: () => { NZ(t, 180, 0.8, 0.3, 0.14); TH(t, 55, 80, 0.35, 0.16, 'sawtooth'); W(t + 0.12, 200, 700, 0.22, 0.1, 0.8); NZ(t + 0.33, 600, 2.5, 0.2, 0.32); TH(t + 0.33, 200, 65, 0.16, 0.3); NZ(t + 0.42, 1400, 3, 0.12, 0.12); },
         firepunch: () => { W(t, 300, 1400, 0.2, 0.16, 0.6); W(t + 0.05, 900, 3000, 0.15, 0.08, 1); TH(t + 0.2, 120, 34, 0.45, 0.7); TH(t + 0.2, 60, 28, 0.6, 0.35); const n = noiseSrc(c, t + 0.2, t + 0.75), x = lp(c, 1400), e = decayEnv(c, t + 0.2, 0.003, 0.4 * v, 0.5); n.connect(x); x.connect(e); e.connect(B); e.connect(R); for(let i = 0; i < 6; i++) W(t + 0.26 + i * 0.05, 2500 + rnd(0, 2000), 1800, 0.03, 0.06, 4); },
         bite:   () => { W(t, 500, 1600, 0.22, 0.1, 0.8); TH(t + 0.24, 260, 90, 0.08, 0.3, 'square'); NZ(t + 0.24, 2200, 2, 0.06, 0.24); TH(t + 0.04, 120, 220, 0.2, 0.1, 'sawtooth'); },
-        maul:   () => { W(t, 300, 1200, 0.25, 0.12, 0.8); W(t + 0.22, 900, 2800, 0.12, 0.16, 1.2); TH(t + 0.3, 90, 32, 0.4, 0.5); NZ(t + 0.3, 300, 0.7, 0.3, 0.22); },
-        ram:    () => { W(t, 500, 1500, 0.25, 0.1, 0.8); TH(t + 0.26, 160, 60, 0.2, 0.42); RG(t + 0.26, [1568, 2093, 2637], 0.5, 0.035); },
-        peck:   () => { W(t, 3000, 900, 0.28, 0.12, 1.5); NZ(t + 0.27, 3500, 4, 0.03, 0.22); NZ(t + 0.36, 3500, 4, 0.03, 0.18); TH(t + 0.27, 300, 120, 0.06, 0.18); },
-        venom:  () => { W(t, 1200, 400, 0.26, 0.08, 1); NZ(t + 0.26, 2600, 3, 0.05, 0.2); for(let i = 0; i < 3; i++) TH(t + 0.32 + i * 0.06, 420 + i * 120, 900, 0.06, 0.06); },
         zaparrow: () => { NZ(t, 4000, 5, 0.02, 0.14); W(t + 0.02, 2500, 6000, 0.18, 0.12, 2); NZ(t + 0.19, 3000, 0.6, 0.12, 0.3); for(let i = 0; i < 4; i++) TH(t + 0.19 + i * 0.02, 1500 + rnd(0, 900), 400, 0.025, 0.07, 'square'); TH(t + 0.2, 110, 45, 0.16, 0.26); },
         dream:  () => { RG(t, [1047, 1319, 1568, 2093], 0.8, 0.04); W(t, 800, 2000, 0.4, 0.06, 0.8); TH(t + 0.16, 140, 70, 0.2, 0.2); },
         water:  () => { W(t, 400, 1200, 0.35, 0.16, 0.5); NZ(t + 0.22, 1200, 0.6, 0.35, 0.24, true); for(let i = 0; i < 3; i++) TH(t + 0.28 + i * 0.05, 800 + i * 300, 1400, 0.05, 0.05); },
@@ -422,21 +339,17 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-g{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 12px var(--c))}
 .ax-ring{border-radius:50%;border:3px solid var(--c);box-shadow:0 0 14px var(--c),inset 0 0 10px var(--c)}
 .ax-dot{display:block;border-radius:50%}
-.ax-fb{display:block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 60% 45%,#fff 0 16%,#ffe07a 30%,#ff8a1a 55%,rgba(255,60,0,0) 72%);filter:drop-shadow(0 0 8px #ff6a1a) drop-shadow(0 0 16px #ff4a00)}
 .ax-proj{position:absolute;pointer-events:none;display:block}
 .ax-proj.ax-g{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
 .ax-trail{position:absolute;display:block;border-radius:50%;pointer-events:none;filter:blur(1px)}
-.ax-bolt{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px #ffe94a) drop-shadow(0 0 14px #bfe8ff)}
 .ax-streak{position:absolute;display:block;transform-origin:0 50%;pointer-events:none}
 .ax-tracer{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c) 40%,#fff 92%,#fff);filter:drop-shadow(0 0 6px var(--c))}
-.ax-beam{display:block;width:30px;height:300px;opacity:.8;transform-origin:50% 0;border-radius:22px;background:linear-gradient(180deg,rgba(0,0,0,0),var(--c) 35%,var(--c2) 85%,#fff);filter:blur(1px) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 26px var(--c));mix-blend-mode:screen}
 .ax-line{display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px #ffe14a}
 .ax-tent{filter:drop-shadow(0 0 5px rgba(90,255,154,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .ax-ftrail{display:block;width:180px;height:34px;border-radius:17px;background:linear-gradient(90deg,rgba(255,60,0,0),rgba(255,74,26,.75) 40%,#ffb040 78%,#fff3c0);filter:blur(2px) drop-shadow(0 0 10px #ff6a1a);transform-origin:100% 50%}
 .ax-fire{filter:drop-shadow(0 0 6px #ff8a2a) drop-shadow(0 0 16px #ff4a1a)}
 .ax-kofl{position:absolute;inset:0;background:radial-gradient(circle at 60% 55%,rgba(255,200,120,.28),rgba(255,90,20,.12) 40%,rgba(0,0,0,0) 70%);pointer-events:none}
 .ax-fball{display:block;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0 14%,#ffd24a 28%,#ff7a1a 50%,rgba(255,60,0,.5) 64%,rgba(255,40,0,0) 72%);filter:blur(1px)}
-.ax-thread{display:block;width:2px;height:72px;transform-origin:50% 0;background:linear-gradient(#e8ffe0,rgba(232,255,224,.4));box-shadow:0 0 4px #b8ff8a}
 .ax-band{position:absolute;border-radius:50%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent);filter:blur(1px) drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 18px var(--c2))}
 .ax-band.fin{filter:blur(1px) drop-shadow(0 0 14px var(--c1)) drop-shadow(0 0 28px var(--c2)) brightness(1.3)}
 .ax-band.feet{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);filter:blur(2px) drop-shadow(0 0 10px var(--c2))}

@@ -35,9 +35,6 @@ s = s.replace(_o, "", 1)
 _o = "gladiator:'laurel', fire:'burnIcon', ice:'iceIcon', storm:'bolt',\n  thief:"
 if _o not in s: raise SystemExit('oldmodels: SPEC_PASSIVE_ICON')
 s = s.replace(_o, "gladiator:'laurel',\n  thief:", 1)
-_o = "ATK_DEFS.fire = ATK_DEFS.ice = ATK_DEFS.storm = ATK_DEFS.elemental;\n"
-if _o not in s: raise SystemExit('oldmodels: ATK_DEFS')
-s = s.replace(_o, "", 1)
 # Alte Gift-Karten der drei Magier-Subklassen (Elemental Mage nutzt giftelements); Klassen-Fallback zeigt auf giftelements
 _o = "mage:'giftember'"
 if _o not in s: raise SystemExit('oldmodels: GIFT_BY_CLASS')
