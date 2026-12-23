@@ -14,7 +14,7 @@ async def main():
             async def relay(m):
                 for n, o in pages.items():
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
-            await pg.expose_function('relay', relay); await pg.add_init_script(INIT + f"window.__me='{name}';"); await pg.route('**/unpkg.com/**', lambda r: r.abort())
+            await pg.expose_function('relay', relay); await pg.add_init_script(INIT + f"window.__me='{name}';"); await pg.route(__import__('re').compile(r'^(https?|wss?):'), lambda r: r.abort())
             await pg.goto('file://' + os.environ['GAME']); await pg.wait_for_timeout(1500); pages[name] = pg; return pg
         H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=2")
         await H.evaluate("P=>dispatch({t:'start', seed:7, roles:Object.fromEntries(Object.keys(P).map(k=>[k,'host'])), party:Object.keys(P), mode:'solo', specs:P})", PARTY)

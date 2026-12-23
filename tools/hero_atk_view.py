@@ -8,7 +8,7 @@ plan: {"party":["knight"],"specs":["templar"],"biome":"forest","foes":["oakshiel
 GAME = Kopie des gebauten Spiels (Figuren, ENFX, HATK sind drin). Neue Klasse vor dem Einhaengen: "atk":["datei"] laedt ev2/c30/hero_atk/datei.js dazu. "boss":1 statt "foes" = Boss des Bioms. "built":0 = Stand vor dem Einbau (laedt alles selbst).
 "old":1 (setzt pair) nimmt statt GAME die Kopie aus GAME_OLD. "card" = Schluessel oder Name; "pre"/"js" = Code vor bzw. nach dem Ausspielen (h = Held, E = Gegner); "punch":1 oder {Felder am Helden} = Counter Punch des Knockout Champion statt einer Karte. "ev" = [[ms, Karte oder Code], ...] waehrend des Laufs; "kind"/"hits" erzwingen Angriffsart, Trefferzahl und Zahl der Ziele (die Karte wird dafuer nur im Test veraendert).
 """
-import asyncio, base64, io, json, os, subprocess, sys
+import re, asyncio, base64, io, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C30 = ROOT + '/ev2/c30/'; GAME = os.environ.get('GAME', '/home/claude/src/game.html')
@@ -38,7 +38,7 @@ def scripts(o):
     out += '\n'.join(open(C30 + f'hero_rev/{f}.js').read() for f in o.get('files', ['templar', 'barbarian', 'gladiator'])) + '\n'
     return out + '\n'.join(open(C30 + f'hero_atk/{f}.js').read() for f in ['core'] + o.get('atk', ['knight']) if os.path.exists(C30 + f'hero_atk/{f}.js'))
 async def open_game(p, o, w=1280, h=720):
-    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); c = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=o.get('scale', 1)); await c.route('http*://**', lambda r: r.abort())
+    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); c = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=o.get('scale', 1)); await c.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
     await c.add_init_script(CLOCK); await c.add_init_script("try{ localStorage.setItem('dc-tips', JSON.stringify({v:1, seen:[], intro:[], off:true, tutAsked:true, tutDone:true})); }catch(e){}")
     pg = await c.new_page(); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:400])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and print('ERR', m.text[:300]))
     await pg.goto('file://' + (os.environ.get('GAME_OLD', GAME) if o.get('old') else GAME)); await pg.wait_for_timeout(2500); await pg.evaluate(FIGHT, dict(biome='forest', party=['knight'], **{k: v for k, v in o.items() if k not in ('biome', 'party')}) | {'biome': o.get('biome', 'forest'), 'party': o['party']}); await pg.wait_for_timeout(4500)
@@ -85,7 +85,7 @@ def mp4(desc, ch, w, h, fps):   # kleinster gueltiger MP4-Behaelter fuer H.264
 async def encode(frames, out, fps, br=6e6):
     w, h = Image.open(io.BytesIO(frames[0])).size; w -= w % 2; h -= h % 2
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page(); await pg.goto('file:///dev/null'); await pg.evaluate('()=>{window.IM=[]}')
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); pg = await b.new_page(); await pg.goto('file:///dev/null'); await pg.evaluate('()=>{window.IM=[]}')
         for q in range(0, len(frames), 40): await pg.evaluate("f=>{ for(const s of f){ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); IM.push(new Blob([u],{type:'image/jpeg'})); } }", [base64.b64encode(f).decode() for f in frames[q:q + 40]])
         r = await pg.evaluate(ENC, dict(w=w, h=h, fps=fps, br=br)); await b.close()
     open(out, 'wb').write(mp4(base64.b64decode(r['desc']), [(k, base64.b64decode(c)) for k, c in r['ch']], w, h, fps)); print(out, len(frames), 'Bilder', os.path.getsize(out) // 1024, 'KB')

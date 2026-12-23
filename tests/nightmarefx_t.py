@@ -2,7 +2,7 @@
    GAME=/pfad/g.html python3 tests/nightmarefx_t.py [gegner ...]      ohne Angabe: Auswahl aus normal, klein, Flieger, Elites, alle Bosse, Ommathra
    Je Figur: Dream 2, 5, 9 (Dauerzustand), Nightmare und verstaerkter Nightmare in 50-ms-Schritten. Fehler, wenn Mond, Hoerner, Tentakel oder Fuss die HP-Leiste, Statussymbole oder das Namensschild beruehren.
    Danach die Ablaeufe: Tod am Nightmare, Entfernen, Schadenszeit bei Tempo 1/2, Held als Ziel, mehrere zugleich, Reste im DOM. BILD=ordner speichert Bilder. JS=datei laedt eine Entwurfsfassung dazu."""
-import sys, os, asyncio
+import re, sys, os, asyncio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import standhoehe_t as T
 from playwright.async_api import async_playwright
@@ -23,7 +23,7 @@ SETS = ['oakshield', 'dewlily', 'reedarcher', 'pebble', 'bloodbat', 'drone', 'mo
 async def main():
     F = []; L = sys.argv[1:] or SETS; bild = os.environ.get('BILD'); bild and os.makedirs(bild, exist_ok=True)
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); c = await b.new_context(viewport={'width': 1280, 'height': 720}); await c.route('http*://**', lambda r: r.abort())
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); c = await b.new_context(viewport={'width': 1280, 'height': 720}); await c.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
         await c.add_init_script("try{ localStorage.setItem('dc-tips', JSON.stringify({v:1, seen:[], intro:[], off:true, tutAsked:true, tutDone:true})); }catch(e){}")
         pg = await c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('console', lambda m: 'drfx' in m.text and errs.append(m.text[:200]))
         await pg.goto('file://' + os.environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(2500)

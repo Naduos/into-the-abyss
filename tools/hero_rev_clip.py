@@ -78,7 +78,7 @@ async def main():
     if not ws and not inn and not over: sys.exit('Waffenteile mit --w nennen (Namen = data-hp), oder --in / --over')
     arm = dict(x.split('=') for x in (a.arm or A.get(a.key, '')).split(',') if x)
     async with async_playwright() as pw:
-        b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await (await b.new_context(viewport={'width': a.cw * a.cols, 'height': 600})).new_page(); await pg.route('http*://**', lambda r: r.abort()); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:300]))
+        b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); pg = await (await b.new_context(viewport={'width': a.cw * a.cols, 'height': 600})).new_page(); await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort()); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:300]))
         await pg.set_content('<meta charset=utf-8><body>'); await pg.add_script_tag(content=''.join(open(D + f + '.js').read() + '\n' for f in ['core'] + DEPS.get(a.key, []) + [FILE(a.key)]))
         r = await pg.evaluate(JS, dict(key=a.key, clips=a.clips.split(','), w=ws, arm=arm, step=a.step, min=a.min, inn=inn, over=over, ground='' if a.ground == '-' else a.ground, y0=a.y0, minIn=a.min_in))
         if a.v:

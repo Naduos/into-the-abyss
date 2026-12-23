@@ -3,14 +3,14 @@
   kartenanim.py               schreibt die Listen in docs/projekt/kartenanimationen.md (nur der Teil ab "## Stand je Subklasse")
   kartenanim.py check [spec]  Pruefung: meldet jede Karte ohne eigene Animation; mit spec Rueckgabewert 1, wenn in dieser Subklasse eine fehlt
 GAME=/pfad/game.html (Vorgabe: gebaute HTML, es wird nur gelesen). Fehlen Dateien aus hero_atk/ oder card_anim/ im Build, werden sie zur Laufzeit geladen."""
-import asyncio, json, os, sys, glob
+import re, asyncio, json, os, sys, glob
 from collections import OrderedDict
 from playwright.async_api import async_playwright
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C = D + '/ev2/c30/'; GAME = os.environ.get('GAME', '/home/claude/src/game.html'); DOC = D + '/docs/projekt/kartenanimationen.md'; MARK = '## Stand je Subklasse'
 JS = r"""()=>{ const cl={}; for(const c in SPECS) SPECS[c].forEach(s=>cl[s.id]=[c,s.name]); return Object.keys(CARDS).map(k=>{ const c=CARDS[k]; let st='allgemein'; try{ st=CANIM.state(k); }catch(e){ st='allgemein'; } return {k, n:c.name, t:c.type, r:c.rarity, s:c.spec||'', ch:c.char||(cl[c.spec]||[''])[0], sn:(cl[c.spec]||['',''])[1], tok:!!(c.token||c.noPool||c.crafted), st}; }); }"""
 async def read():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); c = await b.new_context(); await c.route('http*://**', lambda r: r.abort()); pg = await c.new_page(); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2500)
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); c = await b.new_context(); await c.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort()); pg = await c.new_page(); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2500)
         for f in sorted(glob.glob(C + 'hero_atk/*.js')):
             if f.endswith('core.js'): continue
             sp = [m.split("'")[1] for m in open(f).read().split('\n') if m.startswith("reg('")]
