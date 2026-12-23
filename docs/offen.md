@@ -2,6 +2,11 @@
 
 Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Neues ergänzen.
 
+## Auftrag nach den Heldenmodellen (Nutzer 23.12.)
+- Wörtlich: "Wenn du alle Charakter Avatare fertig hast, überarbeite nochmal alle Angriffsanimationen vom Spieler und von den Gegnern. Sie sollen alle mindestens mit 4,7 von 5 bewertet sein, so oft animierst du sie neu. Wie lange du dafür brauchst ist egal, aber du musst es erreichen."
+- Umfang: alle Subklassen (`ATK_DEFS`/`ATK_FX`, je Einzel/Multi/Area/Pierce) mit den neuen Heldenmodellen (Angriffspose des Körpers + Effekt), alle normalen Gegner, Elites, Event-Gegner und Bosse (`EATK`). Zuerst Bestand als Video sichten und benoten, dann klassen- bzw. biomweise neu.
+- Regeln: 1b, 1c, 1d, 1e (nichts clippt, Schichten gegenchecken, Gehaltenes liegt in der Hand), Lichtkanten dezent, nur transform/opacity, Tempo nicht länger als bisher, Prüfung in 1/30-s-Schritten, vor dem Einbau als Video zeigen.
+
 ## Entscheidungen des Nutzers 20.12.
 - Exe Fenstermodus: Titelleiste klappt (bestätigt), erledigt.
 - Drunk-Master-Gifts mit zufälligen Zielen: gewollt, das Passiv sagt, dass alle Treffer zufällig treffen. Kein Text nötig.
