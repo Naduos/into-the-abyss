@@ -60,7 +60,7 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/assassin.js` (Entwurf 23.12., nicht eingeh�
 | | | Mehrfach, auch von hinten | 2,5 | Vier verschiedene Hiebe, von hinten schlägt der Schatten von vorn mit | 4,7 |
 | | | Shadow Clone, Twin Assassins, Phantom Reaper | 2,5 | Ein Doppelgänger aus der echten Figur schlägt von der anderen Seite mit | 4,7 |
 | | | Fläche, Durchbohren | 2,5 | Zieht als Schatten durch die Reihe | 4,7 |
-| | | Death Blossom | 2,5 | Dazu stehen Doppelgänger vor den Gegnern auf. Bei drei Gegnern sehr dicht | 4,5 |
+| | | Death Blossom | 2,5 | Nach dem Durchlauf steht er im Rücken des letzten Gegners, je zwei Ziele springt ein Doppelgänger aus der Lücke und sticht zu. Gesichter, Zahlen und Namensschilder bleiben frei | 4,7 |
 | Plaguedoctor | 110 | Einzel | 2,6 | Wirft die echte Phiole im Bogen, Glas platzt, Klecks, Pfütze, Wolke, zieht eine neue aus dem Mantel | 4,7 |
 | | | Spritze (Tainted Needle, Venom Fang, Infected Lancet, Plague Bite) | 2,5 | Sticht mit der großen Spritze, der Kolben drückt sie leer | 4,8 |
 | | | Lance the Boil | 2,5 | Derselbe Stich, die Beule schwillt und platzt | 4,7 |
