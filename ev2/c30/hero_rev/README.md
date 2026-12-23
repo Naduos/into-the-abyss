@@ -128,7 +128,6 @@ Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knie
 - Pruefen: `tools/hero_rev_clip.py <key> all` mit `--w mic --arm mic=R-` (popidol), `--w mic --arm mic=L-` (dissrapper), `--w bell --arm bell=R-` (melody).
 
 ## Freigaben des Nutzers zum Aussehen (Stand 23.12., eingehaengt ist noch nichts)
-- Freigegeben: Thornwarden samt Dornenstufen, Gladiator, Acolyte, Plaguedoctor, Nightblade, Thief, Elemental Mage, Rift Architect, Deadeye, Stormweaver, Drunken Master, Nightfighter, Chainweaver, Dreamweaver, Tidecaller, Pop Idol, Barbarian.
+- Freigegeben: Thornwarden samt Dornenstufen, Gladiator, Acolyte, Plaguedoctor, Nightblade, Thief, Elemental Mage, Rift Architect, Deadeye, Stormweaver, Drunken Master, Nightfighter, Chainweaver, Dreamweaver, Tidecaller, Pop Idol, Barbarian, Celestial Mage, Knockout Champion.
 - Druide: Idee B gewaehlt (Verwandlung, `druid_b.js`), Idee A verworfen. Rabe und Spinne gut; in Korrektur: Stab (vor Arm, hinter Hand), Wolf- und Baerenmaul statt zweitem Gesicht.
 - In Korrektur: Runebinder (verschiedene Runen beim Blaettern), Soulforger (Haemmern), Melody (Haare laenger als der Koerper), Diss Rapper (hinteres Knie), dazu Beschwoerungen des Tidecallers und Spotlights des Pop Idol.
-- Korrigiert, wartet auf Rueckmeldung: Celestial Mage (Gesicht), Knockout Champion (Arme).
