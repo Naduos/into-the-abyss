@@ -7,8 +7,6 @@
 (() => { const HR = HR6;
 const {n, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, on, body, skirt, chain, part, reg} = HR, LN = '#0b0f18', W2 = Math.PI * 2;
 const SU = '#28585c', SUd = '#0f2229', SUl = '#4f8f92', SK = '#f0c4a2', SKd = '#b87e62', ST = '#c4dedd', STd = '#5d7f86', TE = '#5ff0e0', TEd = '#12857c', PK = '#ff6ad0', PKd = '#8f1c6c', HA = '#2d3a55', HAd = '#121828', HAl = '#5f78a8', LE = '#3d2a24', LEd = '#1a110f';
-  /* harte Umschaltung: Teile in FIG.hard wechseln die Deckkraft ohne Zwischenbild (core rechnet zwischen zwei Stuetzbildern linear, Haende waeren 40 ms halb durchsichtig) */
-  const play0 = HR.play; HR.play = (svg, name, o) => { const ms = play0(svg, name, o), f = svg && HR.FIG[svg.dataset.hr]; if(ms && f && f.hard) svg.querySelectorAll('[data-hp]').forEach(e => { if(!f.hard.test(e.dataset.hp)) return; for(const a of e.getAnimations()){ if(a.id !== 'hr') continue; const q = a.effect.getKeyframes(); let c = 0; for(let i = 0; i < q.length - 1; i++) if(Math.abs(q[i].opacity - q[i + 1].opacity) > .5){ q[i].easing = 'steps(1, end)'; c = 1; } if(c) a.effect.setKeyframes(q); } }); return ms; };
 const J = {pel:[60, 107], neck:[67, 74], shR:[48, 82], elR:[33, 97], haR:[17, 103], shL:[85, 82], elL:[103, 90], haL:[113, 69], hipR:[53, 109], knR:[46, 130], anR:[38, 150], hipL:[68, 109], knL:[78, 129], anL:[82, 150]};
 const CL = 15, EYE = [[62.4, 49], [80.4, 48.4]];
 /* Kettenglieder entlang einer Linie: abwechselnd offenes Glied und Glied von der Seite */

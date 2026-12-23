@@ -5,8 +5,6 @@
 (() => { const HR = HR6;
 const {n, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, on, len, body, chain, part, reg, add} = HR, LN = HR.OL, W2 = Math.PI * 2;
 const RB = '#55388c', RBd = '#24143e', GO = '#dba644', GOd = '#8a5a1c', GOl = '#ffe39a', HA = '#34243f', HAl = '#6d5290', SK = '#dfb79f', VI = '#b48cff', SIL = '#b8a9c8';
-  /* harte Umschaltung: Teile in FIG.hard wechseln die Deckkraft ohne Zwischenbild (core rechnet zwischen zwei Stuetzbildern linear, Haende waeren 40 ms halb durchsichtig) */
-  const play0 = HR.play; HR.play = (svg, name, o) => { const ms = play0(svg, name, o), f = svg && HR.FIG[svg.dataset.hr]; if(ms && f && f.hard) svg.querySelectorAll('[data-hp]').forEach(e => { if(!f.hard.test(e.dataset.hp)) return; for(const a of e.getAnimations()){ if(a.id !== 'hr') continue; const q = a.effect.getKeyframes(); let c = 0; for(let i = 0; i < q.length - 1; i++) if(Math.abs(q[i].opacity - q[i + 1].opacity) > .5){ q[i].easing = 'steps(1, end)'; c = 1; } if(c) a.effect.setKeyframes(q); } }); return ms; };
 const J = {pel:[62, 102], neck:[65, 71], shR:[47, 79], elR:[31, 94], haR:[40, 108], shL:[82, 78], elL:[98, 95], haL:[105, 80]};
 const PR = [J.haR[0] + 16.6, J.haR[1] - 5], PL = [J.haL[0] - 11.6, J.haL[1] - 7], NS = 8;   // Griffpunkte der Faeden (Daumen auf Zeigefinger), Stuecke je Faden
 const RUNES = ['M-1.6 3 V-3 L1.8 -.9 L-1.6 .8 L1.8 3', 'M0 -3.4 L.9 -.9 L3.4 0 L.9 .9 L0 3.4 L-.9 .9 L-3.4 0 L-.9 -.9Z', 'M2 -2.6 A3 3 0 1 0 2 2.6 A2.2 2.2 0 1 1 2 -2.6Z'];

@@ -85,12 +85,21 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
       const o = {}; if(q.P) o.transform = tf(q); if(q.op != null) o.opacity = n(Math.max(0, Math.min(1, q.op))); return o; }); } return T; }
   /* Teil-Huelle im SVG. o.op = Anfangsdeckkraft (fuer Effekte, die in Ruhe unsichtbar sind) */
   const part = (name, svg, o = {}) => `<g data-hp="${name}"${o.cls ? ` class="${o.cls}"` : ''}${o.op != null ? ` opacity="${o.op}"` : ''}>${svg}</g>`;
+  /* Harte Teile (Lider, offene Augen, Haende, Muender): kennen nur an und aus und schalten ohne halb durchsichtiges Zwischenbild.
+     hard(fig).t = Teil -> Stufen [[Anteil der Atemdauer, 0|1], ...] in 1/60 s, von selbst erkannt (Deckkraft in der Grundbewegung genau 0 oder 1). Weiches (Leuchten, Nebel) hat Zwischenwerte und bleibt weich.
+     fig.hard = Muster fuer weitere Teile, die nur in Clips schalten (Handwechsel, Requisiten). */
+  const hard = fig => fig._hd || (fig._hd = (() => { const N = Math.round(fig.T * 60), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), t = {}, j = {};
+    for(const k in fr[0]){ if(!fr[0][k] || fr[0][k].op == null) continue; const v = fr.map(f => f[k] ? f[k].op : null), q = []; if(!v.every(o => o === 0 || o === 1) || v.every(o => o === v[0])) continue; v.forEach((o, i) => { if(!i || i === N || o !== v[i - 1]) q.push([i / N, o]); }); t[k] = q;
+      if(fr[0][k].P) for(let i = 1; i <= N; i++){ const a = fr[i - 1][k], b = fr[i][k]; if(a && b && len(a.P, b.P) > 3) (j[k] = j[k] || []).push([(i - 1) / N, tf(a)], [(i - .5) / N, tf(b)]); } }   // unsichtbarer Ruecksprung (Tropfen): eigene Stuetzstellen, sonst zieht die Mischung das Teil sichtbar zurueck
+    return {t, j, is:k => !!t[k] || !!(fig.hard && fig.hard.test(k))}; })());
   let css = ''; const done = new Set();
   function baseCss(fig){ if(done.has(fig.key) || typeof document === 'undefined') return; if(live) return; done.add(fig.key); if(still()) return;
     const fps = 14 / fig.T,   // 14 Stuetzstellen mit je 7 Schritten: rund 21 Bilder/s, spart Neuzeichnen
-      T = tracks(frames(fig, {D:fig.T, tr:{}}, 0, fps, true)); let s = '';
-    for(const k in T){ const q = T[k]; if(!q[0]) continue; const nm = `hr-${fig.key}-${k}`, same = q.every(x => x.transform === q[0].transform && x.opacity === q[0].opacity);
-      if(same){ continue; } s += `@keyframes ${nm}{${q.map((x, i) => `${n(i * 100 / (q.length - 1))}%{${x.transform ? `transform:${x.transform};` : ''}${x.opacity != null ? `opacity:${x.opacity}` : ''}}`).join('')}}.hr-${fig.key} [data-hp="${k}"]{animation:${nm} ${fig.T}s steps(7,jump-none) infinite}`; }
+      T = tracks(frames(fig, {D:fig.T, tr:{}}, 0, fps, true)), {t:H, j:HJ} = hard(fig); let s = '';
+    for(const k in T){ const q = T[k]; if(!q[0]) continue; const nm = `hr-${fig.key}-${k}`, h = H[k]; if(h) q.forEach(x => { delete x.opacity; }); const same = q.every(x => x.transform === q[0].transform && x.opacity === q[0].opacity);
+      if(same && !h) continue; const an = same ? [] : [`${nm} ${fig.T}s steps(7,jump-none) infinite`];
+      if(h){ s += `@keyframes ${nm}-h{${h.map(([p, o]) => `${n(p * 100)}%{opacity:${o};animation-timing-function:steps(1,end)}`).join('')}}`; an.push(`${nm}-h ${fig.T}s linear infinite`); }
+      if(!same) s += `@keyframes ${nm}{${q.map((x, i) => [i / (q.length - 1), x]).concat((HJ[k] || []).map(([p, m]) => [p, {transform:m}])).sort((a, b) => a[0] - b[0]).map(([p, x]) => `${n(p * 100)}%{${x.transform ? `transform:${x.transform};` : ''}${x.opacity != null ? `opacity:${x.opacity}` : ''}}`).join('')}}`; s += `.hr-${fig.key} [data-hp="${k}"]{animation:${an.join(',')}}`; }
     css += s; let e = document.getElementById('hrCss'); if(!e){ e = document.createElement('style'); e.id = 'hrCss'; (document.head || document.documentElement).appendChild(e); } e.textContent = css; }
   /* ---------- Grundbewegung im Spiel: EINE gemeinsame Schleife statt ueber 100 CSS-Animationen ----------
      HR6.run() direkt nach core.js (vor den Figuren) rufen. Alle Figuren werden im selben Takt (15/s) weitergesetzt, geschrieben wird nur, was sich sichtbar aendert.
@@ -108,13 +117,13 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
       put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
     L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
   function run(){ if(live || still() || typeof document === 'undefined') return; live = {list:document.getElementsByClassName('hr-fig'), n:0}; const e = document.getElementById('hrCss'); if(e) e.remove(); document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); }); tick(); }
-  /* Figur anmelden: {key, T:Atemdauer s, breath(c, k), solve(c), lag, clips:{name:{D, tr, calm, ev}}, svg()} -> fertiges SVG (IDs fest; svgUid des Spiels macht sie je Exemplar eindeutig) */
+  /* Figur anmelden: {key, T:Atemdauer s, hard:Muster harter Teile, breath(c, k), solve(c), lag, clips:{name:{D, tr, calm, ev}}, svg()} -> fertiges SVG (IDs fest; svgUid des Spiels macht sie je Exemplar eindeutig) */
   function reg(fig){ FIG[fig.key] = fig; baseCss(fig); scope('h' + fig.key.replace(/\W/g, '') + '_'); fig.html = `<svg class="hr-fig hr-${fig.key}" data-hr="${fig.key}" width="150" height="176" viewBox="-13 -8 150 176" style="overflow:visible">${fig.svg()}</svg>`; return fig.html; }
   const phase = svg => { if(live) return time(svg, FIG[svg.dataset.hr]); for(const e of svg.querySelectorAll('[data-hp]')){ const a = e.getAnimations && e.getAnimations().find(x => x.animationName); if(a && a.currentTime != null) return a.currentTime / 1000; } return 0; };
   /* Clip auf einem SVG abspielen. o.end = nur Endbild (Tod nach Neuaufbau), o.hold = Endbild halten. Liefert Dauer in ms (0 = nichts). ev(name) wird zu den im Clip genannten Zeiten gerufen (Klang, Bodeneffekte). */
   function play(svg, name, o = {}){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl) return 0; const hold = o.hold || cl.hold; if(still() && !hold) return 0; stop(svg);
-    const ph = phase(svg) % fig.T, T = tracks(frames(fig, cl, ph, o.fps || 24)), an = [], ms = cl.D * 1000, end = o.end || still();
-    svg.querySelectorAll('[data-hp]').forEach(e => { const q = T[e.dataset.hp]; if(!q || !q[0]) return; const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); an.push(a); });
+    const ph = phase(svg) % fig.T, T = tracks(frames(fig, cl, ph, o.fps || 24)), an = [], ms = cl.D * 1000, end = o.end || still(), H = hard(fig);
+    svg.querySelectorAll('[data-hp]').forEach(e => { const q = T[e.dataset.hp]; if(!q || !q[0]) return; if(!end && H.is(e.dataset.hp)) for(let i = 0; i < q.length - 1; i++) if(q[i].opacity != null && q[i + 1] && Math.abs(q[i].opacity - q[i + 1].opacity) > .5) q[i].easing = 'steps(1, end)'; const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); an.push(a); });
     svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, t * 1000))}; return ms; }
   function stop(svg){ const h = svg && svg._hr; if(h){ h.an.forEach(a => a.cancel()); h.tm.forEach(clearTimeout); svg._hr = null; } }
   /* Formwechsel: neu liegt deckungsgleich ueber alt (gleicher Elternknoten). Beide spielen den Wandel (Clips morph, morphIn, morphOut, gleiche Dauer), am tiefsten Punkt a..b blendet neu ein. Dauer in ms, danach alt entfernen */

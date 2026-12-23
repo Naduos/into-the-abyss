@@ -28,8 +28,6 @@ HR6.rng = HR6.rng || (() => { const HR = HR6, {n, L, F, P, C, EL, sd, hl, at, fo
     T['thigh' + s] = fit(J['hip' + s], J['kn' + s], S, K); T['shank' + s] = fit(J['kn' + s], J['an' + s], K, W); fo.P = W; fo.a = a; fo.op = flat ? 0 : 1; T['footX' + s] = {p:J['an' + s], P:W, a, op:flat ? 1 : 0}; if(T['knee' + s]) T['knee' + s] = {...T['knee' + s], P:K, a:T['knee' + s].a * (1 - k) + (o.ka || 0) * k}; };
   /* gestreckter Stiefel, liegt auf dem Spann, Spitze nach hinten (links), Sohle oben; Knoechel x/y */
   const bootX = (s, x, y, fill, x2) => part('footX' + s, at(x, y, 0, 1, form('M6 -6.6 L-3 -7.4 Q-7.6 -8.4 -9 -5.4 L-20.6 .6 Q-25.4 3.6 -22 6.6 L-19 7 H5.4 Q8 0 6 -6.6Z', fill, sd('M8 2.4 Q-8 1.6 -26 5 V10 H8Z', .34) + L('M-8 -3.6 L-21 3', '#120c10', 1.3, .7) + (x2 || ''), 2.2)), {op:0});
-  /* harte Umschaltung: Teile in FIG.hard wechseln die Deckkraft ohne Zwischenbild (core rechnet zwischen zwei Stuetzbildern linear, Haende waeren 40 ms halb durchsichtig) */
-  const play0 = HR.play; HR.play = (svg, name, o) => { const ms = play0(svg, name, o), f = svg && HR.FIG[svg.dataset.hr]; if(ms && f && f.hard) svg.querySelectorAll('[data-hp]').forEach(e => { if(!f.hard.test(e.dataset.hp)) return; for(const a of e.getAnimations()){ if(a.id !== 'hr') continue; const q = a.effect.getKeyframes(); let c = 0; for(let i = 0; i < q.length - 1; i++) if(Math.abs(q[i].opacity - q[i + 1].opacity) > .5){ q[i].easing = 'steps(1, end)'; c = 1; } if(c) a.effect.setKeyframes(q); } }); return ms; };
   return {arm, lim, bone, bar, pose, fist, band, fit, kneel, bootX}; })();
 (() => { const HR = HR6, Q = HR.rng;
 const {n, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, on, add, sub, len, rot, ang, body, skirt, chain, part, reg} = HR, LN = HR.OL, W2 = Math.PI * 2;

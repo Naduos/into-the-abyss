@@ -63,7 +63,7 @@
 - **stormweaver, Pfeil:** zwei Ebenen, `arQ` im Köcher und `arr` in der Hand; der Wechsel liegt dort, wo der Pfeil frei in der Luft steht. Haarsträhnen liegen hinter dem Köcher.
 - **rift:** Alles Körperliche liegt in einer Gruppe mit `clip-path` an der Portalfläche; `sink` lässt ihn im Tod versinken, der vordere Portalrand (`portF`) liegt davor. Kragen und Kopf liegen über Arm und Schulterplatten. `cape0/1` verkürzen sich, damit der Saum über der Kante bleibt.
 - **Knien (Tod):** Spuren `knr`/`knl` 0..1 über `HR6.rng.kneel`: Knie auf den Boden, Unterschenkel flach nach hinten, dazu das eigene Teil `footX` (gestreckter Stiefel). `fra/fla` dafür nicht verwenden. Nichts sinkt unter y 157.
-- **Hartes Umschalten:** `FIG.hard` (Muster der Teilnamen) schaltet Hände, Stiefel und Pfeil ohne halbtransparentes Zwischenbild um; umgesetzt als Hülle um `HR6.play` in `deadeye.js`, gehört beim Einhängen besser in `core.js`.
+- **Hartes Umschalten (in `core.js`, `hard(fig)`):** Teile, deren Deckkraft in der Grundbewegung genau 0 oder 1 ist (Lid, offene Augen, Tropfen), erkennt core von selbst und schaltet sie in Stufen (1/60 s), nie halb durchsichtig. In Clips gilt das zusätzlich für alle Teile aus `FIG.hard` (Muster der Teilnamen, z. B. Hände, Stiefel, Pfeil, Mund), wenn sie zwischen zwei Bildern um mehr als .5 springen. Weiches (Leuchten, Nebel, Verblassen im Tod) hat Zwischenwerte und bleibt weich. Blinzeln: im `breath` `c.lid` für 0,12 bis 0,18 s auf genau 1 setzen, keine Rampe; in den Einzeldateien ist nichts weiter nötig.
 - **Breite:** Pfeilspitze, Bogen, Haar und Splitter ragen über die Box, `overflow:visible` ist nötig. Teilezahl liegt über dem Richtwert (Strähnen, Splitter, Runen).
 - **Zu ersetzen beim Einhängen:** `SPEC_ART`, `IDLE.*`, `DEATH_STYLE` (`a4leaf`, `a4storm`, `a4rift`) samt `DEATH_PROPS`, CSS und Klang (Quellen `ev2/art4/`). Angriffs- und Trefferposen fehlen noch.
 - **Ommathra `EYES`:** deadeye [60.6,49] und Monokel [80,48.8], stormweaver [60.4,48.6] [77.6,48], rift [60.4,48.8] [77.8,48.2].
@@ -116,12 +116,11 @@ Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knie
 - Zu ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE`, `DEATH_STYLE` + `DEATH_PROPS` `a3dweave` und `a3flood`, `tc4Cast`, `tc4Summon` (alte `.tc4-*`-Gruppen), beide CSS-Dateien in `art4`. `EYES` (Ommathra): dreamweaver ca. [62.4,50] [80,49.4], tidecaller ca. [54.4,50.6] [75.2,50.2].
 
 ## Singer: melody, dissrapper, popidol (Entwurf 23.12., nicht eingehaengt)
-- Ladefolge: `core.js`, dann `dissrapper.js` (enthaelt die gemeinsamen Helfer `HR6.sng`: `pose`, `leg` fuer Knien/Sitzen, `mic`, `grip`, harte Umschaltung ueber `FIG.hard`), danach `melody.js` und `popidol.js`.
+- Ladefolge: `core.js`, dann `dissrapper.js` (enthaelt die gemeinsamen Helfer `HR6.sng`: `pose`, `leg` fuer Knien/Sitzen, `mic`, `grip`), danach `melody.js` und `popidol.js`.
 - Clips (Dauer, `ev` = Zeitpunkte fuer Klaenge):
   - melody: `trill` 4,6 s, `dance` 5 s, `butterfly` 5,4 s, `death` 5 s (vergeht in Licht, Kranz und Glockenblume bleiben liegen; Gruppe `fig` blendet aus).
   - dissrapper: `bars` 4,6 s, `dust` 4 s, `crowd` 4,8 s, `death` 5 s (laesst das Mikrofon fallen, setzt sich).
   - popidol: `star` 4,4 s, `phones` 5,2 s, `toss` 3,8 s, `death` 4,8 s (kniet, setzt sich auf die Fersen).
-- Blinzeln: `HR6.sng.hardCss(FIG)` nach `reg(FIG)` gibt Teilen aus `FIG.hard` in der CSS-Vorschau eigene Stufen-Keyframes. core.js mischt dort sonst zwischen 14 Stuetzstellen (halbdurchsichtiges Lid); mit `HR6.run()` im Spiel wird ohnehin in ganzen Bildern gesetzt.
 - Die alten Figuren zeigen keine Stapel, Zustaende oder Formen (Stern, Publikum, Notenrad sind eigene Overlays), daher keine Stufen.
 - Beim Einhaengen ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE.*` samt CSS, `DEATH_STYLE` (melody `a4melody`, dissrapper `sgmicdrop`, popidol `a4idolM`) und `DEATH_PROPS`. Alte Gruppen `.ml-*`, `.sgr-*`, `.sgp-*`, `.pi-*`, `.pm-*` werden noch von `pm4Cast`, `pm4Hurt`, `pm4Spot`, `pm4StarFx`, `sgIdolGesture` angesprochen.
 - Ommathra-Echo `EYES`: melody und popidol [62,49.4] [80.2,48.8], dissrapper etwa [62.4,45.6] [80,45.6].
