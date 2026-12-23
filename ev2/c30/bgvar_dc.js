@@ -125,7 +125,7 @@ const D_TEMPLE = () => { const u = '_v' + (++uid), S1 = '#dfa866', S2 = '#b97a42
   ${colossus(X - 76, .86)}<g transform="translate(${2 * (X)} 0) scale(-1 1)">${colossus(X - 76, .86)}</g>
   <path d="M0 372H1280V470H0Z" fill="url(#gr${u})"/><path d="M0 372H1280" stroke="#f4c684" stroke-width="2" opacity=".5"/>
   <path d="M${X - 46} 372H${X + 46}L${X + 60} 380H${X - 60}ZM${X - 60} 380H${X + 60}L${X + 76} 390H${X - 76}ZM${X - 76} 390H${X + 76}L${X + 94} 402H${X - 94}Z" fill="${S1}" stroke="${O}" stroke-width="2.400" stroke-linejoin="round"/>
-  <path d="M${X - 94} 402H${X + 94}L${X + 150} 426H${X - 150}Z" fill="#e2b070" opacity=".6"/>
+  <path d="M${X - 94} 402H${X + 94}L${X + 229} 460H${X - 229}Z" fill="#e2b070" opacity=".6"/>
   ${rock(1150, 392, .7)}${rock(1196, 398, 1)}${rock(60, 398, .9)}${grass(104, 402, 1)}${grass(1240, 402, .9)}
   ${brazier(X - 132, 410, 0)}${brazier(X + 132, 410, 1)}
   ${ripples([[180, 396, 80], [280, 410, 70], [820, 404, 80], [960, 416, 70], [1060, 404, 60]], '#8a4e24')}${sandWind(10, 300, 412)}`; };
@@ -320,6 +320,8 @@ const plateFloor = (glow = '') => { const r = rnd(17), ys = [0, 26, 62, 112, 182
     for(const [cx, cy] of [[x0 + 13 * q, a + 6 * q], [x1 - 11 * q, a + 6 * q]]) s += `<ellipse cx='${r1(cx)}' cy='${r1(cy)}' rx='${r1(2.6 * q)}' ry='${r1(1.6 * q)}' fill='#241512'/><ellipse cx='${r1(cx - .5)}' cy='${r1(cy - .6)}' rx='${r1(1.6 * q)}' ry='${r1(.8 * q)}' fill='#b08466' opacity='.55'/>`;
     if(v > .72) s += `<path d='M${r1((x0 + x1) / 2 - 24 * q)} ${r1((a + b) / 2)}l${r1(30 * q)} ${r1(-5 * q)}M${r1((x0 + x1) / 2 + 8 * q)} ${r1((a + b) / 2 + 5 * q)}l${r1(18 * q)} ${r1(-3 * q)}' stroke='#c09070' stroke-width='1.2' opacity='.25' stroke-linecap='round'/>`; }
   ys.slice(1, -1).forEach((y, j) => { s += `<path d='M0 ${y}H1280' stroke='#1c100e' stroke-width='${r1(2 + j * .6)}' opacity='.7'/><path d='M0 ${y + 2 + j * .4}H1280' stroke='#a87a5a' stroke-width='1' opacity='.25'/>`; });
+  /* Randtraeger an der Plattformkante: hier endet die Plattform wirklich */
+  s += `<rect y='-3' width='1280' height='13' fill='#7a5646' stroke='#1c1014' stroke-width='2.4'/><rect y='0' width='1280' height='1.6' fill='#d8a070' opacity='.5'/><rect y='6.6' width='1280' height='2.2' fill='#1c1014' opacity='.28'/>${arr(32, i => `<circle cx='${i * 40 + 20}' cy='4.6' r='1.5' fill='#2a1712'/>`)}`;
   return s + glow; };
 /* Trittdeck der Strassenbahn: Holzbohlen in Fluchtperspektive zwischen Messingleisten */
 const tramFloor = () => { const r = rnd(29); let s = `<defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8a5a38'/><stop offset='.5' stop-color='#6a442c'/><stop offset='1' stop-color='#2e1c14'/></linearGradient></defs><rect width='1280' height='300' fill='url(#g)'/>`;
@@ -387,13 +389,13 @@ const deepFloor = () => { const r = rnd(41), ys = [0, 22, 54, 100, 168, 300]; le
   return s + `<ellipse cx='900' cy='56' rx='360' ry='64' fill='url(#q)'/>`; };
 
 /* ============================================================ EINBAU ============================================================ */
-const fl = (cls, svg, base, top, after = 'none') => `#floor.${cls}.${cls}{background:${floorUrl(svg)} center top/1280px 300px repeat-x,${base}!important}#floor.${cls}.${cls}::before{${top}}#floor.${cls}.${cls}::after{background:${after}!important}`;
+const fl = (cls, svg, base, top, after = 'none', fade = 0) => bvFloorCss(`#floor.${cls}.${cls}`, floorUrl(fade ? `<defs>${BV_FADE.replace(/"/g, "'")}</defs>` + (fade > 1 ? `<g mask='url(#bvm)'>${svg}</g>` : svg.replace("fill='url(#g)'/>", "fill='url(#g)' mask='url(#bvm)'/>")) : svg), fade, base) + `#floor.${cls}.${cls}::before{${top}}#floor.${cls}.${cls}::after{background:${after}!important}`;
 const NOEDGE = 'display:none!important';
 const st = document.createElement('style'); st.id = 'bgvarDcCss';
-st.textContent = fl('bf-desert', sandFloor('#bd7638', '#a8662f', '#6a3c1e', '#7a4420', '#f0b872'), '#6a3c1e', NOEDGE)
-  + fl('bf-dtemple', slabFloor(), '#6e4024', NOEDGE)
-  + fl('bf-doasis', sandFloor('#bd7f42', '#a86c36', '#6a4222', '#75461f', '#f0c07a', oasisTufts), '#6a4222', NOEDGE)
-  + fl('bf-dcanyon', sandFloor('#b96e3b', '#9c5630', '#5c2e1c', '#6e3420', '#eaa468'), '#5c2e1c', NOEDGE)
+st.textContent = fl('bf-desert', sandFloor('#bd7638', '#a8662f', '#6a3c1e', '#7a4420', '#f0b872'), '#bd7638', NOEDGE, 'none', 1)
+  + fl('bf-dtemple', slabFloor(), '#bb7c40', NOEDGE, 'none', 2)
+  + fl('bf-doasis', sandFloor('#bd7f42', '#a86c36', '#6a4222', '#75461f', '#f0c07a', oasisTufts), '#bd7f42', NOEDGE, 'none', 1)
+  + fl('bf-dcanyon', sandFloor('#b96e3b', '#9c5630', '#5c2e1c', '#6e3420', '#eaa468'), '#b96e3b', NOEDGE, 'none', 1)
   + fl('bf-citadel', plateFloor(), '#231614', 'background:#b88850!important;box-shadow:none!important;opacity:.5!important;height:2px!important', 'radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,170,80,.1),transparent 70%)')
   + fl('bf-cfoundry', plateFloor(`<defs><radialGradient id='q'><stop offset='0' stop-color='#ff9a3a' stop-opacity='.3'/><stop offset='1' stop-color='#ff9a3a' stop-opacity='0'/></radialGradient></defs>${[[150, 300], [552, 260], [1144, 320]].map(([x, w]) => `<ellipse cx='${x}' cy='6' rx='${w}' ry='66' fill='url(#q)'/>`).join('')}`), '#231614', 'background:#d0803e!important;box-shadow:none!important;opacity:.5!important;height:2px!important')
   + fl('bf-tram', tramFloor(), '#2e1c14', NOEDGE) + fl('fl-deep', deepFloor(), '#09060e', 'background:#7a5aa8!important;box-shadow:none!important;opacity:.4!important;height:2px!important')

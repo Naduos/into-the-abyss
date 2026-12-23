@@ -9,7 +9,7 @@ stageScale = function(){ return Math.min(innerWidth / 1280, innerHeight / stageH
 function aspFit(){
   const ex = aspEx(), st = document.getElementById('stage'); if(!st) return;
   window.__aspEx = ex;
-  st.style.setProperty('--ex', ex + 'px'); st.style.setProperty('--exa', Math.round(ex * ASP_ARENA) + 'px');
+  st.style.setProperty('--ex', ex + 'px'); st.style.setProperty('--exa', Math.round(ex * ASP_ARENA) + 'px'); st.style.setProperty('--bk', (1 + Math.round(ex * ASP_ARENA) / 425).toFixed(5));
   st.style.height = (720 + ex) + 'px'; document.body.classList.toggle('tall', ex > 0);
   st.style.transform = `translate(-50%,-50%) scale(${stageScale()})`;
 }
@@ -26,5 +26,5 @@ addEventListener('resize', () => { aspFit(); aspHand(); }); aspFit();
 body.tall #arena{height:calc(430px + var(--exa))}
 body.tall #floor{top:calc(425px + var(--exa)) !important}
 body.tall #wall{bottom:260px}
-body.tall #wall .abg{height:calc(470px + var(--exa))}
+body.tall #wall .abg{height:calc(470px*var(--bk,1))}   /* 23.12.: gleicher Massstab wie der Boden (bgvar_fnm.js: bvFloorCss), Szene y 425 liegt immer an der Bodenkante */
 `; document.head.appendChild(css); }

@@ -149,6 +149,7 @@ _js += '\n' + open(_D + 'ommathra_echo.js').read()   # 10.12.: Endboss Paket 7+8
 _js += '\n' + open(_D + 'bal1214_a.js').read()   # 14.12.: Balance Gruppe A (Acolyte, Assassin, Barbar, Celestial), Mark of the Deep ab 100 Corruption, Anchor of Will einmal pro Run
 _js += '\n' + open(_D + 'finrun.js').read()   # 10.12. Endboss Paket 11: Run-Ende (Zaehler fuer LB/Recap, Achievements fin_*, Menue-Narbe); nach ommathra.js
 _js += '\n' + open(_D + 'flyshadow.js').read()   # 12.12.: Bodenschatten fuer schwebende Gegner
+_js += '\n' + open(_D + 'standfix.js').read()   # 23.12.: Standhoehe der Gegner (einzige Korrekturstelle, Test tests/standhoehe_t.py)
 _js += '\n' + open(_D + 'lesbar.js').read()   # 13.12.: Lesbarkeit im Kampf (Randlicht dunkle Biome, Crit-Kontur, Eisblock, tote Helden ohne Energie, Block-Schild)
 _js += '\n' + open(_D + 'kui.js').read().replace('__KLILITA__', __import__('base64').b64encode(open(_D + 'kui_lilita.ttf', 'rb').read()).decode())   # 13.12.: Kampf-UI bemaltes Holz (Gegner-Namensschilder, Elite/Boss-Reiter, HUD-Knoepfe, End Turn), Schrift Lilita One (OFL) eingebettet
 _fjs = open(_D + 'fonts.js').read()   # 13.12.: alle Schriften eingebettet (Nutzerwahl V2: Lilita fuer Titel, Nunito fuer Text, Logo Cinzel-Teilsatz, Biom-Schriften), Kartennamen-Anpassung
