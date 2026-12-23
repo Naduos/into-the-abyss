@@ -100,13 +100,14 @@ Nur beschrieben, noch nichts eingehängt.
 - **Ladereihenfolge:** `core.js`, `spirits.js`, `druid.js`, `druid_b.js`. `tools/hero_rev_view.py` lädt so.
 - **`spirits.js` (`SP6`):** `spirit_<wolf|bear|deer|raven|spider>` als Figuren (Clips `act` beim Rufen, `out` beim Gehen), `SP6.icon(k, w)` Kopf für kleine Größen, `SP6.card(k)` Inhalt für 54×54-Kartenbilder. Stellen im Spiel: `m2Vis` (`.m2spirit`), `M2_ART.spirit`/`spiritIcon`, `M2_MASKS`, `ATK_DEFS.druid`, `CARD_ART.sp_*`, Heldenwahl `.ds-pic`.
 - **Idee A `druid.js` (Schlüssel `druid`):** Clips `spirits`, `bloom`, `shake`, `death`. Der Begleiter ist eine eigene Figur in `.m2spirit` (im Kampfbild 66 px, left -42 px, ohne Türkis-Schein).
-- **Idee B `druid_b.js`:** `druid_b` ohne Geist, `druid_b_<geist>` je Gestalt (Clips `own`, `morph`, `death`). Wechsel: `HR6.swap(alt, neu, true)`, 0,75 s. `DRU6.form(k, k2)` = Mischgestalt, `DRU6.runes(svg, 0..3)` = Stapelrunen.
+- **Idee B `druid_b.js`:** `druid_b` ohne Geist, `druid_b_<geist>` je Gestalt (Clips `own`, `morph`, `death`). Wechsel: `HR6.swap(alt, neu, true)`, 0,75 s. `DRU6.form(k, k2)` = Mischgestalt, `DRU6.runes(svg, 0..3)` = Stapelrunen. Schichten: Arm, Mantel, Kopf, Handfläche (`palm`), Stab, Finger (`handR`). Wolf und Bär: Kiefer `jaw` dreht am Kiefergelenk (`jw` 0..1, zeichnet Mundraum, Zunge und untere Zähne mit), obere Zähne `tu` am Kopf, Halsfell `fur` aus `mane`.
 - **Mechanik heute:** immer genau ein Geist aktiv (`h.m2.spirit`, gesetzt nur über `m2SetSpirit`); der Geist selbst stapelt nicht. Mischgestalt und Runen sind Vorschläge.
 - Geweihe nicht höher zeichnen: Im Kampf liegt direkt darüber die Energieanzeige.
 - **Prüfen:** `tools/hero_rev_clip.py <key> all --w staff+orb --arm staff=R` (lädt nur core + `<key>.js`; für den Druiden die Dateien in obiger Reihenfolge in einen Ordner zusammenfassen und `HR_DIR` darauf setzen).
 
 ## Chainweaver, Runebinder, Soulforger
-Clips: Chainweaver `whirl gaze weave death`, Runebinder `write glasses chant death`, Soulforger `strike ember summon death`. Zustaende (Vorschlag, die alten Bilder zeigten keine): `HR6.chainEssence(svg, n)` ab 1/2/4 Soul Essence, `HR6.runeImprints(svg, n)` ab 1/4/8 Imprints, `HR6.forgePrepared(svg, n)` ab 1/2/4 vorbereitete Effekte. Nach jedem Neuaufbau des SVG erneut rufen. `FIG.hard` (Regex der Teile): Deckkraft-Spruenge ohne halb durchsichtiges Zwischenbild, noetig fuer jeden Hand- und Formwechsel.
+Clips: Chainweaver `whirl gaze weave death`, Runebinder `write glasses chant death`, Soulforger `strike ember summon death`. Keine sichtbaren Stufen (Nutzer 23.12.). `FIG.hard` (Regex der Teile): Deckkraft-Spruenge ohne halb durchsichtiges Zwischenbild, noetig fuer jeden Hand- und Formwechsel.
+Runebinder: jede Buchseite hat eine eigene Rune (`PR`, 12 Stück), Reihenfolge je Abspielen neu gemischt; `FIG.step` = Teile, deren Lage nur springt (Runenstreifen). Soulforger: im Clip `strike` führen `hw` (Hammerhand in Bildkoordinaten), `stk` (Hammer liegt auf) und `grp` (andere Hand an der Zange), Zeiten auf 1/24 s.
 Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knieseite), eigene Schalter anders nennen. Knien: Fuss dreht auf 180 Grad (Spann am Boden, Zehen nach hinten), Knie mit `kfr` umschalten, Knoechel per Bodenregel im `solve` anheben.
 
 ## Dreamweaver, Tidecaller (`dreamweaver.js`, `tidecaller.js`, Entwurf 23.12.)
@@ -126,9 +127,24 @@ Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knie
 - Beim Einhaengen ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE.*` samt CSS, `DEATH_STYLE` (melody `a4melody`, dissrapper `sgmicdrop`, popidol `a4idolM`) und `DEATH_PROPS`. Alte Gruppen `.ml-*`, `.sgr-*`, `.sgp-*`, `.pi-*`, `.pm-*` werden noch von `pm4Cast`, `pm4Hurt`, `pm4Spot`, `pm4StarFx`, `sgIdolGesture` angesprochen.
 - Ommathra-Echo `EYES`: melody und popidol [62,49.4] [80.2,48.8], dissrapper etwa [62.4,45.6] [80,45.6].
 - Pruefen: `tools/hero_rev_clip.py <key> all` mit `--w mic --arm mic=R-` (popidol), `--w mic --arm mic=L-` (dissrapper), `--w bell --arm bell=R-` (melody).
+- Melody: fuenf lange Straehnen (`hM`, `hR2`, `hL2`, `hR`, `hL`), Spitzen am Boden (y hoechstens 156), Bewegung nur ueber Scherung mit drei Traegheiten (`hair`, `hairB`, `hairC`), Auslenkung der Spitzen auf 9 Einheiten begrenzt.
+
+### Spotlights im Kampf (`spotlight.js`, Entwurf 23.12., nicht eingehaengt)
+- Modul `SGL`, braucht `core.js` nicht. Licht haengt als `.spl` an `.unit` (z-index -1), Lichtband und wandernder Fleck in `#spLink` vor `#arena`. `OPT.light` 0/1/2 wird beim naechsten `SGL.sync` uebernommen: nach dem Umschalten in den Optionen `SGL.syncAll()` rufen.
+- Haken: in `c30.py` nach `popidol_sup.js` laden. `ev2/singer/ui.js` Zeile 182 (`classList.toggle('sg-spot' ...)`) wird `if(window.SGL) SGL.sync(u);`. `sgSpotSync` (`ev2/singer/mech.js`) wird `if(!PREVIEW) SGL.syncAll();`. `sgSpotFx` (`ev2/singer/fx.js`) wird `SGL.fx(u);`. `piShareSync` ruft am Ende `if(!PREVIEW) SGL.link();`. `SG_SPOT_HOLD`, `sgSpotHoldOn/Off` und der Klang `sgspot` bleiben.
+- Dann loeschen: `ev2/singer/singer.css` ab "Spotlight: Lichtkegel" (`.sg-spot .sprite::before/::after`, `.dead`-Zeile, `sgSpotOn`, `sgSpotFlick`, `.sg-spot-flash`), in `ev2/art4/popidol.js` `pm4Spot` samt Huelle um `sgSpotFx` (Guertelstrahler gibt es an der neuen Figur nicht), in `ev2/art4/popidol.css` `.pm-spotbeam`.
 
 ## Freigaben des Nutzers zum Aussehen (Stand 23.12., eingehaengt ist noch nichts)
 - Freigegeben: Thornwarden samt Dornenstufen, Gladiator, Acolyte, Plaguedoctor, Nightblade, Thief, Elemental Mage, Rift Architect, Deadeye, Stormweaver, Drunken Master, Nightfighter, Chainweaver, Dreamweaver, Tidecaller, Pop Idol, Barbarian, Celestial Mage, Knockout Champion.
-- Soulbinder: keine sichtbaren Stufen (Nutzer 23.12.), der Stufen-Entwurf wird entfernt.
+- Soulbinder: keine sichtbaren Stufen (Nutzer 23.12.).
 - Druide: Idee B gewaehlt (Verwandlung, `druid_b.js`), Idee A verworfen. Rabe und Spinne gut; in Korrektur: Stab (vor Arm, hinter Hand), Wolf- und Baerenmaul statt zweitem Gesicht.
 - In Korrektur: Runebinder (verschiedene Runen beim Blaettern), Soulforger (Haemmern), Melody (Haare laenger als der Koerper), Diss Rapper (hinteres Knie), dazu Beschwoerungen des Tidecallers und Spotlights des Pop Idol.
+
+## Diener des Tidecallers (`servants.js`, Entwurf, nicht eingehängt)
+
+Sieben neue Bilder (`SERVANTS6.svg(key)`), dazu Ruhebewegung, Zustände und kurze Auf-/Abgänge. Braucht `core.js` nicht.
+
+- **Haken:** in `c30.py` nach `svfx.js` und `svhits.js` laden, danach einmal `SERVANTS6.install()` rufen. Das setzt `SERVANT_ART`, das CSS und umhüllt `servantHud` und `flingServant`. Auswahlfenster, Wurf und Ommathra-Echo holen ihr Bild aus `SERVANT_ART` und brauchen nichts.
+- **Zustände:** `sv-pow` (nächster Angriff verstärkt, `next > 0`): Augen rot. `sv-hot` (Exploder, `timer === 1`): Risse glühen, pumpt schneller. Andere Bildstufen gibt es im Spiel nicht (Upgrade und Futter ändern nur die Zahl, Diener haben keine HP).
+- **Auf-/Abgang:** neuer Diener taucht auf (540 ms, erst wenn die Reihe Platz gemacht hat); geopferte, verschmolzene, ersetzte sinken weg (230 ms), erst danach rutscht die Reihe zusammen (260 ms). Geworfene und geplatzte behalten ihre Animation aus `svfx.js`.
+- **Dann löschen:** die sieben alten Bilder in `SERVANT_ART` (`ev2/game_before_ev2.html`, Objekt leer lassen: `const SERVANT_ART = {};`). Die Einträge `SERVANT_ART.*` in `tools/artguard_ref.json` neu erzeugen. Es bleiben: `svfx.js`, `svhits.js`, `svgems.js`, CSS `.servants`/`.servant`/`.svcell`, Puls in `floatfx.js`, Echo-Filter `.omE-sv`.

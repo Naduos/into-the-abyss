@@ -2,8 +2,7 @@
 /* ===== Chainweaver (intern chainweaver), Modell 6, ENTWURF 23.12. (nicht eingehaengt). Braucht hero_rev/core.js =====
    Grundidee wie bisher: dunkles langes Haar mit Kettenreif, dunkler Anzug, Ketten ueber Kreuz und um die Unterarme, tuerkise und pinke Seelenkugel an Ketten.
    Eigene Haltung: wie eine Puppenspielerin, eine Faust erhoben, eine tief und weit draussen, die Kugeln haengen frei daran; das Haar weht nach hinten.
-   Zeichenreihenfolge der Kugelketten (fest): Unterarm < Kette und Kugel < Faust, beide laufen immer vor Arm und Koerper.
-   Zustand Soul Essence: HR6.chainEssence(svg, n), Stufen ab 1 / 2 / 4: eine Seele schwebt, dann drei Seelen, dann fuenf und ein Geisterkettenring hinter dem Kopf. */
+   Zeichenreihenfolge der Kugelketten (fest): Unterarm < Kette und Kugel < Faust, beide laufen immer vor Arm und Koerper. */
 (() => { const HR = HR6;
 const {n, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, on, body, skirt, chain, part, reg} = HR, LN = '#0b0f18', W2 = Math.PI * 2;
 const SU = '#28585c', SUd = '#0f2229', SUl = '#4f8f92', SK = '#f0c4a2', SKd = '#b87e62', ST = '#c4dedd', STd = '#5d7f86', TE = '#5ff0e0', TEd = '#12857c', PK = '#ff6ad0', PKd = '#8f1c6c', HA = '#2d3a55', HAd = '#121828', HAl = '#5f78a8', LE = '#3d2a24', LEd = '#1a110f';
@@ -35,7 +34,7 @@ function svg(){
   /* Rockbahnen, vorn offen */
   const sk0 = part('sk0', form('M44 101 Q33 121 24 137 L31 135 L34 143 L42 136 L48 143 L54 134 Q60 119 61 104Z', 'url(#cwrS)', sd('M56 100 Q54 124 44 148 H66 V100Z', .32) + L('M47 109 Q39 123 34 135 M54 111 Q50 125 46 136', SUd, 1.7, .85) + L('M43 107 Q34.6 122 29 133', '#8fd0cf', 1.4, .45) + L('M25 134.6 L31.4 132.4 L34.6 139.6 L42 133 L47.6 139.4 L53.6 131', TE, 1.5, .55), 2.3));
   const sk1 = part('sk1', form('M66 104 Q74 120 80 135 L87 142 L90 134 L98 137 Q93 118 80 100Z', 'url(#cwrS)', sd('M74 100 Q86 120 90 146 H102 V100Z', .3) + L('M75 111 Q83 124 87 135', SUd, 1.6, .85) + L('M80.4 131.6 L86.6 138 L89.6 130.4 L96.6 133.2', TE, 1.4, .5), 2.3));
-  /* Rumpf mit Kreuzketten; glim = Leuchten der Ketten (Stufe und Clips) */
+  /* Rumpf mit Kreuzketten; glim = Leuchten der Ketten (Clips) */
   const X1 = bez([49, 80], [62, 90], [80, 104], 10), X2 = bez([84, 79], [72, 92], [47, 103], 10), lin = p => 'M' + p.map(q => q.map(n).join(' ')).join(' L');
   const torso = part('torso', form('M60 70 H75 L77 80 L68.6 89 L58 80Z', 'url(#cwrF)', sd('M56 68 H80 V76 Q68 82 56 75Z', .26), 1.8) + form('M45 80 Q50 73 58 73.4 Q63 82 68.6 88 Q74 81 77 73.4 Q86 73 90 80 Q89 92 82 100 Q81 106 82 110 Q62 117 44 110 Q46 103 46 98 Q42 90 45 80Z', 'url(#cwrS)', sd('M78 70 Q84 92 74 118 H98 V70Z', .32) + sd('M42 92 Q48 98 47 112 H40Z', .2) + L('M68.6 88 L66.6 110', SUd, 1.6, .9) + L('M58 73.6 Q63 82 68.6 88 Q74 81 77 73.6', '#8fd0cf', 1.2, .6) + L('M47.6 82 Q46.6 89 49 96', '#8fd0cf', 1.4, .5), 2.3)
     + links(X1, 2.9) + links(X2, 2.9) + part('glim', L(lin(X1) + ' ' + lin(X2), TE, 6.4, .3) + L(lin(X1) + ' ' + lin(X2), '#dcfffb', 1.6, .85), {op:0})
@@ -57,16 +56,14 @@ function svg(){
     + form(cap, 'url(#cwrH)', sd('M84 12 Q100 34 91 70 H104 V12Z', .32) + L('M70 17 Q53 22 48.6 40 Q47 52 49.6 63 M75.6 18.6 Q88 26 92 44 Q93 52 93 59 M77.6 30.6 Q68 25 57 33', HAd, 1.5, .85) + L('M53 25.6 Q60 18.6 68 17.4', '#a8c0e8', 1.7, .5) + L('M60.6 41 Q70 37 75.6 30', HAl, 1.3, .6), 2.4)
     + links(bez([47, 36], [66, 25], [93.6, 34], 10), 1.9) + form('M76 24.6 L79.8 30 L76 37 L72.2 30Z', 'url(#cwrT)', sd('M76 22 V40 H82 V22Z', .16), 1.4));
   const lock = part('lock', form('M47 58 Q41 72 44 84 Q46 94 41 103 Q50 100 52.6 90 Q55 78 54.6 64Z', 'url(#cwrH)', sd('M52 56 Q52 86 44 106 H58 V56Z', .3) + L('M49 66 Q47 80 48.6 92', HAd, 1.4, .8) + L('M46.6 68 Q45 77 46.6 85', '#a8c0e8', 1.2, .4), 2.1));
-  /* Seelen und Geisterkettenring (Stufen), Nebel, Kettenhaufen */
-  const HR2 = 41, ring = part('halo', `<g class="cw-es cw-e3" opacity="0">` + `<circle cx="68" cy="50" r="${HR2}" fill="none" stroke="${TE}" stroke-width="9" stroke-opacity=".16"/>` + [...Array(28)].map((_, i) => { const a = i / 28 * W2; return at(68 + HR2 * Math.cos(a), 50 + HR2 * Math.sin(a), a / HR.R + 90, 1, i % 2 ? `<path d="M-3.4 0 H3.4" stroke="#0e5a56" stroke-width="4" stroke-linecap="round"/><path d="M-3.4 0 H3.4" stroke="#9ffbf0" stroke-width="1.9" stroke-linecap="round"/>` : `<ellipse rx="4.4" ry="2.9" fill="none" stroke="#0e5a56" stroke-width="3.4"/><ellipse rx="4.4" ry="2.9" fill="none" stroke="#9ffbf0" stroke-width="1.5"/>`); }).join('') + '</g>');
-  const souls = SO.map(([x, y, s], i) => part('so' + i, `<g class="cw-es cw-e${s}" opacity="0">${soul(i % 2 ? 'P' : 'T')}</g>`)).join('');
+  /* Nebel, Kettenhaufen */
   const mist = [...Array(12)].map((_, i) => part('sm' + i, F(PUF[i % 2], i % 3 ? '#2a8f8a' : '#3fb8ae') + F(PUL[i % 2], '#8ff4e8', .7), {op:0})).join('');
   const heap = part('heap', links(bez([34, 153], [48, 147], [60, 154], 8), 2.9) + links(bez([84, 154], [74, 146], [58, 152], 8), 2.9) + links(bez([42, 156], [60, 150], [80, 156.6], 10), 2.9) + links(bez([48, 150], [60, 142], [72, 150], 8), 2.9), {op:0});
   const span = part('span', L('M4 0 H96', TE, 7, .22) + links([[5, 0], [95, 0]], 2.7, {c:'#b8fff6', c2:'#5ff0e0', ol:'#0e5a56'}), {op:0});
-  return defs + `<g class="a3-sh">${part('shw', EL(58, 157.4, 52, 6, '#000', 0, ' opacity=".4"'))}</g>` + ring + souls + heap + part('fig', hair + leg('R') + leg('L') + sk1 + sk0 + armL + torso + foreL + armR + foreR + collar + head + lock) + span + ch('L', J.haL, 'P') + ch('R', J.haR, 'T') + part('fgh', gH('L', J.haL, 0) + gH('R', J.haR, 20)) + part('gst', soul('P'), {op:0}) + ['gor', 'got'].map((k, i) => part(k, `<circle r="24" fill="url(#cwr${i ? 'T' : 'P'}g)"/>` + C(0, 0, 4.6, i ? '#eafffc' : '#ffe8f8'), {op:0})).join('') + mist; }
+  return defs + `<g class="a3-sh">${part('shw', EL(58, 157.4, 52, 6, '#000', 0, ' opacity=".4"'))}</g>` + heap + part('fig', hair + leg('R') + leg('L') + sk1 + sk0 + armL + torso + foreL + armR + foreR + collar + head + lock) + span + ch('L', J.haL, 'P') + ch('R', J.haR, 'T') + part('fgh', gH('L', J.haL, 0) + gH('R', J.haR, 20)) + part('gst', soul('P'), {op:0}) + ['gor', 'got'].map((k, i) => part(k, `<circle r="24" fill="url(#cwr${i ? 'T' : 'P'}g)"/>` + C(0, 0, 4.6, i ? '#eafffc' : '#ffe8f8'), {op:0})).join('') + mist; }
 
 /* ---------- Steuerung ---------- */
-const SO = [[26, 46, 1], [116, 38, 2], [8, 76, 2], [132, 62, 3], [40, 20, 3]];
+
 const RND = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
 function solve(c){ const g = k => c[k] || 0, T = body(J, c), H = T.torso, ph = c.ph * W2, cl = g('cloth'), hr = g('hair'), op = 1 - g('fade');
   T.fig = {op}; T.fgh = {op}; T.glim = {op:Math.max(0, Math.min(1, g('glim')))};
@@ -81,8 +78,6 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, c), H = T.torso, ph = c
   T.sk0 = {p:[52, 104], P:on(T.hips, [52, 104]), a:T.thighR.a * .5 - cl * 1.2 + 1.5 * Math.sin(ph - 1.2)}; T.sk1 = {p:[74, 104], P:on(T.hips, [74, 104]), a:T.thighL.a * .5 - cl * 1.1 + 1.5 * Math.sin(ph - 1.8)}; for(const k of ['sk0', 'sk1']) T[k].sy = Math.min(1, Math.max(.3, (155 - T[k].P[1]) / 40));
   const hd = T.head; T.hb1 = {p:[58, 34], P:on(hd, [58, 34]), a:hd.a * .35 - hr + 2.4 * Math.sin(ph - 1), sy:Math.min(1, Math.max(.3, (156 - on(hd, [58, 34])[1]) / 88))}; T.hb2 = {p:[78, 38], P:on(hd, [78, 38]), a:hd.a * .35 - hr * .7 + 1.8 * Math.sin(ph - 1.6)}; T.lock = {p:[50, 60], P:on(hd, [50, 60]), a:hd.a * .3 - hr * .6 + 1.8 * Math.sin(ph - 1.4)}; T.col = {p:[68, 76], P:on(H, [68, 76]), a:H.a};
   T.eyes = {p:[71, 49], P:[71 + g('ex'), 49 + g('ey')], a:0}; T.lid = {op:g('lid') > .5 ? 1 : 0}; T.brow = {p:[71, 40], P:[71, 40 + g('br')], a:0};
-  const hc = on(hd, [68, 50]); T.halo = {p:[68, 50], P:hc, a:360 / 14 * (c.ph % 1), op:1 - g('off')};
-  SO.forEach(([x, y], i) => { const q = ph + i * 1.3; T['so' + i] = {p:[0, 0], P:[x + g('hx') * .4 + 2.2 * Math.sin(q) + (hc[0] - x) * g('sin') * .55, y + 3 * Math.sin(q + 1.1) - g('sup') * (12 + i * 3) + (hc[1] - y) * g('sin') * .3], a:5 * Math.sin(q), op:1 - g('off')}; });
   for(let i = 0; i < 12; i++){ const x = 34 + RND(i, 1) * 54, y = 146 - i / 11 * 74, u = Math.max(0, Math.min(1, (g('mist') - i / 11 * .4) / .55)), e = 1 - (1 - u) * (1 - u), s = .6 + RND(i, 4) * .5; T['sm' + i] = {p:[0, 0], P:[x + 6 + (RND(i, 5) - .6) * 26 * e, y + 6 - (16 + RND(i, 6) * 26) * e], a:(RND(i, 8) - .5) * 50 * e, sx:(.4 + e) * s, sy:(.4 + e) * s, op:u > 0 && u < 1 ? .8 * Math.sin(Math.PI * Math.min(1, u * .82 + .18)) : 0}; }
   const hp = g('heap'); T.heap = {p:[60, 156], P:[60, 156 - g('hpy')], a:0, sx:c.hps ? 2 - c.hps : 1, sy:g('hps') || 1, op:hp}; T.shw = {p:[58, 157], P:[58, 157], a:0, sx:1 - .3 * g('fade')};
   return T; }
@@ -95,18 +90,18 @@ const CALM = D => [[0, 0], [.35, .7], [D - .5, .7], [D, 0]];
 K.whirl = {D:4.2, calm:CALM(4.2), ev:[[.75, 'whirl'], [1.55, 'whirl']], tr:{
   ew:[[0, 0], [.08, 0], [.42, 1], [3.5, 1], [4, 0]], lx:[[0, 0], [.6, 9], [1, 13], [2.3, 13], [3.1, 0]], ly:[[0, 0], [.6, 5], [1, -1], [1.7, 1], [2.3, -1], [3.1, 1], [3.7, 0]], rx:[[0, 0], [.6, -9], [1.2, -11], [2.6, -11], [3.6, 0]], ry:[[0, 0], [.6, -4], [1.2, -13], [2.6, -12], [3.6, 0]], hair:[[0, 0], [.8, 16], [1.2, 22], [2.4, 18], [3.6, 0]],
   oL:[[0, 0], [.6, 26], [1.65, -360, 's'], [2.05, -388, 'o'], [2.6, -350], [3.1, -364], [3.6, -360]], oR:[[0, 0], [.95, -28], [2.1, 360, 's'], [2.5, 386, 'o'], [3.05, 350], [3.55, 363], [4, 360]],
-  tw:[[0, 0], [.6, -5], [1.2, 5], [1.9, -3], [2.6, 1], [3.4, 0]], hx:[[0, 0], [.6, -2], [1.2, 3], [2, -1], [3, 0]], hy:[[0, 0], [.6, 2.4], [1.2, -.6], [2, 1.6], [3, 0]], hd:[[0, 0], [.6, 5], [1.2, -5], [2, -4], [3, 2], [3.8, 0]], ex:[[0, 0], [.5, 1.2], [1.5, 1], [1.8, -1.4], [2.6, -1.2], [3.2, 0]], glim:[[0, 0], [1.2, .7], [2.2, .7], [3.2, 0]], sin:[[0, 0], [1.4, .5], [2.4, .5], [3.6, 0]]}};
+  tw:[[0, 0], [.6, -5], [1.2, 5], [1.9, -3], [2.6, 1], [3.4, 0]], hx:[[0, 0], [.6, -2], [1.2, 3], [2, -1], [3, 0]], hy:[[0, 0], [.6, 2.4], [1.2, -.6], [2, 1.6], [3, 0]], hd:[[0, 0], [.6, 5], [1.2, -5], [2, -4], [3, 2], [3.8, 0]], ex:[[0, 0], [.5, 1.2], [1.5, 1], [1.8, -1.4], [2.6, -1.2], [3.2, 0]], glim:[[0, 0], [1.2, .7], [2.2, .7], [3.2, 0]]}};
 /* Seelenblick: die pinke Kugel steigt von selbst neben ihr Gesicht, eine Seele loest sich, kreist und kehrt zurueck */
 K.gaze = {D:5, calm:CALM(5), ev:[[.6, 'soul'], [1.7, 'soul']], tr:{
   oL:[[0, 0], [.35, 12], [1.35, -168, 's'], [2.2, -160], [3.2, -170], [3.7, -166], [4.25, 20, 's'], [4.55, -8], [4.8, 2], [5, 0]], lx:[[0, 0], [1.3, 5], [3.6, 5], [4.3, 0]], ly:[[0, 0], [.4, -3], [1.3, 7], [2.4, 5], [3.6, 7], [4.2, -2], [4.7, 0]],
   hd:[[0, 0], [.4, 3], [1.3, 5], [2.2, 7], [3.4, 5], [4.1, 8], [4.7, 0]], hdx:[[0, 0], [1.4, 1.6], [3.7, 1.6], [4.5, 0]], tw:[[0, 0], [1.3, 3], [3.6, 3], [4.5, 0]], hx:[[0, 0], [1.3, 2], [3.6, 2], [4.5, 0]], ex:[[0, 0], [.5, 1.6], [3.8, 1.6], [4.4, 0]], ey:[[0, 0], [.4, .8], [1.3, -1], [3.7, -1], [4.1, .8], [4.6, 0]], br:[[0, 0], [1.2, -1.6], [3.4, -1.6], [4, 0]],
-  gor:[[0, 0], [1.2, .5], [1.9, 1], [2.3, .5], [3.2, .9], [3.7, .2], [4.1, 0]], gst:[[0, 0], [1.6, 0], [2.2, 1], [3.1, 1], [3.6, 0]], gsw:[[0, 0], [1.8, 0], [3.4, 1]], rx:[[0, 0], [1.4, 4], [3.6, 4], [4.4, 0]], sin:[[0, 0], [1.6, .7], [3.4, .7], [4.4, 0]]}};
+  gor:[[0, 0], [1.2, .5], [1.9, 1], [2.3, .5], [3.2, .9], [3.7, .2], [4.1, 0]], gst:[[0, 0], [1.6, 0], [2.2, 1], [3.1, 1], [3.6, 0]], gsw:[[0, 0], [1.8, 0], [3.4, 1]], rx:[[0, 0], [1.4, 4], [3.6, 4], [4.4, 0]]}};
 /* Kettenweben: Faeuste zusammen, dann auseinander: eine Geisterkette spannt sich zwischen ihnen, die Brustketten glimmen, das Haar hebt sich */
 K.weave = {D:4.4, calm:CALM(4.4), ev:[[1, 'chain'], [2.55, 'snap']], tr:{
   lx:[[0, 0], [.75, -26], [.95, -26], [1.35, 6, 'b'], [2.5, 8], [2.75, 3], [3.5, 0]], ly:[[0, 0], [.75, 22], [.95, 22], [1.35, 14, 'b'], [2.5, 13], [2.9, 10], [3.7, 0]], rx:[[0, 0], [.75, 32], [.95, 32], [1.35, -5, 'b'], [2.5, -7], [2.75, -1], [3.5, 0]], ry:[[0, 0], [.75, -14], [.95, -14], [1.35, -25, 'b'], [2.5, -26], [2.9, -12], [3.7, 0]],
   sL:[[0, 0], [.95, 8], [1.4, -58], [2, -26], [2.5, -34], [3, 14], [3.5, -5], [4, 0]], sR:[[0, 0], [.95, -8], [1.4, 56], [2, 26], [2.5, 34], [3, -14], [3.5, 5], [4, 0]],
   hy:[[0, 0], [.8, 3.4], [1.35, -1.4, 'b'], [2.5, -1.4], [3, 2], [3.7, 0]], hd:[[0, 0], [.8, 8], [1.35, -6], [2.5, -5], [3.1, 3], [3.8, 0]], tw:[[0, 0], [.8, 4], [1.35, -3], [2.5, -3], [3.2, 0]], lid:[[0, 0], [.55, 0], [.56, 1, 'h'], [1.08, 1], [1.09, 0, 'h'], [4.4, 0]], br:[[0, 0], [1.35, -1.6], [2.5, -1.4], [3.2, 0]],
-  span:[[0, 0], [1.06, 0], [1.3, 1], [1.7, .8], [2.1, 1], [2.52, 1], [2.72, 0]], glim:[[0, 0], [.9, .5], [1.4, 1], [2.5, .9], [3.2, 0]], hair:[[0, 0], [.8, -4], [1.5, 15], [2.5, 12], [3.2, -4], [3.9, 0]], gor:[[0, 0], [1.4, .7], [2.5, .5], [3, 0]], got:[[0, 0], [1.4, .7], [2.5, .5], [3, 0]], sup:[[0, 0], [1.5, 1], [2.5, 1], [3.6, 0]]}};
+  span:[[0, 0], [1.06, 0], [1.3, 1], [1.7, .8], [2.1, 1], [2.52, 1], [2.72, 0]], glim:[[0, 0], [.9, .5], [1.4, 1], [2.5, .9], [3.2, 0]], hair:[[0, 0], [.8, -4], [1.5, 15], [2.5, 12], [3.2, -4], [3.9, 0]], gor:[[0, 0], [1.4, .7], [2.5, .5], [3, 0]], got:[[0, 0], [1.4, .7], [2.5, .5], [3, 0]]}};
 /* Tod (alte Idee): die Ketten leuchten auf, der Koerper verweht als tuerkiser Nebel, die leeren Ketten fallen zu einem Haufen, die Kugeln rollen aus */
 K.death = {D:4.6, hold:true, calm:[[0, 0], [.3, 1]], ev:[[.05, 'hit'], [.8, 'chain'], [2, 'fall'], [2.15, 'orb'], [2.6, 'orb2']], tr:{
   hx:[[0, 0], [.16, -6, 'o'], [.6, -3], [1.6, 0]], hy:[[0, 0], [.2, 3, 'o'], [.6, 5], [1.3, -1], [2.2, -5]], tw:[[0, 0], [.16, -11, 'o'], [.65, 7], [1.3, -5], [2.2, -8]], hd:[[0, 0], [.16, -8, 'o'], [.65, 13], [1.35, -14], [2.2, -17]], lx:[[0, 0], [.2, 6], [.7, -4], [1.4, 5], [2.2, 6]], ly:[[0, 0], [.2, -5], [.7, 16], [1.4, 6], [2.2, 0]], rx:[[0, 0], [.2, -3], [.7, 5], [1.4, -2]], ry:[[0, 0], [.2, -9], [.7, 3], [1.4, -9], [2.2, -14]],
@@ -114,7 +109,5 @@ K.death = {D:4.6, hold:true, calm:[[0, 0], [.3, 1]], ev:[[.05, 'hit'], [.8, 'cha
   glim:[[0, 0], [.7, .2], [1.2, 1], [2.4, 1]], hair:[[0, 0], [.7, -6], [1.5, 16], [2.3, 24]], fade:[[0, 0], [1.35, 0], [2.3, 1]], mist:[[0, 0], [1.2, 0], [3.3, 1, 'l']], off:[[0, 0], [1, 0], [1.7, 1]], gor:[[0, 0], [1.2, .7], [1.8, 0]], got:[[0, 0], [1.2, .7], [1.8, 0]],
   heap:[[0, 0], [1.8, 1, 'h'], [4.6, 1]], hpy:[[0, 62], [1.72, 62], [2.12, 0, 'i'], [2.24, 4, 'o'], [2.36, 0, 'i']], hps:[[0, 1], [1.72, 1], [2.12, 1.3], [2.3, .9], [2.5, 1]], fc:[[0, 0], [1.8, 1, 'h'], [4.6, 1]], free:[[0, 0], [1.7, 0], [1.71, 1, 'h'], [4.6, 1]],
   fRy:[[0, 0], [1.72, 0], [1.98, 1, 'i'], [2.12, .84, 'o'], [2.27, 1, 'i']], fRx:[[0, 0], [1.72, 0], [3, 1, 'o']], fLy:[[0, 0], [1.76, 0], [2.18, 1, 'i'], [2.4, .72, 'o'], [2.62, 1, 'i'], [2.74, .93, 'o'], [2.86, 1, 'i']], fLx:[[0, 0], [1.76, 0], [3.5, 1, 'o']]}};
-/* Zustand Soul Essence: n = Anzahl, Stufen ab 1, 2, 4 */
-HR.chainEssence = (svg, k) => { const s = k >= 4 ? 3 : k >= 2 ? 2 : k >= 1 ? 1 : 0; svg.querySelectorAll('.cw-es').forEach(e => e.setAttribute('opacity', +e.getAttribute('class').slice(-1) <= s ? 1 : 0)); return s; };
 const art = reg(FIG); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {}).chainweaver = art;
 })();
