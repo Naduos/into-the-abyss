@@ -1,6 +1,6 @@
 """Endboss Paket 7c: Echoes im echten 2er-Koop (Host + Gast ueber Relay), stateHash-Vergleich nach jedem Schritt.
 usage: GAME=/tmp/p7c/g.html python3 tests/p7c_echo_coop_t.py [hard] [lock]   (lock: zuerst Lock 50 % -> Phase 3 mit Kristallen im Koop)"""
-import asyncio, json, os, sys
+import re, asyncio, json, os, sys
 from playwright.async_api import async_playwright
 T = '/home/claude/dev/tests/'
 INIT = open(T + 'coop_desync.py').read().split('INIT = """')[1].split('"""')[0]
@@ -14,7 +14,7 @@ STATE = """(()=>({ph:S.phase, rd:S.round, seq:S.mode==='host'?NET.seq:NET.expect
 P2 = "(async()=>{ const e=S.enemies.find(x=>x.key==='b_ommathra'); S.actor=S.heroes[S.party[0]]; for(let i=0;i<3&&e.phase===1;i++){ dealDamage(e, Math.round(e.maxHp*.3)); await checkBossPhase(e); } S.actor=null; })()"
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
         pages = {}; errs = []; log = []
         async def mk(name):
             pg = await (await b.new_context(viewport={'width':1280, 'height':720})).new_page()
@@ -25,7 +25,7 @@ async def main():
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", d))
             await pg.expose_function('relay', relay)
             await pg.add_init_script(INIT + f"window.__me='{name}'; localStorage.setItem('abyssFin','1');")
-            await pg.route('**/unpkg.com/**', lambda r: r.abort())
+            await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
             await pg.goto('file://' + GAME, timeout=180000); await pg.wait_for_timeout(1500)
             pages[name] = pg; return pg
         H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=4")

@@ -16,7 +16,7 @@ STRIP = """o=>{ const f=HR6.FIG[o.fig], d=HATK.SPEC[o.spec], L=[].concat(d.clips
 async def strip(a):
     spec, fig, clip, out = a[:4]; r = (a[4] if len(a) > 4 else '').split(':'); core, body, _ = files(spec, fig); cols = int(a[5]) if len(a) > 5 else 6; cw = int(a[6]) if len(a) > 6 else 330
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page(); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:300])); await pg.set_content('<meta charset=utf-8><body>'); await pg.add_script_tag(content=core + body)
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); pg = await b.new_page(); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:300])); await pg.set_content('<meta charset=utf-8><body>'); await pg.add_script_tag(content=core + body)
         lim = await pg.evaluate("([s,c])=>{ const L=[].concat(HATK.SPEC[s].clips[c]); return [-L[0].w,L[L.length-1].D+(L.length-1)*230]; }", [spec, clip]); A, B, n = (float(r[0]), float(r[1]), int(r[2])) if len(r) == 3 else (*lim, 18)
         await pg.set_viewport_size({'width': cols * cw, 'height': cw * -(-n // cols)}); await pg.evaluate(STRIP, dict(spec=spec, fig=fig, clip=clip, a=A, b=B, n=n, cols=cols, cw=cw, gap=int(os.environ.get('GAP', '230')))); await pg.wait_for_timeout(200); await pg.screenshot(path=out); await b.close(); print(out)
 def check(a):

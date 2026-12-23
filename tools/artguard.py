@@ -64,11 +64,11 @@ async def collect(game):
     names = top_names(game)
     async with async_playwright() as p:
         exe = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
-        b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
         pg = await b.new_page(viewport={'width': 1280, 'height': 720})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-        await pg.route('**/unpkg.com/**', lambda r: r.abort())
+        await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
         await pg.add_init_script(INIT)
         await pg.goto('file://' + game, timeout=180000)
         await pg.wait_for_timeout(2000)
@@ -159,9 +159,9 @@ async def render_all(game, outdir):
     os.makedirs(outdir, exist_ok=True)
     async with async_playwright() as p:
         exe = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
-        b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
         pg = await b.new_page(viewport={'width': 1280, 'height': 720})
-        await pg.route('**/unpkg.com/**', lambda r: r.abort())
+        await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
         await pg.goto('file://' + game, timeout=180000); await pg.wait_for_timeout(2500)
         n = await pg.evaluate("() => { window.__L = null; return 1e6 }")
         res = {}; i = 0

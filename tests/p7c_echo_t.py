@@ -7,7 +7,8 @@ GAME = os.environ.get('GAME', '/tmp/p7c/g.html')
 parts = sys.argv[1:] or ['specs', 'hard', 'side', 'mech', 'mirror2', 'cap', 'lock', 'intent', 'shots']
 COMBOS = [{'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye'}, {'brawler':'knockout','eldritch':'acolyte','singer':'melody','knight':'barbarian'},
   {'mage':'druid','assassin':'assassin','ranger':'stormweaver','brawler':'drunkmaster'}, {'eldritch':'dreamweaver','singer':'dissrapper','knight':'gladiator','mage':'celestial'},
-  {'assassin':'deathbringer','ranger':'rift','brawler':'nightfighter','eldritch':'tidecaller'}, {'singer':'popidol','knight':'templar','mage':'druid','brawler':'knockout'}]
+  {'assassin':'deathbringer','ranger':'rift','brawler':'nightfighter','eldritch':'tidecaller'}, {'singer':'popidol','knight':'templar','mage':'druid','brawler':'knockout'},
+  {'soulbinder':'chainweaver','mage':'elemental','assassin':'thief'}, {'soulbinder':'runebinder','knight':'barbarian','ranger':'deadeye'}, {'soulbinder':'soulforger','singer':'melody','eldritch':'acolyte'}]
 OK = [0]; FAIL = []
 def chk(name, ok, info=''):
     if ok: OK[0] += 1; print('OK  ', name)
@@ -19,12 +20,12 @@ async def wait_hero(pg, n=240):
         await pg.wait_for_timeout(150)
     return False
 async def boot(p, specs, hard=False, seed=7, hp=150, vw=1280, vh=720, deck=None):
-    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
     pg = await b.new_page(viewport={'width':vw, 'height':vh}); errs = []; warns = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     pg.on('console', lambda m: (errs.append('C:' + m.text[:300]) if m.type == 'error' and 'ERR_FAILED' not in m.text else None) or (warns.append(m.text[:300]) if m.type == 'warning' and 'echo' in m.text and 'without own art' not in m.text else None))
     await pg.add_init_script("localStorage.setItem('abyssFin','1')")
-    await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500)
+    await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500)
     party = list(specs)
     await pg.evaluate("OPT.speed=6; dispatch({t:'start', seed:%d, roles:Object.fromEntries(%s.map(i=>[i,'host'])), party:%s, specs:%s, mode:'solo'%s})" % (seed, json.dumps(party), json.dumps(party), json.dumps(specs), ", difficulty:'hard'" if hard else ''))
     await wait_hero(pg)
@@ -80,7 +81,7 @@ async def main():
                     print('  ', tag, list(specs.values()), 'hover', {k:len(v) for k, v in hv.items()}, flush=True)
                     if not hard: json.dump(hv, open('/tmp/p7/hover_%s.json' % '_'.join(specs.values()), 'w'), indent=0)
                     await b.close()
-                chk(f'{tag}: alle (>=21) Subklassen haben ein Echo und spielen Karten', len(allspec) >= 21 and all(any(r['real'] or True for r in v) for v in allspec.values()), sorted(allspec))
+                chk(f'{tag}: alle 24 Subklassen haben ein Echo und spielen Karten', len(allspec) == 24 and all(any(r['real'] or True for r in v) for v in allspec.values()), sorted(allspec))
                 chk(f'{tag}: Vorschau (Sandbox) = echter Zug, Schaden je Treffer und Status ({tot["runs"]} Echo-Zuege)', tot['same'] == tot['runs'] and tot['st'] == tot['runs'], tot)
                 chk(f'{tag}: Vorschau-Summe (incomingFor) = tatsaechlicher Verlust durch die Echoes, HP + Block ({tot["rounds"]} Runden)', tot['incok'] == tot['rounds'], tot)
                 chk(f'{tag}: keine Seitenfehler, keine Echo-Warnungen', tot['errs'] == 0 and tot['warns'] == 0, tot)

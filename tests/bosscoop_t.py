@@ -1,6 +1,6 @@
 # Boss-Rework Koop-Determinismus: Host + Gast kaempfen gegen jeden Boss, stateHash nach jeder Runde vergleichen.
 # usage: GAME=/tmp/x/g.html python3 tests/bosscoop_t.py [boss ...]
-import asyncio, json, os, sys
+import re, asyncio, json, os, sys
 from playwright.async_api import async_playwright
 SRC = open('/tmp/coop_desync.py').read()
 INIT = SRC.split('INIT = """')[1].split('"""')[0]
@@ -13,7 +13,7 @@ BIO = {'morrgan':'forest', 'malgrath':'night', 'vaelor':'mountain', 'khepri':'de
 PARTY = json.loads(os.environ.get('PARTY', '{"knight":"templar","mage":"elemental","brawler":"knockout"}'))   # Held -> Subklasse; der zweite Held geht an den Gast
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
         ctx = await b.new_context(viewport={'width':1280,'height':720})
         pages = {}; errs = []
         async def mk(name):
@@ -24,7 +24,7 @@ async def main():
                     if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
             await pg.expose_function('relay', relay)
             await pg.add_init_script(INIT + f"window.__me='{name}';")
-            await pg.route('**/unpkg.com/**', lambda r: r.abort())
+            await pg.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort())
             await pg.goto('file://' + os.environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1500)
             pages[name] = pg; return pg
         H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=6")
