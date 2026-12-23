@@ -7,7 +7,7 @@
 
 rep("""  function sfx(kind, opt){
     if(FASTFWD || !A.ctx || !SFX[kind]) return;
-    const t = A.ctx.currentTime;""", """  const SFX_PRIO = {atk:3, hit:3, critfx:3, firepunch:3, nfpunch:3, nfsweep:3, rock:3, death:3, roar:3, ehit:3, boss:3,
+    const t = A.ctx.currentTime;""", """  const SFX_PRIO = {atk:3, hit:3, critfx:3, nfpunch:3, rock:3, death:3, roar:3, ehit:3, boss:3,
                     heal:2, block:2, card:2, dbf:2, dottick:2, coin:2, orb:1, amb:1, click:1, bump:1, shine:1, swirl:1, socket:2, reveal:2};
   const SFX_LEN = {amb:2.5, roar:2.2, boss:2.5, rock:1, win:3, defeat:3};
   let sfxVoices = [];
@@ -18,7 +18,7 @@ rep("""  function sfx(kind, opt){
     { const pr = SFX_PRIO[kind] || 2; sfxVoices = sfxVoices.filter(v => v.end > t);           // Obergrenze: höchstens 8 gleichzeitig, Kleinkram zuerst weglassen
       if(sfxVoices.length >= (pr >= 3 ? 10 : pr === 2 ? 8 : 5)) return;
       sfxVoices.push({end:t + (SFX_LEN[kind] || .5), pr}); }
-    if(kind === 'critfx' || kind === 'firepunch' || kind === 'roar' || kind === 'boss' || (kind === 'rock' && opt && opt.big) || (kind === 'atk' && opt && opt.last) || (kind === 'nfpunch' && opt && opt.big) || kind === 'hdeath' || (kind === 'ehit' && opt && opt.boss)) duckMusic(t, kind === 'roar' || kind === 'boss' ? .35 : .55, kind === 'roar' || kind === 'boss' ? 1.6 : .3);""")
+    if(kind === 'critfx' || kind === 'roar' || kind === 'boss' || (kind === 'rock' && opt && opt.big) || (kind === 'atk' && opt && opt.last) || (kind === 'nfpunch' && opt && opt.big) || kind === 'hdeath' || (kind === 'ehit' && opt && opt.boss)) duckMusic(t, kind === 'roar' || kind === 'boss' ? .35 : .55, kind === 'roar' || kind === 'boss' ? 1.6 : .3);""")
 rep("""    try { SFX[kind](A.ctx, A.g, t + 0.005, opt); } catch(e){}
   }""", """    const c = A.ctx, cents = (Math.random() * 2 - 1) * 85, made = [], mk0 = c.createOscillator, mk1 = c.createBufferSource;
     const bus = c.createGain(), lpf = c.createBiquadFilter(), pk = c.createBiquadFilter();

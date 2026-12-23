@@ -178,6 +178,45 @@ Regeln
 - `sgIdolGesture` und `pm4StarFx` (Jubel-Pose) kommen genau zum Treffer und warten, bis der Angriff vorbei ist. Test mit Encore: `python3 tests/hero_atk_t.py zugabe popidol`.
 - Der Fehlschlag-Test vergleicht die Zeit von „Miss!“ mit derselben Karte ohne Sandsturm, nicht mit einem festen D.
 
+## Brawler (eingebaut 23.12.)
+Alt: gesehen. Neu: `ev2/c30/hero_atk/brawler.js` . Video: `bilder/pruefung/angriffe/helden_brawler.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Knockout Champion | 190, Durchbohren +190 | Counter Punch | 2,6 | Zwei Wipper am Platz, langer Ausfallschritt, gerade Rechte auf den Rumpf, die Linke bleibt in der Deckung | 4,8 |
+| | | Kombination | 2,6 | Gerade, linker Haken, Körpertreffer aus der Hocke, linker Aufwärtshaken, Schwinger. Der Gegner kippt je nach Schlag anders | 4,8 |
+| | | K.O. (das Ziel stirbt am ersten Schlag) | 2,6 | Taucht ab, Aufwärtshaken mit dem ganzen Körper, der Gegner hebt ab | 4,9 |
+| | | Überladen (ab 15 Fury, All-In) | 2,6 | Der Arm kreist zweimal, dann der Hammer von oben, Riss im Boden | 4,7 |
+| | | Your Mate Too! | 2,5 | Schlag auf das Hauptziel, gezeichnete Druckwelle zu den Nachbarn | 4,7 |
+| | | Fläche | 2,4 | Springt vor der Reihe von einem zum nächsten, links und rechts im Wechsel | 4,7 |
+| | | Durchbohren | 2,5 | Gerade Rechte, Druckwelle läuft in den zweiten | 4,7 |
+| Drunk Kung Fu Master | 110, Durchbohren +190 | Einzel | 2,5 | Kippt nach hinten, stolpert über Kreuz nach vorn, daraus wird der Handstoß, danach schwankt sie aus | 4,7 |
+| | | Mehrfach | 2,5 | Handstoß, Flasche von unten, Tritt aus der Rücklage, Hüftstoß, Handstoß | 4,8 |
+| | | Bottle Smash, Dual Edged Bottle | 2,5 | Flasche über den Kopf auf den Gegner, Wein spritzt | 4,8 |
+| | | Oopsie Doopsie | 2,5 | Bleibt hängen, rudert mit den Armen, fällt mit der Schulter in den Gegner | 4,8 |
+| | | Sobering Slap | 2,5 | Hin, Rückhand von hinten, wieder hin | 4,7 |
+| | | Liquor Breath, Firewater | 2,5 | Schluck aus der Flasche, dann speit sie einen Stoß aus einzelnen Flammenzungen; auf hintere Gegner im Bogen über die vorderen | 4,8 |
+| | | Rice Wine Spray | 2,5 | Sprühstoß aus Weintropfen in drei Tönen, am Mund schmal, vorn zerfallend, mit Spritzern am Ziel und Pfützen am Boden; auf hintere Gegner im Bogen über die vorderen | 4,7 |
+| | | Jug Toss, Bottle Cap | 2,5 | Tonkrug fliegt trudelnd und zerspringt; Kronkorken prallt vom ersten Ziel weiter zu den Nachbarn | 4,7 |
+| | | Fläche | 2,4 | Dreht sich mit Flasche und gestrecktem Bein durch die Reihe | 4,7 |
+| | | Hangover Breakfast | 2,4 | Schleudert einen Weinschwall aus der Flasche, der von Gegner zu Gegner spritzt | 4,7 |
+| | | Durchbohren | 2,5 | Purzelbaum durch beide hindurch | 4,7 |
+| Street Fighter | 90, Fläche und Durchbohren alle zugleich | Einzel | 3,0 | Langer Schritt, gerade Linke mit dem Schlagring | 4,7 |
+| | | Mehrfach | 3,0 | Schlagring, Koffer von der Seite, Haken nach oben, Ellbogen | 4,8 |
+| | | Sucker Punch, Shakedown | 3,0 | Richtet sich ruhig den Kragen, dann der Schlag aus der Hüfte | 4,7 |
+| | | Rabbit Punch, Alley Ambush | 3,0 | Schlüpft vorbei, Koffer und Ellbogen von hinten, der Gegner kippt nach vorn | 4,7 |
+| | | Briefcase Bonk, Final Notice, Last Warning, Hostile Takeover | 3,0 | Koffer über den Kopf, als Finisher größer | 4,8 |
+| | | Briefcase Swing | 3,0 | Koffer im Bogen von der Seite | 4,7 |
+| | | Daypay, Collection Day, Selling All Savings | 3,0 | Kofferschläge, aus jedem Treffer fliegen Scheine | 4,7 |
+| | | Fläche | 2,6 | Rammt den Koffer in den Boden, Steinzacken laufen hinter den Figuren durch die Reihe | 4,8 |
+| | | Make It Rain | 2,6 | Dasselbe, über jedem Gegner regnet es Scheine | 4,7 |
+| | | Durchbohren | 2,6 | Koffer als Rammbock, Druckwelle in den zweiten | 4,7 |
+
+**Regeln:** `ATK_DEFS.knockout`, `ATK_DEFS.drunkmaster`, das alte `ATK_FX.nightfighter` samt CSS und die Klänge glove, drunk, firepunch, nffinish, nfsweep sind gelöscht (`nfpunch` nutzt noch die Stil-Wahl des Knockout Champion). `KO_SPL` (Ziele der Druckwelle) steht weiter in `c30/ko.js`, die Druckwelle selbst zeichnet `brawler.js`.
+**Knockout:** Counter Punch läuft über `knockoutPunch` (250 statt 120 ms Vorlauf), die Karte steht beim Ausholen noch nicht fest. `D` ist deshalb ein Getter (320 beim Ausholen, 190 beim Schlag). `tools/hero_atk_view.py` kennt dafür `"punch": 1`.
+**Wein** (Rice Wine Spray, Hangover Breakfast, Flasche, Krug) ist Rosé bis Pflaume (`WI`, `WIl`, `WINES`), nie dunkelrot, sonst wirkt er wie Blut.
+
+
 ## Dreamweaver (eingebaut 23.12.)
 Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
 

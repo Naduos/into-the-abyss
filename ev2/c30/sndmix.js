@@ -6,11 +6,11 @@
    Lautstaerke-Regler (Master/SFX/Musik) wirken weiter, alles landet auf dem normalen SFX-Bus. */
 const SNDMIX = (() => {
   // Pegelkorrektur in dB (aus tools-Messung 13.12., /tmp/sndmix/bericht.md); Schluessel: name, name:k, atk:k! = letzter Treffer
-  const T = {'acwhisper': 7.0, 'atk:axe': 1.5, 'atk:axe!': 1.5, 'atk:beam': 3.0, 'atk:beam!': 2.5, 'atk:bite': 1.0, 'atk:bite!': 2.5, 'atk:chain': 3.5, 'atk:chain!': 3.5, 'atk:claw': 5.5, 'atk:claw!': 5.5, 'atk:dagger': 8.5, 'atk:dagger!': 9.0, 'atk:dream': 5.5, 'atk:dream!': 5.5, 'atk:fire': 2.0, 'atk:fire!': 1.5, 'atk:firepunch': -4.0, 'atk:firepunch!': -4.0, 'atk:glove': 1.5, 'atk:glove!': 2.0, 'atk:holy': 6.5, 'atk:holy!': 6.5, 'atk:poison': 4.5, 'atk:poison!': 5.0, 'atk:shadow': 5.0, 'atk:shadow!': 5.0, 'atk:spear': 6.0, 'atk:spear!': 6.5, 'atk:tentacle': 4.5, 'atk:tentacle!': 5.0, 'atk:water': 3.5, 'atk:water!': 3.0, 'atk:wind': 5.5, 'atk:wind!': 5.5, 'atk:zaparrow': 3.0, 'atk:zaparrow!': 2.5, 'bleed': 9.5, 'block': 12.0, 'card': 1.0, 'coin': 12.0, 'coinloss': -2.0, 'critfx': 12.0, 'cthulhu': -5.0, 'dbf:benedBurn': 7.0, 'dbf:binding': 5.0, 'dbf:bleed': 7.5, 'dbf:brittle': 12.0, 'dbf:burn': 8.5, 'dbf:bwSilenced': 3.5, 'dbf:condemned': 4.0, 'dbf:corruptedMind': 9.0, 'dbf:drained': 8.5, 'dbf:frozen': 5.0, 'dbf:hShut': 12.0, 'dbf:hauled': 6.5, 'dbf:hunted': 6.0, 'dbf:ice': 11.0, 'dbf:mark': 4.5, 'dbf:owed': 11.0, 'dbf:paralyze': 9.0, 'dbf:poison': 5.5, 'dbf:radiance': 7.0, 'dbf:rust': 11.0, 'dbf:scorch': 8.5, 'dbf:sentence': 4.0, 'dbf:sfBribed': 11.0, 'dbf:spotted': 9.0, 'dbf:strings': -2.0, 'dbf:vulnerable': 11.0, 'dbf:weak': 10.5, 'death:citadel': 4.0, 'death:desert': 5.0, 'death:forest': 3.5, 'death:mountain': 9.0, 'death:night': 2.0, 'dottick:burn': 11.5, 'dottick:poison': 6.0, 'ferrycoin': 2.5, 'fuse': -5.5, 'gong': -3.0, 'heal': 2.5, 'heartbeat': 2.0, 'hit': 12.0, 'hit:blocked': 6.0, 'hit:hero': 12.0, 'nffinish': 12.0, 'nfpunch': 12.0, 'poof': -6.0, 'radtick': -2.0, 'register': -4.0, 'rest': -2.5, 'reveal': -5.5, 'roar': -5.0, 'rock': 12.0, 'rumble': 2.5, 'runefusestone': 5.0, 'sandfx': 6.0, 'sell': -2.0, 'sgcheer': 5.5, 'sgfinale': -10.5, 'shuffle': 12.0, 'socket': -4.5, 'swirl': -8.0, 'thdoubles': -2.0, 'upgraded': -4.0, 'upwhoosh': -6.0, 'whoosh': 5.5, 'win': -2.0};
+  const T = {'acwhisper': 7.0, 'atk:axe': 1.5, 'atk:axe!': 1.5, 'atk:beam': 3.0, 'atk:beam!': 2.5, 'atk:bite': 1.0, 'atk:bite!': 2.5, 'atk:chain': 3.5, 'atk:chain!': 3.5, 'atk:claw': 5.5, 'atk:claw!': 5.5, 'atk:dagger': 8.5, 'atk:dagger!': 9.0, 'atk:dream': 5.5, 'atk:dream!': 5.5, 'atk:fire': 2.0, 'atk:fire!': 1.5, 'atk:holy': 6.5, 'atk:holy!': 6.5, 'atk:poison': 4.5, 'atk:poison!': 5.0, 'atk:shadow': 5.0, 'atk:shadow!': 5.0, 'atk:spear': 6.0, 'atk:spear!': 6.5, 'atk:tentacle': 4.5, 'atk:tentacle!': 5.0, 'atk:water': 3.5, 'atk:water!': 3.0, 'atk:wind': 5.5, 'atk:wind!': 5.5, 'atk:zaparrow': 3.0, 'atk:zaparrow!': 2.5, 'bleed': 9.5, 'block': 12.0, 'card': 1.0, 'coin': 12.0, 'coinloss': -2.0, 'critfx': 12.0, 'cthulhu': -5.0, 'dbf:benedBurn': 7.0, 'dbf:binding': 5.0, 'dbf:bleed': 7.5, 'dbf:brittle': 12.0, 'dbf:burn': 8.5, 'dbf:bwSilenced': 3.5, 'dbf:condemned': 4.0, 'dbf:corruptedMind': 9.0, 'dbf:drained': 8.5, 'dbf:frozen': 5.0, 'dbf:hShut': 12.0, 'dbf:hauled': 6.5, 'dbf:hunted': 6.0, 'dbf:ice': 11.0, 'dbf:mark': 4.5, 'dbf:owed': 11.0, 'dbf:paralyze': 9.0, 'dbf:poison': 5.5, 'dbf:radiance': 7.0, 'dbf:rust': 11.0, 'dbf:scorch': 8.5, 'dbf:sentence': 4.0, 'dbf:sfBribed': 11.0, 'dbf:spotted': 9.0, 'dbf:strings': -2.0, 'dbf:vulnerable': 11.0, 'dbf:weak': 10.5, 'death:citadel': 4.0, 'death:desert': 5.0, 'death:forest': 3.5, 'death:mountain': 9.0, 'death:night': 2.0, 'dottick:burn': 11.5, 'dottick:poison': 6.0, 'ferrycoin': 2.5, 'fuse': -5.5, 'gong': -3.0, 'heal': 2.5, 'heartbeat': 2.0, 'hit': 12.0, 'hit:blocked': 6.0, 'hit:hero': 12.0, 'nfpunch': 12.0, 'poof': -6.0, 'radtick': -2.0, 'register': -4.0, 'rest': -2.5, 'reveal': -5.5, 'roar': -5.0, 'rock': 12.0, 'rumble': 2.5, 'runefusestone': 5.0, 'sandfx': 6.0, 'sell': -2.0, 'sgcheer': 5.5, 'sgfinale': -10.5, 'shuffle': 12.0, 'socket': -4.5, 'swirl': -8.0, 'thdoubles': -2.0, 'upgraded': -4.0, 'upwhoosh': -6.0, 'whoosh': 5.5, 'win': -2.0};
   // Klangfarbe: ls = Lowshelf dB (unter lsf Hz), ex = Obertonschicht (0..1), lp = Tiefpass Hz
   const EQ = {
     atk: {ls: -5, ex: .35}, hit: {ls: -5, ex: .5}, 'hit:hero': {ls: -5, ex: .5}, critfx: {ls: -4, ex: .45}, nfpunch: {ls: -4, ex: .5},
-    nffinish: {ls: -4, ex: .5}, rock: {ls: -4, ex: .5}, execfx: {ls: -3, ex: .4}, chainbrk: {ls: -3, ex: .45}, crack: {ls: -3, ex: .45},
+    rock: {ls: -4, ex: .5}, execfx: {ls: -3, ex: .4}, chainbrk: {ls: -3, ex: .45}, crack: {ls: -3, ex: .45},
     gong: {ls: -7, lsf: 160, ex: .25}, heartbeat: {ls: -3, ex: .9}, rumble: {ls: -4, ex: .9},
     defeat: {ls: -2, ex: .35}, cthulhu: {ls: -3, ex: .3}, roar: {ex: .2}, sgmicdrop: {ls: -3, ex: .4}, rage: {ex: .35},
     'death:desert': {lp: 2600}, sandfx: {lp: 2600}, 'death:mountain': {ls: -3, ex: .4}, 'death:citadel': {ls: -3, ex: .4},
@@ -24,8 +24,8 @@ const SNDMIX = (() => {
     beam: [.12, 'magic', 1300, .45], dagger: [.09, 'metal', 2000, .45], shadow: [.22, 'magic', 950, .55], poison: [.11, 'slap', 1200, .5],
     wind: [.14, 'magic', 1400, .45], chain: [.19, 'metal', 1500, .5],
     rune: [.26, 'magic', 1250, .5], hammer: [.21, 'metal', 850, .6], 
-    glove: [.14, 'slap', 1150, .65], drunk: [.11, 'slap', 1250, .55], tentacle: [.33, 'slap', 900, .6],
-    firepunch: [.2, 'slap', 1050, .65], bite: [.24, 'crack', 1500, .5], 
+    tentacle: [.33, 'slap', 900, .6],
+    bite: [.24, 'crack', 1500, .5], 
     zaparrow: [.19, 'crack', 1800, .5], dream: [.16, 'magic', 1500, .4],
     water: [.22, 'slap', 1000, .55]
   };
@@ -62,10 +62,10 @@ const SNDMIX = (() => {
   function midLayer(c, out, t, n, o){
     o = o && typeof o === 'object' ? o : {};
     if(n === 'atk'){ const m = MID[o.k] || MID.holy, v = o.last ? 1.1 : 1, f = m[2] * rnd(.94, 1.06); LAYER[m[1]](c, out, t + .005 + m[0], f, m[3] * v);
-      if(o.k === 'drunk') LAYER.slap(c, out, t + .225, f * 1.1, m[3] * .8 * v); return; }
+      return; }
     if(n === 'hit' && !o.blocked){ if(c === lastHitC && t - lastHitMid < .045) return; lastHitMid = t; lastHitC = c; LAYER[o.hero ? 'slap' : 'crack'](c, out, t + .005, (o.hero ? 1050 : 1500) * rnd(.9, 1.1), .55); return; }
     if(n === 'critfx'){ LAYER.crack(c, out, t + .02, 1700, .6); LAYER.metal(c, out, t + .03, 1250, .35); return; }
-    if(n === 'nfpunch' || n === 'nffinish'){ LAYER.slap(c, out, t + .005, 1100, .6); return; }
+    if(n === 'nfpunch'){ LAYER.slap(c, out, t + .005, 1100, .6); return; }
     if(n === 'rock'){ LAYER.crack(c, out, t + .005, 1200, .55); return; }
     if(n === 'heartbeat'){ [0, .22].forEach((d, i) => nz(c, out, t + .005 + d, 'bandpass', 650, 1.4, i ? .3 : .38, .07, .004)); return; }
   }
@@ -77,7 +77,7 @@ const SNDMIX = (() => {
       const k = keyOf(n, o), kb = k.replace(/!$/, '');
       const db = T[k] !== undefined ? T[k] : T[kb] !== undefined ? T[kb] : (T[n] || 0);
       const eq = EQ[k] || EQ[kb] || EQ[n] || null;
-      const mid = n === 'atk' || n === 'hit' || n === 'critfx' || n === 'nfpunch' || n === 'nffinish' || n === 'rock' || n === 'heartbeat';
+      const mid = n === 'atk' || n === 'hit' || n === 'critfx' || n === 'nfpunch' || n === 'rock' || n === 'heartbeat';
       if(!db && !eq && !mid) return _sfx.apply(this, arguments);
       let r, g0 = A.g;
       try {

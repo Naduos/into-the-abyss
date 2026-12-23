@@ -4,7 +4,7 @@
 
 # --- Rahmen: Warteschlange pro Held, Serien-Ende für alle Klassen ---
 a0 = s.index("let gxAtkQ = null;")
-a1 = s.index("function gxAt(el, cls, html)")
+a1 = s.index("const ATK_FX = {};")
 s = s[:a0] + r"""const gxAtkQs = new Map();
 function gxAtk(h, t){
   if(gxOff() || !t.el || !h._gxCard || !ATK_FX[h.spec]) return false;
@@ -24,11 +24,6 @@ function gxAtkFlush(q){
   try { pierce ? fx.pierce(h, live, n, last) : area ? fx.area(h, live, n, last) : fx.hit(h, live[0], n, last); } catch(e){ console.warn('atk fx', e); }
 }
 """ + s[a1:]
-
-# Night Fighter: alter, eigener Area-Abschluss raus (läuft jetzt über fin)
-b0 = s.index("      clearTimeout(h._nfFin);")
-b1 = s.index("      }, 420);\n", b0) + len("      }, 420);\n")
-s = s[:b0] + s[b1:]
 
 # Karte merken, solange ein Held sie ausspielt (nur Kartenangriffe bekommen die Klassen-Animation)
 rep("  const c0 = h.hand[i]; const hi = c0 ? histBegin(h, cardName(c0)) : null;",
@@ -155,9 +150,7 @@ const AXS = {
   tracer:(c) => (L, hh) => `<i class="ax-tracer" style="--c:${c}"></i>`,
   rune:(c) => `<svg viewBox="-40 -40 80 80" width="76" height="76"><circle r="32" fill="rgba(40,10,70,.35)" stroke="${c}" stroke-width="3"/><circle r="25" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M0 -20 V20 M0 -20 L-12 -6 M0 -6 L12 6 M-10 14 L10 14" stroke="${c}" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`,
   ghammer:`<svg viewBox="-42 -62 84 124" width="60" height="88" opacity=".8"><rect x="-4.5" y="-30" width="9" height="88" rx="3" fill="rgba(255,190,90,.5)" stroke="#ffe0a0" stroke-width="2"/><rect x="-36" y="-58" width="72" height="32" rx="6" fill="rgba(255,176,58,.55)" stroke="#fff1c8" stroke-width="2.5"/><path d="M-30 -50 H30" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M-36 -42 H36" stroke="#7ae8ff" stroke-width="1.2" opacity=".6"/></svg>`,
-  glove:`<svg viewBox="-38 -26 76 52" width="70" height="48"><rect x="-37" y="-13" width="11" height="26" rx="3" fill="#f4f0e8" stroke="#3a0a06" stroke-width="2"/><path d="M-28 -9 Q-28 -23 -10 -23 H14 Q34 -23 34 0 Q34 23 12 23 H-10 Q-28 23 -28 9Z" fill="#e0342a" stroke="#3a0a06" stroke-width="2.5"/><path d="M-12 -23 Q-18 -6 -4 5 Q6 10 14 6" stroke="#3a0a06" stroke-width="2" fill="none"/><path d="M2 -17 Q18 -19 26 -8" stroke="#fff" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/></svg>`,
   pow:(sz) => `<svg viewBox="-50 -50 100 100" width="${sz}" height="${sz}"><polygon points="${AX.star(11, 50, 30, .3)}" fill="#ffe14a" stroke="#1a0a00" stroke-width="3.5" stroke-linejoin="round"/><polygon points="${AX.star(11, 30, 17, .3)}" fill="#ff5a2a"/><circle r="9" fill="#fff"/></svg>`,
-  palm:(c) => `<svg viewBox="-30 -30 60 60" width="54" height="54"><path d="M-14 22 Q-22 4 -18 -10 Q-16 -18 -10 -16 L-8 -24 Q-4 -30 1 -24 L2 -26 Q7 -31 11 -24 L13 -20 Q18 -24 20 -16 L18 6 Q16 20 4 24Z" fill="${c}" stroke="#0e2a12" stroke-width="2" opacity=".9"/></svg>`,
   tentacle:`<svg viewBox="-20 -100 40 100" width="54" height="134"><defs><linearGradient id="axTg" x1="0" x2="1"><stop offset="0" stop-color="#1e4a30"/><stop offset=".6" stop-color="#3a7a4a"/><stop offset="1" stop-color="#1a3a26"/></linearGradient></defs><path d="M-10 0 C-14 -30 8 -50 -2 -78 C-6 -92 6 -100 10 -92 C4 -82 20 -56 10 0Z" fill="url(#axTg)" stroke="#5aff9a" stroke-width="1.4"/><g fill="#a8ffc8" opacity=".75"><circle cx="5" cy="-12" r="2.4"/><circle cx="6" cy="-28" r="2.1"/><circle cx="5" cy="-44" r="1.8"/><circle cx="3" cy="-60" r="1.5"/></g></svg>`,
   wave:`<svg viewBox="-70 -50 140 80" width="140" height="80"><defs><linearGradient id="axWv" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#8ae8ff"/><stop offset=".5" stop-color="#2a9ad0"/><stop offset="1" stop-color="#0e4a7a"/></linearGradient></defs><path d="M-68 28 Q-60 -4 -24 -26 Q8 -44 38 -30 Q52 -22 48 -10 Q40 -22 26 -18 Q42 0 34 28Z" fill="url(#axWv)" opacity=".92"/><path d="M-50 4 Q-30 -22 0 -34 Q26 -42 44 -24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 -18 Q40 -20 48 -10" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
 };
@@ -241,31 +234,7 @@ const ATK_DEFS = {
       AX.ring(t, '#7ae8ff', 70 * s, {delay:hd, dur:400, dy:-14}); AX.burst(t, '#ffb03a', 60 * s, {delay:hd, dy:-14, core:'#fff6d8'});
       AX.sparks(t, ['#ffd08a', '#7ae8ff', '#fff'], 10, {dy:-14, dist:50 * s, sz:4, grav:20, delay:hd});
       AX.flash(t, '#ffb03a', {delay:hd}); AX.knock(t, 0, {y:8 * s, delay:hd}); } },
-  knockout:{ cols:() => ['#ff6a1a', '#ffd24a'], snd:'firepunch', band:() => ({c1:'#ff4a1a', c2:'#ffd24a', y:'feet', h:26}),
-    core(h, t, o){ const s = o.big ? 1.25 : 1, d = o.delay, dy = [0, -12, 10][o.n % 3];   // Flammender Knockout-Schlag: Feuerkomet, gewaltiger Einschlag
-      AX.icon(t, '<i class="ax-ftrail"></i>', [{transform:`translate(-220px,${dy}px) scaleX(.3)`, opacity:0}, {transform:`translate(-110px,${dy}px) scaleX(1)`, opacity:1, offset:.55}, {transform:`translate(-70px,${dy}px) scaleX(.6)`, opacity:.9, offset:.75}, {transform:`translate(-50px,${dy}px) scaleX(.2)`, opacity:0}], 280, {delay:d, z:25, ease:'cubic-bezier(.5,0,.7,1)'});
-      AX.icon(t, AXS.glove, [{transform:`translate(-180px,${dy}px) scale(${.75 * s})`, opacity:0}, {transform:`translate(-42px,${dy}px) scale(${.95 * s})`, opacity:1, offset:.6}, {transform:`translate(-36px,${dy}px) scale(${1 * s})`, opacity:1, offset:.72}, {transform:`translate(-70px,${dy}px) scale(${.85 * s})`, opacity:0}], 320, {cls:'ax-g ax-fire', c:'#ff6a1a', delay:d, z:27, ease:'cubic-bezier(.5,0,.7,1)'});
-      const hd = d + 190, ar = $('#arena'), st = $('#stage');
-      setTimeout(() => { if(gxOff()) return;
-        if(st){ st.classList.add('gx-hitstop'); setTimeout(() => st.classList.remove('gx-hitstop'), 70); }
-        if(ar) ar.animate([{transform:'translate(0,0)'}, {transform:`translate(${-9 * s}px,${6 * s}px)`}, {transform:`translate(${8 * s}px,${-5 * s}px)`}, {transform:`translate(${-5 * s}px,${3 * s}px)`}, {transform:'translate(2px,-1px)'}, {transform:'translate(0,0)'}], {duration:340});
-        const L = gxLayer('', 360), fl = document.createElement('i'); fl.className = 'ax-kofl'; L.appendChild(fl); fl.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:0}], {duration:340, fill:'forwards'}); }, hd);
-      AX.icon(t, '<i class="ax-fball"></i>', [{transform:'scale(.25)', opacity:1}, {transform:`scale(${1.9 * s})`, opacity:1, offset:.28}, {transform:`scale(${2.4 * s})`, opacity:0}], 520, {dy, delay:hd, z:26});
-      AX.burst(t, '#ff5a1a', 150 * s, {dy, n:12, r0:30, core:'#fff3c0', delay:hd, dur:440});
-      AX.burst(t, '#ffd24a', 90 * s, {dy, n:8, r0:16, core:'#ffffff', delay:hd + 30, dur:340});
-      AX.ring(t, '#ffb040', 110 * s, {dy, delay:hd, dur:460, s:2.3}); AX.ring(t, '#ff5a1a', 90 * s, {dy, delay:hd + 90, dur:480, s:2.6});
-      AX.ring(t, '#ff7a2a', 150 * s, {at:'feet', flat:true, delay:hd + 40, dur:560, s:2});
-      AX.sparks(t, ['#ffd24a', '#ff8a2a', '#ff4a1a', '#fff3c0'], 22, {dy, dist:120 * s, sz:5, grav:34, delay:hd, dur:640});
-      AX.sparks(t, ['#5a4a48', '#3a3030', '#6a5040'], 6, {dy:dy - 6, dir:-Math.PI / 2, spread:2.6, dist:46, sz:30, shape:'dust', grow:true, delay:hd + 110, dur:820});
-      AX.flash(t, '#ff8a2a', {delay:hd, b:2.2, r:20, dur:420}); AX.knock(t, 24 * s, {delay:hd, dur:320}); } },
-  drunkmaster:{ cols:() => ['#7cd47c', '#e0ffe0'], snd:'drunk', band:() => ({c1:'#5aa85a', c2:'#d8ffd8', h:34, cls:'wobble'}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
-      [[-14, -10, 0], [12, 10, 110]].forEach(([dx, dy, dd], k) => {
-        AX.icon(t, AXS.palm('#a8e8a0'), [{transform:`translate(${dx - 40}px,${dy}px) rotate(${k ? 20 : -20}deg) scale(${.6 * s})`, opacity:0}, {transform:`translate(${dx - 8}px,${dy}px) rotate(${k ? -8 : 8}deg) scale(${s})`, opacity:.95, offset:.5}, {transform:`translate(${dx - 4}px,${dy}px) rotate(${k ? -12 : 12}deg) scale(${1.05 * s})`, opacity:0}], 240, {delay:d + dd, z:26});
-        AX.burst(t, '#7cd47c', 40 * s, {dx, dy, n:6, delay:d + dd + 110, core:'#fff'}); });
-      AX.sparks(t, ['#c8ffd8', '#8affa0', '#fff'], 6, {dist:44 * s, sz:4, shape:'glint', delay:d + 150, dur:480});
-      AX.flash(t, '#7cd47c', {delay:d + 110}); const sp = AX.sp(t);
-      if(sp) sp.animate([{transform:'rotate(0)'}, {transform:'rotate(-5deg) translateX(5px)', offset:.3}, {transform:'rotate(4deg) translateX(7px)', offset:.6}, {transform:'rotate(0)'}], {duration:360, delay:d + 110, composite:'add'}); } },
+  /* knockout, drunkmaster, nightfighter: c30/hero_atk/brawler.js */
   acolyte:{ cols:() => ['#5aff9a', '#2a7a5a'], snd:'tentacle',
     core(h, t, o){ const s = o.big ? 1.25 : 1, d = o.delay, m = o.n % 2 ? -1 : 1, cd = h._atkCard || {};
       const multi = (cd.hits || 1) > 1 || cd.hitsMax || o.n >= 2;
@@ -290,12 +259,10 @@ const ATK_DEFS = {
       AX.flash(t, '#3ac8e0', {delay:hd}); AX.knock(t, 8 * s, {delay:hd, dur:240}); } },
 };
 for(const k in ATK_DEFS) ATK_FX[k] = axSpec(ATK_DEFS[k]);
-ATK_FX.nightfighter.pierce = (h, ts, n, last) => { const [a, b] = ts; ATK_FX.nightfighter.hit(h, a, n, last);
-  AX.streak(a, b, AXS.tracer(NF_COL[n % 2]), {h:9, delay:120, dur:220, c:NF_COL[n % 2]}); setTimeout(() => { if(b.el && b.el.isConnected) ATK_FX.nightfighter.hit(h, b, n + 1, last, true); }, 190); };   // 2. Ziel ohne eigenen Schlag-Sound
 /* ---------- Kampf-Effekte (29.11.) ---------- */""")
 
 # Klänge: ein Baukasten, je Klasse eine eigene Mischung; Serien-Ende lauter mit Nachhall
-rep("    nffinish(c, g, t){", r"""    atk(c, g, t, o = {}){
+rep("    rumble(c, g, t){", r"""    atk(c, g, t, o = {}){
       const v = o.last ? 0.95 : 0.78;                                  // dezent; letzter Treffer etwas voller …
       const B = c.createGain(), BF = lp(c, o.last ? 2300 : 3400); B.connect(BF); BF.connect(g.sfx);   // … und dumpfer (tieferer Tiefpass), keine grellen Höhen
       const R = c.createGain(); R.gain.value = 0.6; R.connect(g.sfxRev);
@@ -317,10 +284,7 @@ rep("    nffinish(c, g, t){", r"""    atk(c, g, t, o = {}){
         chain:  () => { for(let i = 0; i < 5; i++) RG(t + i * 0.035, [1800 + rnd(0, 600), 2700 + rnd(0, 600)], 0.08, 0.05, 'square', false); TH(t + 0.19, 140, 60, 0.2, 0.34); NZ(t + 0.19, 1500, 2, 0.1, 0.2); },
         rune:   () => { TH(t, 300, 700, 0.26, 0.06, 'triangle'); NZ(t + 0.26, 900, 0.7, 0.3, 0.28, true); TH(t + 0.26, 160, 50, 0.3, 0.38); RG(t + 0.26, [660, 990], 0.4, 0.05); },
         hammer: () => { W(t, 250, 900, 0.2, 0.12, 0.8); RG(t + 0.21, [220, 331, 587, 880], 0.9, 0.1, 'triangle'); TH(t + 0.21, 100, 40, 0.3, 0.44); },
-        glove:  () => { W(t, 600, 2200, 0.12, 0.12, 1); TH(t + 0.14, 150, 45, 0.25, 0.58); NZ(t + 0.14, 1500, 1, 0.08, 0.28); },
-        drunk:  () => { TH(t + 0.11, 180, 60, 0.12, 0.34); TH(t + 0.22, 160, 55, 0.12, 0.34); RG(t + 0.28, [2349, 3520], 0.3, 0.045); W(t, 500, 1500, 0.2, 0.06, 0.8); },
         tentacle: () => { NZ(t, 180, 0.8, 0.3, 0.14); TH(t, 55, 80, 0.35, 0.16, 'sawtooth'); W(t + 0.12, 200, 700, 0.22, 0.1, 0.8); NZ(t + 0.33, 600, 2.5, 0.2, 0.32); TH(t + 0.33, 200, 65, 0.16, 0.3); NZ(t + 0.42, 1400, 3, 0.12, 0.12); },
-        firepunch: () => { W(t, 300, 1400, 0.2, 0.16, 0.6); W(t + 0.05, 900, 3000, 0.15, 0.08, 1); TH(t + 0.2, 120, 34, 0.45, 0.7); TH(t + 0.2, 60, 28, 0.6, 0.35); const n = noiseSrc(c, t + 0.2, t + 0.75), x = lp(c, 1400), e = decayEnv(c, t + 0.2, 0.003, 0.4 * v, 0.5); n.connect(x); x.connect(e); e.connect(B); e.connect(R); for(let i = 0; i < 6; i++) W(t + 0.26 + i * 0.05, 2500 + rnd(0, 2000), 1800, 0.03, 0.06, 4); },
         bite:   () => { W(t, 500, 1600, 0.22, 0.1, 0.8); TH(t + 0.24, 260, 90, 0.08, 0.3, 'square'); NZ(t + 0.24, 2200, 2, 0.06, 0.24); TH(t + 0.04, 120, 220, 0.2, 0.1, 'sawtooth'); },
         zaparrow: () => { NZ(t, 4000, 5, 0.02, 0.14); W(t + 0.02, 2500, 6000, 0.18, 0.12, 2); NZ(t + 0.19, 3000, 0.6, 0.12, 0.3); for(let i = 0; i < 4; i++) TH(t + 0.19 + i * 0.02, 1500 + rnd(0, 900), 400, 0.025, 0.07, 'square'); TH(t + 0.2, 110, 45, 0.16, 0.26); },
         dream:  () => { RG(t, [1047, 1319, 1568, 2093], 0.8, 0.04); W(t, 800, 2000, 0.4, 0.06, 0.8); TH(t + 0.16, 140, 70, 0.2, 0.2); },
@@ -331,7 +295,7 @@ rep("    nffinish(c, g, t){", r"""    atk(c, g, t, o = {}){
       if(o.pierce){ W(t + 0.15, 1500, 5000, 0.14, 0.12, 2); TH(t + 0.22, 130, 55, 0.14, 0.2); }
       // letzter Treffer: nur etwas lauter/tiefer über den Master dieses Sounds (keine zusätzliche, versetzte Schicht)
     },
-    nffinish(c, g, t){""")
+    rumble(c, g, t){""")
 
 rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax{position:absolute;left:0;top:0;pointer-events:none;z-index:25;display:block;will-change:transform,opacity}
@@ -346,13 +310,9 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-tracer{display:block;width:100%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--c) 40%,#fff 92%,#fff);filter:drop-shadow(0 0 6px var(--c))}
 .ax-line{display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 6px #ffe14a}
 .ax-tent{filter:drop-shadow(0 0 5px rgba(90,255,154,.35)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}
-.ax-ftrail{display:block;width:180px;height:34px;border-radius:17px;background:linear-gradient(90deg,rgba(255,60,0,0),rgba(255,74,26,.75) 40%,#ffb040 78%,#fff3c0);filter:blur(2px) drop-shadow(0 0 10px #ff6a1a);transform-origin:100% 50%}
 .ax-fire{filter:drop-shadow(0 0 6px #ff8a2a) drop-shadow(0 0 16px #ff4a1a)}
-.ax-kofl{position:absolute;inset:0;background:radial-gradient(circle at 60% 55%,rgba(255,200,120,.28),rgba(255,90,20,.12) 40%,rgba(0,0,0,0) 70%);pointer-events:none}
-.ax-fball{display:block;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0 14%,#ffd24a 28%,#ff7a1a 50%,rgba(255,60,0,.5) 64%,rgba(255,40,0,0) 72%);filter:blur(1px)}
 .ax-band{position:absolute;border-radius:50%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent);filter:blur(1px) drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 18px var(--c2))}
 .ax-band.fin{filter:blur(1px) drop-shadow(0 0 14px var(--c1)) drop-shadow(0 0 28px var(--c2)) brightness(1.3)}
 .ax-band.feet{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);filter:blur(2px) drop-shadow(0 0 10px var(--c2))}
 .ax-band.water{background:linear-gradient(180deg,#fff,var(--c2) 25%,var(--c1) 70%,transparent);filter:drop-shadow(0 0 10px var(--c2))}
-.ax-band.wobble{border-radius:40%}
 .ax-band.neon{background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent)}""")

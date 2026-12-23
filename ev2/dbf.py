@@ -92,7 +92,7 @@ function gxDotFx(u, kind){                                             // Gift-/
 }
 /* ---------- Kampf-Effekte (29.11.) ---------- */""")
 
-rep("    nffinish(c, g, t){", r"""    dbf(c, g, t, o = {}){                                  // Debuff aufgelegt: kurzer, passender Klang
+rep("    rumble(c, g, t){", r"""    dbf(c, g, t, o = {}){                                  // Debuff aufgelegt: kurzer, passender Klang
       const W = (t0, f0, f1, d, a, q = 1.2) => { const n = noiseSrc(c, t0, t0 + d + 0.05), x = bp(c, f0, q), e = decayEnv(c, t0, d * 0.35, a, d * 0.65); x.frequency.setValueAtTime(f0, t0); x.frequency.exponentialRampToValueAtTime(f1, t0 + d); n.connect(x); x.connect(e); e.connect(g.sfx); };
       const TO = (t0, f0, f1, d, a, type = 'sine', rev) => { const o1 = osc(c, type, f0, t0, t0 + d + 0.05), e = decayEnv(c, t0, 0.004, a, d); o1.frequency.exponentialRampToValueAtTime(f1, t0 + d * 0.8); if(type === 'sine' || type === 'triangle') o1.connect(e); else { const l = lp(c, 1800); o1.connect(l); l.connect(e); } e.connect(g.sfx); if(rev) e.connect(g.sfxRev); };
       const K = {
@@ -120,7 +120,7 @@ rep("    nffinish(c, g, t){", r"""    dbf(c, g, t, o = {}){                     
         for(let i = 0; i < 4; i++){ const n2 = noiseSrc(c, t + i * 0.06, t + i * 0.06 + 0.03), x2 = bp(c, 3000 + rnd(0, 1500), 4), e2 = decayEnv(c, t + i * 0.06, 0.001, 0.06, 0.02); n2.connect(x2); x2.connect(e2); e2.connect(g.sfx); } }
       else for(let i = 0; i < 3; i++){ const f = 280 + rnd(0, 200), s = t + i * 0.07, o1 = osc(c, 'sine', f, s, s + 0.09), e = decayEnv(c, s, 0.004, 0.06, 0.07); o1.frequency.exponentialRampToValueAtTime(f * 2.2, s + 0.07); o1.connect(e); e.connect(g.sfx); }
     },
-    nffinish(c, g, t){""")
+    rumble(c, g, t){""")
 
 rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-dbi{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(20,12,28,.92);border:2px solid var(--c);box-shadow:0 0 10px var(--c),0 0 22px var(--c)}
