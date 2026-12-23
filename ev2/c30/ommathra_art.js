@@ -811,27 +811,9 @@ const ACH = {
 };
 try { window.ACH_ICONS = window.ACH_ICONS || {}; Object.assign(window.ACH_ICONS, ACH); } catch(x){}
 
-/* ======================= 14. Menue-Auge mit Narbe (Schalter fuer mainmenu2.js) ======================= */
+/* ======================= 14. Narbe am Menue-Auge: nur der Schalter, gezeichnet in menurev.js ======================= */
 const MENU = {on:false};
-function scarApply(){
-  try { const E = typeof MM2L !== 'undefined' && MM2L.eye; if(!E || !E.iris || !E.iris.isConnected) return; const outer = E.iris.parentNode.parentNode;
-    let s = outer.querySelector('.mm2-scar'), sl = E.lidT && E.lidT.querySelector('.mm2-scarL');
-    if(MENU.on && !s){ s = document.createElementNS(NS, 'g'); s.setAttribute('class', 'mm2-scar'); const d1 = 'M-17 -31 L-13 -26 L-15 -22 L-9 -19 L-7 -14', d2 = 'M3 14 L5 19 L2 23 L7 29';
-      s.innerHTML = `<path d="${d1} ${d2}" fill="none" stroke="#07040a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d1} ${d2}" fill="none" stroke="#5a2232" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>${[[-15, -26], [-11, -20], [5, 22]].map(([x, y]) => `<path d="M${x - 2.2} ${y - 1} L${x + 2.2} ${y + 1}" stroke="#7a6a6a" stroke-width=".8" stroke-linecap="round"/>`).join('')}`;
-      outer.appendChild(s); }
-    if(MENU.on && !sl && E.lidT){ sl = document.createElementNS(NS, 'g'); sl.setAttribute('class', 'mm2-scarL'); const d3 = 'M-8 -40 L-6 -33 L-9 -27 L-3 -22 L-4 -17 L1 -13';
-      sl.innerHTML = `<path d="${d3}" fill="none" stroke="#07040a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${d3}" fill="none" stroke="#5a2232" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9.2 -29 L-4.8 -27 M-6 -21 L-1.8 -19" stroke="#7a6a6a" stroke-width=".7" stroke-linecap="round"/>`;
-      E.lidT.appendChild(sl); }
-    if(!MENU.on){ if(s) s.remove(); if(sl) sl.remove(); } } catch(x){}
-}
-function menuScar(on){ MENU.on = !!on; scarApply(); }
-try { if(typeof mm2Eye === 'function'){ const _e = mm2Eye; mm2Eye = function(){ const r = _e.apply(this, arguments); scarApply(); return r; }; }
-  if(typeof mm2EyeStep === 'function'){ const _s = mm2EyeStep; mm2EyeStep = function(now){ const r = _s.apply(this, arguments); if(!MENU.on) return r;
-    const E = MM2L.eye; if(!E || !E.iris.isConnected) return r;   /* langsameres Blinzeln: 240 ms zu, 160 ms halten, 420 ms auf, seltener */
-    if(E.sbAt == null){ E.sbAt = now + 2200; E.sb = -1; }
-    if(E.sb < 0 && now >= E.sbAt) E.sb = now; let c = 0;
-    if(E.sb >= 0){ const k = now - E.sb; if(k < 240) c = k / 240; else if(k < 400) c = 1; else if(k < 820) c = 1 - (k - 400) / 420; else { E.sb = -1; E.sbAt = now + 4200 + Math.random() * 6000; } }
-    const e = c * c * (3 - 2 * c); E.lidT.setAttribute('transform', `translate(0 ${(e * 16.5).toFixed(2)})`); E.lidB.setAttribute('transform', `translate(0 ${(-e * 13.5).toFixed(2)})`); return r; }; } } catch(x){}
+function menuScar(on){ MENU.on = !!on; }
 
 /* Fluss-CSS des Bodens (Hintergrund "The Deep") */
 

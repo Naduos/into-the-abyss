@@ -537,6 +537,6 @@ VARS.mountain.push({id:'summit', name:'Above the Clouds', floor:'bv-summit', bg:
   floor('bv-summit', '#5a6c90', `<rect width="1280" height="300" fill="url(#g)"/>${patches(r, 26, ['#ffffff', '#a4b8da', '#dce8f8'], .42)}${s}${pebbles(r, 26, ['#8492ac', '#66728c'], '#2a3448')}<rect width="1280" height="300" fill="url(#v)"/>`, sgrad + shade('v', '#000000', '#0c1424'), PILES + ',radial-gradient(ellipse 34% 40% at 50% 0%,rgba(255,220,150,.2),transparent 72%)'); }
 }
 { const st = document.createElement('style'); st.id = 'bgvFnmCss'; st.textContent = Object.values(FLOORS).join('\n'); document.head.appendChild(st); }
-return {VARS};
+return {VARS, H:{R, P, L, lg, rg, peak, pine, tline, hill, cloud, flags, stone, blade}};   /* H: Zeichenhilfen fuers Hauptmenue (menurev.js) */
 })();
 for(const k in BGV.VARS) BIOME_VARS[k] = BGV.VARS[k].map(v => ({boss:true, ...v}));

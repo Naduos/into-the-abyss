@@ -227,6 +227,7 @@ _js += "\n" + open(_D + "eart/poach_rev.js").read()   # 22.12.: Wilderer (Brute,
 _js += "\n" + open(_D + "eart/boss_rev_mk.js").read()   # 22.12.: Bosse Malgrath, Khepri neu
 _js += "\n" + open(_D + "eart/boss_rev_go.js").read()   # 22.12.: Bosse Gearheart (Arme, Reactor Core), Ommathra (Memory Shard) neu
 _js += "\n" + open(_D + "kontur_fix.js").read()   # 22.12.: von Schatten uebermalte Umrisslinien nachziehen (erzeugt von tools/kontur_fix.py); bleibt hinter allen Bildmodulen
+_js += '\n' + open(_D + 'menurev.js').read()   # 23.12.: Hauptmenue neu (Szene, Auge im Schlund, Wesen am Rand, Knopfplatten, Licht); letztes Modul
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -266,6 +267,7 @@ if _os.path.exists(_D + 'menufont.css'):
     import base64 as _b64
     s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
 if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
+s = s.replace('</head>', '<style>' + open(_D + 'menurev.css').read() + '</style></head>', 1)   # 23.12.: Hauptmenue neu (menurev.js)
 if _os.path.exists(_D + 'ommathra_art.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_art.css').read() + '</style></head>', 1)   # 10.12.: Ommathra-Glow, Einblendung, Blackout
 if _os.path.exists(_D + 'ommathra_glitch.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_glitch.css').read() + '</style></head>', 1)   # 10.12.: erinnerte Handkarten (Glow/Glitch)
 if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover

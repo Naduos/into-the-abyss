@@ -1,0 +1,110 @@
+/* ===== MENUREV (23.12.): Hauptmenue neu (menurev.js) ===== */
+#titleScreen.mr{background:#0c0620}
+#titleScreen.mr .mr-scene,#titleScreen.mr .mr-fore,#titleScreen.mr .mr-l,#titleScreen.mr .mr-l>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#titleScreen.mr .mr-l>svg{overflow:visible}
+#titleScreen.mr .mr-scene>.mr-l{overflow:clip;overflow-clip-margin:14px}
+#titleScreen.mr .mr-scene{overflow:hidden;z-index:0}
+#titleScreen.mr .mr-fore{z-index:2}
+#titleScreen.mr .mr-scene>.mr-l{will-change:translate}
+/* .mr-f = Szenenflaeche 1280 x 960 unten verankert, darin kleine Einzelteile */
+#titleScreen .mr-f{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:4/3}
+#titleScreen .mr-b,#titleScreen .mr-f>i{position:absolute;overflow:visible;pointer-events:none}
+#titleScreen .mr-cl{animation:mrCl var(--d) ease-in-out infinite alternate;will-change:transform}
+@keyframes mrCl{to{transform:translateX(var(--x))}}
+#titleScreen .mr-tw{animation:mrTw 4.4s ease-in-out infinite}
+#titleScreen .mr-tw1{animation-delay:-1.4s;animation-duration:5.6s}#titleScreen .mr-tw2{animation-delay:-3s;animation-duration:6.6s}
+@keyframes mrTw{0%,100%{opacity:.25}50%{opacity:.95}}
+#titleScreen .mr-pulse{animation:mrPulse 6s ease-in-out infinite}
+@keyframes mrRl{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes mrPulse{0%,100%{opacity:.72}50%{opacity:1}}
+#titleScreen .mr-rl{animation:mrRl 5s ease-in-out infinite reverse}
+#titleScreen .mr-flag{transform-origin:9.6% 50%;animation:mrFlag 3.4s ease-in-out infinite}
+@keyframes mrFlag{0%,100%{transform:skewY(-5deg)}50%{transform:skewY(6deg) scaleX(.96)}}
+#titleScreen .mr-fl{will-change:transform;animation:mrFl 6s ease-in-out infinite}
+#titleScreen .mr-fl1{animation-duration:7.4s;animation-delay:-2s}#titleScreen .mr-fl2{animation-duration:8.6s;animation-delay:-5s}
+@keyframes mrFl{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+#titleScreen .mr-f>i:not(.mr-bat,.mr-rav){width:6px;height:6px;border-radius:50%;background:radial-gradient(#ffe2ff,#d07aff 55%,rgba(160,80,255,0));opacity:0;animation:mrSp var(--d) linear var(--b) infinite;will-change:transform,opacity}
+#titleScreen .mr-bat{left:-6%;top:44%;width:4.4%;aspect-ratio:1;opacity:0;animation:mrBat 46s linear var(--a) infinite;will-change:transform}
+#titleScreen .mr-bat svg{display:block;width:100%;height:100%;overflow:visible;transform:scale(var(--k))}
+#titleScreen .mr-wg{animation:mrWg var(--t) ease-in-out infinite alternate}
+@keyframes mrWg{from{transform:scaleY(var(--u))}to{transform:scaleY(var(--v))}}
+@keyframes mrBat{0%{opacity:1;transform:translate(0,0)}7%{transform:translate(180px,-30px) rotate(-6deg)}14%{transform:translate(380px,-86px) rotate(-10deg)}21%{transform:translate(600px,-128px)}28%{transform:translate(840px,-112px) rotate(5deg)}42%{opacity:1;visibility:visible;transform:translate(1420px,-150px)}42.1%,100%{opacity:0;visibility:hidden;transform:translate(1420px,-150px)}}
+@keyframes mrSp{0%{opacity:0;transform:translate(0,0) scale(var(--s))}15%{opacity:.9}70%{opacity:.5}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(calc(var(--s)*.5))}}
+/* Raben, Sternschnuppen, Wetterleuchten */
+#titleScreen .mr-f>i.mr-rav{width:10%;height:auto;aspect-ratio:13/7;border-radius:0;background:none;opacity:1;will-change:transform}
+#titleScreen .mr-rav svg{display:block;width:100%;height:100%;overflow:visible}
+#titleScreen .mr-f>i.mr-rv1{left:-11%;top:44%;animation:mrRv1 44s linear 3s infinite both}
+#titleScreen .mr-f>i.mr-rv2{left:101%;top:38%;animation:mrRv2 58s linear 24s infinite both}
+@keyframes mrRv1{0%{transform:translate(0,0)}14%{transform:translate(420px,-46px)}30%{transform:translate(900px,-28px)}50%{visibility:visible;transform:translate(1560px,-84px)}50.1%,100%{visibility:hidden;transform:translate(1560px,-84px)}}
+@keyframes mrRv2{0%{transform:translate(0,0) scale(-.74,.74)}16%{transform:translate(-560px,34px) scale(-.74,.74)}40%{visibility:visible;transform:translate(-1560px,-30px) scale(-.74,.74)}40.1%,100%{visibility:hidden;transform:translate(-1560px,-30px) scale(-.74,.74)}}
+#titleScreen .mr-met{position:absolute;border-radius:2px;background:linear-gradient(90deg,rgba(255,232,184,0),#ffe8b8);opacity:0;will-change:transform,opacity}
+#titleScreen .mr-met1{animation:mrMet 13s linear 5s infinite}#titleScreen .mr-met2{animation:mrMet 23s linear 11s infinite}
+@keyframes mrMet{0%{opacity:0;transform:rotate(26deg) translateX(-20px)}1%{opacity:.9}5%{opacity:0;transform:rotate(26deg) translateX(190px)}100%{opacity:0;transform:rotate(26deg) translateX(190px)}}
+#titleScreen .mr-bo1,#titleScreen .mr-bo2{opacity:0}
+#titleScreen .mr-bo1{animation:mrBo 37s linear infinite}#titleScreen .mr-bo2{animation:mrBo 57s linear -22s infinite}
+@keyframes mrBo{0%,60%{opacity:0}60.2%{opacity:.8}60.6%{opacity:.15}61%{opacity:.6}62.4%,100%{opacity:0}}
+#titleScreen .mr-hz{animation:mrHz var(--d) ease-in-out infinite alternate;will-change:transform}
+@keyframes mrHz{from{transform:translateX(calc(var(--x)*-1))}to{transform:translateX(var(--x))}}
+#titleScreen .mr-vig{position:absolute;inset:0;background:radial-gradient(ellipse 74% 80% at 50% 46%,rgba(4,2,14,0) 58%,rgba(4,2,14,.5) 100%)}
+/* Wesen am Rand */
+#titleScreen .mr-mon{position:absolute;will-change:transform}
+#titleScreen .mr-mon svg{display:block;width:100%;height:100%;overflow:visible}
+#titleScreen .mm-h{transform-box:fill-box;transform-origin:50% 90%}
+#titleScreen .mm-e{transform-box:fill-box;transform-origin:50% 50%}
+#titleScreen .mm-f{transform-origin:20px 40px}
+/* Licht: Off = Ebenen weg, Low = ruhig, High = flackert */
+#titleScreen .mr-lit{display:none}
+#titleScreen.mr-l1 .mr-lit{display:block}
+#titleScreen.mr-l2 .mr-lf{animation:mrLf var(--t) ease-in-out infinite}
+@keyframes mrLf{0%,100%{opacity:.82}18%{opacity:1}34%{opacity:.86}57%{opacity:.98}76%{opacity:.8}}
+#titleScreen .mr-lamp{position:absolute;inset:0}
+#titleScreen.mr .lt-r{animation:none}
+/* Narbe nur nach Freischaltung */
+#titleScreen .mr-sc{display:none}
+#titleScreen.mr-scarred .mr-sc{display:inline}
+/* Logo */
+#titleScreen.mr .ti-front{padding-top:26px;box-sizing:border-box}
+#titleScreen.mr .ti-logo{margin-bottom:20px}
+#titleScreen .mr-logo{display:block;width:504px;height:auto;overflow:visible}
+#titleScreen .mr-logo .mr-lt{font:800 122px 'Cinzel Logo',serif;letter-spacing:7px}
+#titleScreen .mr-logo .mr-small{font:700 30px 'Cinzel Logo',serif;letter-spacing:11px}
+#titleScreen .mr-aura{position:absolute;left:50%;top:50px;width:620px;height:170px;margin-left:-310px;background:radial-gradient(closest-side,rgba(150,84,230,.36),rgba(130,64,210,0));animation:mrPulse 6s ease-in-out infinite}
+#titleScreen.mr .ti-logo{position:relative}
+#titleScreen .mr-logo{position:relative}
+/* Menue: Tafeln haengen an Ketten unter dem Logo */
+html body #titleScreen.mr .ti-menu{position:relative;isolation:isolate;gap:13px}
+html body #titleScreen.mr .ti-row,html body #titleScreen.mr .ti-row-slim{gap:12px;width:340px;grid-template-columns:164px 164px}
+#titleScreen .mr-chain{position:absolute;left:66px;top:-34px;bottom:24px;width:14px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cg fill='none'%3E%3Cpath d='M7 13V26M7 0V1' stroke='%23120a28' stroke-width='6'/%3E%3Cpath d='M7 12V26M7 0V2' stroke='%23b8a4d8' stroke-width='2.4'/%3E%3Crect x='3' y='1.500' width='8' height='14' rx='4' stroke='%23120a28' stroke-width='5'/%3E%3Crect x='3' y='1.500' width='8' height='14' rx='4' stroke='%239a86c4' stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E") 0 0/14px 26px repeat-y}
+#titleScreen .mr-chr{left:auto;right:66px}
+#titleScreen.mr button.ti-btn{position:relative;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:9px!important;transition:transform .09s ease-out!important;isolation:isolate}
+#titleScreen .mr-plate{position:absolute;left:0;top:0;z-index:-1;overflow:visible;pointer-events:none}
+#titleScreen .mr-hov,#titleScreen .mr-ring,#titleScreen .mr-gemL{opacity:0;transition:opacity .14s}
+#titleScreen .mr-base{transition:transform .09s ease-out}
+#titleScreen .mr-lock{display:none}
+#titleScreen.mr button.ti-play:hover:not(:disabled) .mr-hov.mr-hov{opacity:.2}
+#titleScreen.mr button.ti-btn:hover:not(:disabled){transform:translateY(-1px)!important}
+#titleScreen.mr button.ti-btn:hover:not(:disabled) .mr-hov{opacity:.36}
+#titleScreen.mr button.ti-btn:hover:not(:disabled) .mr-gemL{opacity:1}
+#titleScreen.mr button.ti-btn:hover:not(:disabled) .mr-ring,#titleScreen.mr button.ti-btn:focus-visible .mr-ring{opacity:1}
+#titleScreen.mr button.ti-btn:focus-visible{outline:none}
+#titleScreen.mr button.ti-btn:active:not(:disabled){transform:translateY(4px)!important}
+#titleScreen.mr button.ti-btn:active:not(:disabled) .mr-base{transform:translateY(-4px)}
+#titleScreen.mr button.ti-btn:active:not(:disabled) .mr-hov{opacity:.12}
+#titleScreen.mr button.ti-btn:disabled{filter:grayscale(.75) brightness(.72)!important;opacity:1!important}
+#titleScreen.mr button.ti-btn:disabled .mr-lock{display:inline}
+html body #titleScreen.mr .ti-btn.ti-exit{position:absolute}
+/* Bestenliste: runde Medaille im selben Metall */
+html body #titleScreen.mr .ti-lb{width:50px;height:50px;border:3px solid #120a28;background:radial-gradient(circle at 50% 38%,#5b4a9e,#2e2260 72%);box-shadow:inset 0 0 0 3px #c08e42,inset 0 0 0 5px #120a28,0 5px 0 -1px #1e1444,0 5px 0 1.5px #120a28;transition:transform .09s ease-out,box-shadow .14s}
+html body #titleScreen.mr .ti-lb:hover{border-color:#120a28;transform:translateY(-1px);box-shadow:inset 0 0 0 3px #ffd45a,inset 0 0 0 5px #120a28,0 6px 0 -1px #1e1444,0 6px 0 1.5px #120a28}
+html body #titleScreen.mr .ti-lb:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px #c08e42,inset 0 0 0 5px #120a28,0 1px 0 -1px #1e1444,0 1px 0 1.5px #120a28}
+/* Spielerschild */
+html body #titleScreen.mr .mm2-badge:focus-within .mr-ring{opacity:1}
+#titleScreen.mr .ti-ver{opacity:.7}
+#titleScreen.mr .err{background:#4a1230;border:2.5px solid #120a28;box-shadow:inset 0 0 0 1.5px #c84a5a;color:#ffd0c4;border-radius:7px;padding:6px 16px;margin:0 0 16px;position:relative;z-index:1}
+body.lb-open #titleScreen.mr .ti-lb,body.ach-open #titleScreen.mr .ti-lb{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#titleScreen.mr .mr-scene *,#titleScreen.mr .mr-aura{animation:none!important}}
+html body #titleScreen.mr #tiAch{padding:9px 0!important;gap:4px}
+html body #titleScreen.mr #tiAch span{font-size:15.5px!important}
+html body #titleScreen.mr #tiAch small{top:-10px;right:-14px;background:#2a1f58!important;border:2px solid #120a28!important;box-shadow:inset 0 0 0 1px #c08e42;color:#ffe08a!important;z-index:2}
+#titleScreen.mr .err~.ti-menu .mr-chain{top:-82px}
+@media (max-aspect-ratio:3/2){#titleScreen.mr .ti-front{padding-top:84px}}
