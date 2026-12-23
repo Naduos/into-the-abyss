@@ -2,6 +2,9 @@
    Nur Seiteneffekt ausserhalb des Spielzustands (kein stateHash-Einfluss): liest S.rs/S.party, schreibt nur in LB/localStorage.
    Die Punkteformel steht in lbscore.js (identisch im Worker, cloudflare/leaderboard-worker.js). Backend: cloudflare/README.md. */
 const LB_URL = 'https://into-the-abyss-leaderboard.into-the-abyss.workers.dev';   // Worker-URL, z. B. 'https://into-the-abyss-leaderboard.<name>.workers.dev' (leer = noch nicht verbunden)
+/* Testsperre (23.12.): in ferngesteuerten Browsern (navigator.webdriver === true, also Playwright & Co.) geht von selbst nichts an unseren Server: keine Runs, keine Absturzberichte (crashrep.js).
+   Tests, die das Senden pruefen, setzen vor dem Laden window.__allowNet = 1 und fangen die Anfragen lokal ab. Im normalen Chrome ist webdriver false (tests/netlock_t.py), die exe startet WebView2 ohne Automatisierungs-Schalter. */
+const lbTestLock = () => navigator.webdriver === true && window.__allowNet !== 1;
 const LB = {tab:1, diff:'', rows:null, state:'idle', err:'', queue:[], qBusy:false, last:null, mock:false, sentRs:null, req:0, view:null, vreq:0};
 const LB_KEY = {name:'abyss-lb-name', mine:'abyss-lb-mine', pend:'abyss-lb-pending', queue:'abyss-lb-queue'};
 /* Warteschlange (02.12.): jeder beendete Run kommt hinein und bleibt, bis der Server ihn angenommen hat (Retry beim Spielstart, beim Oeffnen des Leaderboards, nach jedem Run, wenn wieder online).
@@ -77,7 +80,7 @@ async function lbPost(run){
 }
 function lbUploadQueue(){ if(LB.qBusy) return LB.upP; return LB.upP = lbUploadRun(); }   // Promise merken, damit das Leaderboard auf das Senden warten kann
 async function lbUploadRun(){
-  if(LB.qBusy || !LB_URL || LB.mock || (typeof nmTestMode === 'function' && nmTestMode() && !window.NM_LB_SEND)) return;   // 15.12.: Test-Schalter Nightmare sendet nichts (NM_LB_SEND=true erlaubt es)
+  if(LB.qBusy || !LB_URL || lbTestLock() || LB.mock || (typeof nmTestMode === 'function' && nmTestMode() && !window.NM_LB_SEND)) return;   // 15.12.: Test-Schalter Nightmare sendet nichts (NM_LB_SEND=true erlaubt es)
   LB.qBusy = true;
   try {
     for(const e of LB.queue.slice()){

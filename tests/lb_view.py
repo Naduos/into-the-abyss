@@ -2,6 +2,7 @@
 import asyncio, os, json
 from urllib.parse import urlparse, parse_qs
 from playwright.async_api import async_playwright
+import netlock
 GAME = os.environ['GAME']
 ROWN = {'names':['Bob'],'classes':['A','B','C','D'],'own':None,'difficulty':'normal','score':9000,'won':0,'act':2,'run_id':'normalrun0001','date':'2026-12-12'}
 ROWE = {'names':['Eve'],'classes':['A','B','C','D'],'own':None,'difficulty':'easy','score':30000,'won':1,'act':4,'run_id':'easyrun00001','date':'2026-12-11'}
@@ -14,9 +15,9 @@ async def top(r):
 async def main():
     errs = []; res = {}
     async with async_playwright() as pw:
-        b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=netlock.ARGS)
         pg = await (await b.new_context(viewport={'width':1280,'height':720})).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.route('**/top*', top); await pg.route('**/submit', lambda r: r.abort()); await pg.route('**/run?*', lambda r: r.abort())
+        await netlock.lock(pg, allow=True); await pg.route('**/top*', top)
         await pg.goto('file://' + GAME); await pg.wait_for_function('typeof lbOpen==="function" && typeof S==="object"', timeout=90000); await pg.wait_for_timeout(1500)
         await pg.evaluate("localStorage.removeItem('abyss-lb-view'); localStorage.removeItem('abyss-lb-queue'); LB.queue=[]; LB.last=null; LB.lastRun=null; S.difficulty='hard'")
         # 1) Hauptmenue ohne Auswahl: kein Filter -> alle 3 Stufen abgefragt, kein Knopf aktiv

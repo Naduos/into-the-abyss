@@ -3,6 +3,7 @@
 # GAME=/tmp/x/g.html python3 tests/lb_queue.py
 import asyncio, os, json, subprocess
 from playwright.async_api import async_playwright
+import netlock
 GAME = os.environ.get('GAME', '/tmp/lbx/new.html')
 MODE = {'v': 'off'}   # off = keine Verbindung, ok = Server nimmt an, rej = 400
 SENT = []
@@ -19,10 +20,10 @@ async def route(r):
 async def main():
     errs = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=netlock.ARGS)
         ctx = await b.new_context(viewport={'width': 1280, 'height': 720})
         pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.route('**/submit', route); await pg.route('**/top*', lambda r: r.fulfill(status=200, body='{"ok":true,"rows":[]}', headers={'Access-Control-Allow-Origin': '*'}))
+        await netlock.lock(pg, allow=True); await pg.route('**/submit', route); await pg.route('**/top*', lambda r: r.fulfill(status=200, body='{"ok":true,"rows":[]}', headers={'Access-Control-Allow-Origin': '*'}))
         await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
         await pg.evaluate("localStorage.removeItem('abyss-lb-queue'); localStorage.setItem('abyss-lb-name', 'Nadu'); LB.queue = []")
         async def fake_run(seed, rs, die=True):

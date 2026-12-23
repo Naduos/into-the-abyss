@@ -5,11 +5,12 @@
       Erholt sich das Spiel, geht ein Update "stutter" mit der Dauer raus.
    3. Marker 'abyssAlive' (localStorage) + Flag im IndexedDB des Workers: beim naechsten Start wird fehlender Bericht nachgereicht.
    Senden: POST <LB_URL>/crash (text/plain, JSON). Ohne Netz: Ausgang in localStorage (max. 10). Option OPT.crash (Standard an).
+   In ferngesteuerten Testbrowsern geht nichts raus (lbTestLock in leaderboard.js, Freigabe window.__allowNet = 1).
    Keine Spielzustandsaenderung, kein Einfluss auf stateHash/Koop: nur lesen. Quelle Server: tools/crashreport/. */
 const CR = {sid:Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4), crumbs:[], cur:null, nErr:0, seen:{}, worker:null, lastSnap:'', lastLog:0,
   MAX_ERR:5, STALL:8000, OUT_KEY:'abyssCrOut', ALIVE_KEY:'abyssAlive', hb:0, hbMs:0, hbN:0};
 const crOn = () => typeof OPT === 'undefined' || OPT.crash !== 0;
-const crUrl = () => (typeof LB_URL === 'string' && LB_URL ? LB_URL.replace(/\/+$/, '') + '/crash' : '');
+const crUrl = () => (typeof LB_URL === 'string' && LB_URL && !lbTestLock() ? LB_URL.replace(/\/+$/, '') + '/crash' : '');
 function crCrumb(t){ try { const c = CR.crumbs; c.push(new Date().toISOString().slice(11, 23) + ' ' + String(t).slice(0, 120)); if(c.length > 40) c.shift(); } catch(e){} }
 function crCtx(){
   const o = {ver:typeof aGameVer === 'function' ? aGameVer() : 'dev', build:typeof aBuild === 'function' ? aBuild() : 0, exe:typeof GODOT !== 'undefined' && !!GODOT, sid:CR.sid};

@@ -2,6 +2,7 @@
 # GAME=/tmp/lbx/g.html python3 tests/lb_runs.py   -> /tmp/lb_runs.json (Payloads + Server-Antwort), Ausgabe kurz
 import asyncio, os, json, subprocess
 from playwright.async_api import async_playwright
+import netlock
 GAME = os.environ.get('GAME', '/tmp/lbx/g.html')
 BOT = open('/home/claude/dev/tools/sim_bot.js').read()
 # Szenario: name, party, seed, Raumtypen je Raum (None = Bot entscheidet), dieAt = Raum, in dem die Helden fallen, evfight = Raum mit Event-Kampf
@@ -40,9 +41,10 @@ async def run(pg, sc):
 async def main():
     out = []; errs = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=netlock.ARGS)
         pg = await b.new_page(viewport={'width': 1280, 'height': 720})
         pg.on('pageerror', lambda e: errs.append(str(e)))
+        await netlock.lock(pg, allow=True)
         await pg.add_init_script("""(() => { const f = window.fetch; window.fetch = async (u, o) => {
             if(String(u).includes('/submit')){ const body = JSON.parse(o.body); window.__sub.push(body);
               if(window.__off) throw new TypeError('Failed to fetch');

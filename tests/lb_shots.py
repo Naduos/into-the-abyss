@@ -1,16 +1,18 @@
 # Leaderboard: Screenshots (Mock-Daten) + Funktionstest. GAME=/tmp/lb/g.html (private Kopie)
 import asyncio, os, sys
 from playwright.async_api import async_playwright
+import netlock
 GAME = os.environ.get('GAME', '/tmp/lb/g.html')
 NM = '/home/claude/tools/node_modules/@fontsource/'
 CSS = open('/home/claude/dev/tools/ui_shot.py').read().split('\n')[3].split('CSS=f',1)[1] if False else ''
 async def main():
     errs = []
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=netlock.ARGS)
         pg = await b.new_page(viewport={'width':1280,'height':720})
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: m.type == 'error' and 'unpkg' not in m.text and 'ERR_' not in m.text and errs.append(m.text))
+        await netlock.lock(pg)
         await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500)
         await pg.evaluate("showTitle()"); await pg.wait_for_timeout(1200)
         assert await pg.evaluate("!!document.querySelector('#tiLb')"), 'Titel-Button fehlt'

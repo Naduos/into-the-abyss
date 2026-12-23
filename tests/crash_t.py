@@ -1,15 +1,17 @@
 # Test Absturz-/Haenger-Bericht auf privater Kopie: GAME=/tmp/cr/g.html python3 tests/crash_t.py
 import asyncio, json, os, sys, time
 from playwright.async_api import async_playwright
+import netlock
 GAME = os.environ.get('GAME', '/tmp/cr/g.html'); OUT = []
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None, args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None, args=netlock.ARGS)
         ctx = await b.new_context(viewport={'width': 1280, 'height': 720})
+        await netlock.lock(ctx, allow=True)
         async def route(r):
             if r.request.method == 'POST': OUT.append(json.loads(r.request.post_data)); await r.fulfill(status=200, headers={'access-control-allow-origin': '*'}, body='{"ok":true}')
             else: await r.fulfill(status=200, body='{}')
-        await ctx.route('**/crash', route); await ctx.route('**/unpkg.com/**', lambda r: r.abort())
+        await ctx.route('**/crash', route)
         pg = await ctx.new_page(); await pg.goto('file://' + GAME); await pg.wait_for_timeout(6500)
         print('worker', await pg.evaluate('!!CR.worker'))
         # 1 Fehler
