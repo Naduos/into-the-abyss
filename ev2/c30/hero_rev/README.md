@@ -126,3 +126,8 @@ Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knie
 - Beim Einhaengen ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE.*` samt CSS, `DEATH_STYLE` (melody `a4melody`, dissrapper `sgmicdrop`, popidol `a4idolM`) und `DEATH_PROPS`. Alte Gruppen `.ml-*`, `.sgr-*`, `.sgp-*`, `.pi-*`, `.pm-*` werden noch von `pm4Cast`, `pm4Hurt`, `pm4Spot`, `pm4StarFx`, `sgIdolGesture` angesprochen.
 - Ommathra-Echo `EYES`: melody und popidol [62,49.4] [80.2,48.8], dissrapper etwa [62.4,45.6] [80,45.6].
 - Pruefen: `tools/hero_rev_clip.py <key> all` mit `--w mic --arm mic=R-` (popidol), `--w mic --arm mic=L-` (dissrapper), `--w bell --arm bell=R-` (melody).
+
+## Freigaben des Nutzers zum Aussehen (Stand 23.12., eingehaengt ist noch nichts)
+- Freigegeben: Thornwarden, Acolyte, Plaguedoctor, Nightblade, Thief, Elemental Mage, Rift Architect.
+- In Korrektur: Celestial Mage (Mund und Augen), Barbarian (Mundform und Zaehne auf hohen Zornstufen), Knockout Champion (Arm clippt durch den Kopf).
+- Noch ohne Rueckmeldung: alle uebrigen, dazu Druide Idee A oder B, Soulbinder-Stufen, Dornen- und Schildstufen.
