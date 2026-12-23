@@ -88,13 +88,6 @@ s = s[:i] + r"""  chain:(L, hh) => { const p = hh * 1.2, n = Math.ceil(L / p) + 
     return `<svg width="${L}" height="${hh}" style="overflow:visible;filter:drop-shadow(0 0 3px #5ff0e0)">${ring}${edge}</svg>`; },""" + s[j:]
 rep("if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:12, delay:d", "if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:15, delay:d")
 
-# ---------- Barbar: rotes Wut-Glühen statt Weißblitz
-rep("AX.slash(t, 'rgba(255,150,80,.5)', {", "AX.slash(t, 'rgba(190,20,10,.5)', {")
-rep("core:'rgba(255,236,210,.8)'});", "core:'rgba(255,90,40,.75)'});")
-rep("      AX.sparks(t, ['#ffe2b0', '#fff', '#ff9a4a'], 6, {dy:-6,", "      AX.sparks(t, ['#ff6a3a', '#ff2a1a', '#ffb070'], 6, {dy:-6,")
-rep("      AX.burst(t, '#ff6a3a', 48 * s, {delay:hd, dy:6}); AX.flash(t, '#ff8a4a', {delay:hd});",
-    "      AX.burst(t, '#b01208', 50 * s, {delay:hd, dy:6, core:'#ff4a1a'}); AX.flash(t, '#ff1a0a', {delay:hd, b:1.08, r:16, dur:420}); AX.flash(h, '#ff2a12', {delay:d, b:1.05, r:14, dur:520});")
-
 # ---------- Barbar-Kartenbilder mit der neuen Doppelaxt (axe() aus barbfx.py)
 def A(tr, haft=100): return f'<g transform="{tr}">' + axe(haft=haft) + '</g>'
 rep("""bigaxe:`<svg width="60" height="58" viewBox="0 0 60 58"><path d="M12 54 L40 12" stroke="#5b3a1e" stroke-width="6" stroke-linecap="round"/><path d="M32 2 Q60 4 56 32 Q46 22 32 24 Q38 14 32 2Z" fill="#c9d2dc" stroke="#3f4650" stroke-width="2"/><path d="M40 12 Q20 4 14 20 Q24 18 32 22Z" fill="#a8b2bc" stroke="#3f4650" stroke-width="2"/><path d="M44 30 l6 8 M48 26 l9 3" stroke="#c41a2a" stroke-width="2.5"/></svg>`""",

@@ -2,13 +2,13 @@
 
 Stand 23.12.2026. Ziel des Nutzers: jeder Heldenangriff mindestens 4,7 von 5 und passend zur Figur.
 Noten sind eine Selbsteinschätzung des Grafikers, keine Freigabe. "gesehen" = alte Fassung im Kampf als Bildfolge angesehen. "Code" = nur aus dem Code geschätzt, vor der Arbeit erst ansehen.
-Nichts davon ist eingehängt.
+Eingebaut: Knight (Thornwarden, Barbarian, Gladiator), vom Nutzer freigegeben laut Hauptchat. Alle übrigen Klassen laufen noch mit der alten Fassung.
 
 ## So läuft ein Heldenangriff
 - `playCard`: 160 ms Pause, `retrigger(h.el,'lunge')`, 120 ms, dann je Treffer `dealDamage` -> `gxAtk` -> zwei Bilder später `gxAtkFlush` -> `ATK_FX[spec].hit / area / pierce`. Der Anlauf beginnt also rund 153 ms vor diesem Aufruf.
 - `D` = Zeit vom Aufruf bis zur Schadenszahl (Spalte unten, gemessen). Bleibt in der neuen Fassung unverändert.
 - Fläche: je Ziel `D + 50 + 230 x Lage in der Reihe (0..1)`. Durchbohren: zweites Ziel `D + 190`, Ausnahmen in der Spalte.
-- Mehrfach: 230 ms Abstand bei zwei Treffern, 150 ms ab drei. `OPT.speed` skaliert alles.
+- Mehrfach: 230 ms Abstand bei zwei Treffern, 150 ms ab drei. `OPT.speed` kürzt nur den Vorlauf (`playCard`), die Zeiten ab dem Treffer laufen bei jedem Tempo in echter Zeit. Der Kern richtet sich danach: Clip bis zum letzten Treffer in echter Zeit, erst Nachhall und Rückweg folgen dem Tempo.
 
 ## Gemeinsame Schwächen der alten Fassung
 - Eine zweite, schwebende Waffe trifft den Gegner, während die Figur stehen bleibt oder höchstens 60 px ruckt.
@@ -16,7 +16,7 @@ Nichts davon ist eingehängt.
 - Fläche ist ein leuchtender Balken quer über die Reihe.
 - Leuchteffekte ohne Kontur, sie passen nicht zu den gezeichneten Figuren.
 
-## Knight (neu, wartet auf Freigabe)
+## Knight (eingebaut 23.12.)
 Alt: gesehen. Neu: `ev2/c30/hero_atk/knight.js`.
 
 | Subklasse | D | Angriff | Note alt | Neu | Note neu |
@@ -43,6 +43,36 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/knight.js`.
 
 Barbarian hat keine Flächen- oder Durchbohren-Karte, die Clips sind für Edelsteine da. Karten werden über ihren Namen (klein, nur a bis z) in `card()` zugeordnet.
 
+## Assassin (neu, wartet auf Freigabe)
+Alt: gesehen. Neu: `ev2/c30/hero_atk/assassin.js` (Entwurf 23.12., nicht eingehängt). Video: `bilder/pruefung/angriffe/helden_assassin.mp4`.
+
+| Subklasse | D | Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|---|---|
+| Thief | 90 | Einzel | 2,6 | Huscht flach hin, Schnitt mit dem Dolch, eine Münze springt heraus und landet in der offenen Hand | 4,7 |
+| | | Golden Dagger, Midas Touch, Break the Bank, Millionaire's Gambit | 2,6 | Sprung, goldene Klinge von oben, Gold sprudelt | 4,7 |
+| | | Gold Sack Swing | 2,4 | Der Beutesack selbst fliegt über den Kopf auf den Gegner | 4,8 |
+| | | Mehrfach | 2,4 | Schnitt hoch, Hieb, Stich, Sack im Wechsel | 4,7 |
+| | | Fläche, Durchbohren | 2,3 | Huscht geduckt durch die Reihe und schneidet jeden im Vorbeilaufen | 4,7 |
+| | | Scatter the Dice | 2,3 | Schüttelt die Würfel in der Faust, sie hüpfen in die ganze Reihe | 4,7 |
+| Nightblade | 150, von hinten 210 | Einzel | 2,8 | Gleitet tief heran, beide Dolche kreuzen sich im Ziel | 4,7 |
+| | | Von hinten | 2,6 | Zerfällt zu Schattenrauch, Schattenlinie am Boden, steht hinter dem Gegner und sticht zu | 4,8 |
+| | | Hinrichtungen (Assassinate, Final Execution u. a.) | 2,7 | Taucht hoch über dem Rücken auf, beide Klingen von oben | 4,8 |
+| | | Mehrfach, auch von hinten | 2,5 | Vier verschiedene Hiebe, von hinten schlägt der Schatten von vorn mit | 4,7 |
+| | | Shadow Clone, Twin Assassins, Phantom Reaper | 2,5 | Ein Doppelgänger aus der echten Figur schlägt von der anderen Seite mit | 4,7 |
+| | | Fläche, Durchbohren | 2,5 | Zieht als Schatten durch die Reihe | 4,7 |
+| | | Death Blossom | 2,5 | Dazu stehen Doppelgänger vor den Gegnern auf. Bei drei Gegnern sehr dicht | 4,5 |
+| Plaguedoctor | 110 | Einzel | 2,6 | Wirft die echte Phiole im Bogen, Glas platzt, Klecks, Pfütze, Wolke, zieht eine neue aus dem Mantel | 4,7 |
+| | | Spritze (Tainted Needle, Venom Fang, Infected Lancet, Plague Bite) | 2,5 | Sticht mit der großen Spritze, der Kolben drückt sie leer | 4,8 |
+| | | Lance the Boil | 2,5 | Derselbe Stich, die Beule schwillt und platzt | 4,7 |
+| | | Stock (Toxic Cut, Caustic Blade, Necrotic Touch) | 2,5 | Beidhändiger Hieb von unten mit dem Gehstock | 4,7 |
+| | | Hollow Death | 2,5 | Stockhieb im Sprung, ein Schädel aus Giftdampf steigt auf | 4,7 |
+| | | Mehrfach | 2,4 | Spritze und Stock im Wechsel | 4,7 |
+| | | Fläche (Pestilence) | 2,5 | Stock in den Boden, das Gift läuft durch die Reihe und bricht unter jedem hervor | 4,8 |
+| | | Carrion Swarm | 2,4 | Krähen stürzen aus dem Mantel, hacken zu und ziehen weiter | 4,7 |
+| | | Durchbohren | 2,4 | Strahl aus der Spritze durch beide Gegner | 4,7 |
+
+Beim Einhängen: `assassin` nach `knight` in `ev2/hero_atk.py` eintragen. D ist beim Nightblade ein Getter, `card()` setzt ihn vor jeder Abfrage (von hinten 210 ms wie bisher).
+
 ## Übrige Klassen (offen)
 Zahl der Schadenskarten: E Einzel, M Mehrfach, F Fläche, D Durchbohren, S Splash. Alle Noten "Code".
 
@@ -51,9 +81,6 @@ Zahl der Schadenskarten: E Einzel, M Mehrfach, F Fläche, D Durchbohren, S Splas
 | Elemental | 10E 7M 3F 1S | 280 (+240) | Geschoss je Element, Stab bleibt still | 3,0 | Stab stößt vor, das Geschoss löst sich an der Stabspitze. Feuer: Kugel mit Flammenschweif, Eis: Splitterfächer, Blitz: gezackter Schlag von oben. Fläche: Stab auf den Boden, Element läuft durch die Reihe |
 | Druid | 7E 5M 1F 1S | 170 (+230) | Tierkopf über dem Gegner | 2,8 | Je Gestalt: Wolf springt und beißt, Bär Prankenhieb, Hirsch Geweihstoß, Rabe Sturzflug, Spinne Giftbiss. Fläche: Ranken aus dem Stab |
 | Celestial | 6E | 120 (+190) | Strahl | 2,8 | Licht: Hand öffnet sich, Lichtlanze mit Kontur. Wrath: Flügel schlagen, brennender Stab stößt |
-| Thief | 14E 3M 1F | 90 | Zwei Klingenstriche | 2,6 | Huscht flach hin, kurzer Schnitt mit dem Dolch, eine Münze springt heraus. Mehrfach wechselt die Hand |
-| Nightblade | 4E 22 von hinten, 12M 2F | 150 | Schatten und roter Schnitt | 2,8 | Zerfällt in Schatten, steht hinter dem Gegner, zieht durch, erscheint am Platz. Fläche: Schattenlinie, die Klingen folgen |
-| Plaguedoctor | 12E 1F 1S | 110 | Giftwolke | 2,6 | Wirft die Phiole mit Unterarmschwung, Glas splittert, Pfütze mit Kontur. Nahkampf: Spritze |
 | Deadeye | 12E 3M 3F | 250 (+70) | Pfeil, Bogen ruht | 3,0 | Spannt, hält kurz den Atem, der Pfeil fliegt von der echten Sehne und bleibt stecken. Fläche: Pfeilfächer von oben |
 | Stormweaver | 10E 5M 6F | 190 (+200) | Blitzpfeil | 3,0 | Zieht den Pfeil aus dem Köcher, Blitz springt auf ihn über, Einschlag mit Zacken. Fläche: Blitz springt von Ziel zu Ziel |
 | Rift Architect | 9E 3M 4F | 330 (+190) | Portal und Sichel | 2,9 | Schießt in ein Portal vor sich, der Pfeil kommt am Gegner aus einem zweiten. Mehrfach: andere Richtungen |
@@ -108,9 +135,13 @@ Prüfen
 - `tools/hero_atk_clip.py check <spec> <figur> -- --w <waffen> --arm <waffe>=R` (1/30-s-Schritte), `strip` für Bögen. `ATK=<datei>`, `GAP=150` für drei und mehr Treffer.
 - `tools/hero_atk_view.py <plan.json> <out.png>` im echten Kampf mit angehaltener Uhr, `pair` und `join` für das Video alt gegen neu. `ev` im Plan spielt weitere Karten oder Code mitten im Angriff.
 
-## Haken zum Einhängen (noch nicht gemacht)
-1. Ladefolge: `enemy_atk/core.js`, `enemy_atk/fx.js`, `hero_rev/*` samt `hook.js`, dann `hero_atk/core.js` und die Klassendateien. Probe auf gebauter Kopie: `"hooked":1` im Plan von `hero_atk_view.py`. Nach allen Umhüllungen von `playCard`, `retrigger`, `gxDqFire`, `ATK_FX` und nach `H5A.hook`.
-2. `reg` meldet die Subklasse selbst bei `HRH.own` an. Während des Angriffs steht `svg._hrk` auf Vorrang 3, Ruhe-Momente und Trefferposen warten, der Tod geht vor.
-3. Eigene Schlagposen je Klasse abschalten: `bb5Pose`, `H5A`-Posen (barbarian, acolyte, nightfighter, drunkmaster), `tc4Cast`, `dr4Cast` bei Angriffen.
-4. Nach Freigabe löschen: Einträge in `ATK_DEFS` samt `AXS`-Bildern und CSS der umgestellten Subklassen. Vorher prüfen, wer sie sonst nutzt (Ommathra-Echo, Mercenaries, Combos des Knockout Champion).
-5. Fehlt die neue Figur (Rückfall, Vorschau), läuft weiter die alte Fassung.
+## Einbau (Kern und Knight, 23.12.)
+1. `ev2/hero_atk.py` läuft in `post29.py` als Letztes, nach `enemy_atk.py`: eigenes `<script>` mit `hero_atk/core.js` und den Klassendateien.
+2. Neue Klasse: Datei in `ev2/c30/hero_atk/`, eine Zeile in `ev2/hero_atk.py`, dann ihre alten Einträge löschen (`ATK_DEFS`, `AXS`, CSS, spätere Fassungen) und in `tests/hero_atk_t.py` unter `CLS` eintragen. Probe vor dem Einhängen: `"atk":["datei"]` im Plan von `hero_atk_view.py`.
+3. `reg` meldet die Subklasse bei `HRH.own` an. Im Angriff steht `svg._hrk` auf Vorrang 3, der Tod geht vor und beendet Spur, Treffer und Klang des Helden (`kill`).
+4. Keine Felder am Helden ablegen (landen im Spielstand und im Koop-Abgleich), dafür `WeakMap`.
+5. Fehlt die neue Figur, zeigt `plain` nur Treffer, Klang und Zahl zur selben Zeit. Eine alte Fassung gibt es für den Knight nicht mehr.
+6. Steht der Held vorn, folgen ihm Zahl, Treffereffekt und Schlagschatten. Vor Bossen und sehr großen Gegnern steht er im Bild vorn.
+7. Gelöscht: `ATK_DEFS` von templar, barbarian, gladiator, `AXS.cross`, `AXS.crack`, `AXS.spear`, `AXS_OATH`, CSS `.ax-band.rough`, rotes Wut-Glühen und Überkopf-Hieb des Barbarian (`fx5.py`, `barbfx.py`). `bb5Pose` und `H5A` gab es im Spiel schon nicht mehr.
+8. Bleibt, weil sonst genutzt: `AXS.axe` (Kartenbilder der Schreie, `warcry.js`), Klänge `atk:axe`, `atk:spear`, `atk:hammer` (Gegnerangriffe, Soulforger). Das Ommathra-Echo nutzt die alten Einträge nicht.
+9. Prüfung: `GAME=neu.html GAME_OLD=alt.html python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem] [Subklasse]` vergleicht Schaden und Trefferzeit mit einer älteren Fassung.

@@ -1,0 +1,79 @@
+"""Heldenangriffe im gebauten Spiel (HATK): Schaden und Trefferzeit gegen eine aeltere Fassung, Sonderfaelle, Aufraeumen.
+usage: GAME=/tmp/x/g.html [GAME_OLD=/tmp/x/alt.html] python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem|knight ...]
+Uhr von Hand (tools/hero_atk_view.py), ein Browser zur Zeit, je Kampf neu gestartet. Neue Klasse: Eintrag in CLS."""
+import asyncio, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import hero_atk_view as V
+from playwright.async_api import async_playwright
+# Subklasse -> (Held, Karten [Name, erzwungen {kind, hits}])
+CLS = {'templar': ('knight', [('smite', {}), ('Shield Bash', {}), ('Thorns of Judgment', {'pre': 'h.block=20;h.status.thorns=6'}), ('smite', {'hits': 2}), ('smite', {'hits': 4}), ('smite', {'kind': 'area'}), ('smite', {'kind': 'pierce'}), ('smite', {'kind': 'splash'}), ('smite', {'kind': 'area', 'hits': 2})]),
+       'barbarian': ('knight', [('axecleave', {}), ('bloodstorm', {}), ('axecleave', {'hits': 2}), ('axecleave', {'kind': 'area'}), ('axecleave', {'kind': 'pierce'}), ('axecleave', {'kind': 'splash'})]),
+       'gladiator': ('knight', [('c3_lunge', {}), ('Shield Slam', {}), ('gfinishing', {}), ('gendlessduel', {}), ('c3_lunge', {'kind': 'area'}), ('c3_lunge', {'kind': 'pierce'}), ('c3_lunge', {'kind': 'splash'}), ('gbarrage', {}), ('gaegiscata', {})])}
+LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H':'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; }"""
+ERR = []; OK = [0]; FAIL = []
+def chk(n, ok, i=''):
+    if ok: OK[0] += 1
+    else: FAIL.append(n); print('FAIL', n, '|', str(i)[:300])
+async def fight(p, o):
+    b, pg = await V.open_game(p, {k: v for k, v in {'foes': ['oakshield', 'dewlily', 'reedarcher'], **o}.items() if v is not None}); pg.on('pageerror', lambda e: ERR.append(str(e)[:200])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and ERR.append(m.text[:200])); await pg.evaluate(LOG); return b, pg
+async def play(pg, r, ms=2600, ev=()):
+    await pg.evaluate("()=>{ LG.length=0; LG.t0=CLK.t(); S.enemies.forEach(e=>{ if(!e.dead){ e.hp=e.maxHp=5000; e.block=0; e.status={}; } }); }"); await pg.evaluate("s=>{ window.SEED=s; try{ S.rng=s; }catch(e){} }", 4711); await pg.evaluate(V.PLAY, {'target': 0, **r}); ev = sorted(ev, key=lambda e: e[0]); t = 0
+    while t < ms:
+        while ev and ev[0][0] <= t: await pg.evaluate("s=>{ const h=heroList()[0], E=S.enemies.filter(e=>!e.dead); eval(s); }", ev.pop(0)[1])
+        await pg.evaluate('()=>CLK.step(1000/60)'); t += 1000 / 60
+    return await pg.evaluate('()=>LG.slice()')
+CLEAN = "()=>({busy:heroList().some(h=>window.HATK&&HATK.busy(h)), nodes:document.querySelectorAll('.gxl.enatk>*').length, tf:heroList().map(h=>{const s=h.el.querySelector('.sprite>svg.hr-fig'); return s?s.style.transform:'';}), z:(document.getElementById('playerSide')||{style:{}}).style.zIndex, keys:heroList().flatMap(h=>Object.keys(h).filter(k=>/hatk/i.test(k)))})"
+async def clean(pg, n, wait=90):
+    for _ in range(wait): await pg.evaluate('()=>CLK.step(33)')
+    c = await pg.evaluate(CLEAN); chk('aufgeraeumt ' + n, not c['busy'] and not c['nodes'] and not any(c['tf']) and not c['z'] and not c['keys'], c)
+def num(L): return [x for x in L if x[1][0] == 'E' and (x[2][1:].isdigit() or x[2] == 'Blocked')]
+async def zeit(p, specs):
+    for sp in specs:
+        hero, cards = CLS[sp]; res = {}
+        for old in ([1, 0] if os.environ.get('GAME_OLD') else [0]):
+            for spd in (1, 2):
+                b, pg = await fight(p, {'party': [hero], 'specs': [sp], 'old': old, 'speed': spd})
+                for c, k in cards: res[old, spd, c, json.dumps(k)] = await play(pg, {'card': c, 'pre': 'h.block=20', **k}, 3000 / spd)
+                if not old: await clean(pg, f'{sp} x{spd}')
+                await b.close()
+        for (old, spd, c, k), L in res.items():
+            if old: continue
+            N = num(L); chk(f'{sp} {c} {k} x{spd} trifft', N, L); O = num(res.get((1, spd, c, k), []))
+            if not O: continue
+            chk(f'{sp} {c} {k} x{spd} Schaden', sorted(x[1:] for x in O) == sorted(x[1:] for x in N), (O, N)); a, b = sorted(O), sorted(N); d = max((abs(x[0] - y[0]) for x, y in zip(a, b)), default=0); print(f'{sp:10}{c:20}{k:32} x{spd} {len(N)} Treffer, Zeitabweichung max {d} ms'); chk(f'{sp} {c} {k} x{spd} Zeit', d <= 34, (a, b))
+async def sonder(p, specs):
+    for sp in specs:
+        hero, cards = CLS[sp]; c = cards[0][0]; 
+        b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); AT = 330 + await pg.evaluate('s=>HATK.SPEC[s].D', sp) - 60   # kurz vor dem Kontakt: der Held ist schon vorn
+        await play(pg, {'card': c}, AT)
+        await pg.evaluate("()=>{ const h=heroList()[0]; h.hp=h.maxHp; dealDamage(h,7,S.enemies[0]); }"); f = await pg.evaluate("()=>{ const h=heroList()[0], f=[...h.el.querySelectorAll('.float')].pop(); if(!f) return null; const a=f.getBoundingClientRect(), s=h.el.querySelector('.sprite>svg.hr-fig').getBoundingClientRect(); return [a.left+a.width/2-(s.left+s.width/2), f.style.translate]; }"); chk(sp + ' Zahl beim Helden', f and abs(f[0]) < 60 and f[1], f)
+        await clean(pg, sp + ' getroffen')
+        await play(pg, {'card': c, 'hits': 4}, 2200, [[430, "E[0].hp=1"]]); await clean(pg, sp + ' Gegner stirbt'); await b.close()
+        b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); await play(pg, {'card': c}, 1500, [[330, "for(let i=0;i<3;i++) h.hand.push({key:'%s',id:'q'+i,gems:[]}); S.busy=false; playCard(h,h.hand.length-1,E[1]||E[0])" % c], [700, "S.busy=false; playCard(h,h.hand.length-1,E[0])"]]); await clean(pg, sp + ' schnelle Karten')
+        await play(pg, {'card': c}, AT); await pg.evaluate("()=>{ const h=heroList()[0]; h.hp=0; h.dead=true; updateUnit(h); }"); n0 = 0
+        for _ in range(4): await pg.evaluate('()=>CLK.step(16)')
+        n0 = await pg.evaluate("()=>[document.querySelectorAll('.gxl.enatk>*').length, heroList()[0].dead, heroList()[0].el.dataset.death]"); chk(sp + ' Tod raeumt Spur weg', n0[0] == 0 and n0[1], n0); await b.close()
+async def bosse(p, specs):
+    for bi in (os.environ.get('BIOMES') or 'forest,night,mountain,desert,citadel').split(','):
+        for sp in specs:
+            hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp], 'biome': bi, 'boss': 1, 'foes': None}); nm = await pg.evaluate("()=>S.enemies.map(e=>e.name).join(', ')")
+            for c, k in [cards[0], (cards[0][0], {'hits': 3}), (cards[0][0], {'kind': 'area'})]:
+                L = await play(pg, {'card': c, **k}, 1900); chk(f'{sp} gegen {nm} {k}', num(L), L)
+            await clean(pg, f'{sp} {nm}', 60)
+            if os.environ.get('SHOT'):
+                D = await pg.evaluate('s=>HATK.SPEC[s].D', sp); await play(pg, {'card': cards[0][0]}, 330 + D + 20); await pg.screenshot(path=f"{os.environ['SHOT']}/boss_{bi}_{sp}.png")
+            print(bi, nm, sp, flush=True); await b.close()
+async def mem(p, specs):
+    for sp in specs:
+        hero, cards = CLS[sp]; b, pg = await fight(p, {'party': [hero], 'specs': [sp]}); cd = await pg.context.new_cdp_session(pg); M = []
+        for i in range(24):
+            c, k = cards[i % len(cards)]; await play(pg, {'card': c, 'pre': 'h.block=20', **k}, 1700)
+            if i in (3, 23): 
+                await clean(pg, f'{sp} mem{i}', 60); await cd.send('HeapProfiler.collectGarbage'); M.append((await cd.send('Runtime.getHeapUsage'))['usedSize'] / 1e6); M.append(await pg.evaluate("()=>document.getElementsByTagName('*').length"))
+        print(sp, 'Heap MB, DOM nach 4 und 24 Angriffen:', M); chk(sp + ' Speicher', M[2] - M[0] < 6 and M[3] - M[1] < 400, M); await b.close()
+async def main():
+    a = sys.argv[1:]; parts = [x for x in a if x in ('zeit', 'sonder', 'bosse', 'mem')] or ['zeit', 'sonder', 'bosse', 'mem']; specs = [x for x in a if x in CLS] or list(CLS)
+    async with async_playwright() as p:
+        for x in parts: await globals()[x](p, specs)
+    chk('keine Konsolenfehler', not ERR, ERR[:5]); print('OK', OK[0], 'FAIL', len(FAIL)); sys.exit(bool(FAIL))
+if __name__ == '__main__': asyncio.run(main())

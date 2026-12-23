@@ -58,25 +58,6 @@ ICON = '<svg viewBox="-50 -48 100 150" width="80" height="120">' + axe(haft=86) 
 s = re.sub(r"(const AXS = \{\n?(?:.*\n)*?  axe:)`<svg viewBox=\"-40 -62 80 124\".*?</svg>`", lambda mm: mm.group(1) + '`' + ICON + '`', s, count=1)
 assert ICON in s
 
-# ---- Angriff: Überkopf-Hieb mit Bogen-Spur, Drehpunkt am Stielende, Klinge gräbt sich ein
-old = re.search(r"  barbarian:\{ cols:\(\) => \['#ff6a3a', '#ffb070'\].*?\} \},\n", s, re.S)
-assert old
-NEW = r"""  barbarian:{ cols:() => ['#ff6a3a', '#ffb070'], snd:'axe', band:() => ({c1:'#7a4a22', c2:'#ff7a2a', y:'feet', h:26, cls:'rough'}),
-    core(h, t, o){ const s = o.big ? 1.25 : 1, m = o.n % 2 ? -1 : 1, d = o.delay, hd = d + 200;
-      // Axt holt hoch über dem Ziel aus und fällt beschleunigt herab (Drehpunkt am Stielende), steckt kurz, löst sich
-      AX.icon(t, AXS.axe, [{transform:`translate(${82 * m}px,-34px) rotate(${78 * m}deg) scale(${s})`, opacity:0},
-        {transform:`translate(${84 * m}px,-30px) rotate(${64 * m}deg) scale(${s})`, opacity:1, offset:.2, easing:'cubic-bezier(.6,0,1,.7)'},
-        {transform:`translate(${86 * m}px,-22px) rotate(${-58 * m}deg) scale(${s})`, opacity:1, offset:.5},
-        {transform:`translate(${86 * m}px,-21px) rotate(${-55 * m}deg) scale(${s})`, opacity:1, offset:.82},
-        {transform:`translate(${90 * m}px,-26px) rotate(${-42 * m}deg) scale(${s})`, opacity:0}], 420, {delay:d, z:27, origin:'50% 92%'});
-      AX.slash(t, 'rgba(255,150,80,.5)', {ang:m > 0 ? -38 : 38, flip:m > 0, len:130 * s, th:12, dx:18 * m, dy:-36, delay:d + 120, dur:190, core:'rgba(255,236,210,.8)'});
-      AX.icon(t, AXS.crack, [{transform:`scaleX(.1) scale(${s})`, opacity:1}, {transform:`scaleX(1) scale(${s})`, opacity:1, offset:.25}, {transform:`scaleX(1) scale(${s})`, opacity:0}], 560, {at:'feet', delay:hd, z:4});
-      AX.sparks(t, ['#ffe2b0', '#fff', '#ff9a4a'], 6, {dy:-6, dir:-Math.PI / 2, spread:2.2, dist:38 * s, sz:4, shape:'shard', grav:40, delay:hd, dur:420});
-      AX.sparks(t, ['#8a6a4a', '#6a5040', '#a08060'], 7, {at:'feet', dir:-Math.PI / 2, spread:2.8, dist:40 * s, sz:18, shape:'dust', grow:true, delay:hd, dur:540});
-      AX.burst(t, '#ff6a3a', 48 * s, {delay:hd, dy:6}); AX.flash(t, '#ff8a4a', {delay:hd}); AX.knock(t, 0, {y:8 * s, delay:hd, dur:210}); } },
-"""
-s = s[:old.start()] + NEW + s[old.end():]
-
 # AX.put: optionaler Drehpunkt (origin)
 if "o.origin" not in s:
     i = s.index('  icon(t, html, kf, dur, o = {}){ return AX.go(AX.put(t, html, o), kf, dur, o); },')

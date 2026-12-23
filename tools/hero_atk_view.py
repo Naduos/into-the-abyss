@@ -5,13 +5,13 @@ und stellt danach die Uhr von Hand weiter (jedes Bild genau 1/fps), dadurch ruck
   hero_atk_view.py pair <out.mp4 oder ordner/> <plan.json> ...   Vergleich oben alt, unten neu; join <out.mp4> <ordner/> ... setzt Teile zusammen
 plan: {"party":["knight"],"specs":["templar"],"biome":"forest","foes":["oakshield","dewlily"],"old":0,"fps":30,"runs":[{"card":"smite","hero":0,"target":0,"ms":1500,"text":"..","kind":"multi","hits":3}],
        "from":0,"to":1500,"step":33,"crop":[x,y,w,h],"cols":5,"zoom":1,"speed":1,"light":0}
-"hooked":1 = die Kopie hat Heldenfiguren (HRH) und ENFX schon eingebaut, es kommen nur die Angriffe dazu.
-"old":1 zeigt die bisherige Fassung (alte Figur, alte Effekte). "card" = Schluessel oder Name; "pre"/"js" = Code vor bzw. nach dem Ausspielen (h = Held, E = Gegner); "ev" = [[ms, Karte oder Code], ...] waehrend des Laufs; "kind"/"hits" erzwingen Angriffsart, Trefferzahl und Zahl der Ziele (die Karte wird dafuer nur im Test veraendert).
-Fuer weitere Klassen: "files":["barbarian"] = Dateien aus hero_rev, "atk":["knight"] = Dateien aus hero_atk."""
+GAME = Kopie des gebauten Spiels (Figuren, ENFX, HATK sind drin). Neue Klasse vor dem Einhaengen: "atk":["datei"] laedt ev2/c30/hero_atk/datei.js dazu. "boss":1 statt "foes" = Boss des Bioms. "built":0 = Stand vor dem Einbau (laedt alles selbst).
+"old":1 (setzt pair) nimmt statt GAME die Kopie aus GAME_OLD. "card" = Schluessel oder Name; "pre"/"js" = Code vor bzw. nach dem Ausspielen (h = Held, E = Gegner); "ev" = [[ms, Karte oder Code], ...] waehrend des Laufs; "kind"/"hits" erzwingen Angriffsart, Trefferzahl und Zahl der Ziele (die Karte wird dafuer nur im Test veraendert).
+"""
 import asyncio, base64, io, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 from playwright.async_api import async_playwright
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C30 = ROOT + '/ev2/c30/'; GAME = os.environ.get('GAME', '/tmp/ag/b35.html')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C30 = ROOT + '/ev2/c30/'; GAME = os.environ.get('GAME', '/home/claude/src/game.html')
 CLOCK = r"""(()=>{ const pn=performance.now.bind(performance), dn=Date.now, st=window.setTimeout.bind(window), ct=window.clearTimeout.bind(window), si=window.setInterval.bind(window), ci=window.clearInterval.bind(window), raf=window.requestAnimationFrame.bind(window), ca=window.cancelAnimationFrame.bind(window);
  let man=false, vt=0, d0=0, id=1e9, Q=[], R=[]; const real=ms=>new Promise(r=>st(r,ms));
  performance.now=()=>man?vt:pn(); Date.now=()=>man?d0+vt:dn();
@@ -24,15 +24,15 @@ CLOCK = r"""(()=>{ const pn=performance.now.bind(performance), dn=Date.now, st=w
  window.CLK={ on(){ vt=pn(); d0=dn()-vt; man=true; document.querySelectorAll('svg').forEach(s=>{ try{ s.pauseAnimations(); }catch(e){} }); anims(null); }, t:()=>vt,
   async step(dt){ const end=vt+dt; for(let g=0;g<400;g++){ Q.sort((a,b)=>a.at-b.at); if(!Q.length||Q[0].at>end) break; const q=Q.shift(); vt=Math.max(vt,q.at); try{ q.f(); }catch(e){ console.error('timer',e); } await micro(); } vt=end; const r=R; R=[]; r.forEach(q=>{ try{ q.f(vt); }catch(e){ console.error('raf',e); } }); await micro(); anims(dt); await micro(); } }; })();"""
 FIGHT = r"""async(o)=>{ OPT.speed=50; OPT.tips=0; hideTitle(); const roles=Object.fromEntries(o.party.map(id=>[id,'host'])); dispatch({t:'start', seed:o.seed||101, roles, party:o.party, specs:Object.fromEntries(o.party.map((id,i)=>[id,(o.specs||[])[i]||SPECS[clsOf(id)][0].id])), mode:'solo'}); await new Promise(r=>setTimeout(r,300));
- S.phase='fight'; S.formation=S.party.slice(); hideAllScreens(); S.biome=o.biome; S.affix=Object.keys(AFFIXES).find(k=>AFFIXES[k].biome===o.biome)||S.affix; S.biomeIdx=1; S.room=3; S.fight=2; S.biomeFor=3; document.querySelectorAll('#overlay,#banner,#biomeIntro').forEach(e=>e.classList.remove('show')); if(o.foes){ const _s=spawnEnemies; spawnEnemies=function(){ return {list:o.foes.map(k=>makeEnemy(BT[k],1)),special:null}; }; await Promise.race([startFight('normal'),new Promise(r=>setTimeout(r,50))]); spawnEnemies=_s; } else startFight('normal'); }"""
+ S.phase='fight'; S.formation=S.party.slice(); hideAllScreens(); S.biome=o.biome; S.affix=Object.keys(AFFIXES).find(k=>AFFIXES[k].biome===o.biome)||S.affix; S.biomeIdx=1; S.room=3; S.fight=2; S.biomeFor=3; document.querySelectorAll('#overlay,#banner,#biomeIntro').forEach(e=>e.classList.remove('show')); if(o.foes){ const _s=spawnEnemies; spawnEnemies=function(){ return {list:o.foes.map(k=>makeEnemy(BT[k],1)),special:null}; }; await Promise.race([startFight('normal'),new Promise(r=>setTimeout(r,50))]); spawnEnemies=_s; } else startFight(o.boss?'boss':'normal'); }"""
 SETUP = r"""(o)=>{ OPT.speed=o.speed||1; try{ IDLE_ST.next=1e15; }catch(e){} if(o.light!=null) OPT.light=o.light; const E=S.enemies.filter(e=>!e.dead); E.forEach((e,i)=>{ if(i>=(o.enemies||9)){ e.dead=true; if(e.el) e.el.remove(); } }); S.enemies=S.enemies.filter(e=>!e.dead); S.enemies.forEach(e=>{ e.hp=e.maxHp=o.hp||500; e.block=0; updateUnit(e); });
- if(!o.old&&!o.hooked) heroList().forEach(h=>{ const k=(o.keys&&o.keys[h.spec])||h.spec, sp=h.el.querySelector('.sprite'), old=sp.querySelector(':scope > svg'); if(!HR_ART[k]) return; const d=document.createElement('div'); d.innerHTML=svgUid(HR_ART[k]); old.replaceWith(d.firstChild); h.el.classList.add('hrT'); }); }"""
+ if(!o.old&&o.built===0) heroList().forEach(h=>{ const k=(o.keys&&o.keys[h.spec])||h.spec, sp=h.el.querySelector('.sprite'), old=sp.querySelector(':scope > svg'); if(!HR_ART[k]) return; const d=document.createElement('div'); d.innerHTML=svgUid(HR_ART[k]); old.replaceWith(d.firstChild); h.el.classList.add('hrT'); }); }"""
 PLAY = r"""(o)=>{ const h=typeof o.hero==="string"?heroList().find(x=>x.spec===o.hero):heroList()[o.hero||0], E=S.enemies.filter(e=>!e.dead); h.energy=10; h.hp=h.maxHp; if(o.block) h.block=o.block; const key=CARDS[o.card]?o.card:Object.keys(CARDS).find(k=>CARDS[k].name===o.card&&(!CARDS[k].spec||CARDS[k].spec===h.spec)), D=CARDS[key]; if(!D) throw Error('Karte '+o.card); if(o.pre) eval(o.pre);
  h.hand.length=0; h.hand.push({key,id:'t'+Math.random(),gems:[]}); if(o.kill) E.forEach(e=>{ e.hp=o.kill; });
  if(o.kind||o.hits){ const _s=stats; if(!window.__st){ window.__st=1; stats=function(c){ const r=_s.apply(this,arguments), q=window.__ov; if(q&&c&&c.key===q.key){ if(q.hits){ r.hits=q.hits; r.hitsMin=r.hitsMax=undefined; } if(q.kind==='area'){ r.aoe=true; r.atkType='aoe'; } if(q.kind==='pierce'||q.kind==='splash'){ r.aoe=false; r.atkType=q.kind; } if(q.kind==='splash') r.extra=3; if(q.dmg) r.dmg=q.dmg; } return r; }; } window.__ov={key,hits:o.hits,kind:o.kind,dmg:o.dmg||9}; } else window.__ov=null;
  S.busy=false; playCard(h,0,E[o.target||0]); }"""
 def scripts(o):
-    if o.get('hooked'): return '\n'.join(open(C30 + f'hero_atk/{f}.js').read() for f in ['core'] + o.get('atk', ['knight']))
+    if o.get('built', 1): return '\n'.join(open(C30 + f'hero_atk/{f}.js').read() for f in o.get('atk', []))
     fs = [C30 + 'enemy_atk/core.js', C30 + 'enemy_atk/fx.js', C30 + 'hero_rev/core.js']
     out = '\n'.join(open(f).read() for f in fs) + '\nHR6.run();\n'
     out += '\n'.join(open(C30 + f'hero_rev/{f}.js').read() for f in o.get('files', ['templar', 'barbarian', 'gladiator'])) + '\n'
@@ -41,8 +41,8 @@ async def open_game(p, o, w=1280, h=720):
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); c = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=o.get('scale', 1)); await c.route('http*://**', lambda r: r.abort())
     await c.add_init_script(CLOCK); await c.add_init_script("try{ localStorage.setItem('dc-tips', JSON.stringify({v:1, seen:[], intro:[], off:true, tutAsked:true, tutDone:true})); }catch(e){}")
     pg = await c.new_page(); pg.on('pageerror', lambda e: print('PAGEERR', str(e)[:400])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and print('ERR', m.text[:300]))
-    await pg.goto('file://' + GAME); await pg.wait_for_timeout(2500); await pg.evaluate(FIGHT, dict(biome='forest', party=['knight'], **{k: v for k, v in o.items() if k not in ('biome', 'party')}) | {'biome': o.get('biome', 'forest'), 'party': o['party']}); await pg.wait_for_timeout(4500)
-    if not o.get('old'): await pg.add_script_tag(content=scripts(o))
+    await pg.goto('file://' + (os.environ.get('GAME_OLD', GAME) if o.get('old') else GAME)); await pg.wait_for_timeout(2500); await pg.evaluate(FIGHT, dict(biome='forest', party=['knight'], **{k: v for k, v in o.items() if k not in ('biome', 'party')}) | {'biome': o.get('biome', 'forest'), 'party': o['party']}); await pg.wait_for_timeout(4500)
+    if not o.get('old') and scripts(o): await pg.add_script_tag(content=scripts(o))
     await pg.evaluate(SETUP, o); await pg.wait_for_timeout(1500); await pg.evaluate('()=>CLK.on()')
     for _ in range(6): await pg.evaluate('()=>CLK.step(33)')
     return b, pg

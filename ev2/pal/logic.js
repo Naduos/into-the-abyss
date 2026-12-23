@@ -18,25 +18,3 @@ function plThornFx(h, e){ if(PREVIEW || FASTFWD || !h || !e || !h.el || !e.el ||
   setTimeout(() => { L.remove(); }, 650);
   setTimeout(() => { try { AX.burst(e, '#B99A53', 46, {core:'#fff4c8', n:10}); AX.sparks(e, ['#e8cf8a', '#fff4c8', '#B7B6AA'], 7, {dist:34, sz:4, shape:'shard', dur:360}); } catch(x){} }, 300);
 }
-const AXS_OATH = `<svg viewBox="-34 -64 68 128" width="64" height="120"><rect x="-4" y="-34" width="8" height="94" rx="3" fill="#3a2c22" stroke="#0e1114" stroke-width="2"/><path d="M-4 -10 h8 M-4 -4 h8 M-4 2 h8" stroke="#6a5240" stroke-width="1.6"/>
-  <path d="M-26 -60 H12 L18 -54 V-36 L12 -30 H-26 Q-30 -30 -30 -34 V-56 Q-30 -60 -26 -60Z" fill="#2c333b" stroke="#0e1114" stroke-width="2.4" stroke-linejoin="round"/><path d="M-30 -57 H-22 V-33 H-30Z" fill="#B7B6AA" stroke="#0e1114" stroke-width="1.4"/>
-  <path d="M18 -54 L29 -56 L20 -48 L31 -45 L20 -42 L29 -34 L18 -36Z" fill="#B7B6AA" stroke="#0e1114" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M-13 -55 v20 M-9 -45 l4 -4 M0 -55 l3 10 l-3 10" stroke="#ffd76a" stroke-width="2" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #ffd76a)"/>
-  <circle cy="62" r="5" fill="#8e8c80" stroke="#0e1114" stroke-width="1.4"/></svg>`;
-(function(){
-  /* Angriff: langsamer, schwerer Hammerschlag von oben, Einschlag mit goldener Druckwelle */
-  ATK_DEFS.templar = { cols:() => ['#B99A53', '#fff0c0'], snd:'hammer', band:() => ({c1:'#6f5a2a', c2:'#e8cf8a', y:'feet', h:26, cls:'rough'}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay, m = o.n % 2 ? 1 : -1;
-      const T = (x, y, r, op, off, ez) => Object.assign({transform:`translate(${x * m}px,${y}px) rotate(${r * m}deg) scale(${s * 1.25})`, opacity:op}, off != null ? {offset:off} : {}, ez ? {easing:ez} : {});
-      AX.icon(t, AXS_OATH, [T(-80, -40, -10, 0), T(-74, -66, -28, 1, .22), T(-76, -70, -34, 1, .48, 'cubic-bezier(.75,0,1,.7)'), T(-62, -4, 92, 1, .72), T(-60, -2, 88, 1, .88), T(-60, -2, 88, 0)], 820, {delay:d, z:27});
-      const hd = d + 590;
-      AX.icon(t, AXS.crack, [{transform:`scaleX(.1) scale(${s})`, opacity:1}, {transform:`scaleX(1) scale(${s})`, opacity:1, offset:.22}, {transform:`scaleX(1) scale(${s})`, opacity:0}], 620, {at:'feet', delay:hd, z:4});
-      AX.ring(t, '#e8cf8a', 96 * s, {at:'feet', flat:true, delay:hd, dur:520, s:2.1}); AX.ring(t, '#B99A53', 60 * s, {at:'feet', flat:true, delay:hd + 90, dur:460});
-      AX.burst(t, '#B99A53', 62 * s, {delay:hd, dy:-10, core:'#fff4c8'}); AX.flash(t, '#e8cf8a', {delay:hd});
-      AX.sparks(t, ['#7a6a56', '#5e5448', '#9a8a70'], 8, {at:'feet', dir:-Math.PI / 2, spread:2.8, dist:44 * s, sz:18, shape:'dust', grow:true, delay:hd, dur:560});
-      AX.sparks(t, ['#e8cf8a', '#fff4c8'], 6, {dy:-10, dist:44 * s, sz:4, shape:'shard', grav:24, delay:hd, dur:420});
-      AX.knock(t, 0, {y:10 * s, delay:hd, dur:240});
-      if(!o.n) setTimeout(() => { try { const st = document.getElementById('stage') || document.body; st.animate([{transform:'translate(0,0)'}, {transform:'translate(0,3px)'}, {transform:'translate(0,-1px)'}, {transform:'translate(0,0)'}], {duration:220, composite:'add'}); } catch(e){} }, hd);
-    } };
-  try { ATK_FX.templar = axSpec(ATK_DEFS.templar); } catch(e){}
-      })();

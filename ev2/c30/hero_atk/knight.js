@@ -1,4 +1,4 @@
-/* ===== HERO_ATK Knight: Thornwarden (templar), Barbarian, Gladiator (Entwurf 23.12., nicht eingehängt). Muster für die übrigen Klassen, Regeln und Plan: docs/projekt/angriffe-helden.md =====
+/* ===== HERO_ATK Knight: Thornwarden (templar), Barbarian, Gladiator (23.12.). Muster für die übrigen Klassen, Regeln und Plan: docs/projekt/angriffe-helden.md =====
    Zeiten in ms, 0 = Kontakt. Hände, die in Ruhe eine abgestellte Waffe halten (Hammer, Schild des Thornwarden, Axt, Dreizack), sind in Figurkoordinaten angegeben (P = Ruhepunkt abziehen). */
 (() => { const {reg, SND, react, shake, trail, rush, crack, lerp, n, cl} = HATK, FX = {...window.ENFX, flash:(x, y, s, c, o) => window.ENFX.flash(x, y, s * .8, c, {ms:140, ...o})}, OL = HATK.OL;
 const A = (l, o) => l.map(([t, v, e]) => e ? [t, v - o, e] : [t, v - o]);                                  // absolute Handlage -> Spur

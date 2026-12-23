@@ -1,4 +1,4 @@
-/* ===== HERO_ATK (Entwurf 23.12., NICHT eingehängt): Angriffe der Helden mit den neuen Figuren (HR6). Braucht hero_rev/core.js, die Figuren und enemy_atk/fx.js =====
+/* ===== HERO_ATK (23.12., eingehängt über ev2/hero_atk.py): Angriffe der Helden mit den neuen Figuren (HR6). Braucht hero_rev/core.js, die Figuren und enemy_atk/fx.js =====
    Rein optisch und koop-sicher: liest nur S, kein rng(), keine zusätzliche Wartezeit. Schaden, Zahl und Todeszeitpunkt bleiben, wo sie waren.
    Ablauf:  retrigger(h.el,'lunge') (120 ms vor dem Schaden) = Ausholen  ->  gxAtkFlush ruft ATK_FX[spec].hit/area/pierce  ->  D ms später Kontakt = Schadenszahl (wie bisher).
    Zeit im Clip: ms, 0 = KONTAKT, negativ = Ausholen und Anlauf, positiv = Nachhall und Rückweg.
@@ -40,13 +40,14 @@ const HATK = window.HATK = (() => {
   const isMine = R => R.svg._hr && R.svg._hr.mine === R;
   function hold(R){ if(isMine(R)) return; H.stop(R.svg); R.svg._hr = {mine:R, an:[fake(R)], tm:[]}; if(document.getElementById('hrCss')) R.els.forEach(q => { q[0].style.animation = 'none'; }); if(R.zi == null){ R.zi = R.h.el.style.zIndex; R.h.el.style.zIndex = 31; R.h.el.classList.add('hatk'); } }
   const mark = (R, on) => { const k = R.svg._hrk; if(on){ if(!k || k.k === 'atk') R.svg._hrk = {k:'atk', r:3, t:performance.now() + 120}; } else if(k && k.k === 'atk') R.svg._hrk = null; };     // Vorrang im Heldenmodul (HRH): solange kein Ruhe-Moment, keine Trefferpose
-  function tick(){ raf = 0; const now = performance.now(); for(const R of [...RUN]){ try { mark(R, 1); step(R, now); } catch(x){ console.error('hatk', x); end(R); } } const f = [...RUN].some(R => R.cur && R.cur.clip && R.cur.clip.front); if(f !== FR){ FR = f; const p = document.getElementById('playerSide'); if(p) p.style.zIndex = f ? '2' : ''; } if(RUN.size) kick(); }
+  function tick(){ raf = 0; const now = performance.now(); for(const R of [...RUN]){ try { mark(R, 1); step(R, now); } catch(x){ console.error('hatk', x); end(R); } } const f = [...RUN].some(R => R.cur && R.cur.clip && (R.cur.clip.front || R.cur.big)); if(f !== FR){ FR = f; const p = document.getElementById('playerSide'); if(p) p.style.zIndex = f ? '2' : ''; } if(RUN.size) kick(); }
   const phase = R => (((performance.now() / 1000 + (+R.svg.dataset.hoff || 0)) % R.fig.T) / R.fig.T);
   /* Eintrag: {clip, C:Kontaktzeit (Uhrzeit ms), G:Weg, a:Startzeit, ta:Clipzeit beim Start} */
-  const tOf = (e, now) => { if(now >= e.C) return (now - e.C) * spd(); return e.C <= e.a ? 0 : lerp(e.ta, 0, (now - e.a) / (e.C - e.a)); };
+  /* Bis zum letzten Treffer läuft der Clip in echter Zeit: die Schadenszahlen kamen schon immer unabhängig vom Spieltempo. Erst Nachhall und Rückweg folgen OPT.speed */
+  const tl = e => e.x && e.x.tm ? e.x.tm[e.x.tm.length - 1] : 0, tOf = (e, now) => { if(now >= e.C){ const x = now - e.C, L = tl(e); return x <= L ? x : L + (x - L) * spd(); } return e.C <= e.a ? 0 : lerp(e.ta, 0, (now - e.a) / (e.C - e.a)); };
   const way = (e, q, t) => e.G2 && q.g2 ? q.g2 * e.G2 * cl((t - e.x.tm[0]) / Math.max(1, e.x.tm[e.x.tm.length - 1] - e.x.tm[0])) : 0;
-  function next(R, now){ const e = R.q[0]; if(!e) return; const c = R.cur; if(c){ const free = c.idle ? now : c.C + T_(c.clip.stay || 40); if(now < free) return; const w = T_(e.clip.w); if(now < e.C - Math.max(w, 60)) return; }
-    R.q.shift(); const w = e.clip.w; e.a = now; e.ta = -Math.min(w, Math.max(0, (e.C - now) * spd())); if(-e.ta < w) e.ta = -w + (w + e.ta) * (c && !c.idle ? .5 : .35);     // zu spät dran: Ausholen etwas kürzen, den Rest schneller spielen
+  function next(R, now){ const e = R.q[0]; if(!e) return; const c = R.cur; if(c){ const free = c.idle ? now : c.C + T_(c.clip.stay || 40); if(now < free) return; if(now < e.C - Math.max(e.clip.w, 60)) return; }
+    R.q.shift(); const w = e.clip.w; e.a = now; e.ta = -Math.min(w, Math.max(0, e.C - now)); if(-e.ta < w) e.ta = -w + (w + e.ta) * (c && !c.idle ? .5 : .35);     // zu spät dran: Ausholen etwas kürzen, den Rest schneller spielen
     e.from = {...R.v}; e.fg = [...R.g]; e.bl = T_(c && !c.idle ? Math.min(90, Math.max(50, (e.C - now) * .45)) : 40); R.cur = e; R.G = null; }
   function step(R, now){ const h = R.h; if(!h.el || !h.el.isConnected){ end(R); return; } const s2 = svgOf(h); if(s2 && s2 !== R.svg){ const g = R.g, old = R.svg, was = isMine(R); if(was) old._hr = null; if(!rec(h)){ end(R); return; } if(old.isConnected){ glide(old, R.k, g); } if(s2._hr && !s2._hr.mine){ glide(s2, R.k, g); end(R, 1); return; } }     // Verwandlung mitten im Angriff: die neue Figur übernimmt Haltung und Weg
     hold(R); next(R, now); const e = R.cur; if(!e){ end(R); return; } const dt = cl((now - (R.at || now)) / 1000 * spd(), 0, .05); R.at = now;
@@ -58,16 +59,22 @@ const HATK = window.HATK = (() => {
   function draw(R, q, T){ const tr = H.tracks([T]); for(const x of R.els){ const o = tr[x[1]]; if(!o || !o[0]) continue; const a = o[0].transform, b = o[0].opacity; if(a != null && a !== x[2]) x[0].style.transform = x[2] = a; if(b != null){ const v = R.hard.is(x[1]) ? (+b >= .5 ? '1' : '0') : b; if(v !== x[3]) x[0].style.opacity = x[3] = v; } }
     const a = q.rr || 0, sx = q.rsx == null ? 1 : q.rsx, sy = q.rsy == null ? 1 : q.rsy, kc = R.k / R.css, vb = R.svg.viewBox.baseVal, fx = (FOOT[0] - vb.x) * kc, fy = (FOOT[1] - vb.y) * kc, X = R.g[0] / R.css + (q.gox || 0) * kc, Y = R.g[1] / R.css - (q.hop || 0) * kc;
     R.svg.style.transformOrigin = `${n(fx)}px ${n(fy)}px`; R.svg.style.transform = `translate(${n(X)}px,${n(Y)}px)` + (a ? ` rotate(${n(a)}deg)` : '') + (sx !== 1 || sy !== 1 ? ` scale(${n(sx)},${n(sy)})` : '');
-    if(R.sh){ const s = cl(1 - (q.hop || 0) / 150, .5); R.sh.style.transform = `translate(62px,157px)${a ? ` rotate(${n(-a)}deg)` : ''} translate(0,${n((q.hop || 0) / sy)}px) scale(${n(s)}) translate(-62px,-157px)`; } }
-  function rootOff(R){ const s = R.svg.style; s.transform = s.transformOrigin = ''; if(R.sh) R.sh.style.transform = ''; }
+    cast(R.svg, X, R.g[1] / R.css); if(R.sh){ const s = cl(1 - (q.hop || 0) / 150, .5); R.sh.style.transform = `translate(62px,157px)${a ? ` rotate(${n(-a)}deg)` : ''} translate(0,${n((q.hop || 0) / sy)}px) scale(${n(s)}) translate(-62px,-157px)`; } }
+  /* der Schlagschatten aus lightfx.js liegt neben der Figur im Sprite und läuft mit (nur der Weg, nicht der Sprung) */
+  const cast = (svg, x, y) => { for(const e of svg.parentNode ? svg.parentNode.children : []) if(e.classList.contains('lt-sh')) e.style.translate = x || y ? `${n(x)}px ${n(y)}px` : ''; };
+  function rootOff(R){ const s = R.svg.style; s.transform = s.transformOrigin = ''; cast(R.svg, 0, 0); if(R.sh) R.sh.style.transform = ''; }
   function end(R, keep){ mark(R, 0); R.h.el.classList.remove('hatk'); RUN.delete(R); R.cur = null; R.q = []; R.v = {}; if(R.zi != null && R.h.el){ if(R.h.el.style.zIndex == 31) R.h.el.style.zIndex = R.zi; } R.zi = null; R.at = 0; R.lagOk = false; if(isMine(R)) R.svg._hr = null; R.svg._hb = null; R.els.forEach(x => { x[2] = x[3] = ''; x[0].style.animation = ''; }); if(!keep){ R.g = [0, 0]; rootOff(R); } }
   /* von außen beendet (Ruhe-Moment, Tod, Treffer-Pose): Teile gehören sofort dem neuen Clip, die Figur gleitet heim */
-  function drop(R){ const g = R.g; end(R, 1); R.g = [0, 0]; if(R.sh) R.sh.style.transform = ''; if(Math.abs(g[0]) > 1) glide(R.svg, R.css, g); else rootOff(R); }
-  function glide(svg, css, g){ const x = g[0] / css, y = g[1] / css, st = svg.style; st.transform = ''; st.transformOrigin = ''; const a = svg.animate([{transform:`translate(${n(x)}px,${n(y)}px)`}, {transform:`translate(${n(x * .5)}px,${n(y * .5 - 10)}px)`}, {transform:'translate(0,0)'}], {duration:T_(260), easing:'ease-in-out', composite:'add', id:'hatkHome'}); return a; }
+  /* der Held fällt mitten im Schlag: Schwungspur, noch ausstehende Treffer und Klänge gehen mit ihm. Die Schadenszahl steht schon fest und kommt trotzdem */
+  function kill(R){ (R.tms || []).forEach(clearTimeout); (R.nod || []).forEach(d => d.remove()); (R.aud || []).forEach(g => { try { g.disconnect(); } catch(x){} }); R.tms = []; R.nod = []; R.aud = []; }
+  let AUD = null; const rec1 = (R, f) => { const L = FX.L(), a = new Set(L.children), p = AUD; AUD = R.aud = (R.aud || []).slice(-40); try { return f(); } finally { AUD = p; R.nod = (R.nod || []).filter(d => d.isConnected).concat([...FX.L().children].filter(d => !a.has(d))); } };     // merkt sich, was zu diesem Helden gehört
+  function drop(R){ const g = R.g; if(R.h.dead) kill(R); end(R, 1); R.g = [0, 0]; if(R.sh) R.sh.style.transform = ''; if(Math.abs(g[0]) > 1) glide(R.svg, R.css, g); else rootOff(R); }
+  function glide(svg, css, g){ const x = g[0] / css, y = g[1] / css, st = svg.style; st.transform = ''; st.transformOrigin = ''; cast(svg, 0, 0); const a = svg.animate([{transform:`translate(${n(x)}px,${n(y)}px)`}, {transform:`translate(${n(x * .5)}px,${n(y * .5 - 10)}px)`}, {transform:'translate(0,0)'}], {duration:T_(260), easing:'ease-in-out', composite:'add', id:'hatkHome'}); return a; }
 
   /* ---------- Ziele und Treffer ---------- */
   function box(u){ const s = u && u.el && (u.el.querySelector('.sprite > svg') || u.el.querySelector('.sprite')); if(!s) return null; const r = s.getBoundingClientRect(); if(!r.width) return null; const w = Math.min(r.width, r.height * .85), cx = r.left + r.width / 2;
     return {x:r.left, y:r.top, w, h:r.height, cx, cy:r.top + r.height * .55, top:r.top, bot:r.top + r.height * .95, front:cx - w * .2, back:cx + w * .2}; }
+  const TG = new WeakMap();                                 // Held -> gewähltes Ziel der laufenden Karte (nicht am Helden selbst: das läge im Spielstand und im Koop-Abgleich)
   const ATM = new WeakMap();                                // Ziel -> Schadenszeitpunkt (ms), für die Zahl über dem Gegner
   { const _fire = gxDqFire; gxDqFire = function(t, ms){ if(ATM.has(t)){ ms = ATM.get(t); ATM.delete(t); } return _fire.call(this, t, ms); }; }
   /* Gegner federt zurück: dx/dy in px, r in Grad, um den Fußpunkt */
@@ -76,18 +83,18 @@ const HATK = window.HATK = (() => {
     sp.animate([{transform:K(0)}, {transform:K(1), offset:.16}, {transform:K(.92), offset:.3}, {transform:K(-.12), offset:.72}, {transform:K(0)}], {duration:T_(o.ms || 340), delay:T_(o.delay || 0), easing:'ease-out', composite:'add'}); }
   const shake = (px, delay = 0) => { const st = document.getElementById('stage') || document.body; st.animate([{transform:'translate(0,0)'}, {transform:`translate(${n(px * .3)}px,${n(px)}px)`}, {transform:`translate(${n(-px * .3)}px,${n(-px * .5)}px)`}, {transform:`translate(0,${n(px * .2)}px)`}, {transform:'translate(0,0)'}], {duration:T_(230), delay:T_(delay), composite:'add'}); };
 
-  const cardOf = h => h._gxCard || h._atkCard || {}, keyOf = h => { const c = cardOf(h); if(c._hk) return c._hk; for(const k in CARDS) if(CARDS[k] === c) return k; return c.key || c.id || c.name || ''; };
+  const cardOf = h => h._gxCard || h._atkCard || {};
   const guess = h => { const c = cardOf(h), a = h._gxAtkType || c.atk; return c.aoe || a === 'aoe' ? 'area' : a === 'pierce' ? 'pierce' : a === 'splash' ? 'splash' : (c.hitsMax || c.hits || 1) > 1 ? 'multi' : 'single'; };
   const seq = c => Array.isArray(c) ? c : [c];
   function pick(d, h, kind, k){ const key = (cardOf(h).name || '').toLowerCase().replace(/[^a-z]+/g, ''); let nm = d.card && d.card(key, kind, cardOf(h), h); let L = nm && d.clips[nm] || d.clips[kind] || (kind === 'splash' ? d.clips.area : null) || d.clips.single; L = seq(L); return k < L.length ? L[k] : L[1 + (k - 1) % (L.length - 1)] || L[0]; }
   function ready(h){ const d = takes(h), R = d && rec(h); if(!R) return false; const kind = guess(h), clip = pick(d, h, kind, 0), now = performance.now(); R.hs = d.hs; if(!R.cur) measure(R); if(R.q.some(e => e.open)) R.q = R.q.filter(e => !e.open);
-    const e = {clip, kind, open:1, C:now + T_(LUNGE + d.D)}; const AL = alive(), t0 = h._hatkT && !h._hatkT.dead && h._hatkT.el && !h._hatkT.hero ? h._hatkT : (h._gxAtkType === 'back' ? AL[AL.length - 1] : AL[0]), ts = kind === 'area' ? AL : t0 ? [t0] : [];     // vermutetes Ziel, damit der Anlauf nicht auf den Schaden warten muss; stimmt es nicht, lenkt strike() um
-    e.x = {tm:[0], B:ts.map(box), R}; const c = ctx(R, d, e, ts, 0, 1); goal(R, d, e, c); e.G2 = 0; R.q.push(e); RUN.add(R); if(clip.pre) try { clip.pre(c); } catch(x){} step(R, now); kick();
+    const e = {clip, kind, open:1, C:now + T_(LUNGE - 33) + 33 + d.D}; const AL = alive(), tg = TG.get(h), t0 = tg && !tg.dead && tg.el ? tg : (h._gxAtkType === 'back' ? AL[AL.length - 1] : AL[0]), ts = kind === 'area' ? AL : t0 ? [t0] : [];     // vermutetes Ziel, damit der Anlauf nicht auf den Schaden warten muss; stimmt es nicht, lenkt strike() um
+    e.x = {tm:[0], B:ts.map(box), R}; e.big = huge(e, ts); const c = ctx(R, d, e, ts, 0, 1); goal(R, d, e, c); e.G2 = 0; R.q.push(e); RUN.add(R); if(clip.pre) try { clip.pre(c); } catch(x){} step(R, now); kick();
     clearTimeout(R.tm); R.tm = setTimeout(() => { if(e.open){ e.open = 0; R.q = R.q.filter(x => x !== e); if(R.cur === e) rest(R); } }, T_(LUNGE + 420)); return true; }     // Karte ohne Treffer: zurück in die Ruhe
   function rest(R, ms = 200){ const now = performance.now(); R.cur = {idle:1, a:now, from:{...R.v}, fg:[...R.g], bl:T_(ms), C:now}; R.rest = now; R.q = []; RUN.add(R); kick(); }
   function ctx(R, d, e, ts, k, N){ const now = performance.now(), last = N > 1 && k === N - 1, z = zz(), clip = e.clip, c = {R, h:R.h, d, e, ts, k, N, last, clip, kind:e.kind, z, u:R.k, s:z * (last ? 1.12 : 1), st:R.fig.stage || 0, B:ts.map(box)};
-    c.wait = (e.C - now) * spd();                             // Clip-ms bis zum Kontakt
-    c.t = ms => Math.max(0, c.wait + ms); c.at = (ms, f) => setTimeout(() => { try { f(); } catch(x){ console.error('hatk fx', x); } }, T_(c.t(ms)));
+    c.t = ms => { const L = tl(e); return Math.max(0, e.C - now + (ms <= L ? ms : L + (ms - L) / spd())) * spd(); };     // Clipzeit -> Verzögerung ab jetzt, vor T_()
+    c.at = (ms, f) => { const id = setTimeout(() => { try { if(!R.h.dead) rec1(R, f); } catch(x){ console.error('hatk fx', x); } }, T_(c.t(ms))); R.tms = (R.tms || []).slice(-60); R.tms.push(id); return id; };
     c.scr = (T, q, p, t = 0) => { const w = rootXY(q, p); return [R.ox + w[0] * R.k + (q.go || 0) * (e.G ? e.G[0] : 0) + way(e, q, t), R.oy + w[1] * R.k + (q.go || 0) * (e.G ? e.G[1] : 0)]; };
     c.pose = t => { const q = sample(clip, t); return [pose(R.fig, q, phase(R), clip, t, null, 0, e.x), q]; };
     c.pt = (part, x, y, t = 0) => { const [T, q] = c.pose(t); return c.scr(T, q, T[part] ? H.on(T[part], [x, y]) : [x, y], t); };
@@ -98,25 +105,37 @@ const HATK = window.HATK = (() => {
   /* Weg, damit der reach-Punkt im Moment des Kontakts am Ziel sitzt */
   function goal(R, d, e, c){ const clip = e.clip; e.G = [0, 0]; e.G2 = 0; if(!clip.reach || !c.B[0]) return; const [T, q] = c.pose(0), w = rootXY(q, H.on(T[clip.reach[0]], [clip.reach[1], clip.reach[2]])), px = R.ox + w[0] * R.k, X = F => clip.at === 'mid' ? F.cx : clip.at === 'back' ? F.back : F.front, L = c.B[c.B.length - 1] || c.B[0];
     e.G = [X(clip.at === 'far' ? L : c.B[0]) - px + (clip.dx || 0) * c.z, (c.B[0].bot - c.foot) * .85 + (clip.dy || 0) * c.z]; if(c.B.length > 1) e.G2 = X(L) - X(c.B[0]); }
-  function strike(h, ts, mode, nn, last){ const d = takes(h), R = d && rec(h); if(!R) return false; const now = performance.now(), N = Math.max(nn, h._gxHitsTotal || 1), k = nn - 1, ty = h._gxAtkType || cardOf(h).atk, kind = mode === 'pierce' ? 'pierce' : mode === 'area' ? (ty === 'splash' ? 'splash' : 'area') : N > 1 ? 'multi' : 'single'; R.hs = d.hs;
-    let e = R.q.find(x => x.open) || (R.cur && R.cur.open ? R.cur : null); const clip = pick(d, h, kind, k), tm = times(d, ts, mode, last), C = now + T_(d.D); clearTimeout(R.tm);
+  const huge = (e, ts) => ts.some(t => t.boss) || e.x.B.some(b => b && b.h > e.x.R.r.h * 1.35);
+  function strike(h, ts, mode, nn, last){ if(mode === 'area'){ const X = new Map(ts.map(t => [t, AX.sp(t).getBoundingClientRect().left])); ts = [...ts].sort((a, b) => X.get(a) - X.get(b)); }     // Splash meldet das Hauptziel zuerst, die Bewegung läuft immer von links nach rechts
+    const d = takes(h), R = d && rec(h); if(!R) return false; const now = performance.now(), N = Math.max(nn, h._gxHitsTotal || 1), k = nn - 1, ty = h._gxAtkType || cardOf(h).atk, kind = mode === 'pierce' ? 'pierce' : mode === 'area' ? (ty === 'splash' ? 'splash' : 'area') : N > 1 ? 'multi' : 'single'; R.hs = d.hs;
+    let e = R.q.find(x => x.open) || (R.cur && R.cur.open ? R.cur : null); const clip = pick(d, h, kind, k), tm = times(d, ts, mode, last), C = now + d.D; clearTimeout(R.tm);
     if(!R.cur || R.cur.idle) measure(R);
     if(e && e.clip === clip){ if(R.cur === e){ e.a2 = e.a2 || e.a; e.ta = tOf(e, now); e.a = now; } } else { if(e){ R.q = R.q.filter(x => x !== e); if(R.cur === e){ R.cur = {idle:1, a:now, from:{...R.v}, fg:[...R.g], bl:0, C:now}; R.rest = now; } } e = {clip}; R.q.push(e); }
     e.open = 0; e.hit = 1; e.kind = kind; e.C = C; e.G0 = R.cur === e ? e.G : null; e.x = {tm, B:ts.map(box), R};
+    e.big = huge(e, ts);     // große Gegner würden den Helden sonst verdecken
     const c = ctx(R, d, e, ts, k, N); c.tm = tm; c.mode = mode;
     const old = e.G0; goal(R, d, e, c); if(old && R.cur === e && Math.hypot(old[0] - e.G[0], old[1] - e.G[1]) > 3){ e.from = {...R.v}; e.fg = [...R.g]; e.a2 = now; e.bl = T_(70); }
     RUN.add(R); kick(); step(R, now);
-    ts.forEach((t, i) => ATM.set(t, T_(d.D + tm[i])));
-    if(clip.fx) clip.fx(c); ts.forEach((t, i) => { const f = clip.hit || d.hit; if(f) c.at(tm[i], () => { const b = box(t) || c.B[i]; if(b) f(c, i, b, t); }); }); if(clip.snd !== 0) try { (clip.snd || d.snd)(c); } catch(x){}
+    ts.forEach((t, i) => ATM.set(t, d.D + tm[i]));
+    if(clip.fx) rec1(R, () => clip.fx(c)); ts.forEach((t, i) => { const f = clip.hit || d.hit; if(f) c.at(tm[i], () => { const b = box(t) || c.B[i]; if(b) f(c, i, b, t); }); }); if(clip.snd !== 0) try { rec1(R, () => (clip.snd || d.snd)(c)); } catch(x){}
     return true; }
+
+  /* Ohne Bewegung (reduzierte Bewegung, gefallener Held): nur Treffer, Klang und Zahl, zur selben Zeit wie sonst */
+  function plain(d, ts, m){ const tm = times(d, ts, m, false); ts.forEach((t, i) => { ATM.set(t, d.D + tm[i]); setTimeout(() => { if(t.el && t.el.isConnected && !t.dead){ retrigger(t.el, 'hit'); slashFx(t); if(!i) AUDIO.sfx('hit', {}); } }, d.D + tm[i]); }); }
+  /* Wird der Held getroffen, während er vorn steht: Zahl, Schlagspur und Effekte erscheinen dort, wo er gerade ist */
+  const off0 = u => { const R = u && u.hero && RS.get(u); return R && RUN.has(R) && Math.hypot(R.g[0], R.g[1]) > 6 && R.css ? R : null; }, shift = (R, e) => { if(e && e.style) e.style.translate = `${n(R.g[0] / R.css)}px ${n(R.g[1] / R.css)}px`; };
+  const follow = f => function(u){ const R = off0(u), a = R && u.el && u.el.childElementCount && u.el.lastElementChild, r = f.apply(this, arguments); if(R && u.el && u.el.lastElementChild !== a) shift(R, u.el.lastElementChild); return r; };
+  floatText = follow(floatText); slashFx = follow(slashFx);
+  { const _p = AX.put; AX.put = function(u){ const r = _p.apply(this, arguments), R = off0(u); if(R) shift(R, r); return r; }; }
+  { const _m = AX.mid; AX.mid = function(u){ const r = _m.apply(this, arguments), R = off0(u); if(R){ r.x += R.g[0]; r.y += R.g[1]; } return r; }; }
 
   /* ---------- Anmeldung ---------- */
   /* def: {fig:Muster der HR6-Schlüssel, D:ms von der Wirkung bis zum Kontakt (alter Wert!), pierce:Abstand 2. Ziel, clips:{single, multi:[..], area, pierce, splash, <eigene>}, card(name, kind, karte, held) -> Clipname, hit, snd, hs:Muster von Schaltspuren} */
   /* d.solve(T, c): Zusatz zur Haltung für eigene Spuren der Angriffe (z. B. Griff rutscht am Stiel). Die Figurdatei bleibt unberührt */
-  function reg(spec, d){ SPEC[spec] = d; if(window.HRH && HRH.own) HRH.own.add(spec); if(d.solve) for(const f of Object.values(H.FIG)) if(d.fig.test(f.key) && !f._hs){ f._hs = f.solve; f.solve = c => { const T = f._hs(c); d.solve(T, c); return T; }; } const F = ATK_FX[spec] = ATK_FX[spec] || {}, wrap = (m, f) => { const o = F[m]; F[m] = function(h, t, k, last){ if(takes(h)){ try { if(f(h, t, k, last)) return; } catch(x){ console.error('hatk ' + spec, x); } } return o && o.apply(this, arguments); }; };
+  function reg(spec, d){ SPEC[spec] = d; if(window.HRH && HRH.own) HRH.own.add(spec); if(d.solve) for(const f of Object.values(H.FIG)) if(d.fig.test(f.key) && !f._hs){ f._hs = f.solve; f.solve = c => { const T = f._hs(c); d.solve(T, c); return T; }; } const F = ATK_FX[spec] = ATK_FX[spec] || {}, wrap = (m, f) => { const o = F[m]; F[m] = function(h, t, k, last){ if(takes(h)){ try { if(f(h, t, k, last)) return; } catch(x){ console.error('hatk ' + spec, x); } } return o ? o.apply(this, arguments) : plain(d, [].concat(t), m); }; };
     wrap('hit', (h, t, k, l) => strike(h, [t], 'hit', k, l)); wrap('area', (h, ts, k, l) => strike(h, ts, 'area', k, l)); wrap('pierce', (h, ts, k, l) => strike(h, ts, 'pierce', k, l)); }
   if(window.document) document.head.insertAdjacentHTML('beforeend', '<style>#arena .unit.player.hatk.idle:not(.aim-out) .sprite,#arena .unit.player.hatk.idle .ax-idle{filter:none!important}</style>');     // wer noch zuschlägt, wird nicht als wartend abgedunkelt
-  { const _pc = playCard; playCard = function(h, i, t){ if(h && h.hero) h._hatkT = t && !t.hero ? t : null; return _pc.apply(this, arguments); }; }
+  { const _pc = playCard; playCard = function(h, i, t){ if(h && h.hero && !off()) TG.set(h, t && t.el && !t.hero ? t : null); return _pc.apply(this, arguments); }; }
   { const _rt = retrigger; retrigger = function(el, cls){ if(cls === 'lunge' && !off() && el.classList.contains('player')){ const h = heroList().find(x => x.el === el); if(h && takes(h)) try { if(ready(h)) return; } catch(x){ console.error('hatk ready', x); } } return _rt.apply(this, arguments); }; }
 
   /* ---------- Effekte (Rest aus enemy_atk/fx.js) ---------- */
@@ -139,7 +158,7 @@ const HATK = window.HATK = (() => {
 
   /* ---------- Klang: kleine Bausteine, Pegel wie AUDIO atk (v), keine grellen Höhen. at = Sekunden bis zum Ton ---------- */
   const SND = (() => { let nb = null; const go = f => { if(off()) return; try { const A = AUDIO.state; if(!A || !A.ctx || !A.g || !A.g.sfx) return; f(A.ctx, A.g.sfx, A.g.sfxRev || A.g.sfx, A.ctx.currentTime + .005); } catch(x){} };
-    const env = (c, t, a, p, d) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(p * .72, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); return g; };
+    const env = (c, t, a, p, d) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(p * .72, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); if(AUD) AUD.push(g); return g; };
     const noise = c => { if(nb && nb.sampleRate === c.sampleRate) return nb; nb = c.createBuffer(1, c.sampleRate * 1.2, c.sampleRate); const d = nb.getChannelData(0); let s = 7; for(let i = 0; i < d.length; i++){ s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; } return nb; };
     const swing = (at, d = .2, f0 = 300, f1 = 1300, v = .14, q = .9) => go((c, o, r, t) => { t += at; const s = c.createBufferSource(), x = c.createBiquadFilter(), g = env(c, t, d * .6, v, d * .4); s.buffer = noise(c); x.type = 'bandpass'; x.Q.value = q; x.frequency.setValueAtTime(f0, t); x.frequency.exponentialRampToValueAtTime(f1, t + d * .8); s.connect(x); x.connect(g); g.connect(o); s.start(t); s.stop(t + d + .1); });
     const thud = (at, f0 = 110, f1 = 40, d = .3, v = .42) => go((c, o, r, t) => { t += at; const s = c.createOscillator(), g = env(c, t, .003, v, d); s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(f1, t + d * .6); s.connect(g); g.connect(o); s.start(t); s.stop(t + d + .1); });

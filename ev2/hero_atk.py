@@ -1,0 +1,6 @@
+# 23.12.: Angriffe der Helden mit den neuen Figuren (docs/projekt/angriffe-helden.md), Module in c30/hero_atk/. Laeuft in post29.py direkt nach enemy_atk.py (braucht dessen fx.js = ENFX
+# und das Heldenmodul hero_rev/hook.js = HRH.own); eigenes Skript hinter allem anderen, damit es aussen um playCard, retrigger, gxDqFire und floatText liegt.
+# Neue Klasse: Datei in c30/hero_atk/ anlegen, hier eintragen, die alten ATK_DEFS der Subklasse in atk2.py (und spaeteren Fassungen) loeschen.
+_HA = ['core']
+_HA += ['knight']   # Thornwarden, Barbarian, Gladiator
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claude/ev2/c30/hero_atk/' + _f + '.js', encoding='utf-8').read() for _f in _HA) + '\n</script>' + s[_i:]

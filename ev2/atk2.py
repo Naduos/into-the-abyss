@@ -156,10 +156,7 @@ function axSpec(def){                                                // Einheitl
   };
 }
 const AXS = {
-  cross:`<svg viewBox="-30 -30 60 60" width="56" height="56"><path d="M-4 -27 H4 V-7 H22 V1 H4 V27 H-4 V1 H-22 V-7 H-4Z" fill="#fff8d6"/><path d="M-1.5 -24 H1.5 V24 H-1.5Z M-19 -4.5 H19 V-1.5 H-19Z" fill="#fff"/></svg>`,
   axe:`<svg viewBox="-40 -62 80 124" width="70" height="108"><rect x="-3.5" y="-52" width="7" height="110" rx="3" fill="#7a4a22" stroke="#2a1608" stroke-width="2"/><path d="M3 -50 Q38 -52 40 -20 Q38 8 3 6 Q14 -22 3 -50Z" fill="#c9ced6" stroke="#26262c" stroke-width="2.5"/><path d="M32 -42 Q40 -22 33 -2" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/><rect x="-5" y="-12" width="10" height="16" rx="2" fill="#3a2410"/></svg>`,
-  crack:`<svg viewBox="-62 -10 124 20" width="132" height="22"><path d="M-60 1 L-44 -3 L-33 2 L-18 -3 L-6 3 L6 -2 L18 3 L31 -3 L45 2 L60 -1 M-18 -3 L-22 -8 M18 3 L24 8 M31 -3 L35 -8" stroke="#1a0a04" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M-60 1 L-44 -3 L-33 2 L-18 -3 L-6 3 L6 -2 L18 3 L31 -3 L45 2 L60 -1" stroke="#ff8a3a" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>`,
-  spear:`<svg viewBox="0 -9 160 18" width="150" height="17"><rect x="0" y="-2.6" width="122" height="5.2" rx="2.5" fill="#8a5a2a" stroke="#2a1608" stroke-width="1.5"/><rect x="104" y="-4" width="8" height="8" rx="1.5" fill="#c9a24a" stroke="#4a3608" stroke-width="1.2"/><path d="M116 -8 L159 0 L116 8 L122 0Z" fill="#efd998" stroke="#4a3608" stroke-width="1.5"/><path d="M122 -1 L155 0" stroke="#fff" stroke-width="1.2" opacity=".8"/></svg>`,
   fireball:`<i class="ax-fb"></i>`,
   shard:`<svg viewBox="-22 -8 44 16" width="44" height="16"><path d="M-20 0 L-5 -7 L20 0 L-5 7Z" fill="#bff4ff" stroke="#fff" stroke-width="1.5"/><path d="M-5 -7 L-2 0 L-5 7" stroke="#6ad0f0" stroke-width="1.2" fill="none"/></svg>`,
   claws:(c) => `<svg viewBox="-50 -50 100 100" width="92" height="92">${[-20, 0, 20].map(x => `<path d="M${x - 14} -42 Q${x + 6} -4 ${x - 4} 42" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${x - 14} -42 Q${x + 6} -4 ${x - 4} 42" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('')}</svg>`,
@@ -247,23 +244,7 @@ const AX_EL = {fire:['#ff7a1a', '#ffd24a'], ice:['#8fe8ff', '#e8fbff'], light:['
 const axCel = h => !!(h.m2 && h.m2.wrath) ? ['#ff5a3a', '#ffd76a'] : ['#ffe9a8', '#ffffff'];
 const axSpi = h => h.m2 && h.m2.spirit;
 const ATK_DEFS = {
-  templar:{ cols:() => ['#ffd76a', '#fff3c0'], snd:'holy', band:() => ({c1:'#ffd76a', c2:'#fff6d0', h:46}),
-    core(h, t, o){ const c = '#ffd76a', s = o.big ? 1.35 : 1, m = o.n % 2, d = o.delay;
-      AX.slash(t, c, {ang:m ? -24 : 18, flip:!m, len:120 * s, th:12, delay:d, dur:280});
-      AX.icon(t, AXS.cross, [{transform:'scale(.3)', opacity:0}, {transform:`scale(${s})`, opacity:1, offset:.35}, {transform:`scale(${1.15 * s})`, opacity:0}], 380, {cls:'ax-g', c, delay:d + 110, z:26});
-      AX.burst(t, c, 54 * s, {delay:d + 110}); AX.flash(t, c, {delay:d + 110}); AX.knock(t, 6 * s, {delay:d + 110}); } },
-  barbarian:{ cols:() => ['#ff6a3a', '#ffb070'], snd:'axe', band:() => ({c1:'#7a4a22', c2:'#ff7a2a', y:'feet', h:26, cls:'rough'}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, m = o.n % 2 ? -1 : 1, d = o.delay;
-      AX.icon(t, AXS.axe, [{transform:`translate(${-30 * m}px,-60px) rotate(${-110 * m}deg) scale(${s})`, opacity:0}, {transform:`translate(${-6 * m}px,-18px) rotate(${-40 * m}deg) scale(${s})`, opacity:1, offset:.35}, {transform:`translate(0,-6px) rotate(${12 * m}deg) scale(${s})`, opacity:1, offset:.55}, {transform:`translate(0,-2px) rotate(${14 * m}deg) scale(${s})`, opacity:0}], 360, {delay:d, dy:-8, ease:'cubic-bezier(.5,0,.8,.4)', z:26});
-      const hd = d + 190;
-      AX.icon(t, AXS.crack, [{transform:`scaleX(.1) scale(${s})`, opacity:1}, {transform:`scaleX(1) scale(${s})`, opacity:1, offset:.25}, {transform:`scaleX(1) scale(${s})`, opacity:0}], 520, {at:'feet', delay:hd, z:4});
-      AX.sparks(t, ['#8a6a4a', '#6a5040', '#a08060'], 7, {at:'feet', dir:-Math.PI / 2, spread:2.8, dist:40 * s, sz:18, shape:'dust', grow:true, delay:hd, dur:520});
-      AX.burst(t, '#ff6a3a', 50 * s, {delay:hd, dy:6}); AX.flash(t, '#ff8a4a', {delay:hd}); AX.knock(t, 0, {y:7 * s, delay:hd, dur:200}); } },
-  gladiator:{ cols:() => ['#e2bd52', '#fff0b0'], snd:'spear', band:() => ({c1:'#e2bd52', c2:'#fff4c8', h:20}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, dy = [0, -14, 12][o.n % 3], d = o.delay, rot = [-4, 6, -8][o.n % 3];
-      AX.icon(t, AXS.spear, [{transform:`translate(-150px,${dy}px) rotate(${rot}deg) scale(${s})`, opacity:0}, {transform:`translate(-72px,${dy}px) rotate(${rot}deg) scale(${s})`, opacity:1, offset:.4}, {transform:`translate(-66px,${dy}px) rotate(${rot}deg) scale(${s})`, opacity:1, offset:.6}, {transform:`translate(-120px,${dy}px) rotate(${rot}deg) scale(${s})`, opacity:0}], 340, {delay:d, ease:'cubic-bezier(.2,.9,.3,1)', z:26});
-      AX.sparks(t, ['#ffe9a0', '#fff', '#e2bd52'], 9, {dy, dir:Math.PI, spread:1.8, dist:44 * s, sz:4, shape:'shard', delay:d + 130, dur:320});
-      AX.burst(t, '#e2bd52', 44 * s, {dy, n:6, delay:d + 130}); AX.flash(t, '#ffe9a0', {delay:d + 130}); AX.knock(t, 8 * s, {delay:d + 130}); } },
+  /* templar, barbarian, gladiator: c30/hero_atk/knight.js */
   elemental:{ cols:h => AX_EL[axEl(h)], snd:h => axEl(h), travel:true, pierceDelay:240,
     core(h, t, o){ const el = axEl(h), [c1, c2] = AX_EL[el], s = o.big ? 1.35 : 1;
       const impact = d => {
@@ -513,7 +494,6 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-mist{display:block;width:46px;height:40px;border-radius:50%;background:radial-gradient(rgba(200,170,255,.85),rgba(120,80,220,.45) 45%,rgba(80,40,160,0) 72%);filter:blur(2px)}
 .ax-band{position:absolute;border-radius:50%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent);filter:blur(1px) drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 18px var(--c2))}
 .ax-band.fin{filter:blur(1px) drop-shadow(0 0 14px var(--c1)) drop-shadow(0 0 28px var(--c2)) brightness(1.3)}
-.ax-band.rough{background:linear-gradient(90deg,transparent,var(--c1) 15%,var(--c2) 50%,var(--c1) 85%,transparent);filter:blur(2px) drop-shadow(0 0 8px var(--c2))}
 .ax-band.feet{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);filter:blur(2px) drop-shadow(0 0 10px var(--c2))}
 .ax-band.airy{background:linear-gradient(90deg,transparent,rgba(255,255,255,.1) 10%,var(--c1) 35%,var(--c2) 55%,rgba(255,255,255,.15) 85%,transparent);filter:blur(4px) drop-shadow(0 0 12px var(--c1))}
 .ax-band.water{background:linear-gradient(180deg,#fff,var(--c2) 25%,var(--c1) 70%,transparent);filter:drop-shadow(0 0 10px var(--c2))}
