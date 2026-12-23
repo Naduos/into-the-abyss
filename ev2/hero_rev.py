@@ -4,7 +4,7 @@ _HR = '/home/claude/ev2/c30/hero_rev/'
 _hrf = ['druid', 'druid_b', 'deadeye', 'stormweaver', 'rift', 'dissrapper', 'melody', 'popidol', 'acolyte', 'assassin', 'barbarian', 'celestial', 'chainweaver', 'deathbringer', 'dreamweaver', 'drunkmaster',
         'elemental', 'gladiator', 'knockout', 'nightfighter', 'runebinder', 'soulforger', 'templar', 'thief', 'tidecaller']
 _js = '\n'.join(open(_HR + k + '.js').read() for k in _hrf) + '\n'
-_js += '\n'.join(open(_HR + k + '.js').read() for k in ['snd', 'servants', 'spotlight', 'hook']) + '\nSERVANTS6.install();\n'
+_js += '\n'.join(open(_HR + k + '.js').read() for k in ['snd', 'dreamweaver_snd', 'servants', 'spotlight', 'hook']) + '\nSERVANTS6.install();\n'
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === HERO_REV (23.12.): neue Heldenfiguren === */\n' + _js + '\n' + s[_scr.end(1):]
 # Geruest und Tiergeister vor das Hauptskript: M2_ART (Karten, Symbole) greift schon beim Laden auf die Geisterkoepfe zu

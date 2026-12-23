@@ -178,7 +178,6 @@ const AXS = {
   pow:(sz) => `<svg viewBox="-50 -50 100 100" width="${sz}" height="${sz}"><polygon points="${AX.star(11, 50, 30, .3)}" fill="#ffe14a" stroke="#1a0a00" stroke-width="3.5" stroke-linejoin="round"/><polygon points="${AX.star(11, 30, 17, .3)}" fill="#ff5a2a"/><circle r="9" fill="#fff"/></svg>`,
   palm:(c) => `<svg viewBox="-30 -30 60 60" width="54" height="54"><path d="M-14 22 Q-22 4 -18 -10 Q-16 -18 -10 -16 L-8 -24 Q-4 -30 1 -24 L2 -26 Q7 -31 11 -24 L13 -20 Q18 -24 20 -16 L18 6 Q16 20 4 24Z" fill="${c}" stroke="#0e2a12" stroke-width="2" opacity=".9"/></svg>`,
   tentacle:`<svg viewBox="-20 -100 40 100" width="54" height="134"><defs><linearGradient id="axTg" x1="0" x2="1"><stop offset="0" stop-color="#1e4a30"/><stop offset=".6" stop-color="#3a7a4a"/><stop offset="1" stop-color="#1a3a26"/></linearGradient></defs><path d="M-10 0 C-14 -30 8 -50 -2 -78 C-6 -92 6 -100 10 -92 C4 -82 20 -56 10 0Z" fill="url(#axTg)" stroke="#5aff9a" stroke-width="1.4"/><g fill="#a8ffc8" opacity=".75"><circle cx="5" cy="-12" r="2.4"/><circle cx="6" cy="-28" r="2.1"/><circle cx="5" cy="-44" r="1.8"/><circle cx="3" cy="-60" r="1.5"/></g></svg>`,
-  mist:`<i class="ax-mist"></i>`,
   wave:`<svg viewBox="-70 -50 140 80" width="140" height="80"><defs><linearGradient id="axWv" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#8ae8ff"/><stop offset=".5" stop-color="#2a9ad0"/><stop offset="1" stop-color="#0e4a7a"/></linearGradient></defs><path d="M-68 28 Q-60 -4 -24 -26 Q8 -44 38 -30 Q52 -22 48 -10 Q40 -22 26 -18 Q42 0 34 28Z" fill="url(#axWv)" opacity=".92"/><path d="M-50 4 Q-30 -22 0 -34 Q26 -42 44 -24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 -18 Q40 -20 48 -10" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
 };
 Object.assign(AXS, {
@@ -400,13 +399,7 @@ const ATK_DEFS = {
       const hd = d + (multi ? 390 : 330);
       AX.sparks(t, ['#5aff9a', '#2a8a5a', '#a8ffc8'], 7, {dist:36 * s, sz:6, shape:'drop', grav:34, delay:hd, dur:520});
       AX.burst(t, '#3ac87a', 48 * s, {delay:hd, n:7, core:'#c8ffe0'}); AX.flash(t, '#5aff9a', {delay:hd}); AX.knock(t, 6 * m, {y:-3, delay:hd}); } },
-  dreamweaver:{ cols:() => ['#9a7aff', '#ffd8ff'], snd:'dream', band:() => ({c1:'#6a4ac8', c2:'#d8c0ff', h:54, cls:'airy'}),
-    core(h, t, o){ const s = o.big ? 1.35 : 1, d = o.delay;
-      for(let i = 0; i < 5; i++){ const a = i / 5 * Math.PI * 2, dx = Math.cos(a) * 26, dy = Math.sin(a) * 16;
-        AX.icon(t, AXS.mist, [{transform:`translate(${dx * .4}px,${dy * .4}px) scale(.3)`, opacity:0}, {transform:`translate(${dx}px,${dy}px) scale(${s})`, opacity:.85, offset:.4}, {transform:`translate(${dx * 1.5}px,${dy * 1.5 - 8}px) scale(${1.5 * s})`, opacity:0}], 640, {delay:d + i * 30, z:24}); }
-      AX.sparks(t, ['#fff', '#ffe9a8', '#d8c0ff'], 7, {dist:48 * s, sz:5, shape:'glint', spin:3, grav:-12, delay:d + 120, dur:620});
-      AX.burst(t, '#b89aff', 40 * s, {n:5, r0:10, delay:d + 160, core:'#fff', dur:360});
-      AX.flash(t, '#9a7aff', {delay:d + 160, dur:420}); AX.knock(t, 4 * s, {delay:d + 160, dur:260}); } },
+  /* dreamweaver: c30/hero_atk/dreamweaver.js */
   tidecaller:{ cols:() => ['#3ac8e0', '#d8fbff'], snd:'water', band:() => ({c1:'#1a6aa0', c2:'#8ae8ff', y:'feet', h:40, cls:'water'}),
     core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
       AX.icon(t, AXS.wave, [{transform:`translate(-70px,10px) scale(${.6 * s})`, opacity:0}, {transform:`translate(-20px,0) scale(${s})`, opacity:1, offset:.45}, {transform:`translate(10px,-4px) scale(${1.05 * s})`, opacity:.9, offset:.7}, {transform:`translate(26px,0) scale(${1.1 * s})`, opacity:0}], 460, {at:'feet', dy:-34, delay:d, z:26, ease:'cubic-bezier(.3,.6,.4,1)'});
@@ -491,11 +484,9 @@ rep(".gxl.gxboss{z-index:9990}", """.gxl.gxboss{z-index:9990}
 .ax-kofl{position:absolute;inset:0;background:radial-gradient(circle at 60% 55%,rgba(255,200,120,.28),rgba(255,90,20,.12) 40%,rgba(0,0,0,0) 70%);pointer-events:none}
 .ax-fball{display:block;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff6d0 0 14%,#ffd24a 28%,#ff7a1a 50%,rgba(255,60,0,.5) 64%,rgba(255,40,0,0) 72%);filter:blur(1px)}
 .ax-thread{display:block;width:2px;height:72px;transform-origin:50% 0;background:linear-gradient(#e8ffe0,rgba(232,255,224,.4));box-shadow:0 0 4px #b8ff8a}
-.ax-mist{display:block;width:46px;height:40px;border-radius:50%;background:radial-gradient(rgba(200,170,255,.85),rgba(120,80,220,.45) 45%,rgba(80,40,160,0) 72%);filter:blur(2px)}
 .ax-band{position:absolute;border-radius:50%;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent);filter:blur(1px) drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 18px var(--c2))}
 .ax-band.fin{filter:blur(1px) drop-shadow(0 0 14px var(--c1)) drop-shadow(0 0 28px var(--c2)) brightness(1.3)}
 .ax-band.feet{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);filter:blur(2px) drop-shadow(0 0 10px var(--c2))}
-.ax-band.airy{background:linear-gradient(90deg,transparent,rgba(255,255,255,.1) 10%,var(--c1) 35%,var(--c2) 55%,rgba(255,255,255,.15) 85%,transparent);filter:blur(4px) drop-shadow(0 0 12px var(--c1))}
 .ax-band.water{background:linear-gradient(180deg,#fff,var(--c2) 25%,var(--c1) 70%,transparent);filter:drop-shadow(0 0 10px var(--c2))}
 .ax-band.wobble{border-radius:40%}
 .ax-band.neon{background:linear-gradient(90deg,transparent,var(--c1) 25%,#fff 50%,var(--c2) 75%,transparent)}""")

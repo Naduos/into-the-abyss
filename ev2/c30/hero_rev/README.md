@@ -115,11 +115,11 @@ Runebinder: jede Buchseite hat eine eigene Rune (`PR`, 12 Stück), Reihenfolge j
 Fallen: `bfr`/`bfl` und `kfr`/`kfl` sind im Geruest vergeben (Ellbogen- und Knieseite), eigene Schalter anders nennen. Knien: Fuss dreht auf 180 Grad (Spann am Boden, Zehen nach hinten), Knie mit `kfr` umschalten, Knoechel per Bodenregel im `solve` anheben.
 
 ## Dreamweaver, Tidecaller (`dreamweaver.js`, `tidecaller.js`, Entwurf 23.12.)
-- **Clips:** dreamweaver `weave moth doze`, tidecaller `tentacle call catch`, je dazu `death`. Klangzeitpunkte in `ev`. Keine Stufen oder Formen (die alten Modelle hatten auch keine).
-- **dreamweaver:** beide Fäden sind Ketten aus je 8 Stücken (`tA0..7`, `tB0..7`), in `solve` zwischen den Fingerspitzen gespannt (`ten` Spannung, `brk` gerissen, `whp` Ausschlag, `rs` Runen gleiten). Haare und Saumbänder weichen dem Boden selbst aus. 
+- **Clips:** dreamweaver `crush gaze needle`, dazu `hurt hurtBig death`; tidecaller `tentacle call catch`, dazu `death`. Klangzeitpunkte in `ev`. Keine Stufen oder Formen.
+- **dreamweaver (Mondfängerin, 23.12.):** dorniger Goldmond mit Netz und wachendem Auge (`moon web eye`), gefangene Seelen `gh0 gh1`, Webnadel `ndl` in der linken Hand, Faden vom Netz durch die rechte Hand zum Öhr (`th tk`, in `solve` gespannt, `sag` Durchhang). Braucht `dissrapper.js` (Griffhand) davor. Klänge `dw_*` in `dreamweaver_snd.js`, nach `snd.js`.
 - **tidecaller:** Wellenstreifen `w0..w2` wandern je Atemzug genau eine Periode (24). Dreizack hängt an der linken Hand, im Tod frei (`tfree`), am Boden durch `#tcGt` beschnitten.
-- **Gehaltenes und Tod:** Wasserkugel im Clip `catch` liegt zwischen `cupB` (hinten) und `cupF` (Finger vorn). Dreamweaver-Tod: `cut` schrumpft als ausgefranster Fleck zum Kopf hin, `bfo`/`hfo` blenden Koerper und Kopf aus.
-- Zu ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE`, `DEATH_STYLE` + `DEATH_PROPS` `a3dweave` und `a3flood`, `tc4Cast`, `tc4Summon` (alte `.tc4-*`-Gruppen), beide CSS-Dateien in `art4`. `EYES` (Ommathra): dreamweaver ca. [62.4,50] [80,49.4], tidecaller ca. [54.4,50.6] [75.2,50.2].
+- **Gehaltenes und Tod:** Wasserkugel im Clip `catch` liegt zwischen `cupB` (hinten) und `cupF` (Finger vorn).
+- Zu ersetzen: `SPEC_ART`/`SPEC_ART_BASE`, `IDLE`, `DEATH_STYLE` + `DEATH_PROPS` `a3dweave` und `a3flood`, `tc4Cast`, `tc4Summon` (alte `.tc4-*`-Gruppen), beide CSS-Dateien in `art4`. `EYES` (Ommathra): dreamweaver [62,50.6] [80,50.2], tidecaller ca. [54.4,50.6] [75.2,50.2].
 
 ## Singer: melody, dissrapper, popidol (Entwurf 23.12.)
 - Ladefolge: `core.js`, dann `dissrapper.js` (enthaelt die gemeinsamen Helfer `HR6.sng`: `pose`, `leg` fuer Knien/Sitzen, `mic`, `grip`), danach `melody.js` und `popidol.js`.

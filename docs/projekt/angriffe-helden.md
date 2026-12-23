@@ -73,6 +73,25 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/assassin.js` (Entwurf 23.12., nicht eingeh�
 
 Beim Einhängen: `assassin` nach `knight` in `ev2/hero_atk.py` eintragen. D ist beim Nightblade ein Getter, `card()` setzt ihn vor jeder Abfrage (von hinten 210 ms wie bisher).
 
+## Dreamweaver (eingebaut 23.12.)
+Neu: `ev2/c30/hero_atk/dreamweaver.js`. Video: `bilder/pruefung/angriffe/helden_dreamweaver.mp4`. D bleibt 160.
+
+| Angriff | Note alt | Neu | Note neu |
+|---|---|---|---|
+| Einzel | 2,5 | Gleitet heran und stößt mit der Webnadel zu, der Faden läuft mit | 4,7 |
+| Reality Is Bleeding, Bleeding Dream, False Awakening, Rude Awakening | 2,5 | Schnitt von unten, die Wirklichkeit reißt auf, das Auge schaut heraus | 4,8 |
+| Echo Strike, Sleepless Echo, Thousandfold Echo, Afterimage, Phantom Blades | 2,5 | Stich, zwei farbige Abbilder der Nadel stechen nach | 4,7 |
+| Mehrfach | 2,4 | Vier verschiedene Stiche und Schnitte im Wechsel | 4,7 |
+| Sleepwalk, Somnambulist | 2,5 | Der Faden wickelt sich um den Gegner, sie reißt ihn wie eine Marionette herum | 4,8 |
+| Night Terror, Recurring Nightmare | 2,5 | Albtraumköpfe schießen aus Mond und Nadel, ein Gebiss schnappt zu | 4,8 |
+| Night Hag | 2,5 | Sie steigt auf, eine riesige Schattenklaue fährt nieder | 4,8 |
+| Durchbohren | 2,4 | Wirft die Nadel am Faden durch beide Gegner und zieht sie zurück | 4,8 |
+| The Dreamer Must Die | 2,4 | Dieselbe Bahn mit großer Nadel, kräftigere Treffer | 4,8 |
+| Fläche | 2,4 | Mondnetz fliegt voraus, der Faden läuft durch die Reihe, über jedem Gegner schnappt ein Netz zu | 4,8 |
+| Waking Nightmare, Nightmare Loop | 2,4 | Vor jedem Gegner schlägt eine Schattenklaue zu, beim zweiten Treffer von der anderen Seite | 4,7 |
+
+`ride()`/`when()` in der Datei rechnen Clipzeit in Verzögerung um, damit Faden und Nadel auch bei Tempo 2 und knappem Anlauf zusammenbleiben. Fadenangriffe gehen vor die Heldengruppe (`FAR`).
+
 ## Übrige Klassen (offen)
 Zahl der Schadenskarten: E Einzel, M Mehrfach, F Fläche, D Durchbohren, S Splash. Alle Noten "Code".
 
@@ -88,7 +107,6 @@ Zahl der Schadenskarten: E Einzel, M Mehrfach, F Fläche, D Durchbohren, S Splas
 | Drunk Kung Fu Master | 3E 14M 1F 2S | 110 | Wackelnde Welle | 2,5 | Torkelt, der Schlag kommt aus dem Stolpern: Handfläche, Flasche, Tritt, Schulter. Fläche: Drehkick |
 | Street Fighter | 8E 8M 2F 1S | eigene Abläufe, vor der Arbeit messen | Eigene Pose | 3,0 | Schlagring gerade, Koffer von der Seite, Ellbogen. Fläche: Koffer im Kreis |
 | Acolyte | 12E 2M 5F 1D 1S | 330 | Tentakel am Gegner | 3,0 | Die Tentakel der Figur greifen selbst, je Stufe mehr und dicker. Fläche: tauchen in den Boden, kommen unter jedem Gegner heraus |
-| Dreamweaver | 12E 5M 3F 3D | 160 | Traumnebel | 2,5 | Spannt den Faden zwischen den Fingern und lässt ihn schnalzen, der Faden schneidet. Durchbohren: Faden durch beide |
 | Tidecaller | 1E 5F | 220 | Wasserband, Pose | 2,8 | Dreizack hebt eine gezeichnete Welle mit Schaumkrone, sie rollt durch die Reihe |
 | Melody Weaver | keine Schadenskarte | 260 | Note | 2,6 | Nur Rückfall: Glockenblume schwingt, Notenbogen |
 | Diss Rapper | 5E 1M | 220 | Schallwelle | 2,7 | Zeigt auf den Gegner, Mikrofon vor, gezackte Schallringe. Mehrfach im Takt |

@@ -3,4 +3,5 @@
 # Neue Klasse: Datei in c30/hero_atk/ anlegen, hier eintragen, die alten ATK_DEFS der Subklasse in atk2.py (und spaeteren Fassungen) loeschen.
 _HA = ['core']
 _HA += ['knight']   # Thornwarden, Barbarian, Gladiator
+_HA += ['dreamweaver']
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claude/ev2/c30/hero_atk/' + _f + '.js', encoding='utf-8').read() for _f in _HA) + '\n</script>' + s[_i:]

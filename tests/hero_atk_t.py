@@ -8,7 +8,8 @@ from playwright.async_api import async_playwright
 # Subklasse -> (Held, Karten [Name, erzwungen {kind, hits}])
 CLS = {'templar': ('knight', [('smite', {}), ('Shield Bash', {}), ('Thorns of Judgment', {'pre': 'h.block=20;h.status.thorns=6'}), ('smite', {'hits': 2}), ('smite', {'hits': 4}), ('smite', {'kind': 'area'}), ('smite', {'kind': 'pierce'}), ('smite', {'kind': 'splash'}), ('smite', {'kind': 'area', 'hits': 2})]),
        'barbarian': ('knight', [('axecleave', {}), ('bloodstorm', {}), ('axecleave', {'hits': 2}), ('axecleave', {'kind': 'area'}), ('axecleave', {'kind': 'pierce'}), ('axecleave', {'kind': 'splash'})]),
-       'gladiator': ('knight', [('c3_lunge', {}), ('Shield Slam', {}), ('gfinishing', {}), ('gendlessduel', {}), ('c3_lunge', {'kind': 'area'}), ('c3_lunge', {'kind': 'pierce'}), ('c3_lunge', {'kind': 'splash'}), ('gbarrage', {}), ('gaegiscata', {})])}
+       'gladiator': ('knight', [('c3_lunge', {}), ('Shield Slam', {}), ('gfinishing', {}), ('gendlessduel', {}), ('c3_lunge', {'kind': 'area'}), ('c3_lunge', {'kind': 'pierce'}), ('c3_lunge', {'kind': 'splash'}), ('gbarrage', {}), ('gaegiscata', {})]),
+       'dreamweaver': ('eldritch', [('dw2_lucidstrike', {}), ('falseawakening', {}), ('echostrike', {}), ('sleepwalk', {}), ('nightterror', {}), ('nighthag', {}), ('whispers', {}), ('dreamermustdie', {}), ('echoingassault', {}), ('wakingnight', {}), ('dw2_lucidstrike', {'hits': 4}), ('dw2_lucidstrike', {'kind': 'splash'})])}
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H':'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; }"""
 ERR = []; OK = [0]; FAIL = []
 def chk(n, ok, i=''):

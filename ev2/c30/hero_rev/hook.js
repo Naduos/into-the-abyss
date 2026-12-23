@@ -75,7 +75,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
   /* Augen je Figur [x, y, Groesse] im viewBox der Figur: Echo in Ommathra, Gesichtsausschnitt der kleinen Portraets */
   const EYES = {templar:[[67.6, 29], [82, 28.6]], barbarian:[[57, 41.7], [75.1, 41.7]], gladiator:[[68.1, 43.2], [84.3, 43]], elemental:[[61.8, 51], [75.4, 50.8]], druid:[[56.7, 46.8, 1.3], [75.9, 46.4, 1.3]], celestial:[[61, 40], [76.5, 38.6]], celestial_wrath:[[70, 54.2], [85.2, 55]],
     thief:[[68.4, 52], [86.8, 51.4]], assassin:[[70.4, 50.6], [87.6, 50]], deathbringer:[[76, 49, 1.3], [96, 46.4, 1.3]], deadeye:[[60.6, 49], [80, 48.8]], stormweaver:[[60.4, 48.6], [77.6, 48]], rift:[[60.4, 48.8], [77.8, 48.2]],
-    knockout:[[65, 40], [82, 40]], drunkmaster:[[57, 43], [73, 43]], nightfighter:[[64, 37], [81, 37]], acolyte:[[66, 50], [82.6, 49.4]], dreamweaver:[[62.4, 50], [80, 49.4]], tidecaller:[[54.4, 50.6], [75.2, 50.2]],
+    knockout:[[65, 40], [82, 40]], drunkmaster:[[57, 43], [73, 43]], nightfighter:[[64, 37], [81, 37]], acolyte:[[66, 50], [82.6, 49.4]], dreamweaver:[[62, 50.6], [80, 50.2]], tidecaller:[[54.4, 50.6], [75.2, 50.2]],
     melody:[[62, 49.4], [80.2, 48.8]], popidol:[[62, 49.4], [80.2, 48.8]], dissrapper:[[62.4, 45.6], [80, 45.6]],
     chainweaver:[[61.8, 50], [79.2, 48.6]], runebinder:[[63.4, 50], [81, 50]], soulforger:[[59.6, 50.8], [76.6, 50.2]]};
   function face(spec){ const e = EYES[spec]; if(!e) return null; const s = 60, x = (e[0][0] + e[1][0]) / 2, y = (e[0][1] + e[1][1]) / 2; return [x - s / 2, y - s * .52, s, s]; }
