@@ -2,19 +2,17 @@
    (auch die spaeter eingehaengten Wrapper wie execfx, ferrycoin, Citadel-Tode, die direkt auf A.g.sfx spielen).
    Pro Aufruf: Pegel-Trim je Klang (Messung Offline-Rendering, Ziel je Kategorie), Lowshelf gegen reinen Tiefbass,
    Obertonschicht fuer basslastige Klaenge (hoerbar auf Laptop-Lautsprechern), Mitten-Schicht je Angriffsart
-   (Knacken / Klatschen / Metall / Magie, 0,8-3 kHz), Tiefpass fuer schrille Klaenge, laengerer Heldentod "fall".
+   (Knacken / Klatschen / Metall / Magie, 0,8-3 kHz), Tiefpass fuer schrille Klaenge.
    Lautstaerke-Regler (Master/SFX/Musik) wirken weiter, alles landet auf dem normalen SFX-Bus. */
 const SNDMIX = (() => {
   // Pegelkorrektur in dB (aus tools-Messung 13.12., /tmp/sndmix/bericht.md); Schluessel: name, name:k, atk:k! = letzter Treffer
-  // 17.12. Helden-Modelle 5: hdeath:a5* und idle:ac*/bb*/dk* gemessen (lautestes 0,3-s-Fenster) und an die vorhandenen Tode (~-21 dB) bzw. Ruhe-Klaenge (~-36..-45 dB) angeglichen
-  const T = {'acwhisper': 7.0, 'atk:arrow': 4.0, 'atk:arrow!': 4.5, 'atk:axe': 1.5, 'atk:axe!': 1.5, 'atk:beam': 3.0, 'atk:beam!': 2.5, 'atk:bite': 1.0, 'atk:bite!': 2.5, 'atk:chain': 3.5, 'atk:chain!': 3.5, 'atk:claw': 5.5, 'atk:claw!': 5.5, 'atk:dagger': 8.5, 'atk:dagger!': 9.0, 'atk:dream': 5.5, 'atk:dream!': 5.5, 'atk:fire': 2.0, 'atk:fire!': 1.5, 'atk:firepunch': -4.0, 'atk:firepunch!': -4.0, 'atk:glove': 1.5, 'atk:glove!': 2.0, 'atk:holy': 6.5, 'atk:holy!': 6.5, 'atk:ice': 7.5, 'atk:ice!': 8.0, 'atk:light': 12.0, 'atk:light!': 12.0, 'atk:maul': 1.5, 'atk:maul!': 1.5, 'atk:peck': 1.5, 'atk:peck!': 2.0, 'atk:poison': 4.5, 'atk:poison!': 5.0, 'atk:portal': 5.5, 'atk:portal!': 5.5, 'atk:ram': 2.5, 'atk:ram!': 3.0, 'atk:sglaser': 6.5, 'atk:sglaser!': 6.5, 'atk:sgmic': 2.5, 'atk:sgmic!': 3.0, 'atk:sgnote': 8.0, 'atk:sgnote!': 8.5, 'atk:shadow': 5.0, 'atk:shadow!': 5.0, 'atk:spear': 6.0, 'atk:spear!': 6.5, 'atk:tentacle': 4.5, 'atk:tentacle!': 5.0, 'atk:venom': 5.0, 'atk:venom!': 5.0, 'atk:vine': 5.0, 'atk:vine!': 5.5, 'atk:water': 3.5, 'atk:water!': 3.0, 'atk:wind': 5.5, 'atk:wind!': 5.5, 'atk:zaparrow': 3.0, 'atk:zaparrow!': 2.5, 'bleed': 9.5, 'block': 12.0, 'card': 1.0, 'coin': 12.0, 'coinloss': -2.0, 'critfx': 12.0, 'cthulhu': -5.0, 'dbf:benedBurn': 7.0, 'dbf:binding': 5.0, 'dbf:bleed': 7.5, 'dbf:brittle': 12.0, 'dbf:burn': 8.5, 'dbf:bwSilenced': 3.5, 'dbf:condemned': 4.0, 'dbf:corruptedMind': 9.0, 'dbf:drained': 8.5, 'dbf:dream': 3.0, 'dbf:frozen': 5.0, 'dbf:hShut': 12.0, 'dbf:hauled': 6.5, 'dbf:hunted': 6.0, 'dbf:ice': 11.0, 'dbf:mark': 4.5, 'dbf:owed': 11.0, 'dbf:paralyze': 9.0, 'dbf:poison': 5.5, 'dbf:radiance': 7.0, 'dbf:rust': 11.0, 'dbf:scorch': 8.5, 'dbf:sentence': 4.0, 'dbf:sfBribed': 11.0, 'dbf:spotted': 9.0, 'dbf:strings': -2.0, 'dbf:vulnerable': 11.0, 'dbf:weak': 10.5, 'death:citadel': 4.0, 'death:desert': 5.0, 'death:forest': 3.5, 'death:mountain': 9.0, 'death:night': 2.0, 'dottick:burn': 11.5, 'dottick:poison': 6.0, 'ferrycoin': 2.5, 'fuse': -5.5, 'gong': -3.0, 'hdeath:a3dweave': 3.0, 'hdeath:a3flood': 10.5, 'hdeath:a3glad': 2.5, 'hdeath:a3nblade': 2.5, 'hdeath:a3plague': 6.0, 'hdeath:a3thief': 2.5, 'hdeath:a4bloom': 3.0, 'hdeath:a4chain': 5.0, 'hdeath:a4idolM': 2.0, 'hdeath:a4leaf': 4.5, 'hdeath:a4rift': 3.0, 'hdeath:a4rune': 4.5, 'hdeath:a4storm': 5.0, 'hdeath:a5elemB': 6.0, 'hdeath:a5aco1': 4.5, 'hdeath:a5aco2': 4.5, 'hdeath:a5aco3': 4.5, 'hdeath:a5aco4': 4.5, 'hdeath:a5barb': 0.0, 'hdeath:a5drunk': 3.0, 'hdeath:a5night': 0.0, 'hdeath:fall': 2.0, 'hdeath:kneel': -2.5, 'hdeath:a4melody': 0.0, 'hdeath:sgmicdrop': 2.5, 'heal': 2.5, 'heartbeat': 2.0, 'hit': 12.0, 'hit:blocked': 6.0, 'hit:hero': 12.0, 'idle:acmorph': -2.0, 'idle:acsettle': 2.0, 'idle:bbchest': -10.0, 'idle:bbshoulder': -6.0, 'idle:dkstumble': -4.0, 'nffinish': 12.0, 'nfpunch': 12.0, 'nmrift': -1.5, 'poof': -6.0, 'radtick': -2.0, 'register': -4.0, 'rest': -2.5, 'reveal': -5.5, 'roar': -5.0, 'rock': 12.0, 'rumble': 2.5, 'runefusestone': 5.0, 'sandfx': 6.0, 'sell': -2.0, 'sgcheer': 5.5, 'sgfinale': -10.5, 'shuffle': 12.0, 'socket': -4.5, 'swirl': -8.0, 'thdoubles': -2.0, 'upgraded': -4.0, 'upwhoosh': -6.0, 'whoosh': 5.5, 'win': -2.0};
+  const T = {'acwhisper': 7.0, 'atk:arrow': 4.0, 'atk:arrow!': 4.5, 'atk:axe': 1.5, 'atk:axe!': 1.5, 'atk:beam': 3.0, 'atk:beam!': 2.5, 'atk:bite': 1.0, 'atk:bite!': 2.5, 'atk:chain': 3.5, 'atk:chain!': 3.5, 'atk:claw': 5.5, 'atk:claw!': 5.5, 'atk:dagger': 8.5, 'atk:dagger!': 9.0, 'atk:dream': 5.5, 'atk:dream!': 5.5, 'atk:fire': 2.0, 'atk:fire!': 1.5, 'atk:firepunch': -4.0, 'atk:firepunch!': -4.0, 'atk:glove': 1.5, 'atk:glove!': 2.0, 'atk:holy': 6.5, 'atk:holy!': 6.5, 'atk:ice': 7.5, 'atk:ice!': 8.0, 'atk:light': 12.0, 'atk:light!': 12.0, 'atk:maul': 1.5, 'atk:maul!': 1.5, 'atk:peck': 1.5, 'atk:peck!': 2.0, 'atk:poison': 4.5, 'atk:poison!': 5.0, 'atk:portal': 5.5, 'atk:portal!': 5.5, 'atk:ram': 2.5, 'atk:ram!': 3.0, 'atk:sglaser': 6.5, 'atk:sglaser!': 6.5, 'atk:sgmic': 2.5, 'atk:sgmic!': 3.0, 'atk:sgnote': 8.0, 'atk:sgnote!': 8.5, 'atk:shadow': 5.0, 'atk:shadow!': 5.0, 'atk:spear': 6.0, 'atk:spear!': 6.5, 'atk:tentacle': 4.5, 'atk:tentacle!': 5.0, 'atk:venom': 5.0, 'atk:venom!': 5.0, 'atk:vine': 5.0, 'atk:vine!': 5.5, 'atk:water': 3.5, 'atk:water!': 3.0, 'atk:wind': 5.5, 'atk:wind!': 5.5, 'atk:zaparrow': 3.0, 'atk:zaparrow!': 2.5, 'bleed': 9.5, 'block': 12.0, 'card': 1.0, 'coin': 12.0, 'coinloss': -2.0, 'critfx': 12.0, 'cthulhu': -5.0, 'dbf:benedBurn': 7.0, 'dbf:binding': 5.0, 'dbf:bleed': 7.5, 'dbf:brittle': 12.0, 'dbf:burn': 8.5, 'dbf:bwSilenced': 3.5, 'dbf:condemned': 4.0, 'dbf:corruptedMind': 9.0, 'dbf:drained': 8.5, 'dbf:dream': 3.0, 'dbf:frozen': 5.0, 'dbf:hShut': 12.0, 'dbf:hauled': 6.5, 'dbf:hunted': 6.0, 'dbf:ice': 11.0, 'dbf:mark': 4.5, 'dbf:owed': 11.0, 'dbf:paralyze': 9.0, 'dbf:poison': 5.5, 'dbf:radiance': 7.0, 'dbf:rust': 11.0, 'dbf:scorch': 8.5, 'dbf:sentence': 4.0, 'dbf:sfBribed': 11.0, 'dbf:spotted': 9.0, 'dbf:strings': -2.0, 'dbf:vulnerable': 11.0, 'dbf:weak': 10.5, 'death:citadel': 4.0, 'death:desert': 5.0, 'death:forest': 3.5, 'death:mountain': 9.0, 'death:night': 2.0, 'dottick:burn': 11.5, 'dottick:poison': 6.0, 'ferrycoin': 2.5, 'fuse': -5.5, 'gong': -3.0, 'heal': 2.5, 'heartbeat': 2.0, 'hit': 12.0, 'hit:blocked': 6.0, 'hit:hero': 12.0, 'nffinish': 12.0, 'nfpunch': 12.0, 'nmrift': -1.5, 'poof': -6.0, 'radtick': -2.0, 'register': -4.0, 'rest': -2.5, 'reveal': -5.5, 'roar': -5.0, 'rock': 12.0, 'rumble': 2.5, 'runefusestone': 5.0, 'sandfx': 6.0, 'sell': -2.0, 'sgcheer': 5.5, 'sgfinale': -10.5, 'shuffle': 12.0, 'socket': -4.5, 'swirl': -8.0, 'thdoubles': -2.0, 'upgraded': -4.0, 'upwhoosh': -6.0, 'whoosh': 5.5, 'win': -2.0};
   // Klangfarbe: ls = Lowshelf dB (unter lsf Hz), ex = Obertonschicht (0..1), lp = Tiefpass Hz
   const EQ = {
     atk: {ls: -5, ex: .35}, hit: {ls: -5, ex: .5}, 'hit:hero': {ls: -5, ex: .5}, critfx: {ls: -4, ex: .45}, nfpunch: {ls: -4, ex: .5},
     nffinish: {ls: -4, ex: .5}, rock: {ls: -4, ex: .5}, execfx: {ls: -3, ex: .4}, chainbrk: {ls: -3, ex: .45}, crack: {ls: -3, ex: .45},
     gong: {ls: -7, lsf: 160, ex: .25}, heartbeat: {ls: -3, ex: .9}, rumble: {ls: -4, ex: .9}, nmare: {ls: -3, ex: .5}, nmrift: {ls: -3, ex: .5},
     defeat: {ls: -2, ex: .35}, cthulhu: {ls: -3, ex: .3}, roar: {ex: .2}, sgmicdrop: {ls: -3, ex: .4}, rage: {ex: .35},
-    hdeath: {ls: -3, ex: .5}, 'hdeath:smoke': {}, 'hdeath:grave': {}, 'hdeath:a4melody': {}, 'hdeath:a3flood': {}, 'hdeath:a3dweave': {},
     'death:desert': {lp: 2600}, sandfx: {lp: 2600}, 'death:mountain': {ls: -3, ex: .4}, 'death:citadel': {ls: -3, ex: .4},
     dbf: {}, 'dbf:sentence': {ex: .5}, 'dbf:condemned': {ex: .5}, 'dbf:binding': {ex: .4}, 'dbf:bwSilenced': {ex: .4}, 'dbf:hShut': {ex: .5},
     'dbf:hunted': {ex: .4}, 'dbf:strings': {ex: .4}, 'dbf:mark': {ex: .3}, runefusestone: {ex: .6}, 'dbf:rust': {lp: 3000}
@@ -35,7 +33,6 @@ const SNDMIX = (() => {
   const keyOf = (n, o) => {
     o = o && typeof o === 'object' ? o : {};
     if(n === 'hit') return o.blocked ? 'hit:blocked' : o.hero ? 'hit:hero' : 'hit';
-    if(n === 'hdeath') return 'hdeath:' + (o.s || 'fall');
     if(n === 'death') return 'death:' + (o.b || 'forest');
     if(n === 'atk') return 'atk:' + (o.k || 'holy') + (o.last ? '!' : '');
     return o.k ? n + ':' + o.k : n;
@@ -71,11 +68,6 @@ const SNDMIX = (() => {
     if(n === 'nfpunch' || n === 'nffinish'){ LAYER.slap(c, out, t + .005, 1100, .6); return; }
     if(n === 'rock'){ LAYER.crack(c, out, t + .005, 1200, .55); return; }
     if(n === 'heartbeat'){ [0, .22].forEach((d, i) => nz(c, out, t + .005 + d, 'bandpass', 650, 1.4, i ? .3 : .38, .07, .004)); return; }
-    if(n === 'hdeath' && (!o.s || o.s === 'fall')){   // Heldentod "fall" war 0,11 s: Ausruestung klappert, Koerper sackt nach, Staub
-      nz(c, out, t + .01, 'bandpass', 1300, 1.2, .1, .06); tone(c, out, 'triangle', 1180, t + .02, .025, .16); tone(c, out, 'triangle', 1730, t + .03, .014, .12);
-      tone(c, out, 'sine', 95, t + .24, .22, .18, 45); nz(c, out, t + .24, 'bandpass', 900, 1, .09, .08);
-      tone(c, out, 'sine', 80, t + .42, .1, .14, 40); nz(c, out, t + .42, 'bandpass', 800, 1.2, .05, .06);
-      nz(c, out, t + .3, 'lowpass', 1100, .7, .05, .55, .12); }
   }
   function install(){
     const _sfx = AUDIO.sfx;
@@ -85,7 +77,7 @@ const SNDMIX = (() => {
       const k = keyOf(n, o), kb = k.replace(/!$/, '');
       const db = T[k] !== undefined ? T[k] : T[kb] !== undefined ? T[kb] : (T[n] || 0);
       const eq = EQ[k] || EQ[kb] || EQ[n] || null;
-      const mid = n === 'atk' || n === 'hit' || n === 'critfx' || n === 'nfpunch' || n === 'nffinish' || n === 'rock' || n === 'heartbeat' || n === 'hdeath';
+      const mid = n === 'atk' || n === 'hit' || n === 'critfx' || n === 'nfpunch' || n === 'nffinish' || n === 'rock' || n === 'heartbeat';
       if(!db && !eq && !mid) return _sfx.apply(this, arguments);
       let r, g0 = A.g;
       try {

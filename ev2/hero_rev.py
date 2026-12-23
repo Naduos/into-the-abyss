@@ -15,7 +15,12 @@ _i = s.index("    if(el.dataset.art !== artKey){\n"); _j = s.index("    m2Vis(u,
 s = s[:_k] + """    if(!HRH.art(u, el) && el.dataset.art !== u.key){   // Figuren ohne Subklasse (Golem)
       el.dataset.art = u.key; const spr = el.querySelector('.sprite'), tag = spr.querySelector('.regrowTag'); spr.innerHTML = svgUid(SVG[u.key]); spr.appendChild(tag); }
 """ + s[_j:]
-R("function syncDeath(u, el){\n", "function syncDeath(u, el){\n  if(HRH.death(u, el)) return;\n")
+# Tod: nur noch HRH.death (hook.js); alte Tode samt Requisiten raus. Diener- und Partikelbilder der alten Figuren ebenso.
+_i = s.index("const DEATH_STYLE = {"); _j = s.index("function syncDeath(u, el){", _i); _k = s.index("\n}\n", _j) + 3
+s = s[:_i] + "const syncDeath = (u, el) => HRH.death(u, el);\n" + s[_k:]
+_i = s.index("const SERVANT_ART = {"); _j = s.index("\n};\n", _i) + 4; s = s[:_i] + "const SERVANT_ART = {};   // c30/hero_rev/servants.js\n" + s[_j:]
+_i = s.index("const moteFx = ("); _j = s.index("\n};\n", s.index("const ART_ANIM = {", _i)) + 4; s = s[:_i] + s[_j:]
+s, _n = _re.subn(r"^for\(const k in ART_ANIM\) if[^\n]*\n", "", s, flags=_re.M); assert _n == 1
 # Klang der Clips
 R("    dottick(c, g, t, o = {}){", "    hrev(c, g, t, o = {}){ HRS.render(c, g, t, o); },\n    dottick(c, g, t, o = {}){")
 # ---------- Druide: Verwandlung statt Begleiter. Alter Begleiter (.m2spirit), Geister-Masken und alte Geisterbilder raus, Koepfe aus spirits.js ----------
@@ -43,4 +48,9 @@ R("  if(fight && u.spec === 'celestial'){", """  if(fight && u.spec === 'druid' 
     tip = `${M2_SPIRITS[k].name}: ${M2_SPIRITS[k].fx}` + (rv ? (us ? ' Already drew a card this round.' : ' Has not drawn this round yet.') : '');
   }
   if(fight && u.spec === 'celestial'){""")
+# CSS der alten Tode, Unsichtbarkeit der neuen Figuren
+_hline(r'^#playerSide \.unit\.player\.dead \.sprite>svg\{filter:grayscale[^\n]*\n'); _hline(r'^\.deathprop[^\n]*\n', 2); _hline(r'^#playerSide \.unit\.player \.deathprop svg[^\n]*\n')
+_hline(r'^#playerSide \.unit\.player\.dead\[data-death="(?:kneel|smoke)"\][^\n]*\n', 2)
+for _kf in ['dpIn', 'dFall', 'dKneel', 'dVanish']: _hline(r'^@keyframes ' + _kf + r'\{[^\n]*\n')
+_hline(r'^\.unit\.stealthed[^\n]*\n', s.count('\n.unit.stealthed'))
 print('hero_rev ok')

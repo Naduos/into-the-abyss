@@ -124,37 +124,9 @@ _r("  const swap = ne => { try { AUDIO.sfx('upgraded'); } catch(e){}", "  const 
 # Upgrade-Hammer: 3 Schläge klar aufsteigend (1. tief, 2. mittel, 3. hoch) – ohne Zufallstonhöhe
 _r("      const big = o.n === 2, p = rnd(0.97, 1.03) * (1 + (o.n || 0) * 0.03);", "      const big = o.n === 2, p = [1, 1.12, 1.26][o.n || 0] || 1;")
 _r("    const c = A.ctx, cents = (Math.random() * 2 - 1) * 85, made = []", "    const c = A.ctx, cents = kind === 'hammer' ? 0 : (Math.random() * 2 - 1) * 85, made = []")
-# Elemental Mage: Aussehen, Ruhe-Moment und Tod kommen aus ev2/art4/elemental.js (art4.py). Hier nur elCastFx (Reaktion der Figur je Element).
+# Elemental Mage: Figur in ev2/c30/hero_rev/elemental.js
 _i = s.index("SPEC_ART.elemental = `"); _j = s.index("SPEC_ART.druid = `", _i)
 s = s[:_i] + s[_j:]   # altes Grundmodell entfernen
-_r("const AX = {\n", """function elPart(h, sel){                                                // Teil der Figur (Krone, Saum …) relativ zur Sprite-Mitte
-  const sp = AX.sp(h), el = sp && sp.querySelector(sel); if(!el) return null;
-  const r = el.getBoundingClientRect(), m = AX.mid(h), k = AX.sc(h) || 1;
-  return {el, dx:(r.left + r.width / 2 - m.x) / k, dy:(r.top + r.height / 2 - m.y) / k, w:r.width / k, h:r.height / k};
-}
-function elCastFx(h, el, idle){                                         // Elemental Mage: Figur reagiert auf das Element der Karte
-  if(PREVIEW || FASTFWD || !h || h.spec !== 'elemental' || !h.el || (typeof gxOff === 'function' && gxOff())) return;
-  const k = typeof gxK === 'function' ? gxK() : 1, sp = AX.sp(h); if(!sp) return;
-  const fire = el === 'fire' || el === 'all', ice = el === 'ice' || el === 'all', light = el === 'light' || el === 'all';
-  const cr = elPart(h, '.el-crown-fl');
-  if(fire && cr){                                                       // Flammenkrone lodert auf
-    cr.el.style.transformBox = 'fill-box'; cr.el.style.transformOrigin = '50% 100%';
-    cr.el.animate([{transform:'scale(1)', filter:'none'}, {transform:`scale(${idle ? 1.6 : 1.35},${idle ? 2.1 : 1.6})`, filter:'brightness(1.4) drop-shadow(0 0 4px #ffb43a)', offset:.25}, {transform:'scale(1.15,1.3)', offset:.6}, {transform:'scale(1)', filter:'none'}], {duration:(idle ? 1500 : 800) * k, easing:'ease-out'});
-    AX.sparks(h, ['#ffd84a', '#ff8a2a', '#ffefb0'], idle ? 12 : 7, {dx:cr.dx, dy:cr.dy - cr.h * .3, dist:idle ? 34 : 22, sz:3, dur:(idle ? 1100 : 700) * k, spread:1.2, dir:-Math.PI / 2});
-  }
-  if(light){                                                            // Blitze zucken über Robe und Ärmel
-    sp.querySelectorAll('.el-bolt').forEach((b, i) => b.animate([{opacity:0, strokeWidth:1.6}, {opacity:1, strokeWidth:2.8, offset:.08}, {opacity:.2, offset:.18}, {opacity:1, strokeWidth:2.4, offset:.3}, {opacity:0}], {duration:(idle ? 900 : 600) * k, delay:i * 70 * k}));
-    const rb = elPart(h, '.el-robe'); if(rb) AX.sparks(h, ['#ffe94a', '#fff8c0'], idle ? 8 : 5, {dx:rb.dx, dy:rb.dy, dist:rb.w * .5, sz:2.5, shape:'glint', dur:500 * k});
-  }
-  if(ice){                                                              // Frost blitzt am Saum und an den Schulterstücken
-    const fr = sp.querySelector('.el-frost'); if(fr) fr.animate([{filter:'none'}, {filter:'brightness(1.6) drop-shadow(0 0 3px #bff2ff)', offset:.3}, {filter:'none'}], {duration:(idle ? 1300 : 700) * k});
-    sp.querySelectorAll('.el-pauldron').forEach(p => p.animate([{filter:'none'}, {filter:'brightness(1.3) drop-shadow(0 0 3px #8fe8ff)', offset:.35}, {filter:'none'}], {duration:(idle ? 1300 : 700) * k}));
-    const hm = elPart(h, '.el-frost'); if(hm) AX.sparks(h, ['#e8fbff', '#8fe8ff', '#ffffff'], idle ? 10 : 6, {dx:hm.dx, dy:hm.dy, dist:hm.w * .45, sz:3, shape:'glint', dur:(idle ? 1000 : 600) * k});
-  }
-}
-const AX = {
-""")
-_r("h._gxCard = c0 ? CARDS[c0.key] : null;", "h._gxCard = c0 ? CARDS[c0.key] : null; if(c0 && h.spec === 'elemental' && CARDS[c0.key].el && !PREVIEW) try { elCastFx(h, CARDS[c0.key].el); } catch(e){}")
 # Intangible verständlicher erklärt (Wirkung unverändert); Unremovable mit kurzer Erklärung
 _r("tip:() => `Intangible: all damage against it is reduced to 1 – hits, Poison, Burn and Nightmares.`}", "tip:() => `Intangible: takes at most 1 damage from anything – every hit, and every Poison, Burn or Nightmare tick.`}")
 _r("${lk ? ' Unremovable.' : ''}", "${lk ? ' Unremovable: cannot be removed or stolen.' : ''}")

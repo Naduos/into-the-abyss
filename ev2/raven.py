@@ -23,7 +23,7 @@ R("function m2RavenCard(h){                                             // Rabe 
   setTimeout(() => { if(!h.el || !h.el.isConnected) return;""")
 R("function m2RavenFly(h){ if(PREVIEW || FASTFWD || !h.el) return;", "function m2RavenFly(h, card){ if(PREVIEW || FASTFWD || !h.el) return;")
 R("  spr.appendChild(f); m2RavenCard(h); setTimeout(() => f.remove(), 2500);", "  spr.appendChild(f); m2RavenCard(h, card); setTimeout(() => f.remove(), 2500);")
-R("    hdeath(c, g, t, o = {}){                              // Heldentod je Stil",
+R("    rumble(c, g, t){",
   """    caw(c, g, t){                                         // Rabe (Druiden-Passiv): zwei heisere Krähenrufe „kraa – kraa“, rau, gedämpft, nicht schrill
       [[0, 1, 0.24], [0.30, 0.93, 0.2]].forEach(([d, pm, dur]) => { const tt = t + d, f0 = 430 * pm;
         const bus = c.createGain(); bus.gain.value = 1;
@@ -42,5 +42,5 @@ R("    hdeath(c, g, t, o = {}){                              // Heldentod je Sti
         const n = noiseSrc(c, tt, tt + dur), nx = bp(c, 1500, 1.2), ng = c.createGain(); ng.gain.value = 0.22; n.connect(nx); nx.connect(ng); ng.connect(L);
         const env = gainEnv(c, tt, 0.018, 0.075, dur * 0.45, dur * 0.5); L.connect(env); env.connect(g.sfx); });
     },
-    hdeath(c, g, t, o = {}){                              // Heldentod je Stil""")
+    rumble(c, g, t){""")
 R("</head>", "<style>.m2rbig{position:fixed;left:0;top:0;z-index:9000;pointer-events:none;filter:drop-shadow(0 0 14px #4a8aff) drop-shadow(0 0 4px #bfe0ff)}</style></head>")

@@ -18,20 +18,6 @@ s = s.replace('</head>', """<style>
 rep(".unit.enemy:has(.s-frozen) .sprite{filter:hue-rotate(160deg) saturate(.6) brightness(1.2) drop-shadow(0 0 8px #8fe8ff)}",
     ".unit.enemy:has(.s-frozen) .sprite>svg{filter:saturate(.45) brightness(1.12) sepia(.15) hue-rotate(160deg) saturate(1.4)}")
 
-# ---------- Paladin-Ruhe-Moment: kurzer Lichtkegel, Strahlenkranz an der Klinge, fallende Lichtfunken (alles hinter dem HUD)
-i = s.index("    let tx = 22, ty = -100, by = 0;\n    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); tx = ((102 - vb.x)")
-j = s.index("    return null; },\n};", i)
-s = s[:i] + r"""    let tx = 22, ty = -100;
-    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); tx = ((102 - vb.x) / vb.width - .5) * b.w; ty = ((-14 - vb.y) / vb.height - .5) * b.h; }
-    const shaft = AX.put(h, `<i style="position:absolute;left:-17px;bottom:-6px;width:34px;height:92px;border-radius:17px 17px 6px 6px;background:linear-gradient(rgba(255,240,200,0),rgba(255,232,170,.3) 50%,rgba(255,248,222,.7));filter:blur(3px);transform-origin:50% 100%"></i>`, {dx:tx, dy:ty + 8, z:24});
-    shaft.firstChild.animate([{transform:'scaleY(0)', opacity:0}, {transform:'scaleY(0)', opacity:0, offset:.22}, {transform:'scaleY(1)', opacity:1, offset:.36, easing:'ease-out'}, {transform:'scaleY(1)', opacity:.75, offset:.7}, {transform:'scaleY(.5)', opacity:0}], {duration:D, fill:'both'});
-    setTimeout(() => shaft.remove(), D + 100);
-    const k = 'pr' + (++SVG_UID), ray = (a, L, w) => `<path d="M${-w} 0 L0 ${-L} L${w} 0Z" transform="rotate(${a})" fill="url(#${k})"/>`;
-    const rays = `<svg viewBox="-56 -56 112 112" width="104" height="104"><defs><radialGradient id="${k}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="52"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient><radialGradient id="${k}c"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff2c4" stop-opacity=".8"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>${Array.from({length:16}, (_, i) => ray(i * 22.5, i % 2 ? 30 : 52, i % 2 ? 1.6 : 2.4)).join('')}<circle r="18" fill="url(#${k}c)"/></svg>`;
-    AX.icon(h, rays, [{transform:'scale(.2) rotate(0deg)', opacity:0}, {transform:'scale(.2) rotate(0deg)', opacity:0, offset:.32}, {transform:'scale(1) rotate(22deg)', opacity:1, offset:.46, easing:'ease-out'}, {transform:'scale(.92) rotate(50deg)', opacity:.85, offset:.74}, {transform:'scale(.5) rotate(70deg)', opacity:0}], D, {dx:tx, dy:ty + 10, z:26});
-    AX.sparks(h, ['#fff6d0', '#ffd76a', '#ffe9a8'], 10, {dx:tx, dy:ty + 12, dir:Math.PI / 2, spread:3.2, dist:56, sz:4, shape:'glint', grav:16, delay:Math.round(D * .42), dur:1400});
-""" + s[j:]
-
 # ---------- Eisblock (Frozen): facettierter Kristall statt Kästchen, bleibt solange eingefroren, zerspringt beim Auftauen
 FRZ = r"""
 function frzSvg(){ const k = 'fz' + (++SVG_UID), ns = 'vector-effect="non-scaling-stroke"';

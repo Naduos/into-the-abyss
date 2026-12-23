@@ -127,9 +127,4 @@ function sgLegendFx(t){ AX.ring(t, '#ffe27a', 120, {s:2.4, dur:800}); AX.burst(t
       AX.burst(t, '#ff7a3a', 50 * s, {delay:d + 220, core:'#fff4c0'}); AX.flash(t, '#ff7a3a', {delay:d + 220}); AX.knock(t, 7 * s, {delay:d + 220}); } };
   /* Pop Idol: ATK_DEFS.popidol in ev2/art4/popidol.js (Modell M) */
   for(const k of ['melody', 'dissrapper']) try { ATK_FX[k] = axSpec(ATK_DEFS[k]); } catch(e){}
-  /* ---------- Ruhe-Momente ---------- */
-  /* ---------- Tode ---------- */
-  Object.assign(DEATH_STYLE, {dissrapper:'sgmicdrop'});   // Melody: Tod a4melody in ev2/art4/melody.js
-  DEATH_PROPS.sgmicdrop = {b:`<ellipse cx="72" cy="166" rx="48" ry="6" fill="#000" opacity=".38"/>`,
-    f:`<g transform="translate(112 158) rotate(78)">${SGMIC(0, 0, .8, 0)}</g><g fill="#ffb070" stroke="#2a0a04" stroke-width="2" paint-order="stroke" font-family="Inter,sans-serif" font-weight="900" font-size="10" opacity="0"><text x="116" y="96">mic</text><text x="120" y="107">drop.</text><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.2;.35;.8;1" dur="3.2s" repeatCount="indefinite"/></g>`};
 })();

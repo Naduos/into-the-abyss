@@ -46,7 +46,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
     const key = u.dead && prev && old ? prev : keyOf(u); if(!key || !FIG[key]) return false;
     if(prev === key && old){ state(u, old); return true; }
     el._hrK = el.dataset.art = key; const t = document.createElement('div'); t.innerHTML = svgUid(HR_ART[key]); const nu = t.firstElementChild; nu.dataset.hoff = hoff(u);
-    [...spr.children].forEach(c => { if(c !== old && (c.tagName.toLowerCase() === 'svg' || c.classList.contains('deathprop'))) c.remove(); });
+    [...spr.children].forEach(c => { if(c !== old && c.tagName.toLowerCase() === 'svg') c.remove(); });
     if(!old || !prev || off() || !inCombat() || u.dead || !el.isConnected){ if(old) old.remove(); spr.prepend(nu); if(!prev && u.dead) el._hrEnd = true; state(u, nu, true); return true; }
     /* Formwechsel: das alte Bild liegt deckungsgleich ueber dem neuen */
     spr.insertBefore(nu, old); HR6.stop(old); old.classList.add('hr-old'); const up = u.spec === 'acolyte' || u.spec === 'barbarian' ? +key.slice(-1) > (+prev.slice(-1) || 0) || !/_\d$/.test(prev) : true;
@@ -69,6 +69,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
   function hurt(h, d){ const n = performance.now(); if(n - (h._hrHurt || 0) < 200) return; if(play(h, d >= h.maxHp * .15 ? 'hurtBig' : 'hurt', {mute:1})) h._hrHurt = n; }
   { const _f = gxAtkFlush; gxAtkFlush = function(q){ const r = _f.apply(this, arguments); try { if(q && q.h && q.h.hero) strike(q.h, q.ts && q.ts.length > 1); } catch(e){} return r; }; }
   { const _d = dealDamage; dealDamage = function(t){ const f = t && t.hero && !t.dead && !off(), hp = f ? t.hp : 0, bl = f ? t.block || 0 : 0, r = _d.apply(this, arguments); try { if(f && !t.dead){ const d = hp - t.hp; if(d > 0) hurt(t, d); else if(bl > (t.block || 0)) hurt(t, 0); } } catch(e){} return r; }; }
+  { const _s = summonServant; summonServant = function(h){ const r = _s.apply(this, arguments); try { if(!PREVIEW && h && h.el && h.spec === 'tidecaller') play(h, 'cast', {mute:1}); } catch(e){} return r; }; }   // Diener rufen
   /* ---------- Bilder fuer alle Stellen ---------- */
   function install(){ addPoses();
     for(const k in HR_ART){ if(/^spirit_/.test(k)) continue; SPEC_ART[k] = HR_ART[k]; try { SPEC_ART_BASE[k] = HR_ART[k]; } catch(e){} }

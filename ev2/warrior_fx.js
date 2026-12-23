@@ -179,15 +179,6 @@ function krStageFx(h, s0, s1){
     AX.sparks(h, ['#fff2c0', '#ffffff', '#ffd76a'], 8, {dir:-Math.PI / 2, spread:2, dist:60, sz:4, shape:'glint', dur:900});
   }
 }
-function krSwapFx(spr, old){                                            // Modellwechsel: altes Modell blendet aus, neues ein
-  if(gxOff() || !old) return;
-  const nu = spr.querySelector(':scope > svg'); if(!nu) return;
-  old.style.cssText += ';position:absolute;left:0;right:0;margin:0 auto;bottom:0;pointer-events:none;z-index:2;animation:none';
-  old.classList.add('krold'); spr.appendChild(old);
-  old.animate([{opacity:1, filter:'none'}, {opacity:0, filter:'brightness(1.5)'}], {duration:520, easing:'ease-in', fill:'forwards'});
-  nu.animate([{opacity:0, filter:'brightness(1.8) drop-shadow(0 0 10px #ff3a1a)'}, {opacity:1, filter:'none'}], {duration:620, easing:'ease-out'});
-  setTimeout(() => old.remove(), 560);
-}
 /* Bleed: Auftragen, Tick, Stoppen */
 function krBleedApplyFx(u){
   if(gxOff() || !u.el) return;

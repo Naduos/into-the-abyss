@@ -1,16 +1,7 @@
-# Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Cthulhu's Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental Mage,
-# Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master (ev2/art4/; gemeinsame Brawler-Helfer in brawl_base.js).
-# 03.12.: Deadeye, Stormweaver, Rift Architect (Figur, Ruhe A/B, Tod je Spec), Celestial-Ruhe v2 (celestial_idle.js, Licht A/B + Wrath A/B).
-# 17.12.: Helden-Modelle 5 fuer Street Fighter at Night (v3), Drunk Kung Fu Master (v4), Barbarian/Berserker (A2), Cthulhu's Acolyte (v3):
-#   gemeinsame Basis hero5_base.js/.css (H5/BR5, H5A, H5B, H5D, HSND5), Klaenge ueber hero5_snd.py; Knockout Champion bleibt beim alten Modell (brawl_base.js).
-# 03.12.: Diss Rapper (nur Figur; Ruhe/Tod/Angriff aus art3/anim.js + singer/), Pop Idol (05.12. Modell M: Figur, Ruhe, Angriffe, Gesten, Treffer, Tod a4idolM), Celestial Mage (Licht-/Wrathform, Formwechsel, Ruhe, Höllenportal-Tod je Form).
-# Läuft als letzter Schritt in post29.py, arbeitet auf s (ganze game.html).
-# 1) Alte Modelle, Partikel (ART_ANIM), Tode (DEATH_STYLE/DEATH_PROPS + CSS) und die Thief-Goldaura dieser Klassen werden entfernt
-#    ("Ersetzen heißt löschen"). Alte Ruhe-Momente/Todesklänge sind direkt in idle.py, fx4.py, art3/* gestrichen.
-# 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
+# Alte Heldenfiguren, Partikel, Tode und Klaenge aus dem Grundtext entfernen ("Ersetzen heisst loeschen"); laeuft in post29.py auf s.
+# Neue Figuren: ev2/c30/hero_rev (ev2/hero_rev.py, direkt danach). Hier bleiben nur die Angriffe von Pop Idol und Nightblade (ev2/art4/).
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
-_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift', 'druid', 'tidecaller', 'melody']
 
 def _a4rm(old, new=''):
     global s
@@ -130,18 +121,9 @@ s = s[:_m.start()] + s[_m.end():]
 _a4rm('#playerSide .unit.player.dead[data-death="puddle"] .sprite>svg{animation:dSink 1.6s ease-in forwards}\n')
 if not _re.findall(r'animation[^;{}]*\bdSink\b', s): _a4line(r'^@keyframes dSink\{.*\n', '@keyframes dSink')
 
-# ---------- neue Figuren ----------
-_js = open(_A4 + 'brawl_base.js').read() + '\n' + open(_A4 + 'hero5_base.js').read() + '\n' + '\n'.join(open(_A4 + k + '.js').read() + ('\n' + open(_A4 + 'celestial_idle.js').read() if k == 'celestial' else '') for k in _A4_SPECS)
-_js += """
-/* Klassen-Avatare (Fallback = erste Subklasse) mit den neuen Figuren auffrischen */
-try { for(const cls in SPECS){ const sp = (SPECS[cls] || [])[0], a = sp && (SPEC_ART[sp.id === 'acolyte' ? 'acolyte_0' : sp.id]); if(a && _A4_SPECS_SET.has(sp.id)) SVG[cls] = a; } } catch(e){}
-"""
-_js = "const _A4_SPECS_SET = new Set(%r);\n" % _A4_SPECS + _js
+# ---------- Angriffe, die auf die Klasse zugeschnitten sind (Figuren: ev2/hero_rev.py) ----------
+_js = '\n'.join(open(_A4 + k + '.js').read() for k in ['popidol', 'assassin'])
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
-s = s[:_scr.end(1)] + '\n/* === ART4 (02.12.): neue Avatare === */\n' + _js + '\n' + s[_scr.end(1):]
-s = s.replace('</head>', '<style>' + open(_A4 + 'hero5_base.css').read() + '\n'.join(open(_A4 + k + '.css').read() + ('\n' + open(_A4 + 'celestial_idle.css').read() if k == 'celestial' else '') for k in _A4_SPECS) + '</style></head>', 1)
-import os as _os4
-exec(open(_A4 + 'hero5_snd.py').read())   # Helden-Modelle 5: HSND5-Tabellen in hdeath/idle (vor den Spec-Klaengen, die dieselben Anker nutzen)
-for _k in _A4_SPECS:
-    if _os4.path.exists(_A4 + _k + '_snd.py'): exec(open(_A4 + _k + '_snd.py').read())   # Diss Rapper: keine neuen Klänge
+s = s[:_scr.end(1)] + '\n/* === ART4: Angriffe Pop Idol, Nightblade === */\n' + _js + '\n' + s[_scr.end(1):]
+s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in ['popidol', 'assassin']) + '</style></head>', 1)
 print('art4 ok')

@@ -67,8 +67,5 @@ R("""    roar(c, g, t){""", """    sgmel(c, g, t, o = {}){                      
     },
     roar(c, g, t){""")
 R("""  const SFX_LEN = {cthulhu:3.4,""", """  const SFX_LEN = {sgovation:1.4, sgshutdown:1.2, sgtumult:1.2, sgmel:1.2, sgmicdrop:1.2, sgfinale:1.2, cthulhu:3.4,""")
-# Todes-Klänge
-R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        sgmicdrop:() => { thud(t + 0.35, 0.18); ring(t + 0.36, [2093], 0.015, 0.8); thud(t + 0.9, 0.22); },
-        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""")
 # Glossar: doppelt gewählte Klassen (singer2, singer3 …) – Klasse aus der Helden-ID ableiten
 R("""    const [hid, spid] = sub.split(':'); const sp = specOf(hid, spid);""", """    const [hid0, spid] = sub.split(':'), hid = clsOf(hid0); const sp = specOf(hid, spid);""")

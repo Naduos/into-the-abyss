@@ -34,19 +34,6 @@ SFX4 = r"""
       else if(k === 'hawk'){ const f = rnd(2400, 2900); chirp(t, f, f * 0.6, 0.45, 0.022); }
       else if(k === 'chime'){ [0, 0.2, 0.35].forEach((d, i) => chirp(t + d, hz(88 + [0, 3, 7][i]), hz(88 + [0, 3, 7][i]), 0.6, 0.012)); }
     },
-    hdeath(c, g, t, o = {}){                              // Heldentod je Stil
-      const s = o.s || 'fall', S2 = SFX;
-      const thud = (tt, a = 0.4) => { const b = osc(c, 'sine', 110, tt, tt + 0.4), bg = decayEnv(c, tt, 0.003, a, 0.16); b.frequency.exponentialRampToValueAtTime(40, tt + 0.2); b.connect(bg); bg.connect(g.sfx); const n = noiseSrc(c, tt, tt + 0.1), x = lp(c, 600), ng = decayEnv(c, tt, 0.001, a * 0.5, 0.06); n.connect(x); x.connect(ng); ng.connect(g.sfx); };
-      const ring = (tt, fs, a, d) => fs.forEach((f, i) => { const og = decayEnv(c, tt, 0.001, a / (i + 1), d); osc(c, 'sine', f, tt, tt + d * 3).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
-      const tone = (tt, m, d, a, type = 'sine') => { const og = gainEnv(c, tt, 0.02, a, d * 0.5, d * 0.5); osc(c, type, hz(m), tt, tt + d + 0.1).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); };
-      const down = [64, 60, 57, 52];
-      ({
-        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2); thud(t + 0.35, 0.25); down.forEach((m, i) => tone(t + 0.5 + i * 0.22, m, 0.5, 0.03, 'triangle')); },
-        smoke:() => { S2.poof(c, g, t); },
-        grave:() => { ring(t, [196, 392, 588], 0.1, 2.2); S2.whoosh(c, g, t + 0.4, {d:0.8, v:0.2}); },
-        fall:() => thud(t),
-      }[s] || (() => thud(t)))();
-    },
 """
 rep("    rumble(c, g, t){", SFX4 + "    rumble(c, g, t){")
 S4 = lambda k, o='': "try { if(!PREVIEW) AUDIO.sfx('%s'%s); } catch(e){}" % (k, ', ' + o if o else '')
@@ -64,8 +51,6 @@ rep("    if(!h.draw.length){ if(!h.discard.length) break; h.draw = shuffle(h.dis
 # Boss-Auftritt
 rep("  if(special && special.boss) await banner(special.name, special.desc, 2400);\n  else if(special) await banner(`${arena}Elite",
     "  if(special && special.boss){ if(FASTFWD || PREVIEW) await banner(special.name, special.desc, 2400); else await gxBossIntro(special, list); }\n  else if(special) await banner(`${arena}Elite")
-# Heldentod-Sound
-rep("  if(!st) return;\n  const P = DEATH_PROPS[st] || DEATH_PROPS.fall;", "  if(!st){ u._dsnd = 0; return; }\n  if(!u._dsnd && inCombat() && !FASTFWD){ u._dsnd = 1; " + S4('hdeath', '{s:st}') + " }\n  const P = DEATH_PROPS[st] || DEATH_PROPS.fall;")
 
 JS4 = r"""/* ---------- Kampf-Effekte (29.11.) ---------- */
 function gxOrbFill(){                                                  // Energie-Kugeln füllen sich hörbar

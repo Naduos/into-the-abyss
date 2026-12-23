@@ -73,21 +73,6 @@
 /* Melodie-Wahl */
 .sgMelPick .sg-mel-opt .card{box-shadow:0 0 18px var(--mc)}
 .sgMelPick .sg-mel-opt:hover .card{box-shadow:0 0 30px var(--mc),0 0 8px #fff}
-/* Tode */
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sprite>svg{animation:dSgDim 1.4s forwards}
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-legs{transform-box:view-box;transform-origin:70px 160px;animation:dSgLegs 1.1s .15s cubic-bezier(.6,0,.9,.6) forwards}
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-up{transform-box:view-box;transform-origin:70px 104px;animation:dSgUp 1.1s .15s cubic-bezier(.6,0,.9,.6) forwards}
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-point{transform-box:view-box;transform-origin:98px 64px;animation:dSgArm .8s .3s ease-in forwards}
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-head{transform-box:view-box;transform-origin:70px 58px;animation:dSgHead .7s .7s ease-in forwards}
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-mic{transform-box:view-box;transform-origin:85px 55px;animation:dSgMic .5s cubic-bezier(.6,0,1,1) forwards}
-#playerSide .unit.player.dead .sg-sh{opacity:0!important}
-#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-waves,#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-mouth{display:none}
-@keyframes dSgDim{0%{filter:none}100%{filter:grayscale(.55) brightness(.7)}}
-@keyframes dSgLegs{0%{transform:none}80%{transform:scaleY(.42)}90%{transform:scaleY(.47)}100%{transform:scaleY(.44)}}
-@keyframes dSgUp{0%{transform:none}80%{transform:translate(4px,34px) rotate(9deg)}90%{transform:translate(4px,31px) rotate(8deg)}100%{transform:translate(4px,33px) rotate(9deg)}}
-@keyframes dSgArm{0%{transform:none}100%{transform:rotate(78deg)}}
-@keyframes dSgHead{0%{transform:none}100%{transform:rotate(16deg) translateY(3px)}}
-@keyframes dSgMic{0%{transform:none;opacity:1}100%{transform:translate(18px,96px) rotate(120deg);opacity:0}}
 .card.sg-cheercost .cost{background:radial-gradient(circle at 35% 30%,#f4ffd0,#8ad86a 45%,#2e6a22 85%)!important;border-color:#e8ffd0!important;color:#16380e!important;text-shadow:0 1px 0 #f4ffd0!important}
 
 .sgk{color:#fff;font-weight:700}#tip .sgst{display:flex;gap:12px;margin:3px 0 6px;padding:3px 0 6px;border-bottom:1px solid #ffffff22;font-size:12.5px;color:#cfc6dc}#tip .sgst em,#tip .sgtr em{font-style:normal;font-weight:800;color:#fff}#tip .sgtr{margin-top:5px;line-height:1.35}#tip .sgtr:first-child{margin-top:0}#tip .sgl{font-weight:800}#tip .sgw{color:#a89cb8;font-size:.92em}

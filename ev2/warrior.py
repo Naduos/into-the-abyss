@@ -105,10 +105,6 @@ s = s.replace('</head>', """<style>
 .krk.broke .krk-b{transform:translate(1.5px,2px) rotate(24deg);opacity:.55}
 .krk.broke rect{fill:#8a3a32}
 .unit.player .hptext{z-index:2}
-#playerSide .unit.player.kr-s1 .sprite>svg{animation-duration:2.6s}
-#playerSide .unit.player.kr-s2 .sprite>svg{animation-duration:2s}
-#playerSide .unit.player.kr-s3 .sprite>svg{animation:breathe 1.3s ease-in-out infinite,krTrem .16s steps(2) infinite}
-@keyframes krTrem{0%{translate:0 0}25%{translate:.7px -.3px}50%{translate:-.6px .4px}75%{translate:.4px .5px}}
 .unit.player.dead .krchain{display:none}
 </style></head>""", 1)
 # ---- neue Kartenbilder (Barbar), Axt = die neue Doppelaxt

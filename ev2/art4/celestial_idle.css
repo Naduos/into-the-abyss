@@ -1,3 +1,0 @@
-/* Celestial Mage – Ruhe-Momente v2: Zusatzteile (.c4i) sind nie anklickbar und werden beim Tod sofort ausgeblendet */
-.c4i{pointer-events:none}
-#playerSide .unit.player.dead .c4i{display:none}
