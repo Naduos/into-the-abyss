@@ -533,6 +533,121 @@ Funke, Blitz und Kartenflug starten an Hand oder Werkzeug (`heroHandPt` in `floa
 | All Mighty | ko_mighty | Legendary | 4,9 | geteilt | Faust gen Himmel: eine Lichtsäule fällt herab, die Krone setzt sich auf den Handschuh, Funken strömen in die Faust |  |
 | Round One K.O. | ko_round1 | Legendary | 4,9 | geteilt | geht hin, ein Aufwärtshaken von ganz unten, der Gegner fliegt; über ihm läutet der goldene Gong |  |
 
+## Noten Chainweaver und gemeinsame Soulbinder-Karten (`card_anim/chainweaver.js`)
+
+Bildsprache: Kette, Kugel und Seelenfaden. Eigenbewertung durch den Zeichner neben Thornwarden-Karten gleicher Seltenheit, vergrößert angesehen (Wald und Nacht, Mitspieler daneben, drei Gegner).
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Soul Spark | soulspark | Common | 4,7 | lässt die Kugel einmal über dem Kopf kreisen, aus ihr löst sich eine blaue Seelenflamme | vorn, Gesicht frei |  |
+| Soul Lash | sb_soullash | Common | 4,7 | seitlicher Peitschenhieb; eine blaue Seele fährt durch die Kette, knallt und huscht als Schild zum schwächsten Helden | vorn, Gesicht frei |  |
+| Soul Siphon | sb_soulsiphon | Common | 4,7 | hakt die Kette ein, holt sie Hand über Hand ein; Seelentropfen laufen daran entlang und gehen zum schwächsten Helden | vorn, Gesicht frei |  |
+| Spirit Veil | sb_spiritveil | Common | 4,7 | wirft ein Tuch aus Seelenlicht hoch; es sinkt von oben um die Schultern des Verbündeten und legt sich an | Hauptmotiv vorn, Kulisse hinten |  |
+| Kindred Shield | sb_kindredshield | Common | 4,7 | schickt eine Kugel zum Ziel, behält eine: beide klappen zu Schilden auf, die Kette dazwischen spannt sich | vorn, Gesicht frei |  |
+| Shared Insight | sb_sharedinsight | Common | 4,7 | hält die Kugel vor sich, die Lider gehen auf: ein Auge aus Seelenlicht sieht etwas und gibt es dem Ziel weiter | vorn, Gesicht frei |  |
+| Spirit Mend | sb_spiritmend | Common | 4,7 | eine Seele fliegt in das Ziel hinein, kommt auf der anderen Seite mit etwas Dunklem im Arm wieder heraus und trägt es fort | vorn, Gesicht frei |  |
+| Tether Lash | cw_tetherlash | Common | 4,7 | Einzelhieb aus dem Stand: weit über Kopf ausgeholt, die Welle läuft Glied für Glied durch die Kette und knallt am Gegner | vorn, Gesicht frei |  |
+| Mending Thread | cw_mendingthread | Common | 4,7 | wirft die Kugel als Nadel zum Ziel und vernäht es über der Brust: vier Stiche, dann zieht sie den Faden stramm | vorn, Gesicht frei |  |
+| Woven Guard | cw_wovenguard | Common | 4,7 | flicht zwischen den Fäusten ein Netz und stößt es dem Schützling vor die Brust | vorn, Gesicht frei |  |
+| Pluck the Thread | cw_pluckthread | Common | 4,7 | spannt die Kette zur Kugel am Boden wie eine Saite, zupft sie, und der Ton läuft durch die Reihe | Hauptmotiv vorn, Kulisse hinten |  |
+| Gather the Threads | cw_gatherthreads | Common | 4,7 | holt die Kette Hand über Hand ein; Fäden aus Seelenlicht laufen von allen Seiten in die Kugel | vorn, Gesicht frei |  |
+| Binding Ward | cw_bindingward | Common | 4,7 | die Kette fliegt zum Schützling und schlingt sich dreimal um ihn; ein Ruck, und sie sitzt | vorn, Gesicht frei |  |
+| Taut Line | cw_tautline | Common | 4,7 | legt dem Gegner die Kette tief um die Beine und reißt sie stramm: er knickt ein | vorn, Gesicht frei |  |
+| Mend the Fray | cw_mendthefray | Common | 4,7 | um den Verbündeten hängt eine gerissene Kette; Glied für Glied wächst sie zusammen und schließt sich mit einem Klick | Hauptmotiv vorn, Kulisse hinten |  |
+| Thread Sense | cw_threadsense | Common | 4,7 | schließt die Augen, lässt die Kugel tief pendeln: über den Boden laufen Fäden nach allen Seiten und melden sich zurück | vorn, Gesicht frei |  |
+| Woven Retort | cw_wovenretort | Uncommon | 4,7 | fängt den Schlag mit dem Geflecht ab, es zerspringt, und aus den Stücken heraus prasseln ihre Kugelhiebe | vorn, Gesicht frei |  |
+| Tighten the Bond | cw_tightenbond | Uncommon | 4,7 | verdreht beide Ketten zwischen den Fäusten, lehnt sich zurück und zieht den Knoten, bis er glüht | vorn, Gesicht frei |  |
+| Resonant Remedy | cw_resonantremedy | Uncommon | 4,7 | lässt beide Kugeln wie ein Glockenspiel zusammenschlagen; der grüne Ton läuft zum Ziel und geht durch es hindurch | vorn, Gesicht frei |  |
+| Lattice Shield | cw_latticeshield | Uncommon | 4,7 | rammt beide Kugeln in den Boden: vor der ganzen Gruppe wächst ein Zaun aus Pfosten und gekreuzten Ketten | vorn, Gesicht frei |  |
+| Lifeweave | cw_lifeweave | Uncommon | 4,7 | hebt beide Hände: zwei Stränge, grün und blau, winden sich als Doppelwendel um das Ziel | vorn, Gesicht frei |  |
+| Soothing Web | cw_soothingweb | Uncommon | 4,7 | kniet, legt beide Hände auf den Boden: ein Netz spannt sich unter der ganzen Gruppe, Tropfen aus Heillicht steigen auf | Hauptmotiv vorn, Kulisse hinten |  |
+| Steady Weave | cw_steadyweave | Uncommon | 4,7 | webt mit schnellen Griffen ein Kettenhemd auf den eigenen Leib, Reihe um Reihe vom Gürtel aufwärts | vorn, Gesicht frei |  |
+| Spare Thread | cw_sparethread | Uncommon | 4,7 | zieht sich ein Stück Reservekette aus dem Ärmel; zwei Seelen hängen daran und gleiten in ihre Brust | vorn, Gesicht frei |  |
+| Thread the Needle | cw_threadneedle | Uncommon | 4,7 | zielt mit der Kette als Nadel und stößt sie durch ein schwebendes Öhr aus Licht | Hauptmotiv vorn, Schein hinten |  |
+| Balanced Weave | cw_balancedweave | Uncommon | 4,7 | steht als Waage da: erst sinkt links, dann rechts, dann hängen beide Kugeln gleich hoch; um das Ziel kreuzen sich zwei Ringe | vorn, Gesicht frei |  |
+| Stitched Mantle | sf_gift_cw_def | Uncommon | 4,7 | schwingt sich einen blauen Mantel um die Schultern, die Nähte laufen zu, die Spange klickt | Hauptmotiv vorn, Kulisse hinten |  |
+| Taut Weave | cw_tautweave | Rare | 4,7 | spannt drei Ketten vor sich auf wie eine Harfe, streicht durch die Saiten: jede klingt, das Netz fängt an zu leuchten | vorn, Gesicht frei | Rahmen der Harfe ist dünn |
+| Shared Bulwark | cw_sharedbulwark | Rare | 4,8 | zieht mit beiden Armen an der Kette: vor dem Ziel fährt ein mannshoher Kettenschild hoch, Ketten laufen von ihm zu kleinen Schilden der anderen | vorn, Gesicht frei |  |
+| Restoring Weave | cw_restoringweave | Rare | 4,8 | wirft den Haken aus, zerrt zwei dunkle Knoten aus dem Ziel und zerreißt sie; helles Licht läuft in die Wunde nach | vorn, Gesicht frei |  |
+| Overflowing Grace | cw_overflowinggrace | Rare | 4,8 | gießt Heillicht ins Ziel, bis es überläuft: was zu viel ist, tropft herab und erstarrt zu Kettenschilden, die um es kreisen | vorn, Gesicht frei |  |
+| Unspool | cw_unspool | Rare | 4,8 | stellt eine Kettenspule neben sich, zieht mit aller Kraft: die Trommel rast, das Kettenende wickelt sich vor dem Ziel zu einem Wall | Hauptmotiv vorn, Kulisse hinten |  |
+| Kindred Bloom | cw_kindredbloom | Rare | 4,8 | pflanzt eine Kette in den Boden neben dem Ziel: sie wächst als Ranke, zwei Seelenblüten gehen auf, erst grün, dann blau | vorn, Gesicht frei |  |
+| Last Tether | cw_lasttether | Rare | 4,8 | hakt das Ziel an vier Ankerketten fest, die am Boden einrasten: es kann nicht mehr fallen | vorn, Gesicht frei |  |
+| Shared Pulse | cw_sharedpulse | Rare | 4,8 | schlägt an die Kette, die beide verbindet: an jedem Ende hängt ein Seelenanhänger, der Herzschlag läuft hin und verstärkt zurück, beide schlagen im selben Takt | vorn, Gesicht frei |  |
+| Barbed Knot | cw_barbedknot | Rare | 4,8 | knüpft vor sich einen Knoten, zieht ruckartig zu: ringsum springen Dornen heraus | vorn, Gesicht frei |  |
+| Guardian Network | cw_guardiannetwork | Epic | 4,7 | reißt beide Arme hoch: hinter der Gruppe spannt sich ein Netz aus Knotenkugeln auf, jeder Knoten entzündet sich und wirft sein Schild vor einen Helden | Hauptmotiv vorn, Kulisse hinten | Netz teils hinter den Energiekugeln |
+| Soul Retribution | cw_soulretribution | Epic | 4,8 | hinter ihr richtet sich die Seele aller Schläge auf, holt mit der Faust aus, stürzt über das Feld und hämmert auf den vordersten Gegner; die Kette in ihrer Hand hält sie | Seele hinter ihr, Faust vor dem Gegner | Arm wächst aus der Schulter der Seele, bleibt unter den Energiekugeln |
+| Harmonic Convergence | cw_harmonicconvergence | Epic | 4,8 | vier Ketten schießen über ihr zusammen und schließen eine Kugel ein: die Seelen darin werden eins, Strahl um Strahl geht an die Gruppe | Hauptmotiv vorn, Schein hinten |  |
+| Unbreakable Bond | cw_unbreakablebond | Epic | 4,8 | zwei Riesenglieder fahren von den Seiten her um das Ziel, eins von vorn, eins von hinten, und rasten vor der Brust ineinander: nichts geht mehr auf | geteilt: ein Riesenglied vorn, eins hinten, Gesicht frei |  |
+| Wellspring Thread | cw_wellspringthread | Epic | 4,8 | zieht mit beiden Händen eine Kette aus dem Boden: ein Brunnen aus Gliedern steigt um das Ziel, seine Fontäne steht vor jedem Zugbeginn neu | vorn, Gesicht frei |  |
+| Ever-Turning Spindle | cw_spindle | Epic | 4,8 | dreht ein großes Spinnrad an: der Faden läuft durch ihre Finger, und Karte um Karte webt sich Schild an Schild für die Gruppe | vorn, Gesicht frei |  |
+| Bastion of Threads | cw_bastionofthreads | Epic | 4,8 | stampft auf: vier Türme aus Kettengeflecht wachsen um das Ziel, Ketten spannen sich dazwischen zur Bastion | Hauptmotiv vorn, Kulisse hinten |  |
+| Loom of Souls | cw_loomofsouls | Epic | 4,8 | ein Webstuhl steht auf, zwei Seelenpaare schießen als Schiffchen hindurch, das Tuch mit den beiden Seelen darauf wächst Zeile um Zeile | vorn, Gesicht frei |  |
+| Perfect Union | cw_perfectunion | Legendary | 4,9 | zwei Seelen lösen sich aus den Kugeln, umtanzen einander vor ihr und werden zu einer goldenen Endlosschleife aus Gliedern | geteilt, läuft vorn und hinten um die Figur |  |
+| The Living Weave | cw_livingweave | Legendary | 4,8 | aus dem Kettenknoten neben ihr wächst auf dem freien Feld ein breiter Baum aus Ketten (steht dort ein Mitspieler, bleibt er unter dessen Energiekugeln), seine Blätter lösen sich und werden vor jedem Helden zum Schild | Baum auf freiem Feld, Schilde vor den Helden |  |
+| Reckoning Thread | cw_reckoningthread | Legendary | 4,8 | rings um den Gegner reißen Ketten aus dem Boden und schnüren ihn ein, ihre Kugeln wachsen über ihm zu Riesenseelen und schlagen von beiden Seiten zusammen; was darin steckte, kehrt zu ihr zurück | geteilt: Ketten vor und hinter dem Gegner, Seelen vorn |  |
+| Heart of the Network | cw_heartofnetwork | Legendary | 4,8 | über ihr formt sich ein Herz aus Ketten, es schlägt; mit jedem Schlag laufen Ketten zu allen Helden und pumpen Licht hinein | Hauptmotiv vorn, Schein hinten |  |
+| Aegis of the Bound | cw_aegisofthebound | Legendary | 4,8 | reißt die Arme auf: über der ganzen Gruppe schließt sich ein goldener Bogen, Ketten rasseln an seinen Pfeilern herab, wer gebunden ist, bekommt einen zweiten Schild | Hauptmotiv vorn, Kulisse hinten | Bogen teils hinter den Energiekugeln |
+| Unseverable | cw_unseverable | Legendary | 4,9 | eine goldene Kette liegt um das Ziel, eine Riesenschere schnappt zu und zerspringt an ihr | vorn, Gesicht frei |  |
+
+Bestehende eigene Angriffe bleiben: cw_resonantstrike, cw_crossstitch, cw_boundblow, sf_gift_cw_off, cw_networkpulse, cw_soulspear, cw_threadstorm.
+
+## Noten Runebinder und gemeinsame Karten in seiner Fassung (`card_anim/runebinder.js`)
+
+Bildsprache: Feder, Buch, Tinte und gezeichnete Runen. Eigenbewertung durch den Zeichner neben Thornwarden-Karten gleicher Seltenheit, vergrößert angesehen.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Soul Spark | soulspark | Common | 4,7 | schreibt drei schnelle Striche, die Tinte ballt sich zu einem kleinen Geist mit Augen, der den Gegner anspringt | vorn, Gesicht frei |  |
+| Soul Lash | sb_soullash | Common | 4,7 | holt mit der Feder über die Schulter aus, ein Band aus Tinte peitscht heraus; aus dem Spritzer läuft die Farbe als Buchschild zum schwächsten Helden | vorn, Gesicht frei |  |
+| Soul Siphon | sb_soulsiphon | Common | 4,7 | sticht die Feder in die Luft vor dem Gegner und saugt ihm die Farbe aus wie Tinte; damit schreibt er dem schwächsten Helden ein Heilzeichen | vorn, Gesicht frei |  |
+| Spirit Veil | sb_spiritveil | Common | 4,7 | reißt Seiten aus dem Buch: sie wirbeln zum Verbündeten und legen sich als Hülle aus beschriebenem Pergament um ihn, vorn und hinten | geteilt, läuft vorn und hinten um die Figur |  |
+| Kindred Shield | sb_kindredshield | Common | 4,7 | zeichnet zwei gleiche Schildrunen mit einem Strich; beide werden zu Schilden, ein Tintenfaden hält sie zusammen | vorn, Gesicht frei |  |
+| Shared Insight | sb_sharedinsight | Common | 4,7 | schlägt das Buch auf: auf der Seite öffnet sich ein gezeichnetes Auge, die Seite löst sich und fliegt zum Ziel | vorn, Gesicht frei |  |
+| Spirit Mend | sb_spiritmend | Common | 4,7 | schreibt dem Ziel ein grünes Kreuz an die Brust und streicht die dunkle Rune daneben durch, sie zerbröselt | vorn, Gesicht frei |  |
+| Etched Strike | rb_etchedstrike | Common | 4,7 | schreibt die Kantenrune, sie streckt sich zur glühenden Klinge und fährt dem Gegner mitten hinein | vorn, Gesicht frei |  |
+| Glyph Burst | rb_glyphburst | Common | 4,7 | das Buch schleudert den Runenstern über die Gegner, er zerplatzt dort und auf jeden regnen drei glühende Zeichen | vorn, Gesicht frei | der Stern steht kurz vor dem mittleren Gegner |
+| Whetting Glyph | rb_whettingglyph | Common | 4,7 | zieht die Federspitze an einer schwebenden Klinge entlang wie einen Wetzstein: Funken, dann leuchtet der Pfeil darauf | vorn, Gesicht frei |  |
+| Shield Sigil | rb_shieldsigil | Common | 4,7 | schreibt das Schutzzeichen, die Tinte zieht einen Schildrand darum; mit der flachen Feder schiebt er ihn vor den Schützling | vorn, Gesicht frei |  |
+| Quickening Glyph | rb_quickeningglyph | Common | 4,7 | tippt die Sanduhr an: sie kippt, der Sand schießt als Blitz heraus und fährt in die Karte | vorn, Gesicht frei |  |
+| Widening Sigil | rb_wideningsigil | Common | 4,7 | zieht einen Kreis in die Luft: drei Runenringe laufen auseinander, vier Pfeile treiben sie; ein kleiner Schild bleibt bei ihm | vorn, Gesicht frei |  |
+| Mending Glyph | rb_mendingglyph | Common | 4,7 | ritzt das Kreuz in ein Steinherz, es wird warm und schlägt, dann trägt ein Stups es zum Verwundeten | vorn, Gesicht frei |  |
+| Coiled Glyph | rb_coiledglyph | Common | 4,7 | wickelt eine Tintenspirale um das Ziel, drückt sie zusammen, sie schnellt hoch und bleibt gespannt | Hauptmotiv vorn, Kulisse hinten |  |
+| Retrace | rb_retrace | Common | 4,7 | fährt eine verblasste Rune noch einmal nach, Strich für Strich kommt die Farbe zurück; ein goldener Pfeil schließt den Kreis | vorn, Gesicht frei |  |
+| Keen Sight | rb_keensight | Uncommon | 4,7 | hält das Buch vor sich, aus den Seiten fällt ein roter Lichtkegel übers Feld: das Fadenkreuz tastet die Gegner ab und rastet auf dem vordersten ein | Fadenkreuz vor den Gegnern, Kegel unter ihnen |  |
+| Deep Etch | rb_deepetch | Uncommon | 4,7 | kniet nieder und gräbt mit der Feder einen Ring tief in den Boden: Erde und Steine fliegen, die Furche glüht, aus ihr steigt die Klingenrune, vier Ladungen flammen am Rand auf | vorn, Gesicht frei |  |
+| Flurry Sigil | rb_flurrysigil | Uncommon | 4,7 | drei schnelle Schnitte mit der Feder, jeder lässt eine Geisterklinge stehen; der Fächer dreht sich auf und jagt los | vorn, Gesicht frei |  |
+| Rewrite | rb_rewrite | Uncommon | 4,7 | reißt die alte Seite aus dem Buch und wirft sie zerknüllt hinter sich; über dem leeren Blatt wirbeln drei frische Runen, eine bleibt groß stehen | vorn, Gesicht frei |  |
+| Shift Sigil | rb_shiftsigil | Uncommon | 4,7 | bückt sich zum Stapel abgelegter Karten neben sich, angelt mit der Feder ein Siegel heraus, schwingt es an einem Lichtfaden vor sich herum und setzt es in die neue Karte | vorn, Gesicht frei |  |
+| Etched Barrier | rb_etchedbarrier | Uncommon | 4,7 | schreibt auf den Boden, stampft auf: vor dem Ziel wächst eine Mauer, in jedem Stein glimmt das Schutzzeichen | vorn, Gesicht frei |  |
+| Hurried Script | rb_hurriedscript | Uncommon | 4,7 | rollt eine Schriftrolle auf, der Blitz schreibt sich von allein, er schnippt sie dem Ziel zu | vorn, Gesicht frei |  |
+| Rallying Glyph | rb_rallyingglyph | Uncommon | 4,7 | rammt ein Banner neben sich in den Boden, der Pfeil darauf leuchtet und steigt über jedem Helden auf | vorn, Gesicht frei |  |
+| Keen Engraving | sf_gift_rb_off | Uncommon | 4,7 | Meißelgeste: er treibt die Feder einen Metallbarren entlang, ein Span rollt sich auf, zwei Klingen kreuzen sich | vorn, Gesicht frei |  |
+| Steadfast Engraving | sf_gift_rb_def | Uncommon | 4,7 | ein Wappenschild auf einem kleinen Amboss, zwei Striche hinein, dann hebt er sich vor ihn | vorn, Gesicht frei |  |
+| Mirror Glyph | rb_mirrorglyph | Rare | 4,8 | hält der Rune einen Spiegel hin: das Spiegelbild tritt als zweiter Stein heraus | vorn, Gesicht frei |  |
+| Surge Glyph | rb_surgeglyph | Rare | 4,8 | steckt die Feder in den Himmel wie ein Schwert und haut sie in den Runenstein: der Blitz fährt hinein, drei Pfeile schießen übereinander aus dem Stein, jeder größer | vorn, Gesicht frei |  |
+| Runic Renewal | rb_runicrenewal | Rare | 4,8 | gießt leuchtende Tinte aus dem Fläschchen über den Kopf des Verbündeten; drei erloschene Runen um ihn füllen sich | vorn, Gesicht frei |  |
+| Greater Inscription | rb_greaterinscription | Rare | 4,8 | führt das große Siegel mit beiden Händen nach unten: ein goldener Stempel drückt sein Zeichen in die Luft, die Rune wird doppelt so groß | Hauptmotiv vorn, Schein hinten |  |
+| Enduring Glyphs | rb_enduringglyphs | Rare | 4,8 | drei Prägungen steigen aus dem Buch und umkreisen ihn: bei jeder Runde springt ein Ladepunkt hinzu | vorn, Gesicht frei |  |
+| Scatterglyph | rb_scatterglyph | Rare | 4,8 | schleudert den Stern hoch, er platzt: fünf Splitterrunen fliegen auf Bahnen auseinander, zwei finden ihre Karten | vorn, Gesicht frei |  |
+| Perfect Etching | rb_perfectetching | Rare | 4,7 | breitet die Arme aus: hinter ihm zeichnen vier Lichtfedern gleichzeitig einen makellosen Kreis mit Dreieck, links und rechts rasten Präzision und Eile ein | Kreis hinter ihm, Plaketten vorn |  |
+| Lightened Load | rb_lightenedload | Rare | 4,7 | jedem Helden hebt sich der schwere Rucksack von den Schultern, bekommt Flügel und flattert hoch | vorn, Gesicht frei | Tasche liegt teils vor der Schulter |
+| Runic Preservation | rb_runicpreservation | Rare | 4,8 | stülpt eine Glasglocke über den Runenstein, sie schließt mit einem hellen Ton, innen glimmt die Rune weiter | vorn, Gesicht frei |  |
+| Runic Convergence | rb_runicconvergence | Epic | 4,8 | ein schwerer Prägestempel fällt auf zwei Karten zugleich, beide tragen dieselbe Rune, ein Lichtfaden verbindet sie | vorn, Gesicht frei |  |
+| Doubled Glyph | rb_doubledglyph | Epic | 4,8 | zwei Klingen kreuzen sich vor ihm, die eine graviert er mit der Feder, die andere mit bloßem Blick: beide zünden zugleich | Hauptmotiv vorn, Schein hinten |  |
+| Glyphwall | rb_glyphwall | Epic | 4,9 | vier Runentafeln steigen vor der Gruppe aus dem Boden und rücken zur Wand zusammen, jede Tafel entzündet ihre Rune | vorn, Gesicht frei |  |
+| Storm of Glyphs | rb_stormofglyphs | Epic | 4,8 | wirft eine Handvoll Zeichen hoch: der Runensturm dreht sich um ihn, drei Klingenrunen lösen sich und schlagen in Karten ein | vorn, Gesicht frei |  |
+| Living Script | rb_livingscript | Epic | 4,8 | aus der offenen Schriftrolle wächst eine Ranke aus Tinte, an ihr öffnen sich Runen als Blüten und eine Blume | Hauptmotiv vorn, Schein hinten |  |
+| Gathered Glyphs | rb_gatheredglyphs | Epic | 4,8 | stellt einen Kessel hin: überall lösen sich alte Runen vom Boden, werden hineingezogen und quellen als ein Licht zurück in seine Hand | vorn, Gesicht frei |  |
+| Echo Inscription | rb_echoinscription | Legendary | 4,8 | ein schwarzer Runenstein wächst aus dem Boden; der Schlag mit der Feder lässt sein Zeichen dreimal nachhallen, jeder Nachhall fährt in die Karte | vorn, Gesicht frei |  |
+| Eternal Inscription | rb_eternalinscription | Legendary | 4,8 | ein Riesenschwert rammt in den Boden; mit weiten Zügen brennt er vier Runen die Klinge hinauf, eine goldene Unendlichkeit läuft als Federzug mit an- und abschwellendem Strich um sie, vorn und hinten, und die Klinge wächst zweimal | Schleife geteilt, vorn und hinten um die Klinge |  |
+| Master Engraver | rb_masterengraver | Legendary | 4,9 | eine riesige goldene Feder folgt seiner Hand und graviert drei Klingen in einem Zug, danach steht über ihm das Meisterzeichen | vorn, Gesicht frei |  |
+| Spreading Script | rb_spreadingscript | Legendary | 4,8 | stößt das Tintenfass um: die Tinte bäumt sich auf, wird zu einem Fächer beschriebener Karten und fegt zu jedem Helden | vorn, Gesicht frei |  |
+| Waking Glyphs | rb_wakingglyphs | Legendary | 4,8 | vier Steingesichter heben sich hinter der Gruppe, er pocht mit der Feder: nacheinander schlagen sie die Augen auf und ihr Blick weckt jeden Helden | Steingesichter hinten in den Lücken zwischen den Helden, Blick vorn |  |
+| Masterpiece Etching | rb_masterpiece | Legendary | 4,8 | vor dem Meistersiegel schwebt eine große Klinge; eine riesige goldene Feder folgt seiner Hand und zieht eine glühende Gravur von Heft bis Spitze, dann schlagen Schärfe und Eile ein und die Krone senkt sich darauf | großes Hauptmotiv auf freiem Feld vor den Helden, Schein hinten |  |
+
+Bestehende eigene Angriffe bleiben: rb_crackingblow, rb_honingstrike, rb_faultlinestrike, rb_sunderingedge, rb_codexstrike, rb_shatteringverdict.
+
 ## Stand je Subklasse
 
 Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).

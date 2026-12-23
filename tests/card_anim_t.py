@@ -25,9 +25,13 @@ async def fight(p, on, **o):
     V.GAME = G_ON if on else G_OFF; V.scripts = lambda q: S0(q) + ('\n' + CODE if on and not BUILT else ''); b, pg = await V.open_game(p, {'foes': ['oakshield', 'dewlily', 'reedarcher'], 'party': [HERO], 'specs': [SP], **o}); pg.on('pageerror', lambda e: ERR.append(str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and ERR.append(m.text[:300])); await pg.evaluate(LOG); return b, pg
 CLEAN = "()=>({ca:document.querySelectorAll('.ca-l').length, live:[...CANIM.LIVE].filter(q=>q.d.isConnected).length, busy:heroList().filter(h=>HATK.busy(h)).length, gx:document.querySelectorAll('.gxl.enatk>*').length, an:document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest('.ca-l')).length})"
 async def clean(pg, n, ms=3200):
-    n0 = await pg.evaluate("async ()=>{ for(let i=0;i<900&&window.PEND>0;i++){ const b=document.querySelector('#bmSkip'); if(b){ S.busy=false; b.click(); } await CLK.step(33); if(i%8===7) await new Promise(r=>{ const c=new MessageChannel(); c.port1.onmessage=r; c.port2.postMessage(0); }); } return window.PEND||0; }")     # erst wenn alle gespielten Karten fertig sind (hoechstens 30 s Spielzeit), dann nachlaufen lassen
+    n0 = await pg.evaluate("async ()=>{ for(let i=0;i<900&&(window.PEND>0||S.phase==='enemy');i++){ const b=document.querySelector('#bmSkip'); if(b){ S.busy=false; b.click(); } await CLK.step(33); if(i%8===7) await new Promise(r=>{ const c=new MessageChannel(); c.port1.onmessage=r; c.port2.postMessage(0); }); } return window.PEND||(S.phase==='enemy'?'Gegnerzug laeuft':0); }")     # erst wenn alle gespielten Karten und ein laufender Gegnerzug fertig sind (hoechstens 30 s Spielzeit), dann nachlaufen lassen
     chk('alle Karten fertig vor ' + n, not n0, n0)
-    await steps(pg, ms, 33); await pg.wait_for_timeout(400); c = await pg.evaluate(CLEAN); chk('aufgeraeumt ' + n, not any(c.values()), c)
+    for v in range(4):       # endet der Zug waehrend des Nachlaufens, greifen die Gegner gerade an: erst danach messen. Reste muessen auch dann weg sein
+        r0 = await pg.evaluate('()=>[S.round,S.phase]'); await steps(pg, ms, 33); await pg.wait_for_timeout(400); r1 = await pg.evaluate('()=>[S.round,S.phase]')
+        if r0 == r1 or v == 3: break
+        print(f'  {n}: Gegnerzug waehrend der Messung ({r0} -> {r1}), Stand dabei', await pg.evaluate(CLEAN)); await pg.evaluate("async ()=>{ for(let i=0;i<900&&S.phase==='enemy';i++) await CLK.step(33); }")
+    c = await pg.evaluate(CLEAN); chk('aufgeraeumt ' + n, not any(c.values()), c)
 CARDS_ = "([s])=>Object.keys(CARDS).filter(k=>{const c=CARDS[k];return (CANIM.DEF[s]&&CANIM.DEF[s][k])||(c.char&&!c.spec&&(SPECS[c.char]||[]).some(x=>x.id===s)&&CANIM.DEF[c.char]&&CANIM.DEF[c.char][k]&&CANIM.find({spec:s},k));})"
 async def zeit(p):
     b, pg = await fight(p, 1); K = await pg.evaluate(CARDS_, [SP]); await b.close(); mx = 0; K = K if not os.environ.get('CARDS') else os.environ['CARDS'].split(',')

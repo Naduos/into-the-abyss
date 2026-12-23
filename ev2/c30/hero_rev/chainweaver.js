@@ -65,7 +65,7 @@ function svg(){
 /* ---------- Steuerung ---------- */
 
 const RND = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-function solve(c){ const g = k => c[k] || 0, T = body(J, c), H = T.torso, ph = c.ph * W2, cl = g('cloth'), hr = g('hair'), op = 1 - g('fade');
+function solve(c){ const g = k => c[k] || 0, T = HR6.arms(body(J, c), J, {vR:c.bfr, vL:c.bfl}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), hr = g('hair'), op = 1 - g('fade');
   T.fig = {op}; T.fgh = {op}; T.glim = {op:Math.max(0, Math.min(1, g('glim')))};
   for(const s of ['L', 'R']){ const h = J['ha' + s], sw = g('s' + s) + g('w' + s), b = {p:h, P:T['hand' + s].P, a:0}; chain(T, b, 'c' + s, [h, [h[0], h[1] + CL], [h[0], h[1] + CL * 2 - 2]], [sw * .7 + 2.4 * Math.sin(ph - (s === 'L' ? .6 : 0)), g('w' + s) * .7 + 2 * Math.sin(ph - 1.2), g('w' + s) * .3]);
     T['c' + s + '0'].a += g('o' + s); T['c' + s + '1'].a += g('o' + s); T['c' + s + '2'].a += g('o' + s); T['c' + s + '1'].P = on(T['c' + s + '0'], [h[0], h[1] + CL]); T['c' + s + '2'].P = on(T['c' + s + '1'], [h[0], h[1] + CL * 2 - 2]);
@@ -81,7 +81,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, c), H = T.torso, ph = c
   for(let i = 0; i < 12; i++){ const x = 34 + RND(i, 1) * 54, y = 146 - i / 11 * 74, u = Math.max(0, Math.min(1, (g('mist') - i / 11 * .4) / .55)), e = 1 - (1 - u) * (1 - u), s = .6 + RND(i, 4) * .5; T['sm' + i] = {p:[0, 0], P:[x + 6 + (RND(i, 5) - .6) * 26 * e, y + 6 - (16 + RND(i, 6) * 26) * e], a:(RND(i, 8) - .5) * 50 * e, sx:(.4 + e) * s, sy:(.4 + e) * s, op:u > 0 && u < 1 ? .8 * Math.sin(Math.PI * Math.min(1, u * .82 + .18)) : 0}; }
   const hp = g('heap'); T.heap = {p:[60, 156], P:[60, 156 - g('hpy')], a:0, sx:c.hps ? 2 - c.hps : 1, sy:g('hps') || 1, op:hp}; T.shw = {p:[58, 157], P:[58, 157], a:0, sx:1 - .3 * g('fade')};
   return T; }
-const FIG = {key:'chainweaver', hard:/./, T:4, J, solve, svg,
+const FIG = {key:'chainweaver', arms:1, hard:/./, T:4, J, solve, svg,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) + .7 * b * k; c.hx = (c.hx || 0) + .5 * Math.sin(w) * k; c.ts = (c.ts || 0) + .018 * b * k; c.sur = (c.sur || 0) + .6 * b * k; c.sul = (c.sul || 0) + .5 * b * k; c.tw = (c.tw || 0) + .8 * Math.sin(w - .3) * k; c.hd = (c.hd || 0) + 1.4 * Math.sin(w - 1) * k; c.ly = (c.ly || 0) + 1.6 * Math.sin(w - .7) * k; c.ry = (c.ry || 0) + 1.3 * Math.sin(w - 1.3) * k; const q = c.ph % 1; c.lid = (c.lid || 0) + (q > .6 && q < .635 ? 1 : 0) * k; },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .6, w:7.4, z:.28, g:1.4}, hair:{src:c => (c.hx || 0) + (c.tw || 0) * .5 + (c.hd || 0) * .5, w:6.4, z:.3, g:1.3}, wL:{src:c => (c.lx || 0) + (c.hx || 0), w:7.6, z:.2, g:2}, wR:{src:c => (c.rx || 0) + (c.hx || 0), w:7.2, z:.2, g:2}}, clips:{}};
 const K = FIG.clips;

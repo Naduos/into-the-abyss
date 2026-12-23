@@ -71,7 +71,7 @@ function svg(){
 /* ---------- Steuerung ---------- */
 const NIB = [0, 18.6], WC = [6, 100];   // Federspitze, Mitte der geschriebenen Rune
 const RND = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-function solve(c){ const g = k => c[k] || 0, T = body(J, c, {plR:g('plR')}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), op = 1 - g('fade');
+function solve(c){ const g = k => c[k] || 0, T = HR6.arms(body(J, c, {plR:g('plR')}), J, {vR:c.bfr, vL:c.bfl}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), op = 1 - g('fade');
   T.fig = {op}; T.shoe = {op:1};
   [0, 1, 2].forEach(i => { const s = T['sk' + i] = skirt([39, 62, 87][i], 157, 104, g('hx'), g('hy'), cl * [1, .5, .9][i] + [1.2, .4, 1][i] * Math.sin(ph - .9 - i * .7)); });
   T.mk0 = {...T.sk0}; T.mk1 = {...T.sk2}; T.lobR = {...T.armR}; T.lobL = {...T.armL}; T.mant = {p:[68, 78], P:on(H, [68, 78]), a:H.a - cl * .3, sy:H.sy};
@@ -97,7 +97,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, c, {plR:g('plR')}), H =
   T.shw = {p:[62, 157], P:[62, 157], a:0, sx:1 - .3 * g('fade')};
   return T; }
 
-const FIG = {key:'runebinder', hard:/./, step:/^rn[LRFK]$/, T:4.8, J, solve, svg,
+const FIG = {key:'runebinder', arms:1, hard:/./, step:/^rn[LRFK]$/, T:4.8, J, solve, svg,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) + .5 * b * k; c.hx = (c.hx || 0) + .35 * Math.sin(w) * k; c.ts = (c.ts || 0) + .02 * b * k; c.sur = (c.sur || 0) + .7 * b * k; c.sul = (c.sul || 0) + .7 * b * k; c.tw = (c.tw || 0) + .6 * Math.sin(w - .3) * k; c.hd = (c.hd || 0) + 1.2 * Math.sin(w - 1) * k; c.ly = (c.ly || 0) + 1 * Math.sin(w - .8) * k; c.ry = (c.ry || 0) + .9 * Math.sin(w - 1.2) * k; c.ra = (c.ra || 0) + 1.4 * Math.sin(w - 1.5) * k; const q = c.ph % 1; c.ex = (c.ex || 0) + (q > .3 && q < .7 ? .9 : -.4) * k; c.lid = (c.lid || 0) + (q > .72 && q < .755 ? 1 : 0) * k; },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .6, w:7, z:.32, g:1.2}, hair:{src:c => (c.hx || 0) + (c.tw || 0) * .5 + (c.hd || 0) * .6, w:6.6, z:.3, g:.8}}, clips:{}};
 /* Seitenfolge je Abspielen neu gemischt: Ruheseite, n - 1 verschiedene Doppelseiten, wieder Ruheseite. blank = Seite, auf die er schreibt */
