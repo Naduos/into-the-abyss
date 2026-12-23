@@ -86,7 +86,10 @@ M.riposte = {D:640, at:'back', dx:-2, reach:['sw', ...PT], tr:J(BACKGO, {sx:[[16
   fx(c){ snd('atk:shadow'); const z = c.z, [x, y] = foot(c, .5), g = c.R.G; puff(c, x, y - 14 * z, 5, 0, 1.35); puff(c, x + g[0], y + g[1] - 14 * z, 5, 34, 1.35); puff(c, x + g[0], y + g[1] - 14 * z, 5, 322, 1.35); puff(c, x, y - 14 * z, 5, 358, 1.35);
     X.trail(c, {part:'sw', a:[28, 158], b:PT, t0:92, t1:138, w:.8, fade:170, col:'#cfd6e4', core:'#ffffff'}); },
   hit(c, b){ const z = c.z, m = c.clip.mir ? 180 : 0; X.cut(b.cx, b.cy, 1.45 * z, m ? 62 : 118, '#e8ecf6', {w:12, ms:230}); X.flash(b.cx, b.cy, 1.25 * z, '#e8c868', {k:7, ms:180}); X.debris(b.cx, b.cy, {z, n:8, sh:['spark', 'scrap'], col:['#cfd6e4', '#e8c868', '#ffffff'], size:1.5, dir:m, spread:150, v:80, aim:1, g:50}); quake(3, 130); }};
-X.near(D, ['riposte']); X.near(M, ['riposte']);
+/* Hinter den Letzten nur, wenn dort die ganze Figur auf die Buehne passt (gemessen vom Ruecken des Helden bis zum aeussersten Federn-/Leuchterrand); sonst gespiegelt von vorn */
+const roomy = (C, need) => { const B = C.riposte, F = {...B, mir:1, at:'front', dx:-B.dx * .5, tr:{...B.tr, fl:B.tr.fl.map(k => [k[0], Math.abs(k[1]), ...k.slice(2)])}};
+  Object.defineProperty(C, 'riposte', {enumerable:true, get(){ try { const L = formationLiving(), b = L.length && ENATK.box(L[L.length - 1]), g = document.getElementById('stage'), x0 = g ? Math.max(0, g.getBoundingClientRect().left) : 0; return b && b.back - x0 < need * ENATK.zz() ? F : B; } catch(x){ return F; } }}); };
+roomy(D, 268); roomy(M, 250);
 
 const D0 = DEF.phantomduel = {dust:'#b8c8e8', clip:D, rig(v){ const m = /^masterhouse/.test(v.dataset.eaSig || ''); D0.clip = m ? M : D; D0.dust = m ? '#c8bcd8' : '#b8c8e8'; return m ? rigM(v) : rigD(v); }};
 })();
