@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 D = V.C30 + 'card_anim/'; COL = {'common': '#cfd6e0', 'uncommon': '#7fe08a', 'rare': '#6fb6ff', 'epic': '#c98aff', 'legendary': '#ffb84a'}
 BUILT = 'window.CANIM' in (_t := open(V.GAME, encoding='utf-8').read()) or 'CANIM = ' in _t; del _t     # im Spiel eingebaut: nichts nachladen
 PLAY = r"""(o)=>{ const L=heroList(), h=L.find(x=>x.spec===o.spec)||L[0], E=S.enemies.filter(e=>!e.dead), D=CARDS[o.card]; h.energy=8; L.forEach(x=>{ x.block=0; x.hp=Math.round(x.maxHp*.7); for(const k in x.status) delete x.status[k]; }); h.status.thorns=o.thorns==null?6:o.thorns; if(o.block) h.block=o.block; E.forEach(e=>{ e.hp=e.maxHp=o.hp||500; if(o.eblock) e.block=o.eblock; }); if(o.pre) eval(o.pre); L.concat(E).forEach(updateUnit);
- h.hand.length=0; h.hand.push({key:o.card,id:'t'+Math.random(),gems:o.gems||[]}); renderHand(); S.busy=false; const s=stats(h.hand[0]), ally=L.filter(x=>x!==h&&!x.dead)[(o.ally||1)-1]; const t=D.allyTarget?(o.self||!ally?h:ally):E[o.target||0]; playCard(h,0,t); return [D.name,D.rarity,D.type]; }"""
+ h.hand.length=0; h.hand.push({key:o.card,id:'t'+Math.random(),gems:o.gems||[]}); renderHand(); S.busy=false; const s=stats(h.hand[0]), ally=L.filter(x=>x!==h&&!x.dead)[(o.ally||1)-1]; const t=D.allyTarget&&o.target==null?(o.self||!ally?h:ally):E[o.target||0]; playCard(h,0,t); return [D.name,D.rarity,D.type]; }"""
 async def main():
     o = json.load(open(sys.argv[1])); out = sys.argv[2]; built = o.get('canim') or BUILT
     s0 = V.scripts; V.scripts = lambda q: s0(q) + ('' if built else '\n' + '\n'.join(open(D + f + '.js').read() for f in ['core', 'props'] + o.get('files', ['templar'])))

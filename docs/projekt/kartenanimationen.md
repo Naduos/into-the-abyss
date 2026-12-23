@@ -239,6 +239,148 @@ CANIM.reg('templar', {
 | Combo: Two-Blade Verdict | sq_crosscut | Legendary | 4,8 | Urteil der zwei Klingen: die erste zieht einen großen roten Strich, die zweite kreuzt ihn, dann glüht das Kreuz auf und bricht |  |
 | Thousand Cuts | thousandcuts | Legendary | 4,9 | acht Schnitte aus wechselnden Winkeln, jeder bleibt als Lichtspur stehen, beim letzten gehen alle auf |  |
 
+## Noten Celestial (`card_anim/celestial.js`)
+
+Jede Karte in Licht und Zorn, vergrößert angesehen (Wald, zwei Helden), dazu Stichproben in der Nacht, mit Mitspieler vor und hinter ihr, Ziel Ritter, Schützin und sie selbst, Gegner links, Mitte, rechts und als großer Boss. Zweite Runde: jede Karte darauf geprüft, was vor und was hinter der Figur liegt. Eigenbewertung durch den Zeichner, neben Thornwarden-Karten gleicher Seltenheit gehalten. Maßstab: Thornwarden = 5. Die Note gilt für die schwächere der beiden Gestalten.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Celestial Mend | celmend | Common | 4,7 | gibt den Stern aus ihrer Hand weiter, er sinkt in die Brust. Zorn: die flache Hand brennt sich als Abdruck ein | Licht: Stern vorn auf der Brust, er ist die Heilung. Zorn: Brandhand vorn, Flammen hinten | kleine Geste, der Stern trägt den Moment |
+| Starlit Renewal | starlit | Common | 4,7 | drei kleine Sterne lösen sich aus der Hand und bleiben als Reigen um den Schützling. Zorn: drei Glutsplitter bohren sich ein und glimmen nach | Licht: drei Sterne geteilt, sie kreisen. Zorn: Dornen und Glut vorn, sie stecken im Gegner |  |
+| Astral Remedy | astralremedy | Common | 4,7 | zieht mit zwei Fingern einen Schattenwurm heraus, er zerplatzt in ihrer Hand zum Stern. Zorn: reißt dem Gegner einen glühenden Strang aus der Brust | Licht: Schatten vorn, er kommt aus dem Körper. Zorn: Strang hinter den Mitspielern, Haken vorn | Zorn: nur ein glühender Strang, kurz |
+| Holy Spark | holyspark | Common | 4,7 | schnippt einen Lichtfunken in den Gegner. Zorn: schlägt ihm die Glut mit der Kralle ein | Beide: Funke fliegt hinter Mitspielern, Einschlag vorn |  |
+| Blessing of the Stars | starblessing | Common | 4,8 | zeichnet mit erhobener Hand einen Stern, er fällt herab und klappt hinter dem Schützling groß auf. Zorn: ein glühender Stern spießt den Gegner auf | Licht: großer Stern geteilt mit Fenster fürs Gesicht. Zorn: Einschlag vorn, Schein hinten |  |
+| Angelic Veil | angelicveil | Common | 4,8 | ein Flügelschlag schickt einen Schleier los, er hängt sich hinter und um den Schützling. Zorn: Asche schlägt über dem Gegner zusammen | Licht: Schleier geteilt, Gesicht frei. Zorn: Vorhang geteilt, vorn durchscheinend, bei Bossen stärker | Zorn: das Auge auf dem Gegner ist die Debuff-Animation des Spiels, nicht die der Karte |
+| Guiding Light | guidinglight | Common | 4,7 | hebt den Stern hoch wie ein Leuchtfeuer, Strahlen drehen sich, der Kegel zieht über die Gruppe. Zorn: aus der Hand lodert eine Fackel | Beide: Kegel hinter den Gegnern (Licht), Stern an der Hand vorn | Kegel weich, zieht über die Gruppe |
+| Sacred Flame | sacredflame | Common | 4,7 | eine helle Flamme steigt unter dem Gegner auf. Zorn: dieselbe Flamme schlägt schwarzrot und höher | Beide: Flamme geteilt, Zungen vorn nur am Fuß |  |
+| Astral Infusion | astralinfusion | Common | 4,8 | neigt die Hand und gießt Licht über den Schützling, am Boden spritzt es als Krone hoch. Zorn: flüssige Glut läuft über den Gegner | Beide: Guss geteilt, vorn fließt er am Körper herab |  |
+| Hymn of Dawn | hymndawn | Common | 4,8 | schlägt den Stab an wie eine Glocke, helle Klangbögen tragen eine halbe Sonne heran. Zorn: die Glocke dröhnt, eine rote Halbsonne reißt den Boden auf | Beide: halbe Sonne geteilt, Strahlen ragen seitlich heraus |  |
+| Quiet Vespers | quietvespers | Common | 4,7 | senkt das Haupt und schließt die Flügel, drei Kerzen brennen ruhig auf. Im Zorn fällt dabei die Glut in Schuppen von ihr ab | Licht: Kerzen vorn im Halbkreis um ihn. Zorn: dieselben Kerzen um sie selbst | ruhig, Kerzen schmal |
+| Greater Celestial Mend | greatermend | Uncommon | 4,8 | hält den Stern mit gestreckten Armen über sich, er wird groß und geht als Säule auf den Schützling nieder | Licht: Stern vorn, Säule geteilt und vorn schwach. Zorn: Säule vorn, Stoß hinten |  |
+| Eternal Radiance | eternalradiance | Uncommon | 4,8 | legt einen Lichtkranz um den Schützling, der viermal atmet. Zorn: ein Feuerreif zieht sich viermal enger | Beide: Ringe geteilt, sie laufen um den Körper |  |
+| Cleansing Ray | cleansingray | Uncommon | 4,8 | der Stab zeigt nach oben, ein breiter Lichtschacht wandert über den Schützling und brennt das Dunkel von ihm ab. Zorn: der Strahl kommt rot aus dem Boden | Licht: Strahl geteilt, vorn halb durchsichtig. Zorn: Strahl hinten, Flammenspur vorn |  |
+| Seraphic Protection | seraphicprot | Uncommon | 4,8 | zwei Flügel aus Licht wachsen hinter dem Schützling und schließen sich um ihn. Zorn: verbrannte Schwingen klammern den Gegner ein | Beide: Schwingen geteilt, Spitzen schließen vorn, Gesicht frei | Zorn: das Auge auf dem Gegner ist die Debuff-Animation des Spiels |
+| Light of Conviction | lightconviction | Uncommon | 4,7 | richtet die Hand aus: ein gerader Strahl fährt in den Gegner. Zorn: der Strahl schneidet rot | Beide: Strahl hinter Mitspielern, Lanze steckt vorn | Zorn: beim kritischen Treffer überstrahlt der Lichtblitz des Spiels den Einschlag |
+| Astral Convergence | astralconv | Uncommon | 4,8 | von beiden Seiten treiben zwei Sterne aufeinander zu und werden im Schützling eins. Zorn: zwei Feuerbälle zermalmen den Gegner | Beide: Sterne laufen von hinten zusammen und treffen vorn |  |
+| Dawn's Embrace | dawnembrace | Uncommon | 4,8 | zwei Bänder aus Morgenlicht legen sich wie Arme um den Schützling. Zorn: glühende Bänder schnüren den Gegner ein | Beide: Bänder geteilt, sie umschlingen den Körper |  |
+| Starbound Promise | starbound | Uncommon | 4,8 | aus ihrer Hand steigt ein Bogen aus sieben verbundenen Sternen über den Schützling und schließt sich mit einem Reif. Zorn: eine glühende Kette spannt sich zum Gegner | Beide: Sternkranz geteilt. Zorn: Kette hinter Mitspielern |  |
+| Fractured Halo | fracturedhalo | Uncommon | 4,7 | ihr Heiligenschein wird groß, bekommt Risse und bleibt als kreisende Bruchstücke stehen | Beide: Reif hinter dem Kopf (er gehört dorthin), Splitter vorn | das Auswahlfenster des Spiels dunkelt die Szene ab |
+| Twin Stars | twinstars | Uncommon | 4,8 | zwei ungleiche Sterne, gold und blau, tanzen umeinander und klappen nacheinander hinter dem Schützling zu großen Sternen auf. Zorn: zwei Krallenhiebe über Kreuz | Licht: zwei Sterne geteilt mit Fenster. Zorn: Einschläge vorn, Schein hinten |  |
+| Patient Light | c3_patientlight | Uncommon | 4,8 | hält ein kleines Licht in beiden Händen, bis es ganz ruhig brennt, und lässt es langsam hinüberschweben. Zorn: die Glut wartet am Gegner und geht dann hoch | Licht: Laterne vorn. Zorn: Laterne vorn, Glut am Boden vorn |  |
+| Soulforged Halo | sf_g_soulforgedhalo | Uncommon | 4,8 | zwei Hammerschläge mit dem Stab, ein frisch geschmiedeter Reif sinkt über den Schützling. Zorn: der Reif fliegt als Klinge, hin und zurück | Beide: Reif geteilt über dem Kopf, vordere Kante vor der Stirn |  |
+| Starforged Aegis | sf_g_starforgedaegis | Uncommon | 4,8 | acht Sternplatten fügen sich hinter dem Schützling zu einem großen Schild | Beide: Schildstern geteilt mit Fenster fürs Gesicht |  |
+| Divine Restoration | divinerest | Rare | 4,8 | breitet Arme und Flügel aus, ein Wasserfall aus Licht und Federn stürzt auf den Schützling. Zorn: eine Feuersäule bricht aus dem Boden | Licht: Ringe geteilt, Säule vorn schwach. Zorn: hohe Flammen hinten, niedrige vorn |  |
+| Astral Purification | astralpurif | Rare | 4,8 | ein Brunnen aus Licht steigt aus dem Boden, spült den Schatten nach oben fort. Zorn: ein Geysir aus Glut | Licht: Brunnen geteilt. Zorn: Lavaguss geteilt |  |
+| Seraph's Blessing | seraphblessing | Rare | 4,8 | sechs Federn stellen sich als Krone um den Kopf des Schützlings auf. Zorn: ein Sturm schwarzer Kiele nagelt den Gegner fest | Licht: Federkranz geteilt, unten vorn. Zorn: Federn stecken vorn |  |
+| Wrathful Judgment | wrathjudg | Rare | 4,8 | ruft ein Urteil über den Gegner: Flügel und Reif aus Licht senken sich auf ihn. Zorn: brennende Schwingen schlagen zu | Licht: Waage vorn und seitlich. Zorn: Hammer vorn, schwingt nach dem Schlag vom Gesicht weg, Stoß hinten | Zorn: der Hammer verdeckt den Gegner nur im Moment des Schlags |
+| Celestial Overgrowth | celoverg | Rare | 4,8 | goldene Ranken sprießen am Schützling empor und öffnen fünf Blüten. Zorn: Dornen aus Glut wuchern über den Gegner | Beide: Ranken geteilt, Blüten vorn |  |
+| Reforged Halo | reforgedhalo | Rare | 4,8 | greift nach oben, die Bruchstücke fliegen zurück und schließen sich mit einem Schlag zum Ring, das Dunkel fällt ab | Licht: Reif hinter dem Kopf, Funken vorn |  |
+| Divine Intervention | divineinterv | Rare | 4,8 | eine große Hand aus Licht senkt sich hinter dem Schützling und birgt ihn. Zorn: eine Faust aus Glut schlägt von oben ein | Licht: Hand hinten hoch über den Schultern, vier Finger greifen vorn. Zorn: Faust vorn, Säule hinten | Zorn: die Faust verdeckt den Gegner für rund eine Zehntelsekunde |
+| Starlight Constellation | constellation | Rare | 4,8 | hinter dem Schützling zündet ein Sternbild Punkt für Punkt, jeder dritte Stern groß. Zorn: ein Siegel aus Brandnarben | Beide: Linien geteilt, Sterne vorn |  |
+| Shattered Grace | shatteredgrace | Rare | 4,8 | krümmt sich, der Heiligenschein zerspringt, schwarze Splitter und Glut brechen aus ihr. Der Umschlag in den Zorn gehört ihr allein | Beide: Scherben vorn, Reif geteilt |  |
+| Litany of Light | litanylight | Rare | 4,8 | vier Glockenschläge, jeder legt eine Zeile Licht auf den Schützling, jede höher und breiter. Zorn: vier verschiedene Hiebe | Beide: Klangringe geteilt, Zeichen vorn |  |
+| Slow Sunrise | c3_slowsunrise | Rare | 4,8 | hebt die Hand Stufe um Stufe, die Sonne steigt viermal hinter dem Schützling und wächst dabei. Zorn: eine schwarze Sonne sinkt herab | Licht: Sonne hinten, sie steht hoch über Kopf und Schultern. Zorn: dunkle Sonne hinten, Glut vorn | steigt absichtlich in drei Schritten |
+| Seraphim's Grace | seraphgrace | Epic | 4,9 | große Seraph-Gestalt hinter einer Figur: Kopf, Reif, Gewand und sechs Schwingen, nur aus Licht | Licht: Engel hinten, Schwingen schließen vorn. Zorn: brennender Engel ebenso |  |
+| Wings of the Firmament | wingsfirm | Epic | 4,9 | gewaltige Sternenschwingen spannen sich hinter dem Schützling auf und bleiben schützend stehen. Zorn: sie sind verkohlt und drücken ihn nieder | Beide: Schwingen geteilt, Handschwingen vorn, Spitzen über den Schultern |  |
+| Light of Absolution | lightabsol | Epic | 4,8 | ein Rosenfenster aus farbigem Glas setzt sich hinter dem Schützling zusammen, sein Licht fällt in bunten Bahnen. Zorn: das Fenster glüht und birst | Beide: Rosette geteilt mit Fenster fürs Gesicht |  |
+| Wrath of Heaven | wrathheaven | Epic | 4,8 | zieht das Licht vom Himmel auf alle Gegner herab. Zorn: ein Feuersturz | Beide: Einschläge vorn, Lichtsäulen hinten |  |
+| Aegis of the Seraphim | aegisseraph | Epic | 4,8 | sechs Federklingen fächern sich vor den Füßen und hinter dem Rücken auf, wie ein Schild aus Schwertern. Zorn: die Klingen stecken im Gegner fest | Beide: Schildblätter geteilt, untere vorn |  |
+| Celestial Bond | celestialbond | Epic | 4,8 | ein Band aus Licht bindet beide, knüpft sich zur Schleife und pulst dreimal wie ein Herz. Zorn: eine brennende Leine reißt den Gegner heran | Licht: Herz geteilt, die Enden kreuzen sich vorn. Zorn: Fessel geteilt |  |
+| Overflowing Light | c3_overflow | Epic | 4,8 | ein Kelch füllt sich hinter dem Schützling und läuft über. Zorn: im Kelch kocht Glut, die über den Gegner schwappt | Beide: Kelch geteilt, vorn die Schale, Gesicht frei |  |
+| Atonement | atonement | Epic | 4,7 | sinkt auf ein Knie, senkt den Stab; aus ihrem Licht steigen Tropfen auf und fallen auf alle Helden. Der Zorn bröckelt dabei von ihr | Ring geteilt am Boden, Tropfen über den Köpfen | Hauptmoment ist die Haltung und der Ring, wenig Kulisse |
+| Harvest of Dawn | harvestdawn | Epic | 4,8 | ein weiter Schnitt mit einer Lichtsichel, goldene Ähren fallen und alles Licht fährt auf einmal ein. Zorn: die Sichel mäht den Gegner nieder | Beide: Ähren vorn, Sichel vorn |  |
+| Divine Rebirth | divinerebirth | Legendary | 4,9 | ein Phönix aus Licht steigt hinter dem Schützling auf, breitet die Schwingen aus und löst sich in Federn. Zorn: der Phönix brennt und stürzt herab | Licht: Phönix hinten und hoch, Schwung und Schweif vorn. Zorn: Phönix stürzt vorn herab, Flammen hinten |  |
+| A Thousand Years of Light | thousandyears | Legendary | 4,9 | eine Sonnenuhr liegt am Boden, ihr Zeiger läuft durch fünf Stunden, bei jeder schießt ein Strahl hoch. Zorn: die Uhr ist aus Glut und läuft rückwärts | Beide: Säulen geteilt links und rechts neben dem Körper |  |
+| Celestial Immortality | celimmortal | Legendary | 4,9 | eine liegende Acht aus Gold umkreist den Schützling, vorn und hinten, sein Körper wird golden. Zorn: dieselbe Schleife aus Glut lässt den Gegner nicht mehr los | Beide: Strahlenkranz hinten, Unendlichkeitsband vorn unterhalb des Gesichts |  |
+| Starfall Judgment | starfall | Legendary | 4,9 | reißt die Sterne herunter, einer nach dem anderen schlägt ein. Zorn: brennende Sterne |  |  |
+| Astral Benediction | astralbened | Legendary | 4,9 | eine Spirale aus Sternen dreht sich hinter dem Schützling auf und regnet in ihn ein. Zorn: sie saugt als glühender Strudel an ihm | Beide: Sternspirale geteilt, Arme laufen vorn vorbei, Gesicht frei |  |
+| Eclipse | eclipse | Legendary | 4,9 | der Mond schiebt sich hinter dem Schützling über die Sonne, die Korona flammt als Ring auf. Zorn: die verfinsterte Sonne stürzt in den Gegner | Licht: Sonne und Mond hinten, hoch über dem Kopf, damit die Scheibe lesbar bleibt. Zorn: schwarze Sonne geteilt, sie trifft |  |
+
+Gemeinsame Mage-Karten in dieser Fassung:
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Arcane Pulse | arcanepulse | Common | 4,7 | flache Hand nach vorn: ein geflügelter Stern schießt los, am Gegner schlagen seine Schwingen links und rechts der Brust auf | Welle hinter Mitspielern, Einschlag vorn |  |
+| Mana Barrier | manabarrier | Common | 4,7 | ein Flügelschlag stellt eine Wand aus übereinandergelegten Federn um den Schützling | Federkranz geteilt, niedrige Federn vorn |  |
+| Arcane Focus | arcanefocus | Common | 4,7 | führt beide Hände zusammen, um die geschlossene Hand ziehen sich drei Ringe zu einem Lichtpunkt | Ring geteilt um die Hand | klein, sitzt an der Hand |
+| Spell Recall | spellrecall | Common | 4,7 | winkt: drei lose Seiten flattern aus der Höhe zurück in ihre Hand | Karten vorn |  |
+| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | breitet die Schwingen aus und schlägt sie zusammen: ein großer Lichtstern sprengt aus dem Boden durch alle Gegner | Blüte hinten, Splitter vorn |  |
+| Mana Flow | manaflow | Uncommon | 4,8 | lässt Kraft durch den Körper laufen: zwei gegenläufige Ströme winden sich um sie herum nach oben | Bänder geteilt |  |
+| Mystic Protection | mysticprot | Uncommon | 4,8 | legt dem Schützling einen Mantel aus Licht über die Schultern, das Dunkel tropft ab | Mantel geteilt, Gesicht frei |  |
+| Arcane Overload | arcaneoverload | Rare | 4,8 | überlädt sich: Risse aus Licht laufen über den Körper, dann springt alles in einem Strahlenkranz ab | Risse vorn, Stern hinten |  |
+| Spell Mastery | spellmastery | Epic | 4,8 | schlägt vor sich ein großes Buch aus Licht auf, Seiten blättern, das Siegel steigt aus ihm | Siegel hinten, Tafeln vorn |  |
+
+## Noten Thief (`card_anim/thief.js`)
+
+64 Karten, davon 8 gemeinsame mit eigener Geste. Je Karte 5 bis 8 Bilder vergrößert angesehen, nach den Korrekturen neben den Thornwarden-Karten gleicher Seltenheit. Ebenen mit drei Mitspielern und drei Gegnern durchgesehen: Tür der Golden Opportunity verbreitert, Fat Purse größer und rot statt sackfarben. Hiebe nach Regel 1f durchgesehen: Cutpurse schlägt jetzt von oben statt von unten. Dazu Nacht mit zwei Helden (jede zweite Achtergruppe im Video) und Stichprobe mit 4 Helden. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebene | Anmerkung |
+|---|---|---|---|---|---|---|
+| Coin Toss | cointoss | Common | 4,7 | schnippt die Münze mit dem Daumen hoch, der Blick folgt, er klatscht sie auf den Handrücken und schaut nach | vorn | kleine Geste, trägt die große Münze |
+| Light Fingers | lightfingers | Common | 4,8 | drei blitzschnelle Griffe in die Luft, jedes Mal steckt eine Münze mehr zwischen den Fingern | vorn |  |
+| Quick Trade | quicktrade | Common | 4,7 | wirft eine Münze fort, auf derselben Bahn kommt eine blaue Energiekugel zurück in die Hand | vorn |  |
+| Distraction | distraction | Common | 4,8 | lässt eine große Münze an der Kette pendeln, die Köpfe der Gegner gehen mit | vorn |  |
+| Stolen Pouch | stolenpouch | Common | 4,7 | zieht einen prallen Beutel aus dem Mantel, wirft ihn hoch, wiegt ihn und lässt ihn über die Schulter in den Sack fallen | vorn |  |
+| Duck and Roll | duckroll | Common | 4,8 | rollt sich über die Schulter ab, Staub fliegt, er kommt hinter dem Beutesack wieder hoch | vorn |  |
+| Tripwire | c3_tripwire | Common | 4,8 | spannt dem Gegner einen Draht vor die Füße: zwei Pflöcke fahren in den Boden, die Schnur schnellt stramm und singt | vorn |  |
+| Rabbit's Foot | th2_rabbitsfoot | Common | 4,8 | reibt die Hasenpfote an der Backe, grüner Klee schießt um seine Füße auf | vorn |  |
+| Lucky Dodge | th2_luckydodge | Common | 4,8 | wirft einen großen Würfel vor das Ziel und duckt sich dahinter: der Schlag prallt am Würfel ab | vorn |  |
+| Pickpocket | pickpocket | Common | 4,8 | rempelt den Gegner an und hat danach seinen Beutel in der Hand | vorn |  |
+| Gilded Jab | tcheapshot | Common | 4,7 | gerader Faustschlag, die Goldringe drücken ein Münzmuster ein | vorn |  |
+| Knucklebones | th2_knucklebones | Common | 4,7 | zwei Knochen hüpfen einmal auf und schlagen von unten ein | vorn |  |
+| Stab | stab | Common | 4,7 | kurzer Stich von unten unter die Rippen, eine Münze springt heraus | vorn | schlicht |
+| Precision | precision | Common | 4,8 | zielt über den Daumen und schnippt die Münze wie ein Geschoss genau ins Ziel | vorn |  |
+| Evade | evade | Common | 4,7 | springt mit angezogenen Beinen über den Hieb hinweg | vorn |  |
+| Vanish | vanish | Common | 4,8 | wirft den Sack hin und taucht kopfüber hinein: nur zwei Augen schauen aus der Öffnung | geteilt |  |
+| Loaded Dice | loadeddice | Uncommon | 4,7 | schüttelt die Würfel am Ohr, wirft sie hin: sie taumeln und kippen beide schwer auf die Sechs | vorn |  |
+| Shadow Investment | shadowinvest | Uncommon | 4,8 | sät eine Münze in seinen Schatten, ein violetter Dolch wächst daraus, er pflückt ihn | geteilt |  |
+| Smokescreen Escape | smokeescape | Uncommon | 4,7 | zündet eine Rauchkugel an der Laterne, wirft sie dem Gegner vor die Füße und macht sich mit dem Sack davon | geteilt |  |
+| Snare Purse | c3_snarepurse | Uncommon | 4,8 | legt einen fetten Beutel als Köder hin, die Schlinge ringsum zieht sich stramm | vorn |  |
+| Sticky Fingers | c3_stickyfingers | Uncommon | 4,8 | klebrige Honigfäden schnellen aus den Fingern, haften am Gegner und reißen ihm etwas ab | vorn |  |
+| Side Bet | th2_sidebet | Uncommon | 4,7 | schiebt Spielchips hinüber: sie stapeln sich vor dem Ziel, obendrauf landet der Würfel | vorn |  |
+| Gilded Edge | sf_gift_th_off | Uncommon | 4,8 | zieht eine Münze die Klinge entlang: hinter ihr wird der Stahl zu Gold | vorn |  |
+| Lucky Buckler | sf_gift_th_def | Uncommon | 4,7 | reißt einen kleinen runden Schild hoch, ein Würfel prallt daran ab und bleibt liegen | vorn |  |
+| Cheap Shot | cheapshot | Uncommon | 4,7 | dreht sich ein und rammt mit dem ganzen Beutesack auf dem Rücken | vorn | schlicht |
+| Cutpurse | cutpurse | Uncommon | 4,8 | schneidet drei Beutel vom Gürtel: jeder fällt und platzt auf | vorn |  |
+| Mug | mug | Uncommon | 4,8 | Holzkeule von oben auf den Schädel: der Gegner sackt zusammen und sieht Sterne | vorn |  |
+| Greedy Strike | greedystrike | Uncommon | 4,8 | sticht zu und dreht: das Gold rinnt an der Klinge entlang in seine Hand | vorn |  |
+| Let It Ride | th2_letitride | Uncommon | 4,8 | tritt einen großen Würfel los; steigt er wieder hoch, kracht er noch einmal herunter | vorn |  |
+| Hot Hand | th2_hothand | Uncommon | 4,8 | schlägt mit der brennenden flachen Hand zu: der glühende Abdruck bleibt stehen | vorn |  |
+| Dirty Trick | dirtytrick | Uncommon | 4,7 | lässt Murmeln und Münzen unter die Füße kullern: der Gegner rutscht aus | vorn |  |
+| Fence the Goods | fence | Rare | 4,8 | packt die Beute aus: Kelch, Leuchter und Krone wandern im Bogen hinaus, ein Schwall Münzen kommt zurück in den Sack | vorn |  |
+| Vault Door | vault | Rare | 4,8 | zieht eine Tresortür vors Ziel, dreht das Rad, vier Riegel fahren heraus | vorn |  |
+| Payday | thiefpayday | Rare | 4,8 | wirft eine Handvoll Münzen in die Luft: rechts und links wachsen die Stapel, einer höher als der andere | geteilt |  |
+| Dead Man's Treasure | deadmanstreasure | Rare | 4,9 | tritt eine Schatztruhe auf: im blauen Schein steigt ein Schädel mit Edelsteinen in den Augen heraus | geteilt |  |
+| Golden Opportunity | goldenopp | Rare | 4,8 | dreht einen goldenen Schlüssel in der Luft, hinter ihm geht eine Tür aus Licht auf | geteilt |  |
+| Spring Blade | c3_springblade | Rare | 4,8 | tritt die Feder der Klinge hinein: Platte zuschlagen, die Klinge springt zur Probe heraus, wird gespannt | vorn |  |
+| Sore Loser | th2_soreloser | Rare | 4,8 | der Würfel zeigt die Eins: er stampft auf, Dampf fährt aus der Kapuze | vorn |  |
+| Weighted Die | th2_weighteddie | Rare | 4,8 | klopft ein Bleigewicht in den Würfel: er fällt wie ein Amboss herunter und liegt auf der Sechs | vorn |  |
+| Golden Dagger | goldendagger | Rare | 4,8 | springt hoch und stößt den goldenen Dolch von oben hinein, Strahlen brechen heraus | vorn |  |
+| Dirty Money | dirtymoney | Rare | 4,8 | holt tief aus dem Sack und schleudert eine Ladung verschmierter Münzen: grüner Dreck, Fliegen | vorn |  |
+| Snake Eyes | th2_snakeeyes | Rare | 4,8 | wirft zwei Würfel: sie werden zu den Augen einer goldenen Schlange, die zubeißt | vorn |  |
+| Prepare | prepare | Rare | 4,7 | jongliert Dietrich, Münze und Dolch und schnappt sich zwei davon | vorn | Gegenstände recht klein |
+| Fat Purse | fatpurse | Epic | 4,9 | stellt den Beutesack ab, der schwillt höher als er selbst; er lehnt sich dran und klopft drauf | geteilt |  |
+| Gem Dealer | gemdealer | Epic | 4,8 | wirft einen Rohstein hoch, spaltet ihn mit dem Dolch, der Edelstein bleibt funkelnd in der Luft stehen | vorn |  |
+| High Roller | highroller | Epic | 4,8 | setzt sich mit Schwung den Zylinder auf und wirft einen einzigen großen Würfel | vorn |  |
+| Riches to Power | richespower | Epic | 4,8 | die Faust wird zu Gold: er stößt sie nach oben, Münzen steigen in einer Spirale mit | geteilt |  |
+| Black Market Deal | blackmarket | Epic | 4,8 | klappt hinter sich einen Marktstand auf: gestreifte Plane, Laternen, vorn die Kiste mit Ware | geteilt | öffnet im Spiel ein Fenster, das die letzten Augenblicke verdeckt |
+| Decoy Chest | c3_decoychest | Epic | 4,8 | schiebt dem Gegner eine Truhe hin: der Deckel klappt auf, Augen und Zähne blitzen, zu | vorn |  |
+| Grand Theft | c3_grandtheft | Epic | 4,8 | wirft ein Fangseil, angelt dem Gegner die Krone vom Kopf und setzt sie sich selbst auf | vorn |  |
+| Hot Dice | th2_hotdice | Epic | 4,8 | bläst in die Faust: zwei Würfel fangen Feuer und umkreisen ihn als Flammenring | geteilt |  |
+| All In | th2_allin | Epic | 4,8 | schiebt alles, was er hat, mit dem ganzen Arm nach vorn: Stapel, Chips, Würfel | vorn |  |
+| Grand Larceny | larceny | Epic | 4,8 | saust maskiert dreimal durch den Gegner, vor, zurück, vor, und nimmt jedes Mal ein größeres Stück mit | vorn |  |
+| Midas Touch | midas | Epic | 4,9 | legt die goldene Hand auf: der Gegner erstarrt zu Gold, dann springt die Schicht ab | vorn |  |
+| Smoke Bomb | smokebomb | Epic | 4,8 | lässt eine Reihe kleiner Rauchkugeln über den Boden hüpfen, vor jedem Gegner geht eine hoch, er taucht hinter der letzten ab | geteilt |  |
+| The King's Vault | kingsvault | Legendary | 4,9 | stampft auf: Goldbarren schlagen hinter ihm Reihe um Reihe zur Pyramide auf, die Krone fällt obenauf | geteilt |  |
+| Golden Contract | goldencontract | Legendary | 4,8 | entrollt den Vertrag, unterschreibt mit großem Schwung, drückt das Siegel darauf | vorn |  |
+| The Golden Empire | goldenempire | Legendary | 4,9 | hebt den Arm: hinter ihm wächst ein goldenes Schloss aus dem Boden, das Banner entrollt sich | geteilt |  |
+| House of Traps | c3_houseoftraps | Legendary | 4,9 | reißt an den Schnüren in seiner Faust: vor jedem Gegner klappt ein Fangeisen auf, Stacheln fahren hoch | vorn |  |
+| Lady Luck | th2_ladyluck | Legendary | 4,9 | die Eins wird zur Sechs: ein riesiges Kleeblatt öffnet sich hinter ihm, ein Heiligenschein schwebt über der Kapuze | geteilt |  |
+| Shared Fortune | th2_sharedfortune | Legendary | 4,8 | wirft seine Münze hinter die Gruppe: ein Glücksrad dreht sich, zu jedem Helden fliegt ein eigener Würfel | geteilt |  |
+| King's Ransom | kingsransom | Legendary | 4,8 | fesselt den Gegner Schlag um Schlag: Kette, Kette, dann das gekrönte Schloss | vorn |  |
+| Millionaire's Gambit | millionaire | Legendary | 4,8 | wirft erst Goldstücke, dann Edelsteine: jeder Einsatz größer, der letzte ist ein Diamant | vorn |  |
+| Break the Bank | th2_breakbank | Legendary | 4,9 | der Beutesack kracht gegen eine Tresortür vor dem Gegner: sie birst, das Gold bricht heraus | vorn |  |
+
 ## Stand je Subklasse
 
 Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).

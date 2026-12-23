@@ -4,7 +4,7 @@ import asyncio, os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 import hero_atk_view as V
 from playwright.async_api import async_playwright
-A = sys.argv[1:]; MODE = A.pop(0) if A and A[0] in ('zeit', 'sonder', 'vier', 'last') else 'zeit'; SP = A[0] if A else 'templar'; HERO = A[1] if len(A) > 1 else 'knight'; FILES = A[2:] or [SP]
+A = sys.argv[1:]; MODE = A.pop(0) if A and A[0] in ('zeit', 'sonder', 'vier', 'last', 'saum') else 'zeit'; SP = A[0] if A else 'templar'; HERO = A[1] if len(A) > 1 else 'knight'; FILES = A[2:] or [SP]
 D = V.C30 + 'card_anim/'; S0 = V.scripts; ERR = []; FAIL = []; OK = [0]
 CODE = '\n'.join(open(D + f + '.js').read() for f in ['core', 'props'] + FILES)
 _G = open(V.GAME, encoding='utf-8').read(); BUILT = 'CANIM = ' in _G; G_ON = G_OFF = V.GAME
@@ -15,7 +15,7 @@ def chk(n, ok, i=''):
     if ok: OK[0] += 1
     else: FAIL.append(n); print('FAIL', n, '|', str(i)[:400])
 LOG = """()=>{ window.LG=[]; const f=floatText; floatText=function(u,t){ LG.push([Math.round(CLK.t()-LG.t0), u.hero?'H'+heroList().indexOf(u):'E'+S.enemies.indexOf(u), String(t)]); return f.apply(this,arguments); }; window.SNAP=()=>JSON.stringify(heroList().concat(S.enemies).map(u=>[u.hp,u.block||0,u.dead?1:0,u.energy||0,Object.keys(u.status||{}).filter(k=>u.status[k]).sort().map(k=>k+u.status[k])])); window.TL=[]; window.TK=()=>{ const s=SNAP(); if(s!==TK.s){ TK.s=s; TL.push([Math.round(CLK.t()-LG.t0), s]); } }; }"""
-RESET = """(o)=>{ const L=heroList(), h=L.find(x=>x.spec===SPEC0)||L[0]; S.busy=false; L.forEach(x=>{ x.block=0; x.energy=8; x.hp=Math.round(x.maxHp*.7); for(const k in x.status) delete x.status[k]; }); h.status.thorns=6; h.block=12; h.gold=60; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); if(PRE0) eval(PRE0); if(o.pre) eval(o.pre); L.concat(S.enemies).forEach(updateUnit); try{ S.rng=4711; }catch(e){} h.hand.length=0; h.hand.push({key:o.card,id:'t'+Math.random(),gems:o.gems||[],upgraded:!!o.upg,foil:!!o.foil}); renderHand(); LG.length=0; TL.length=0; TK.s=null; LG.t0=CLK.t(); const E=S.enemies.filter(e=>!e.dead), D=CARDS[o.card], ally=L.filter(x=>x!==h&&!x.dead)[0]; playCard(h,0,D.allyTarget?(ally||h):E[0]); }"""
+RESET = """(o)=>{ { const b=document.querySelector('#bmSkip'); if(b) b.click(); /* Kauffenster (Black Market Deal) schliessen, sonst spielt danach nichts mehr */ } const L=heroList(), h=L.find(x=>x.spec===SPEC0)||L[0]; S.busy=false; L.forEach(x=>{ x.block=0; x.energy=8; x.hp=Math.round(x.maxHp*.7); for(const k in x.status) delete x.status[k]; }); h.status.thorns=6; h.block=12; h.gold=90; S.enemies.forEach(e=>{ e.dead||(e.hp=e.maxHp=5000,e.block=0,e.status={}); }); if(PRE0) eval(PRE0); if(o.pre) eval(o.pre); L.concat(S.enemies).forEach(updateUnit); try{ S.rng=4711; }catch(e){} h.hand.length=0; h.hand.push({key:o.card,id:'t'+Math.random(),gems:o.gems||[],upgraded:!!o.upg,foil:!!o.foil}); renderHand(); LG.length=0; TL.length=0; TK.s=null; LG.t0=CLK.t(); const E=S.enemies.filter(e=>!e.dead), D=CARDS[o.card], ally=L.filter(x=>x!==h&&!x.dead)[0]; playCard(h,0,D.allyTarget?(ally||h):E[0]); }"""
 RESET = RESET.replace('SPEC0', json.dumps(SP)).replace('PRE0', json.dumps(os.environ.get('PRE', '')))     # PRE='h.m2.wrath=1' = Celestial im Zorn
 async def steps(pg, ms, s=1000 / 60):
     await pg.evaluate("async ([m,s])=>{ for(let t=0;t<m;t+=s){ await CLK.step(s); TK(); if((t/s|0)%8===0) await new Promise(r=>{ const c=new MessageChannel(); c.port1.onmessage=r; c.port2.postMessage(0); }); } }", [ms, s])
@@ -62,14 +62,28 @@ async def vier(p):
     for k in K: await pg.evaluate(RESET, {'card': k}); await steps(pg, 900)
     # alle vier spielen gleichzeitig
     await pg.evaluate("(K)=>{ heroList().forEach((h,i)=>{ h.energy=9; h.hand.length=0; h.hand.push({key:K[i],id:'v'+i,gems:[]}); S.busy=false; const E=S.enemies.filter(e=>!e.dead); playCard(h,0,CARDS[K[i]].allyTarget?h:E[0]); }); }", K[-4:]); await steps(pg, 600); await clean(pg, 'vier Helden', 4500); await b.close()
-async def last(p):     # Wachstum statt Bestand: dieselben Karten dreimal. Einmalig angelegte Farbfilter und Verlaeufe zaehlen im ersten Durchgang, danach darf nichts mehr dazukommen
-    b, pg = await fight(p, 1); K = (await pg.evaluate(CARDS_, [SP])); K = K[::max(1, len(K) // 20)][:20]; Z = []
+async def last(p):     # Wachstum im selben Lauf statt gegen den Startwert (der schwankt): dieselben Karten dreimal. Gezaehlt werden Knoten, die in Runde 2 entstehen und Runde 3 ueberleben.
+    # Einmalige Farbfilter und Verlaeufe stammen aus Runde 1, Oberflaeche und Wetter bauen sich staendig neu auf: beides zaehlt nicht. LECK=1 = Gegenprobe (je Karte bleibt ein Knoten liegen, der Test muss anschlagen)
+    b, pg = await fight(p, 1); K = (await pg.evaluate(CARDS_, [SP])); K = K[::max(1, len(K) // 20)][:20]; Z = []; leak = "()=>document.body.appendChild(document.createElement('i'))" if os.environ.get('LECK') else '()=>0'
     for d in range(3):
-        for k in K: await pg.evaluate(RESET, {'card': k}); await steps(pg, 1300, 33)
-        await clean(pg, f'Durchgang {d + 1}'); Z.append(await pg.evaluate("()=>[document.getAnimations().length, document.querySelectorAll('*').length, [...document.body.children].filter(e=>e.tagName==='svg'||(e.firstElementChild&&/^svg$/i.test(e.firstElementChild.tagName))).length]"))
-    print(f'{len(K)} Karten je Durchgang; Animationen, Knoten, lose SVG am Seitenende:', Z); await b.close()
-    chk('kein Zuwachs Knoten', Z[2][1] - Z[1][1] < 60 or Z[2][1] - Z[1][1] < (Z[1][1] - Z[0][1]) / 2, Z); chk('kein Zuwachs Animationen', Z[2][0] - Z[1][0] < 8, Z); chk('kein Zuwachs SVG', Z[2][2] <= Z[1][2], Z)
+        for k in K: await pg.evaluate(RESET, {'card': k}); await steps(pg, 1300, 33); await pg.evaluate(leak)
+        await clean(pg, f'Durchgang {d + 1}'); Z.append(await pg.evaluate("""d=>{ const A=[...document.querySelectorAll('*')]; let r=[]; if(d===0) window.N1=new Set(A); if(d===1) window.N2=A.filter(e=>!N1.has(e)); if(d===2) r=N2.filter(e=>e.isConnected&&!e.parentNode.closest('body *')||e.isConnected&&!N2.includes(e.parentNode)); return [document.getAnimations().length, A.length, r.length, r.slice(0,6).map(e=>e.tagName+'.'+(e.getAttribute('class')||e.id||'')+' in '+(e.parentNode.id||e.parentNode.getAttribute('class')||e.parentNode.tagName))]; }""", d))
+    print(f'{len(K)} Karten je Durchgang; Animationen {[z[0] for z in Z]}, Knoten {[z[1] for z in Z]}, aus Runde 2 liegen geblieben {Z[2][2]} {Z[2][3]}'); await b.close()
+    chk('nichts bleibt liegen', Z[2][2] < max(3, .5 * len(K)), Z[2]); chk('kein Zuwachs Animationen', Z[2][0] - Z[1][0] < 8, Z)
+RIM = """()=>{ let R=[]; for(const d of document.querySelectorAll('.ca-rim')){ if(+getComputedStyle(d).opacity<.12) continue; const u=heroList().concat(S.enemies).find(x=>x===d._of), q=d.querySelector('svg'), s=u&&u.el&&(u.el.querySelector('.sprite>svg:not(.hr-old)')); if(!u||!q||!s||u.dead) continue; const P=z=>[...z.querySelectorAll('[data-hp]')].filter(e=>!e.closest('.a3-sh,.ca-in')), A=u.hero?P(s):[], B=u.hero?P(q):[]; let m=0, w='';
+  const cmp=(a,b,n)=>{ const x=a.getScreenCTM(), y=b.getScreenCTM(); if(!x||!y) return; let bb; try{ bb=a.getBBox(); }catch(e){ return; } for(const [px,py] of [[bb.x,bb.y],[bb.x+bb.width,bb.y+bb.height]]){ const D=Math.hypot(x.a*px+x.c*py+x.e-y.a*px-y.c*py-y.e, x.b*px+x.d*py+x.f-y.b*px-y.d*py-y.f); if(D>m){ m=D; w=n; } } };
+  if(A.length&&A.length===B.length) A.forEach((e,i)=>cmp(e,B[i],e.dataset.hp)); else { const x=s.getBoundingClientRect(), y=q.getBoundingClientRect(); m=Math.max(Math.hypot((x.left+x.right-y.left-y.right)/2,(x.top+x.bottom-y.top-y.bottom)/2), Math.abs(x.width-y.width)/2, Math.abs(x.height-y.height)/2); w='figur'; } R.push([Math.round(m*10)/10, u.hero?(u===heroList()[0]?'Held':'Mitheld'):'Gegner', w]); } return R; }"""
+async def saum(p):     # liegt der Farbsaum in jedem Bild auf seiner Figur? Abweichung in Bildpunkten zwischen Koerperteil und Abbild
+    b, pg = await fight(p, 1); K = os.environ['CARDS'].split(',') if os.environ.get('CARDS') else await pg.evaluate(CARDS_, [SP]); LIM = {'Gegner': 3, 'Mitheld': 6, 'Held': 6}; W = {}; n = 0
+    for k in K:
+        await pg.evaluate(RESET, {'card': k})
+        for i in range(48):
+            await steps(pg, 33.3, 16.67)
+            for m, wer, teil in await pg.evaluate(RIM):
+                n += 1
+                if m > W.get((k, wer), (-1,))[0]: W[k, wer] = (m, teil, round(i * 33.3))
+    await b.close(); L = sorted(((v, k) for k, v in W.items()), reverse=True); print(n, 'Saumbilder geprueft,', len({k for k, _ in W}), 'Karten mit Saum; groesste Abweichung', [(k, w, *v) for v, (k, w) in L[:8]]); chk('Saum liegt auf der Figur', all(v[0] <= LIM[w] for v, (k, w) in L), f"{sum(v[0] > LIM[w] for v, (k, w) in L)} ueber der Grenze")
 async def main():
-    async with async_playwright() as p: await {'zeit': zeit, 'sonder': sonder, 'vier': vier, 'last': last}[MODE](p)
+    async with async_playwright() as p: await {'zeit': zeit, 'sonder': sonder, 'vier': vier, 'last': last, 'saum': saum}[MODE](p)
     chk('keine Fehler', not ERR, ERR[:4]); print(MODE, 'ok' if not FAIL else 'FEHLER', OK[0], 'bestanden,', len(FAIL), 'nicht')
 asyncio.run(main())

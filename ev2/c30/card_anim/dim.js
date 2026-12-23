@@ -1,0 +1,11 @@
+/* ===== Abdunkeln wartender Helden (Solo mit mehreren Helden, 23.12.): multihero.js wechselt 650 ms nach der letzten spielbaren Karte zum nächsten Helden, der bisherige bekommt .idle.
+   Seine Figur bleibt hell, solange ihr Schlag (HATK), ihr Kartenbild (CANIM) oder eine Verwandlung (altes Bild .hr-old) läuft, und wird danach einmal kurz weich dunkel. Der Wechsel selbst bleibt, wie er ist.
+   .ca-act = läuft noch, .ca-dim = nur für den kurzen Übergang (kein dauerhafter Filter-Übergang) ===== */
+(() => { const RUN = new Map(), STEP = 80, MAX = 5000;
+  /* Glanz auf der Figur (Heilung, Block): solange er läuft, würde der Übergang unsichtbar darunter ablaufen und die Figur danach auf dunkel springen */
+  const glow = h => { const p = h.el.querySelector('.sprite'); return !!p && p.getAnimations().some(a => !a.transitionProperty && a.effect && a.effect.getComputedTiming().endTime < 5000); };
+  const live = h => HATK.busy(h) || glow(h) || !!h.el.querySelector('.hr-old') || [...CANIM.LIVE].some(q => q.c.h === h && q.d.isConnected);
+  function done(h, el){ RUN.delete(h); if(!el.classList.contains('ca-act')) return; if(el.classList.contains('idle')){ el.classList.add('ca-dim'); setTimeout(() => el.classList.remove('ca-dim'), 360); } el.classList.remove('ca-act'); }
+  function look(h){ const r = RUN.get(h); if(!r) return; r.t += STEP; if(!h.el || h.el !== r.el || h.dead || r.t > MAX){ done(h, r.el); return; } r.n = live(h) ? 0 : r.n + 1; if(r.n > 1 && (r.el.classList.contains('idle') || r.t > 2500)){ done(h, r.el); return; } setTimeout(look, STEP, h); }
+  const _pc = playCard; playCard = function(h){ try { if(h && h.hero && h.el && S.mode === 'solo' && S.party.length > 1 && !PREVIEW && !FASTFWD && !HR6.still()){ const r = RUN.get(h); if(r && r.el === h.el){ r.t = r.n = 0; } else { h.el.classList.add('ca-act'); RUN.set(h, {el:h.el, t:0, n:0}); setTimeout(look, STEP, h); } } } catch(x){ console.error('dim', x); } return _pc.apply(this, arguments); };
+  const s = document.createElement('style'); s.id = 'caDim'; s.textContent = '#arena .unit.player.ca-act.idle:not(.aim-out) .sprite,#arena .unit.player.ca-act.idle .ax-idle{filter:none!important}#arena .unit.player.ca-dim .sprite{transition:filter .3s ease-out}'; document.head.appendChild(s); })();
