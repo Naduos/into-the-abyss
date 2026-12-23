@@ -188,7 +188,7 @@ Alt: `eliteatk.js` Z. 437 bis 529, Grimhorn und Reiter überschrieben in `citade
 | Cactus Warlord (`cactuswarlord`) | 3,3 | Whirling Scimitars: Kreisel, je Held ein Säbelkreuz, Stacheln je nach Thorns. Spine Lance: Kaktuslanze durch zwei Helden, Blüte an der Wunde. Desert Fury: zwei Säbelhiebe | 4,7 / 4,8 / 4,7 |
 | Mirage Djinn (`miragedjinn`) | 3,3 | Sandstorm Curse: Sandkopf des Djinn rollt durch die Reihe, Sandringe. Mirage Strike: Trugbilder stürzen aufs Ziel, der echte schlägt zu. Sand Blast: Sandkugeln zu Glas, dann Sandhände | 4,8 / 4,7 / 4,7 |
 
-Hinweise: Wechselt ein Bild mitten im Zug ohne `updateUnit` (Schildwall des Thane), zieht ein Beobachter in `elite_md.js` die Bewegung ins neue Bild. Stehen zwei Elites nebeneinander, ruht `fgEliteSpriteFit` (Größenanpassung an den Abstand) während eines Zuges, sonst wächst und springt die Figur mitten im Angriff; gilt auch für die anderen Elites. Bei vier Helden steht der Djinn für Mirage Strike vor dem Nachbarn des Ziels (kein Platz am Rand).
+Hinweise: Wechselt ein Bild mitten im Zug ohne `updateUnit` (Schildwall des Thane), zieht ein Beobachter in `elite_md.js` die Bewegung ins neue Bild. Stehen zwei Elites nebeneinander, ruht `fgEliteSpriteFit` (Größenanpassung an den Abstand), solange eine von ihnen selbst einen Zug spielt (siehe Einhängen). Bei vier Helden steht der Djinn für Mirage Strike vor dem Nachbarn des Ziels (kein Platz am Rand).
 
 ## Gruppe 9: Elites Citadel
 Alt: `eliteatk.js`, `citadel_p3atk.js` Z. 112 bis 304. Neue Datei: `enemy_atk/elites_c.js`.
@@ -223,4 +223,5 @@ Jede Gruppe schreibt nur in ihre eigene Datei. `core.js` und `fx.js` bleiben fü
 2. In `enemyTurn` direkt vor `await sleep(200);` aufrufen: `if(window.ENATK) ENATK.ready(e);`
 3. In `enemyfx.js` die Abbruchbedingung um `(window.ENATK && ENATK.takes(e, it))` ergänzen, damit nicht beide Fassungen laufen.
 4. Für Elites und Bosse braucht `eliteatk.js` später dieselbe Abfrage, für die Citadel `citadel_fx.js`.
-5. Nach Freigabe aller Gruppen die alten `CFG`-Angriffsdaten und ungenutzten Bewegungen löschen (Regel "Ersetzen heißt löschen"). Die Todesdaten `d:` in `CFG` bleiben.
+5. `elite_md.js` umhüllt `fgEliteSpriteFit` und muss nach `elite_fn.js` und nach der Definition im Spiel laden. Die Anpassung ruht nur, solange eine lebende Elite dieser Gegnerseite selbst einen Zug spielt (sonst wächst und springt sie mitten im Angriff). Sie wird sofort nachgeholt bei Zugende, Abbruch, Tod oder Bildwechsel, spätestens nach 5 s. Züge normaler Gegner halten nichts an.
+6. Nach Freigabe aller Gruppen die alten `CFG`-Angriffsdaten und ungenutzten Bewegungen löschen (Regel "Ersetzen heißt löschen"). Die Todesdaten `d:` in `CFG` bleiben.
