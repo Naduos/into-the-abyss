@@ -101,8 +101,8 @@ FOIL_FIELDS.ax.push('dwPer', 'dwN', 'dwLuc');
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(c && c.dwCopy) add('Dreamcopy'); if(s && s.ax && s.ax.dwLuc > 0) add('Lucidity'); } catch(e){} return r; }; }
 
 /* ---------- Zustand ---------- */
-const dwEntry = c => ({key:c.key, up:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g}))});
-function dwMakeCopy(e){ const c = {...newCard(e.key), tmp:true, dwCopy:true}; if(e.up) c.upgraded = true; if(e.foil) c.foil = true; c.gems = (e.gems || []).map(g => ({...g})); return c; }
+const dwEntry = c => ({key:c.key, up:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), ...(c.rune ? {rune:{...c.rune}} : {})});
+function dwMakeCopy(e){ const c = {...newCard(e.key), tmp:true, dwCopy:true}; if(e.up) c.upgraded = true; if(e.foil) c.foil = true; c.gems = (e.gems || []).map(g => ({...g})); if(e.rune) c.rune = {...e.rune}; return c; }
 function dwAddCopies(h, list){
   let n = 0; const ids = [];
   for(const e of list){ if(h.hand.length >= MAX_HAND) break; const c = dwMakeCopy(e); h.hand.push(c); ids.push(c.id); n++; }

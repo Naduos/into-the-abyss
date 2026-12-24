@@ -232,7 +232,7 @@ Object.assign(CARDS.sgdivamoment, {c3kw:[SP, 'Guard'], c3txt:(s, x, b) => [`The 
           const idol = living().find(i2 => isIdol(i2) && i2.status.sgCrowd);
           if(idol && alive().length && !c.sgTok && !d.xCost){ const cost = sgCrowdCost(idol);
             if(sgS(idol).cheer >= cost){ sgIdolCheer(idol, -cost, true); sgFloat(h, 'Encore!', 'crit-f'); sgSnd('sgencore'); sgFx(() => sgEncoreFx(idol));
-              const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgOmtCopy:true, sgFreeEnc:true, upgraded:!!c.upgraded, foil:isFoil(c), gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0, sgOrig:c.sgOrig || c.id};
+              const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgOmtCopy:true, sgFreeEnc:true, upgraded:!!c.upgraded, foil:isFoil(c), gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0, sgOrig:c.sgOrig || c.id, ...(c.rune ? {rune:{...c.rune}} : {})};
               h.hand.push(copy);
               let t = tid ? S.enemies.find(e => e.id === tid && !e.dead) : null; const sc = stats(copy);
               if(!t && (needsTarget(sc) || sc.dmg) && alive().length) t = pick(alive());

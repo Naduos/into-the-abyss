@@ -188,7 +188,7 @@ const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'he
     const n = go ? h.status.sgRefrainOn : 0; if(go){ delete h.status.sgRefrainOn; if(!PREVIEW) updateUnit(h); }
     const r = await _pci.apply(this, arguments);
     for(let k = 0; k < n && !h.dead && inCombat() && alive().length; k++){
-      const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgHalf:h.sgRefPct || 50, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0};
+      const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgHalf:h.sgRefPct || 50, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0, ...(c.rune ? {rune:{...c.rune}} : {})};
       h.hand.push(copy);
       let t = target && !target.dead ? target : null;
       if(!t && needsTarget(stats(copy))) t = alive()[0] || null;

@@ -509,7 +509,7 @@ playCardInner = async function(h, i, target){
 function sgOfferEncore(h, src, tid){
   const cost = h.sgViral > 0 ? 0 : sgEncCost(h, src);
   if(!src || sgS(h).cheer < cost || !alive().length) return;
-  h.sgEnc = {card:src.id, key:src.key, cost, tid, up:!!src.upgraded, foil:isFoil(src), gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, orig:src.sgOrig || src.id};
+  h.sgEnc = {card:src.id, key:src.key, cost, tid, up:!!src.upgraded, foil:isFoil(src), gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, orig:src.sgOrig || src.id, ...(src.rune ? {rune:{...src.rune}} : {})};   // Rune kommt mit (24.12. Nutzer)
   sgEncUI(h);
 }
 async function sgDoEncore(h){
@@ -520,8 +520,8 @@ async function sgDoEncore(h){
   if(cost) sgIdolCheer(h, -cost, true);
   sgFloat(h, `Encore!${cost ? ` −${cost} Cheer` : ''}`, 'crit-f'); sgSnd('sgencore'); sgFx(() => sgEncoreFx(h));
   if(h.status.sgSuperstar) drawCards(h, c3fx(h, 'sgSuperstar') ? 2 : 1);
-  const copy = {...newCard(E.key), tmp:true, sgEcho:true, upgraded:E.up, foil:E.foil, gems:E.gems, bonusDmg:E.bonusDmg, sgOrig:E.orig};
-  copy.sgSrc = {id:E.card, key:E.key, upgraded:E.up, foil:E.foil, gems:E.gems, bonusDmg:E.bonusDmg, sgOrig:E.orig};
+  const copy = {...newCard(E.key), tmp:true, sgEcho:true, upgraded:E.up, foil:E.foil, gems:E.gems, bonusDmg:E.bonusDmg, sgOrig:E.orig, ...(E.rune ? {rune:{...E.rune}} : {})};
+  copy.sgSrc = {id:E.card, key:E.key, upgraded:E.up, foil:E.foil, gems:E.gems, bonusDmg:E.bonusDmg, sgOrig:E.orig, ...(E.rune ? {rune:{...E.rune}} : {})};
   h.hand.push(copy);
   let t = E.tid ? (S.enemies.find(e => e.id === E.tid && !e.dead) || (S.heroes[E.tid] && !S.heroes[E.tid].dead ? S.heroes[E.tid] : null)) : null;
   if(!t && needsTarget(stats(copy)) && alive().length) t = alive()[0];
@@ -535,7 +535,7 @@ async function sgOneMoreTime(h, self){
   sgFloat(h, 'One More Time!', 'crit-f'); sgSnd('sgencore'); sgFx(() => sgEncoreFx(h, true));
   for(const p of L){
     if(h.dead || !alive().length) break;
-    const src = p.c, copy = {...newCard(src.key), tmp:true, sgEcho:true, sgOmtCopy:true, upgraded:!!src.upgraded, foil:isFoil(src), gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, sgOrig:src.sgOrig || src.id};
+    const src = p.c, copy = {...newCard(src.key), tmp:true, sgEcho:true, sgOmtCopy:true, upgraded:!!src.upgraded, foil:isFoil(src), gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, sgOrig:src.sgOrig || src.id, ...(src.rune ? {rune:{...src.rune}} : {})};
     h.hand.push(copy);
     const sc = stats(copy), dd = CARDS[copy.key];
     const t = needsTarget(sc) || sc.dmg ? pick(alive()) : (heroTargetable(dd) || dd.choose) ? (dd.choose && rng() < .5 && alive().length ? pick(alive()) : pick(living())) : null;
