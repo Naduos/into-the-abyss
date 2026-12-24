@@ -648,6 +648,68 @@ Bildsprache: Feder, Buch, Tinte und gezeichnete Runen. Eigenbewertung durch den 
 
 Bestehende eigene Angriffe bleiben: rb_crackingblow, rb_honingstrike, rb_faultlinestrike, rb_sunderingedge, rb_codexstrike, rb_shatteringverdict.
 
+## Noten Soulforger und gemeinsame Karten in seiner Fassung (`card_anim/soulforger.js`)
+
+Bildsprache: Hammer, Seelenamboss, Glut. Der Hammerschlag kommt immer aus Schulter und Rumpf von oben auf den Amboss, jedes Stück springt aus der Glut. Der Stiel liegt quer in der Faust: L in den Haltungen gibt Handort und Hammerwinkel vor (0 = Kopf oben, 90 = nach vorn), den Unterarm stellt das Modell quer dazu, der Ellbogen liegt immer unter der Linie Schulter-Hand (grip in hero_rev/soulforger.js, Prüfung tests/hammergriff_t.py). Eigenbewertung durch den Zeichner vergrößert angesehen; Epic und Legendary zusätzlich über die Übersichtsbilder mit dem Thornwarden verglichen.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Soul Spark | soulspark | Common | 4,7 | ein Schlag auf den Amboss: statt Glut springt eine kleine Seele heraus und fährt dem Gegner in die Brust | vorn, Gesicht frei |  |
+| Soul Lash | sb_soullash | Common | 4,7 | springt mit brennendem Hammer von oben zu; die türkise Glut springt vom Treffer ab und wird beim Schwächsten zum Schild | vorn, Gesicht frei |  |
+| Soul Siphon | sb_soulsiphon | Common | 4,7 | der Schlag löst dem Gegner die Seele aus der Brust; der Hammer saugt sie auf, und sie heilt den Schwächsten | vorn, Gesicht frei |  |
+| Spirit Veil | sb_spiritveil | Common | 4,8 | zieht mit dem Hammer eine Bahn um den Helden: aus dem Boden lodert ein Kranz aus Seelenflammen, hinten hoch, vorn niedrig, und schließt sich zum Mantel | geteilt: hohe Flammen hinten, niedrige vorn |  |
+| Kindred Shield | sb_kindredshield | Common | 4,7 | spaltet den Schild auf dem Amboss mit einem Schlag in zwei gleiche Hälften; jede wird beim Fliegen wieder ganz | vorn, Gesicht frei |  |
+| Shared Insight | sb_sharedinsight | Common | 4,7 | schmiedet ein Brennglas, hält es hoch und sieht hindurch: darin erscheint groß das Auge; dann reicht sie es weiter | vorn, Gesicht frei |  |
+| Spirit Mend | sb_spiritmend | Common | 4,7 | der Geisterhammer flickt das gesprungene grüne Herz: zwei Schläge, die Risse schließen sich, die dunkle Schlacke platzt ab | Hauptmotiv vorn, Schein hinten |  |
+| Forge Sparks | sf_forgesparks | Common | 4,7 | schlägt auf den Amboss: ein Fächer aus Funken steigt wie eine Garbe auf und prasselt als Glutregen auf alle; der Rest wird ihr Schild | vorn, Gesicht frei |  |
+| Iron Instinct | sf_ironinstinct | Common | 4,7 | schlägt eine Eisenplatte: im Schild geht ein Auge auf, das schon weiß, was kommt | vorn, Gesicht frei |  |
+| Gift of Might | sf_giftofpower | Common | 4,7 | knallt den Deckel auf ein rotes Geschenk; beim Helden springt er wieder auf und ein Schwert fährt heraus | vorn, Gesicht frei |  |
+| Gift of Protection | sf_giftofprotection | Common | 4,7 | blaues Band wirbelt um einen Schild, das Paket schnürt sich zu; sie wirft es mit der freien Hand hinüber | geteilt, läuft vorn und hinten um die Figur |  |
+| Anvil Guard | sf_anvilguard | Common | 4,7 | der große Geisteramboss kracht vor dem Helden auf den Boden, auf ihm steht der Schild | vorn, Gesicht frei |  |
+| Seize the Lull | sf_seizethelull | Common | 4,7 | Nacht zieht auf: sie greift nach oben, pflückt den Stern neben dem Mond und reicht ihn weiter | Hauptmotiv vorn, Kulisse hinten |  |
+| Quench | sf_quench | Common | 4,7 | taucht das glühende Schwert in den Löschkübel, Dampf zischt, es kommt blau gehärtet heraus | vorn, Gesicht frei |  |
+| Spiked Rampart | sf_spikedrampart | Common | 4,7 | schlägt vor dem Helden Pfahl um Pfahl in den Boden, ein Querbalken sitzt, der Schild hängt sich davor | vorn, Gesicht frei |  |
+| Stand Firm | sf_standfirm | Common | 4,7 | rammt einen mannshohen Turmschild vor sich in den Boden und stemmt sich dahinter | vorn, Gesicht frei |  |
+| Bitter Foresight | sf_bitterforesight | Common | 4,7 | ein Giftfläschchen fliegt heran und zerplatzt am Schild, das Gift perlt ab, ein Ring aus Seelenlicht schließt sich | geteilt, läuft vorn und hinten um die Figur |  |
+| Calm Before the Storm | sf_calmstorm | Uncommon | 4,7 | dreht die große Sanduhr mitten in die Wolke: solange es still ist, fährt der Blitz hinein und lädt den Sand | vorn, Gesicht frei | die Blitze sind kurz |
+| Personal Protection | sf_personalprotection | Uncommon | 4,7 | schmiedet eine Schatulle nach Maß; sie fliegt zum Helden und springt auf: ein Band aus blauem Stahl windet sich in Ringen um ihn, vorn und hinten, und schließt sich zur Schleife | geteilt, vorn und hinten um den Helden, Gesicht frei |  |
+| Whetstone Gift | sf_whetstonegift | Uncommon | 4,7 | zieht das Schwert über den drehenden Schleifstein, ein Funkenschweif sprüht; geschliffen fährt es dem Helden zu, das rote Paket hüpft hinterher | vorn, Gesicht frei |  |
+| Brace for Impact | sf_braceforimpact | Uncommon | 4,7 | stellt neben den Helden eine schwere Bohlenwand auf und rammt die Stütze in den Boden: ein Felsbrocken kracht dagegen und zerspringt, die Wand hält | Wand vorn, Stütze hinten, Gesicht frei |  |
+| Forewarning | sf_forewarning | Uncommon | 4,7 | sie schiebt die Brille hoch und sieht voraus: ein großes Auge öffnet sich über der Gruppe, sein Blick stellt jedem einen Schild hin, dem Gefährdetsten einen goldenen | Hauptmotiv vorn, Schein hinten |  |
+| Draw Their Ire | sf_drawtheirire | Uncommon | 4,7 | zwei Hammerschläge auf den roten Fratzenschild: von allen Seiten kommen die Pfeile und bleiben darin stecken | vorn, Gesicht frei |  |
+| Last Line | sf_lastline | Uncommon | 4,7 | ein eisernes Fallgitter rasselt vor dem Helden herunter, der Riegel fährt quer durch, der Schild hängt sich davor | vorn, Gesicht frei |  |
+| Annealing | sf_annealing | Uncommon | 4,7 | zwei Schläge schließen den Riss im glühenden Reif; er fällt um den Helden, vorn und hinten, zischt ab und läuft von Orange über Violett in blauen Stahl an | geteilt, vorn und hinten um den Helden, Gesicht frei |  |
+| Barbed Promise | sf_barbedpromise | Uncommon | 4,7 | zieht den Stacheldraht aus und schwingt ihn: er wickelt sich in drei Ringen um den Helden, vorn und hinten, die Dornen klappen auf | geteilt, läuft vorn und hinten um die Figur |  |
+| Count the Blows | sf_countblows | Uncommon | 4,7 | kratzt mit der Hammerfinne vier Striche und einen Querstrich in den Schild; vier Pfeile prallen nacheinander daran ab | vorn, Gesicht frei |  |
+| Self-Forged Plate | sf_gift_sf_def | Uncommon | 4,7 | zwei Schläge auf den Brustpanzer, die Seelenflamme glimmt darin auf; er klappt sich ihr selbst um den Leib | vorn, Gesicht frei |  |
+| Revenge Protocol | sf_revengeprotocol | Rare | 4,8 | zieht das Zackenrad auf wie eine Feder: der rote Hieb trifft den Totenkopf, das Rad dreht zurück und wirft ihn als goldenen Pfeil heim | vorn, Gesicht frei |  |
+| Titan's Protection | sf_titansprotection | Rare | 4,8 | zwei Riesenhände aus Stein brechen aus dem Boden und legen sich schützend um den Helden, der Brocken zerbirst an ihnen | vorn, Gesicht frei |  |
+| Masterwork | sf_masterwork | Rare | 4,9 | drei Schläge, jeder heller: aus der Glut hebt sich ein goldenes Paket, die Krone setzt sich obenauf, Strahlen gehen auf | Hauptmotiv vorn, Kulisse hinten |  |
+| Foreseen Need | sf_foreseenneed | Rare | 4,8 | ein violettes Auge öffnet sich über dem noch grauen Paket, sieht nach und färbt es: links blau, rechts rot, dann entscheidet es sich | Hauptmotiv vorn, Schein hinten |  |
+| Sentinel's Vigil | sf_sentinelsvigil | Rare | 4,8 | zieht an der Kette: die Wachlaterne gleitet über die Gruppe herab, ihr Schein fällt auf alle, in jedem Lichtkegel steht ein Schild | Hauptmotiv vorn, Schein hinten |  |
+| Forge Routine | sf_forgeroutine | Rare | 4,8 | stellt das Zahnradwerk an: ein Schlag, und das große Rad mit dem Hammer darin läuft, zwei kleine greifen ein | vorn, Gesicht frei |  |
+| Flashpoint | sf_flashpoint | Rare | 4,8 | ein einziger Schlag, alles entlädt sich: die Glut explodiert als Stern, daraus schießen Pfeil und Blitz zum Helden | Hauptmotiv vorn, Schein hinten |  |
+| Long Watch | sf_longwatch | Rare | 4,8 | Mond und Sonne ziehen einen Bogen über den Helden: unter dem Mond steht der dunkle Schild, unter der Sonne der helle | Hauptmotiv vorn, Schein hinten |  |
+| Shieldwall Oath | sf_shieldwalloath | Rare | 4,8 | links und rechts rücken Schilde an, zuletzt stemmt sich der goldene Schwurschild in der Mitte aus dem Boden hoch: der Wall steht vor der Brust, das Gesicht bleibt frei | vorn, Gesicht frei | alle fünf Schilde bleiben vor der Brust |
+| Measured Bulwark | sf_measuredbulwark | Rare | 4,8 | legt den roten Brocken in die eine Waagschale: sie sinkt, und in der anderen wächst ein Turm, bis die Waage steht; er springt zum Helden und wird dort zur Zinnenmauer | vorn, Gesicht frei |  |
+| Adaptive Preparation | sf_adaptiveprep | Epic | 4,8 | hält den Rohling in die Glut: mit jedem Atemzug steigt er eine Glutstufe, dunkelrot, orange, gelb, weiß, Funke um Funke springt der Pegel mit; weißglühend zerspringt er in Schild und zwei Klingen, genau was der Held braucht | vorn, Gesicht frei |  |
+| Against All Odds | sf_againstallodds | Epic | 4,8 | der Totenkopf stürzt sich auf den Helden; das goldene Herz hält stand, der Schädel zerspringt, das Herz schlägt weiter | vorn, Gesicht frei |  |
+| Perfect Balance | sf_perfectbalance | Epic | 4,8 | die goldene Waage: links das rote, rechts das blaue Geschenk, sie pendelt aus, steht genau gleich, beide hüpfen zum Helden | vorn, Gesicht frei |  |
+| Soul Contingency | sf_soulcontingency | Epic | 4,8 | das blaue Geschenk steht fest, das rote ist nur ein Umriss aus Licht; ein Seelentropfen füllt es | vorn, Gesicht frei |  |
+| Echoing Anvil | sf_echoinganvil | Epic | 4,8 | schlägt den großen Amboss an wie eine Glocke: dreimal läuft der Schall hinaus, jedes Mal springt ein Geschenk heraus: blau, rot, blau | vorn, Gesicht frei |  |
+| Soul Aegis | sf_soulaegis | Epic | 4,8 | der große Schutzkranz: Goldzacken schieben sich hinter dem Helden auf, davor schließt sich die violette Scheibe, in der die Seelenflamme brennt | geteilt: Zackenkranz hinten, Scheibe mit Flamme vorn |  |
+| Spiteforged | sf_spiteforged | Epic | 4,8 | treibt die schwarze Eisenfratze aus dem Boden: die Augen gehen an, dann schießen rundum Stacheln heraus, bei allen Verbündeten sprießen kleinere | vorn, Gesicht frei |  |
+| Answering Steel | sf_answeringsteel | Epic | 4,8 | Schild und Schwert antworten: der Schild fängt den roten Pfeil, das Schwert fährt aus der Deckung nach oben und stößt zurück | geteilt, läuft vorn und hinten um die Figur |  |
+| Master of Contingencies | sf_mastercontingencies | Legendary | 4,8 | vor einem goldenen Uhrwerk aus Zahnrädern steigt eine mannshohe Sanduhr auf; sie dreht sie mit einem Schwung um, Schilde und Geschenke umkreisen sie, die Krone rastet ein, und alles schlägt ein zweites Mal | Uhrwerk hinten, Kranz läuft vorn und hinten um die Uhr |  |
+| Nothing Wasted | sf_nothingwasted | Legendary | 4,8 | neben ihr brodelt der große Schmelztiegel: aus den Schilden aller Helden reißt es die Scherben hinein, sie schlägt an den Tiegel, aus der Lichtsäule steigt der Herzschild, schlägt zweimal und schickt jedem Helden seinen Teil zurück | großes Hauptmotiv auf freiem Feld vor den Helden, Schein hinten |  |
+| Soul Attunement | sf_soulattunement | Legendary | 4,8 | schlägt die große Stimmgabel an: sie schwingt, der Ton läuft als Ringe über alle Helden, und bei jedem singt ein Schild mit | Hauptmotiv vorn, Schein hinten |  |
+| Master of the Forge | sf_masteroftheforge | Legendary | 4,9 | aus dem kleinen Amboss wächst der goldene Riesenamboss; zwei Meisterhämmer fahren im Wechsel nieder, bei jedem Schlag fliegen Geschenke zu allen | Hauptmotiv vorn, Schein hinten | Drehpunkt der Meisterhämmer ist das Stielende, Bahn von oben außen |
+| Undying Forge | sf_undyingforge | Legendary | 4,9 | mauert den Seelenofen auf: Ziegel für Ziegel, die Krone darauf, dann zündet das violette Feuer und spuckt das erste Geschenk aus | vorn, Gesicht frei |  |
+| Bulwark of Ages | sf_bulwarkofages | Legendary | 4,9 | rammt den Hammer in die Erde: die Burgmauer schiebt sich in drei Abschnitten vor der ganzen Gruppe hoch, oben gehen die Fahnen auf | Mauer und Schilde vorn bis zur Hüfte, Gesichter frei |  |
+| Daunting Vigil | sf_dauntingvigil | Legendary | 4,8 | vor den Helden stemmt sich ein mannshoher Wächterhelm aus dem Boden; das Visier klappt auf, Augen aus Glut starren die Gegner an, ihr Blick trifft jeden, und dieselben Augen glühen auf dem Schild des Helden | Helm auf freiem Feld vor den Helden, Blick und Treffer vor den Gegnern |  |
+
+Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overforge, sf_quenchingblow, sf_gift_sf_off.
+
 ## Stand je Subklasse
 
 Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten, 143 mit eigener Animation, 1203 ohne.** „Geteilt“ heißt, mehrere Karten zeigen denselben Schlag der Klasse. Erzeugte und nicht ziehbare Karten sind mitgezählt (Spalte „erzeugt“).
