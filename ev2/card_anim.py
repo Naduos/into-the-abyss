@@ -5,6 +5,7 @@ _CA = ['core', 'props']
 _CA += ['templar']   # Thornwarden, dazu die gemeinsamen Karten des Ritters fuer alle drei Subklassen
 _CA += ['barbarian', 'gladiator']   # braucht templar.js (gemeinsame Ritterkarten)
 _CA += ['assassin']   # Nightblade samt gemeinsamen Assassin-Karten in eigener Fassung
+_CA += ['elemental']   # samt gemeinsamen Mage-Karten in eigener Fassung
 _CA += ['celestial']   # samt gemeinsamen Mage-Karten in eigener Fassung
 _CA += ['thief']   # samt gemeinsamen Assassin-Karten in eigener Fassung
 _CA += ['deathbringer']   # Plaguedoctor samt gemeinsamen Assassin-Karten in eigener Fassung
