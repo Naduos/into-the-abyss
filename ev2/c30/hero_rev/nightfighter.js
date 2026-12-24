@@ -67,10 +67,10 @@ function turn(T, c){ if(!c.tsx) return T; const g = k => c[k] || 0; T.torso.sx =
     T['arm' + s] = {p:S0, P:S, a:q.a1}; T['fore' + s] = {p:K0, P:q.K, a:q.a2}; T['hand' + s].P = q.W; } return T; }
 /* Hebt die ganze Figur (gezeichnet auf Bodenhoehe 161, steht auf 157; dazu gup), damit im Liegen kein Teil unter die Bodenlinie sinkt */
 function lift(T, d){ if(d) for(const k in T) if(T[k] && T[k].P) T[k] = {...T[k], P:[T[k].P[0], T[k].P[1] - d]}; return T; }
-function solve(c){ const g = k => c[k] || 0, T = lift(turn(body(J, c, {plR:g('plR'), plL:g('plL')}), c), 4 + g('gup')), ph = c.ph * W, sgn = a => ((a + 540) % 360) - 180, cl = v => Math.max(0, Math.min(1, v));
+function solve(c){ const g = k => c[k] || 0, T = HR.arms(lift(turn(body(J, c, {plR:g('plR'), plL:g('plL')}), c), 4 + g('gup')), J, {vR:c.bfr, vL:c.bfl}), ph = c.ph * W, sgn = a => ((a + 540) % 360) - 180, cl = v => Math.max(0, Math.min(1, v));
   const H = T.torso;
   for(const s of ['R', 'L']){ delete T['elb' + s]; delete T['pau' + s]; delete T['knee' + s]; }
-  T.handL.a = T.foreL.a + g('la'); T.handR.a = sgn(T.foreR.a) * (.35 + .6 * g('fre')) + g('ra'); T.watch = {p:J.elR, P:T.foreR.P, a:T.foreR.a};
+  T.handL.a = HR.elle(T, 'L') + g('la'); T.handR.a = sgn(HR.elle(T, 'R')) * (.35 + .6 * g('fre')) + g('ra'); T.watch = {p:J.elR, P:T.foreR.P, a:T.foreR.a};
   T.nk = {p:[67, 62], P:on(H, [67, 62]), a:H.a * .8 + (T.head.a - H.a) * .3, sx:H.sx}; T.coat = {p:[61, 100], P:on(H, [61, 100]), a:T.hips.a + g('tw') * (.4 + .5 * Math.min(1, g('tsx') * 3)), k:g('cloth') * 1.1 + 1 * Math.sin(ph - 1), sx:1 - g('tsx') * .9}; T.btn = {...H}; T.lap = {...H};
   T.tie = {p:[67, 64], P:[67 + g('tix'), 64 + g('tiy')], a:g('cloth') * -.6 + g('tia')};
   T.solR = T.solL = {op:cl(g('sol'))};
@@ -83,7 +83,7 @@ function solve(c){ const g = k => c[k] || 0, T = lift(turn(body(J, c, {plR:g('pl
   T.shw = {p:[61, 157], P:[61 + g('hx') * .6 + g('shx'), 157], a:0, sx:1 + g('shs')}; return T; }
 const BI = [{x0:-8, dx:-16, h:104, y:154, a:-8, d:0, f:.4}, {x0:4, dx:54, h:92, y:155.4, a:14, d:.06, f:.2}, {x0:-2, dx:4, h:84, y:156, a:-20, d:.12, f:.5}, {x0:8, dx:78, h:96, y:154.6, a:6, d:.04, f:.1}, {x0:0, dx:113, h:74, y:117, a:-6, d:.16, f:.2}, {x0:6, dx:102, h:88, y:156, a:20, d:.1, f:.4}];
 const add = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'nightfighter', T:4.6, J, solve, svg,
+const FIG = {key:'nightfighter', arms:1, T:4.6, J, solve, svg,
   /* Ruhig und schwer: tiefer Atem durch die Nase, kaum Pendeln, der Koffer schwingt leicht, die Faust ballt sich */
   breath(c, k){ const w = c.ph * W, b = (1 - Math.cos(w)) / 2; add(c, 'hx', .7 * Math.sin(w) * k); add(c, 'hy', .5 * b * k); add(c, 'tw', .7 * Math.sin(w - .3) * k); add(c, 'ts', .024 * b * k); add(c, 'hd', 1.5 * Math.sin(w - 1) * k); add(c, 'sur', 1.3 * b * k); add(c, 'sul', 1.3 * b * k); add(c, 'ry', -.5 * b * k); add(c, 'lx', .9 * Math.sin(w - .8) * k); add(c, 'ly', (1.4 * Math.sin(w - 1.2)) * k); add(c, 'la', 4 * Math.sin(w - 1.6) * k);
     const q = c.ph % 1; add(c, 'lid', (q > .56 && q < .6 ? 1 : 0) * k); },
