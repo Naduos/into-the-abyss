@@ -43,10 +43,14 @@ function fixHp(u, n){ delete u.hp; Object.defineProperty(u, 'hp', {get:() => n, 
 
 /* Der getestete Held bleibt der ausgewaehlte, auch wenn seine Hand leer ist (im Spiel waere dann der Mitspieler dran) */
 const lock = (o, k, v) => Object.defineProperty(o, k, {get:() => v, set(){}, enumerable:true, configurable:true});
-function hold(){ const L = heroList(), h = L.find(x => x.spec === spec) || L[0]; L.forEach(x => lock(x, 'turnDone', false)); lock(S, 'active', h.id); refreshUI(); L.forEach(updateUnit); }
+let held = null;
+function relock(){ const L = heroList(), h = L.find(x => x.spec === held); if(!h) return false; L.forEach(x => lock(x, 'turnDone', false)); lock(S, 'active', h.id); return true; }
+function hold(){ held = spec; relock(); refreshUI(); heroList().forEach(updateUnit); }
+{ const _p = pickLocalHero; pickLocalHero = function(){ return held && relock() ? undefined : _p.apply(this, arguments); }; }   // die Schadensvorschau schreibt S neu und loescht dabei die Sperre
+{ const _r = refreshUI; refreshUI = function(){ if(held && !PREVIEW && S.phase === 'hero') relock(); return _r.apply(this, arguments); }; }
 
 async function fight(s){
-  delete S.active; S.active = null;
+  held = null; delete S.active; S.active = null;
   const c = clsOfSpec(s), ally = c === 'mage' ? 'knight' : 'mage', party = [c, ally], old = OPT.speed;
   OPT.speed = 50; document.body.classList.add('kv-load'); await wait(140);
   document.querySelectorAll('.ca-l,#m2Pick,#cpPick').forEach(e => e.remove());
@@ -65,18 +69,31 @@ async function fight(s){
 
 /* Karten, die erst mit einer Vorbedingung etwas tun (Thorns, Block, Boo, Cheer, Whisper), bekommen sie hier. Zahlen im Rahmen des Spiels */
 const NEED = {
-  thornsjudg:h => { h.status.thorns = 8; },
+  thornsjudg:h => { h.status.thorns = Math.max(8, h.status.thorns || 0); },
   gshieldstrike:h => { h.block = 15; }, gshieldexpl:h => { h.block = 15; }, gbarrage:h => { h.block = 15; }, gtitanstrike:h => { h.block = 15; },
   sgmicdrop:h => { sgS(h).boo = 5; }, sggrandfinale:h => { sgS(h).cheer = 5; },
   eldritchroar:h => { h.sanity = 50; },
   ac2_swallow:h => { Object.keys(CARDS).filter(k => CARDS[k].spec === 'acolyte' && (CARDS[k].c3kw || []).includes('Whisper') && k !== 'ac2_swallow').slice(0, 3).forEach((k, i) => h.hand.push({key:k, id:'kvw' + i + Math.random(), gems:[]})); }
 };
+/* Formen und sichtbare Stufen je Held: [Wert, Knopf]. FORM setzt den Wert, an dem das Spiel die Figur erkennt (HRH in hero_rev/hook.js) */
+const FORMS = {
+  druid:[['', 'No Spirit'], ['wolf', 'Wolf'], ['bear', 'Bear'], ['deer', 'Deer'], ['raven', 'Raven'], ['spider', 'Spider']],
+  celestial:[['', 'Light'], ['1', 'Wrath']],
+  acolyte:[['0', '0 Corruption'], ['10', '10'], ['25', '25'], ['50', '50'], ['100', '100']],
+  barbarian:[['.9', '90% HP'], ['.6', '60%'], ['.4', '40%'], ['.2', '20%']],
+  templar:[['0', '0 Thorns'], ['5', '5'], ['15', '15'], ['30', '30'], ['60', '60']],
+  gladiator:[['0', '0 Wrath'], ['10', '10'], ['25', '25'], ['50', '50'], ['100', '100']],
+  thief:[['90', '90 Gold'], ['250', '250'], ['500', '500']]
+};
+const FORM = {
+  druid:(h, f) => { h.m2.spirit = f || null; }, celestial:(h, f) => { h.m2.wrath = f ? 1 : 0; }, acolyte:(h, f) => { h.corruption = +f; },
+  barbarian:(h, f) => fixHp(h, Math.max(1, Math.round(h.maxHp * f))), templar:(h, f) => { if(+f) h.status.thorns = +f; }, gladiator:(h, f) => { if(+f) h.status.gcounter = +f; }, thief:(h, f) => { h.gold = +f; }
+};
 function ready(form){
   document.querySelectorAll('#m2Pick,#cpPick').forEach(e => e.remove());
   restore();
-  const L = heroList(), h = L.find(x => x.spec === spec) || L[0]; delete h.m2pick; S.busy = false;
-  if(h.m2 && spec === 'druid') h.m2.spirit = form && form !== 'ohne' ? form : null;
-  if(h.m2 && spec === 'celestial') h.m2.wrath = form === 'zorn' ? 1 : 0;
+  relock(); const L = heroList(), h = L.find(x => x.spec === spec) || L[0]; delete h.m2pick; S.busy = false;
+  if(FORM[spec]) FORM[spec](h, form || FORMS[spec][0][0]);
   h.hand.length = 0; L.concat(S.enemies).forEach(updateUnit); renderHand();
   return h;
 }
@@ -110,5 +127,5 @@ addEventListener('message', ev => {
   if(m.kvc === 'sound') OPT.sfx = m.on ? 60 : 0;
 });
 addEventListener('error', e => say({t:'err', e:String(e.message)}));
-say({t:'ready', classes:Object.entries(SPECS).map(([c, l]) => ({id:c, n:(typeof CLASS_NAMES === 'object' && CLASS_NAMES[c]) || c[0].toUpperCase() + c.slice(1), specs:l.map(x => ({id:x.id, n:x.name}))}))});
+say({t:'ready', classes:Object.entries(SPECS).map(([c, l]) => ({id:c, n:(typeof CLASS_NAMES === 'object' && CLASS_NAMES[c]) || c[0].toUpperCase() + c.slice(1), specs:l.map(x => ({id:x.id, n:x.name, forms:FORMS[x.id] || []}))}))});
 }

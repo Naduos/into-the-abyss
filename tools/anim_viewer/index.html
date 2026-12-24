@@ -21,11 +21,14 @@ iframe{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;border:0;disp
 #wait[hidden]{display:none}
 #bar{width:min(300px,60vw);height:6px;border-radius:3px;background:var(--up);overflow:hidden;margin:auto}
 #bar i{display:block;height:100%;width:0;background:var(--hot);transition:width .2s}
+#forms{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 2px;scrollbar-width:none}#forms[hidden]{display:none}
+#forms button{flex:none;padding:0 14px;border-radius:8px;border:1px solid var(--line);font-size:16px}
+#forms button[aria-pressed=true]{background:var(--ink);color:#1a1424;font-weight:700}
 .now{display:flex;align-items:center;gap:6px 14px;padding:6px 16px;flex-wrap:wrap}
 #title{font-weight:700;font-size:20px;flex:1 1 170px;line-height:1.15}
 #title small{display:block;font-weight:500;font-size:15px;color:var(--dim)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ctl button,select{border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--up);min-height:44px;font:inherit;font-size:16px;color:var(--ink)}
+.ctl button{border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--up);min-height:44px;font:inherit;font-size:16px;color:var(--ink)}
 .ctl button.go{background:var(--hot);border-color:var(--hot);color:#1b0710;font-weight:700}
 .ctl button:disabled{opacity:.45;cursor:default}
 .ctl button[aria-pressed=false]{color:var(--dim)}
@@ -44,8 +47,8 @@ section h2 span{font:500 16px "Alegreya Sans",sans-serif;color:var(--dim)}
 .grid small{display:block;color:var(--dim);font-size:14px;margin-top:2px}
 @media(hover:hover){.grid button:hover{border-color:var(--c)}}
 .grid button[aria-current=true]{border-color:var(--c);background:#3a2c4e}
-#none{color:var(--dim)}
-@media(max-width:620px){.now{padding:6px 10px}#title{flex-basis:100%}.ctl{width:100%;flex-wrap:nowrap}.ctl button,.ctl select{flex:1 1 auto;padding:0 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid button{grid-template-columns:42px 1fr;gap:8px;font-size:15px}.grid img,.grid .no{width:42px;height:42px}h1{font-size:26px}}
+#none,#stand{color:var(--dim)}#stand{margin-top:36px;font-size:15px}
+@media(max-width:620px){#forms{padding:8px 10px 2px;gap:4px}#forms button{padding:0 8px;font-size:15px}.now{padding:6px 10px}#title{flex-basis:100%}.ctl{width:100%;flex-wrap:nowrap}.ctl button{flex:1 1 auto;padding:0 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid button{grid-template-columns:42px 1fr;gap:8px;font-size:15px}.grid img,.grid .no{width:42px;height:42px}h1{font-size:26px}}
 @media(max-height:560px){.top{position:static}}
 @media(prefers-reduced-motion:reduce){#bar i{transition:none}}
 </style>
@@ -53,8 +56,9 @@ section h2 span{font:500 16px "Alegreya Sans",sans-serif;color:var(--dim)}
 <body>
 <div class="top">
   <div class="stage"><iframe id="game" title="Kampfbühne" allow="autoplay"></iframe><div id="wait" role="status"><span id="waitT">Das Spiel wird geladen</span><div id="bar"><i></i></div></div></div>
+  <div id="forms" role="group" aria-label="Form des Helden" hidden></div>
   <div class="now"><div id="title" aria-live="polite">Karte wählen<small>Ein Klick spielt sie aus</small></div>
-    <div class="ctl"><select id="form" aria-label="Gestalt" hidden></select><button id="sound" aria-pressed="true">Ton an</button><button id="prev" aria-label="Vorige Karte">Zurück</button><button id="next" aria-label="Nächste Karte">Weiter</button><button id="again" class="go" disabled>Nochmal</button></div></div>
+    <div class="ctl"><button id="sound" aria-pressed="true">Ton an</button><button id="prev" aria-label="Vorige Karte">Zurück</button><button id="next" aria-label="Nächste Karte">Weiter</button><button id="again" class="go" disabled>Nochmal</button></div></div>
 </div>
 <main>
   <h1>Kartenanimationen</h1>
@@ -62,14 +66,14 @@ section h2 span{font:500 16px "Alegreya Sans",sans-serif;color:var(--dim)}
   <div class="pick" id="specs" role="group" aria-label="Subklasse"></div>
   <input id="find" type="search" placeholder="Karte suchen" aria-label="Karte suchen">
   <div id="list"></div>
+  <p id="stand">Spielstand vom /*STAND*/</p>
 </main>
 <script>
 {
 const $ = i => document.getElementById(i), G = $('game');
 const RAR = [['common','Common','#cfd6e0'],['uncommon','Uncommon','#7fe08a'],['rare','Rare','#6fb6ff'],['epic','Epic','#c98aff'],['legendary','Legendary','#ffb84a'],['gen','Entstehen im Kampf','#e9a3b6']];
 const TYPE = {attack:'Attack', skill:'Skill', block:'Block', power:'Power'};
-const FORMS = {druid:[['ohne','Ohne Spirit'],['wolf','Wolf'],['bear','Bear'],['deer','Deer'],['raven','Raven'],['spider','Spider']], celestial:[['ohne','Normal'],['zorn','Im Wrath']]};
-let CL = [], cls = '', spec = '', cur = null, LIST = {};
+let CL = [], cls = '', spec = '', form = '', cur = null, LIST = {};
 const send = m => G.contentWindow.postMessage(m, '*');
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); for(const q in p) q in e ? e[q] = p[q] : e.setAttribute(q, p[q]); e.append(...k); return e; };
 const store = v => { try { if(v) localStorage.setItem('kv-spec', v); else return localStorage.getItem('kv-spec'); } catch(e){} };
@@ -81,10 +85,11 @@ function tabs(){
 }
 function choose(s){
   spec = s; cls = CL.find(c => c.specs.some(x => x.id === s)).id; cur = null; store(s); tabs();
-  const F = FORMS[s] || [], f = $('form'); f.hidden = !F.length; f.replaceChildren(...F.map(([v, n]) => el('option', {value:v, textContent:n})));
+  const F = CL.find(c => c.id === cls).specs.find(x => x.id === s).forms; form = F.length ? F[0][0] : ''; $('forms').hidden = !F.length;
+  $('forms').replaceChildren(...F.map(([v, n]) => el('button', {textContent:n, ariaPressed:String(v === form), onclick:e => { form = v; [...$('forms').children].forEach(b => { b.ariaPressed = String(b === e.target); }); send({kvc:'form', form}); }})));
   $('again').disabled = true; $('title').replaceChildren('Karte wählen', el('small', {textContent:'Ein Klick spielt sie aus'}));
   if(LIST[s]) draw(); else { $('list').replaceChildren(el('p', {id:'none', textContent:'Karten werden geladen'})); send({kvc:'cards', spec:s}); }
-  send({kvc:'show', spec:s, form:f.value});
+  send({kvc:'show', spec:s, form});
 }
 const groups = () => { const q = $('find').value.trim().toLowerCase(), L = (LIST[spec] || []).filter(c => !q || c.n.toLowerCase().includes(q)); return RAR.map(([k, n, c]) => [n, c, L.filter(x => (x.gen ? 'gen' : x.r) === k).sort((a, b) => a.n.localeCompare(b.n))]).filter(g => g[2].length); };
 function draw(){
@@ -100,7 +105,7 @@ function tile(c){
 function play(c){
   cur = c; document.querySelectorAll('.grid button').forEach(b => { b.ariaCurrent = String(b.dataset.k === c.k); });
   $('title').replaceChildren(c.n, el('small', {textContent:(c.gen ? 'Entsteht im Kampf' : RAR.find(r => r[0] === c.r)[1]) + ' ' + (TYPE[c.t] || c.t)})); $('again').disabled = false;
-  send({kvc:'play', spec, k:c.k, form:$('form').value});
+  send({kvc:'play', spec, k:c.k, form});
 }
 function step(d){ const L = groups().flatMap(g => g[2]); if(!L.length) return; const i = cur ? L.findIndex(c => c.k === cur.k) : -1; const n = L[(i + d + L.length) % L.length] || L[0]; play(n); document.querySelector(`.grid button[data-k="${CSS.escape(n.k)}"]`)?.scrollIntoView({block:'nearest'}); }
 
@@ -113,7 +118,6 @@ addEventListener('message', ev => {
   if(m.t === 'err') console.warn('Kartenschau', m.k || '', m.e);
 });
 $('again').onclick = () => cur && play(cur); $('next').onclick = () => step(1); $('prev').onclick = () => step(-1);
-$('form').onchange = () => { if(cur) play(cur); else send({kvc:'form', form:$('form').value}); };
 $('sound').onclick = () => { const on = $('sound').ariaPressed !== 'true'; $('sound').ariaPressed = String(on); $('sound').textContent = on ? 'Ton an' : 'Ton aus'; send({kvc:'sound', on}); };
 $('find').oninput = draw;
 addEventListener('keydown', e => { if(/INPUT|SELECT|BUTTON/.test(e.target.tagName)) return; if(e.key === ' '){ e.preventDefault(); cur && play(cur); } });
