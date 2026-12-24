@@ -62,7 +62,7 @@ function svg(){
 
 /* ---------- Steuerung ---------- */
 const RND = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-function solve(c){ const g = k => c[k] || 0, T = body(J, c, {plR:1, plL:g('plL')}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), fa = g('fal');
+function solve(c){ const g = k => c[k] || 0, T = HR.arms(body(J, c, {plR:1, plL:g('plL')}), J, {L:{lo:-20}, R:{lo:20}}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), fa = g('fal');
   [0, 1, 2].forEach(i => { T['sk' + i] = skirt([44, 62, 80][i], 157, 102, g('hx'), g('hy'), cl * [1, .6, .9][i] + [1.1, .5, .9][i] * Math.sin(ph - .9 - i * .7)); T['sk' + i].sx *= 1 + g('ssx'); });
   T.mant = {p:[66, 76], P:on(H, [66, 76]), a:H.a * (1 - .86 * fa) - cl * .3, sx:1 + g('msx'), sy:(H.sy || 1) * (1 + g('msy'))}; T.kit = {p:[78, 109], P:on(H, [78, 109]), a:-cl * 1.8 + 2 * Math.sin(ph - .5) + H.a * fa * .4}; if(fa) { T.torso = {...H, sx:1 - .62 * fa, sy:1 - .1 * fa}; T.mant.P[0] -= 9 * fa; T.mant.P[1] -= 17 * fa; T.kit.P[1] = Math.min(T.kit.P[1], 140); };
   T.lobR = {...T.armR}; T.lobL = {...T.armL};
@@ -80,7 +80,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, c, {plR:1, plL:g('plL')
   T.pool = {p:[0, 0], P:[106, 157.4], a:0, sx:.1 + g('poo'), sy:.1 + g('poo'), op:Math.min(1, g('poo') * 6)}; T.poolF = {p:[0, 0], P:[118, 158.6], a:0, sx:g('poF') * 1.1, sy:g('poF'), op:Math.min(1, g('poF') * 3)}; T.shw = {p:[60, 157], P:[60 + g('shx'), 157], a:0, sx:1 + g('shs')};
   for(let i = 0; i < 5; i++){ const u = Math.max(0, Math.min(1, g('shr'))), dx = [-12, 14, -20, 7, 18][i], h = [16, 20, 11, 26, 12][i]; T['sd' + i] = {p:[0, 0], P:[122 + dx * u, 153 - h * 4 * u * (1 - u) + [3, 1.4, 1, 5, 4][i] * u], a:(dx > 0 ? 300 : -280) * u, sx:1, op:u > 0 ? 1 : 0}; }
   return T; }
-const FIG = {key:'deathbringer', T:4.6, J, solve, svg,
+const FIG = {key:'deathbringer', arms:1, T:4.6, J, solve, svg,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) - .3 * b * k; c.ts = (c.ts || 0) + .03 * b * k; c.sur = (c.sur || 0) + .9 * b * k; c.sul = (c.sul || 0) + .8 * b * k; c.tw = (c.tw || 0) + .8 * Math.sin(w - .2) * k; c.hd = (c.hd || 0) + 1.2 * Math.sin(w - 1) * k; c.ly = (c.ly || 0) + 1.3 * Math.sin(w - .7) * k;
     const q = c.ph % 1, tw = q > .5 && q < .72 ? -5 * Math.min(1, (q - .5) * 40) * Math.min(1, (.72 - q) * 40) : 0; c.hd += tw * k; },   // kurzes, vogelhaftes Kopfrucken
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .5, w:7, z:.3, g:1.2}, vsw:{src:c => (c.lx || 0) * .9 + (c.hx || 0), w:7.5, z:.2, g:1.6}, lqs:{src:c => (c.lx || 0) + (c.hx || 0), w:10, z:.16, g:1.6}}, clips:{}};

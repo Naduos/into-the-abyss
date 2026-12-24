@@ -83,7 +83,7 @@ const GCX = [-6, 13, -13, 24, 3, 35, 9, 88], GCY = [0, 4.6, 3, 1.6, 5.6, 5, 2, 5
 function solve(c){ 
   /* Boden: gekippte Stiefel bleiben auf y = 157, der Knoechel hebt sich entsprechend */
   c = {...c}; for(const f of ['r', 'l']){ const a = (c['f' + f + 'a'] || 0) * HR.R, y = 150 + (c['f' + f + 'y'] || 0) + Math.max(...[[-9, 7], [21, 7], [21, 5], [-7, -6]].map(p => p[0] * Math.sin(a) + p[1] * Math.cos(a))); if(y > 157) c['f' + f + 'y'] = (c['f' + f + 'y'] || 0) + 157 - y; }
-  const g = k => c[k] || 0, T = body(J, c), H = T.torso, ph = c.ph * W2, cl = g('cloth');
+  const g = k => c[k] || 0, T = HR.arms(body(J, c), J), H = T.torso, ph = c.ph * W2, cl = g('cloth');
   const sp = on(H, SP), hx = g('rx'), hy = g('ry');
   T.sack = c.sfr ? {p:SP, P:[g('sx_'), g('sy_')], a:g('sa')} : {p:SP, P:[sp[0] + hx * .8 + g('sox'), sp[1] + hy * .8 + g('soy')], a:H.a * .35 + g('swing') * 1.2 + g('sa'), sx:1 + g('ssq'), sy:1 - g('ssq')};
   if(c.sfr){ T.sack.sx = 1 + g('ssq'); T.sack.sy = 1 - g('ssq'); } T.rip = {...T.sack, op:g('rip')};
@@ -104,7 +104,7 @@ function solve(c){
   for(let i = 0; i < 8; i++){ const u = Math.max(0, Math.min(1, (g('spl') - GCD[i]) / .64)), x0 = 6, x = x0 + (GCX[i] - x0) * (1 - Math.pow(1 - u, 2)), b = u < .5 ? Math.abs(Math.sin(u * W2)) * (1 - u) * 9 : 0, y = 143 + (153.6 + GCY[i] - 143) * Math.min(1, u * 2.4) - b, w = u >= 1 ? .42 : .42 + .58 * Math.abs(Math.cos(u * (6 + i)));
     T['gc' + i] = {p:[0, 0], P:[x, y], a:u * (GCX[i] > x0 ? 300 : -300) * (1 - u * .0) % 360 * (u < 1 ? 1 : 0), sx:1, sy:u >= 1 ? .42 : w, op:u > .02 ? 1 : 0}; if(u >= .8){ const v = (u - .8) / .2; T['gc' + i].a = 0; T['gc' + i].sy = .9 - .48 * v; } }
   return T; }
-const FIG = {key:'thief', T:3.6, J, solve, svg,
+const FIG = {key:'thief', arms:1, T:3.6, J, solve, svg,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) + .5 * b * k; c.ts = (c.ts || 0) + .02 * b * k; c.sur = (c.sur || 0) + .7 * b * k; c.sul = (c.sul || 0) + .5 * b * k; c.tw = (c.tw || 0) + .9 * Math.sin(w) * k; c.hd = (c.hd || 0) + 1.6 * Math.sin(w - .9) * k; c.ly = (c.ly || 0) + 1.2 * Math.sin(w - .6) * k; c.sa = (c.sa || 0) + 1.1 * Math.sin(w - 1.1) * k;
     const q = c.ph % 1; c.lid = (c.lid || 0) + (q > .7 && q < .74 ? 1 : 0) * k; c.ex = (c.ex || 0) + (q > .2 && q < .45 ? -1.2 : 0) * k; },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .7, w:8, z:.3, g:1.3}, swing:{src:c => (c.hx || 0) * 1.2 + (c.tw || 0) * .5 - (c.hy || 0) * .3, w:6.4, z:.28, g:1}}, clips:{}};

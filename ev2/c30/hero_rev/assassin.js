@@ -75,9 +75,9 @@ function solve(c){
   /* Boden: gekippte Stiefel bleiben auf y = 157, der Knoechel hebt sich entsprechend */
   c = {...c}; for(const f of ['r', 'l']){ const a = (c['f' + f + 'a'] || 0) * HR.R, y = 150 + (c['f' + f + 'y'] || 0) + Math.max(...[[-9, 7], [21, 7], [21, 5], [-7, -6]].map(p => p[0] * Math.sin(a) + p[1] * Math.cos(a))); if(y > 157) c['f' + f + 'y'] = (c['f' + f + 'y'] || 0) + 157 - y; }
   const g = k => c[k] || 0; let T = body(J, c, {plL:g('plL'), plR:g('plR')}); for(let i = 0; i < 40 && T.kneeR.P[1] > 149.4; i++){ c = {...c, frx:(c.frx || 0) - .7}; T = body(J, c, {plL:g('plL'), plR:g('plR')}); }
-  const H = T.torso, ph = c.ph * W2, cl = g('cloth'), dkx = 1 - g('fade');
+  T = HR.arms(T, J); const H = T.torso, ph = c.ph * W2, cl = g('cloth'), dkx = 1 - g('fade');
   const free = (id, h, hand) => c['d' + id + 'f'] ? {p:h, P:[g('d' + id + 'x'), g('d' + id + 'y')], a:g('d' + id + 'a'), op:1 - g('bf')} : {p:h, P:[hand.P[0] + g('t' + id + 'x'), hand.P[1] + g('t' + id + 'y')], a:hand.a + g('t' + id + 'a'), op:1 - g('bf')};
-  T.dagL = free('L', J.haL, T.handL); T.dagR = free('R', J.haR, T.handR); T.handL.op = g('opn') ? 0 : dkx; T.handR.op = dkx; T.hopL = {p:J.haL, P:T.handL.P, a:(T.foreL.a || 0) + g('opa'), op:g('opn') ? dkx : 0}; T.fig = {op:dkx};
+  T.dagL = free('L', J.haL, T.handL); T.dagR = free('R', J.haR, T.handR); T.handL.op = g('opn') ? 0 : dkx; T.handR.op = dkx; T.hopL = {p:J.haL, P:T.handL.P, a:(HR.elle(T, 'L') || 0) + g('opa'), op:g('opn') ? dkx : 0}; T.fig = {op:dkx};
   T.shL = {op:.3 + .6 * Math.max(0, Math.sin(ph)) ** 6}; T.shR = {op:.3 + .6 * Math.max(0, Math.sin(ph + 2.4)) ** 6};
   T.sk0 = skirt(50, 157, 104, g('hx'), g('hy'), cl * .9 + 1.6 * Math.sin(ph - 1)); T.sk1 = {p:[74, 107], P:on(T.hips, [74, 107]), a:T.thighL.a * .55 - cl * 1.2 + 1.4 * Math.sin(ph - 1.6)}; T.sk1.sy = Math.min(1, Math.max(.3, (155 - T.sk1.P[1]) / 39));
   [[48, 80], [66, 82], [82, 82]].forEach((p, i) => { const q = on(H, p); T['cape' + i] = {p, P:q, a:H.a * .3, sy:Math.max(.2, (155.6 - q[1]) / (152 - p[1] + 3.6)), sx:1 + g('spread'), k:-cl * [1.2, .8, 1][i] + [2.6, 1.6, 1.8][i] * Math.sin(ph - .8 - i * .8)}; });
@@ -89,7 +89,7 @@ function solve(c){
   T.spark = {p:[0, 0], P:[g('spx'), g('spy')], a:g('spa'), sx:.2 + g('sp') * .7, sy:.2 + g('sp') * .7, op:g('sp')}; T.shw = {p:[58, 157], P:[58, 157], a:0, sx:1 - g('fade') * .4 * g('sho'), op:1 - g('fade') * (.5 + .5 * g('sho'))}; T.mnd = {op:g('mnd')}; T.dsh = {op:g('fade') * g('sho')};
   const dl = on(T.dagL, [J.haL[0], J.haL[1]]); T.scrap = {p:[0, 0], P:[dl[0] + 1, dl[1] + 2 - (1 - g('scr')) * 8], a:4 + g('scra'), op:Math.min(1, g('scr') * 2), sx:1, sy:.5 + .5 * g('scr')};
   return T; }
-const FIG = {key:'assassin', T:4.2, J, solve, svg,
+const FIG = {key:'assassin', arms:1, T:4.2, J, solve, svg,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) + .9 * b * k; c.hx = (c.hx || 0) + .6 * Math.sin(w) * k; c.ts = (c.ts || 0) + .016 * b * k; c.sur = (c.sur || 0) + .6 * b * k; c.sul = (c.sul || 0) + .5 * b * k; c.tw = (c.tw || 0) + .7 * Math.sin(w - .3) * k; c.hd = (c.hd || 0) + 1.2 * Math.sin(w - 1) * k;
     c.ly = (c.ly || 0) + 1.4 * Math.sin(w - .7) * k; c.la = (c.la || 0) + 2.4 * Math.sin(w - 1) * k; c.ra = (c.ra || 0) + 2.6 * Math.sin(w - 1.4) * k; const q = c.ph % 1; c.lid = (c.lid || 0) + (q > .55 && q < .58 ? 1 : 0) * k; },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .6, w:7, z:.28, g:1.5}}, clips:{}};
