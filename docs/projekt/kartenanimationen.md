@@ -1508,7 +1508,7 @@ Gemeinsame Mage-Karten in dieser Fassung:
 | Mana Barrier | manabarrier | Common | 4,7 | gebogene Farne schließen sich vor und über dem Ziel | geteilt |  |
 | Arcane Focus | arcanefocus | Common | 4,7 | eine Blüte geht am Stab auf und schließt sich um das Licht | vorn am Stab |  |
 | Spell Recall | spellrecall | Common | 4,7 | pflückt drei Runenblätter der Reihe nach vom Zweig | vorn |  |
-| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | eine Blüte aus Blattklingen sprengt unter den Gegnern auf und schleudert Runensteine | Blüte aus Klingen geteilt, Runensteine vorn |  |
+| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | aus dem Bodenriss brechen ungleiche violette Klingen, die zweite Farbe richtet sich nach der Gestalt, dazu Splitter und Runensteine | lange Klingen hinten, kurze vorn unten und seitlich, Gesicht frei |  |
 | Mana Flow | manaflow | Uncommon | 4,8 | der Saft steigt aus den Wurzeln, blaue Ranken laufen an ihr hoch und treiben Blüten | Ranken geteilt, Blüten vorn und hinten |  |
 | Mystic Protection | mysticprot | Uncommon | 4,7 | deckende Rinde wächst hinten hoch und schließt sich vorn bis zur Hüfte | geteilt | ebenen_t misst 0,56, im Bild abgenommen |
 | Arcane Overload | arcaneoverload | Rare | 4,7 | Triebe brechen aus Stab und Gewand | vorn |  |
