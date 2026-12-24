@@ -600,7 +600,7 @@ Bildsprache: Hammer, Seelenamboss, Glut. Der Hammerschlag kommt immer aus Schult
 | Draw Their Ire | sf_drawtheirire | Uncommon | 4,7 | zwei Hammerschläge auf den roten Fratzenschild: von allen Seiten kommen die Pfeile und bleiben darin stecken | vorn, Gesicht frei |  |
 | Last Line | sf_lastline | Uncommon | 4,7 | ein eisernes Fallgitter rasselt vor dem Helden herunter, der Riegel fährt quer durch, der Schild hängt sich davor | vorn, Gesicht frei |  |
 | Annealing | sf_annealing | Uncommon | 4,7 | zwei Schläge schließen den Riss im glühenden Reif; er fällt um den Helden, vorn und hinten, zischt ab und läuft von Orange über Violett in blauen Stahl an | geteilt, vorn und hinten um den Helden, Gesicht frei |  |
-| Barbed Promise | sf_barbedpromise | Uncommon | 4,7 | zieht den Stacheldraht aus und schwingt ihn: er wickelt sich in drei Ringen um den Helden, vorn und hinten, die Dornen klappen auf | geteilt, läuft vorn und hinten um die Figur |  |
+| Barbed Promise | sf_barbedpromise | Uncommon | 4,8 | zieht den Stacheldraht aus und schwingt ihn: er wickelt sich in drei Ringen um den Helden, vorn und hinten, die Dornen klappen auf | geteilt, läuft vorn und hinten um die Figur | 2. Durchgang |
 | Count the Blows | sf_countblows | Uncommon | 4,7 | kratzt mit der Hammerfinne vier Striche und einen Querstrich in den Schild; vier Pfeile prallen nacheinander daran ab | vorn, Gesicht frei |  |
 | Self-Forged Plate | sf_gift_sf_def | Uncommon | 4,7 | zwei Schläge auf den Brustpanzer, die Seelenflamme glimmt darin auf; er klappt sich ihr selbst um den Leib | vorn, Gesicht frei |  |
 | Revenge Protocol | sf_revengeprotocol | Rare | 4,8 | zieht das Zackenrad auf wie eine Feder: der rote Hieb trifft den Totenkopf, das Rad dreht zurück und wirft ihn als goldenen Pfeil heim | vorn, Gesicht frei |  |
@@ -616,16 +616,16 @@ Bildsprache: Hammer, Seelenamboss, Glut. Der Hammerschlag kommt immer aus Schult
 | Adaptive Preparation | sf_adaptiveprep | Epic | 4,8 | hält den Rohling in die Glut: mit jedem Atemzug steigt er eine Glutstufe, dunkelrot, orange, gelb, weiß, Funke um Funke springt der Pegel mit; weißglühend zerspringt er in Schild und zwei Klingen, genau was der Held braucht | vorn, Gesicht frei |  |
 | Against All Odds | sf_againstallodds | Epic | 4,8 | der Totenkopf stürzt sich auf den Helden; das goldene Herz hält stand, der Schädel zerspringt, das Herz schlägt weiter | vorn, Gesicht frei |  |
 | Perfect Balance | sf_perfectbalance | Epic | 4,8 | die goldene Waage: links das rote, rechts das blaue Geschenk, sie pendelt aus, steht genau gleich, beide hüpfen zum Helden | vorn, Gesicht frei |  |
-| Soul Contingency | sf_soulcontingency | Epic | 4,8 | das blaue Geschenk steht fest, das rote ist nur ein Umriss aus Licht; ein Seelentropfen füllt es | vorn, Gesicht frei |  |
+| Soul Contingency | sf_soulcontingency | Epic | 4,8 | das blaue Geschenk steht fest, das rote ist nur ein Umriss aus Licht; ein Seelentropfen füllt es | vorn, Gesicht frei | 2. Durchgang |
 | Echoing Anvil | sf_echoinganvil | Epic | 4,8 | schlägt den großen Amboss an wie eine Glocke: dreimal läuft der Schall hinaus, jedes Mal springt ein Geschenk heraus: blau, rot, blau | vorn, Gesicht frei |  |
 | Soul Aegis | sf_soulaegis | Epic | 4,8 | der große Schutzkranz: Goldzacken schieben sich hinter dem Helden auf, davor schließt sich die violette Scheibe, in der die Seelenflamme brennt | geteilt: Zackenkranz hinten, Scheibe mit Flamme vorn |  |
 | Spiteforged | sf_spiteforged | Epic | 4,8 | treibt die schwarze Eisenfratze aus dem Boden: die Augen gehen an, dann schießen rundum Stacheln heraus, bei allen Verbündeten sprießen kleinere | vorn, Gesicht frei |  |
 | Answering Steel | sf_answeringsteel | Epic | 4,8 | Schild und Schwert antworten: der Schild fängt den roten Pfeil, das Schwert fährt aus der Deckung nach oben und stößt zurück | geteilt, läuft vorn und hinten um die Figur |  |
 | Master of Contingencies | sf_mastercontingencies | Legendary | 4,8 | vor einem goldenen Uhrwerk aus Zahnrädern steigt eine mannshohe Sanduhr auf; sie dreht sie mit einem Schwung um, Schilde und Geschenke umkreisen sie, die Krone rastet ein, und alles schlägt ein zweites Mal | Uhrwerk hinten, Kranz läuft vorn und hinten um die Uhr |  |
 | Nothing Wasted | sf_nothingwasted | Legendary | 4,8 | neben ihr brodelt der große Schmelztiegel: aus den Schilden aller Helden reißt es die Scherben hinein, sie schlägt an den Tiegel, aus der Lichtsäule steigt der Herzschild, schlägt zweimal und schickt jedem Helden seinen Teil zurück | großes Hauptmotiv auf freiem Feld vor den Helden, Schein hinten |  |
-| Soul Attunement | sf_soulattunement | Legendary | 4,8 | schlägt die große Stimmgabel an: sie schwingt, der Ton läuft als Ringe über alle Helden, und bei jedem singt ein Schild mit | Hauptmotiv vorn, Schein hinten |  |
+| Soul Attunement | sf_soulattunement | Legendary | 4,85 | schlägt die große Stimmgabel an: sie schwingt, der Ton läuft als Ringe über alle Helden, und bei jedem singt ein Schild mit | Hauptmotiv vorn, Schein hinten | 2. Durchgang |
 | Master of the Forge | sf_masteroftheforge | Legendary | 4,9 | aus dem kleinen Amboss wächst der goldene Riesenamboss; zwei Meisterhämmer fahren im Wechsel nieder, bei jedem Schlag fliegen Geschenke zu allen | Hauptmotiv vorn, Schein hinten | Drehpunkt der Meisterhämmer ist das Stielende, Bahn von oben außen |
-| Undying Forge | sf_undyingforge | Legendary | 4,9 | mauert den Seelenofen auf: Ziegel für Ziegel, die Krone darauf, dann zündet das violette Feuer und spuckt das erste Geschenk aus | vorn, Gesicht frei |  |
+| Undying Forge | sf_undyingforge | Legendary | 4,85 | mauert den Seelenofen auf: Ziegel für Ziegel, die Krone darauf, dann zündet das violette Feuer und spuckt das erste Geschenk aus | vorn, Gesicht frei | 2. Durchgang |
 | Bulwark of Ages | sf_bulwarkofages | Legendary | 4,9 | rammt den Hammer in die Erde: die Burgmauer schiebt sich in drei Abschnitten vor der ganzen Gruppe hoch, oben gehen die Fahnen auf | Mauer und Schilde vorn bis zur Hüfte, Gesichter frei |  |
 | Daunting Vigil | sf_dauntingvigil | Legendary | 4,8 | vor den Helden stemmt sich ein mannshoher Wächterhelm aus dem Boden; das Visier klappt auf, Augen aus Glut starren die Gegner an, ihr Blick trifft jeden, und dieselben Augen glühen auf dem Schild des Helden | Helm auf freiem Feld vor den Helden, Blick und Treffer vor den Gegnern |  |
 
@@ -935,21 +935,21 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Paint Target | de_painttarget | Uncommon | 4,8 | vorn | malt mit dem Laser: der Strahl zieht Kreis um Kreis eine rote Zielscheibe, die Farbe läuft herunter |  |
 | Piercing Round | de_piercinground | Uncommon | 4,8 | vorn | kniet ab, Stahlspitze dreht sich im Flug; hinter dem Ziel bricht der Schuss heraus und das Zeichen zerspringt |  |
 | Hunter's Volley | de_huntvolley | Uncommon | 4,8 | geteilt | Pfeile mit langen roten Bändern: jedes Band wickelt sich um den Getroffenen |  |
-| Double Tap | de_doubletap | Uncommon | 4,8 | vorn | der zweite Pfeil spaltet den ersten im Ziel der Länge nach |  |
+| Double Tap | de_doubletap | Uncommon | 4,8 | vorn | der zweite Pfeil spaltet den ersten im Ziel der Länge nach | 2. Durchgang |
 | Spring Snare | de_springsnare | Uncommon | 4,7 | geteilt | eine Schlinge legt sich um die Füße des Gegners, die gebogene Rute dahinter steht unter Spannung | geht ohne Sprung in die liegende Falle über |
 | Spotter's Call | de_spottercall | Uncommon | 4,8 | geteilt | zeigt mit dem Pfeil auf jeden Angreifer, auf sie zu schnellen rote Winkel heran; dem Schützling ruft sie Deckung zu |  |
 | Watchtower | de_watchtower | Uncommon | 4,8 | geteilt | hinter der Gruppe wächst ein Wachturm mit Laterne in die Höhe |  |
 | Return Fire | de_returnfire | Uncommon | 4,8 | geteilt | duckt sich unter einem feindlichen Bolzen weg, der in ihrem Rücken einschlägt, und antwortet aus der Hocke |  |
 | Covering Signal | de_signal | Uncommon | 4,8 | geteilt | schießt einen Leuchtpfeil steil hinauf; der helle Stern sinkt neben dem Schützling herab |  |
-| Read the Field | de_readfield | Uncommon | 4,8 | vorn | legt die Hand auf den Boden: Fährten glühen auf und laufen von jedem Gegner zu ihr |  |
+| Read the Field | de_readfield | Uncommon | 4,7 | vorn | legt die Hand auf den Boden: Fährten glühen auf und laufen von jedem Gegner zu ihr | 2. Durchgang |
 | Camouflage Net | de_camonet | Uncommon | 4,8 | geteilt | wirft ein Tarnnetz über die ganze Gruppe: es senkt sich, das Laub bleibt an allen hängen |  |
 | Marked for Death | de_markeddeath | Rare | 4,8 | geteilt | an jeden Gegner schlägt ein Steckbrief, mit einem Pfeil festgenagelt |  |
 | Deadly Precision | de_deadlyprec | Rare | 4,9 | vorn | das Ziel erscheint im großen Fernrohr, es zoomt zweimal heran, dann sitzt der Schuss genau im Fadenkreuz und sprengt das Glas |  |
 | Blast Arrow | de_blastarrow | Rare | bleibt | wie bisher | eigener Angriff der Klasse | vorhandene Animation unverändert |
 | Hunter's Focus | de_huntfocus | Rare | 4,8 | geteilt | schließt das eigene Auge, das Monokel glüht auf; über ihrer Schulter rüttelt ein Falke |  |
-| Snare Field | de_snarefield | Rare | 4,8 | geteilt | wirft eine Handvoll Schlingen: vor jedem Gegner spannen sich drei Schlingen zwischen Pflöcken und bleiben liegen | geht ohne Sprung in die liegende Falle über |
+| Snare Field | de_snarefield | Rare | 4,75 | geteilt | wirft eine Handvoll Schlingen: vor jedem Gegner spannen sich drei Schlingen zwischen Pflöcken und bleiben liegen | geht ohne Sprung in die liegende Falle über; 2. Durchgang |
 | Rooftop Perch | de_rooftop | Rare | 4,9 | geteilt | springt auf einen Dachfirst, der unter ihr hochwächst, und legt von oben an; die Peillinie streicht über die Reihe |  |
-| Crossfire | de_crossfire | Rare | 4,9 | geteilt | ihr Spiegelbild legt von der anderen Seite an: zwei Peillinien kreuzen sich über der Reihe, zwei Pfeile kreuzen ihren Weg |  |
+| Crossfire | de_crossfire | Rare | 4,8 | geteilt | ihr Spiegelbild legt von der anderen Seite an: zwei Peillinien kreuzen sich über der Reihe, zwei Pfeile kreuzen ihren Weg | 2. Durchgang |
 | Suppressing Fire | de_suppress | Rare | 4,7 | geteilt | legt sich fest und jagt Pfeil um Pfeil flach vor die Füße der Reihe: ein Zaun aus Schäften, dahinter stockt alles |  |
 | Hunter's Rhythm | de_huntrhythm | Rare | 4,8 | geteilt | zupft die Sehne im Takt des Herzens: jeder Schlag läuft als Welle über den Boden, der dritte trifft |  |
 | Brothers in Arms | de_brothers | Rare | 4,8 | geteilt | zwei Pfeile gekreuzt hinter der Gruppe, ein rotes Band schnürt sie zusammen: einer für alle |  |
@@ -969,7 +969,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Headshot | de_headshot | Legendary | 4,9 | vorn | hält den Atem an, alles wird still, dann ein einziger Schuss mitten in den Kopf: das Zeichen springt, ein Lichtstrich steht quer im Bild |  |
 | Ballista Shot | de_ballista | Legendary | 4,9 | geteilt | der Bogen liegt auf einem Bock und wird zur Ballista: ein mannslanger Bolzen, der Rückstoß wirft sie zurück, der Bolzen geht durch das Ziel hindurch |  |
 | Grand Detonation | de_granddet | Legendary | 4,9 | geteilt | drei Sprengpfeile, und die ganze Reihe geht in einer Feuerwand auf: Feuer hinter den Gegnern, Flammen nur zu ihren Füßen |  |
-| Watcher's Verdict | de_verdict | Legendary | 4,9 | vorn | alle Deckungspfeile der Gruppe heben sich, sammeln sich hinter ihr zu einem Rad und jagen mit dem großen Pfeil ins Ziel |  |
+| Watcher's Verdict | de_verdict | Legendary | 4,9 | vorn | alle Deckungspfeile der Gruppe heben sich, sammeln sich hinter ihr zu einem Rad und jagen mit dem großen Pfeil ins Ziel | 2. Durchgang |
 | Eternal Vigil | de_eternalvigil | Legendary | 4,8 | geteilt | sie spannt voll und schwenkt den Bogen wachsam übers Feld, der Peilstrahl geht mit; hinter ihr öffnet sich das große rote Wächterauge, ein Kranz aus Pfeilen dreht sich um sie, vorn und hinten | die Iris liegt hinter dem Kopf, der Lidrand und der Pfeilkranz tragen den Moment |
 | Overdrive | de_overdrive | Legendary | 4,8 | geteilt | dreht am Monokel, bis es glüht, dann reißt sie zwei Pfeile heraus: überdreht, schneller als ihr eigenes Bild, Dampf schießt aus den Rollen des Bogens; das Räderwerk dahinter ist nur Kulisse |  |
 | Endless Hunt | de_endlesshunt | Legendary | 4,9 | geteilt | der Mond steigt hinter ihr auf, ein Geisterrudel bricht aus ihrem Schatten und hetzt durch die Reihe der Gegner | das Rudel läuft kurz hinter den Namensschildern |
@@ -1299,7 +1299,7 @@ Je Karte 5 bis 7 Bilder vergrößert angesehen (Wald, zwei Helden), dazu Stichpr
 | Lightning Barrage | lightbarrage | Rare | 4,8 | Speere im hohen Bogen, einer nach dem anderen, sie stecken im Boden rund um den Gegner und entladen sich | Blitze und Einschläge vorn |  |
 | Inferno Spiral | infernospiral | Rare | 4,7 | ein Feuerwirbel bohrt sich aus der Stabspitze ins Ziel und schlägt dort als Flammensäule hoch | Wirbel vorn, Säule hinten, Flammenkranz am Fuß vorn |  |
 | Icebreaker | icebreaker | Rare | 4,8 | jagt eine Reihe Eiszacken über den Boden, unter dem Gegner bricht sie auf | Eisspur am Boden, Zacken geteilt, vordere niedrig |  |
-| Elemental Resonance | eresonance | Rare | 4,8 | Flammen, Eissplitter und ein gezackter Blitz winden sich um den Stab, darüber geht ein dreigeteiltes Siegel auf | geteilt um den Stab, Siegel vorn |  |
+| Elemental Resonance | eresonance | Rare | 4,7 | Flammen, Eissplitter und ein gezackter Blitz winden sich um den Stab, darüber geht ein dreigeteiltes Siegel auf | geteilt um den Stab, Siegel vorn |  |
 | Mana Surge | eoverclock | Rare | 4,8 | spitze Blitze wachsen in drei Stößen aus Faust und Stab | vorn, nach außen |  |
 | Glacial Bastion | glacialbastion | Rare | 4,9 | rammt den Stab in den Boden: hinter dem Schützling türmt sich ein Gletscher mit Zinnen auf, vorn eine niedrige Eiswand | Mauer hinten, niedrige Zinnen vorn |  |
 | Thermal Shock | thermalshock | Rare | 4,8 | von links Feuer, von rechts Eis, Zusammenprall und Dampfstoß | geteilt |  |
