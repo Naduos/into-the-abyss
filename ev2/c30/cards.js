@@ -96,6 +96,11 @@ c3Add({
     c3txt:(s, x, b) => ['Transform your Spirit into <b>Raven Spirit</b>.', `Deal ${C3V(x, b, 'c3n')} damage to a random enemy for each card in your hand.`]},
 }, 'mage', 'druid');
 C3H.grove = {post:async (h, c, s, d, K) => { m2SetSpirit(h, 'deer'); S.c3grove = {pct:s.ax.c3p, r:S.round}; heroList().forEach(x => { x.status.c3grove = s.ax.c3p; if(!PREVIEW) updateUnit(x); }); }};
+/* 24.12. (Nutzer): Call of the Wolf/Deer und Eternal Spring verwandeln VOR Schaden und Heilung, der neue Spirit zaehlt also schon fuer die Karte selbst (Wolf +5 gegen Weak, Hirsch +4 unter 50 % HP). m2Post verwandelt dann nicht noch einmal */
+const M2_FIRST = new Set(['callwolf', 'calldeer', 'eternalspring']);
+{ const _mp = m2Pre; m2Pre = function(h, c, s){
+    if(s && s.ax && s.ax.spirit && c && M2_FIRST.has(c.key) && h && h.m2){ const k = s.ax.spirit; s.ax = {...s.ax, spirit:null}; const r = _mp.apply(this, arguments); m2SetSpirit(h, k); return r; }
+    return _mp.apply(this, arguments); }; }
 C3H.omen = {pre0:(h, c, s) => { if(h.m2 && h.m2.spirit === 'raven'){ s.c3omenAll = s.draw; s.draw = 0; } },
   post:async (h, c, s) => { if(s.c3omenAll) living().forEach(u => drawCards(u, s.c3omenAll)); }};
 C3H.crows = {post:async (h, c, s, d, K) => { m2SetSpirit(h, 'raven');
