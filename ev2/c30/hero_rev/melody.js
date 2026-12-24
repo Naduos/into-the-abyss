@@ -79,7 +79,7 @@ function svg(){
 /* ---------- Steuerung ---------- */
 const PX = [51, 56.6, 62.4, 68.4, 74], PA = [36, 18, 0, -18, -36];
 function solve(c){ c = {...c}; const g = k => c[k] || 0; for(const s of ['r', 'l']){ c['f' + s + 'x'] = g('f' + s + 'x') + g('hx') * 1; c['f' + s + 'y'] = g('f' + s + 'y') + g('hy'); }
-  const T = body(J, c), ph = c.ph * W2, H = T.torso, hd = T.head, cl = g('cloth'), hr = g('hair'), st = k => g(k) > .5, fl0 = 1 - g('fade'); T.fig = {op:lim(fl0)};
+  const T = HR.arms(body(J, c), J), ph = c.ph * W2, H = T.torso, hd = T.head, cl = g('cloth'), hr = g('hair'), st = k => g(k) > .5, fl0 = 1 - g('fade'); T.fig = {op:lim(fl0)};
   T.footR.a += (T.shankR.a) * .7; T.footL.a += (T.shankL.a) * .7;
   /* Fluegelschlag: Breite und Winkel, wf = Schlagweite, wd = haengen */
   const be = Math.sin(ph * 3 + g('wp')), wa = (5 + g('wf')) * be, wd = g('wd'); for(const [k, m, u] of [['wUR', 1, 1], ['wUL', -1, 1], ['wLR', 1, .6], ['wLL', -1, .6]]){ const p = m > 0 ? [60, 91] : [72, 91]; T[k] = {p, P:on(H, p), a:H.a * .7 + m * (wa * u - wd * (u > .9 ? 44 : 12) + g('wo') * u), sx:(1 - .07 * (1 - be) * (1 + g('wf') * .1)) * (1 - wd * .3), sy:1 - wd * .1}; }
@@ -94,8 +94,8 @@ function solve(c){ c = {...c}; const g = k => c[k] || 0; for(const s of ['r', 'l
   T.lkR = {p:[56, 58], P:on(hd, [56, 58]), a:hd.a * .3, k:hk * .5 + 1.4 * Math.sin(ph - 1)}; T.lkL = {p:[84, 58], P:on(hd, [84, 58]), a:hd.a * .3, k:hk * .5 + 1.4 * Math.sin(ph - 1.5)};
   T.capR = {...T.pauR}; T.capL = {...T.pauL};
   /* Haende */
-  const f0 = ang(J.elL, J.haL) + T.foreL.a + 90, HL = T.handL.P, per1 = st('ls'); T.handL.a = f0 + g('fa'); T.handL.op = per1 ? 0 : 1; T.hdP = {p:J.haL, P:HL, a:f0 + g('fa'), op:per1 ? 1 : 0};
-  const mf = st('mf'), ma = H.a + g('ma'), h = T.handR; h.a = ma; h.op = mf ? 0 : 1; T.bell = {p:J.haR, P:h.P, a:ma, op:mf ? 0 : 1}; T.hdO = {p:J.haR, P:h.P, a:ang(J.elR, J.haR) + T.foreR.a + 90 + g('oa'), op:mf ? 1 : 0}; T.bel2 = {p:J.haR, P:mf ? [g('mx'), g('my')] : h.P, a:mf ? g('mia') : ma, op:mf ? 1 : 0};
+  const f0 = ang(J.elL, J.haL) + HR.elle(T, 'L') + 90, HL = T.handL.P, per1 = st('ls'); T.handL.a = f0 + g('fa'); T.handL.op = per1 ? 0 : 1; T.hdP = {p:J.haL, P:HL, a:f0 + g('fa'), op:per1 ? 1 : 0};
+  const mf = st('mf'), ma = H.a + g('ma'), h = T.handR; h.a = ma; h.op = mf ? 0 : 1; T.bell = {p:J.haR, P:h.P, a:ma, op:mf ? 0 : 1}; T.hdO = {p:J.haR, P:h.P, a:ang(J.elR, J.haR) + HR.elle(T, 'R') + 90 + g('oa'), op:mf ? 1 : 0}; T.bel2 = {p:J.haR, P:mf ? [g('mx'), g('my')] : h.P, a:mf ? g('mia') : ma, op:mf ? 1 : 0};
   const bt = mf ? T.bel2 : T.bell; T.glow = {p:[0, 0], P:on(bt, [J.haR[0] + 17, J.haR[1] - 24]), a:0, sx:.7 + .5 * g('gl') + .06 * Math.sin(ph * 2), sy:.7 + .5 * g('gl') + .06 * Math.sin(ph * 2), op:lim((.3 + .5 * g('gl')) * (1 - g('nof2')))};
   const ck = g('ck'), cn = on(hd, [70, 27]); T.crown = {p:[70, 27], P:ck > 0 ? [g('cx'), g('cy')] : cn, a:ck > 0 ? g('ca') : hd.a};
   T.lid = {op:st('lid') && !st('joy') ? 1 : 0}; T.joy = {op:st('joy') ? 1 : 0}; T.eye = {p:[71, 49], P:[71 + g('ex'), 49 + g('ey')], a:0}; T.brow = {p:[71, 40], P:[71, 40 + g('brw')], a:0}; const m = Math.round(g('mo')); T.mO = {op:m === 0 ? 1 : 0}; T.mS = {op:m === 1 ? 1 : 0}; T.mE = {op:m === 2 ? 1 : 0};
@@ -110,7 +110,7 @@ function solve(c){ c = {...c}; const g = k => c[k] || 0; for(const s of ['r', 'l
   const sh = lim(1 + g('hy') * .012 - g('fade') * .45, .3, 1.4); T.shw = {p:[62, 157], P:[62 + g('hx') + g('shx'), 157], a:0, sx:sh, sy:sh, op:lim(1 - g('fade'))};
   return T; }
 const ad = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'melody', hard:/^(handR|handL|hd.|bell|bel2|lid|joy|m[OSE]|bf.|o[bf]\d)/, T:3.6, J, solve, svg,
+const FIG = {key:'melody', arms:1, hard:/^(handR|handL|hd.|bell|bel2|lid|joy|m[OSE]|bf.|o[bf]\d)/, T:3.6, J, solve, svg,
   /* Ruhe: schwebt auf und ab, die Beine pendeln leicht nach, Blaetter, Haar und Fluegel gehen einzeln */
   breath(c, k){ const w = c.ph * W2; ad(c, 'hy', (-1 + 2.6 * Math.sin(w)) * k); ad(c, 'hx', 1.3 * Math.sin(w - 1.6) * k); ad(c, 'pr', 1.6 * Math.sin(w - 1.2) * k); ad(c, 'tw', 1.4 * Math.sin(w - 1.5) * k); ad(c, 'hd', (1 + 1.8 * Math.sin(w - 2.2)) * k); ad(c, 'frx', 1.6 * Math.sin(w - 2) * k); ad(c, 'fry', .9 * Math.sin(w - .8) * k); ad(c, 'flx', 1.8 * Math.sin(w - 2.3) * k); ad(c, 'fly', 1.1 * Math.sin(w - 1) * k);
     ad(c, 'lx', 1.4 * Math.sin(w - 1) * k); ad(c, 'ly', 1.6 * Math.sin(w - .8) * k); ad(c, 'fa', 5 * Math.sin(w - 1.6) * k); ad(c, 'ry', .4 * Math.sin(w - 1.2) * k); const q = c.ph % 1; ad(c, 'lid', (q > .56 && q < .594 ? 1 : 0) * k); },

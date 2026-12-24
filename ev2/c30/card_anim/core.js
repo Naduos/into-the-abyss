@@ -191,7 +191,7 @@ const CANIM = window.CANIM = (() => {
   /* Angriffe: eigener Clip je Karte in HATK. Weitere Treffer derselben Karte (Edelstein, Mehrfach) nutzen die Folgeschläge der Klasse */
   function hook(spec, L){ const S0 = HATK.SPEC[spec]; if(!S0) return; for(const k in L) if(L[k].atk){ const d = L[k], multi = [].concat(S0.clips.multi || []), B = BASE[spec] || {}, q = d.atk === 1 ? null : [].concat(d.atk).map(x => B[x] || S0.clips[x]).find(Boolean) || B.single || S0.clips.single, b0 = q && [].concat(q)[0], fx = d.fx, hit = d.hit, w = b0 ? {...b0, ...d} : {...d};
       if(fx || b0) w.fx = c => { ext(c, null, k); if(b0 && b0.fx) b0.fx(c); if(fx) fx(c); }; if(hit) w.hit = (c, i, b, t) => { if(!c.key) ext(c, null, k); hit(late(c, c.tm ? c.tm[i] || 0 : 0), i, b, t); }; S0.clips['ca_' + k] = [w, ...multi.slice(1)]; }
-    if(!S0._ca){ S0._ca = 1; const c0 = S0.card; S0.card = (nm, kind, cd, h) => { const k = h && CUR.get(h), c = k && CARDS[k]; if(c && cd && c.name === cd.name && S0.clips['ca_' + k]) return 'ca_' + k; return c0 ? c0(nm, kind, cd, h) : null; }; } }
+    if(!S0._ca){ S0._ca = 1; const c0 = S0.card; S0.card = (nm, kind, cd, h) => { const k = h && CUR.get(h), c = k && CARDS[k]; if(c && cd && c.name === cd.name && S0.clips['ca_' + k]){ if(c0) c0(nm, kind, cd, h); return 'ca_' + k; } return c0 ? c0(nm, kind, cd, h) : null; }; } }
   /* Grundschläge einer Subklasse für gemeinsame Karten: atk:'up' oder atk:['exec','single'] sucht zuerst hier, dann in HATK, sonst single. Vor reg() anmelden */
   const BASE = {}, baseClips = (spec, L) => { BASE[spec] = {...(BASE[spec] || {}), ...L}; };
   const pose = (spec, L) => { PS[spec] = {...(PS[spec] || {}), ...L}; };

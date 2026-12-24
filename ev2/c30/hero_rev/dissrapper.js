@@ -5,6 +5,14 @@
    HR6.sng = gemeinsame Helfer der drei Singer (diese Datei also vor melody.js und popidol.js laden). */
 (() => { const HR = HR6;
 const {n, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, on, ang, add, body, part, reg} = HR, LN = HR.OL, W2 = Math.PI * 2;
+/* Regel 1h: Handwege, die dicht an der Schulter vorbeifuehren, laufen als Bogen um die Schulter (aussen herum), sonst muesste der Ellbogen in wenigen ms die Seite wechseln.
+   X, Y = Handspuren (relativ zur Ruhehand am Rumpf), V(k, t) = Steuerwert; key = Figur, s = Arm R oder L */
+const bogen = (key, s, V, X, Y) => { if(!HR.FIG[key]) return [X, Y]; const J = HR.FIG[key].J, S0 = J['sh' + s], W0 = J['ha' + s], L = HR.len(S0, J['el' + s]) + HR.len(J['el' + s], W0), P2 = Math.PI * 2, X1 = [X[0]], Y1 = [Y[0]], sm = u => u * u * (3 - 2 * u);
+  const at0 = t => { const r = V('tw', t), h = HR.rot(HR.sub([W0[0], W0[1]], S0), r); return [h[0] + HR.val(X, t), h[1] + HR.val(Y, t), h]; };      // Hand gegenueber der Schulter
+  for(let i = 1; i < X.length; i++){ const t0 = X[i - 1][0], t1 = X[i][0], n = Math.ceil((t1 - t0) / 16); let bad = 0; if(n > 3 && Y[i] && Y[i][0] === t1){ const a = at0(t0), b = at0(t1), ra = Math.hypot(a[0], a[1]), rb = Math.hypot(b[0], b[1]); let A = Math.atan2(a[1], a[0]), dA = Math.atan2(b[1], b[0]) - A, mn = 99; for(let k = 1; k < n; k++){ const q = at0(t0 + (t1 - t0) * k / n); mn = Math.min(mn, Math.hypot(q[0], q[1])); }
+      dA = Math.atan2(Math.sin(dA), Math.cos(dA)); if(ra > 11 && rb > 11 && Math.abs(dA) > 1 && mn < Math.min(ra, rb) * .86 && mn < L * .6){ const o = dA - Math.sign(dA) * P2, out = x => (s === 'R' ? -1 : 1) * Math.cos(A + x / 2); if(Math.abs(o) < 4 && out(o) > out(dA)) dA = o; bad = 1; const e = X[i][2], u0 = [[t0, 0], e ? [t1, 1, e] : [t1, 1]], bump = Math.max(0, L * .62 - (ra + rb) / 2);
+        for(let k = 1; k <= n; k++){ const t = t0 + (t1 - t0) * k / n, u = Math.max(0, Math.min(1, HR.val(u0, t) * .45 + sm(k / n) * .55)), g = A + dA * u, r = ra + (rb - ra) * u + bump * Math.sin(Math.PI * u), h = at0(t)[2]; if(k === n){ X1.push([t1, X[i][1], 'l']); Y1.push([t1, Y[i][1], 'l']); } else { X1.push([t, Math.cos(g) * r - h[0], 'l']); Y1.push([t, Math.sin(g) * r - h[1], 'l']); } } } }
+    if(!bad){ X1.push(X[i]); Y1.push(Y[i]); } } return [X1, Y1]; };
 const S = HR.sng = HR.sng || (() => {
   const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mixp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], near = (a, b) => ((b - a + 540) % 360 + 360) % 360 - 180;
   /* Ruhelage als transform ins SVG: Teile, die im Ursprung gezeichnet sind, stehen auch ohne Skript richtig */
@@ -20,7 +28,11 @@ const S = HR.sng = HR.sng || (() => {
   /* Faust um einen Griff laengs der y-Achse: Finger liegen quer davor, Daumen darueber. m = Seite der Fingerkuppen */
   const grip = (sk, o = {}) => { const m = o.m || 1, X = v => n(v * m), k = o.k || 1; return `<g transform="scale(${k})">` + form(`M${X(-6.4)} -5.6 Q${X(-1)} -7.8 ${X(5.4)} -6 Q${X(7.8)} -4.4 ${X(7)} -2 Q${X(8)} .2 ${X(6.8)} 2 Q${X(7.4)} 4.4 ${X(5.2)} 6 Q${X(-.6)} 7.8 ${X(-5.8)} 6 Q${X(-8.2)} 1 ${X(-6.4)} -5.6Z`, sk, sd(`M${X(-9)} 2.6 Q${X(0)} 6 ${X(9)} 2 V10 H${X(-9)}Z`, .15) + L(`M${X(7.6)} -2.2 H${X(.6)} M${X(7.6)} 1.7 H${X(.8)} M${X(6.6)} -6 `, o.l || dk(sk, .62), 1.2, .9) + (o.x || ''), 1.9)
       + P(`M${X(-6)} -4.8 Q${X(-3.2)} -7.6 ${X(1.6)} -5.6 Q${X(4.4)} -4.2 ${X(2.8)} -2 Q${X(.4)} -1.2 ${X(-2.4)} -2.6 Q${X(-4.6)} -1.4 ${X(-5.4)} 1`, lt(sk, .1), 1.4) + F(`M${X(-6.4)} -3 L${X(-3.6)} -3.6 L${X(-4.4)} 2 L${X(-6.4)} 2Z`, lt(sk, .06)) + '</g>'; };
-  return {lim, mixp, near, pose, leg, mic, grip}; })();
+  return {lim, mixp, near, pose, leg, mic, grip}; })(); S.bogen = bogen;
+/* Regel 1h (Vogelscheuche): haengt die Hand unter dem Ellbogen, bleibt der Oberarm R am Koerper (Hebung hoechstens mx Grad gegen die Senkrechte, auch bei vorgebeugtem Rumpf); Hand weit aussen: Arm ist zur Seite gestreckt, bleibt, der Unterarm kommt von unten nach vorn (verkuerzt). Nach HR.arms() rufen */
+S.low = (T, J, mx) => { const S0 = T.armR.P, W = T.handR.P, K = T.foreR.P, tor = Math.min(0, T.torso.a || 0), R = HR.R; let u = Math.atan2(K[1] - S0[1], K[0] - S0[0]) / R - 90 - tor; u = ((u + 540) % 360) - 180; const q0 = Math.max(0, Math.min(1, (W[1] - K[1] + 4) / 9)), q = q0 * q0 * (3 - 2 * q0) * Math.max(0, Math.min(1, (W[0] - K[0] + 9) / 7)); if(u <= mx || q <= 0) return T;
+  const A = HR.len(J.shR, J.elR), B = HR.len(J.elR, J.haR), e = (u + (mx - u) * q + 90 + tor) * R, c = Math.cos(e), s = Math.sin(e), dx = W[0] - S0[0], dy = W[1] - S0[1], m = dx * c + dy * s, h2 = dx * dx + dy * dy - m * m;   /* Ellbogen auf dem Strahl, nie weiter als eine Elle von der Hand */
+  if(h2 >= B * B) return T; const r = Math.max(m - Math.sqrt(B * B - h2), Math.min(A, m + Math.sqrt(B * B - h2))); if(r < A * .3 || r > A) return T; HR.limb(T, 'R', J, S0, [S0[0] + r * c, S0[1] + r * s], W); return T; };
 const {lim, pose, mic, grip} = S;
 const J = {pel:[60, 108], neck:[65, 72], shR:[43, 82], elR:[28, 100], haR:[46, 109], shL:[87, 81], elL:[104, 96], haL:[119, 80], hipR:[51, 112], knR:[47.6, 130.4], anR:[37, 149], hipL:[70, 112], knL:[81, 131], anL:[84, 149], ft:[8.8, 19.4, 8]};
 const SK = '#925c38', SKd = '#4a2a16', JK = '#2e2e3a', JKd = '#121218', JKl = '#555568', OR = '#ff8226', ORd = '#b04a0c', JE = '#3c5f9e', JEd = '#1d3056', WH = '#f4f5f8', SI = '#d6dbe4', MA = 62, NC = 11, G = k => `url(#drp${k})`;
@@ -85,7 +97,7 @@ function svg(){
 
 /* ---------- Steuerung ---------- */
 function cordPts(A, dir, sw, c){ const fx = 134 + (c.cbx || 0), B = [fx, 155.4], out = dir.map(v => v * 9), hgt = Math.max(0, 155 - A[1]), c1 = [A[0] + out[0] + sw * .5, A[1] + out[1] + hgt * .5], c2 = [A[0] + out[0] * .6 + sw - 6 * Math.min(1, hgt / 40), 158 + hgt * .16], pts = []; for(let i = 0; i <= NC; i++){ const t = i / NC, u = 1 - t; const p = [0, 1].map(j => u * u * u * A[j] + 3 * u * u * t * c1[j] + 3 * u * t * t * c2[j] + t * t * t * B[j]); if(p[1] > 155.4) p[1] = 155.4; pts.push(p); } return pts; }
-function solve(c){ const g = k => c[k] || 0, T = body(J, {...c}), ph = c.ph * W2, H = T.torso, hd = T.head;
+function solve(c){ const g = k => c[k] || 0, T = S.low(HR.arms(body(J, {...c}), J), J, 50), ph = c.ph * W2, H = T.torso, hd = T.head;
   T.pelv = {p:J.pel, P:T.hips.P, a:g('pr') + H.a * .35};
   T.hood = {p:J.neck, P:on(H, J.neck), a:H.a}; T.chn = {p:[66, 74], P:on(H, [66, 74]), a:H.a * .5 - g('chain') + 1.2 * Math.sin(ph - .8)};
   /* Sitzen: ab der Mitte des Falls liegen die Beine vor der Jacke (eigene Teile ...F), sonst waeren sie verdeckt */
@@ -98,7 +110,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, {...c}), ph = c.ph * W2
   const mf = g('mf') > .5, fa = T.foreL.a, ma = g('ma') + H.a, hm = T.handL; hm.a = ma; const op = (k, v) => { T[k].op = v ? 1 : 0; };
   T.hdL = {p:J.haL, P:hm.P, a:g('dla') + fa * .3}; op('handL', !mf); op('hdL', mf);
   T.mic = mf ? {p:J.haL, P:[g('mx'), g('my')], a:g('mia')} : {p:J.haL, P:hm.P, a:ma};
-  T.hdR = {p:J.haR, P:T.handR.P, a:g('fha')}; T.handR.a = T.foreR.a * .85 + g('ra'); op('hdR', g('fh') > .5); op('handR', g('fh') <= .5);
+  T.hdR = {p:J.haR, P:T.handR.P, a:g('fha')}; T.handR.a = HR.elle(T, 'R') * .85 + g('ra'); op('hdR', g('fh') > .5); op('handR', g('fh') <= .5);
   const A = on(T.mic, [J.haL[0] - Math.sin(MA * HR.R) * 9.6, J.haL[1] + Math.cos(MA * HR.R) * 9.6]), w = (MA + T.mic.a) * HR.R, pts = cordPts(A, [-Math.sin(w), Math.cos(w)], g('sway') + 1.6 * Math.sin(ph - .6), c);
   for(let i = 0; i < NC; i++){ const p = pts[i], q = pts[i + 1], t = {p:[0, 0], P:p, a:ang(p, q), sx:HR.len(p, q) / 10, sy:1}; T['cd' + i] = t; T['cl' + i] = {...t, P:[p[0] - .5, p[1] - .4]}; }
   const jw = lim(g('jaw')), je = lim(g('eh')); T.mO = {op:jw > .5 ? 1 : 0}; T.mE = {op:je > .5 && jw <= .5 ? 1 : 0}; T.mth = {op:jw > .5 || je > .5 ? 0 : 1}; T.lid = {op:g('lid') > .5 ? 1 : 0}; T.brow = {p:[71, 40], P:[71, 40 + g('brw')], a:g('bra')}; T.eye = {p:[71, 45], P:[71 + g('ex'), 45 + g('ey')], a:0};
@@ -111,7 +123,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, {...c}), ph = c.ph * W2
   T.shw = {p:[62, 157], P:[62 + g('shx'), 157], a:0, sx:1 + g('shs')};
   return T; }
 const ad = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'dissrapper', hard:/^(thigh.F?|shank.F?|cuf.F?|foot.F?|handL|hdL|handR|hdR|mth|mO|mE|lid)$/, T:3.6, J, solve, svg,
+const FIG = {key:'dissrapper', arms:1, hard:/^(thigh.F?|shank.F?|cuf.F?|foot.F?|handL|hdL|handR|hdR|mth|mO|mE|lid)$/, T:3.6, J, solve, svg,
   /* Ruhe: wippt zweimal je Durchlauf im Takt, Kopf nickt gegen den Koerper, die Zeigehand tippt mit */
   breath(c, k){ const w = c.ph * W2, bo = (1 - Math.cos(w * 2)) / 2; ad(c, 'hy', (2 * bo - .3) * k); ad(c, 'hx', 1.3 * Math.sin(w) * k); ad(c, 'tw', (-1.6 + .9 * Math.sin(w - .4)) * k); ad(c, 'ts', .012 * (1 - bo) * k); ad(c, 'hd', (1 + 2.6 * Math.sin(w * 2 - 1.2)) * k); ad(c, 'hdy', .7 * bo * k); ad(c, 'sur', .6 * bo * k); ad(c, 'ry', 1.6 * Math.sin(w * 2 - .8) * k); ad(c, 'rx', .8 * Math.sin(w - .8) * k); ad(c, 'ra', 3 * Math.sin(w * 2 - 1.4) * k); ad(c, 'ly', 1.1 * Math.sin(w * 2 - 2) * k); ad(c, 'ma', 1.6 * Math.sin(w - 1) * k); const q = c.ph % 1; ad(c, 'lid', (q > .62 && q < .654 ? 1 : 0) * k); },
   lag:{chain:{src:c => (c.hx || 0) + (c.tw || 0) * .9, w:8, z:.16, g:1.5}, sway:{src:c => (c.lx || 0) + (c.hx || 0), w:5.4, z:.2, g:.7}}, clips:{}};

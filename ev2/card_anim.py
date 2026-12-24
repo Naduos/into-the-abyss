@@ -11,6 +11,7 @@ _CA += ['deathbringer']   # Plaguedoctor samt gemeinsamen Assassin-Karten in eig
 _CA += ['chainweaver', 'runebinder', 'soulforger']   # samt gemeinsamen Soulbinder-Karten
 _CA += ['deadeye', 'stormweaver', 'rift']   # deadeye zuerst: Baukasten und gemeinsame Ranger-Karten
 _CA += ['acolyte', 'tidecaller']   # samt gemeinsamen Eldritch-Karten in eigener Fassung; Dreamweaver noch nicht eingebaut
+_CA += ['dissrapper', 'melody', 'popidol']   # dissrapper zuerst: gemeinsame Singer-Karten
 _CA += ['knockout']   # samt gemeinsamen Brawler-Karten und Baukasten CABR fuer Drunken Master und Nightfighter (beide noch nicht eingebaut)
 _CA += ['buddy']   # neutrale Karte Buddy, ein Eintrag fuer alle Figuren
 _CA += ['../trapart']   # Fallen am Boden: nach allen Klassen (haengt sich an deren Fallenkarten), neue Klassen davor eintragen

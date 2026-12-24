@@ -6,7 +6,8 @@ const more = (c, o) => ({...c, ...o, tr:{...c.tr, ...(o.tr || {})}}), tm = (c, m
 /* 'M' = Mikrofon am Mund (J.mic), es geht mit dem Kopf mit. J.ang = [Hand, Spur, Ruhewinkel]: Winkel dieser Hand stehen als Bildwinkel des Mikrofons */
 function arms(J, o){ const tr = {...o}, V = (k, t) => tr[k] ? H.val(tr[k], t) : 0; delete tr.L; delete tr.R;
   for(const [s, k] of [['L', 'l'], ['R', 'r']]){ if(!o[s]) continue; const l = []; o[s].forEach((e, i, a) => { l.push(e); const f = a[i + 1]; if(e[1] === 'M' && f && f[1] === 'M') for(let t = e[0] + 20; t < f[0] - 5; t += 20) l.push([t, 'M']); }); const X = [], Y = [], A = [], g = J.ang[0] === s; for(const e of l){ let [t, x, y, a, z] = e; if(x === 'M'){ const h = {p:J.neck, P:H.on({p:J.pel, P:[J.pel[0] + V('hx', t), J.pel[1] + V('hy', t)], a:V('tw', t)}, J.neck), a:V('tw', t) * .55 + V('hd', t)}; [x, y] = H.on(h, J.mic); a = J.mic[2] + h.a; } const q = v => z ? [t, v, z] : [t, v]; if(x == null){ X.push([t, 0]); Y.push([t, 0]); A.push([t, 0]); continue; }
-      const b = H.on({p:J.pel, P:[J.pel[0] + V('hx', t), J.pel[1] + V('hy', t)], a:V('tw', t)}, J['ha' + s]); X.push(q(x - b[0])); Y.push(q(y - b[1])); if(a != null) A.push(q(g ? a - J.ang[2] - V('tw', t) : a)); } tr[k + 'x'] = X; tr[k + 'y'] = Y; if(A.length) tr[g ? J.ang[1] : J.free[s]] = A; } return tr; }
+      const b = H.on({p:J.pel, P:[J.pel[0] + V('hx', t), J.pel[1] + V('hy', t)], a:V('tw', t)}, J['ha' + s]); X.push(q(x - b[0])); Y.push(q(y - b[1])); if(a != null) A.push(q(g ? a - J.ang[2] - V('tw', t) : a)); } const [X1, Y1] = H.sng.bogen(J.key, s, V, X, Y); tr[k + 'x'] = X1; tr[k + 'y'] = Y1;   /* enge Wege an der Schulter vorbei als Bogen (Regel 1h) */
+      if(A.length) tr[g ? J.ang[1] : J.free[s]] = A; } return tr; }
 /* Bodenebene hinter allen Figuren und Namensschildern (wie mage.js) */
 let GT = 0; function ground(d){ const A = document.getElementById('arena'), pl = A && document.getElementById('playerSide'); if(!pl || pl.parentNode !== A) return d; let g = A.querySelector(':scope > .hatkG'); if(!g){ g = document.createElement('div'); g.className = 'hatkG'; A.insertBefore(g, pl); }
   if(!g.childElementCount){ const q = A.getBoundingClientRect(), k = A.offsetWidth / (q.width || 1); g.style.cssText = `position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transform-origin:0 0;transform:scale(${k}) translate(${-q.left}px,${-q.top}px)`; }
@@ -43,7 +44,7 @@ const turn = (a, b) => { const m1 = lerp(a, b, .25), m2 = lerp(a, b, .75); retur
 const star5 = (r, q = .47) => { let d = ''; for(let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * q : r; d += (i ? 'L' : 'M') + n(Math.cos(a) * k) + ' ' + n(Math.sin(a) * k); } return d + 'Z'; };
 
 /* ================= Diss Rapper: Mikrofon am Kabel, Stimme als gezackte Druckwelle, Bass im Boden ================= */
-const DR = {}, JD = {pel:[60, 108], neck:[65, 72], mic:[101, 72.4, -50], haR:[46, 109], haL:[119, 80], ang:['L', 'ma', 62], free:{R:'ra'}}, OR = '#ff8226', ORl = '#ffd24a', ORd = '#d6480e', MO = [92, 61];
+const DR = {}, JD = {key:'dissrapper', pel:[60, 108], neck:[65, 72], mic:[101, 72.4, -50], haR:[46, 109], haL:[119, 80], ang:['L', 'ma', 62], free:{R:'ra'}}, OR = '#ff8226', ORl = '#ffd24a', ORd = '#d6480e', MO = [92, 61];
 /* Welle: Druckkeil mit Zacken nach +x */
 const waveD = 'M-13 -27 L0 -25 L1.6 -16 L13 -13.6 L10.4 -5 L23 0 L10.4 5 L13 13.6 L1.6 16 L0 25 L-13 27 Q6 0 -13 -27Z';
 const WAVE = P(waveD, OR, 2.2) + F('M-5 -21.6 L-1.6 -21 L-.6 -13.6 L8.6 -11 L6.6 -3.4 L16 0 L6.6 3.4 L8.6 11 L-.6 13.6 L-1.6 21 L-5 21.6 Q7 0 -5 -21.6Z', ORl), ARC = P('M-6 -19 Q12 0 -6 19 L-10.6 17 Q3 0 -10.6 -17Z', ORl, 1.9);
@@ -159,7 +160,7 @@ reg('dissrapper', {fig:/^dissrapper/, get D(){ return 220 + (FO && FO.D || 0); }
   solve(T, c){ T.mic.op = c.mh > .5 ? 0 : 1; if(!T.coil) T.coil = {p:[0, 0], P:[0, 0], a:0}; }});
 
 /* ================= Pop Idol: Tanz, Sterne, Bühnenlicht ================= */
-const PO = {}, JP = {pel:[60, 104], neck:[67, 73], mic:[51, 80, 45], haR:[51, 80], haL:[83, 106], ang:['R', 'ma', 45], free:{L:'fa'}}, PK = '#ff5aa8', TQ = '#3ee0d0', YE = '#ffd034', LT = '#fff6c0', LI = '#a58cff', PC = [PK, TQ, YE, LI];
+const PO = {}, JP = {key:'popidol', pel:[60, 104], neck:[67, 73], mic:[51, 80, 45], haR:[51, 80], haL:[83, 106], ang:['R', 'ma', 45], free:{L:'fa'}}, PK = '#ff5aa8', TQ = '#3ee0d0', YE = '#ffd034', LT = '#fff6c0', LI = '#a58cff', PC = [PK, TQ, YE, LI];
 const STAR = (c, h = '#fff') => P(star5(17), c, 2.2) + F('M0 -14.6 L3.6 -5.6 L0 0 L-3.6 -5.6Z M-14 -4.4 L-5.4 -1.6 L0 0 L-4.4 -4.8Z', h, .7), MINI = c => P(star5(5.6), c, 1.4), GLI = c => P('M0 -7 Q.9 -.9 7 0 Q.9 .9 0 7 Q-.9 .9 -7 0 Q-.9 -.9 0 -7Z', c, 1.2);
 if(FX.SH && !FX.SH.star5){ FX.SH.star5 = MINI; FX.SH.glint4 = GLI; }
 const starry = (x, y, c, o = {}) => FX.debris(x, y, {z:c.s, n:c.N > 2 ? 5 : 8, dir:300, spread:260, v:82, g:60, sh:['star5'], col:PC, size:1, life:460, ...o});
@@ -262,7 +263,7 @@ reg('popidol', {fig:/^popidol/, get D(){ return PD + (FO && FO.D || 0); }, pierc
   card(k, kind, c, h){ WHO = h; const f = forced(h); if(f){ PD = 200; return f; } if((kind === 'area' || kind === 'splash' || kind === 'pierce') && lone()) kind = (h && h._gxHitsTotal || c.hits || 1) > 1 ? 'multi' : 'single'; PD = DP[kind] == null ? 200 : DP[kind]; if(kind === 'single') return PCARD[k] || 'single'; if(kind === 'multi') return 'multi'; if(kind === 'pierce') return 'pierce'; return k === 'lightshow' ? 'lights' : k === 'laserfinale' ? 'laser' : (h && h._gxHitsTotal || 1) > 1 ? 'areaM' : 'area'; }});
 
 /* ================= Melody Weaver: Gesang aus der Glockenblume, Notenlinien, das lange Haar als Peitsche ================= */
-const ME = {}, JM = {pel:[62, 100], haR:[51, 90], haL:[110, 79], ang:['R', 'ma', 36], free:{L:'fa'}}, GO = '#ffd34a', GOl = '#fff3b0', GR = '#6fd763', RO = '#ff9fd2', BL = '#7f8cff', NC = [GO, GR, RO, '#a9b4ff'], mel = tr => arms(JM, tr), BELL = [66, 69];
+const ME = {}, JM = {key:'melody', pel:[62, 100], haR:[51, 90], haL:[110, 79], ang:['R', 'ma', 36], free:{L:'fa'}}, GO = '#ffd34a', GOl = '#fff3b0', GR = '#6fd763', RO = '#ff9fd2', BL = '#7f8cff', NC = [GO, GR, RO, '#a9b4ff'], mel = tr => arms(JM, tr), BELL = [66, 69];
 const NOTE = c => `<g transform="translate(-5 9) rotate(-18)">${EL(0, 0, 9, 6.8, c, 2.2)}</g>` + P('M1 8 V-20 Q6 -13.6 13 -11.6 Q18.6 -8 14.6 .6 Q14 -5.6 5.4 -8.4 V9Z', c, 2.1) + F('M-11 6.6 Q-7.6 3.4 -2 4.4 Q-6 5.4 -9 9Z', '#fff', .6);
 const PETAL = c => P('M-6 0 Q-1 -6.6 8 -1.4 Q3 5.4 -6 0Z', c, 1.3) + L('M-3.6 -.2 L4 -1', '#fff', .9, .6); if(FX.SH && !FX.SH.bloom) FX.SH.bloom = PETAL;
 const BLOOM = (c, c2 = GO) => { let q = ''; for(let i = 0; i < 5; i++) q += at(0, 0, i * 72, 1, P('M0 -3 Q-9.4 -10 -5 -18 Q0 -22 5 -18 Q9.4 -10 0 -3Z', c, 1.9) + L('M0 -7 V-14', '#fff', 1.2, .55)); return q + C(0, 0, 4.8, c2, 1.8); };
