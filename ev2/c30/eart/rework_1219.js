@@ -28,7 +28,7 @@ EBA_ART.lichking = (st = {}) => { const id = uid('lk', st), hol = st.hollow, fre
   const soul = free
     ? P('M96 100 L100 96 L104 100 L100 108Z', '#2a3a2e', 1.4) + line('M98 99 L101 102 L99 105', '#0a140c', .9) + [[118, 98], [126, 106], [134, 96]].map(([x, y]) => C(x, y, 1.5, SG, 0, ' opacity=".45"')).join('')
       + `<path d="M104 104 Q114 110 122 104" stroke="${SG}" stroke-width="1.4" fill="none" opacity=".45" stroke-dasharray="3 4"/>`
-    : `<g>${an ? `<animate attributeName="opacity" ${spl('.7;1;.7', 2.2)}/>` : ''}${glow(100, 104, 13, id + 'sg')}</g>` + P('M95 103 L100 96 L105 103 L100 111Z', '#9affb0', 1.4) + P('M100 96 L105 103 L100 104Z', '#e8ffe8', 0, ' opacity=".7"') + P('M95 103 L100 96 L105 103 L100 111Z', 'none', '#140d0a', 1.4);
+    : `<g>${an ? `<animate attributeName="opacity" ${spl('.7;1;.7', 2.2)}/>` : ''}${glow(100, 104, 13, id + 'sg')}</g>` + P('M95 103 L100 96 L105 103 L100 111Z', '#9affb0', 1.4) + P('M100 96 L105 103 L100 104Z', '#e8ffe8', 0, ' opacity=".7"') + P('M95 103 L100 96 L105 103 L100 111Z', 'none', 1.4);
   /* Robe: offene Front mit Rippen, Goldsaum, Runen am Saum */
   const hemD = 'L124 199 L116 208 L106 199 L96 209 L86 200 L76 209 L66 199 L57 207 L42 206';
   const robe = P(`M58 76 Q86 66 112 76 Q124 130 136 204 ${hemD} Q48 130 58 76Z`, `url(#${id}r)`, 2.4)

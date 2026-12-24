@@ -5,3 +5,5 @@ body.kv-load #stage{opacity:0}
 #endTurn,#hud,#invBtn,#glossBtn,#heroSwitch,#hand,#handOwner,#drawPile,#discardPile,#vanishPile{visibility:hidden!important;pointer-events:none!important}
 #hand *,#hud *,#drawPile *,#discardPile *,#vanishPile *{visibility:hidden!important}
 #arena{pointer-events:none!important}
+
+#achToasts{display:none!important}
