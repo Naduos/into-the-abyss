@@ -57,3 +57,11 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 
 ## Lichteffekte (vom Nutzer 22.12. beauftragt, in Arbeit: `ev2/c30/lightfx.js`, Einstellung Off/Low/High)
 - Idee: sichtbare Lichtquellen (Sonne stark, Mond/Feuer/Fackeln/Kristalle schwaecher) beleuchten Szene und Figuren. Empfehlung: 2D-Lichtebene im Spiel statt Blender; zuerst ein Probe-Video (Ruinenbogen mit Sonne, Zwergentor mit Feuerschalen).
+
+## Veraltete Grafiken abarbeiten (vom Nutzer 24.12. beauftragt)
+- Auftrag: alles aus der Bestandsaufnahme der Reihe nach, jedes Teil **mindestens 4,8**, immer mit Vorher-Nachher-Bild oder Video zeigen. Laden, Lagerfeuer und Bildschirme vor dem Einbau zeigen, den Rest direkt einbauen und zeigen.
+- Liste mit Noten: `/home/claude/uebergabe/veraltet.md`, Bilder in `bilder/pruefung/veraltet/`.
+- Laeuft: Laden, Lagerfeuer, Symbole (Affixe, Klassen, Passive, alte Statussymbole), 60 Debuff-Effekte.
+- Danach: Flutter der Blood Bat, Ausweichen/Verfehlen, Buffs, Heilung, Block, Schwebetexte; Runden-Banner, Boss-Intro, Phasenwechsel, Beschwoerung, Affix-Ausloesung, Vanish/Banish/erzeugte Karten; Statistik, Edelstein-Bildschirm, Aufwerten, Heldenwahl, Lobby, Tutorial-Dialog, Rangliste, Sieg/Niederlage; Edelsteine, Menue- und Talentsymbole, Achievement-Hinweis.
+- Noch nicht angesehen: Truhe, Ladebildschirm, Rangliste mit Eintraegen, Boss-Abstimmung ausser Wald, Todes- und Ruheanimationen der Helden, Treffzeit von Druid Raven/Spider.
+- Counter Punch (Knockout): Stufen unter 40, ab 40, 80 und 140 auf **4,9** mit spuerbar steigender Wucht; die Stufe ab 200 ist gut und bleibt.
