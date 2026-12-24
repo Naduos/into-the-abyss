@@ -71,11 +71,13 @@ function gxDebuffFx(u, key, delay = 0){
   try { (DBF_FX[key] || (() => {}))(u, c, delay); } catch(e){ console.warn('dbf', e); }
   dbfIcon(u, key, c, delay + (DBF_FX[key] ? 260 : 0));
 }
+/* Platz links neben dem Kopf: hoechstens halber Abstand zum linken Nachbarn, nie ueber einem Gesicht, nie aus dem Bild */
+AX.side = u => { const b = AX.box(u), k = AX.sc(u) || 1, r = AX.sp(u).getBoundingClientRect(), x = r.left + r.width / 2; let d = b.w / 2 + 12; [...heroList(), ...S.enemies].forEach(o => { if(o === u || o.dead || !o.el || !o.el.isConnected) return; const q = AX.sp(o).getBoundingClientRect(), y = q.left + q.width / 2; if(q.width && y < x - 8) d = Math.min(d, (x - y) / k / 2); }); return Math.max(30, Math.min(d, (x - 24) / k)); };
 function dbfIcon(u, key, c, delay){                                    // Grund-Animation: Status-Symbol springt groß hoch und fliegt in die Statusleiste
   const st = STATUS[key === 'paralyze' ? 'corruptedMind' : key], svg = st && SVG[st.icon]; if(!svg) return;
   const b = AX.box(u), bar = u.el.querySelector('.statuses:not(.sbuf)'), ty = bar ? bar.offsetTop + bar.offsetHeight / 2 - (b.top - 16) : 30;
-  const el = AX.put(u, `<span class="ax-dbi" style="--c:${c}">${svg}</span>`, {at:'top', dx:-40, dy:16, z:28});
-  AX.go(el, [{transform:'translate(0,6px) scale(.3)', opacity:0}, {transform:'translate(0,-10px) scale(1.6)', opacity:1, offset:.25}, {transform:'translate(0,-10px) scale(1.45)', opacity:1, offset:.6}, {transform:`translate(0,${ty}px) scale(.6)`, opacity:0}], 820, {delay, ease:'cubic-bezier(.4,0,.5,1)'});
+  const sd = AX.side(u), el = AX.put(u, `<span class="ax-dbi" style="--c:${c}">${svg}</span>`, {at:'top', dx:-sd, dy:16, z:28});
+  AX.go(el, [{transform:'translate(0,6px) scale(.3)', opacity:0}, {transform:'translate(0,-10px) scale(1.3)', opacity:1, offset:.25}, {transform:'translate(0,-10px) scale(1.2)', opacity:1, offset:.6}, {transform:`translate(${sd - 40}px,${ty}px) scale(.6)`, opacity:0}], 820, {delay, ease:'cubic-bezier(.4,0,.5,1)'});
 }
 function gxDotFx(u, kind){                                             // Gift-/Feuer-Tick: Aufleuchten + Symbol + Funken (wie Heilen)
   if(gxOff() || !u.el) return;

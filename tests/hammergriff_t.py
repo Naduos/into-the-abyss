@@ -19,7 +19,7 @@ async def main():
     v = '--v' in sys.argv; only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None; t0 = time.time(); s = 'soulforger'
     js = G.JS.replace('sab(T, i, N, H, J)', 'sab(T, i, N, H, J, name, tm(i))').replace('if(!sab){ const st', '{ const st'); assert js.count('name, tm(i))') == 1 and '{ const st = names' in js
     async with async_playwright() as p:
-        b, g, errs = await G.load(p); arg = dict(spec=s, J=G.jof(s), side={**G.SIDE['*'], **G.SIDE.get(s, {})}, only=only, hand=None, bone=None, sab=SAB, tame=True); r = await g.evaluate(js, arg); h = await g.evaluate('()=>window.HG'); await b.close()
+        b, g, errs = await G.load(p); arg = dict(spec=s, J=G.jof(s), side={**G.SIDE['*'], **G.SIDE.get(s, {})}, only=only, hand=None, bone=None, sab=SAB, hng=getattr(G, 'HAENGT', None), wch=getattr(G, 'WECHSEL', None), tame=True); r = await g.evaluate(js, arg); h = await g.evaluate('()=>window.HG'); await b.close()
     for k, e in errs.items():
         if s in k or 'core' in k or 'soulbinder' in k: print('LADEFEHLER', k, e)
     bad = list(h['bad'].values()); cl = [x for x in bad if not re.match('abbruch|wechsel', x['name'])]; tr = [x for x in bad if x not in cl]

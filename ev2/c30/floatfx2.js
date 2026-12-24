@@ -164,11 +164,12 @@ function handCards(u, name, n){
   let L = name ? H.filter(c => { try { const nm = cardName(c), b = CARDS[c.key] && CARDS[c.key].name; return nm === name || b === name || b + 's' === name || nm.replace(/\+$/, '') === name; } catch(e){ return false; } }) : H;
   return L.slice(-Math.max(1, n || 1));
 }
-/* Karte loest sich auf (Banish, Melt): Kartenumriss steigt und zerfaellt */
+/* Karte loest sich auf (Banish, Melt): Kartenumriss steigt links neben dem Kopf und zerfaellt, nie ueber dem Gesicht */
 function cardOut(u, col = '#c8c0d8'){
   const svg = `<svg viewBox="-12 -16 24 32" width="26" height="34"><rect x="-10" y="-14" width="20" height="28" rx="3" fill="${col}" fill-opacity=".85" stroke="#1a1020" stroke-width="2"/><path d="M-6 -8 H6 M-6 -3 H4" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/></svg>`;
-  AX.icon(u, svg, [{transform:'translate(0,-10px) scale(.6)', opacity:0}, {transform:'translate(0,-34px) scale(1)', opacity:1, offset:.35}, {transform:'translate(0,-58px) scale(1.1) rotate(8deg)', opacity:0, filter:'blur(2px)'}], 640, {cls:'ax-g', z:28});
-  AX.sparks(u, [col, '#fff', '#8a7aa8'], 8, {at:'top', dy:-30, dir:-Math.PI / 2, spread:2.6, dist:30, sz:3, shape:'dust', grow:1, delay:260, dur:500});
+  const dx = -AX.side(u);
+  AX.icon(u, svg, [{transform:'translate(0,-2px) scale(.6)', opacity:0}, {transform:'translate(0,-24px) scale(1)', opacity:1, offset:.35}, {transform:'translate(0,-46px) scale(1.1) rotate(8deg)', opacity:0, filter:'blur(2px)'}], 640, {cls:'ax-g', z:28, dx});
+  AX.sparks(u, [col, '#fff', '#8a7aa8'], 8, {at:'top', dx, dy:2, dir:-Math.PI / 2, spread:2.6, dist:30, sz:3, shape:'dust', grow:1, delay:260, dur:500});
 }
 /* Muenzen: zum Goldzaehler / zur Protection-Money-Anzeige (gain) oder vom Helden weg (spend) */
 const COIN = `<svg viewBox="-6 -6 12 12" width="15" height="15"><circle r="5.2" fill="#f2c14a" stroke="#6a400a" stroke-width="1.3"/><circle r="3.2" fill="none" stroke="#fff3b0" stroke-width=".8" opacity=".8"/><path d="M-2 -3 Q1 -3.6 2 -1" stroke="#fff" stroke-width=".9" fill="none"/></svg>`;
