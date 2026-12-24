@@ -110,8 +110,10 @@ function mk(st){ const ch = CH(st), sk = SKIN[st], hs = HS[st];
     return defs + `<g class="a3-sh">${EL(62, 157.4, 46, 6, '#000', 0, ' opacity=".4"')}</g>` + part('haze', ha) + sigil + pool + (st >= 3 ? ['bE', 'bF', 'bC', 'bD', 'bA', 'bB'].map(chain$).join('') : '') + part('shoe', shoes) + skb + armL + skL + skR + chains('g') + torso + charm + vial + armR + mantle + amu + part('head', at(65, 74, 0, hs, `<g transform="translate(-65 -74)">${h.main}${h.face}</g>`))
       + chains('f') + part('drpR', drape(J.haR[0], J.haR[1] - 5, 8)) + dagH + foreR + handR + part('drpL', drape(J.haL[0] - 2, J.haL[1] + 6, 7.4)) + (st >= 3 ? '' : '') + foreL + handL + flame + fe + drops + pf; }
 
-  function solve(c){ const g = k => c[k] || 0, T = body(J, c), H = T.torso, sgn = a => ((a + 540) % 360) - 180, ph = c.ph * W2;
-    T.handR.a = sgn(T.foreR.a) * .5 + g('ra'); T.handL.a = sgn(T.foreL.a) + g('la'); T.handR.sx = T.handR.sy = 1; T.handR.op = 1 - g('hof'); T.handL.op = 1 - g('hof');
+  const dw = e => { const u = ((e + 90) % 360 + 360) % 360 - 90, t = (u - 190) / 80; return t <= 0 ? u * .5 : 95 - 140 * t * t * (3 - 2 * t); };     // Dolch folgt der Elle halb; steht sie aufrecht, zeigt die Klinge nach außen, ohne Sprung bei 180 Grad
+  function solve(c){ const g = k => c[k] || 0, T = HR6.arms(body(J, c), J), H = T.torso, sgn = a => ((a + 540) % 360) - 180, ph = c.ph * W2;
+    T.handR.a = dw(HR6.elle(T, 'R')) + g('ra'); T.handL.a = sgn(HR6.elle(T, 'L')) + g('la');
+    if(st < 3){ const w = T.handL.a + ang(J.elL, J.haL), y = Math.max(...[[29.6, -14], [27, -11.4], [20.6, -19.4], [13.6, -19.6], [1.6, -18.6], [20, 0], [8, 6.6]].map(q => HR.rot(q, w)[1])) + 2.6 + T.handL.P[1] - 157; if(y > 0){ const a = T.handL.a; T.handL.P = [T.handL.P[0], T.handL.P[1] - y]; HR6.arms(T, J); T.handL.a = a; } }     // Krallen greifen auf den Boden, nie hinein T.handR.sx = T.handR.sy = 1; T.handR.op = 1 - g('hof'); T.handL.op = 1 - g('hof');
     T.mant = {p:[65, 68], P:on(H, [65, 68]), a:H.a, sx:1 + g('msx'), sy:(H.sy || 1) * (1 + g('msy'))};
     T.drpR = {p:J.haR, P:T.handR.P, a:g('cloth') * -1.6 + 2 * Math.sin(ph - 1), op:1}; T.drpL = {p:J.haL, P:T.handL.P, a:g('cloth') * -1.6 + 2 * Math.sin(ph - 2), op:1};
     [0, 1, 2].forEach(i => { T['sk' + i] = skirt([44, 62, 80][i], 157, 98, g('hx'), g('hy'), g('cloth') * [1, .6, .9][i] + (c.sw ? c.sw[i] : 0)); T['sk' + i].sx *= 1 + g('ssx'); });
@@ -130,7 +132,7 @@ function mk(st){ const ch = CH(st), sk = SKIN[st], hs = HS[st];
     for(const d of DT){ const u = Math.max(.001, Math.min(1, g('pt') * 1.6 - d.d)); chain(T, {p:[0, 0], P:[0, 0], a:0}, d.name, d.segs.map(s => s.p), d.segs.map((_, i) => 9 * Math.sin(g('ptt') * 3.2 + d.i * 2 - i * .9) * (.4 + i * .5) + (d.i % 2 ? -1 : 1) * g('ptc') * (i ? 1 : .5)), u); d.segs.forEach((_, i) => { T[d.name + i].op = u > .02 ? 1 : 0; }); }
     return T; }
 
-  const FIG = {key, T:4, J, solve, svg, stage:st,
+  const FIG = {key, arms:1, T:4, J, solve, svg, stage:st,
     breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) - .3 * b * k; c.ts = (c.ts || 0) + .022 * b * k; c.sur = (c.sur || 0) + .6 * b * k; c.sul = (c.sul || 0) + .6 * b * k; c.tw = (c.tw || 0) + .8 * Math.sin(w) * k; c.hd = (c.hd || 0) + 1.5 * Math.sin(w - .8) * k; c.ry = (c.ry || 0) - .8 * b * k; c.ly = (c.ly || 0) - 1.6 * Math.sin(w - .5) * k; c.la = (c.la || 0) + 4 * Math.sin(w - 1) * k; c.ra = (c.ra || 0) + 2 * Math.sin(w - 1.2) * k;
       c.sw = [0, 1, 2].map(i => .9 * Math.sin(w - .9 - i * .6) * k); const q = c.ph % 1; c.lid = (c.lid || 0) + (q > .6 && q < .64 ? 1 : 0) * k; },
     lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .6, w:8, z:.32, g:1.4}}, clips:clips(st)};

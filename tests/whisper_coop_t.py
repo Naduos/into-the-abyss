@@ -20,9 +20,9 @@ SNAP = """(()=>{ const h=heroList().find(x=>x.spec==='acolyte'); return {round:S
 WATCH = """(()=>{ window.__wf=[]; window.__fx=0; window.__san=999; clearInterval(window.__wi); window.__wi=setInterval(()=>{ window.__san=Math.min(window.__san, S.heroes.eldritch.sanity);
   if(document.querySelector('#hand .card.whfx')) window.__fx++;
   const g=document.querySelector('#whfxL .whghost'); if(!g) return; const h=heroList().find(x=>x.spec==='acolyte');
-  const r=g.getBoundingClientRect(), s=AX.mid(h).r; let hud=s.top; for(const e of h.el.querySelectorAll('*')){ const q=e.getBoundingClientRect(); if(q.width&&q.height&&q.top<hud) hud=q.top; }
+  const r=g.getBoundingClientRect(), s=AX.mid(h).r; let hud=s.top; for(const e of h.el.querySelectorAll('*')){ if(e.closest('.ca-l')) continue; const q=e.getBoundingClientRect(); if(q.width&&q.height&&q.top<hud) hud=q.top; }
   const hr=$('#hand').getBoundingClientRect(); let hc=0; for(const c of $('#hand').children){ const q=c.getBoundingClientRect(); if(q.width && q.top<innerHeight && r.right>q.left+4 && r.left<q.right-4 && r.bottom>q.top+4) hc++; }
-  window.__wf.push({w:Math.round(r.width), cy:Math.round(r.top+r.height/2), bot:Math.round(r.bottom), hud:Math.round(hud), cx:Math.round(r.left+r.width/2), hx:Math.round(s.left+s.width/2), htop:Math.round(s.top), hc, g:document.querySelectorAll('#whfxL .whg').length}); }, 30); })()"""
+  window.__wf.push({w:Math.round(r.width), cy:Math.round(r.top+r.height/2), bot:Math.round(r.bottom), hud:Math.round(hud), cx:Math.round(r.left+r.width/2), hx:Math.round(s.left+s.width/2), htop:Math.round(s.top), hc, g:document.querySelectorAll('.whg').length}); }, 30); })()"""
 def GIVE(keys, mouths=0, base=900000):
     return f"""(()=>{{ const h=heroList().find(x=>x.spec==='acolyte'); h.hand=h.hand.filter(c=>!acHasWh(c)).slice(0,2).concat({json.dumps(keys)}.map((k,i)=>({{...newCard(k), id:{base}+i, gems:[]}})));
       h.sanity=60; h.energy=3; if({mouths}) h.status.acMouths={mouths}; else delete h.status.acMouths; S.enemies.forEach(e=>{{ if(!e.dead){{ e.hp=e.maxHp=300; }} }}); if(S.active===h.id) renderHand(); updateUnit(h); }})()"""
@@ -96,7 +96,7 @@ async def main():
             ck((len(fg) > 3 or gfx >= 5) and all(f['cy'] > 500 and f['hc'] == 0 for f in fg), f'{tag}: Gast sieht die Karte flüstern (Handkarte hebt sich: {gfx}, Geisterkarte in der Handzone ohne Überlappung: {len(fg)})')
             for f in [f for f in fh if not (f['bot'] <= f['hud'] + 2 and abs(f['cx'] - f['hx']) < 30 and f['w'] < 80)][:3]: print('   verdeckt/verschoben', f)
             if fh: print('   host-probe', fh[len(fh)//2])
-            ck(max([f['g'] for f in fh] + [0]) > 0, f'{tag}: Schriftzeichen beim Host')
+            ck(max([f['g'] for f in fh] + [0]) > 0, f'{tag}: Gefluester beim Host')
             ck(not await H.evaluate("document.querySelector('#whfxL .whghost')") and not await G.evaluate("document.querySelector('#whfxL .whghost')"), f'{tag}: Geisterkarten aufgeräumt')
             s1 = await same(tag + ' nachher')
             sm = await H.evaluate("window.__san"); ck(sm < s0['san'], f'{tag}: Sanity gesunken ({s0["san"]} -> min {sm})')
