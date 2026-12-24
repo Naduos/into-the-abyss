@@ -94,6 +94,23 @@ CANIM.reg('templar', {
 5. Datei in `ev2/card_anim.py` eintragen (läuft in `post29.py` nach `hero_atk.py`), bauen, `python3 tools/kartenanim.py` laufen lassen.
 6. Im fertigen Spiel prüfen: `card_anim_t.py` erneut, `tests/card_anim_coop_t.py <subklasse> <held> host|gast` (zwei Fenster), `tests/card_anim_real_t.py <subklasse> <held>` (Bildrate, Licht 0/1/2, reduzierte Bewegung, 4 Helden).
 
+## Noten Thornwarden (`card_anim/templar.js`)
+
+Maßstab des Nutzers (5 von 5 für die Klasse insgesamt). Hier stehen nur Karten, die in ebenen_t unter 0,6 lagen; alle zehn sind im Bild abgenommen (24.12.).
+
+| Karte | Schlüssel | Seltenheit | Note | ebenen_t | Anmerkung |
+|---|---|---|---|---|---|
+| Protect the Weak | protectweak | Common |  | 0,57 | im Bild abgenommen |
+| Consecrated Ground | consecground | Uncommon |  | 0,57 | im Bild abgenommen |
+| Divine Protection | divineprotect | Rare |  | 0,57 | im Bild abgenommen |
+| Divine Bastion | divinebastion | Epic |  | 0,48 | im Bild abgenommen |
+| Sacred Sanctuary | sacredsanct | Epic |  | 0,51 | im Bild abgenommen |
+| Retribution Incarnate | retribincarn | Legendary |  | 0,54 | im Bild abgenommen |
+| Celestial Fortress | celestialfort | Legendary |  | 0,52 | im Bild abgenommen |
+| Avatar of the Guardian | avatarguard | Legendary |  | 0,53 | im Bild abgenommen |
+| Holy Strike | pholystrike | Common |  | 0,45 | im Bild abgenommen |
+| Smite | smite | Common | 4,8 | 0,45 | gemessen vor der Änderung c55fc576: der Strahl reicht jetzt bis zur Körpermitte |
+
 ## Noten Nightblade und gemeinsame Assassin-Karten (`card_anim/assassin.js`)
 
 72 Karten, davon 8 gemeinsame mit eigener Geste. Je Karte 5 bis 9 Bilder vergrößert angesehen, nach den Korrekturen ein zweites Mal neben den Thornwarden-Karten gleicher Seltenheit. Nach der Durchsicht: Weg in den Rücken in vier Arten (Bodenschatten, Umhangschwung mit Schattenfahnen, Durchgleiten mit Nachbild, Satz mit Rolle), Rauchbank statt Klumpen. Shadow Clone und die bestehenden Hinrichtungen bleiben unverändert. Dazu Nacht mit zwei Helden (jede zweite Achtergruppe im Video) und Stichprobe mit 4 Helden. Eigenbewertung durch den Zeichner.
@@ -796,7 +813,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Counter Punch | knockout | Legendary | 4,8 | geteilt | bestehender flammender Counter Punch, unverändert (freigegeben) |  |
 | Come and Get It | ko_comeget | Legendary | 4,8 | geteilt | der ganze Ring klappt um die Gruppe auf, Scheinwerfer an, er winkt sie alle zu sich und steckt jeden Schlag weg |  |
 | I Knock You Out | ko_knockyou | Legendary | 4,8 | geteilt | hinter ihm wächst er selbst als goldener Riese und führt jeden Schlag mit; der letzte wirft Sterne |  |
-| Last Resort | ko_lastresort | Legendary | 4,8 | geteilt | letzter Ausweg: er schlägt die Scheibe des roten Notfallkastens ein, zieht die brennende Faust heraus und rammt sie in den Boden, der Riss läuft zu allen Gegnern |  |
+| Last Resort | ko_lastresort | Legendary | 4,8 | geteilt | letzter Ausweg: er schlägt die Scheibe des roten Notfallkastens ein, zieht die brennende Faust heraus und rammt sie in den Boden, der Riss läuft zu allen Gegnern | v3 (c55fc576): das Feuer umschließt auch große Gegner |
 | Megaton Punch | ko_megaton | Legendary | 4,9 | geteilt | stemmt einen Handschuh in die Luft, der dreimal größer wird, bis er wie ein Komet brennt, und zieht ihn in die Faust |  |
 | All Mighty | ko_mighty | Legendary | 4,9 | geteilt | Faust gen Himmel: eine Lichtsäule fällt herab, die Krone setzt sich auf den Handschuh, Funken strömen in die Faust |  |
 | Round One K.O. | ko_round1 | Legendary | 4,9 | geteilt | geht hin, ein Aufwärtshaken von ganz unten, der Gegner fliegt; über ihm läutet der goldene Gong |  |
@@ -1412,73 +1429,73 @@ Je Karte 6 bis 8 Bilder vergrößert angesehen (Wald, zwei Helden), dazu Stichpr
 | Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
 |---|---|---|---|---|---|---|
 | Wolf Spirit | sp_wolf | Common | 4,7 | obere und untere Zahnreihe | Wolf springt vorn an, Kopf des Gegners frei | im Wolfsgewand steht der eigene Kopf dicht am Tier |
-| Bear Spirit | sp_bear | Common | 4,8 | stampft auf, hinter dem Schützling steht der Bär auf und setzt die Pranken vor ihn | Bär und Oberarme hinten, Tatzen vorn |  |
-| Deer Spirit | sp_deer | Common | 4,8 | führt den Hirsch heran, er senkt den Kopf zum Schützling, ringsum blüht es auf | Hirsch vorn links neben der Figur, Blüten vorn am Boden |  |
-| Raven Spirit | sp_raven | Common | 4,7 | reckt den Arm, der Rabe streicht vorbei und lässt ihr eine Feder in die Hand fallen | Rabe fliegt vorn vorbei, Feder vorn |  |
-| Spider Spirit | sp_spider | Common | 4,7 | streut die Hand aus, die Spinne seilt sich auf den Gegner ab und beißt | Spinne vorn vor dem Gegner, Faden dahinter |  |
-| Call of the Wolf | callwolf | Common | 4,8 | der Wolf läuft an ihr vorbei nach vorn, heult und fährt in sie ein | Wolf ganz vorn auf ihrer freien Seite, nur der Mond hinten |  |
+| Bear Spirit | sp_bear | Common | 4,8 | stampft auf, hinter dem Schützling steht der Bär auf und setzt die Pranken vor ihn | Bär und Oberarme hinten, Tatzen vorn | ebenen_t misst 0,47, im Bild abgenommen |
+| Deer Spirit | sp_deer | Common | 4,8 | führt den Hirsch heran, er senkt den Kopf zum Schützling, ringsum blüht es auf | Hirsch vorn links neben der Figur, Blüten vorn am Boden | ebenen_t misst 0,57, im Bild abgenommen |
+| Raven Spirit | sp_raven | Common | 4,7 | der Rabe kommt von vorn und landet auf dem Arm | vorn |  |
+| Spider Spirit | sp_spider | Common | 4,7 | dunkle Spinne am hellen Faden beißt das Ziel seitlich in die Flanke | vorn neben dem Ziel, Gesicht frei |  |
+| Call of the Wolf | callwolf | Common | 4,7 | der Wolf steht vor ihr, heult und geht früher in sie über, mit Upgrade noch vor dem Sprung | vorn daneben |  |
 | Call of the Bear | callbear | Common | 4,8 | springt auf und stampft, der Bär bricht neben ihr aus dem Boden, beide Pranken schlagen ein | Kopf neben ihr auf der freien Seite, Tatzen und Bodenriss vorn, nur der Rücken hinten |  |
 | Call of the Deer | calldeer | Common | 4,8 | hebt die Arme, ein großes Geweih wächst hinter ihr, der Hirsch tritt heran und geht in sie über | Geweih und Hirsch hinten, Triebe vorn |  |
 | Call of the Raven | callraven | Common | 4,8 | der Rabe kreist, Schwungfedern schlagen hinter ihr auf und schließen sich um sie | Schwungfedern hinten, Rabe vorn über dem Kopf |  |
-| Nature's Touch | naturestouch | Common | 4,7 | reicht Licht hinüber, aus dem Boden am Schützling sprießen Ranken und Blüten | Ranken und Blüten vorn links und rechts |  |
-| Crippling Bite | thornwhip | Common | 4,8 | springt an und verbeißt sich tief in den Beinen, der Kiefer hält den Gegner fest | Kiefer hinten, vordere Kieferhälfte rund 0,2 s vorn, Bissband vorn | Kiefer aus derselben Familie wie Snapping Jaws, andere Stelle und Bissband |
-| Barkskin | dbarkskin | Common | 4,7 | schickt eine Wurzel, am Schützling legen sich Rindenplatten an | hohe Platten hinten und seitlich, niedrige vorn |  |
+| Nature's Touch | naturestouch | Common | 4,7 | reicht Licht hinüber, aus dem Boden am Schützling sprießen Ranken und Blüten | Ranken und Blüten vorn links und rechts | ebenen_t misst 0,58, im Bild abgenommen |
+| Crippling Bite | thornwhip | Common | 4,8 | ein Geisterwolf packt das Ziel unten am Bein und zerrt daran; in Wolfsgestalt ihr eigener Biss | vorn neben dem Ziel, bei Bossen von hinten |  |
+| Barkskin | dbarkskin | Common | 4,7 | geformte Rindenplatten klappen an Schienbein, Schurz, Brust und Schulter | vorn, Rand hinten, Gesicht frei |  |
 | Cleansing Spores | cleansespores | Common | 4,8 | rings um den Schützling platzen Pilze auf, ihre Sporen nehmen das Dunkel mit | Pilze geteilt, Sporen vorn |  |
-| Call of the Spider | callspider | Common | 4,8 | die Spinne fällt am Faden neben ihr herab, hinter ihr spannt sich ein Netz | Spinne ganz vorn auf der freien Seite, Netz hinten | Beine mit Kniegelenk und Kralle |
-| Spider Bite | spiderbite | Common | 4,8 | zwei Giftzähne schlagen ein, aus den Bissen quillt Gift | Zähne und Gift vorn |  |
-| Snapping Jaws | c3_snapjaws | Common | 4,8 | der Wolfskiefer schnappt zweimal schräg von der Seite zu, erst von links oben, dann von rechts oben | Kiefer hinten, vordere Kieferhälfte rund 0,2 s vorn |  |
+| Call of the Spider | callspider | Common | 4,8 | die Spinne fällt am Faden neben ihr herab, hinter ihr spannt sich ein Netz | Spinne ganz vorn auf der freien Seite, Netz hinten | Beine mit Kniegelenk und Kralle; ebenen_t misst 0,55, im Bild abgenommen |
+| Spider Bite | spiderbite | Common | 4,7 | eine größere Spinne schwingt sich an und beißt mit ihren eigenen Zähnen | seitlich vorn, Gesicht frei |  |
+| Snapping Jaws | c3_snapjaws | Common | 4,7 | ein Geisterwolf schnappt nach einer Finte dreimal schnell zu; in Wolfsgestalt ihr eigener Biss | vorn neben dem Ziel, bei Bossen von hinten |  |
 | Fawn's Blessing | c3_fawnbless | Common | 4,8 | ein Kitz springt vor dem Schützling entlang, wo es aufsetzt, blüht es | Kitz springt vorn, Blüten vorn am Boden |  |
 | Ill Omen | c3_illomen | Common | 4,9 | ein Rabe streicht heran und wird zu einem bösen Auge, sein Blick trifft den Gegner | Auge offen vor und neben dem Gegner, bei breiten Bossen über dem Rücken, nur der Blickkegel hinten |  |
-| Shroud of Feathers | c3_shroudfeath | Common | 4,9 | Federn legen sich Schicht um Schicht als Umhang um den Schützling | Mantel geteilt, vordere Federn unter Brusthöhe |  |
+| Shroud of Feathers | c3_shroudfeath | Common | 4,9 | Federn legen sich Schicht um Schicht als Umhang um den Schützling | Mantel geteilt, vordere Federn unter Brusthöhe | ebenen_t misst 0,52, im Bild abgenommen |
 | Silk Snare | c3_silksnare | Common | 4,7 | schießt einen Faden, er wickelt den Gegner ein | Faden hinter Mitspielern, Wicklung vorn |  |
 | Toxic Web | toxicweb | Uncommon | 4,8 | ein Netz spannt sich quer hinter allen Gegnern, Gift läuft die Fäden herab | Netz geteilt, vorn schwächer |  |
 | Purging Venom | purgingvenom | Uncommon | 4,8 | Gift steigt in allen Helden hoch, wird oben hinausgedrückt und verweht als Blätter | Tropfen und Ring vorn, Blätter geteilt |  |
-| Spirit Shift | spiritshift | Uncommon | 4,8 | fünf Tierköpfe wirbeln um sie, einer bleibt stehen | fünf Zeichen kreisen, geteilt |  |
+| Spirit Shift | spiritshift | Uncommon | 4,7 | fünf kleine Tiergeister jagen im Kreis um sie | geteilt |  |
 | Healing Rain | healingrain | Uncommon | 4,8 | eine Wolke zieht über alle Anzeigen, warmer Regen fällt, unten sprießt es | Wolken über den Anzeigen, Tropfen vorn |  |
-| Purifying Roots | purifyroots | Uncommon | 4,8 | Wurzeln brechen auf, legen sich um die Beine und ziehen den Schatten in die Erde | große Wurzeln hinten, kleine vorn, Knollen vorn |  |
-| Spirit Momentum | spiritmomentum | Uncommon | 4,7 | Windspuren und Pfotenabdrücke jagen an ihr vorbei, sie wirft sich nach vorn | Abbilder hinten, Windstreifen geteilt, Fährte vorn | reine Bewegung, nach einer halben Sekunde bleibt nur die Fährte |
-| Spirit Bond | spiritbond | Uncommon | 4,7 | Tier und Druidin stehen Rücken an Rücken, eine Schnur aus Licht läuft um beide | Tier vorn links, der Rabe über der Schulter, Band geteilt | Rune klein |
+| Purifying Roots | purifyroots | Uncommon | 4,7 | spitz zulaufende Wurzeln brechen aus dem Boden und ziehen das Übel hinab | zwei hinten, drei vorn |  |
+| Spirit Momentum | spiritmomentum | Uncommon | 4,7 | Windstreifen nur hinter ihr, vorn laufen Pfotenspuren | geteilt |  |
+| Spirit Bond | spiritbond | Uncommon | 4,7 | ein zweisträhniges Lichtband von Stirn zu Stirn | vorn |  |
 | Nature's Balance | naturesbalance | Uncommon | 4,8 | Hirsch links, Bär rechts, dazwischen dreht sich ein Kreis aus Blatt und Stein | Hirsch und Bär vorn am Fuß, Scheibe am Boden |  |
-| Raven's Insight | raveninsight | Uncommon | 4,8 | hinter ihr öffnet sich ein Rabenauge, die Wimpern sind Federn, das Licht fällt nach vorn | großes Auge vorn unter der Brust, Gesicht frei, Federn geteilt |  |
-| Feathered Omen | c3_omen | Uncommon | 4,8 | drei Federn stecken im Boden und zeigen gefächert nach oben, die mittlere glüht | Federn stecken vorn links und rechts |  |
+| Raven's Insight | raveninsight | Uncommon | 4,7 | das Auge geht über dem Kopf auf, von Federn gerahmt | über dem Kopf, Gesicht frei |  |
+| Feathered Omen | c3_omen | Uncommon | 4,7 | der Rabe zieht vorn vorbei, eine große Feder pendelt in die offene Hand und glüht auf | vorn |  |
 | Wild Leap | c3_wildleap | Uncommon | 4,7 | Wölfe springen durch die Reihe, grüne Krallenspuren links und rechts | Rudel und Spuren vorn | viele Spuren auf kleinem Raum |
 | Wildsoul Calling | sf_g_wildsoulcalling | Uncommon | 4,8 | der Stab wird aufgestoßen, fünf Lichter fahren fächerförmig heraus und stehen als Tiere am Himmel, das gewählte wird groß | Zeichen seitlich und über den Schultern | startet erst mit der Wahl (m2DoPick), nicht unter dem abgedunkelten Fenster; die Verwandlung läuft dabei ungestört |
-| Heartwood Aegis | sf_g_heartwoodaegis | Uncommon | 4,8 | aus dem Boden wächst eine Baumscheibe mit leuchtendem Kern, sie steht halb hinter ihr | Baumscheibe geteilt, vorn nur unterhalb der Brust | sie bleibt in jeder Gestalt im Bild |
-| Neurotoxin | neurotoxin | Rare | 4,7 | zwei lange Fänge senken sich von oben ein, das Gift läuft als leuchtendes Geflecht durch den Körper | Zähne neben dem Gesicht, Adern vorn | Adern dünn, der Saum trägt den Moment |
+| Heartwood Aegis | sf_g_heartwoodaegis | Uncommon | 4,7 | reißt eine Scheibe Kernholz aus dem Boden und stellt sie als Schild vor sich, Hand am Rand | vorn neben ihr, Gesicht in jeder Gestalt frei |  |
+| Neurotoxin | neurotoxin | Rare | 4,7 | violette Spinne beißt tief in die Flanke, Giftadern ziehen durch den Körper | vorn neben dem Ziel, Gesicht frei |  |
 | Spirit Selection | spiritselect | Rare | 4,8 | der gewählte Geist tritt groß neben ihr hervor, die anderen vier weichen zurück; er fährt in sie, während sie sich wandelt, und steht dann als Schein hinter ihr | das gewählte Zeichen vorn, die anderen und der Schein hinten | startet erst mit der Wahl (m2DoPick), nicht unter dem abgedunkelten Fenster; die Verwandlung läuft dabei ungestört |
 | Circle of Life | circleoflife | Rare | 4,8 | um alle Helden läuft ein Kranz: Spross, Blüte, rotes Laub, Schnee; er schließt sich im Boden | Blüten, Laub und Schnee kreisen, geteilt |  |
 | Ancient Forest | ancientforest | Rare | 4,9 | hinter jedem Helden wächst ein alter Baum aus dem Boden, unten schließen sich Wurzeln | Bäume hinten, Wurzelwerk vorn |  |
-| Spirit Awakening | spiritawaken | Rare | 4,8 | ihr Schatten reißt auf, links und rechts springt je ein Tier aus ihr heraus | zwei Tiere vorn links und rechts (Raben hinten), Stoß hinten |  |
+| Spirit Awakening | spiritawaken | Rare | 4,8 | ihr Schatten reißt auf, links und rechts springt je ein Tier aus ihr heraus | zwei Tiere vorn links und rechts (Raben hinten), Stoß hinten | ebenen_t misst 0,56, im Bild abgenommen |
 | Spirit Wolf | spiritwolf | Rare | 4,9 | ein riesiger Wolf legt sich hinter sie, hebt den Kopf und heult; er bleibt, bis er verblasst | großer Wolf und Mond hinten, Kopf ragt rechts heraus, Nebel vorn |  |
-| Bloom of Renewal | bloomrenew | Rare | 4,9 | eine Lotosblüte öffnet sich um den Schützling, hinten hohe, vorn niedrige Blätter | Blüte geteilt, vordere Blätter bis zur Hüfte |  |
-| Spirit Conduit | spiritconduit | Rare | 4,8 | drei Runen flammen am Stab übereinander auf, von oben und unten schießt Licht hinein | Lichtsäule hinten, drei Zeichen vorn am Stab |  |
+| Bloom of Renewal | bloomrenew | Rare | 4,9 | eine Lotosblüte öffnet sich um den Schützling, hinten hohe, vorn niedrige Blätter | Blüte geteilt, vordere Blätter bis zur Hüfte | ebenen_t misst 0,46, im Bild abgenommen |
+| Spirit Conduit | spiritconduit | Rare | 4,8 | kleine Tiergeister laufen am Stab hinauf und fließen oben zu einem Licht zusammen | vorn am Stab, Lichtsäule hinten |  |
 | Sacred Grove | c3_grove | Rare | 4,8 | junge Bäume und Steine wachsen im Kreis, hinten tritt der Hirsch zwischen die Stämme | Bäume und Hirsch hinten, Steine vorn |  |
-| Grove Attunement | c3_attune | Rare | 4,8 | aus ihrem Stab laufen Wurzeln zu jedem Helden, dort klappt ein Blattrund auf und pulst | Blätter geteilt, Gesicht frei |  |
+| Grove Attunement | c3_attune | Rare | 4,7 | ein engerer Blattkranz wächst um jeden Helden | geteilt |  |
 | Howling Rush | c3_howlrush | Rare | 4,7 | heult den Mond hinter sich an, das Rudel jagt durch alle Gegner | Mond hinten, Rudel und Spuren vorn | wie Wild Leap das Rudel der Klasse, eigen sind Mond und Schall |
 | Mother Bear's Shelter | c3_grz_shelter | Rare | 4,8 | eine große Bärin steht hinter der ganzen Gruppe und legt ihre Arme mit den Tatzen um alle | Bärin und Oberarme hinten, Unterarme mit Tatzen vorn |  |
-| Augury | c3_augury | Rare | 4,8 | wirft Runensteine, sie rollen, bleiben liegen und leuchten; ein Rabe landet und liest | Rabe hinten auf der Schulter, Runen vorn am Boden |  |
-| Silken Cocoon | c3_cocoon | Rare | 4,8 | Fäden wickeln sich von unten nach oben um den Schützling, hinten steht die Hülle, vorn offen | Hülle geteilt, vorn durchscheinend |  |
+| Augury | c3_augury | Rare | 4,7 | wirft Knochensteine, sie rollen aus, Rune um Rune glimmt auf, das Ergebnis steigt empor | vorn, Rabe daneben |  |
+| Silken Cocoon | c3_cocoon | Rare | 4,8 | Fäden wickeln sich von unten nach oben um den Schützling, hinten steht die Hülle, vorn offen | Hülle geteilt, vorn durchscheinend | ebenen_t misst 0,4, im Bild abgenommen |
 | Plague Garden | plaguegarden | Epic | 4,9 | sät im Bogen; unter jedem Gegner wachsen Kannenpflanzen und speien Giftwolken | Kannen seitlich vorn neben den Gegnern |  |
-| Venom Bloom | venombloom | Epic | 4,9 | auf dem Gegner springt eine Giftblume auf und wird doppelt so groß, ihr Staub fliegt zu allen Helden | große Blüte hinten, Kelch vorn am Bauch, Gesicht frei |  |
+| Venom Bloom | venombloom | Epic | 4,9 | auf dem Gegner springt eine Giftblume auf und wird doppelt so groß, ihr Staub fliegt zu allen Helden | große Blüte hinten, Kelch vorn am Bauch, Gesicht frei | ebenen_t misst 0,54, im Bild abgenommen |
 | Alpha's Call | alphacall | Epic | 4,9 | der Leitwolf steigt auf einen Felsen neben ihr, heult, und das Rudel jagt durch die Gegner | Leitwolf auf der freien Seite sichtbar, Rudel vorn |  |
 | Colossus Awakening | colossus | Epic | 4,9 | der Boden hebt sich, ein Bär aus Fels und Moos richtet sich riesig auf; jedem Helden wachsen Steinplatten | Bär hinten, Felsen und Risse vorn |  |
 | Eternal Spring | eternalspring | Epic | 4,8 | der Hirsch stampft auf, ein Springbrunnen schießt hoch, seine Tropfen und eine Blumenwelle laufen zu allen | Hirsch vorn links, Brunnen rechts hinten, Blüten vorn am Boden |  |
 | Raven's Prophecy | ravenprophecy | Epic | 4,9 | ein großer Rabe breitet über ihr die Schwingen aus, an ihrer Hand steht eine Sternkugel mit Zeichen | Kopf und Schwingen über der Figur, Kugel und Karten vorn |  |
-| Spirit Communion | spiritcommunion | Epic | 4,8 | alle fünf Tiere stehen im Halbkreis vor ihr und neigen sich, ihr Licht trifft sich über dem Stab | alle fünf Tiere ganz vorn, Kreis am Boden | fünf Tiere auf engem Raum |
+| Spirit Communion | spiritcommunion | Epic | 4,8 | fünf Tiere in Kniehöhe schließen einen Lichtkreis um sie | Kreis geteilt, Tiere vorn |  |
 | Murder of Crows | c3_crows | Epic | 4,8 | ihr Mantel zerfällt zu Raben, der Schwarm stürzt sich auf die Gegner | Schwarm hinter den Gegnern, Schnitte vorn | sie bleibt stehen und schickt den Raben auch, wenn sie schon Rabe ist |
-| Primal Focus | c3_primal | Epic | 4,8 | zwei Raubtiertatzen schlagen links und rechts von ihr zu und spreizen die Krallen, Kraft und Wind laufen über den Körper | Tatzen hinten daneben, kleine Tatzen kreisen vorn |  |
-| Bloodmoon Fangs | c3_bloodfangs | Epic | 4,8 | neben dem Gegner geht der Blutmond auf, rote Fänge schlagen im Takt zu | Blutmond und Kiefer hinten, vordere Kieferhälfte rund 0,2 s vorn |  |
-| Great Bear's Roar | c3_bearroar | Epic | 4,8 | ein riesiger Bär steht hinter ihr und brüllt über ihre Schulter, Schallkeile rollen zu den Gegnern und drehen sie um | Bär ganz hinten, Maul rechts neben ihrem Gesicht, Schall vorn | steht rechts ein Mitspieler, hebt sich der Kopf über ihn |
+| Primal Focus | c3_primal | Epic | 4,8 | ihre eigenen Arme werden zu Pranken und reißen links und rechts die Luft auf, Glut bricht aus den Rissen | Arme und Risse vorn |  |
+| Bloodmoon Fangs | c3_bloodfangs | Epic | 4,8 | ein roter Mond geht neben dem Ziel auf, ein Blutwolf springt heraus und beißt bei jedem Treffer zu | Mond hinten neben dem Ziel, Wolf vorn |  |
+| Great Bear's Roar | c3_bearroar | Epic | 4,8 | der Bär steht einen Kopf höher und weiter vorn, Schallbögen laufen aus dem Maul zu den Gegnern | Bär hinter ihr, Kopf und Maul frei daneben |  |
 | White Hart | c3_whitehart | Epic | 4,9 | ein weißer Hirsch mit Mondreif springt im Bogen hinter ihr her, wo er aufsetzt, wächst Klee; sein Reif bleibt über ihr | Hirsch vorn links, Reif hinten, Triebe vorn |  |
 | Broodmother | c3_brood | Epic | 4,9 | die große Spinne senkt sich neben ihr herab, Eier platzen, die Brut läuft los | Spinne vorn auf der einen, Eier auf der anderen Seite |  |
-| Widow's Kiss | c3_widowkiss | Epic | 4,7 | ein Kuss mit Giftzähnen, hinter dem Gegner spannt sich das Netz der Witwe, drei rote Sanduhren glimmen | Netz hinten, kleiner Kussabdruck an der Schulter und Zähne vorn |  |
-| Web of Life | weboflife | Legendary | 4,9 | hinter ihr steht ein goldgrünes Netz, Fäden laufen von jedem Gegner zu jedem Helden, das Gift wird unterwegs zu Licht | Netze geteilt, Fäden vorn |  |
+| Widow's Kiss | c3_widowkiss | Epic | 4,8 | die Witwe fällt am Faden herab und beißt, die rote Sanduhr auf ihrem Leib glüht | Spinne seitlich vorn, Gesicht frei, Netz hinten |  |
+| Web of Life | weboflife | Legendary | 4,9 | hinter ihr steht ein goldgrünes Netz, Fäden laufen von jedem Gegner zu jedem Helden, das Gift wird unterwegs zu Licht | Netze geteilt, Fäden vorn | ebenen_t misst 0,49, im Bild abgenommen |
 | Heart of the Forest | heartforest | Legendary | 4,8 | hinter der Gruppe wächst der Weltenbaum, in seiner Krone schlägt ein grünes Herz; jeder Schlag geht durch die Wurzeln zu allen | Baum hinten mittig, Herz frei daneben, Wurzeln vorn |  |
-| Eternal Cycle | eternalcycle | Legendary | 5,0 | ein Ring aus vier Tierköpfen dreht sich hinter ihr, viermal rastet er ein, viermal schlägt das Licht des Geistes heraus | Köpfe stehen schräg außerhalb der Figur, die Tiere laufen vorn und hinten durch | Ring bleibt stehen, bis alle vier Geistkarten durch sind |
+| Eternal Cycle | eternalcycle | Legendary | 5,0 | ein Ring aus vier Tierköpfen dreht sich hinter ihr, viermal rastet er ein, viermal schlägt das Licht des Geistes heraus | Köpfe stehen schräg außerhalb der Figur, die Tiere laufen vorn und hinten durch | Ring bleibt stehen, bis alle vier Geistkarten durch sind; ebenen_t misst 0,53, im Bild abgenommen |
 | Avatar of the Wild | avatarwild | Legendary | 4,9 | sie wächst als Schattenriesin über sich hinaus, Geweih, Schwingen, Pranken und Spinnenbeine brechen aus ihr hervor | Geweih, Flügel und Oberarme hinten, Tatzen vorn | Spinnenbeine mit Gelenk über den Tatzen sichtbar |
-| Primal Calling | c3_primalcall | Legendary | 4,8 | eine riesige Tatze schlägt neben ihr auf, rings glühen Augen, eine Urkarte tritt heraus | Tatze und Karte vorn auf der freien Seite |  |
-| Pack Frenzy | c3_spw_frenzy | Legendary | 4,7 | das Rudel fällt von beiden Seiten über den Gegner her, zuletzt schließt sich der große Kiefer | Rudel von beiden Seiten, Kiefer hinten, Zähne kurz vorn | dicht, weil Rudel, Figur und Zahlen am selben Platz sind |
-| Verdant Grace | c3_spd_grace | Legendary | 4,9 | der große Hirsch schreitet hinter der ganzen Gruppe entlang, unter seinen Hufen blüht der Boden auf, aller Schatten weht fort | Kopf und Geweih treten rechts neben der Gruppe frei heraus, Blüten vorn |  |
+| Primal Calling | c3_primalcall | Legendary | 4,8 | aus einem Urfeuer brechen alle fünf Tiergeister hervor, umringen sie und fahren in die neue Karte | Tiere vorn und daneben, Feuer hinten |  |
+| Pack Frenzy | c3_spw_frenzy | Legendary | 4,7 | das Rudel fällt von beiden Seiten über den Gegner her, zuletzt schließen sich zwei große Zahnreihen | Rudel von beiden Seiten, Zähne kurz vorn | dicht, weil Rudel, Figur und Zahlen am selben Platz sind |
+| Verdant Grace | c3_spd_grace | Legendary | 4,9 | der große Hirsch schreitet hinter der ganzen Gruppe entlang, unter seinen Hufen blüht der Boden auf, aller Schatten weht fort | Kopf und Geweih treten rechts neben der Gruppe frei heraus, Blüten vorn | ebenen_t misst 0,57, im Bild abgenommen |
 | Ursine Bulwark | c3_spb_bulwark | Legendary | 4,9 | vor jedem Helden rammt eine Tatze einen Wall aus Stämmen in den Boden, hinter der Gruppe steht der Bär auf | Bär hinten, Palisade vorn bis zur Hüfte |  |
 | Raven's Council | c3_spr_council | Legendary | 4,9 | hinter der Gruppe wächst ein kahler Ast, fünf Raben landen darauf, ihre Federn fallen allen in die Hand | Raben geteilt, seitlich und über den Schultern |  |
 | Queen of Venom | c3_sps_venom | Legendary | 4,9 | die gekrönte Königin lässt sich neben dem Gegner herab und beißt zu, das Gift bricht als Welle über die anderen | Königin ganz vorn neben dem Gegner, bei breiten Bossen hinter der Schulter, nur das Netz hinten |  |
@@ -1488,14 +1505,14 @@ Gemeinsame Mage-Karten in dieser Fassung:
 | Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
 |---|---|---|---|---|---|---|
 | Arcane Pulse | arcanepulse | Common | 4,7 | drei Blattklingen aus Magie und ein Runenstein fahren in den Gegner | Klingen und Runenstein vorn | ruhig |
-| Mana Barrier | manabarrier | Common | 4,7 | Farnwedel schlagen von beiden Seiten hoch und bilden eine Laube | Farne vorn links und rechts, Gesicht frei |  |
-| Arcane Focus | arcanefocus | Common | 4,7 | beide Hände am Stab, Nebel zieht sich aus dem Boden in die Kugel, drei Blätter schließen sich zur Knospe | Blätter geteilt um die Stabspitze |  |
-| Spell Recall | spellrecall | Common | 4,7 | der Wind bringt drei Runenblätter zurück, sie legen sich in die offene Hand | Blätter vorn |  |
+| Mana Barrier | manabarrier | Common | 4,7 | gebogene Farne schließen sich vor und über dem Ziel | geteilt |  |
+| Arcane Focus | arcanefocus | Common | 4,7 | eine Blüte geht am Stab auf und schließt sich um das Licht | vorn am Stab |  |
+| Spell Recall | spellrecall | Common | 4,7 | pflückt drei Runenblätter der Reihe nach vom Zweig | vorn |  |
 | Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | eine Blüte aus Blattklingen sprengt unter den Gegnern auf und schleudert Runensteine | Blüte aus Klingen geteilt, Runensteine vorn |  |
 | Mana Flow | manaflow | Uncommon | 4,8 | der Saft steigt aus den Wurzeln, blaue Ranken laufen an ihr hoch und treiben Blüten | Ranken geteilt, Blüten vorn und hinten |  |
-| Mystic Protection | mysticprot | Uncommon | 4,8 | ein hohler Stamm wächst hinter dem Schützling, der Nebel darin zieht den Schatten fort | Torbogen hinten, Runensteine vorn am Boden |  |
-| Arcane Overload | arcaneoverload | Rare | 4,8 | die Kugel am Stab platzt aus der Fassung, Lianen und Licht schießen nach allen Seiten | Ranken und Stern hinten über dem Stab |  |
-| Spell Mastery | spellmastery | Epic | 4,8 | hinter ihr steht ein Ring aus sechs Runensteinen, sie rücken ein und zünden der Reihe nach, in der Mitte öffnet sich ein Auge aus Blättern | Runensteine hinten und seitlich, Blätter hinten |  |
+| Mystic Protection | mysticprot | Uncommon | 4,7 | deckende Rinde wächst hinten hoch und schließt sich vorn bis zur Hüfte | geteilt | ebenen_t misst 0,56, im Bild abgenommen |
+| Arcane Overload | arcaneoverload | Rare | 4,7 | Triebe brechen aus Stab und Gewand | vorn |  |
+| Spell Mastery | spellmastery | Epic | 4,8 | ein Zweig windet sich um sie, sechs Runen treiben als leuchtende Blätter aus | Zweig geteilt, Blätter vorn |  |
 
 ## Noten Plaguedoctor (`card_anim/deathbringer.js`)
 
