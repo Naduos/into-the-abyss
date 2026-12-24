@@ -188,12 +188,13 @@ GF('sf_g_rimeforgedward', 'Rimeforged Ward', 'elemental', 'def', {type:'block', 
 
 /* ---------- Mage: Druid ---------- */
 GF('sf_g_wildsoulcalling', 'Wildsoul Calling', 'druid', 'off', {type:'skill', tgt:'self', f:{draw:[0, 1, 0, 1, 0]}, ax:{spirit:'pick', sfSp:[1, 1, 2, 2, 2]},
-  hook:{post:async (h, c, s) => { if(h.m2pick) h.m2pick.sfx = {n:s.ax.sfSp}; else if(h.m2 && h.m2.spirit) m2GenSpirit(h, s.ax.sfSp); }},
+  hook:{post:async (h, c, s) => { h.m2sfx = s.ax.sfSp; }},
   pre:() => ['Choose a Spirit to transform into.'],
   txt:(s, x) => [x.sfSp > 1 ? `Gain its Spirit Card ${x.sfSp} more times.` : 'Gain its Spirit Card once more.']});
 GF('sf_g_heartwoodaegis', 'Heartwood Aegis', 'druid', 'def', {type:'block', tgt:'self', f:{block:[7, 10, 11, 15, 11]},
   hook:{post:async (h) => { const M = h.m2; if(M && M.spirit) await m2SpiritFx(h, M.spirit, 1, false); }},
   txt:() => ["Trigger your current Spirit Card's effect."]});
+{ const _op = m2OpenPick; m2OpenPick = function(h){ const n = h && h.m2sfx; if(h) delete h.m2sfx; const r = _op.apply(this, arguments); if(n && h.m2pick) h.m2pick.sfx = {n}; return r; }; }   // post laeuft vor dem Oeffnen der Auswahl
 { const _dp = m2DoPick; m2DoPick = async function(h){ const x = h && h.m2pick && h.m2pick.sfx; const r = await _dp.apply(this, arguments);
     try { if(x && !h.dead && x.n > 0) m2GenSpirit(h, x.n); } catch(e){} return r; }; }
 
