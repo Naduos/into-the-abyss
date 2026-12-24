@@ -5559,39 +5559,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 1 Might.\nNext Counter Punch ignores Block and Aegis.",
+     "text": "Gain 1 Guard. Gain 1 Might. Next Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 1"
+     "status": "Guard 1, Might 1"
     },
     "U": {
      "cost": 2,
-     "text": "Gain 2 Might.\nNext Counter Punch ignores Block and Aegis.",
+     "text": "Gain 2 Guard. Gain 2 Might. Next Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "F": {
      "cost": 2,
-     "text": "Gain 2 Might.\nNext Counter Punch ignores Block and Aegis.",
+     "text": "Gain 2 Guard. Gain 2 Might. Next Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 3 Might.\nNext Counter Punch ignores Block and Aegis.",
+     "text": "Gain 3 Guard. Gain 3 Might. Next Counter Punch ignores Block and Aegis.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 3"
+     "status": "Guard 3, Might 3"
     }
    }
   },
@@ -5919,39 +5919,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 1"
+     "status": "Guard 1, Might 1"
     },
     "U": {
      "cost": 2,
-     "text": "Delayed. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Delayed. Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 1"
+     "status": "Guard 1, Might 1"
     },
     "F": {
      "cost": 1,
-     "text": "Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 1"
+     "status": "Guard 1, Might 1"
     },
     "FU": {
      "cost": 1,
-     "text": "Delayed. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
+     "text": "Delayed. Gain 1 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 1"
+     "status": "Guard 1, Might 1"
     }
    }
   },
@@ -6009,39 +6009,39 @@
    "v": {
     "N": {
      "cost": 5,
-     "text": "Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "U": {
      "cost": 4,
-     "text": "Delayed. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Delayed. Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "F": {
      "cost": 4,
-     "text": "Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "FU": {
      "cost": 3,
-     "text": "Delayed. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
+     "text": "Delayed. Gain 2 Guard. Gain 2 Might. This turn: every card a hero plays gives you 1 Fury.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     }
    }
   },
@@ -6189,39 +6189,39 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 4 Fury.",
+     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 4 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "U": {
      "cost": 3,
-     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 6 Fury.",
+     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 6 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "F": {
      "cost": 3,
-     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 6 Fury.",
+     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 6 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     },
     "FU": {
      "cost": 3,
-     "text": "Gain 2 Might.\nAfter your next Counter Punch, keep 9 Fury.",
+     "text": "Gain 2 Guard. Gain 2 Might. After your next Counter Punch, keep 9 Fury.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Might 2"
+     "status": "Guard 2, Might 2"
     }
    }
   },
@@ -6423,7 +6423,7 @@
     },
     "U": {
      "cost": 0,
-     "text": "At 10 Fury: 20 damage + 10% of your Max HP to the highest-HP enemy. +1 Max HP per hit.",
+     "text": "Offensive: At 10 Fury: 20 damage + 10% of your Max HP to the highest-HP enemy. Defensive: 10 damage + 10% of your Max HP + 5 per Guard you have. +1 Max HP per hit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6441,7 +6441,7 @@
     },
     "FU": {
      "cost": 0,
-     "text": "At 10 Fury: 25 damage + 10% of your Max HP to the highest-HP enemy. +1 Max HP per hit.",
+     "text": "Offensive: At 10 Fury: 25 damage + 10% of your Max HP to the highest-HP enemy. Defensive: 10 damage + 10% of your Max HP + 7 per Guard you have. +1 Max HP per hit.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6459,7 +6459,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Double your Might (max +15).",
+     "text": "Double your Might and Guard (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6468,7 +6468,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Double your Might (max +15).",
+     "text": "Double your Might and Guard (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6477,7 +6477,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Double your Might (max +15).",
+     "text": "Double your Might and Guard (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6486,7 +6486,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Delayed.\nDouble your Might (max +15).",
+     "text": "Delayed.\nDouble your Might and Guard (max +15).",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6594,7 +6594,7 @@
    "v": {
     "N": {
      "cost": 5,
-     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
+     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6603,7 +6603,7 @@
     },
     "U": {
      "cost": 4,
-     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
+     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6612,7 +6612,7 @@
     },
     "F": {
      "cost": 4,
-     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
+     "text": "Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -6621,7 +6621,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might. Lose 2 Max HP permanently.\nVanish",
+     "text": "Initiate. Knock out an enemy. Elites and bosses instead take 33% of their Max HP. Gain 3 Might and 3 Guard. Lose 2 Max HP permanently.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -51099,7 +51099,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "The last card you played this turn gains Reverie.\nNo card to remember",
+     "text": "The last card you played this turn gains Reverie.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -51108,7 +51108,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "The last card you played this turn gains Reverie.\nNo card to remember",
+     "text": "The last card you played this turn gains Reverie.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -51117,7 +51117,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 1 Lucidity. The last card you played this turn gains Reverie.\nNo card to remember",
+     "text": "Gain 1 Lucidity. The last card you played this turn gains Reverie.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -51126,7 +51126,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 1 Lucidity. The last card you played this turn gains Reverie.\nNo card to remember",
+     "text": "Gain 1 Lucidity. The last card you played this turn gains Reverie.",
      "dmg": "",
      "hits": "",
      "block": "",

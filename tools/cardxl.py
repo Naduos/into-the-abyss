@@ -143,6 +143,7 @@ def plain(h):
     h = _html.unescape(h).replace('\xa0', ' ')
     lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in h.split('\n')]
     t = '\n'.join(l for l in lines if l)
+    t = re.sub(r'\n(No card to remember|Affects: [^\n]*)$', '', t)  # Kampfstand bei Remember This
     return re.sub(r'\s*Now: \+?\d+$', '', t.replace(' · ', ', '))  # Live-Stand („Now: +2“) gehört nicht in die Tabelle
 
 
@@ -181,9 +182,9 @@ async def read_game(game, out, want_images):
         await pg.goto('file://' + game); await pg.wait_for_timeout(1500)
         await pg.evaluate('OPT.speed=5')
         await pg.evaluate("""window._cxN = () => { const bak = []; for(const hh of Object.values(S.heroes)){
-            bak.push([hh, hh.servants, hh.status && hh.status.depth]);
+            bak.push([hh, hh.servants, hh.status && hh.status.depth, hh.koStyle]); hh.koStyle = null;
             if(hh.servants) hh.servants = []; if(hh.status && hh.status.depth) hh.status.depth = 0; }
-          return () => { for(const [hh, sv, dp] of bak){ if(sv) hh.servants = sv; if(dp) hh.status.depth = dp; } }; }""")  # Diener/Depth neutral
+          return () => { for(const [hh, sv, dp, ks] of bak){ hh.koStyle = ks; if(sv) hh.servants = sv; if(dp) hh.status.depth = dp; } }; }""")  # Diener/Depth/Kampfstil (Knockout Champion) neutral
         specs = await pg.evaluate("CLASS_ORDER.flatMap(h=>SPECS[h].filter(s=>!s.locked).map(s=>[h,s.id,s.name]))")
         done = set()
         for hid, sid, name in specs:

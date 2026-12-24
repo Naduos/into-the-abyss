@@ -2,6 +2,13 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 24.12.2026
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
+- Korrektur zum 23.12.: Beim Knockout Champion war „Guard“ zu Unrecht aus der Tabelle entfernt. Der Export hatte einen gewählten Kampfstil erwischt (offensiv zeigt nur Might). 42 Zellen auf 7 Karten zurückgestellt (Feint, Double No Triple, FURY FURY FURY, Second Round, Counter Punch, I Knock You Out, Round One K.O.).
+- 12 Zellen ohne momentanen Kampfstand: Cloud Fortress, Static Ward („Now: …“), Remember This („Affects: …“).
+- `tools/cardxl.py` liest jetzt immer ohne Kampfstil und lässt den Zustandstext von Remember This weg.
+- Weiter nicht übernommen (Export-Artefakte): „(40)“ bei Belt It Out, Schaden 1 bei Rap Sheet und Exposed.
+
 ## Abgleich 23.12.2026
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
 - 484 Zellen an den Spielstand angeglichen (Kontrolle per Download: 0 Abweichungen, sonst nichts verändert). Schwerpunkte: „The hero gains X Block“ bei Karten mit Heldenziel, „damage card“ statt „Attack“ bei Barbarian, Warrior und Gladiator, Guard bei 6 Karten des Knockout Champion entfernt, Werte bei Nightblade, Acolyte, Plaguedoctor, Druid und Chainweaver, Passive von Barbarian, Gladiator und Nightblade, ein Barbarian-Gift.
