@@ -16,11 +16,11 @@ const FROSTICE = window.FROSTICE = (() => {
   /* ---------- Umriss ---------- */
   const MEM = new Map(), C = 3; let cv = null;
   const soft = (svg, v) => { const m = /url\("?#([^")]+)"?\)/.exec(v || ''); if(!m) return false; let g = svg.querySelector('[id="' + m[1] + '"]') || document.getElementById(m[1]); for(let i = 0; g && i < 3 && !g.querySelector('stop'); i++){ const h = g.getAttribute('href') || g.getAttribute('xlink:href'); g = h && document.getElementById(h.slice(1)); } if(!g) return true; return [...g.querySelectorAll('stop')].some(s => +getComputedStyle(s).stopOpacity < .4); };
-  function sil(u){
+  function sil(u, now){     // now: frisch messen, ohne Merkliste (Haltung in diesem Moment, fuer dbffx.js)
     const svg = svgOf(u), sp = spOf(u); if(!svg) return null; const W = svg.clientWidth || +svg.getAttribute('width') || 120, H = svg.clientHeight || +svg.getAttribute('height') || 160;
-    const key = (u.hero ? 'h' + (svg.dataset.hr || u.spec) : u.key + (svg.dataset.eaSig || svg.dataset.omSig || '')) + W + 'x' + H; let q = MEM.get(key); if(q) return q;
+    const key = (u.hero ? 'h' + (svg.dataset.hr || u.spec) : u.key + (svg.dataset.eaSig || svg.dataset.omSig || '')) + W + 'x' + H; let q = now ? null : MEM.get(key); if(q) return q;
     const M = 40, w = Math.ceil((W + 2 * M) / C), h = Math.ceil((H + 2 * M) / C); if(!cv) cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d', {willReadFrequently:true}); x.clearRect(0, 0, w, h);
-    const foot = H * .9, OP = new Map([[svg, [1, 0]]]), SO = new Map(), up = k => { let o = OP.get(k); if(!o){ const p = up(k.parentNode); OP.set(k, o = [p[0] * +getComputedStyle(k).opacity, p[1] || k.hasAttribute('clip-path') ? 1 : 0]); } return o; }, soft1 = v => { if(!v.includes('url')) return false; let o = SO.get(v); if(o === undefined) SO.set(v, o = soft(svg, v)); return o; };
+    const foot = H * .9, OP = new Map([[svg, [1, 0]]]), SO = new Map(), up = k => { let o = OP.get(k); if(!o){ const p = up(k.parentNode); const cs = getComputedStyle(k); OP.set(k, o = [cs.display === 'none' ? 0 : p[0] * +cs.opacity, p[1] || k.hasAttribute('clip-path') ? 1 : 0]); } return o; }, soft1 = v => { if(!v.includes('url')) return false; let o = SO.get(v); if(o === undefined) SO.set(v, o = soft(svg, v)); return o; };
     for(const e of svg.querySelectorAll('path,circle,ellipse,rect,polygon,polyline')){
       if(e.closest('defs,clipPath,mask,pattern,symbol,.lt-r,.gsh,.gshadow,[data-flysh]')) continue; const s = getComputedStyle(e); if(s.display === 'none' || s.visibility === 'hidden') continue;
       const [op, cp] = up(e); if(op < .5) continue;
@@ -33,9 +33,10 @@ const FROSTICE = window.FROSTICE = (() => {
     const id = new Int32Array(w * h), A = [0]; for(let i = 0; i < w * h; i++){ if(id[i] || D[i * 4 + 3] < 110) continue; const k = A.length; let a = 0; const Q = [i]; id[i] = k; while(Q.length){ const c = Q.pop(), cx = c % w; a++; for(const o of [c - w, c + w, cx ? c - 1 : -1, cx < w - 1 ? c + 1 : -1]) if(o >= 0 && o < w * h && !id[o] && D[o * 4 + 3] >= 110){ id[o] = k; Q.push(o); } } A.push(a); }
     const big = Math.max(...A) * .1, l = new Array(h).fill(null), r = new Array(h).fill(null); for(let y = 0; y < h; y++) for(let a = 0; a < w; a++){ const k = id[y * w + a]; if(k && A[k] >= big){ if(l[y] == null) l[y] = a; r[y] = a + 1; } }
     let y0 = l.findIndex(v => v != null), y1 = h - 1; while(y1 > 0 && l[y1] == null) y1--; if(y0 < 0){ y0 = Math.round(M / C); y1 = h - y0; for(let y = y0; y <= y1; y++){ l[y] = y0; r[y] = w - y0; } } for(let y = y0; y <= y1; y++) if(l[y] == null){ l[y] = l[y - 1]; r[y] = r[y - 1]; }
-    q = {W, H, y0:y0 * C - M, y1:(y1 + 1) * C - M, L:[], R:[]}; for(let y = y0; y <= y1; y++){ q.L.push(l[y] * C - M); q.R.push(r[y] * C - M); }
+    const mk = document.createElement('canvas'); mk.width = w; mk.height = h; { const mx = mk.getContext('2d'), im = mx.createImageData(w, h); for(let i = 0; i < w * h; i++) if(A[id[i]] >= big && id[i]) im.data[i * 4 + 3] = 255; mx.putImageData(im, 0, 0); }     // Maske der Figur (Pixel = C px, Rand M) fuer die Debuffs (dbffx.js)
+    q = {W, H, y0:y0 * C - M, y1:(y1 + 1) * C - M, L:[], R:[], mk, C, M}; for(let y = y0; y <= y1; y++){ q.L.push(l[y] * C - M); q.R.push(r[y] * C - M); }
     q.at = y => { const i = cl(Math.round((y - q.y0) / C), 0, q.L.length - 1); return [q.L[i], q.R[i]]; }; q.span = (a, b) => { let lo = 1e9, hi = -1e9; for(let y = a; y <= b; y += C){ const [m, o] = q.at(y); lo = Math.min(lo, m); hi = Math.max(hi, o); } return [lo, hi]; };
-    if(MEM.size > 60) MEM.delete(MEM.keys().next().value); MEM.set(key, q); return q; }
+    if(now) return q; if(MEM.size > 60) MEM.delete(MEM.keys().next().value); MEM.set(key, q); return q; }
 
   /* ---------- Zeichnung ---------- */
   const DEF = k => `<defs><linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f6ff"/><stop offset=".45" stop-color="#7fd0f2"/><stop offset="1" stop-color="#2f7fc4"/></linearGradient><linearGradient id="${k}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f6ff" stop-opacity=".08"/><stop offset=".5" stop-color="#7fd6fa" stop-opacity=".22"/><stop offset="1" stop-color="#2f9be6" stop-opacity=".56"/></linearGradient></defs>`;
@@ -166,5 +167,5 @@ const FROSTICE = window.FROSTICE = (() => {
   /* Schaden sichtbar -> Eis reagiert */
   { const _ft = floatText; floatText = function(u, t){ const r = _ft.apply(this, arguments); try { if(u && u.frozen && /^-\d/.test(String(t))) hit(u); } catch(x){} return r; }; }
   DBF_FX.frozen = (u, c, d) => { setTimeout(() => { try { sync(u); } catch(e){} }, T(d)); try { AX.ring(u, '#e8fbff', 84, {delay:d, dur:420, flat:true, at:'feet'}); } catch(x){} };
-  return {sil, sync, hit, live:u => LIVE.get(u), plan, draw};
+  return {sil, sync, hit, live:u => LIVE.get(u), plan, draw, crys};
 })();

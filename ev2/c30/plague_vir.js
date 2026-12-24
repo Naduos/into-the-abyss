@@ -88,9 +88,6 @@ BUFF_LEVEL_KEYS.dbWaste = 'max';                    // buff.n = % je Virulence (
            .replace(/\(max (?:<b[^>]*>)?(\d+)(?:<\/b>)?%\)/, () => `(max ${cap > PDV.wasteCap ? '<b class="up">' + cap + '</b>' : cap}%)`); } } catch(e){}
     return r; }; }
 DBF_COL.dbTaint = '#7cd42a';
-DBF_FX.dbTaint = (u, c, d) => {
-  AX.icon(u, SVG.dbTaintIcon.replace('width="22" height="22"', 'width="46" height="46"'), [{transform:'translate(0,-46px) scale(.4) rotate(-40deg)', opacity:0}, {transform:'translate(0,-8px) scale(1.15) rotate(0deg)', opacity:1, offset:.5}, {transform:'translate(0,2px) scale(1)', opacity:0}], 600, {at:'top', dy:8, delay:d, z:27, cls:'ax-g', c});
-  AX.sparks(u, [c, '#b04aff', '#d8ff9a'], 8, {dist:32, sz:4, shape:'bubble', delay:d + 300, dur:520}); AX.ring(u, c, 70, {at:'feet', flat:true, delay:d + 280, dur:460}); };
 RADIUS_NO_BUFF.add('dbWaste');                       // Klassen-Buff: Radius-Gem sockelt nicht
 try { for(const k of ['db3_taintedge']) C3_RADIUS_NONE.add(k); } catch(e){ console.error(e); }   // Debuff auf einen Gegner: kein Radius (kopiert sonst Status/Staerke unkontrolliert)
 try { if(!GM4_D.ax.includes('dbTaint')) GM4_D.ax.push('dbTaint'); GMV_C = null; gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }   // Malice/Equilibrium wirken auf Tainted (Bolster nur auf Buffs)

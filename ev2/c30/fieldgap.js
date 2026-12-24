@@ -169,9 +169,9 @@ let fgBase = null;
       try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']}); }   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
     /* 20.12.: Leistung – Aenderungen ohne Wirkung auf die Masse ignorieren (gleicher Text/gleiche Klasse neu gesetzt, Effekt-Elemente ax/float/slash);
        vorher loeste jedes updateUnit/jeder Funke eine volle Vermessung beider Seiten aus (Hunderte getBoundingClientRect je Bild). */
-    const fxEl = n => n.nodeType === 1 && n.classList && (n.classList.contains('ax') || n.classList.contains('float') || n.classList.contains('slash'));
+    const fxEl = n => n.nodeType === 1 && n.classList && (n.classList.contains('ax') || n.classList.contains('dfx') || n.classList.contains('float') || n.classList.contains('slash'));
     const noop = m => {
-      if(m.type === 'attributes') return m.oldValue === m.target.getAttribute(m.attributeName);
+      if(m.type === 'attributes'){ const c = v => (v || '').replace(/\bspulse\b/, '').trim(); return c(m.oldValue) === c(m.target.getAttribute(m.attributeName)); }   // Pulsieren der Statuskachel aendert keine Masse
       const A = m.addedNodes, R = m.removedNodes;
       if([...A, ...R].every(fxEl)) return true;
       if(A.length !== R.length) return false;

@@ -29,9 +29,6 @@ ST('spotted', `<circle cx="20" cy="22" r="15" fill="#2a1a22" stroke="#e0503a" st
   n => `Spotted ${n}: the rider has marked you. Grimhorn's attacks seek you out and deal ${hardOn() ? 6 : 4} more damage. Lasts ${n} turn${n > 1 ? 's' : ''}.`, {locked:false});
 DEBUFF_SET.add('spotted'); HERO_DEBUFF_KEYS.push('spotted'); try { STATUS_LABEL.spotted = 'Spotted'; STATUS_LABEL.mounted = 'Mounted'; STATUS_LABEL.stampede = 'Stampede'; STATUS_LABEL.dismounted = 'Dismounted'; } catch(x){}
 DBF_COL.spotted = '#e0503a';
-DBF_FX.spotted = (u, c, d) => { try { AX.icon(u, `<svg viewBox="-30 -80 60 100" width="60" height="100"><path d="M-4 -80L4 -80L28 14L-28 14Z" fill="${c}" opacity=".35"/><circle cx="0" cy="-6" r="13" fill="none" stroke="${c}" stroke-width="3.4"/><circle cx="0" cy="-6" r="5" fill="${c}"/><path d="M0 -24V-18M0 6V12M-18 -6H-12M12 -6H18" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/></svg>`,
-    [{transform:'translate(0,-30px) scale(.6)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.35}, {transform:'translate(0,0) scale(1.05)', opacity:1, offset:.75}, {transform:'translate(0,4px) scale(1)', opacity:0}], 760, {delay:d, z:27, at:'top', dy:20}); } catch(x){}
-  try { AX.flash(u, c, {delay:d + 120, b:1.35}); AX.ring(u, c, 70, {at:'feet', flat:true, delay:d + 160, dur:480}); } catch(x){} };
 
 const GH = {name:'Grimhorn & Rider', desc:'A dwarven rider on an armoured mammoth. The rider marks a hero, the mammoth hunts it. Kill the rider and the mammoth stampedes, kill the mammoth and the rider fights on alone.'};
 const mammothAI = e => { const ev = EV(e);

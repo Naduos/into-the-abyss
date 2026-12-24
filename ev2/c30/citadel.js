@@ -66,9 +66,7 @@ function citSfx(kind, o = {}){
 }
 { const _sfx = AUDIO.sfx;
   AUDIO.sfx = function(n, o){
-    try { if(n === 'dbf' && o && o.k === 'rust'){ citSfx('rust'); return; }
-      if(n === 'dbf' && o && o.k === 'spotted'){ citSfx('horn'); return; }
-      if(n === 'death' && o && o.b === 'citadel'){ citSfx('death'); return; }
+    try { if(n === 'death' && o && o.b === 'citadel'){ citSfx('death'); return; }
       if(n === 'amb' && o && /^cit/.test(o.k || '')){ citSfx(o.k.slice(3)); return; } } catch(e){}
     return _sfx.apply(this, arguments); }; }
 AMB.citadel = [['cittick', 5], ['citsteam', 2], ['cithammer', 2], ['citbell', 1], ['citgear', 1]];   // Ambient: Ticken, Dampf, Hammern, ferne Glocke, Zahnrad

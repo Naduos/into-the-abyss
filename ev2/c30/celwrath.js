@@ -25,8 +25,7 @@ STATUS.bened = {...STATUS.bened, show:(n, u) => (u ? celBHNow(u) : n) + '%', tip
 SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
 STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
 STATUS_LABEL.benedBurn = 'Benediction Burn'; STATUS_CLS.benedBurn = 'crit-f';
-DEBUFF_SET.add('benedBurn'); DBF_COL.benedBurn = '#ffd76a'; DBF_FX.benedBurn = DBF_FX.radiance;
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && o.k === 'benedBurn') o = {...o, k:'radiance'}; return _sfx.call(this, n, o); }; }
+DEBUFF_SET.add('benedBurn'); DBF_COL.benedBurn = '#ffd76a';
 GLOSS_STATUS.push(['benedBurnIcon', 'Benediction Burn', 'Radiant Burn that deals a percentage of the enemy\'s max HP each enemy turn and grows every 2nd turn. Playing it again adds to it. Lasts until the end of the fight.']);
 KW_TERMS['Benediction Burn'] = ['Benediction Burn'];
 GLOSS_STATUS.push(['radianceIcon', 'Radiant Burn', 'Wrath damage over time: the enemy takes the listed damage at the start of its turn for the listed number of turns. Unlike Burn it does not go down each turn.']);

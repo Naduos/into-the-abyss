@@ -73,19 +73,8 @@ HERO_DEBUFF_KEYS.push('bloodroot');
 const HERO_KEYS = ['bloodroot', 'gripped', 'tremor', 'challenged'];
 const clearHero = () => { try { heroList().forEach(h => { HERO_KEYS.forEach(k => delete h.status[k]); }); } catch(x){} };
 
-/* ---------- Debuff-Animationen und Klaenge der neuen Helden-Debuffs ---------- */
+/* ---------- Debuff-Farben (Bild und Klang: dbffx2.js) ---------- */
 Object.assign(DBF_COL, {bloodroot:'#c8203a', gripped:'#5a8a2a', tremor:'#d8b060', challenged:'#8ad8ff'});
-const FXI = (u, body, d, o = {}) => { try { AX.icon(u, `<svg viewBox="-20 -24 40 48" width="40" height="48">${body}</svg>`, [{transform:'translate(0,26px) scale(.7,.2)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.45}, {transform:'translate(0,-4px) scale(1.05)', opacity:0}], 640, Object.assign({delay:d, z:27}, o)); } catch(x){} };
-DBF_FX.bloodroot = (u, c, d) => { FXI(u, `<path d="M-12 22 Q-14 4 -4 -6 Q-2 -14 -8 -20 M0 22 Q4 6 -2 -4 Q4 -12 2 -22 M12 22 Q14 8 8 -2 Q12 -10 10 -18" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="2" cy="-22" r="4" fill="#ff6a8a" stroke="#3a0a14" stroke-width="1.4"/>`, d, {at:'feet', dy:-8});
-  AX.sparks(u, [c, '#ff9ab0'], 6, {dir:-Math.PI / 2, spread:1.3, dist:44, sz:5, shape:'bubble', delay:d + 300, dur:600}); };
-DBF_FX.gripped = (u, c, d) => { FXI(u, `<path d="M-16 -16 Q0 -4 16 -16 M-16 0 Q0 12 16 0 M-16 16 Q0 24 16 16" stroke="${c}" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M-12 -12 L-16 -16 M12 -12 L16 -16 M-12 4 L-16 0 M12 4 L16 0" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`, d);
-  AX.sparks(u, [c, '#c8e08a'], 7, {dist:40, sz:4, shape:'shard', spin:5, delay:d + 280, dur:480}); };
-DBF_FX.tremor = (u, c, d) => { AX.ring(u, c, 80, {at:'feet', flat:true, delay:d, dur:520}); AX.ring(u, c, 56, {at:'feet', flat:true, delay:d + 180, dur:520});
-  AX.sparks(u, [c, '#8a5a20'], 8, {at:'feet', dir:-Math.PI / 2, spread:2, dist:34, sz:4, shape:'shard', grav:40, delay:d + 120, dur:520}); };
-DBF_FX.challenged = (u, c, d) => { FXI(u, `<path d="M-10 18 V-2 Q-10 -10 -2 -10 H10 V8 Q10 18 0 20Z" fill="#e8f4ff" stroke="#3a5a8a" stroke-width="2.4"/><path d="M-6 -10 V-18 M0 -10 V-20 M6 -10 V-18" stroke="#3a5a8a" stroke-width="3.6" stroke-linecap="round"/>`, d, {dy:-18});
-  AX.flash(u, c, {delay:d + 200, b:1.4}); AX.sparks(u, [c, '#fff'], 7, {dist:46, sz:4, shape:'glint', delay:d + 240, dur:480}); };
-{ const _sfx = AUDIO.sfx; const M = {bloodroot:'poison', gripped:'binding', tremor:'brittle', challenged:'hunted'};
-  AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && M[o.k]) o = {...o, k:M[o.k]}; return _sfx.call(this, n, o); }; }
 
 /* Figuren Phylactery, Scarab Egg: ev2/c30/eart (enemyart.js) */
 

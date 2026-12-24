@@ -19,7 +19,7 @@ function c30pl(n){ return +n === 1 ? '' : 's'; }
 @keyframes ufxbit{0%{opacity:0;transform:translate(0,12px) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x,0px),var(--y,-50px)) scale(1.3) rotate(160deg)}}`;
   document.head.appendChild(st);
   const alive = u => u && u.el && u.el.isConnected && !PREVIEW;
-  const nowAnim = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
+  const nowAnim = (el, cls, ms) => { if(el.classList.contains(cls)){ el.classList.remove(cls); void el.offsetWidth; } el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
   /* Statussymbol pulsieren lassen (sobald es nach dem updateUnit im DOM steht); sonst Ring am Helden */
   function ufxPulse(u, keys, fallbackCol){
     if(!alive(u)) return;

@@ -1,11 +1,11 @@
 # 29.11.: Ruhigere Darstellung
-# 1) Debuffs: kein Text mehr („Weak“ usw.) – stattdessen springt das Status-Symbol (Animation + Symbol reichen). Fehlende Namen (Witching/Overgrown) gefixt.
+# 1) Debuffs: kein Text mehr („Weak“ usw.) – stattdessen der Moment an der Figur (dbffx.js) und die pulsende Kachel. Fehlende Namen (Witching/Overgrown) gefixt.
 # 2) Aufleuchten der Figuren generell abgeschwächt (alle Filter-Animationen auf Figuren + CSS-Treffer-Blitz).
 
 rep("  floatText(u, (key === 'strength' ? `+${n} ` : '') + STATUS_LABEL[key], STATUS_CLS[key] || 'status-f');",
     """  const gxDeb = (DEBUFF_SET.has(key) || (typeof DBF_FX !== 'undefined' && DBF_FX[key])) && !gxOff();
   if(gxDeb){ const viaCard = !u.hero && !S.dotTick && S.actor && S.actor.hero && S.actor._gxCard && !S.actor._gxCard.dmg && S.actor._gxCard.type !== 'attack';   // Kartenanimation zeigt das Symbol selbst
-    if(!viaCard) try { dbfIcon(u, key, (typeof DBF_COL !== 'undefined' && DBF_COL[key]) || '#ff7a6a', 0); } catch(e){} }
+    if(!viaCard) gxDebuffHit(u, key); }
   else floatText(u, (key === 'strength' ? `+${n} ` : '') + (STATUS_LABEL[key] || ({witching:'Witching Hour', overgrown:'Overgrown'})[key] || key[0].toUpperCase() + key.slice(1)), STATUS_CLS[key] || 'status-f');""")
 
 rep("@keyframes hit{0%{filter:brightness(3) saturate(0)}", "@keyframes hit{0%{filter:brightness(1.8) saturate(.4)}")

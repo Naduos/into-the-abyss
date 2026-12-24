@@ -1,7 +1,7 @@
 /* 07.12.: Hart-Modus – Grafik und Klang (Logik in c30/hardmode.js).
    1) HARD_ICON: 16 Statussymbole der Hart-Passiven (viewBox 0 0 40 40, 16 px wie die uebrigen Status-Symbole, passt in die Kachel innen 19x18).
       Zusaetzlich in SVG eingetragen, damit STATUS[k].icon = 'hpSpinyBulwark' usw. direkt funktioniert.
-   2) Bleed auf Helden: DBF_FX.bleed + Klang (dbf/bleed). Gegner behalten die Barbaren-Schnitt-Animation (krBleedApplyFx). */
+   Bleed (Bild und Klang): dbffx.js. */
 
 /* ---------- 1) Statussymbole ---------- */
 const HI = body => `<svg width="16" height="16" viewBox="0 0 40 40">${body}</svg>`;
@@ -77,31 +77,3 @@ Object.assign(SVG, HARD_ICON);
 
 /* ---------- 2) Bleed auf Helden: Debuff-Animation + Klang ---------- */
 DBF_COL.bleed = DBF_COL.bleed || '#c0182a';
-let hbMuteT = 0;
-DBF_FX.bleed = (u, c, d) => {
-  if(!u.hero){ hbMuteT = performance.now(); return; }                   // Gegner: Barbaren-Schnitt (krBleedApplyFx) laeuft schon, nicht doppelt
-  const slash = `<svg viewBox="-24 -24 48 48" width="50" height="50"><g stroke-linecap="round"><path d="M-15 -13 L13 9" stroke="#3a040a" stroke-width="6.4"/><path d="M-15 -13 L13 9" stroke="${c}" stroke-width="3.8"/><path d="M-12 -11 L7 4" stroke="#ff8a96" stroke-width="1.2" opacity=".7"/>`
-    + `<path d="M-6 -17 L17 1" stroke="#3a040a" stroke-width="4.6"/><path d="M-6 -17 L17 1" stroke="${c}" stroke-width="2.4"/></g></svg>`;
-  AX.icon(u, slash, [{clipPath:'inset(0 100% 0 0)', opacity:1, transform:'scale(1.08)'}, {clipPath:'inset(0 0 0 0)', opacity:1, offset:.28, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:1, offset:.62, transform:'scale(1)'}, {clipPath:'inset(0 0 0 0)', opacity:0, transform:'scale(1) translateY(4px)'}], 560, {delay:d, dy:-10, z:27, ease:'cubic-bezier(.2,.8,.4,1)'});
-  [[-8, 0], [2, 1], [11, 2]].forEach(([x, i]) => AX.icon(u, DBS.drop(c).replace('#1a3a08', '#3a040a'),
-    [{transform:`translate(${x}px,-6px) scale(.2)`, opacity:0}, {transform:`translate(${x}px,-2px) scale(.62,.7)`, opacity:1, offset:.3}, {transform:`translate(${x}px,30px) scale(.5,.78)`, opacity:0}],
-    520, {delay:d + 170 + i * 80, dy:-8, z:27, ease:'cubic-bezier(.55,0,.9,.55)'}));
-  const sp = AX.sp(u); if(sp) sp.animate([{filter:'none'}, {filter:`drop-shadow(0 0 6px ${c}) brightness(.92) saturate(1.3)`, offset:.35}, {filter:'none'}], {duration:520, delay:d + 120});
-};
-/* Klang: weicher, tiefer Schnitt + zwei nasse Tropfen (keine hohen Toene); Pegel wie Bleed/Rust */
-function hbBleedSnd(){
-  const A = citAud(); if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
-  const n = citNoise(c, t, .2), x = c.createBiquadFilter(); x.type = 'bandpass'; x.Q.value = 1.4; x.frequency.setValueAtTime(1500, t); x.frequency.exponentialRampToValueAtTime(600, t + .16);
-  const g = citEnv(c, t, .004, .1, .15); n.connect(x); x.connect(g); g.connect(out);
-  for(let i = 0; i < 2; i++){ const s0 = t + .17 + i * .12, f = 260 + i * 40, o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f, s0); o.frequency.exponentialRampToValueAtTime(f * .55, s0 + .09);
-    const e = citEnv(c, s0, .004, .055, .08); o.connect(e); e.connect(out); o.start(s0); o.stop(s0 + .14); }
-  const th = c.createOscillator(); th.type = 'sine'; th.frequency.setValueAtTime(110, t); th.frequency.exponentialRampToValueAtTime(60, t + .14);
-  const tg = citEnv(c, t, .003, .08, .14); th.connect(tg); tg.connect(out); th.start(t); th.stop(t + .2);
-}
-{ const _sfx = AUDIO.sfx;
-  AUDIO.sfx = function(n, o){ try { if(n === 'dbf' && o && o.k === 'bleed'){ if(performance.now() - hbMuteT > 700) hbBleedSnd(); return; } } catch(x){} return _sfx.apply(this, arguments); }; }
-/* Gegner legen Bleed auf einen Helden: neue Animation + Klang statt des Barbaren-Schnitts (Selbst-Bleed des Barbaren bleibt wie bisher) */
-{ const _kb = krBleedApplyFx;
-  krBleedApplyFx = function(u){
-    if(u && u.hero && !(S.actor && S.actor.hero)){ if(gxOff() || !u.el) return; try { DBF_FX.bleed(u, DBF_COL.bleed, 0); AUDIO.sfx('dbf', {k:'bleed'}); } catch(e){} return; }
-    return _kb.apply(this, arguments); }; }

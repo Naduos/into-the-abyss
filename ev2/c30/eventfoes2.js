@@ -40,17 +40,8 @@ for(const k of HERO_KEYS) DEBUFF_SET.add(k);
 HERO_DEBUFF_KEYS.push('prey', 'quarry');
 const clearHero = () => { try { heroList().forEach(h => HERO_KEYS.forEach(k => delete h.status[k])); } catch(x){} };
 
-/* ---------- Debuff-Animationen und Klaenge der neuen Helden-Debuffs ---------- */
+/* ---------- Debuff-Farben (Bild und Klang: dbffx2.js) ---------- */
 Object.assign(DBF_COL, {thief:'#ff8a3a', prey:'#b8c8d8', quarry:'#c8a050'});
-const FXI = (u, body, d, o = {}) => { try { AX.icon(u, `<svg viewBox="-20 -24 40 48" width="40" height="48">${body}</svg>`, [{transform:'translate(0,26px) scale(.7,.2)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.45}, {transform:'translate(0,-4px) scale(1.05)', opacity:0}], 640, Object.assign({delay:d, z:27}, o)); } catch(x){} };
-DBF_FX.thief = (u, c, d) => { FXI(u, `<rect x="-14" y="-16" width="24" height="13" rx="3" fill="#9a9aa8" stroke="#2a2a32" stroke-width="2.4"/><path d="M8 -3 L14 18" stroke="#8a5a2a" stroke-width="5" stroke-linecap="round"/><path d="M-10 -12 H4" stroke="#e8e8f4" stroke-width="2" stroke-linecap="round"/><path d="M-16 6 V14" stroke="${c}" stroke-width="4.4" stroke-linecap="round"/><circle cx="-16" cy="20" r="3" fill="${c}"/>`, d, {dy:-18});
-  AX.sparks(u, [c, '#ffd86a', '#fff'], 10, {dir:Math.PI / 2, spread:2.4, dist:46, sz:4, shape:'glint', grav:70, delay:d + 240, dur:620}); AX.flash(u, c, {delay:d + 200, b:1.3}); };
-DBF_FX.prey = (u, c, d) => { FXI(u, `<path d="M-14 -18 L-6 18 M-2 -18 L4 18 M10 -18 L14 18" stroke="#eef6ff" stroke-width="4.4" stroke-linecap="round"/><path d="M-14 -18 L-6 18 M-2 -18 L4 18 M10 -18 L14 18" stroke="#c43a3a" stroke-width="1.6" stroke-linecap="round"/>`, d);
-  AX.sparks(u, [c, '#ff6a6a'], 7, {dist:40, sz:4, shape:'shard', spin:4, delay:d + 260, dur:480}); };
-DBF_FX.quarry = (u, c, d) => { FXI(u, `<circle cx="0" cy="0" r="15" fill="none" stroke="${c}" stroke-width="3.2"/><path d="M0 -20 V-8 M0 8 V20 M-20 0 H-8 M8 0 H20" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><circle cx="0" cy="0" r="3.2" fill="#d83a2a"/>`, d, {dy:-18});
-  AX.ring(u, c, 70, {delay:d + 160, dur:480}); AX.sparks(u, [c, '#fff'], 6, {dist:38, sz:4, shape:'glint', delay:d + 220, dur:440}); };
-{ const _sfx = AUDIO.sfx; const M = {thief:'brittle', prey:'hunted', quarry:'mark'};
-  AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && M[o.k]) o = {...o, k:M[o.k]}; return _sfx.call(this, n, o); }; }
 
 /* ---------- Kampfkontext: Karte (Flaeche?) ---------- */
 { const _pc = playCardInner;

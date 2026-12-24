@@ -1305,4 +1305,5 @@ R("""    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""")
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'nightmarefx.js').read() + '\n</script>' + s[_i:]   # 23.12.: Dream und Nightmare auf Gegnern (Mond, Auge, Tentakel); eigenes Skript hinter dem Hauptskript, braucht DBF_FX und HRS
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'dbffx.js').read() + open(_D + 'dbffx2.js').read() + '\n</script>' + s[_i:]   # 24.12.: Auftragen von Debuffs als Moment an der Figur; braucht FROSTICE.sil, HRS, DBF_FX (nach nightmarefx.js)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen

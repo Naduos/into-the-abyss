@@ -58,16 +58,6 @@ Object.assign(STATUS_LABEL, {swCloud:'Thundercloud', swRod:'Lightning Rod', swBr
 try { ['swAura', 'swBrew', 'swIon', 'swRhythm', 'swVolt', 'swCap', 'swEndless', 'swPerfect', 'swLiving', 'swShared'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
 ['swRod', 'swBrand'].forEach(k => { DEBUFF_SET.add(k); if(!ENEMY_DEBUFFS.includes(k)) ENEMY_DEBUFFS.push(k); });
 Object.assign(DBF_COL, {swRod:'#ffe24a', swBrand:'#ffb03a'});
-DBF_FX.swRod = (u, c, d) => {                                           // Eisenpfeil bohrt sich vor dem Gegner in den Boden, Funke springt ueber
-  AX.icon(u, SVG.swRodIcon.replace('width="18" height="18"', 'width="46" height="46"'), [{transform:'translate(0,-70px) scale(.9) rotate(-8deg)', opacity:0}, {transform:'translate(0,-2px) scale(1) rotate(0deg)', opacity:1, offset:.45}, {transform:'translate(0,2px) scale(1,.92)', opacity:1, offset:.55}, {transform:'translate(0,2px) scale(1)', opacity:0}], 640, {at:'feet', dy:-26, delay:d, z:27});
-  AX.sparks(u, ['#ffe24a', '#fff', '#7ae8ff'], 8, {at:'feet', dy:-22, dir:-Math.PI / 2, spread:2.4, dist:30, sz:3, shape:'glint', delay:d + 280, dur:420});
-  AX.ring(u, c, 56, {at:'feet', flat:true, delay:d + 270, dur:380}); AX.flash(u, c, {delay:d + 300, b:1.3}); };
-DBF_FX.swBrand = (u, c, d) => {                                         // glühendes Zeichen brennt sich ein
-  AX.icon(u, SVG.swBrandIcon.replace('width="18" height="18"', 'width="52" height="52"'), [{transform:'scale(2.3) rotate(-14deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.38}, {transform:'scale(1.05)', opacity:1, offset:.72}, {transform:'scale(.8)', opacity:0}], 700, {cls:'ax-g', c, delay:d, z:27});
-  AX.sparks(u, [c, '#ff6a1a', '#fff2c0'], 9, {dist:34, sz:4, shape:'glint', delay:d + 250, dur:520}); AX.ring(u, c, 62, {delay:d + 240, dur:420}); AX.flash(u, c, {delay:d + 260, b:1.4}); };
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
-    if(n === 'dbf' && o && (o.k === 'swRod' || o.k === 'swBrand')){ try { SWFX.play(o.k === 'swRod' ? 'ting' : 'brand', 0); } catch(e){} return; }
-    return _sfx.apply(this, arguments); }; }
 
 /* ---------- Zaehler / Helfer ---------- */
 const swIs = h => !!(h && h.spec === 'stormweaver');

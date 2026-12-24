@@ -26,9 +26,6 @@ defST('coolant', 'cit_coolant', 'Reactor Core: immune to damage. Only hit by tar
 defST('mk2', 'cit_mk2', 'Mk II: rebuilt stronger with +30% max HP and a better attack. Unremovable.', {flag:true, label:'Mk II'});
 defST('hauled', 'cit_hauled', 'Hauled: dragged to the front by the Grabber Arm.', {flag:true, locked:false, label:'Hauled'});
 DEBUFF_SET.add('hauled'); DBF_COL.hauled = '#ffd040';
-DBF_FX.hauled = (u, c, d) => { try { AX.icon(u, `<svg viewBox="-24 -90 48 110" width="48" height="110"><path d="M0 -90V-34" stroke="#140d0a" stroke-width="7" stroke-linecap="round"/><path d="M0 -90V-34" stroke="#9aa2b2" stroke-width="3.4" stroke-linecap="round"/><path d="M0 -34Q-20 -30 -16 -10Q-10 8 6 4Q18 0 14 -10" fill="none" stroke="#140d0a" stroke-width="9" stroke-linecap="round"/><path d="M0 -34Q-20 -30 -16 -10Q-10 8 6 4Q18 0 14 -10" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>`,
-    [{transform:'translate(0,-50px)', opacity:0}, {transform:'translate(0,0)', opacity:1, offset:.3}, {transform:'translate(-14px,0)', opacity:1, offset:.7}, {transform:'translate(-30px,0)', opacity:0}], 640, {delay:d, z:27, at:'top', dy:40}); AX.sparks(u, [c, '#fff2b0'], 6, {dist:30, sz:3.4, shape:'shard', delay:d + 220, dur:460}); } catch(x){} };
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ try { if(n === 'dbf' && o && o.k === 'hauled'){ p3Sfx('grab'); return; } } catch(x){} return _sfx.apply(this, arguments); }; }
 GLOSS_STATUS.push(['cit_dome', 'Shield Dome', "Archimedes Gearheart takes less damage while his arms live: 90% times the share of arm HP left. Damage to the arms weakens it, the Repair Arm strengthens it. Unremovable."],
   ['cit_overclocked', 'Overclocked', 'The arms deal +2 damage with every attack. Unremovable.'],
   ['cit_meltdown', 'Meltdown', 'The reactor explodes when the counter runs out: Area attack, Burn, and damage to Gearheart himself. Cooling the Reactor Core with Ice delays it. Unremovable.'],

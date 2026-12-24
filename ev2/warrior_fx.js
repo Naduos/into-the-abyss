@@ -178,21 +178,11 @@ function krStageFx(h, s0, s1){
   }
 }
 /* Bleed: Auftragen, Tick, Stoppen */
-function krBleedApplyFx(u){
-  if(gxOff() || !u.el) return;
-  try { AUDIO.sfx('bleed', {a:'apply'}); } catch(e){}
-  const cut = '<svg viewBox="0 0 60 60" width="64" height="64"><g stroke="#e0182a" stroke-width="3.4" stroke-linecap="round"><path d="M10 14 L50 34"/><path d="M14 28 L44 44"/></g><g stroke="#ffd0d4" stroke-width="1.2" stroke-linecap="round"><path d="M14 16 L46 32"/></g></svg>';
-  AX.icon(u, cut, [{transform:'scale(.6)', opacity:0, clipPath:'inset(0 100% 0 0)'}, {transform:'scale(1)', opacity:1, clipPath:'inset(0 0 0 0)', offset:.35}, {transform:'scale(1)', opacity:0, clipPath:'inset(0 0 0 0)'}], 520, {z:27});
-  AX.sparks(u, ['#c0182a', '#e02a3a', '#7a0612'], 7, {dir:Math.PI / 2, spread:1.6, dist:34, sz:6, shape:'drop', grav:50, delay:160, dur:700});
-}
+function krBleedApplyFx(u){ if(DFX.play(u, 'bleed', 120)) AUDIO.sfx('dbf', {k:'bleed'}); }   // Bild und Klang: dbffx.js
 function krBleedFx(u, n){
   if(gxOff() || !u.el) return;
   try { AUDIO.sfx('bleed', {a:'tick'}); } catch(e){}
-  const sp = AX.sp(u), c = '#c0182a';
-  if(sp) sp.animate([{filter:'none'}, {filter:`drop-shadow(0 0 10px ${c}) brightness(.9) sepia(.4) hue-rotate(-30deg) saturate(1.6)`, offset:.35}, {filter:'none'}], {duration:700, easing:'ease-out'});
-  const el = AX.put(u, DBS.drop(c), {at:'top', dx:38, dy:14, z:28, cls:'ax-g', c});
-  AX.go(el, [{transform:'translate(0,12px) scale(.4)', opacity:0}, {transform:'translate(0,-6px) scale(1.15)', opacity:1, offset:.3}, {transform:'translate(0,-10px) scale(1)', opacity:1, offset:.6}, {transform:'translate(0,-22px) scale(.9)', opacity:0}], 760);
-  AX.sparks(u, [c, '#7a0612', '#ff4a5a'], 6 + Math.min(6, n), {dy:-10, dir:Math.PI / 2, spread:1.2, dist:44, sz:6, shape:'drop', grav:60, dur:800});
+  try { DFX.tick(u, 'bleed'); } catch(e){}
 }
 function krBleedStopFx(t){
   if(gxOff() || !t.el) return;

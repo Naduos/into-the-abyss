@@ -14,8 +14,7 @@ DEBUFF_SET.add('hShut');
 // Statussymbole: vorhandene Gegnersymbole (Ice, Frozen, Mark, Deserves a Beating, Dream, CC Immunity, Shutdown) im 19x18-Rahmen, Messung mit tests/stfit_measure.py
 STATUS.hShut = {icon:'sgShutIcon', show:n => n, tip:n => `Shutdown: your buffs are silenced until the end of your next turn (${n} turn${n > 1 ? 's' : ''} left). Cleansing it brings them back. Cleansable.`};
 STATUS_LABEL.hShut = 'Shutdown'; STATUS_CLS.hShut = 'status-f';
-DBF_COL.hShut = DBF_COL.sgShut || '#ff5aa8'; DBF_FX.hShut = DBF_FX.sgShut;
-{ const _s = AUDIO.sfx; AUDIO.sfx = function(n, o){ try { if(n === 'dbf' && o && o.k === 'hShut') o = {...o, k:'sgShut'}; } catch(e){} return _s.call(this, n, o); }; }
+DBF_COL.hShut = DBF_COL.sgShut || '#ff5aa8';
 SG_NOT_BUFF.add('ccImmune'); SG_NOT_BUFF.add('hShut');
 // Tooltips: Gegner-Fassung bleibt, Helden bekommen ihre eigene (englisch, Zahl = Stapel/Zuege, Staerke im Text)
 // Accessor: spaetere Module setzen STATUS[k].tip neu (z. B. Mark im Archer-Umbau); die Helden-Fassung bleibt davor

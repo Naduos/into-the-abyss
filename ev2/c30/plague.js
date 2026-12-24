@@ -41,12 +41,6 @@ Object.assign(STATUS_LABEL, {dbInfect:'Infection', dbVir:'Infection', dbZero:'Pa
 
 /* ---------- Animationen (Debuff + Outbreak) ---------- */
 const DB_GERM = c => `<svg viewBox="-24 -24 48 48" width="50" height="50"><g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path transform="rotate(${i * 45})" d="M10 0 L19 0"/>`).join('')}</g><circle r="10" fill="${c}" stroke="#0a0612" stroke-width="2"/><circle cx="-3" cy="-3" r="3" fill="#fff" opacity=".7"/></svg>`;
-DBF_FX.dbInfect = (u, c, d) => {
-  AX.icon(u, DB_GERM(c), [{transform:'translate(0,-40px) scale(.3) rotate(-60deg)', opacity:0}, {transform:'translate(0,-6px) scale(1.1) rotate(0deg)', opacity:1, offset:.45}, {transform:'translate(0,0) scale(1.5,.5)', opacity:0}], 560, {at:'top', dy:10, delay:d, z:27, cls:'ax-g', c});
-  AX.sparks(u, [c, '#7cd42a', '#e0b0ff'], 9, {dist:34, sz:5, shape:'bubble', delay:d + 260, dur:560});
-  AX.ring(u, c, 70, {at:'feet', flat:true, delay:d + 240, dur:480}); AX.flash(u, c, {delay:d + 240, b:1.25}); };
-DBF_FX.dbVir = (u, c, d) => { AX.sparks(u, [c, '#e0b0ff'], 5, {dist:26, sz:4, shape:'bubble', delay:d, dur:420}); };
-DBF_FX.dbZero = (u, c, d) => { AX.ring(u, c, 90, {at:'feet', flat:true, delay:d, dur:520, s:1.3}); AX.sparks(u, [c, '#d8ff9a'], 8, {dist:40, sz:4, shape:'bubble', delay:d + 100, dur:520}); };
 function dbOutbreakFx(e, small){
   if(PREVIEW || !e || !e.el || (typeof gxOff === 'function' && gxOff())) return;
   try {
@@ -54,16 +48,9 @@ function dbOutbreakFx(e, small){
     AX.sparks(e, ['#b04aff', '#e0b0ff', '#7cd42a', '#d8ff9a'], small ? 10 : 20, {dist:small ? 52 : 80, sz:6, shape:'bubble', dur:700});
     AX.flash(e, '#b04aff', {b:1.5, dur:480});
     if(!small) AX.icon(e, DB_GERM('#b04aff'), [{transform:'scale(.3)', opacity:0}, {transform:'scale(1.5)', opacity:1, offset:.35}, {transform:'scale(2.4)', opacity:0}], 620, {cls:'ax-g', c:'#b04aff', z:28});
-    AUDIO.sfx('dbf', {k:'sentence'}); AUDIO.sfx('dottick', {k:'poison'});
+    AUDIO.sfx('dbf', {k:'dbZero'}); AUDIO.sfx('dottick', {k:'poison'});
   } catch(x){}
 }
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
-    if(n === 'dbf' && o){
-      if(o.k === 'dbInfect'){ const me = this; _sfx.call(me, 'dbf', {...o, k:'poison'}); setTimeout(() => { try { _sfx.call(me, 'dbf', {...o, k:'drained'}); } catch(e){} }, 110); return; }
-      if(o.k === 'dbVir') o = {...o, k:'poison'};
-      if(o.k === 'dbZero') o = {...o, k:'hunted'};
-    }
-    return _sfx.apply(this, arguments); }; }
 
 /* ---------- Kernlogik ---------- */
 function dbBump(e, n){ if(!e || e.dead || !e.status.dbInfect || !(n > 0)) return; e.status.dbVir = (e.status.dbVir || 0) + n; if(!PREVIEW) updateUnit(e); }   // Angriffe, Fever Pitch: nur Virulence addieren, kein Timer-Reset

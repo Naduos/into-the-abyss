@@ -45,14 +45,6 @@ SVG.atkKw_exec = ATK_SVG.exec(.8);
 TAUNT_KEEPS.add('exec');
 DEBUFF_SET.add('condemned');
 Object.assign(DBF_COL, {condemned:'#c8283a'});
-const BS_SEAL = `<svg viewBox="0 0 40 40" width="46" height="46"><circle cx="20" cy="20" r="14" fill="#c8283a" stroke="#2a0408" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="none" stroke="#ff9a9a" stroke-width="2"/><path d="M22 6 L16 18 L24 22 L17 34" stroke="#2a0408" stroke-width="3" fill="none"/></svg>`;
-DBF_FX.condemned = (u, c, d) => {                                       // Siegelwachs faellt auf den Helden, roter Ring schliesst sich
-  AX.icon(u, BS_SEAL, [{transform:'translate(0,-46px) scale(.4)', opacity:0}, {transform:'translate(0,-4px) scale(1.1)', opacity:1, offset:.5}, {transform:'translate(0,0) scale(1.5,.6)', opacity:0}], 560, {at:'top', dy:10, delay:d, z:27, cls:'ax-g', c});
-  AX.ring(u, c, 96, {at:'feet', flat:true, delay:d + 260, dur:520, s:1.4}); AX.ring(u, '#ffb0a0', 60, {at:'feet', flat:true, delay:d + 360, dur:420, s:1.1});
-  AX.sparks(u, [c, '#ff9a9a', '#3a0408'], 8, {dist:30, sz:4, shape:'bubble', delay:d + 260, dur:520}); AX.flash(u, c, {delay:d + 260, b:1.2}); };
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
-    if(n === 'dbf' && o && o.k === 'condemned'){ const me = this; _sfx.call(me, 'dbf', {...o, k:'sentence'}); setTimeout(() => { try { _sfx.call(me, 'dbf', {...o, k:'hunted'}); } catch(e){} }, 120); return; }
-    return _sfx.apply(this, arguments); }; }
 
 /* ---------- Schaden-Fenster: Shifting +20 %, Sunless +30 % (Gegner nehmen mehr Schaden, auch Gift/Burn, Vorschau inklusive) ---------- */
 const bsTakeMul = t => (t && !t.hero && t.status) ? (t.status.shifting ? 1.2 : 1) * (t.status.sunless ? 1.3 : 1) : 1;

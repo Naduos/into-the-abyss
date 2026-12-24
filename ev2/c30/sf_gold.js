@@ -27,11 +27,6 @@ Object.assign(STATUS_LABEL, {sfProt:PM, sfBribed:BR, sfTake:'On the Take', sfPay
 BUFF_LEVEL_KEYS.sfKingpin = 'max';
 DEBUFF_SET.add('sfBribed'); ENEMY_DEBUFFS.push('sfBribed');
 DBF_COL.sfBribed = '#ffcf3a';
-const FXI = (u, body, d, o = {}) => { try { AX.icon(u, `<svg viewBox="-20 -24 40 48" width="40" height="48">${body}</svg>`, [{transform:'translate(0,-30px) scale(.7)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.45}, {transform:'translate(0,6px) scale(1.05)', opacity:0}], 640, Object.assign({delay:d, z:27}, o)); } catch(x){} };
-DBF_FX.sfBribed = (u, c, d) => {
-  FXI(u, `<rect x="-15" y="-9" width="26" height="18" rx="2" fill="#f0e4c8" stroke="#0a0614" stroke-width="2.2"/><path d="M-15 -9 L-2 3 L11 -9" fill="none" stroke="#0a0614" stroke-width="2"/><circle cx="8" cy="8" r="8" fill="${c}" stroke="#0a0614" stroke-width="2"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.4"/>`, d, {dy:-18});
-  AX.sparks(u, [c, '#fff6c0', '#b8860b'], 9, {dir:Math.PI / 2, spread:2.4, dist:40, sz:4, shape:'glint', grav:60, delay:d + 260, dur:600}); AX.flash(u, c, {delay:d + 240, b:1.25}); };
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && o.k === 'sfBribed') o = {...o, k:'owed'}; return _sfx.call(this, n, o); }; }   // Klimpern wie Deserves a Beating
 GLOSS_STATUS.push(
   ['sfBribedIcon', BR, `Debuff on an enemy: it deals ${BR_PCT}% less attack damage. Number = turns. Stacks with Weak (both reductions apply one after the other).`],
   ['sfProtIcon', PM, `Gold collected from shakedowns (Street Fighter at Night). At most ${PM_MAX} per fight and hero. Shown above the hero's health bar as collected/${PM_MAX}.`],

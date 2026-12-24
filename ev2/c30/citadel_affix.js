@@ -12,9 +12,6 @@ STATUS.rust = {icon:'citRustIcon', tip:n => `Rust ${n}: the next ${n} time${n > 
 STATUS.windUp = {icon:'citKeyIcon', locked:true, tip:(n) => { const a = citAfx(); return `Wind-Up ${n}: gains ${a.windStr} Strength at the start of each of its next ${n} turns${a.windStart ? ` (the first tick gives ${a.windStr + 1})` : ''}. A skipped turn still winds down, but gives no Strength.`; }};
 DEBUFF_SET.add('rust'); HERO_DEBUFF_KEYS.push('rust'); ENEMY_DEBUFFS.push('rust'); try { STATUS_LABEL.rust = 'Rust'; STATUS_LABEL.windUp = 'Wind-Up'; } catch(e){}
 Object.assign(DBF_COL, {rust:'#c0602a'});
-const FXI = (u, body, d, o = {}) => { try { AX.icon(u, `<svg viewBox="-20 -24 40 48" width="40" height="48">${body}</svg>`, [{transform:'translate(0,-14px) scale(.7)', opacity:0}, {transform:'translate(0,0) scale(1)', opacity:1, offset:.4}, {transform:'translate(0,10px) scale(1)', opacity:0}], 640, Object.assign({delay:d, z:27}, o)); } catch(x){} };
-DBF_FX.rust = (u, c, d) => { FXI(u, `<path d="M0 -18L15 -9.5V8L0 16.5L-15 8V-9.5Z" fill="#a0702e" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><circle r="5.5" fill="${O}"/><circle cx="-8" cy="-6" r="3.6" fill="#d0702a"/><circle cx="8" cy="5" r="4" fill="#c8601e"/>`, d);
-  AX.sparks(u, [c, '#8a4a1a', '#e08a3a'], 9, {dir:Math.PI / 2, spread:1.6, dist:46, sz:5, shape:'shard', grav:70, spin:3, delay:d + 260, dur:700}); };
 /* ---------- Affixe ---------- */
 AFFIXES.rust = {name:'Rust', icon:'afx_rust', get desc(){ return `At the start of each round, ${citAfx().rustPer > 1 ? citAfx().rustPer + ' random heroes get' : 'a random hero gets'} 1 Rust (max ${citAfx().rustMax}). Each Rust cancels one whole Block gain.`; }};
 AFFIXES.steamVents = {name:'Steam Vents', icon:'afx_steamVents', get desc(){ const a = citAfx(); return `Every ${a.ventEvery === 2 ? '2nd' : a.ventEvery + 'th'} round, a burst of steam hits the frontmost hero and the frontmost enemy for ${a.vent}% of their max HP. Ignores Block.`; }};

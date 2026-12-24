@@ -9,12 +9,12 @@
 /* ===== Neue Gegner-Debuffs (Spiegel der Helden-Buffs) ===== */
 const CEL_NEW = {};
 const celSvg = body => `<svg width="18" height="18" viewBox="0 0 54 54">${body}</svg>`;
-function celMkDeb(k, label, col, body, show, tip, gloss, glossText, fx){
+function celMkDeb(k, label, col, body, show, tip, gloss, glossText){
   SVG[k + 'Icon'] = celSvg(body);
   STATUS[k] = {icon:k + 'Icon', show, tip};
   STATUS_LABEL[k] = label; STATUS_CLS[k] = 'crit-f';
   DEBUFF_SET.add(k); if(!ENEMY_DEBUFFS.includes(k)) ENEMY_DEBUFFS.push(k);
-  DBF_COL[k] = col; DBF_FX[k] = fx;
+  DBF_COL[k] = col;
   const g = gloss + ' (Celestial Mage)';
   GLOSS_STATUS.push([k + 'Icon', g, glossText]); KW_TERMS[g] = [];
   CEL_NEW[k] = g;
@@ -25,75 +25,37 @@ const celPlural = (n, w) => `${n} ${w}${celS(n)}`;
 celMkDeb('celExposed', 'Exposed', '#ffb04a',
   '<path d="M27 5L46 12V27Q46 42 27 50Q8 42 8 27V12Z" fill="#6a2a2a" stroke="#ffd24a" stroke-width="4" stroke-linejoin="round"/><path d="M27 8L22 22L31 28L24 40L28 48" stroke="#fff3c0" stroke-width="3.2" fill="none" stroke-linejoin="round"/>',
   n => n + '%', n => `Exposed: takes ${n}% more damage until the Celestial Mage's next turn. Together with Forsaken: max ${CEL_EXPO_CAP}%.`,
-  'Exposed', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage until the Celestial Mage\'s next turn. Stacks (together with Forsaken max 75%).',
-  (u, c, d) => { AX.icon(u, DBS.eye(c), [{transform:'scaleY(0)', opacity:0}, {transform:'scaleY(1.15)', opacity:1, offset:.3}, {transform:'scaleY(1)', opacity:1, offset:.7}, {transform:'scaleY(0)', opacity:0}], 640, {cls:'ax-g', c, dy:-26, delay:d, z:27});
-    AX.ring(u, c, 70, {delay:d + 200, dur:420}); AX.sparks(u, [c, '#fff3c0'], 6, {dist:36, sz:4, shape:'shard', spin:5, delay:d + 260, dur:460}); });
+  'Exposed', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage until the Celestial Mage\'s next turn. Stacks (together with Forsaken max 75%).');
 celMkDeb('celForsaken', 'Forsaken', '#b89aff',
   '<path d="M8 40Q8 16 30 8Q26 18 31 22Q39 21 47 14Q46 35 29 45Q22 48 16 45Z" fill="#3a3050" stroke="#c8b0ff" stroke-width="3" stroke-linejoin="round"/><path d="M19 26L35 38" stroke="#ff6a6a" stroke-width="3.4" stroke-linecap="round"/>',
   n => n + '%', n => `Forsaken: takes ${n}% more damage for the rest of the fight. Together with Exposed: max ${CEL_EXPO_CAP}%.`,
-  'Forsaken', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage for the rest of the fight. Stacks (max 50%; Exposed and Forsaken together max 75%).',
-  (u, c, d) => { AX.icon(u, DBS.arrow(c), [{transform:'translate(0,-34px) scale(.6)', opacity:0}, {transform:'translate(0,-6px) scale(1.1)', opacity:1, offset:.4}, {transform:'translate(0,10px) scale(.9)', opacity:0}], 560, {cls:'ax-g', c, at:'top', dy:-8, delay:d, z:27});
-    AX.sparks(u, [c, '#e8dcff', '#3a3050'], 9, {at:'top', dy:6, dir:Math.PI / 2, spread:1.6, dist:44, sz:5, shape:'dust', grav:30, delay:d + 120, dur:700});
-    const sp = AX.sp(u); if(sp) sp.animate([{filter:'none'}, {filter:'brightness(.7) saturate(.5)', offset:.4}, {filter:'none'}], {duration:640, delay:d + 80}); });
+  'Forsaken', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage for the rest of the fight. Stacks (max 50%; Exposed and Forsaken together max 75%).');
 celMkDeb('celSealed', 'Sealed', '#ffd24a',
   '<rect x="11" y="24" width="32" height="23" rx="4" fill="#c8901e" stroke="#4a2a00" stroke-width="3.5"/><path d="M18 24V17Q18 8 27 8Q36 8 36 17V24" fill="none" stroke="#e8e8f0" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="34" r="3.8" fill="#2a1400"/><path d="M27 36V42" stroke="#2a1400" stroke-width="3"/>',
   n => n, (n, u) => { const b = u && u.m2sealN || 0; return `Sealed: the next ${celPlural(b, 'buff')} it would gain ${b === 1 ? 'is' : 'are'} prevented. ${celPlural(n, 'turn')} left. Unremovable buffs are not blocked.`; },
-  'Sealed', 'Wrath debuff of the Celestial Mage: the enemy cannot gain its next buffs while this lasts (the number is the turns left, the tooltip shows how many buffs). Unremovable buffs are not blocked.',
-  (u, c, d) => { AX.icon(u, DBS.chainX(c), [{transform:'scale(1.4) rotate(-20deg)', clipPath:'inset(0 50% 0 50%)', opacity:1}, {transform:'scale(1) rotate(0deg)', clipPath:'inset(0 0 0 0)', opacity:1, offset:.4}, {transform:'scale(.96)', clipPath:'inset(0 0 0 0)', opacity:1, offset:.75}, {transform:'scale(.9)', clipPath:'inset(0 0 0 0)', opacity:0}], 600, {delay:d, z:27});
-    AX.ring(u, c, 64, {delay:d + 220, dur:380}); AX.flash(u, c, {delay:d + 220, b:1.25}); });
+  'Sealed', 'Wrath debuff of the Celestial Mage: the enemy cannot gain its next buffs while this lasts (the number is the turns left, the tooltip shows how many buffs). Unremovable buffs are not blocked.');
 celMkDeb('celSmite', 'Smitten', '#ffe27a',
   '<path d="M27 4L33 20H48L36 30L41 46L27 36L13 46L18 30L6 20H21Z" fill="#ffe27a" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/>',
   n => n, n => `Smitten: the Celestial Mage's next heal on it this turn deals ${n} more damage.`,
-  'Smitten', 'Wrath debuff of the Celestial Mage: the next heal of the Celestial Mage that damages this enemy this turn deals the listed damage more.',
-  (u, c, d) => { AX.icon(u, DBS.sun(c), [{transform:'scale(.3) rotate(-40deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(1.3) rotate(20deg)', opacity:0}], 520, {cls:'ax-g', c, delay:d, z:27}); AX.sparks(u, [c, '#fff'], 8, {dist:40, sz:4, shape:'glint', delay:d + 120, dur:520}); });
+  'Smitten', 'Wrath debuff of the Celestial Mage: the next heal of the Celestial Mage that damages this enemy this turn deals the listed damage more.');
 celMkDeb('celDirge', 'Dirge', '#ffd76a',
   '<circle cx="19" cy="40" r="7.5" fill="#ffd76a" stroke="#4a3000" stroke-width="3"/><path d="M26 40V10L44 17V25L30 20" fill="none" stroke="#4a3000" stroke-width="7" stroke-linejoin="round"/><path d="M26 40V10L44 17V25L30 20" fill="none" stroke="#ffd76a" stroke-width="3.2" stroke-linejoin="round"/>',
   n => n, n => `Dirge: the next Radiant Burn tick on it deals ${n} more damage.`,
-  'Dirge', 'Wrath debuff of the Celestial Mage: the next Radiant Burn tick on this enemy deals the listed damage more.',
-  (u, c, d) => { [0, 1, 2].forEach(i => AX.icon(u, DBS.zzz(c), [{transform:`translate(${i * 6}px,0) scale(${.5 + i * .2})`, opacity:0}, {transform:`translate(${12 + i * 10}px,${-14 - i * 12}px) scale(${.8 + i * .25})`, opacity:1, offset:.5}, {transform:`translate(${20 + i * 14}px,${-30 - i * 16}px) scale(${.9 + i * .3})`, opacity:0}], 640, {at:'top', dx:8, dy:6, delay:d + i * 110, z:27}));
-    AX.flash(u, c, {delay:d + 150, b:1.25, dur:500}); });
+  'Dirge', 'Wrath debuff of the Celestial Mage: the next Radiant Burn tick on this enemy deals the listed damage more.');
 celMkDeb('celStarcurse', 'Starcurse', '#b89aff',
   '<path d="M27 4L33 20H49L36 30L41 47L27 37L13 47L18 30L5 20H21Z" fill="#8a6aff" stroke="#2a1060" stroke-width="3" stroke-linejoin="round"/><path d="M15 15L39 41" stroke="#1a0838" stroke-width="5" stroke-linecap="round"/><path d="M15 15L39 41" stroke="#ff6a8a" stroke-width="2" stroke-linecap="round"/>',
   n => n, n => `Starcurse: whenever the Celestial Mage's heals damage it, it gains Shaken ${n}. Lasts until the end of the fight.`,
-  'Starcurse', 'Wrath debuff of the Celestial Mage: whenever the Celestial Mage\'s heals damage this enemy, it gains the listed Shaken. Stacks and lasts until the end of the fight.',
-  (u, c, d) => { AX.icon(u, DBS.sun(c), [{transform:'scale(2) rotate(60deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(.7) rotate(-30deg)', opacity:0}], 560, {cls:'ax-g', c, delay:d, z:27});
-    AX.sparks(u, [c, '#2a1060', '#fff'], 8, {dist:44, sz:5, shape:'shard', spin:6, delay:d + 160, dur:520}); });
+  'Starcurse', 'Wrath debuff of the Celestial Mage: whenever the Celestial Mage\'s heals damage this enemy, it gains the listed Shaken. Stacks and lasts until the end of the fight.');
 celMkDeb('celDarkConst', 'Dark Constellation', '#ffe27a',
   '<path d="M9 41L21 15L34 31L46 12" fill="none" stroke="#3a2a00" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 41L21 15L34 31L46 12" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g fill="#fff3c0" stroke="#3a2a00" stroke-width="2.4"><circle cx="9" cy="41" r="5"/><circle cx="21" cy="15" r="5"/><circle cx="34" cy="31" r="5"/><circle cx="46" cy="12" r="5"/></g>',
   (n, u) => u && u.m2wconst ? celDCount(u) + '/' + u.m2wconst : n,
   (n, u) => { const N = u && u.m2wconst || 3, c = u ? celDCount(u) : 0; return `Dark Constellation: every ${N === 2 ? '2nd' : N + 'rd'} Radiant Burn tick deals ${n} more damage. ${c} of ${N} ticks counted.${c + 1 >= N ? ' The next tick is empowered.' : ''} Lasts until the end of the fight.`; },
-  'Dark Constellation', 'Wrath debuff of the Celestial Mage: every 2nd or 3rd Radiant Burn tick on this enemy deals the listed damage more. The status shows the ticks counted. Lasts until the end of the fight.',
-  (u, c, d) => { AX.ring(u, c, 90, {at:'feet', flat:true, delay:d, dur:520, s:1.3}); AX.sparks(u, [c, '#fff3c0'], 9, {dist:46, sz:4, shape:'glint', delay:d + 100, dur:620}); AX.flash(u, c, {delay:d + 120, b:1.3}); });
+  'Dark Constellation', 'Wrath debuff of the Celestial Mage: every 2nd or 3rd Radiant Burn tick on this enemy deals the listed damage more. The status shows the ticks counted. Lasts until the end of the fight.');
 celMkDeb('celCondemned', 'Condemned', '#ff8a6a',
   '<path d="M27 5Q44 5 44 23Q44 33 37 37V46H17V37Q10 33 10 23Q10 5 27 5Z" fill="#e8e0cc" stroke="#2a1a0a" stroke-width="3" stroke-linejoin="round"/><circle cx="19" cy="24" r="5" fill="#2a1a0a"/><circle cx="35" cy="24" r="5" fill="#2a1a0a"/><path d="M22 41V46M27 41V46M32 41V46" stroke="#2a1a0a" stroke-width="2.4"/><path d="M27 30L24 36H30Z" fill="#2a1a0a"/>',
   n => n, n => `Condemned: ${n > 1 ? celPlural(n, 'time') : 'once'} per turn, when a hit leaves it below 10% HP: Execute (bosses take 15 damage). Lasts until the end of the fight.`,
-  'Condemned', 'Wrath debuff of the Celestial Mage: once per turn (the listed number of times), when a hit leaves this enemy below 10% HP, it is executed. Bosses take 15 damage instead. Stacks and lasts until the end of the fight.',
-  (u, c, d) => { AX.icon(u, DBS.skull(c), [{transform:'scale(2) translateY(-20px)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.35}, {transform:'scale(1)', opacity:1, offset:.75}, {transform:'scale(.8)', opacity:0}], 560, {cls:'ax-g', c, dy:-18, delay:d, z:27, ease:'cubic-bezier(.5,0,.6,1.4)'});
-    AX.ring(u, c, 56, {dy:-18, delay:d + 190, dur:340}); });
+  'Condemned', 'Wrath debuff of the Celestial Mage: once per turn (the listed number of times), when a hit leaves this enemy below 10% HP, it is executed. Bosses take 15 damage instead. Stacks and lasts until the end of the fight.');
 function celDCount(u){ const N = u.m2wconst || 0; return N ? Math.max(0, (u.m2wtick || 0) - (u.m2wcbase || 0)) % N : 0; }
-
-/* Klaenge der neuen Debuffs (Regel 12): eigene kurze Toene ueber denselben Audio-Kontext wie die uebrigen Debuffs */
-function celSfx(k){
-  const A = (typeof daAud === 'function') ? daAud() : null; if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
-  const tone = (f, dur, type, pk, at = 0, f2, lp = 2600) => { const o = c.createOscillator(), g = c.createGain(), l = c.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(f, t + at); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + at + dur);
-    g.gain.setValueAtTime(.0001, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .004); g.gain.exponentialRampToValueAtTime(.0001, t + at + .004 + dur); l.type = 'lowpass'; l.frequency.value = lp; o.connect(g); g.connect(l); l.connect(out); o.start(t + at); o.stop(t + at + dur + .1); };
-  const noise = (dur, type, f, q, pk, at = 0, f2) => { const n = Math.max(1, Math.floor(c.sampleRate * (dur + .05))), b = c.createBuffer(1, n, c.sampleRate), dd = b.getChannelData(0); for(let i = 0; i < n; i++) dd[i] = Math.random() * 2 - 1;
-    const s = c.createBufferSource(), x = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; x.type = type; x.frequency.setValueAtTime(f, t + at); if(f2) x.frequency.exponentialRampToValueAtTime(f2, t + at + dur); x.Q.value = q;
-    g.gain.setValueAtTime(.0001, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .005); g.gain.exponentialRampToValueAtTime(.0001, t + at + .005 + dur); s.connect(x); x.connect(g); g.connect(out); s.start(t + at); s.stop(t + at + dur + .05); };
-  switch(k){
-    case 'celExposed': tone(880, .22, 'triangle', .05, 0, 440); tone(1318, .3, 'sine', .03, .04, 1046); noise(.08, 'bandpass', 2400, 3, .06, .02); break;
-    case 'celForsaken': tone(330, .5, 'sine', .08, 0, 150); tone(247, .5, 'triangle', .05, .04, 110); noise(.4, 'lowpass', 600, .7, .05, 0, 220); break;
-    case 'celSealed': noise(.05, 'bandpass', 1400, 4, .13); tone(180, .16, 'square', .05, .02, 90, 900); tone(1046, .26, 'triangle', .035, .1, 880); break;
-    case 'celSmite': tone(1568, .2, 'sine', .05, 0, 784); tone(392, .24, 'sawtooth', .04, 0, 196, 1500); noise(.1, 'highpass', 4000, 1, .05, 0); break;
-    case 'celDirge': tone(294, .4, 'triangle', .06, 0, 262); tone(220, .5, 'sine', .06, .16, 196); tone(349, .35, 'triangle', .03, .3, 294); break;
-    case 'celStarcurse': tone(988, .3, 'sine', .045, 0, 523); tone(740, .34, 'triangle', .04, .08, 370); noise(.3, 'bandpass', 1800, 2, .04, .02, 600); break;
-    case 'celDarkConst': [784, 988, 1175, 1568].forEach((f, i) => tone(f, .16, 'sine', .035, i * .07, f * .75)); tone(196, .4, 'sine', .05, 0, 147); break;
-    case 'celCondemned': tone(110, .5, 'sawtooth', .08, 0, 55, 700); tone(165, .3, 'square', .04, .05, 82, 900); noise(.35, 'lowpass', 500, .8, .08, 0, 150); break;
-  }
-}
-{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
-    try { if(n === 'dbf' && o && CEL_NEW[o.k]){ celSfx(o.k); return; } } catch(x){}
-    return _sfx.call(this, n, o); }; }
 
 /* Passiv-/Glossartext: Cleanse und Schutz kippen im Wrath */
 (() => { const core = 'your cards hit the enemies with their inverted effect: heals deal damage, cleansing removes buffs, protection becomes a curse. Block stays the same. Deals +50% damage while in Wrath (not percentage heals). Heal over time counts once per hero each turn.';
