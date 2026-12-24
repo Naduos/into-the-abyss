@@ -61,6 +61,7 @@ exec(open('/home/claude/ev2/powerblock.py').read())      # Power-Karten mit Bloc
 exec(open('/home/claude/ev2/pwvals.py').read())      # 12.12.: Power-/Diener-Karten: Effekt-Stellen lesen pwv() (c30/power_vals.js)
 exec(open('/home/claude/ev2/popidol_late.py').read())      # 12.12.: Pop Idol Dauer-Spotlight: Prismatic-Tooltip nach power_vals.js
 exec(open('/home/claude/ev2/bal1214_b.py').read())      # 14.12.: Balance Gruppe B (Ranger, Plaguedoctor, Bard/Rock, Druide)
+exec(open('/home/claude/ev2/symbole3.py').read())      # 24.12.: Symbole neu: Biom-Affixe, Klassen, vier Passive (c30/symbole3.js), alte Fassungen raus
 exec(open('/home/claude/ev2/enemy_del.py').read())      # 20.12.: alte Gegner (Nicht-Biom-Pfad: NORMALS, ELITES, SUPPORTS, BOSSES) samt Bildern entfernt
 exec(open('/home/claude/ev2/artprune_rev.py').read())      # 22.12.: alte Kartenbilder hinter cardart_rev1/2 streichen
 exec(open('/home/claude/ev2/evgain_cut.py').read())      # 22.12.: alte Event-Ergebnisfenster raus (nur wenn c30/evgain.js eingehaengt ist)

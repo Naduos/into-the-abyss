@@ -945,7 +945,7 @@ R("""  ['strengthIcon','Might (Buff)','Power cards are played once per fight and
 # 2) Texte: „Might“ → „Strength“
 s = _re3.sub(r"\bMight\b", "Strength", s)
 # 3) Wind-Up (Status 'power') heißt jetzt Might
-s = s.replace("Wind-Up", "Might")
+s = _re3.sub(r"Wind-Up(?! Key)", "Might", s)   # der Affix „Wind-Up Key“ (Citadel) behaelt seinen Namen
 
 # 01.12.: Counterattack 2 Energie, 10 Schaden, +8 mit Block (Upgrade 14 / +10); Sponsor's Favor 10 Gold
 R("""gcounterattack:{name:'Counterattack',       rarity:'common', cost:1, type:'attack', dmg:6, kx:{hasBlockAdd:4}, up:{dmg:3, kx:{hasBlockAdd:1}}, upText:'9, or 14 with Block',""",

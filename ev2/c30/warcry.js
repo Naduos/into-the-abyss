@@ -176,7 +176,6 @@ for(const k of ['bloodrush', 'execaxe', 'bunstoppable']) if(CARDS[k]) Object.ass
 FOIL_FIELDS.kx.push('wcDraw', 'wcDraw50', 'sangPer');
 GMV_BUFF_NO.push('bTide', 'wcRhythm'); try { GM4_BUFF_NO.add('bTide'); GM4_BUFF_NO.add('wcRhythm'); GMV_C = null; } catch(e){}   /* Stufen-artige Powers: Opener/Gamble/Bolster runden 1 nicht auf 2 hoch */
 GMV_NAMES.draw.push('wcDraw', 'wcDraw50'); GMV_NAMES.dmg.push('sangPer'); GMV_PER.add('sangPer');
-SVG.bTideIcon = `<svg width="22" height="22" viewBox="0 0 40 40"><circle cx="28" cy="11" r="6" fill="#e04a4a" stroke="#0a0614" stroke-width="2"/><path d="M3 30 Q9 18 17 22 Q12 24 14 28 Q18 17 27 20 Q34 23 38 19 L38 36 L3 36Z" fill="#a8101e" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"/><path d="M6 29 Q10 23 15 24" fill="none" stroke="#ff7a7a" stroke-width="1.4"/></svg>`;
 Object.assign(STATUS, {bTide:{icon:'bTideIcon', tip:(n, u) => `Blood Tide (buff): at the start of your turn, apply Bleed equal to your Bleed${n > 1 ? ` ×${n}` : ''}${u && u.bTidePct ? ` (+${u.bTidePct}%)` : ''} to ALL enemies.`}});
 Object.assign(STATUS_LABEL, {bTide:'Blood Tide'});
 GLOSS_STATUS.push(['bTideIcon', 'Blood Tide (Buff)', 'Until the end of the fight: at the start of your turn, apply Bleed equal to your Bleed to ALL enemies.']);

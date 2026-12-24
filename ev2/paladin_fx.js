@@ -11,7 +11,6 @@ Object.assign(SVG, {
   vowHealIcon: KRI('<path d="M20 34 Q6 24 7 14 Q8 7 14 8 Q18 8 20 12 Q22 8 26 8 Q32 7 33 14 Q34 24 20 34Z" fill="#e8d080" stroke="#5a3a08" stroke-width="2"/><path d="M14 19 h12 M20 13 v12" stroke="#2a8a3a" stroke-width="3" stroke-linecap="round"/>'),
   bastionThornsIcon: KRI('<path d="M8 34 V14 H13 V9 H18 V14 H22 V9 H27 V14 H32 V34Z" fill="#8a8e98" stroke="#2a2e38" stroke-width="2"/><path d="M4 22 l4 2 M36 22 l-4 2 M8 30 l-4 2 M32 30 l4 2 M20 4 v5" stroke="#3a7a2a" stroke-width="2.6" stroke-linecap="round"/>'),
   gcounterIcon: KRI('<path d="M20 4 L33 9 V20 Q33 31 20 37 Q7 31 7 20 V9Z" fill="#c99536" stroke="#5a3e12" stroke-width="2"/><path d="M12 28 L28 12" stroke="#f4f8fc" stroke-width="3.6" stroke-linecap="round"/><path d="M26 10 L31 9 L30 14Z" fill="#f4f8fc"/>'),
-  oathIcon: KRI('<path d="M4 20 Q12 10 20 20 Q28 30 36 20" stroke="#ffe27a" stroke-width="3" fill="none"/><circle cx="8" cy="20" r="5" fill="#4a90e2" stroke="#0a2a4a" stroke-width="1.6"/><circle cx="32" cy="20" r="5" fill="#e8d080" stroke="#5a3a08" stroke-width="1.6"/>'),
 });
 Object.assign(STATUS, {
   thornAmp:   {icon:'thornAmpIcon',   tip:n => `Retributive Aura (buff): your Thorns deal ${n}% more damage.`},

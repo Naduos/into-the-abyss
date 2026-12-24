@@ -13,11 +13,8 @@ Object.assign(SVG, {
   swIonIcon: SWI(`<path d="M20 36 V16" stroke="${SW_K}" stroke-width="6" stroke-linecap="round"/><path d="M20 36 V16" stroke="#8a6ad8" stroke-width="3" stroke-linecap="round"/><path d="M20 3 L30 21 L20 17 L10 21Z" fill="#c8a8ff" stroke="${SW_K}" stroke-width="2" stroke-linejoin="round"/><path d="M33 26 L31 31 L36 29Z M7 30 L9 34 L4 33Z" fill="#fff" stroke="${SW_K}" stroke-width="1"/>`),
   swRhythmIcon: SWI(`<ellipse cx="20" cy="13" rx="13" ry="5" fill="#a8c0f0" stroke="${SW_K}" stroke-width="2"/><path d="M7 13 V27 Q20 36 33 27 V13" fill="#6a84c8" stroke="${SW_K}" stroke-width="2" stroke-linejoin="round"/>${SW_BOLT('#ffe24a', 'transform="translate(2 5) scale(.7)"')}`),
   swVoltIcon: SWI(`<path d="M20 3 L31 37 M20 3 L9 37 M12 26 H28 M15 16 H25" stroke="${SW_K}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 3 L31 37 M20 3 L9 37 M12 26 H28 M15 16 H25" stroke="#aab4cc" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M4 8 L9 12 L5 14 L10 19" stroke="#ffe24a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
-  swCapIcon: SWI(`<path d="M20 3 V10 M20 30 V37" stroke="${SW_K}" stroke-width="4.4" stroke-linecap="round"/><rect x="7" y="10" width="26" height="6" rx="2" fill="#c8d4ec" stroke="${SW_K}" stroke-width="2"/><rect x="7" y="24" width="26" height="6" rx="2" fill="#c8d4ec" stroke="${SW_K}" stroke-width="2"/>${SW_BOLT('#ffe24a', 'transform="translate(10 8) scale(.5)"')}`),
-  swEndlessIcon: SWI(`<path d="M20 20 C14 8 4 10 4 20 C4 30 14 32 20 20 C26 8 36 10 36 20 C36 30 26 32 20 20Z" fill="none" stroke="${SW_K}" stroke-width="6" stroke-linejoin="round"/><path d="M20 20 C14 8 4 10 4 20 C4 30 14 32 20 20 C26 8 36 10 36 20 C36 30 26 32 20 20Z" fill="none" stroke="#6ae0ff" stroke-width="2.8" stroke-linejoin="round"/>`),
   swPerfectIcon: SWI(`<circle cx="20" cy="20" r="16" fill="#26345a" stroke="${SW_K}" stroke-width="2"/><path d="M20 20 m0 0 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 0 1 -24 0" stroke="#d6e6ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`),
   swLivingIcon: SWI(`${SW_BOLT('#5affb0')}<path d="M30 11 Q37 13 38 21 Q33 18 30 19Z M30 22 Q36 25 34 31 Q31 28 28 28Z" fill="#b8ffe0" stroke="${SW_K}" stroke-width="1.3" stroke-linejoin="round"/>`),
-  swSharedIcon: SWI(`<path d="M20 20 L7 7 M20 20 L33 7 M20 20 L7 33 M20 20 L33 33" stroke="${SW_K}" stroke-width="6" stroke-linecap="round"/><path d="M20 20 L7 7 M20 20 L33 7 M20 20 L7 33 M20 20 L33 33" stroke="#ffe24a" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="20" r="4.5" fill="#fff6c0" stroke="${SW_K}" stroke-width="1.6"/>`),
   swSuperIcon: SWI(`<path d="M5 35 L28 12" stroke="${SW_K}" stroke-width="7" stroke-linecap="round"/><path d="M5 35 L28 12" stroke="#ffe24a" stroke-width="3.6" stroke-linecap="round"/><path d="M5 35 L28 12" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M35 5 L26 7 L33 14Z" fill="#fff2a0" stroke="${SW_K}" stroke-width="1.8" stroke-linejoin="round"/>`),
   swLingerIcon: SWI(`<g stroke="${SW_K}" stroke-width="2"><circle cx="13" cy="15" r="7" fill="#a0acc8"/><circle cx="22" cy="11" r="8.5" fill="#bcc8e0"/><circle cx="29" cy="16" r="6.5" fill="#a0acc8"/></g><path d="M7 17 H35 V21 H7Z" fill="#8892b0"/><path d="M20 22 V33 M14 33 H26" stroke="${SW_K}" stroke-width="5" stroke-linecap="round"/><path d="M20 22 V33 M14 33 H26" stroke="#8a8ea0" stroke-width="2.4" stroke-linecap="round"/>`),
   swEyeIcon: SWI(`<path d="M3 20 Q20 5 37 20 Q20 35 3 20Z" fill="#e8f4ff" stroke="${SW_K}" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="20" r="8" fill="#4a8ad8" stroke="${SW_K}" stroke-width="1.8"/><path d="M20 20 m0 0 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0" stroke="#e8f4ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>`),
@@ -33,7 +30,7 @@ GLOSS_STATUS.push(
   ['swCloudIcon', 'Thundercloud', 'A cloud above the Stormweaver (max 100). At the end of the turn it strikes: every Thundercloud sends one bolt for 2 damage to a random enemy. Then the cloud disperses. Bolts are hits, not Attacks.'],
   ['swRodIcon', 'Lightning Rod', 'An enemy debuff for a number of turns: Spark Arrows and Thundercloud bolts hit this enemy instead of a random one.'],
   ['swBrandIcon', 'Branded', 'An enemy debuff for the whole fight: Spark Arrows and Thundercloud bolts always hit this enemy and deal that much more damage to it. When it dies, Branded moves to a random enemy.'],
-  ['swChainIcon', 'Chain Lightning', 'Stormweaver passive: every 3rd card you play in a turn adds a Spark Arrow to your hand. Spark Arrows don\'t count. If your hand is full, the Spark Arrow appears as soon as there is room.']);
+  ['pi_stormweaver', 'Chain Lightning', 'Stormweaver passive: every 3rd card you play in a turn adds a Spark Arrow to your hand. Spark Arrows don\'t count. If your hand is full, the Spark Arrow appears as soon as there is room.']);
 Object.assign(KW_TERMS, {'Spark Arrow':['Spark Arrows', 'Spark Arrow'], 'Fading':['Fading'], 'Thundercloud':['Thundercloud'], 'Lightning Rod':['Lightning Rod'], 'Branded':['Branded'], 'Chain Lightning':['Chain Lightning']});
 try { KW_SCAN = null; } catch(e){}
 Object.assign(STATUS, {
@@ -157,7 +154,7 @@ function swAfterPlay(h, c, s, d){                                         // aus
 function swChainHud(u){
   const need = swNeed(u), per = swPer(u), wait = u.swPend > 0, n = wait ? need : (u.swN || 0), nth = need === 2 ? '2nd' : '3rd';
   const tip = `Chain Lightning ${n}/${need}: every ${nth} card you play this turn adds ${per > 1 ? per + ' Spark Arrows' : 'a Spark Arrow'} to your hand. Spark Arrows don't count.${wait ? ' Your hand is full: it appears as soon as there is room.' : ''} Spark Arrows played this turn: ${swT(u).sparks}.`;
-  return `<div class="rh-spark${wait ? ' swwait' : ''}" data-tip="${tip}">${SVG.swChainIcon.replace('width="54" height="54"', 'width="16" height="16"')}<b>${n}/${need}</b></div>`;
+  return `<div class="rh-spark${wait ? ' swwait' : ''}" data-tip="${tip}">${SVG.pi_stormweaver.replace('width="18" height="18"', 'width="16" height="16"')}<b>${n}/${need}</b></div>`;
 }
 { const st = document.createElement('style'); st.textContent = `.rh-spark.swwait{border-color:#ffe24a;animation:swWait 1.1s ease-in-out infinite}@keyframes swWait{50%{box-shadow:0 0 9px #ffe24a,0 2px 6px #000}}`; document.head.appendChild(st); }
 { const _ks = krTurnStart; krTurnStart = function(h){
@@ -339,7 +336,6 @@ try { if(!PRISM_TYPES.includes('nimbusgem')) PRISM_TYPES.push('nimbusgem'); GEM_
 { const sp = SPECS.ranger.find(x => x.id === 'stormweaver'), mom = sp.passive.slice(sp.passive.indexOf('<br>'));
   sp.desc = 'Spark Arrows and a growing Thundercloud. Long turns create Spark Arrows, Skills and Blocks gather the cloud that strikes at the end of the turn.';
   sp.passive = 'Every 3rd card the Stormweaver plays in a turn adds a Spark Arrow to his hand (Spark Arrows don\'t count). If his hand is full, it appears as soon as there is room.' + mom; }
-SPEC_PASSIVE_ICON.stormweaver = 'swChainIcon';
 
 /* Supercharge: Text "Spark Arrows deal +N damage" ist kein eigener Schaden der Karte -> keine Schadens-/Status-Edelsteine (Regel 13: kein Edelstein ohne Wirkung) */
 try { C3_ATKGEM_NONE.add('sw_supercharge'); C3_NOT_DIRECT.add('sw_supercharge'); } catch(e){ console.warn('storm: C3_ATKGEM_NONE', e); }

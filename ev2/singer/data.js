@@ -17,7 +17,6 @@ SPECS.singer = [
 ];
 CLASS_ORDER.push('singer');
 Object.assign(SPEC_ROLES, {melody:['heal', 'support'], dissrapper:['support', 'dps'], popidol:['dps', 'support']});
-Object.assign(SPEC_PASSIVE_ICON, {melody:'sgNoteIcon', dissrapper:'sgMicIcon', popidol:'sgStarIcon'});
 function sgAdd(cards, spec){
   for(const k in cards){ if(CARDS[k]) console.warn('duplicate card key', k);
     const d = cards[k]; d.char = 'singer'; d.sg = true; d.costConverted = true; if(spec && !d.spec) d.spec = spec;

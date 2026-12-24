@@ -388,7 +388,7 @@
 .unit>.statuses.sr-row .status{flex:none;width:20px;height:19px;box-sizing:border-box;border-width:1.5px;border-style:solid}
 .unit>.statuses.sr-row .status.sb-hid{display:none}
 .unit>.statuses.sr-row .status>svg{max-width:100%;max-height:100%}
-.unit>.statuses.sr-row .status span{font-size:10px;right:-3px;bottom:-3px}
+.unit>.statuses.sr-row .status span{font-size:10px;right:-1px;bottom:-3px;z-index:3}   /* 24.12.: Zahl liegt ueber der Nachbarkachel, sonst verdeckt deren Rand die Ziffer */
 /* Farben: gruen = gut fuer euch, rot = schlecht fuer euch, gold = Unremovable */
 .unit.enemy>.statuses .status.sr-b,.unit.player>.statuses .status.sr-d{border-color:#ff6a3a;background:linear-gradient(180deg,rgba(40,8,6,.85),rgba(120,24,14,.85));box-shadow:0 0 0 1px rgba(20,0,0,.8),0 0 5px rgba(255,90,40,.35)}
 .unit.enemy>.statuses .status.sr-d,.unit.player>.statuses .status.sr-b{border-color:#62d66a;background:linear-gradient(180deg,rgba(6,30,12,.85),rgba(16,84,30,.85));box-shadow:0 0 0 1px rgba(0,16,4,.8),0 0 5px rgba(90,220,110,.3)}

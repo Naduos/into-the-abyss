@@ -261,7 +261,7 @@ function rbVictory(){
 function rbApplySpec(){
   const sp = SPECS.soulbinder.find(s => s.id === 'runebinder'); if(!sp) return;
   delete sp.locked;
-  Object.assign(sp, {tag:'Imprints', color:'#b47cff', icon:'souletch',
+  Object.assign(sp, {tag:'Imprints', color:'#b47cff', icon:'ci_runebinder',
     desc:'Changes cards instead of creating them: Imprints boost damage, Block and healing, cut costs, widen attacks or repeat them, for her own cards and her allies\'.',
     passiveName:'Runic Infusion',
     passive:'At the start of each round, apply <span class="kwy">Edge</span> to 2 Attacks in your team\'s hands.<br><span class="sp-mom">Imprint:</span> a temporary enhancement on a card. It uses 1 charge each time the card is played and ends with the fight.',

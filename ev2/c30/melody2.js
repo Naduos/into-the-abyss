@@ -3,9 +3,6 @@
    Ward-Verbrauch: Hook sgWardUsed in gem_warding.js. Heal over Time: vorhandener m2hot-Mechanismus (Eintrag mit blk = Block pro Tick). */
 const ML_KEYS = ['sgripple', 'sgwallsound', 'sglinger', 'sgclearvoice', 'sgfermata', 'sgdescant', 'sgevergreen', 'sgbelt'];
 /* ---------- Statuse ---------- */
-Object.assign(SVG, {
-  sgWallIcon: KRI('<circle cx="20" cy="20" r="17" fill="#4a8ae0" opacity=".28"/><rect x="7" y="10" width="26" height="22" rx="2.4" fill="#3a6ab8" stroke="#0e1a38" stroke-width="1.8"/><path d="M7 17.5 H33 M7 25 H33 M17 10 V17.5 M25 17.5 V25 M17 25 V32" stroke="#0e1a38" stroke-width="1.5"/><path d="M3.5 14 q-2.4 6 0 12 M36.5 14 q2.4 6 0 12" stroke="#ffd24a" stroke-width="2" fill="none" stroke-linecap="round"/>'),
-  sgDescIcon: KRI('<circle cx="20" cy="20" r="17" fill="#3e5fae" opacity=".28"/><path d="M20 5 L32 10 V20 C32 28 26 33 20 35 C14 33 8 28 8 20 V10Z" fill="#9ab0e8" stroke="#123048" stroke-width="2" stroke-linejoin="round"/><path d="M14 27 L19 21 L23 24 L29 15" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="27" r="2.2" fill="#3e5fae" stroke="#123048" stroke-width="1"/>')});
 Object.assign(STATUS, {
   sgWall:{icon:'sgWallIcon', tip:n => `Wall of Sound: this hero gains ${n}% more Block from every source. Until the end of the fight.`},
   sgDesc:{icon:'sgDescIcon', tip:(n, u) => { const e = u && u.sgDescL && u.sgDescL[0]; return `Descant: the next ${n > 1 ? n + ' Wards' : 'Ward'} of this hero that ${n > 1 ? 'are' : 'is'} used up heal${n > 1 ? '' : 's'} ${e ? e.h : 5} HP${u && (u.sgDescL || []).some(q => q.r) ? ' and send the stopped debuff to a random enemy' : ''}.`; }}});

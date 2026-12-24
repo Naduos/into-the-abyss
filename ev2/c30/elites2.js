@@ -18,17 +18,17 @@ const rootFx = (u, c) => { if(PREVIEW) return; try { AX.sparks(u, c, 6, {dist:40
 
 /* ---------- Statussymbole (Platzhalter, flach, dunkle Kontur) ---------- */
 const ico = b => `<svg width="16" height="18" viewBox="0 0 40 46">${b}</svg>`;
-const ST = (k, body, tip, o = {}) => { SVG['el_' + k] = ico(body); STATUS[k] = Object.assign({icon:'el_' + k, tip:(...a) => String(typeof tip === 'function' ? tip(...a) : tip).replace(/ ?Unremovable\.$/, ''), locked:true}, o); };   // das Spiel haengt bei locked selbst "Unremovable" an
+const ST = (k, body, tip, o = {}) => { if(body) SVG['el_' + k] = ico(body); /* leer: Bild in statusicons3.js */ STATUS[k] = Object.assign({icon:'el_' + k, tip:(...a) => String(typeof tip === 'function' ? tip(...a) : tip).replace(/ ?Unremovable\.$/, ''), locked:true}, o); };   // das Spiel haengt bei locked selbst "Unremovable" an
 const ring = (c, s = '#2a1a08') => `<circle cx="20" cy="23" r="17" fill="${c}" stroke="${s}" stroke-width="3"/><circle cx="20" cy="23" r="11" fill="none" stroke="${s}" stroke-width="2.5"/><circle cx="20" cy="23" r="5" fill="none" stroke="${s}" stroke-width="2.5"/>`;
 ST('growthRing', ring('#e0a040'), (n, u) => `Growth Rings ${n}: +${n} Thorns, Root Smash deals +${3 * (+n || 0)} damage. A Burn tick or a single-target hit that costs it ${elThr(u, .05)}+ HP (after Block) strips one ring (area, splash and random hits do not). Unremovable.`);
-ST('bloodroot', `<path d="M8 40 Q10 22 20 14 Q18 8 22 4 M20 40 Q22 26 18 18 M32 40 Q30 24 26 16" stroke="#8a1a2a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#ff5a7a" stroke="#4a0a18" stroke-width="2"/>`,
+ST('bloodroot', '',
   n => `Bloodroot: whenever the hero loses HP, the Bloodbloom Queen heals ${Math.round(bbPct() * 100)}% of it. Her plants attack only this hero. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
-ST('entwined', `<path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#3a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#1a3a10" stroke-width="1.6" fill="none"/>`,
+ST('entwined', '',
   () => `Entwined: if one twin falls while the other still stands, it regrows from a seed after 2 turns with ${hardOn() ? 65 : 50}% HP. Defeat both to end it. Unremovable.`, {flag:true});
-ST('vineSeed', `<ellipse cx="20" cy="26" rx="13" ry="16" fill="#6a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M20 12 Q24 4 30 6 M20 12 Q14 4 8 8" stroke="#2a6a1a" stroke-width="3" fill="none"/>`, n => `Vine Seed ${n}: regrows in ${n} turn${n > 1 ? 's' : ''}. Unremovable.`);
-ST('bGrip', `<path d="M8 40 L8 20 Q8 10 14 12 L14 8 Q14 2 20 4 L20 6 Q24 0 28 4 L28 8 Q34 6 34 14 L34 26 Q34 40 20 42Z" fill="#4a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M14 16 L10 12 M22 12 L22 6 M30 14 L34 10" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
+ST('vineSeed', '', n => `Vine Seed ${n}: regrows in ${n} turn${n > 1 ? 's' : ''}. Unremovable.`);
+ST('bGrip', '',
   n => `Bramble Grip ${n}: holds a hero. ${n} more damage breaks the grip and leaves the Bramble Golem Vulnerable. Unremovable.`);
-ST('gripped', `<path d="M4 8 Q20 20 36 8 M4 24 Q20 36 36 24 M4 40 Q20 46 36 40" stroke="#4a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 12 L4 8 M32 12 L36 8 M8 28 L4 24 M32 28 L36 24" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
+ST('gripped', '',
   (n, u) => `Gripped: held by the Bramble Golem. Takes ${gripDmg(gripGolem(u))} damage at the start of each enemy turn until the golem lets go. Unremovable.`, {flag:true});
 ST('chalice', `<path d="M8 6 H32 Q32 24 20 26 Q8 24 8 6Z" fill="#c8a030" stroke="#5a3a08" stroke-width="3"/><path d="M12 10 H28 Q28 20 20 22 Q12 20 12 10Z" fill="#b01a2a"/><path d="M20 26 V36 M10 40 H30" stroke="#5a3a08" stroke-width="4" stroke-linecap="round"/>`,
   (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n} (at most ${hardOn() ? 45 : 35}% of his max HP). A single hit of ${elThr(u, .05)}+ damage spills half. Unremovable.`);
