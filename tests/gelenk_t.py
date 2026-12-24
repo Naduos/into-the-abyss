@@ -19,10 +19,11 @@ des Oberarms (0 = haengt am Rumpf herab, 90 = waagerecht nach aussen, also bildl
   Arm R '-' immer (Hand vorn oder innen). '+' nur mit seitlich gehobenem Oberarm: dann ist die Schulter nach aussen gedreht und die Faust steht ueber dem Ellbogen
   Arm L '-' (Hand vorn), aber nie mit dem Ellbogen innen vor Brust oder Gesicht. '+' = Hand vor Brust oder Bauch, Oberarm haengend bis waagerecht nach aussen
 --bild zeichnet die passenden Clips als Bildbogen (eine Zeile je Clip, mit --linie Oberarm und Elle nachgezogen), damit die Seiten am Bild gegengeprueft werden.
-OK = einzelne begruendete Ausnahmen (spec, Clip-Muster, Gelenk, Grund, dazu wahlweise Art der Meldung und groesste Hebung). Rueckgabe 1 bei Meldungen oder wenn keine Gelenke gefunden wurden."""
+OK = einzelne begruendete Ausnahmen (spec, Clip-Muster, Gelenk, Grund, dazu wahlweise Art der Meldung und groesste Hebung). Rueckgabe 1 bei Meldungen oder wenn keine Gelenke gefunden wurden.
+Gelesen werden die Module aus dem Baum dieser Datei, mit BAUM=<ordner mit ev2/> aus einem anderen. GAME wird nur verglichen: passt der Bau nicht zu den Modulen, bricht der Test ab."""
 import argparse, asyncio, glob, json, os, re, sys, time
 from playwright.async_api import async_playwright
-C = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ev2/c30/'); rd = lambda p: open(p, encoding='utf-8').read() + '\n'
+C = os.path.join(os.environ.get('BAUM') or os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ev2/c30/'); rd = lambda p: open(p, encoding='utf-8').read() + '\n'
 # Gelenk -> {Seite: [von, bis] Hebung in Grad}; bis darf ueber 180 gehen
 SIDE = {'*': {'armR': {'-': [-130, 130], '+': [-40, 215]}, 'armL': {'-': [-55, 215], '+': [-95, 130]}, 'legR': {'+': [-180, 180]}, 'legL': {'+': [-180, 180]}},
         # Thornwarden, Gladiator, Barbarian stehen fast frontal: das rechte Knie zeigt nach aussen
@@ -115,6 +116,14 @@ def jof(spec):
     m = re.search(r'const J = (\{.*?\})[;,]', rd(f)) if os.path.exists(f) else None
     return json.loads(re.sub(r'(\w+):', r'"\1":', re.sub(r'(?<![\d.])\.(\d)', r'0.\1', m.group(1)))) if m else None
 
+def abgleich(game):
+    """Gemessen werden die Module aus C, nicht die gebaute HTML. Ist GAME angegeben, muessen beide denselben Stand haben: jede laengere Zeile (ohne Kommentar und ohne SVG-Tag, die der Bau verdichtet) steht wortgleich im Bau"""
+    ein = lambda t: re.sub(r'\s+', ' ', t).strip(); G = {ein(l) for l in open(game, encoding='utf-8')}; ab = []
+    for f in sorted(glob.glob(C + 'hero_rev/*.js') + glob.glob(C + 'hero_atk/*.js') + glob.glob(C + 'card_anim/*.js')):
+        t = re.sub(r'/\*.*?\*/', lambda m: '\n' if '\n' in m[0] else '\0', open(f, encoding='utf-8').read(), flags=re.S); L = [ein(l) for l in t.split('\n') if '\0' not in l and '//' not in l and '<' not in l]; n = sum(l not in G for l in L if len(l) > 40)
+        if n: ab.append(f'{os.path.relpath(f, C)} ({n} Zeilen)')
+    return ab
+
 async def load(p):
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); g = await b.new_page(); await g.route(re.compile(r'^(https?|wss?):'), lambda r: r.abort()); errs = {}; cur = ['']
     g.on('pageerror', lambda e: errs.setdefault(cur[0], str(e)[:200]))
@@ -130,6 +139,9 @@ async def load(p):
 
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument('spec', nargs='*'); ap.add_argument('--v', action='store_true'); ap.add_argument('--only'); ap.add_argument('--selbst', action='store_true'); ap.add_argument('--bild'); ap.add_argument('--n', type=int, default=12); ap.add_argument('--von', type=float); ap.add_argument('--bis', type=float); ap.add_argument('--linie', action='store_true'); ap.add_argument('--treffer', action='store_true'); a = ap.parse_args(); t0 = time.time(); rc = 0
+    if os.environ.get('GAME'):
+        ab = abgleich(os.environ['GAME'])
+        if ab: sys.exit(f"ABBRUCH: GAME={os.environ['GAME']} und die Module in {os.path.abspath(C)} sind nicht derselbe Stand: {', '.join(ab)}. Baum mit BAUM=<ordner mit ev2/> angeben oder GAME weglassen")
     async with async_playwright() as p:
         b, g, errs = await load(p); specs = a.spec or ['all']
         if specs == ['all']: specs = await g.evaluate('()=>Object.keys(HATK.SPEC)')

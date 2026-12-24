@@ -139,8 +139,8 @@ const CANIM = window.CANIM = (() => {
   /* neue Karte desselben Helden: Reste der vorigen vergehen schnell, damit sich nichts stapelt */
   function clear(h, ms = 130, all){ for(const q of [...LIVE]) if(!q.d.isConnected) LIVE.delete(q); for(const q of [...LIVE]) if(q.c.h === h && (all || q.c.cast)){ LIVE.delete(q); const o = getComputedStyle(q.d).opacity; const a = q.d.animate([{opacity:o}, {opacity:0}], {duration:T_(ms), fill:'forwards'}); a.onfinish = () => { q.d.remove(); q.c._fr.forEach(sweep); }; } const c = LAST.get(h); if(c && (all || c.cast)) c._off = 1; }
   const LAST = new WeakMap();
-  /* Leisten, Absicht und Namensschild bleiben über den Bildern */
-  { const s = document.createElement('style'); s.id = 'caCss'; s.textContent = '.unit.ca-on>:is(.bars,.intent,.uname){position:relative;z-index:16}'; document.head.appendChild(s); }
+  /* Leisten, Absicht und Namensschild bleiben über den Bildern; der Schein eines Bosses deckt keine Schilder daneben zu */
+  { const s = document.createElement('style'); s.id = 'caCss'; s.textContent = '.unit.ca-on>:is(.bars,.intent,.uname){position:relative;z-index:16}.unit.enemy:not(.boss)[style*="isolation: isolate"]{z-index:1}'; document.head.appendChild(s); }
 
   /* ---------- Allgemeine Haltungen (nur Spuren, die jede Figur kennt). Klassen bringen eigene mit ---------- */
   const G = {

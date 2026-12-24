@@ -18,6 +18,9 @@ SAB = """(T, i, N, H, J, name, t) => { const W = window.HG = window.HG || {n:0, 
 async def main():
     v = '--v' in sys.argv; only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None; t0 = time.time(); s = 'soulforger'
     js = G.JS.replace('sab(T, i, N, H, J)', 'sab(T, i, N, H, J, name, tm(i))').replace('if(!sab){ const st', '{ const st'); assert js.count('name, tm(i))') == 1 and '{ const st = names' in js
+    if os.environ.get('GAME'):
+        ab = G.abgleich(os.environ['GAME'])
+        if ab: sys.exit('ABBRUCH: GAME und Module sind nicht derselbe Stand: ' + ', '.join(ab) + '. Baum mit BAUM=<ordner mit ev2/> angeben')
     async with async_playwright() as p:
         b, g, errs = await G.load(p); arg = dict(spec=s, J=G.jof(s), side={**G.SIDE['*'], **G.SIDE.get(s, {})}, only=only, hand=None, bone=None, sab=SAB, hng=getattr(G, 'HAENGT', None), wch=getattr(G, 'WECHSEL', None), tame=True); r = await g.evaluate(js, arg); h = await g.evaluate('()=>window.HG'); await b.close()
     for k, e in errs.items():
