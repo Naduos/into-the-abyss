@@ -75,6 +75,8 @@ function srDebRemovable(u, k){
 
 /* ---------- Reihen bauen ---------- */
 const srRowW = u => u.el && u.el.querySelector(':scope > .citTag') ? 150 : Math.max(u._srW || 124, (u.boss || u.elite) && !u.hero ? 172 : 0);
+const SR_KEY = new Set(['fury', 'guard', 'wrath', 'rage', 'bloodrage', 'combo', 'momentum', 'strength', 'power', 'corruption', 'depth', 'glory', 'reach', 'taunt', 'etaunt', 'taunted', 'invis', 'thorns', 'frozen', 'stun', 'stunned']);
+const SR_LINES = 2;                                          // 24.12. Nutzer: Buffs und Debuffs je zwei Zeilen, erst danach "+N"
 const srCap = u => Math.max(3, Math.floor((srRowW(u) - 12 + 3) / 23));
 function srLockTip(el){
   if(/Unremovable/.test(el.dataset.tip || '')) return;
@@ -95,11 +97,15 @@ function srRows(u){                                          // -> {buf, deb}: H
   });
   const row = L => {
     L.sort((a, b) => a.g - b.g || a.i - b.i);
-    const cap = srCap(u), over = L.length > cap ? L.length - (cap - 1) : 0;
-    if(over) L.forEach((r, j) => { if(j >= cap - 1) r.el.classList.add('sb-hid'); });
+    const c1 = srCap(u), cap = c1 * SR_LINES, over = L.length > cap ? L.length - (cap - 1) : 0;
+    if(over){                                                 // hinter "+N" verschwinden die hintersten Symbole, nie die laufenden Klassenwerte (Fury, Guard, Combo ...); die Reihenfolge bleibt
+      let n = over; for(let j = L.length - 1; j >= 0 && n; j--) if(!SR_KEY.has(L[j].el.dataset.st)){ L[j].el.classList.add('sb-hid'); n--; }
+      for(let j = L.length - 1; j >= 0 && n; j--) if(!L[j].el.classList.contains('sb-hid')){ L[j].el.classList.add('sb-hid'); n--; } }
+    row.n = Math.ceil(Math.min(L.length, cap) / c1);
     return L.map(r => r.el.outerHTML).join('') + (over ? `<div class="sb-chip sr-more">+${over}</div>` : '');
   };
-  return {buf:row(B), deb:row(D)};
+  const buf = row(B), nb = row.n, deb = row(D);
+  return {buf, deb, nb, nd:row.n};
 }
 function sbEnsure(el){                                       // obere Reihe (Buffs) vor der HP-Leiste anlegen
   let b = el.querySelector(':scope > .statuses.sbuf');
@@ -112,19 +118,66 @@ function sbRender(u, el){
   const {b, d} = sbEnsure(el), r = srRows(u);
   if(b._h !== r.buf){ b.innerHTML = r.buf; b._h = r.buf; }
   if(d && d._h !== r.deb){ d.innerHTML = r.deb; d._h = r.deb; }
+  el._srN = [r.nb, r.nd]; srLines(el);
   el.classList.toggle('sr-hb', !!r.buf);
   gxBuffBump(u, b); if(d) gxBuffBump(u, d);
 }
+/* Zwei Zeilen je Reihe. Reicht bei hohen Gegnern der Platz nach oben nicht, stehen dieselben Symbole in EINER doppelt langen Zeile (el._srT: 1 = Debuffs, 2 = beide Reihen),
+   so bleibt die Absicht unter der oberen Leiste. Der Zaehler ueber der Absicht (Morrgan) rueckt dann neben sie. Gerechnet wird aus Layout-Massen (offsetTop), nicht aus laufenden Bewegungen. */
+const SR_TOP = 42, SR_LH = 23;                              // oberste erlaubte Kante (Buehnenpixel, unter der Kopfleiste), Hoehe einer Zeile
+function srLines(el){
+  const N = el._srN || [0, 0], T = el._srT || 0, b = el.querySelector(':scope > .sr-buf'), d = el.querySelector(':scope > .sr-deb');
+  [[b, N[0] > 1, T >= 2 || (T === 1 && N[1] < 2)], [d, N[1] > 1, T >= 1]].forEach(([x, two, long]) => { if(!x) return;
+    if(x.classList.contains('sr-2') !== (two && !long)) x.classList.toggle('sr-2', two && !long);
+    if(x.classList.contains('sr-long') !== (two && long)) x.classList.toggle('sr-long', two && long); });
+}
+function srFit(u){
+  const el = u.el, st = document.getElementById('stage'); if(!el || u.hero || u.dead || !st || !el.offsetParent) return;
+  const S0 = st.getBoundingClientRect(), sc = S0.width / 1280 || 1, ur = el.getBoundingClientRect(), k = ur.width / (el.offsetWidth || ur.width) / sc, N = el._srN || [0, 0];
+  const it = el.querySelector(':scope > .intent'), y0 = (ur.top - S0.top) / sc + (it ? it.offsetTop : 0) * k;
+  const H = n => n > 1 ? 42 : n ? 19 : 0, R2 = [el.querySelector(':scope > .sr-buf'), el.querySelector(':scope > .sr-deb')];
+  const ist = R2.reduce((a, x) => a + (x ? x.offsetHeight : 0), 0), soll = H(N[0]) + H(N[1]);     // tatsaechliche Hoehe (die Reihe waechst weich) gegen die Hoehe mit zwei Zeilen
+  const want = (N[0] > 1) + (N[1] > 1), y2 = y0 + (ist - soll) * k, over = SR_TOP - y2;
+  const T = !want || over <= 1 ? 0 : want > 1 && over > (SR_LH - 4) * k + 1 ? 2 : 1;
+  if((el._srT || 0) !== T){ el._srT = T; srLines(el); }
+  /* lange Zeile: beginnt am linken Ende der HP-Leiste (Block-Schild bleibt frei), rueckt aber nie ueber den Buehnenrand; dann etwas mehr Abstand zur Leiste */
+  let eng2 = false;
+  if(T){ const w = srCap(u) * 2 * 23 + 12, bw = u._srW || srRowW(u), l0 = (ur.left - S0.left) / sc + (el.offsetWidth - bw) / 2 * k, dx = Math.min(0, (1274 - (l0 + w * k)) / k); eng2 = dx < -2;
+    el.style.setProperty('--srl', w + 'px'); el.style.setProperty('--srx', dx.toFixed(0) + 'px'); }
+  if(el.classList.contains('sr-lm') !== eng2) el.classList.toggle('sr-lm', eng2);
+  const c = el.querySelector(':scope > .shiftctr');
+  if(c && it){ const eng = y2 - it.offsetTop * k + (T * SR_LH - 58) * k < SR_TOP;
+    const l = eng ? it.offsetLeft + it.offsetWidth + 10 + c.offsetWidth / 2 + 'px' : '', t = eng ? it.offsetTop + 3 + 'px' : '';
+    if(c.style.left !== l) c.style.left = l; if(c.style.top !== t) c.style.top = t; }
+}
+/* Schadensvorschau und Zusatzanzeigen ueber den Helden: benachbarte duerfen sich nicht beruehren, sonst werden sie gerade so weit verkleinert */
+let srStackQ = 0;
+function srStackFit(){
+  if(srStackQ || PREVIEW) return;
+  srStackQ = requestAnimationFrame(() => { srStackQ = 0; try {
+    const st = document.getElementById('stage'), sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
+    const L = heroList().filter(h => h.el && h.el.offsetParent && !h.dead).map(h => h.el.querySelector('.hudstack')).filter(Boolean).flatMap(s => [...s.children]).filter(c => c.offsetParent && c.offsetWidth);
+    const z0 = L.map(c => { const z = c.style.zoom; if(z) c.style.zoom = ''; return z; });
+    const B = L.map(c => c.getBoundingClientRect()), f = L.map(() => 1);
+    for(let i = 0; i < L.length; i++){ const a = B[i], ca = (a.left + a.right) / 2; if(ca - a.width / 2 < x0 + 3 * sc) f[i] = Math.min(f[i], (ca - x0 - 3 * sc) / (a.width / 2));
+      for(let j = 0; j < L.length; j++){ const b = B[j]; if(i === j || L[i].parentNode === L[j].parentNode || a.top >= b.bottom || b.top >= a.bottom) continue; const cb = (b.left + b.right) / 2, soll = (a.width + b.width) / 2 + 3 * sc, ist = Math.abs(ca - cb); if(ist < soll) f[i] = Math.min(f[i], (ist - 3 * sc) / (soll - 3 * sc)); } }
+    L.forEach((c, i) => { const v = f[i] < .995 ? Math.max(.7, f[i]).toFixed(3) : ''; if(c.style.zoom !== v) c.style.zoom = v; });
+  } catch(e){ console.error(e); } });
+}
+{ const _ui = updateIncoming; updateIncoming = function(){ const r = _ui.apply(this, arguments); srStackFit(); return r; }; }
 /* Breite der Reihen = HP-Leiste; aendert sie sich (Bosse, Gleiten), neu zeichnen. Nicht im selben Frame (sonst Schleife) */
 const SR_Q = new WeakSet();   /* 19.12.: Breitenmessung je Einheit in einem rAF gebuendelt (vorher erzwungenes Layout nach jedem updateUnit) */
 function sbFit(u){
   if(!u || !u.el || SR_Q.has(u)) return;
   if(!u.el.style.getPropertyValue('--srw')) u.el.style.setProperty('--srw', srRowW(u) + 'px');
   SR_Q.add(u); requestAnimationFrame(() => { SR_Q.delete(u); try { if(!u.el) return; const bars = u.el.querySelector(':scope > .bars'), w = bars ? bars.offsetWidth : 0;
-    if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); updateUnit(u); } } catch(e){} });
+    if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); u.el.style.setProperty('--srb', w + 'px'); updateUnit(u); }
+    srFit(u); if(u.hero) srStackFit(); } catch(e){} });
 }
 
 { const _uuS = updateUnit; updateUnit = function(u){ const r = _uuS.apply(this, arguments); try { if(!PREVIEW && u && u.el) sbFit(u); } catch(e){} return r; }; }
+
+document.addEventListener('transitionend', ev => { const x = ev.target; if(ev.propertyName !== 'height' || !x.classList || !x.classList.contains('sr-buf')) return; const u = (S.enemies || []).find(e => e.el === x.parentNode); if(u) try { srFit(u); } catch(e){} });
 
 /* Puls bei neuem Buff (kein Schwebetext); Stapel-Zuwachs wie bisher (gxBuffBump) */
 { const _bb = gxBuffBump;

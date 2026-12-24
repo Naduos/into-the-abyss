@@ -376,7 +376,15 @@
 .unit.player>.statuses.sr-buf{margin-bottom:5px}
 .unit.enemy>.statuses.sr-deb:not(:has(.status)){height:0;margin:0 0 4px}
 .unit.sr-hb .hudstack{bottom:calc(100% + 27px)}
+.unit.sr-hb:has(>.sr-buf.sr-2) .hudstack{bottom:calc(100% + 50px)}
 .unit.regrowing>.statuses.sr-row{visibility:hidden}
+.unit>.statuses.sr-row.sr-2{flex-wrap:wrap;row-gap:4px;height:42px}   /* 24.12. Nutzer: zwei Zeilen je Reihe; die Anzeigen darueber rutschen mit (Einheit steht unten) */
+/* breitere Reihen (Elites, Bosse) beginnen wie bei den Helden am linken Ende der HP-Leiste, sonst liegt das erste Symbol auf dem Block-Schild */
+.unit.enemy>.statuses.sr-row:not(.sr-long){left:calc((var(--srw,124px) - var(--srb,var(--srw,124px)))/2)}
+.unit.enemy>.statuses.sr-row.sr-long{width:var(--srl);margin-right:calc(var(--srw,124px) - var(--srl));align-self:flex-start;left:calc(50% - var(--srb,124px)/2 + var(--srx,0px));justify-content:flex-start}
+.unit.sr-lm>.statuses.sr-buf.sr-long{margin-bottom:8px}
+.unit.sr-lm>.statuses.sr-deb.sr-long{margin-top:2px}
+.unit>.statuses.sr-row .sb-chip{flex:none;margin-right:-14px}
 .unit>.statuses.sr-row .status{flex:none;width:20px;height:19px;box-sizing:border-box;border-width:1.5px;border-style:solid}
 .unit>.statuses.sr-row .status.sb-hid{display:none}
 .unit>.statuses.sr-row .status>svg{max-width:100%;max-height:100%}
