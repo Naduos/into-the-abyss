@@ -66,7 +66,11 @@ function turn(T, c){ if(!c.tsx) return T; const g = k => c[k] || 0; T.torso.sx =
       const d = Math.max(0, q.K[1] + 9.3 - 158.6); if(d) for(const k of ['arm', 'fore', 'hand']){ const p = T[k + s]; p.P = [p.P[0], p.P[1] - d]; } } return T; }   // Ellbogen schlaegt auf, nie unter der Bodenlinie
 /* Hebt die ganze Figur (gup), damit im Liegen kein Teil unter die Bodenlinie sinkt */
 function lift(T, d){ if(d) for(const k in T) if(T[k] && T[k].P) T[k] = {...T[k], P:[T[k].P[0], T[k].P[1] - d]}; return T; }
-function solve(c){ const g = k => c[k] || 0, T = HR.arms(lift(turn(body(J, {...c, fry:g('fry') - 4}, {plR:g('plR'), plL:g('plL')}), c), g('gup')), J, {vR:c.bfr, vL:c.bfl}), hd = T.head;
+/* Sperre (Regel 1h): haengt der Unterarm, bleibt der Oberarm unten (hoechstens MX Grad gehoben). Nie Ellbogen auf Schulterhoehe und die Hand darunter, egal welche Karte die Hand dorthin fuehrt.
+   Die Hand bleibt, wo sie ist; der Oberarm senkt sich und erscheint dafuer etwas verkuerzt (Ellbogen zeigt nach hinten). Stufenlos: hebt sich die Hand ueber den Ellbogen, oder zeigt der Unterarm nach aussen, gibt die Sperre nach. fix() haelt sie auch in Uebergaengen (H.tame) */
+const MX = {R:46, L:70}, low = T => { for(const s of ['R', 'L']){ const S = T['arm' + s].P, W = T['hand' + s].P, K = T['fore' + s].P, m = s === 'R' ? 1 : -1, r = T.torso.a || 0, A = HR.len(J['sh' + s], J['el' + s]), B = Math.max(HR.len(J['el' + s], J['ha' + s]), HR.len(K, W)), l = HR.len(S, K); let u = m * (HR.ang(S, K) - 90 - r); u = ((u + 540) % 360 + 360) % 360 - 180; if(u < -140) u += 360;
+  let q = Math.max(0, Math.min(1, ((W[1] - K[1]) / (HR.len(K, W) || 1) - .4) / .3)); if(u <= MX[s] || q <= 0) continue; const w = HR.sub(W, S); for(let i = 0; i < 12; i++, q *= .85){ const e = HR.rot([1, 0], 90 + r + m * (u + (MX[s] - u) * q)), p = w[0] * e[0] + w[1] * e[1], D = p * p - (w[0] * w[0] + w[1] * w[1] - B * B); if(D < 0) continue; const h = Math.sqrt(D), n = Math.min(l, p + h); if(n < Math.min(l, .5 * A) - .01 || n < p - h - .01) continue; HR.limb(T, s, J, S, HR.add(S, [e[0] * n, e[1] * n]), W); break; } } return T; };
+function solve(c){ const g = k => c[k] || 0, T = low(HR.arms(lift(turn(body(J, {...c, fry:g('fry') - 4}, {plR:g('plR'), plL:g('plL')}), c), g('gup')), J, {vR:c.bfr, vL:c.bfl})), hd = T.head;
   for(const s of ['R', 'L']){ T['hand' + s].a = HR.elle(T, s) + g((s === 'R' ? 'r' : 'l') + 'a'); T['short' + s] = {p:J['hip' + s], P:T['thigh' + s].P, a:T['thigh' + s].a}; delete T['elb' + s]; delete T['pau' + s]; delete T['knee' + s]; }
   T.pelv = {p:J.pel, P:T.hips.P, a:g('pr') + g('tw') * (.35 + .55 * Math.min(1, g('tsx') * 3)), sx:1 - g('tsx') * .9};
   const cl = v => Math.max(0, Math.min(1, v)), dz = cl(g('daz')), ld = cl(g('lid')), jw = cl(g('jaw') * 3), dd = cl(g('ded'));
@@ -78,7 +82,7 @@ function solve(c){ const g = k => c[k] || 0, T = HR.arms(lift(turn(body(J, {...c
   T.shw = {p:[60, 157], P:[60 + g('hx') * .5 + g('shx'), 157], a:0, sx:1 + g('shs')};
   return T; }
 const add = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'knockout', arms:1, face:[['eye', 'daz']], T:2.8, J, solve, svg,
+const FIG = {key:'knockout', arms:1, fix:low, face:[['eye', 'daz']], T:2.8, J, solve, svg,
   /* Federn im Stand: zwei Wipper je Atemzug, Gewicht pendelt zwischen den Beinen, die Fauste kreisen leicht */
   breath(c, k){ const w = c.ph * W, b = (1 - Math.cos(w)) / 2, bo = (1 - Math.cos(w * 2)) / 2; add(c, 'hx', 1.8 * Math.sin(w) * k); add(c, 'hy', (2.2 * bo - .4) * k); add(c, 'tw', 1.1 * Math.sin(w - .4) * k); add(c, 'ts', .02 * b * k); add(c, 'hd', -1.6 * Math.sin(w - .8) * k); add(c, 'hdy', .8 * bo * k); add(c, 'sur', (.7 * b) * k); add(c, 'sul', (.7 * b) * k);
     add(c, 'rx', 1.1 * Math.sin(w * 2 - .6) * k); add(c, 'ry', 1.3 * Math.cos(w * 2 - .9) * k); add(c, 'lx', 1.5 * Math.sin(w * 2 + 1) * k); add(c, 'ly', 1.6 * Math.cos(w * 2 + .6) * k); add(c, 'fra', 3 * Math.sin(w) * k); const q = c.ph % 1; add(c, 'lid', (q > .6 && q < .65 ? 1 : 0) * k); },

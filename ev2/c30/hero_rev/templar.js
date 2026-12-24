@@ -71,7 +71,7 @@ function svg(){ const g = k => `url(#tpl${k})`;
   const cuff = (x, y) => form(`M${x - 8.4} ${y - 9} Q${x} ${y - 12.6} ${x + 8.8} ${y - 8.4} L${x + 7.4} ${y - 1} Q${x} ${y - 3.6} ${x - 6.8} ${y - 1.4}Z`, g('B'), sd(`M${x + 1} ${y - 14} V${y} H${x + 12} V${y - 14}Z`, .22) + L(`M${x - 7.8} ${y - 6.4} Q${x} ${y - 9.6} ${x + 8.2} ${y - 6}`, '#6e6a5a', 1.1), 1.9);
   const armR = part('armR', seg(J.shR, J.elR, 10.4, 8.8, g('S'), {sh:-1, in:q => L(`M${q(.62, 1)} Q${q(.74, 0)} ${q(.62, -1)}`, LN, 1.2, .8)}));
   const foreR = part('foreR', tn(12, 99, -72, 11, 3, 2.4, [0, .8, 1, 1.2]) + tn(10.4, 106, -84, 11, 3, 2.4, [0, 0, .85, 1.1]) + seg(J.elR, J.haR, 8.8, 7.6, g('S'), {join:1, sh:-1}) + at(J.haR[0], J.haR[1], 10, 1, cuff(0, 0)));
-  const elbR = part('elbR', up(form('M11.4 90 Q17 82 26.4 85.6 Q30.6 91.4 27.6 98.6 Q19 102.6 12.4 98Z', g('B'), sd('M21 80 V104 H34 V80Z', .22) + hl('M14.6 91 Q17.6 87 21.4 87', 1.2, .34), 2) + thorn(13.4, 93.4, -78, 8, 2.7, GO), -5));
+  const elbR = part('elbR', up(form('M11.4 90 Q17 82 26.4 85.6 Q30.6 91.4 27.6 98.6 Q19 102.6 12.4 98Z', g('B'), sd('M21 80 V104 H34 V80Z', .22) + hl('M14.6 91 Q17.6 87 21.4 87', 1.2, .34), 2), -5)), elbD = part('elbD', up(thorn(13.4, 93.4, -78, 8, 2.7, GO), -5));   // Dorn eigenes Teil: steht immer an der Aussenseite des Knicks
   const hx = J.haR[0], hy = J.haR[1];
   const hammer = `<g class="pl-hammer">${form(`M${hx - 3.4} 82 H${hx + 3.4} V142 H${hx - 3.4}Z`, g('H'), L(`M${hx - 3.4} 93 l6.8 3 M${hx - 3.4} 97.4 l6.8 3 M${hx - 3.4} 101.8 l6.8 3 M${hx - 3.4} 121 l6.8 3 M${hx - 3.4} 125.4 l6.8 3`, '#24140e', 1.5, .85), 2)}
     ${form(`M${hx - 4.8} 77.4 Q${hx} 72.4 ${hx + 4.8} 77.4 L${hx + 4.2} 83 H${hx - 4.2}Z`, g('B'), sd(`M${hx + .6} 70 V86 H${hx + 8} V70Z`, .24), 1.8)}
@@ -100,14 +100,20 @@ function svg(){ const g = k => `url(#tpl${k})`;
     `);
   const fx = part('ring', EL(HB[0], 156, 30, 5.4, 'none', 0, ` stroke="${GOl}" stroke-width="1.6"`), {op:0}) + part('crk', at(HB[0], 156.4, 0, 1, [['M-3 0 L-12 2.4 L-19 .4 L-29 3', 0], ['M3 0 L12 2.8 L19 .4 L30 2.6', 0], ['M-12 2.4 L-15 6 M12 2.8 L16 6.4', 0]].map(([d]) => L(d, '#17100e', 3) + L(d, '#ffc85a', 1.3)).join('')), {op:0});
   const dust = part('dust', [[-16, 0, 5], [-8, -3, 4], [15, -1, 5.4], [8, -4, 3.6], [23, 1, 3.4], [-24, 1, 3.4]].map(([x, y, r]) => C(HB[0] + x, 154 + y, r, '#8a7a66') + C(HB[0] + x - r * .2, 153.4 + y - r * .2, r * .6, '#b4a48c')).join(''), {op:0});
-  return defs + `<g class="pl-sh a3-sh">${EL(62, 157.4, 60, 6.4, '#000', 0, ' opacity=".4"')}</g>` + part('all', '') + cape + armL + leg('L') + leg('R') + tab + torso + pauL + head + fx + part('hamH', hammer) + armR + foreR + elbR + handR + pauR + VN.map((v, i) => [2, 1, 0].map(j => part(`v${i}${j}`, v[j].svg, {op:0})).join('')).join('') + shield + dust; }
+  return defs + `<g class="pl-sh a3-sh">${EL(62, 157.4, 60, 6.4, '#000', 0, ' opacity=".4"')}</g>` + part('all', '') + cape + armL + leg('L') + leg('R') + tab + torso + pauL + head + fx + part('hamH', hammer) + armR + foreR + elbR + elbD + handR + pauR + VN.map((v, i) => [2, 1, 0].map(j => part(`v${i}${j}`, v[j].svg, {op:0})).join('')).join('') + shield + dust; }
 
 /* ---------- Steuerung ---------- */
+const JR = {...J, haL:null};
 function solve(c){ let T = body(J, c, {plR:1, plL:1}); for(let i = 0; i < 40 && T.kneeR.P[1] > 146.6; i++){ c = {...c, frx:(c.frx || 0) - .7}; T = body(J, c, {plR:1, plL:1}); }   // Knie bleibt auf dem Boden
   const H = T.torso, g = k => c[k] || 0;
   /* Hammer: sitzt in der Hand (dro = 1: losgelassen, faellt nach eigenen Spuren) */
   const R = T.handR; if(c.dro){ T.hamH = {p:HB, P:[HB[0] + g('mx'), HB[1] + g('my')], a:g('ma')}; } else T.hamH = {p:R.p, P:R.P, a:R.a};
-  const a1 = ((T.armR.a + 540) % 360) - 180; T.pauR.a += .3 * Math.max(0, Math.min(30, a1 - 12));   // Oberarm kommt hoch: die Platte kippt mit, der Arm bleibt unter ihrer Kante
+  /* Hammerarm: die Hand (und mit ihr der Hammer) bleibt, wo sie ist; der Ellbogen haengt darunter bzw. dahinter, der Oberarm steht nie waagerecht ueber einem haengenden Unterarm (Regel 1h). Schildarm wie gezeichnet */
+  const p0 = T.pauR.a + .3 * Math.max(0, Math.min(30, ((T.armR.a + 540) % 360) - 192)), u0 = Math.max(0, Math.min(1, (T.armR.P[1] + 22 - R.P[1]) / 26)), up = u0 * u0 * (3 - 2 * u0);   // Hand auf Schulterhoehe und darueber: die Platte kippt mit hoch
+  HR6.arms(T, JR, {R:{lo:36, hi:190}}); const nz = x => ((x + 540) % 360 + 360) % 360 - 180, a1 = nz(HR6.ang(T.armR.P, T.foreR.P) - HR6.ang(J.shR, J.elR)), a2 = HR6.elle(T, 'R'); T.elbR = {p:J.elR, P:T.foreR.P, a:a1 + nz(a2 - a1) / 2}; const sd = Math.max(-1, Math.min(1, (24 - nz(a2 - a1)) / 18)); T.elbD = {...T.elbR, a:T.elbR.a + 22 * (1 - sd), sx:sd};
+  if(!c.dro){ const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, q = nz(R.a + 90 - Math.atan2(R.P[1] - T.foreR.P[1], R.P[0] - T.foreR.P[0]) * 180 / Math.PI), w = sm((32 - R.P[1] + T.armR.P[1]) / 12) * sm((4 - R.P[0] + T.armR.P[0]) / 12) * sm((12 - q) / 26) * sm((q + 75) / 20);   // gehobene Hand: der Stiel liegt quer in der Faust, nie in einer Linie mit dem Unterarm (Regel 1f); im Treffer und in Ruhe unveraendert
+    R.a -= w * Math.max(0, 48 + q); T.hamH.a = R.a; } T.pauR.a = g('tw') * .8 + g('par') + a1 * .16;
+  T.pauR.a += .3 * Math.max(0, Math.min(30, a1 - 12)); T.pauR.a += (p0 - T.pauR.a) * up;   // Oberarm kommt hoch: die Platte kippt mit, der Arm bleibt unter ihrer Kante
   T.tsh = {p:[0, 0], P:[0, 0], a:0, sx:1 - g('tsr'), sy:1 - g('tsr')};   // Dornen der oberen Schildkante, weichen im Eid dem gesenkten Haupt
   R.a = c.dro ? g('ha') : R.a; T.shield = {p:J.haL, P:T.handL.P, a:T.handL.a}; delete T.handL; delete T.elbL;
   T.tab = skirt(64, 157, 99, g('hx'), g('hy'), g('cloth') * .7);
@@ -116,7 +122,7 @@ function solve(c){ let T = body(J, c, {plR:1, plL:1}); for(let i = 0; i < 40 && 
   T.gold = {op:g('gold')}; T.goldb = {op:1 - g('god')}; T.eye = {op:c.eye == null ? 1 : 1 + c.eye}; T.dust = {p:HB, P:[HB[0] + g('dux'), HB[1]], a:0, sx:.4 + g('dus'), sy:.4 + g('dus') * .9, op:g('duo')}; T.ring = {p:[HB[0], 156], P:[HB[0], 156], a:0, sx:.2 + g('rs'), sy:.2 + g('rs'), op:g('ro')}; T.crk = {p:[HB[0], 156], P:[HB[0] + g('cx'), 156], a:0, sx:.15 + g('cs'), sy:1, op:g('co')};
   return T; }
 const W = Math.PI * 2;
-const FIG = {key:'templar', T:4, J, solve, svg,
+const FIG = {key:'templar', T:4, J, solve, svg, arms:1,
   breath(c, k){ const s = Math.sin(c.ph * W), b = (1 - Math.cos(c.ph * W)) / 2; c.hy = (c.hy || 0) - .25 * b * k; c.ts = (c.ts || 0) + .016 * b * k; c.sur = (c.sur || 0) + .55 * b * k; c.sul = (c.sul || 0) + .35 * b * k; c.hdy = (c.hdy || 0) + .3 * b * k; c.hd = (c.hd || 0) + .9 * Math.sin(c.ph * W - .9) * k; c.tw = (c.tw || 0) + .35 * s * k;
     c.cw = [0, 1, 2].map(i => (1.5 + (i === 0 ? .7 : 0)) * Math.sin(c.ph * W - .8 - i * .7) * k); c.gold = (c.gold || 0) + (.12 + .16 * b) * k; },
   lag:{cape:{src:c => (c.hx || 0) + (c.tw || 0) * .8, w:7, z:.34, g:1.5}, cloth:{src:c => (c.hx || 0), w:9, z:.4, g:1.1}},
@@ -145,7 +151,7 @@ C_.oath = {D:4.4, ev:[[1.5, 'glow']], tr:{ tsr:[[0, 0], [.25, 0], [.7, 1, 's'], 
 C_.death = {D:3.6, hold:true, calm:[[0, 0], [1.4, 1]], ev:[[1, 'thud'], [1.3, 'clank'], [2.3, 'thud']], tr:{
   hx:[[0, 0], [.18, -4, 'o'], [.55, -2.6], [1, 3, 'i'], [1.6, 2], [2.3, .6, 'i'], [2.6, 1]], hy:[[0, 0], [.18, .8, 'o'], [.55, 1], [1, 20, 'i'], [1.12, 18.6, 'o'], [1.75, 17], [2.3, 25.6, 'i'], [2.46, 24.6, 'o'], [2.7, 25]],
   tw:[[0, 0], [.18, -7, 'o'], [.55, -5], [1, 5, 'i'], [1.2, 3], [1.75, 0], [2.3, 10, 'i'], [2.46, 8.4], [2.8, 9.4]], hd:[[0, 0], [.18, -12, 'o'], [.6, -8], [1, 6], [1.2, 11], [1.75, -4], [1.9, -4], [2.34, 16, 'i'], [2.5, 12], [2.9, 15]], hdy:[[0, 0], [1.75, 0], [2.34, 4.6, 'i'], [3.6, 5]], hdx:[[0, 0], [1.75, 0], [2.34, -4.4], [3.6, -4.4]],
-  kfr:[[0, 0], [.1, 1, 'h'], [3.6, 1]], frx:[[0, 0], [.55, 0], [1, -13, 'i'], [3.6, -13]], fry:[[0, 0], [.55, 0], [.9, -7.5, 'i'], [1, -9], [3.6, -9]], fra:[[0, 0], [.55, 0], [1, 48, 'i'], [3.6, 48]],
+  frx:[[0, 0], [.55, 0], [1, 20, 'i'], [3.6, 20]], fry:[[0, 0], [.55, 0], [.9, -7, 'i'], [1, -6.4], [3.6, -6.4]], fra:[[0, 0], [.55, 0], [1, -40, 'i'], [3.6, -40]],
   rx:[[0, 0], [.2, -5], [.5, -4], [1, 6, 'i'], [1.7, 9], [2.3, 7, 'i'], [2.46, 5], [3.6, 6]], ry:[[0, 0], [.2, -8], [.5, -2], [1, 24, 'i'], [1.7, 22], [2.3, 31, 'i'], [2.46, 30], [3.6, 30.6]], pfr:[[0, 0], [.3, 0], [.5, 1], [3.6, 1]], ha:[[0, 0], [.4, 12], [1, 24], [2.3, -8], [3.6, -8]],
   dro:[[0, 0], [.3, 1, 'h'], [3.6, 1]], ma:[[0, 0], [.3, 0], [.55, 4], [1.28, 91, 'i'], [1.4, 86, 'o'], [1.52, 90, 'i'], [3.6, 90]], mx:[[0, 0], [.3, 0], [1.28, -8], [3.6, -8]], my:[[0, 0], [.3, 0], [1.28, -18, 'i'], [3.6, -18]],
   ly:[[0, 0], [.18, -1.6], [.4, 0, 'i'], [3.6, 0]], la:[[0, 0], [.18, -3], [.4, 0, 'i'], [2.3, 0], [2.42, 2, 'o'], [2.7, 1.2], [3.6, 1.2]],
