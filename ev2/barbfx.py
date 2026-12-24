@@ -2,7 +2,7 @@
 # lange dunkle Lederwicklung mit Stahlringen, Dorn-Knauf). Avatar, Avatar-Animation (Blut tropft von der Klinge,
 # Glanz läuft alle 7 s über die Klingen), Angriff (Überkopf-Hieb
 # mit Bogen-Spur, Klinge gräbt sich ein). Ruhe-Moment und Tod: art4/barbarian.js.
-# Zusätzlich: Krit/Assassinate-Wackeln + Hit-Stop höchstens 1× pro 0,6 s, weitere Krits nur große Zahl.
+# Zusätzlich: Krit-Wackeln + Hit-Stop höchstens 1× pro 0,6 s, weitere Krits nur große Zahl.
 import re
 
 def axe(haft=178, blood=False, sheen=None, flat_scale=1):
@@ -64,6 +64,6 @@ if "o.origin" not in s:
     s = s.replace('  icon(t, html, kf, dur, o = {}){ return AX.go(AX.put(t, html, o), kf, dur, o); },',
                   '  icon(t, html, kf, dur, o = {}){ const e = AX.put(t, html, o); if(o.origin) e.style.transformOrigin = o.origin; return AX.go(e, kf, dur, o); },', 1)
 
-# ---- Krit/Assassinate: Wackeln + Hit-Stop höchstens 1× pro 0,6 s, weitere nur große Zahl
-rep("  u._bigHit = performance.now(); u._bigA = assn;\n",
-    "  u._bigHit = performance.now(); u._bigA = assn;\n  if(performance.now() - (window.GX_SHAKE_T || 0) < 600) return;   // innerhalb 0,6 s: nur die große Zahl\n  window.GX_SHAKE_T = performance.now();\n")
+# ---- Krit: Wackeln + Hit-Stop höchstens 1× pro 0,6 s, weitere nur große Zahl
+rep("  u._bigHit = performance.now(); u._bigA = false;\n",
+    "  u._bigHit = performance.now(); u._bigA = false;\n  if(performance.now() - (window.GX_SHAKE_T || 0) < 600) return;   // innerhalb 0,6 s: nur die große Zahl\n  window.GX_SHAKE_T = performance.now();\n")

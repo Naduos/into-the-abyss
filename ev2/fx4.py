@@ -45,7 +45,7 @@ rep("  if(u.hero && inCombat()) try { if(!PREVIEW) AUDIO.sfx('block'); } catch(e
 rep("floatText(u, '+' + amount + ' Block', 'blk'); updateUnit(u);\n}", "floatText(u, '+' + amount + ' Block', 'blk'); updateUnit(u); if(inCombat()) try { gxBlockFx(u); } catch(e){}\n}")
 # Crit / Assassinate über floatText erkennen, größere Schadenszahl
 rep("function floatText(u, text, cls){ if(PREVIEW) return;\n  if(!u.el) return;\n  const f = document.createElement('div');\n  f.className = 'float ' + cls; f.textContent = text;",
-    "function floatText(u, text, cls){ if(PREVIEW) return;\n  if(!u.el) return;\n  if(text === 'CRIT!' || text === 'ASSASSINATE!'){ try { gxCritFx(u, text === 'ASSASSINATE!'); } catch(e){} }\n  const f = document.createElement('div');\n  f.className = 'float ' + cls + (/^-\\d/.test(text) && u._bigHit && performance.now() - u._bigHit < 600 ? ' bighit' + (u._bigA ? ' bigA' : '') : ''); f.textContent = text;")
+    "function floatText(u, text, cls){ if(PREVIEW) return;\n  if(!u.el) return;\n  if(text === 'CRIT!'){ try { gxCritFx(u); } catch(e){} }\n  const f = document.createElement('div');\n  f.className = 'float ' + cls + (/^-\\d/.test(text) && u._bigHit && performance.now() - u._bigHit < 600 ? ' bighit' + (u._bigA ? ' bigA' : '') : ''); f.textContent = text;")
 # Mischen
 rep("    if(!h.draw.length){ if(!h.discard.length) break; h.draw = shuffle(h.discard); h.discard = []; }", "    if(!h.draw.length){ if(!h.discard.length) break; const nShuf = h.discard.length; h.draw = shuffle(h.discard); h.discard = []; try { gxShuffleFx(h, nShuf); } catch(e){} }")
 # Boss-Auftritt
@@ -84,16 +84,16 @@ function gxBlockFx(u){
   sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 10px rgba(90,170,255,.9)) brightness(1.15)', offset:.35}, {filter:'none'}], {duration:620});
   setTimeout(() => { sh.remove(); sw.remove(); }, 720);
 }
-function gxCritFx(u, assn){
+function gxCritFx(u){
   if(gxOff() || !u.el) return;
-  u._bigHit = performance.now(); u._bigA = assn;
-  try { AUDIO.sfx('critfx', {a:assn}); } catch(e){}
+  u._bigHit = performance.now(); u._bigA = false;
+  try { AUDIO.sfx('critfx'); } catch(e){}
   const st = $('#stage'); st.classList.add('gx-hitstop'); setTimeout(() => st.classList.remove('gx-hitstop'), 85);
   const ar = $('#arena'); ar.animate([{transform:'translate(0,0)'}, {transform:'translate(-7px,4px)'}, {transform:'translate(6px,-4px)'}, {transform:'translate(-4px,2px)'}, {transform:'translate(2px,-1px)'}, {transform:'translate(0,0)'}], {duration:260, delay:85});
-  const sl = document.createElement('i'); sl.className = 'gx-critslash' + (assn ? ' a' : ''); u.el.appendChild(sl);
+  const sl = document.createElement('i'); sl.className = 'gx-critslash'; u.el.appendChild(sl);
   sl.animate([{transform:'translate(-50%,-50%) rotate(-28deg) scaleX(0)', opacity:1}, {transform:'translate(-50%,-50%) rotate(-28deg) scaleX(1)', opacity:1, offset:.35}, {transform:'translate(-50%,-50%) rotate(-28deg) scaleX(1.1)', opacity:0}], {duration:380, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
   setTimeout(() => sl.remove(), 420);
-  const fl = document.createElement('i'); fl.className = 'gx-critflash' + (assn ? ' a' : ''); u.el.appendChild(fl);
+  const fl = document.createElement('i'); fl.className = 'gx-critflash'; u.el.appendChild(fl);
   fl.animate([{opacity:0, transform:'translate(-50%,-50%) scale(.4)'}, {opacity:1, transform:'translate(-50%,-50%) scale(1)', offset:.2}, {opacity:0, transform:'translate(-50%,-50%) scale(1.6)'}], {duration:420, fill:'forwards'}); setTimeout(() => fl.remove(), 450);
 }
 let gxShufT = 0;
@@ -149,11 +149,9 @@ rep("function gxAfter(){", JS4)
 rep(".gxfx{position:fixed;inset:0;z-index:9998;pointer-events:none}", """.gxfx{position:fixed;inset:0;z-index:9998;pointer-events:none}
 #stage.gx-hitstop *,#stage.gx-hitstop{animation-play-state:paused!important}
 .float.bighit{font-size:44px;color:#ffe06a;text-shadow:0 0 10px rgba(255,120,40,.9),0 3px 0 #6a1a00,0 0 2px #000;animation-duration:1.1s}
-.float.bighit.bigA{color:#ffd0ff;text-shadow:0 0 12px rgba(200,90,255,.95),0 3px 0 #3a0a5a,0 0 2px #000}
+.float.bighit.bigA{color:#f1dcff;text-shadow:0 3px 0 #2a0d4a,2px 0 0 #1a0a2c,-2px 0 0 #1a0a2c,0 -2px 0 #1a0a2c}
 .gx-critslash{position:absolute;left:50%;top:48%;width:190px;height:7px;border-radius:4px;pointer-events:none;z-index:25;transform-origin:50% 50%;background:linear-gradient(90deg,transparent,#fff 30%,#ffd06a 60%,transparent);box-shadow:0 0 14px #ff8a3a,0 0 4px #fff}
-.gx-critslash.a{background:linear-gradient(90deg,transparent,#fff 30%,#e08aff 60%,transparent);box-shadow:0 0 14px #b04aff,0 0 4px #fff}
 .gx-critflash{position:absolute;left:50%;top:48%;width:170px;height:170px;border-radius:50%;pointer-events:none;z-index:24;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,170,60,.45) 35%,transparent 70%)}
-.gx-critflash.a{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(190,90,255,.5) 35%,transparent 70%)}
 .gx-hplus{position:absolute;left:80%;top:30%;z-index:24;pointer-events:none;width:34px;height:34px}
 .gx-hplus b{position:absolute;inset:0;background:#5aff8a;clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%);filter:drop-shadow(0 0 6px #3aff7a)}
 .gx-hplus::before{content:'';position:absolute;inset:-3px;background:#0a4a1a;clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%)}
