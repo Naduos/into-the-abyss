@@ -93,7 +93,7 @@ function svg(){
 const pose = (h, T) => h.replace(/<g data-hp="([^"]+)"/g, (m, k) => { const t = T[k]; return !t || !t.P ? m : `${m} transform="translate(${q(t.P)}) rotate(${n(t.a || 0)})${t.k ? ` skewX(${n(t.k)})` : ''} scale(${n(t.sx == null ? 1 : t.sx)} ${n(t.sy == null ? 1 : t.sy)}) translate(${n(-t.p[0])} ${n(-t.p[1])})"`; });
 /* ---------- Steuerung ---------- */
 const PIN = [7.04, -11.7], EYEL = 15.6;   // Fadenpunkt an der Zupfhand, Abstand Griff - Oehr
-function solve(c){ const g = k => c[k] || 0, T = body(J, c), ph = c.ph * W2, H = T.torso, hd = T.head, cl = g('cloth'), hr = g('hair');
+function solve(c){ const g = k => c[k] || 0, T = HR.arms(body(J, c), J), ph = c.ph * W2, H = T.torso, hd = T.head, cl = g('cloth'), hr = g('hair');
   /* Mond schwebt fuer sich */
   const mo = {p:M, P:[M[0] + g('mox'), M[1] + 1.1 * Math.sin(ph - .6) + g('moy')], a:g('moa') + .5 * Math.sin(ph), sx:1 + g('mos'), sy:1 + g('mos')}; T.moon = mo; T.web = {p:HUB, P:HUB, a:0, sx:1 + g('wbs'), sy:1 + g('wbs'), op:g('rip') > .5 ? 0 : 1}; T.web2 = {op:g('rip') > .5 ? 1 : 0}; T.mgl = {op:lim(1 + Math.min(0, g('eo')))}; T.eg = {op:lim(g('eg'))};
   FE.forEach(([x, y], i) => T['fe' + i] = {p:[x, y], P:on(mo, [x, y]), a:3.4 * Math.sin(ph - .8 - i * .5) - cl * .4 + g('fea') * (i < 3 ? 1 : -1), sx:1 + g('mos'), sy:1 + g('mos')});
@@ -121,7 +121,7 @@ function solve(c){ const g = k => c[k] || 0, T = body(J, c), ph = c.ph * W2, H =
   T.shw = {p:[60, 157], P:[60 + g('shx'), 157], a:0, sx:1 + g('shs'), sy:1 + g('shs')};
   return T; }
 const ad = (c, k, v) => { c[k] = (c[k] || 0) + v; };
-const FIG = {key:'dreamweaver', hard:/^(hand|hd|lid|m[tOS]|tk|th|ts_|web|gr|ghF|gh0|pf|glt|drp|crF|crown)/, T:4.6, J, solve, svg,
+const FIG = {key:'dreamweaver', arms:1, hard:/^(hand|hd|lid|m[tOS]|tk|th|ts_|web|gr|ghF|gh0|pf|glt|drp|crF|crown)/, T:4.6, J, solve, svg,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; ad(c, 'ts', .018 * b * k); ad(c, 'tw', .5 * Math.sin(w - .4) * k); ad(c, 'hd', 1.2 * Math.sin(w - .9) * k); ad(c, 'ry', -1.4 * b * k); ad(c, 'ly', -1.6 * Math.sin(w - .7) * k); ad(c, 'la', 1.4 * Math.sin(w - .7) * k); ad(c, 'sag', 2 * Math.sin(w * 1 - 1) * k); const p = c.ph % 1; ad(c, 'lid', (p > .56 && p < .59 ? 1 : 0) * k); },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .4, w:7.4, z:.26, g:1.4}, hair:{src:c => (c.hx || 0) + (c.tw || 0) * .8 + (c.hd || 0) * .6, w:6.4, z:.26, g:1.1}}, clips:{}};
 const K = FIG.clips, CALM = D => [[0, 0], [.35, .8], [D - .55, .8], [D, 0]];

@@ -36,8 +36,6 @@ _i = s.index('  A.spirit = {\n'); _j = s.index('\n', s.index('  A.spiritIcon = '
 s = s[:_i] + "  A.spirit = {}; SP6.KEYS.forEach(k => { A.spirit[k] = () => SP6.head(k); }); A.spiritIcon = (k, w = 40) => SP6.icon(k, w);   // Koepfe: c30/hero_rev/spirits.js\n" + s[_j:]
 _hcut('function m2Vis(u, el){', '\n}\n')
 R("    m2Vis(u, el); m2Hud(u);", "    m2Hud(u);")
-_hcut('const M2_RAVEN_FRONT = c =>', 'const M2_MASKS = {', keep_end=True); _hcut('const M2_MASKS = {', '\n};\n')
-R("M2_MASKS[k] ? M2_MASKS[k](col) : (M2_ART.spirit[k] || (() => ''))(col)", "SP6.head(k)")
 s = s.replace("(h.el.querySelector('.m2spirit') || h.el)", "(h.el.querySelector('.sprite') || h.el)")
 R("h.el.querySelector('.m2spirit'); if(g){", "h.el.querySelector('.m2spi'); if(g){")
 _hline(r'^\.m2spirit[^\n]*\n', s.count('\n.m2spirit')); _hline(r'^\.m2aura[^\n]*\n', s.count('\n.m2aura'))
