@@ -1,0 +1,7 @@
+/* Kartenschau: nur die Buehne zaehlt. Hand, Stapel und Knoepfe des Spiels sind unsichtbar (nicht entfernt: Effekte messen ihre Lage) */
+#stage{transition:opacity .18s}
+body.kv-load #stage{opacity:0}
+#titleScreen{display:none!important}
+#endTurn,#hud,#invBtn,#glossBtn,#heroSwitch,#hand,#handOwner,#drawPile,#discardPile,#vanishPile{visibility:hidden!important;pointer-events:none!important}
+#hand *,#hud *,#drawPile *,#discardPile *,#vanishPile *{visibility:hidden!important}
+#arena{pointer-events:none!important}

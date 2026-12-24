@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kartenanimationen</title>
+<meta name="claude:search" content="Into the Abyss: Vorschau aller Kartenanimationen. Man wählt Klasse und Subklasse, sieht die Karten nach Seltenheit sortiert und klickt eine Karte an, um ihre Animation im echten Kampf mit einem Mitspieler und drei Gegnern abzuspielen. Dunkle Seite mit großer Kampfbühne und Kartenbildern.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1424;--deep:#110c19;--up:#2a2038;--line:#43345a;--ink:#f3edf8;--dim:#b9a9cb;--hot:#e2577a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1{font:700 30px/1.05 "Alegreya SC",Georgia,serif;margin:0}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
+.stage{position:relative;width:100%;max-width:max(480px,calc(56vh*1280/545));aspect-ratio:1280/545;margin:auto;background:#07060a;overflow:hidden}
+iframe{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;border:0;display:block}
+.stage.voll{aspect-ratio:16/9;max-width:max(480px,calc(70vh*16/9))}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#110c19;font-size:19px}
+#wait[hidden]{display:none}
+#bar{width:min(300px,60vw);height:6px;border-radius:3px;background:var(--up);overflow:hidden;margin:auto}
+#bar i{display:block;height:100%;width:0;background:var(--hot);transition:width .2s}
+.now{display:flex;align-items:center;gap:6px 14px;padding:6px 16px;flex-wrap:wrap}
+#title{font-weight:700;font-size:20px;flex:1 1 170px;line-height:1.15}
+#title small{display:block;font-weight:500;font-size:15px;color:var(--dim)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl button,select{border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--up);min-height:44px;font:inherit;font-size:16px;color:var(--ink)}
+.ctl button.go{background:var(--hot);border-color:var(--hot);color:#1b0710;font-weight:700}
+.ctl button:disabled{opacity:.45;cursor:default}
+.ctl button[aria-pressed=false]{color:var(--dim)}
+main{padding:20px max(16px,3vw) 60px;max-width:1300px;margin:auto}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pick button{padding:0 14px;border-radius:8px;background:var(--up);font-weight:500}
+.pick button[aria-pressed=true]{background:var(--ink);color:#1a1424;font-weight:700}
+#specs button{background:none;border:1px solid var(--line)}
+#specs button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1b0710}
+#find{width:100%;max-width:340px;margin-top:16px;padding:0 14px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font:inherit}
+section h2{font:700 23px/1.1 "Alegreya SC",Georgia,serif;margin:28px 0 10px;color:var(--c);display:flex;gap:10px;align-items:baseline}
+section h2 span{font:500 16px "Alegreya Sans",sans-serif;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px}
+.grid button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;text-align:left;padding:7px;border-radius:9px;background:var(--up);border:1px solid transparent;line-height:1.15;font-size:16px;overflow-wrap:anywhere}
+.grid img,.grid .no{width:54px;height:54px;border-radius:6px;background:var(--deep);display:block}
+.grid small{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+@media(hover:hover){.grid button:hover{border-color:var(--c)}}
+.grid button[aria-current=true]{border-color:var(--c);background:#3a2c4e}
+#none{color:var(--dim)}
+@media(max-width:620px){.now{padding:6px 10px}#title{flex-basis:100%}.ctl{width:100%;flex-wrap:nowrap}.ctl button,.ctl select{flex:1 1 auto;padding:0 8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid button{grid-template-columns:42px 1fr;gap:8px;font-size:15px}.grid img,.grid .no{width:42px;height:42px}h1{font-size:26px}}
+@media(max-height:560px){.top{position:static}}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="stage"><iframe id="game" title="Kampfbühne" allow="autoplay"></iframe><div id="wait" role="status"><span id="waitT">Das Spiel wird geladen</span><div id="bar"><i></i></div></div></div>
+  <div class="now"><div id="title" aria-live="polite">Karte wählen<small>Ein Klick spielt sie aus</small></div>
+    <div class="ctl"><select id="form" aria-label="Gestalt" hidden></select><button id="sound" aria-pressed="true">Ton an</button><button id="prev" aria-label="Vorige Karte">Zurück</button><button id="next" aria-label="Nächste Karte">Weiter</button><button id="again" class="go" disabled>Nochmal</button></div></div>
+</div>
+<main>
+  <h1>Kartenanimationen</h1>
+  <div class="pick" id="classes" role="group" aria-label="Klasse"></div>
+  <div class="pick" id="specs" role="group" aria-label="Subklasse"></div>
+  <input id="find" type="search" placeholder="Karte suchen" aria-label="Karte suchen">
+  <div id="list"></div>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i), G = $('game');
+const RAR = [['common','Common','#cfd6e0'],['uncommon','Uncommon','#7fe08a'],['rare','Rare','#6fb6ff'],['epic','Epic','#c98aff'],['legendary','Legendary','#ffb84a'],['gen','Entstehen im Kampf','#e9a3b6']];
+const TYPE = {attack:'Attack', skill:'Skill', block:'Block', power:'Power'};
+const FORMS = {druid:[['ohne','Ohne Spirit'],['wolf','Wolf'],['bear','Bear'],['deer','Deer'],['raven','Raven'],['spider','Spider']], celestial:[['ohne','Normal'],['zorn','Im Wrath']]};
+let CL = [], cls = '', spec = '', cur = null, LIST = {};
+const send = m => G.contentWindow.postMessage(m, '*');
+const el = (t, p = {}, ...k) => { const e = document.createElement(t); for(const q in p) q in e ? e[q] = p[q] : e.setAttribute(q, p[q]); e.append(...k); return e; };
+const store = v => { try { if(v) localStorage.setItem('kv-spec', v); else return localStorage.getItem('kv-spec'); } catch(e){} };
+const clean = s => s.replace(/<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"');
+
+function tabs(){
+  $('classes').replaceChildren(...CL.map(c => el('button', {textContent:c.n, onclick:() => choose(c.specs[0].id), ariaPressed:String(c.id === cls)})));
+  $('specs').replaceChildren(...CL.find(c => c.id === cls).specs.map(s => el('button', {textContent:s.n, onclick:() => choose(s.id), ariaPressed:String(s.id === spec)})));
+}
+function choose(s){
+  spec = s; cls = CL.find(c => c.specs.some(x => x.id === s)).id; cur = null; store(s); tabs();
+  const F = FORMS[s] || [], f = $('form'); f.hidden = !F.length; f.replaceChildren(...F.map(([v, n]) => el('option', {value:v, textContent:n})));
+  $('again').disabled = true; $('title').replaceChildren('Karte wählen', el('small', {textContent:'Ein Klick spielt sie aus'}));
+  if(LIST[s]) draw(); else { $('list').replaceChildren(el('p', {id:'none', textContent:'Karten werden geladen'})); send({kvc:'cards', spec:s}); }
+  send({kvc:'show', spec:s, form:f.value});
+}
+const groups = () => { const q = $('find').value.trim().toLowerCase(), L = (LIST[spec] || []).filter(c => !q || c.n.toLowerCase().includes(q)); return RAR.map(([k, n, c]) => [n, c, L.filter(x => (x.gen ? 'gen' : x.r) === k).sort((a, b) => a.n.localeCompare(b.n))]).filter(g => g[2].length); };
+function draw(){
+  const g = groups();
+  $('list').replaceChildren(...g.map(([n, c, L]) => { const s = el('section', {}, el('h2', {}, n, el('span', {textContent:L.length + (L.length === 1 ? ' Karte' : ' Karten')})), el('div', {className:'grid'}, ...L.map(tile))); s.style.setProperty('--c', c); return s; }));
+  if(!g.length) $('list').replaceChildren(el('p', {id:'none', textContent:'Keine Karte mit diesem Namen'}));
+}
+function tile(c){
+  c.src ??= c.art.includes('<svg') ? 'data:image/svg+xml,' + encodeURIComponent(clean(c.art)) : '';
+  const b = el('button', {onclick:() => play(c)}, c.src ? el('img', {src:c.src, alt:'', loading:'lazy', width:54, height:54}) : el('span', {className:'no'}), el('span', {}, c.n, el('small', {textContent:(TYPE[c.t] || c.t) + (c.shared ? ', gemeinsam' : '')})));
+  b.dataset.k = c.k; if(cur && cur.k === c.k) b.ariaCurrent = 'true'; return b;
+}
+function play(c){
+  cur = c; document.querySelectorAll('.grid button').forEach(b => { b.ariaCurrent = String(b.dataset.k === c.k); });
+  $('title').replaceChildren(c.n, el('small', {textContent:(c.gen ? 'Entsteht im Kampf' : RAR.find(r => r[0] === c.r)[1]) + ' ' + (TYPE[c.t] || c.t)})); $('again').disabled = false;
+  send({kvc:'play', spec, k:c.k, form:$('form').value});
+}
+function step(d){ const L = groups().flatMap(g => g[2]); if(!L.length) return; const i = cur ? L.findIndex(c => c.k === cur.k) : -1; const n = L[(i + d + L.length) % L.length] || L[0]; play(n); document.querySelector(`.grid button[data-k="${CSS.escape(n.k)}"]`)?.scrollIntoView({block:'nearest'}); }
+
+addEventListener('message', ev => {
+  const m = ev.data; if(!m || !m.kv || ev.source !== G.contentWindow) return;
+  if(m.t === 'ready'){ CL = m.classes; const s = store(); choose(CL.some(c => c.specs.some(x => x.id === s)) ? s : CL[0].specs[0].id); }
+  if(m.t === 'load'){ $('bar').firstChild.style.width = Math.min(100, m.p) + '%'; }
+  if(m.t === 'cards'){ LIST[m.spec] = m.list; if(m.spec === spec) draw(); }
+  if(m.t === 'state'){ if(m.s !== 'lade') $('wait').hidden = true; document.querySelector('.stage').classList.toggle('voll', m.s === 'wahl'); if(m.s === 'wahl'){ $('title').querySelector('small').textContent = 'Auswahl auf der Bühne treffen'; } }
+  if(m.t === 'err') console.warn('Kartenschau', m.k || '', m.e);
+});
+$('again').onclick = () => cur && play(cur); $('next').onclick = () => step(1); $('prev').onclick = () => step(-1);
+$('form').onchange = () => { if(cur) play(cur); else send({kvc:'form', form:$('form').value}); };
+$('sound').onclick = () => { const on = $('sound').ariaPressed !== 'true'; $('sound').ariaPressed = String(on); $('sound').textContent = on ? 'Ton an' : 'Ton aus'; send({kvc:'sound', on}); };
+$('find').oninput = draw;
+addEventListener('keydown', e => { if(/INPUT|SELECT|BUTTON/.test(e.target.tagName)) return; if(e.key === ' '){ e.preventDefault(); cur && play(cur); } });
+G.src = 'game.html';
+setTimeout(() => { if(!CL.length) $('waitT').textContent = 'Das Laden dauert ungewöhnlich lange. Falls sich nichts tut, die Seite neu öffnen.'; }, 45000);
+}
+</script>
+</body>
+</html>
