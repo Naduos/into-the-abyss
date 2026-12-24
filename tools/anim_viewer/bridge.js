@@ -29,7 +29,7 @@ function copy(v, keep, m = new Map()){
   if(!plain(v)) return v;
   const o = {}; m.set(v, o); for(const k of Object.keys(v)) o[k] = copy(v[k], keep, m); return o;
 }
-const SKIP = new Set(['hp', 'el', 'runId', 'round']);
+const SKIP = new Set(['hp', 'el', 'runId', 'round', 'active', 'turnDone']);
 const props = (o, keep) => { const r = {}; for(const k of Object.keys(o)) if(!SKIP.has(k)) r[k] = copy(o[k], keep); return r; };
 function take(){ const U = heroList().concat(S.enemies), keep = new Set(U); snap = {U, keep, S:props(S, keep), u:U.map(u => props(u, keep))}; }
 const put = (o, p) => { for(const k of Object.keys(o)) if(!SKIP.has(k) && !(k in p)) delete o[k]; Object.assign(o, props(p, snap.keep)); };
@@ -41,7 +41,12 @@ function restore(){
 /* In der Schau verliert niemand Leben: Treffer und Zahlen laufen wie im Spiel, der Balken bleibt stehen */
 function fixHp(u, n){ delete u.hp; Object.defineProperty(u, 'hp', {get:() => n, set(){}, enumerable:true, configurable:true}); }
 
+/* Der getestete Held bleibt der ausgewaehlte, auch wenn seine Hand leer ist (im Spiel waere dann der Mitspieler dran) */
+const lock = (o, k, v) => Object.defineProperty(o, k, {get:() => v, set(){}, enumerable:true, configurable:true});
+function hold(){ const L = heroList(), h = L.find(x => x.spec === spec) || L[0]; L.forEach(x => lock(x, 'turnDone', false)); lock(S, 'active', h.id); refreshUI(); L.forEach(updateUnit); }
+
 async function fight(s){
+  delete S.active; S.active = null;
   const c = clsOfSpec(s), ally = c === 'mage' ? 'knight' : 'mage', party = [c, ally], old = OPT.speed;
   OPT.speed = 50; document.body.classList.add('kv-load'); await wait(140);
   document.querySelectorAll('.ca-l,#m2Pick,#cpPick').forEach(e => e.remove());
@@ -55,7 +60,7 @@ async function fight(s){
   for(let i = 0; i < 60 && (S.phase !== 'hero' || S.busy); i++) await wait(50);
   await wait(150); OPT.speed = old; spec = s;
   S.enemies.forEach(e => { e.maxHp = 500; fixHp(e, 500); }); heroList().forEach(h => { h.energy = 8; h.block = 0; h.gold = Math.max(h.gold || 0, 90); fixHp(h, Math.round(h.maxHp * .7)); });
-  take();
+  take(); hold();
 }
 
 /* Karten, die erst mit einer Vorbedingung etwas tun (Thorns, Block, Boo, Cheer, Whisper), bekommen sie hier. Zahlen im Rahmen des Spiels */
