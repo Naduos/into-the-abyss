@@ -130,7 +130,7 @@ async def vier(p, specs):
     for sp in specs:
         hero, cards = CLS[sp]; oth = [x for x in [('knight', 'gladiator'), ('mage', 'elemental'), ('ranger', 'deadeye'), ('brawler', 'knockout')] if x[0] != hero][:3]
         b, pg = await fight(p, {'party': [oth[0][0], hero, oth[1][0], oth[2][0]], 'specs': [oth[0][1], sp, oth[1][1], oth[2][1]], 'foes': ['oakshield', 'dewlily', 'reedarcher', 'thornhide']})
-        for c, k in cards[:9]: L = await play(pg, {'card': c, 'hero': sp, **k}, 2400); chk(f'{sp} 4 Helden {c} {k}', num(L), L)
+        for c, k in cards[:9]: L = await play(pg, {'card': c, 'hero': sp, **k, 'pre': 'h.block=Math.max(h.block||0,20);' + k.get('pre', '')}, 2400); chk(f'{sp} 4 Helden {c} {k}', num(L), L)
         await clean(pg, sp + ' 4 Helden'); await b.close()
 async def diener(p, specs):   # Diener des Tidecallers (SVFX.PLAY): Schaden und Trefferzeit gegen GAME_OLD, danach sauber
     JS = "void (async()=>{ const h=heroList()[0]; h.servants=[{key:'%s',atk:7,id:'s0'}]; updateUnit(h); await sleep(1); const sv=h.servants[0]; for(let q=0;q<%d;q++){ const E=S.enemies.filter(e=>!e.dead), T=%s; sv._svFlung=%s; T.forEach(e=>svHit(h,sv,e,7)); sv._svFlung=false; if(q+1<%d) await sleep(200); } })()"; R = {}
