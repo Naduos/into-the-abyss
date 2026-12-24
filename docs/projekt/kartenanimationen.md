@@ -173,76 +173,76 @@ CANIM.reg('templar', {
 | Combo: Two-Blade Verdict | sq_crosscut | Legendary | 4,8 | Urteil der zwei Klingen: die erste zieht einen großen roten Strich, die zweite kreuzt ihn, dann glüht das Kreuz auf und bricht |  |
 | Thousand Cuts | thousandcuts | Legendary | 4,9 | acht Schnitte aus wechselnden Winkeln, jeder bleibt als Lichtspur stehen, beim letzten gehen alle auf |  |
 
-## Noten Celestial (`card_anim/celestial.js`)
+## Noten Dreamweaver und gemeinsame Eldritch-Karten (`card_anim/dreamweaver.js`)
 
-Jede Karte in Licht und Zorn, vergrößert angesehen (Wald, zwei Helden), dazu Stichproben in der Nacht, mit Mitspieler vor und hinter ihr, Ziel Ritter, Schützin und sie selbst, Gegner links, Mitte, rechts und als großer Boss. Zweite Runde: jede Karte darauf geprüft, was vor und was hinter der Figur liegt. Eigenbewertung durch den Zeichner, neben Thornwarden-Karten gleicher Seltenheit gehalten. Maßstab: Thornwarden = 5. Die Note gilt für die schwächere der beiden Gestalten.
+62 Karten, davon 4 gemeinsame. Night Hag und The Dreamer Must Die behalten ihre eigene Animation. Je Karte mindestens vier Bilder angesehen, dazu die großen Karten mit vier Helden. Noch nicht freigegeben und nicht eingebaut (Eintrag in `ev2/card_anim.py` fehlt). Die gemeinsamen Karten brauchen die Haltungen give, read und veil später auch bei Acolyte und Tidecaller. Gelenke nach Regel 1h geprüft (`tests/gelenk_t.py`, alle Gestalten, Angriffe, Tod und Übergänge): keine Meldung mit den Figuren, die `HR6.arms` nutzen; Bilder vorher und nachher in `bilder/pruefung/gelenke/`.
 
-| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen | Anmerkung |
 |---|---|---|---|---|---|---|
-| Celestial Mend | celmend | Common | 4,7 | gibt den Stern aus ihrer Hand weiter, er sinkt in die Brust. Zorn: die flache Hand brennt sich als Abdruck ein | Licht: Stern vorn auf der Brust, er ist die Heilung. Zorn: Brandhand vorn, Flammen hinten | kleine Geste, der Stern trägt den Moment |
-| Starlit Renewal | starlit | Common | 4,7 | drei kleine Sterne lösen sich aus der Hand und bleiben als Reigen um den Schützling. Zorn: drei Glutsplitter bohren sich ein und glimmen nach | Licht: drei Sterne geteilt, sie kreisen. Zorn: Dornen und Glut vorn, sie stecken im Gegner |  |
-| Astral Remedy | astralremedy | Common | 4,7 | zieht mit zwei Fingern einen Schattenwurm heraus, er zerplatzt in ihrer Hand zum Stern. Zorn: reißt dem Gegner einen glühenden Strang aus der Brust | Licht: Schatten vorn, er kommt aus dem Körper. Zorn: Strang hinter den Mitspielern, Haken vorn | Zorn: nur ein glühender Strang, kurz |
-| Holy Spark | holyspark | Common | 4,7 | schnippt einen Lichtfunken in den Gegner. Zorn: schlägt ihm die Glut mit der Kralle ein | Beide: Funke fliegt hinter Mitspielern, Einschlag vorn |  |
-| Blessing of the Stars | starblessing | Common | 4,8 | zeichnet mit erhobener Hand einen Stern, er fällt herab und klappt hinter dem Schützling groß auf. Zorn: ein glühender Stern spießt den Gegner auf | Licht: großer Stern geteilt mit Fenster fürs Gesicht. Zorn: Einschlag vorn, Schein hinten |  |
-| Angelic Veil | angelicveil | Common | 4,8 | ein Flügelschlag schickt einen Schleier los, er hängt sich hinter und um den Schützling. Zorn: Asche schlägt über dem Gegner zusammen | Licht: Schleier geteilt, Gesicht frei. Zorn: Vorhang geteilt, vorn durchscheinend, bei Bossen stärker | Zorn: das Auge auf dem Gegner ist die Debuff-Animation des Spiels, nicht die der Karte |
-| Guiding Light | guidinglight | Common | 4,7 | hebt den Stern hoch wie ein Leuchtfeuer, Strahlen drehen sich, der Kegel zieht über die Gruppe. Zorn: aus der Hand lodert eine Fackel | Beide: Kegel hinter den Gegnern (Licht), Stern an der Hand vorn | Kegel weich, zieht über die Gruppe |
-| Sacred Flame | sacredflame | Common | 4,7 | eine helle Flamme steigt unter dem Gegner auf. Zorn: dieselbe Flamme schlägt schwarzrot und höher | Beide: Flamme geteilt, Zungen vorn nur am Fuß |  |
-| Astral Infusion | astralinfusion | Common | 4,8 | neigt die Hand und gießt Licht über den Schützling, am Boden spritzt es als Krone hoch. Zorn: flüssige Glut läuft über den Gegner | Beide: Guss geteilt, vorn fließt er am Körper herab |  |
-| Hymn of Dawn | hymndawn | Common | 4,8 | schlägt den Stab an wie eine Glocke, helle Klangbögen tragen eine halbe Sonne heran. Zorn: die Glocke dröhnt, eine rote Halbsonne reißt den Boden auf | Beide: halbe Sonne geteilt, Strahlen ragen seitlich heraus |  |
-| Quiet Vespers | quietvespers | Common | 4,7 | senkt das Haupt und schließt die Flügel, drei Kerzen brennen ruhig auf. Im Zorn fällt dabei die Glut in Schuppen von ihr ab | Licht: Kerzen vorn im Halbkreis um ihn. Zorn: dieselben Kerzen um sie selbst | ruhig, Kerzen schmal |
-| Greater Celestial Mend | greatermend | Uncommon | 4,8 | hält den Stern mit gestreckten Armen über sich, er wird groß und geht als Säule auf den Schützling nieder | Licht: Stern vorn, Säule geteilt und vorn schwach. Zorn: Säule vorn, Stoß hinten |  |
-| Eternal Radiance | eternalradiance | Uncommon | 4,8 | legt einen Lichtkranz um den Schützling, der viermal atmet. Zorn: ein Feuerreif zieht sich viermal enger | Beide: Ringe geteilt, sie laufen um den Körper |  |
-| Cleansing Ray | cleansingray | Uncommon | 4,8 | der Stab zeigt nach oben, ein breiter Lichtschacht wandert über den Schützling und brennt das Dunkel von ihm ab. Zorn: der Strahl kommt rot aus dem Boden | Licht: Strahl geteilt, vorn halb durchsichtig. Zorn: Strahl hinten, Flammenspur vorn |  |
-| Seraphic Protection | seraphicprot | Uncommon | 4,8 | zwei Flügel aus Licht wachsen hinter dem Schützling und schließen sich um ihn. Zorn: verbrannte Schwingen klammern den Gegner ein | Beide: Schwingen geteilt, Spitzen schließen vorn, Gesicht frei | Zorn: das Auge auf dem Gegner ist die Debuff-Animation des Spiels |
-| Light of Conviction | lightconviction | Uncommon | 4,7 | richtet die Hand aus: ein gerader Strahl fährt in den Gegner. Zorn: der Strahl schneidet rot | Beide: Strahl hinter Mitspielern, Lanze steckt vorn | Zorn: beim kritischen Treffer überstrahlt der Lichtblitz des Spiels den Einschlag |
-| Astral Convergence | astralconv | Uncommon | 4,8 | von beiden Seiten treiben zwei Sterne aufeinander zu und werden im Schützling eins. Zorn: zwei Feuerbälle zermalmen den Gegner | Beide: Sterne laufen von hinten zusammen und treffen vorn |  |
-| Dawn's Embrace | dawnembrace | Uncommon | 4,8 | zwei Bänder aus Morgenlicht legen sich wie Arme um den Schützling. Zorn: glühende Bänder schnüren den Gegner ein | Beide: Bänder geteilt, sie umschlingen den Körper |  |
-| Starbound Promise | starbound | Uncommon | 4,8 | aus ihrer Hand steigt ein Bogen aus sieben verbundenen Sternen über den Schützling und schließt sich mit einem Reif. Zorn: eine glühende Kette spannt sich zum Gegner | Beide: Sternkranz geteilt. Zorn: Kette hinter Mitspielern |  |
-| Fractured Halo | fracturedhalo | Uncommon | 4,7 | ihr Heiligenschein wird groß, bekommt Risse und bleibt als kreisende Bruchstücke stehen | Beide: Reif hinter dem Kopf (er gehört dorthin), Splitter vorn | das Auswahlfenster des Spiels dunkelt die Szene ab |
-| Twin Stars | twinstars | Uncommon | 4,8 | zwei ungleiche Sterne, gold und blau, tanzen umeinander und klappen nacheinander hinter dem Schützling zu großen Sternen auf. Zorn: zwei Krallenhiebe über Kreuz | Licht: zwei Sterne geteilt mit Fenster. Zorn: Einschläge vorn, Schein hinten |  |
-| Patient Light | c3_patientlight | Uncommon | 4,8 | hält ein kleines Licht in beiden Händen, bis es ganz ruhig brennt, und lässt es langsam hinüberschweben. Zorn: die Glut wartet am Gegner und geht dann hoch | Licht: Laterne vorn. Zorn: Laterne vorn, Glut am Boden vorn |  |
-| Soulforged Halo | sf_g_soulforgedhalo | Uncommon | 4,8 | zwei Hammerschläge mit dem Stab, ein frisch geschmiedeter Reif sinkt über den Schützling. Zorn: der Reif fliegt als Klinge, hin und zurück | Beide: Reif geteilt über dem Kopf, vordere Kante vor der Stirn |  |
-| Starforged Aegis | sf_g_starforgedaegis | Uncommon | 4,8 | acht Sternplatten fügen sich hinter dem Schützling zu einem großen Schild | Beide: Schildstern geteilt mit Fenster fürs Gesicht |  |
-| Divine Restoration | divinerest | Rare | 4,8 | breitet Arme und Flügel aus, ein Wasserfall aus Licht und Federn stürzt auf den Schützling. Zorn: eine Feuersäule bricht aus dem Boden | Licht: Ringe geteilt, Säule vorn schwach. Zorn: hohe Flammen hinten, niedrige vorn |  |
-| Astral Purification | astralpurif | Rare | 4,8 | ein Brunnen aus Licht steigt aus dem Boden, spült den Schatten nach oben fort. Zorn: ein Geysir aus Glut | Licht: Brunnen geteilt. Zorn: Lavaguss geteilt |  |
-| Seraph's Blessing | seraphblessing | Rare | 4,8 | sechs Federn stellen sich als Krone um den Kopf des Schützlings auf. Zorn: ein Sturm schwarzer Kiele nagelt den Gegner fest | Licht: Federkranz geteilt, unten vorn. Zorn: Federn stecken vorn |  |
-| Wrathful Judgment | wrathjudg | Rare | 4,8 | ruft ein Urteil über den Gegner: Flügel und Reif aus Licht senken sich auf ihn. Zorn: brennende Schwingen schlagen zu | Licht: Waage vorn und seitlich. Zorn: Hammer vorn, schwingt nach dem Schlag vom Gesicht weg, Stoß hinten | Zorn: der Hammer verdeckt den Gegner nur im Moment des Schlags |
-| Celestial Overgrowth | celoverg | Rare | 4,8 | goldene Ranken sprießen am Schützling empor und öffnen fünf Blüten. Zorn: Dornen aus Glut wuchern über den Gegner | Beide: Ranken geteilt, Blüten vorn |  |
-| Reforged Halo | reforgedhalo | Rare | 4,8 | greift nach oben, die Bruchstücke fliegen zurück und schließen sich mit einem Schlag zum Ring, das Dunkel fällt ab | Licht: Reif hinter dem Kopf, Funken vorn |  |
-| Divine Intervention | divineinterv | Rare | 4,8 | eine große Hand aus Licht senkt sich hinter dem Schützling und birgt ihn. Zorn: eine Faust aus Glut schlägt von oben ein | Licht: Hand hinten hoch über den Schultern, vier Finger greifen vorn. Zorn: Faust vorn, Säule hinten | Zorn: die Faust verdeckt den Gegner für rund eine Zehntelsekunde |
-| Starlight Constellation | constellation | Rare | 4,8 | hinter dem Schützling zündet ein Sternbild Punkt für Punkt, jeder dritte Stern groß. Zorn: ein Siegel aus Brandnarben | Beide: Linien geteilt, Sterne vorn |  |
-| Shattered Grace | shatteredgrace | Rare | 4,8 | krümmt sich, der Heiligenschein zerspringt, schwarze Splitter und Glut brechen aus ihr. Der Umschlag in den Zorn gehört ihr allein | Beide: Scherben vorn, Reif geteilt |  |
-| Litany of Light | litanylight | Rare | 4,8 | vier Glockenschläge, jeder legt eine Zeile Licht auf den Schützling, jede höher und breiter. Zorn: vier verschiedene Hiebe | Beide: Klangringe geteilt, Zeichen vorn |  |
-| Slow Sunrise | c3_slowsunrise | Rare | 4,8 | hebt die Hand Stufe um Stufe, die Sonne steigt viermal hinter dem Schützling und wächst dabei. Zorn: eine schwarze Sonne sinkt herab | Licht: Sonne hinten, sie steht hoch über Kopf und Schultern. Zorn: dunkle Sonne hinten, Glut vorn | steigt absichtlich in drei Schritten |
-| Seraphim's Grace | seraphgrace | Epic | 4,9 | große Seraph-Gestalt hinter einer Figur: Kopf, Reif, Gewand und sechs Schwingen, nur aus Licht | Licht: Engel hinten, Schwingen schließen vorn. Zorn: brennender Engel ebenso |  |
-| Wings of the Firmament | wingsfirm | Epic | 4,9 | gewaltige Sternenschwingen spannen sich hinter dem Schützling auf und bleiben schützend stehen. Zorn: sie sind verkohlt und drücken ihn nieder | Beide: Schwingen geteilt, Handschwingen vorn, Spitzen über den Schultern |  |
-| Light of Absolution | lightabsol | Epic | 4,8 | ein Rosenfenster aus farbigem Glas setzt sich hinter dem Schützling zusammen, sein Licht fällt in bunten Bahnen. Zorn: das Fenster glüht und birst | Beide: Rosette geteilt mit Fenster fürs Gesicht |  |
-| Wrath of Heaven | wrathheaven | Epic | 4,8 | zieht das Licht vom Himmel auf alle Gegner herab. Zorn: ein Feuersturz | Beide: Einschläge vorn, Lichtsäulen hinten |  |
-| Aegis of the Seraphim | aegisseraph | Epic | 4,8 | sechs Federklingen fächern sich vor den Füßen und hinter dem Rücken auf, wie ein Schild aus Schwertern. Zorn: die Klingen stecken im Gegner fest | Beide: Schildblätter geteilt, untere vorn |  |
-| Celestial Bond | celestialbond | Epic | 4,8 | ein Band aus Licht bindet beide, knüpft sich zur Schleife und pulst dreimal wie ein Herz. Zorn: eine brennende Leine reißt den Gegner heran | Licht: Herz geteilt, die Enden kreuzen sich vorn. Zorn: Fessel geteilt |  |
-| Overflowing Light | c3_overflow | Epic | 4,8 | ein Kelch füllt sich hinter dem Schützling und läuft über. Zorn: im Kelch kocht Glut, die über den Gegner schwappt | Beide: Kelch geteilt, vorn die Schale, Gesicht frei |  |
-| Atonement | atonement | Epic | 4,7 | sinkt auf ein Knie, senkt den Stab; aus ihrem Licht steigen Tropfen auf und fallen auf alle Helden. Der Zorn bröckelt dabei von ihr | Ring geteilt am Boden, Tropfen über den Köpfen | Hauptmoment ist die Haltung und der Ring, wenig Kulisse |
-| Harvest of Dawn | harvestdawn | Epic | 4,8 | ein weiter Schnitt mit einer Lichtsichel, goldene Ähren fallen und alles Licht fährt auf einmal ein. Zorn: die Sichel mäht den Gegner nieder | Beide: Ähren vorn, Sichel vorn |  |
-| Divine Rebirth | divinerebirth | Legendary | 4,9 | ein Phönix aus Licht steigt hinter dem Schützling auf, breitet die Schwingen aus und löst sich in Federn. Zorn: der Phönix brennt und stürzt herab | Licht: Phönix hinten und hoch, Schwung und Schweif vorn. Zorn: Phönix stürzt vorn herab, Flammen hinten |  |
-| A Thousand Years of Light | thousandyears | Legendary | 4,9 | eine Sonnenuhr liegt am Boden, ihr Zeiger läuft durch fünf Stunden, bei jeder schießt ein Strahl hoch. Zorn: die Uhr ist aus Glut und läuft rückwärts | Beide: Säulen geteilt links und rechts neben dem Körper |  |
-| Celestial Immortality | celimmortal | Legendary | 4,9 | eine liegende Acht aus Gold umkreist den Schützling, vorn und hinten, sein Körper wird golden. Zorn: dieselbe Schleife aus Glut lässt den Gegner nicht mehr los | Beide: Strahlenkranz hinten, Unendlichkeitsband vorn unterhalb des Gesichts |  |
-| Starfall Judgment | starfall | Legendary | 4,9 | reißt die Sterne herunter, einer nach dem anderen schlägt ein. Zorn: brennende Sterne |  |  |
-| Astral Benediction | astralbened | Legendary | 4,9 | eine Spirale aus Sternen dreht sich hinter dem Schützling auf und regnet in ihn ein. Zorn: sie saugt als glühender Strudel an ihm | Beide: Sternspirale geteilt, Arme laufen vorn vorbei, Gesicht frei |  |
-| Eclipse | eclipse | Legendary | 4,9 | der Mond schiebt sich hinter dem Schützling über die Sonne, die Korona flammt als Ring auf. Zorn: die verfinsterte Sonne stürzt in den Gegner | Licht: Sonne und Mond hinten, hoch über dem Kopf, damit die Scheibe lesbar bleibt. Zorn: schwarze Sonne geteilt, sie trifft |  |
-
-Gemeinsame Mage-Karten in dieser Fassung:
-
-| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
-|---|---|---|---|---|---|---|
-| Arcane Pulse | arcanepulse | Common | 4,7 | flache Hand nach vorn: ein geflügelter Stern schießt los, am Gegner schlagen seine Schwingen links und rechts der Brust auf | Welle hinter Mitspielern, Einschlag vorn |  |
-| Mana Barrier | manabarrier | Common | 4,7 | ein Flügelschlag stellt eine Wand aus übereinandergelegten Federn um den Schützling | Federkranz geteilt, niedrige Federn vorn |  |
-| Arcane Focus | arcanefocus | Common | 4,7 | führt beide Hände zusammen, um die geschlossene Hand ziehen sich drei Ringe zu einem Lichtpunkt | Ring geteilt um die Hand | klein, sitzt an der Hand |
-| Spell Recall | spellrecall | Common | 4,7 | winkt: drei lose Seiten flattern aus der Höhe zurück in ihre Hand | Karten vorn |  |
-| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | breitet die Schwingen aus und schlägt sie zusammen: ein großer Lichtstern sprengt aus dem Boden durch alle Gegner | Blüte hinten, Splitter vorn |  |
-| Mana Flow | manaflow | Uncommon | 4,8 | lässt Kraft durch den Körper laufen: zwei gegenläufige Ströme winden sich um sie herum nach oben | Bänder geteilt |  |
-| Mystic Protection | mysticprot | Uncommon | 4,8 | legt dem Schützling einen Mantel aus Licht über die Schultern, das Dunkel tropft ab | Mantel geteilt, Gesicht frei |  |
-| Arcane Overload | arcaneoverload | Rare | 4,8 | überlädt sich: Risse aus Licht laufen über den Körper, dann springt alles in einem Strahlenkranz ab | Risse vorn, Stern hinten |  |
-| Spell Mastery | spellmastery | Epic | 4,8 | schlägt vor sich ein großes Buch aus Licht auf, Seiten blättern, das Siegel steigt aus ihm | Siegel hinten, Tafeln vorn |  |
+| Eldritch Bite | eldritchbite | Common | 4,8 | aus dem Boden unter dem Ziel klappt ein Schlund auf und schnappt um seine Beine zu | vorn |  |
+| Abyssal Ward | abyssalward | Common | 4,8 | vier Fangarme steigen um den Schützling aus dem Boden und legen sich schützend um ihn: zwei hinter ihm, zwei davor | geteilt |  |
+| Forbidden Lore | forbiddenlore | Uncommon | 4,8 | schlägt ein lebendes Buch auf: eine Seite schaut zurück, Zeichen steigen heraus | vorn |  |
+| Veil of Madness | madnessveil | Rare | 4,7 | ein Schleier aus Nacht rollt hinter der ganzen Gruppe hoch, in seinen Falten gehen Augen auf | geteilt | neu gezeichnet (Saum und Falten) |
+| Dream Seed | dreamseed | Common | 4,8 | pustet Traumsamen von der offenen Hand, zu Füßen jedes Gegners blüht eine Mondblume auf | vorn |  |
+| Lullaby | lullaby | Common | 4,8 | zupft den Faden wie eine Harfe: ein Notenband wogt hinter den Gegnern her und wiegt sie | vorn |  |
+| Night Whisper | nightwhisper | Common | 4,7 | ein Nachtgeist schwebt herüber, schmiegt sich an das Ohr des Gegners und flüstert hinter vorgehaltener Hand | vorn, neben dem Ziel |  |
+| Pillow Fort | pillowfort | Common | 4,8 | wirft Kissen: sie stapeln sich zu einer Burg um den Schützling | vorn |  |
+| Reality Is Bleeding | realitybleeds | Common | 4,8 | reißt mit einem Hieb von oben die Wirklichkeit schräg auf, aus dem Riss läuft es rot | vorn |  |
+| Sleepwalk | sleepwalk | Common | 4,7 | schlafwandelt mit Mütze und geschlossenen Augen heran und sticht, ohne aufzuwachen | vorn |  |
+| Whispers in the Dark | whispers | Common | 4,8 | flüstert: ein dunkles Band aus Worten schlängelt sich durch alle Ziele, überall öffnen sich Münder | vorn | Hand seitlich am Mund, beide Augen frei, ein Band aus einem Stück, kommt aus dem Mund; steht jemand vor ihr, läuft es unter seinem Gesicht über die Brust |
+| Sweet Dreams | c3_sweetdreams | Common | 4,8 | streut Schlafsand über den Schützling, er rieselt golden herab und bleibt als Kranz liegen | vorn |  |
+| Afterimage | dw2_afterimage | Common | 4,8 | sticht zu und ist schon fort, ihr Nachbild steht noch beim Ziel und sticht ein zweites Mal nach | vorn |  |
+| Hazy Shelter | dw2_hazyshelter | Common | 4,7 | wickelt eine weiche Dunsthülle um den Schützling, drei Lagen übereinander | geteilt | Nebelringe bleiben etwas flach |
+| Déjà Vu | dw2_dejavu | Common | 4,8 | eine Sternenkatze streicht an ihr vorbei, und gleich darauf noch einmal ganz genau so | geteilt |  |
+| Bleeding Dream | bleeddream | Uncommon | 4,8 | pikst eine Traumblase am Ziel an: sie läuft blutrot voll und platzt | vorn |  |
+| Dream Shard | dreamshard | Uncommon | 4,8 | bricht einen Splitter aus der Nacht und jagt ihn durch alle Ziele | vorn |  |
+| Fade Out | fadeout | Uncommon | 4,8 | sie greift im Stand nach dem Traum und ballt die Hand, das Ziel verblasst Schicht um Schicht | hinten, ragt weit hinaus |  |
+| Lucid Dream | luciddream | Uncommon | 4,7 | ein Fenster in den Traum hängt neben dem Kopf, sein Licht fällt auf den Helden | Fenster daneben, breite Strahlen hinten, schmaler vorn |  |
+| Restful Sleep | restfulsleep | Uncommon | 4,8 | zählt Schäfchen: eins nach dem anderen springt im Bogen über die Füße des Schützlings | geteilt |  |
+| Echo Strike | echostrike | Uncommon | 4,8 | ihr Spiegelbild tritt hinter dem Ziel hervor und sticht im selben Augenblick von der anderen Seite | vorn |  |
+| Sleepless Echo | sleeplessecho | Uncommon | 4,8 | ein schlafloses Auge öffnet sich rechts oben neben dem Ziel (bei breiten Gegnern über dem Rücken) und starrt es an, drei blutunterlaufene Blicke aus Nadeln heften es fest | Auge und Nadeln vorn |  |
+| Premonition | premonition | Uncommon | 4,7 | die vier Mondphasen ziehen am Ziel vorbei, der Vollmond bleibt vor der Brust stehen und schlägt ein | vorn |  |
+| Daydream | c3_daydream | Uncommon | 4,8 | taucht das Öhr der Nadel in Traumlauge und pustet Seifenblasen: die größte schließt den Schützling ein und platzt | vorn |  |
+| Lucid Strike | dw2_lucidstrike | Uncommon | 4,8 | klarer Schnitt: das dritte Auge öffnet sich, ein vierzackiger Stern steht im Ziel | vorn |  |
+| Remember This | dw2_rememberthis | Uncommon | 4,7 | sie wickelt einen roten Faden um die aufrechte Nadel, zieht ihn fest, daraus springt eine Schleife auf | vorn |  |
+| Phantom Blades | dw2_phantomblades | Uncommon | 4,8 | ein Kranz aus Geisternadeln schließt sich um das Ziel, zweimal, aus versetzten Richtungen | geteilt |  |
+| Nightmare Lance | sf_gift_dw_off | Uncommon | 4,8 | stößt die Albtraumlanze in den Schatten zu ihren Füßen, sie bricht vor dem Ziel schräg aus dem Boden | vorn |  |
+| Dreamquilt | sf_gift_dw_def | Uncommon | 4,8 | wirft die Flickendecke hoch und zieht sie sich bis zur Brust | vorn |  |
+| Deep Slumber | deepslumber | Rare | 4,8 | das Ziel versinkt bis zu den Knien in einem Brunnen aus Nacht, der Schlaf steigt an ihm hoch | geteilt |  |
+| Dream Ward | dreamward | Rare | 4,8 | spannt ein Himmelbett über die ganze Gruppe: Pfosten, Himmel mit Fransen, geraffte Vorhänge | geteilt |  |
+| Night Terror | nightterror | Rare | 4,8 | das Albtraum-Ross prescht dreimal durch das Ziel: von links, von rechts, zuletzt von oben im Sprung | vorn | je Treffer ein Mahr, läuft hinter dem Gegner durch |
+| Shared Slumber | sharedslumber | Rare | 4,7 | wirft dem Ziel eine Schlafmütze über, sie springt als Kopie auf die übrigen Gegner | vorn auf dem Kopf, Augen des Ziels frei |  |
+| Somnambulist | somnambulist | Rare | 4,8 | spielt das Ziel wie eine Marionette: ein Spielkreuz hängt über ihm, jeder Zug an den Fäden reißt es herum | vorn |  |
+| False Awakening | falseawakening | Rare | 4,8 | zeigt dem Ziel einen friedlichen Morgen im Spiegel und zerschlägt ihn mitsamt dem Ziel | vorn |  |
+| Dream Snare | dreamsnare | Rare | 4,7 | zieht am Faden: ein Netz fährt unter dem Ziel hoch, schnürt sich über ihm zu und hängt am Mondhaken | geteilt | Fadenlinien recht gerade |
+| Dreamcatcher | c3_dreamcatcher | Rare | 4,8 | hängt einen großen Traumfänger hinter sich auf, er dreht sich ein und fängt vorbeiziehende Träume | vorn |  |
+| Shared Vision | c3_sharedvision | Rare | 4,8 | öffnet das Auge im Mond: vor der Gruppe öffnet sich ein großes Auge, von dem zu jedem Helden ein Blick fällt | Auge frei in der Lücke vor der Gruppe, Lichtringe vorn und hinten |  |
+| Dream Within a Dream | dw2_dreamwithin | Rare | 4,8 | öffnet einen Rahmen, darin steht ein Rahmen, darin noch einer: ein Traum im Traum im Traum | geteilt |  |
+| Rude Awakening | dw2_rudeawakening | Rare | 4,7 | ein großer Wecker schrillt neben dem Ziel und schlägt es wach | daneben und vorn |  |
+| Recurring Nightmare | dw2_recurring | Rare | 4,7 | das Ding aus dem Schrank, ein gehörnter Schattenkopf, lehnt sich dem Ziel über die Schulter | daneben und vorn |  |
+| Lucid Nightmare | lucidnightmare | Rare | 4,8 | gezäumter Albtraum: sie hält die Zügel, das Ross reißt sich los und beißt zu | vorn |  |
+| Sleep Paralysis | sleepparalysis | Epic | 4,8 | der Alb steigt hinter dem Ziel auf und hält es mit beiden Klauen fest | geteilt | Arme setzen ohne Kante an der Schulter an |
+| Collective Unconscious | unconscious | Epic | 4,8 | öffnet den Geist des Schützlings: hinter ihm wächst ein Kopf aus Sternen, in dem alle Gedanken zusammenlaufen | hinten, ragt weit hinaus |  |
+| Devour Dreams | devourdreams | Epic | 4,8 | aus dem Rauch ihrer Sichel formt sich ein Mondmaul mit Nadelzähnen, saugt den Gegnern die Träume aus, schnappt zu und gibt ihr die Kraft zurück | frei in der Lücke zwischen Helden und Gegnern |  |
+| Dream Eater | dreameater | Epic | 4,8 | der Baku wächst aus dem Rauch ihrer Sichel, reckt den Rüssel nacheinander zu den Gegnern und schlürft ihre Träume | frei in der Lücke zwischen Helden und Gegnern |  |
+| Endless Dream | endlessdream | Epic | 4,8 | aus dem Mond bricht ein Strom aus Sternen, der ohne Ende hinter und vor allen Gegnern entlangfließt | geteilt |  |
+| Thousandfold Echo | thousandecho | Epic | 4,7 | öffnet einen Fächer aus tausend Nadeln hinter sich: erst fliegt die obere Hälfte, dann die untere | vorn | Fächer ist nur kurz ganz offen |
+| Echoing Assault | echoingassault | Epic | 4,8 | ihre Abbilder lösen sich der Reihe nach von ihr und stechen quer durch die ganze Linie | vorn |  |
+| Between Two Worlds | betweenworlds | Epic | 4,8 | sie schwebt genau auf der Naht zwischen Tag und Nacht, der Traum des Ziels zerreißt daran zu Kraft | geteilt |  |
+| Guardian of Sleep | c3_guardsleep | Epic | 4,8 | näht im Handumdrehen einen Riesenteddy, der sich hinter den Schützling setzt und die Tatzen um ihn legt | geteilt |  |
+| Relive the Moment | dw2_relive | Epic | 4,8 | schließt sich in eine Schneekugel, schüttelt sie, und der letzte Augenblick spielt sich darin noch einmal ab | geteilt |  |
+| Lucid Dreamer | dw2_luciddreamer | Epic | 4,8 | setzt sich im Schweben in eine Lotosblüte aus klarem Licht, die Augen zu, hellwach | geteilt |  |
+| Nightmare Loop | dw2_nightmareloop | Epic | 4,8 | ein Karussell aus Albtraum-Rossen kreist endlos um die ganze Reihe, hinten herum und vorn vorbei | geteilt |  |
+| Dreams of the Sleeper | sleeperdreams | Legendary | 4,8 | der Schläfer selbst: ein Riesengesicht erhebt sich wie ein Gebirge am Horizont, atmet, und sein Atem legt sich über die Gegner | hinten, ragt weit hinaus | ab dem Kinn von den Gegnern verdeckt, Gesicht frei |
+| Lord of Dreams | dreamlord | Legendary | 4,8 | der Herr der Träume steigt aus dem Rauch, hebt die Hand, beugt sich vor und führt die Gegner an Fäden wie Puppen | frei in der Lücke zwischen Helden und Gegnern | Fäden in Spielgröße fein |
+| Waking Nightmare | wakingnight | Legendary | 4,8 | der Nachtmahr beugt sich aus dem Rauch und schlägt zweimal von oben zu, seine Pranken greifen auch aus dem Boden | frei in der Lücke zwischen Helden und Gegnern | Gelenke rund, Hände bleiben sichtbar |
+| A Thousand Sleeping Eyes | sleepingeyes | Legendary | 4,8 | aus der Finsternis hinter ihr öffnen sich nach und nach unzählige Augen, alle blinzeln gemeinsam | hinten, ragt weit hinaus |  |
+| Lucidity's Last Gift | lucidgift | Legendary | 4,8 | fängt einen großen Stern, wirft ihn hoch, Strahlen und Geschenksterne fallen auf alle Helden | Stern vorn, breite Strahlen hinten, schmaler Strahl vorn |  |
+| The Hour of Awakening | hourawakening | Legendary | 4,8 | eine Sonnenuhr breitet sich unter allen am Boden aus, Mondsteine wachsen ringsum, die Zeiger jagen auf die Gegner zu, beim Schlag bricht das Morgenlicht hervor | hinten am Boden unter allen, Licht dahinter | Mondsteine seitlich teils hinter den Figuren |
+| Awakened Mind | dw2_awakenedmind | Legendary | 4,8 | die Hülle des Traums reißt an ihrem Rücken auf: Mondfalterflügel entfalten sich, ihr Geist ist erwacht | hinten, ragt weit hinaus |  |
+| Dreamers' Pact | dw2_dreamerspact | Legendary | 4,8 | flicht einen roten Schicksalsfaden zu jedem Helden, ein gemeinsamer Traummond geht zwischen ihnen auf, ein großes Siegel schließt den Pakt | Faden, Mond und Siegel vorn, Schein hinten |  |
+| Night Hag | nighthag | Epic | 4,8 | die Nachthexe erhebt sich in ganzer Größe neben dem Ziel und zieht ihre Kralle von oben durch das Ziel | Hexe neben und über dem Ziel, Kralle und Risse vorn |  |
+| The Dreamer Must Die | dreamermustdie | Legendary | 4,8 | der Träumer erscheint als schlafendes Traumbild vor dem Ziel, die Nadel wächst im Flug auf Figurengröße und zerreißt ihn | Bild geteilt, Nadel und Fetzen vorn |  |
 
 ## Noten Thief (`card_anim/thief.js`)
 
@@ -454,85 +454,6 @@ Gemeinsame Mage-Karten in dieser Fassung:
 | Sudden Death | c3_sudden | Legendary | 4,9 | Himmel zu: ein Blitz schlägt zwischen beide, hinter jedem steht der Tod in der Kapuze, beide blicken in die Mitte. Der des Gegners fährt einmal durch ihn hindurch | Kapuzenschädel neben beiden Duellanten, der des Gegners fährt durch ihn hindurch |
 | Unbreachable | gunbreach | Legendary | 4,8 | hinter ihm schließt sich ein eisenbeschlagenes Tor, der Schild ist das Schloss | hüfthohe Torflügel und Balken vor ihm, Torbogen dahinter |
 
-## Noten Buddy
-
-| Karte | Schlüssel | Note | Anmerkung |
-|---|---|---|---|
-| Buddy | __buddy, buddy<n> | 4,7 | ein Eintrag für alle Figuren (`card_anim/buddy.js`): Held beugt sich zum Messingroboter hinunter, das Herz steigt zur Brust und geht in ihn über, er richtet sich auf. Gesichter bleiben frei, geprüft an acht Figuren. Buddy-Karten vom Typ Attack behalten den Schlag der Klasse. |
-
-Funke, Blitz und Kartenflug starten an Hand oder Werkzeug (`heroHandPt` in `floatfx2.js`), nie auf dem Gesicht; die Bahnen laufen unter den Gesichtern durch.
-
-## Noten Knockout Champion und gemeinsame Brawler-Karten (`card_anim/knockout.js`)
-
-64 Karten. Je Karte 5 bis 10 Bilder angesehen, danach Video mit Mitspieler und drei Gegnern, Wald und Nacht im Wechsel. Schläge nach Regel 1f, Ebenen nach Regel 8b. Eigenbewertung durch den Zeichner.
-
-| Karte | Schlüssel | Seltenheit | Note | Ebene | Handlung | Anmerkung |
-|---|---|---|---|---|---|---|
-| Chokehold | chokehold | Common | 4,7 | vorn | packt den Gegner mit beiden Fäusten am Kragen und drückt zu, bis ihm schwindlig wird |  |
-| Deep Breath | deepbreath | Common | 4,7 | vorn | zieht die Luft in Strömen ein, die Brust schwillt, dann stößt er sie weit nach vorn aus |  |
-| Grit Teeth | grit | Common | 4,8 | vorn | beißt auf eine Eisenstange und zieht beide Enden nach unten: sie biegt sich, die Zähne halten, und dann ist sie durch |  |
-| Iron Jaw | ironjaw | Common | 4,8 | vorn | schlägt sich selbst ans Kinn: es klingt nach Eisen, und eine genietete Kieferplatte sitzt da, wo der Schlag traf |  |
-| Planning Ahead | planahead | Common | 4,7 | vorn | hebt eine große Sanduhr vor die Brust, dreht sie um und stellt sie neben sich: der grüne Sand läuft schon für die nächste Runde |  |
-| Provoke | provoke | Common | 4,7 | vorn | schwingt ein rotes Tuch wie ein Stierkämpfer: die Gegner schauen nur noch darauf | ruhige Geste |
-| Sturdy Body | sturdybody | Common | 4,9 | vorn | spannt den Rumpf an, und Ziegel für Ziegel mauert sich eine Wand auf seinem Bauch auf |  |
-| Drop the Guard | dropguard | Common | 4,7 | vorn | er läßt die Fäuste sinken, der Schild, der vor ihm schwebte, kippt um und scheppert auf den Boden |  |
-| Flex | flexcard | Common | 4,8 | vorn | spannt erst den einen, dann beide Arme an, der Bizeps wächst zu einem Berg |  |
-| Hand Wraps | handwraps | Common | 4,7 | vorn | wickelt sich die weiße Bandage um die Faust, Lage für Lage, und zieht sie fest |  |
-| Cover Up | ko_cover | Common | 4,8 | vorn | Doppeldeckung: drei Schläge prallen an den Unterarmen ab, jeder schiebt ihn ein Stück, dahinter glüht grün das Herz |  |
-| Ring Entrance | ko_entrance | Common | 4,8 | geteilt | Einmarsch: verhüllt in der roten Kapuzenrobe unter dem Scheinwerfer, dann reißt er sie herunter |  |
-| New Boxing-Gloves | ko_gloves | Common | 4,7 | vorn | ein nagelneues Paar pinker Handschuhe schwebt an der Schnur herab, er fährt hinein und schlägt sie zusammen |  |
-| Jump Rope | ko_jumprope | Common | 4,8 | geteilt | springt Seil: der Bogen läuft vor den Füßen durch und hinter dem Kopf wieder hoch |  |
-| Rope-a-Dope | ko_rope | Common | 4,8 | geteilt | läßt sich in die Ringseile fallen und deckt sich: kommt ruhig, ich warte |  |
-| Mouthguard | mouthguard | Common | 4,7 | vorn | schiebt den türkisen Mundschutz ein, beißt zu, und die Zähne blitzen |  |
-| Curfew | curfew | Uncommon | 4,8 | geteilt | zieht die nächtliche Straße hoch: Häuser mit warmen Fenstern stehen hinter der Gruppe, er zeigt „Ruhe“, und ein Licht nach dem anderen geht aus |  |
-| Fire Escape | fireescape | Uncommon | 4,8 | geteilt | eine Feuerleiter rasselt herab, er springt hinauf, unter ihm züngeln die Flammen, und er landet daneben |  |
-| Ice Bath | icebath | Uncommon | 4,8 | geteilt | lässt sich in eine Wanne voll Eiswasser fallen, das Wasser schwappt über den Rand, er schlottert und strahlt danach |  |
-| Again | ko_again | Uncommon | 4,7 | vorn | haut zu; sein violettes Abbild tritt aus ihm heraus und haut an seiner Stelle noch einmal zu, weiter vorn und härter |  |
-| Big Talk | ko_bigtalk | Uncommon | 4,8 | geteilt | das Mikrofon fährt hoch, er brüllt, und mit jedem Wort wird die Sprechblase größer, bis sie lichterloh brennt und die Gegner zurückdrückt |  |
-| Driven into a Corner | ko_corner | Uncommon | 4,8 | geteilt | taumelt in die Ringecke, ist am Ende, da glüht die Ecke golden und hält ihn |  |
-| Stare Down | ko_focus | Uncommon | 4,8 | vorn | Kopf vor, Blick starr: sein Schatten wird schmal, aus den Augen fällt das Zielkreuz auf den Gegner und rastet ein |  |
-| Your Mate Too! | ko_mate | Uncommon | 4,8 | vorn | ein Schlag, drei Fäuste: der Hieb platzt auf und schießt auf jeden Kumpel einzeln los |  |
-| Preparation | ko_prep | Uncommon | 4,7 | geteilt | setzt sich auf den Hocker in der Pause, Handtuch um den Hals, Wasser über den Kopf, Atem geht |  |
-| Showboat | ko_showboat | Uncommon | 4,8 | geteilt | Ali-Shuffle: die Füße fliegen, der rechte Arm dreht das Schaufelrad, Wellen schäumen um die Stiefel |  |
-| Thick Skin | ko_skin | Uncommon | 4,8 | vorn | verschränkt die Arme, ein Pfeil trifft die nackte Brust und zerbricht wie ein Zahnstocher |  |
-| Standing Strong | ko_standing | Uncommon | 4,8 | geteilt | stampft sich auf einen Felssockel und stemmt sich in einen Orkan: Böen, Bretter und Blätter jagen an ihm vorbei, er rückt keinen Fingerbreit |  |
-| I Am Strong | ko_strong | Uncommon | 4,8 | geteilt | reißt eine Langhantel vom Boden über den Kopf, die Knie zittern, dann steht er |  |
-| Taped Up | sf_gift_ko_def | Uncommon | 4,8 | geteilt | wickelt Silberklebeband um die Rippen: die Rolle umkreist ihn vorn und hinten |  |
-| Ringside Roar | sf_gift_ko_off | Uncommon | 4,8 | geteilt | reißt die Faust hoch, sie fängt Feuer, sein Gebrüll läßt den Ring beben |  |
-| Bring It | bringit | Rare | 4,8 | vorn | scharrt mit dem Fuß wie ein Nashorn, schnaubt Dampf und senkt die Stirn: kommt schon |  |
-| Chokeslam | chokeslam | Rare | 4,8 | geteilt | packt den Gegner am Hals, stemmt ihn über den Kopf und schmettert ihn in den Boden, daß die Nachbarn springen |  |
-| Push Back | pushback | Rare | 4,8 | vorn | stemmt sich mit beiden Händen gegen den vordersten Gegner und schiebt ihn durch den zweiten hindurch |  |
-| Safety Net | safetynet | Rare | 4,8 | geteilt | zwischen zwei Pfosten schnellt ein Netz hoch, er wirft sich hinein und wird weich zurückgefedert |  |
-| Roaring Crowd | ko_crowd | Rare | 4,8 | geteilt | Arme hoch: hinter ihm springt das Publikum auf, Schaumfinger, Fahnen, Konfetti |  |
-| Feint | ko_feint | Rare | 4,8 | geteilt | sein rotes Trugbild schlägt eine Gerade, er selbst taucht darunter ab und kommt mit dem Haken hoch |  |
-| Hard Choice | ko_hard | Rare | 4,8 | vorn | in der einen Faust lodert die Wut, in der anderen wächst der Schild, beide werden schwer wie Waagschalen; dann schlägt er beides vor der Brust zusammen |  |
-| Hit Me Baby | ko_hitme | Rare | 4,8 | vorn | zeigt aufs Kinn, breitet die Arme aus, kassiert die Riesenfaust und lacht: die Faust ist platt |  |
-| Quick Jab | ko_jab | Rare | 4,7 | vorn | drei Geraden so schnell, daß die Fäuste wie ein Fächer in der Luft stehen |  |
-| Tough as Nails | ko_nails | Rare | 4,8 | vorn | Eisennägel schieben sich aus dem Handschuh, eine graue Faust prallt drauf, die Nägel verbiegen, sein Herz lacht |  |
-| Battle Tactics | ko_tactics | Rare | 4,8 | geteilt | die Kreidetafel klappt auf, er zeigt drauf: Kreuz, Pfeil, Treffer, alles nach Plan |  |
-| Transfer | ko_transfer | Rare | 4,8 | geteilt | der rechte Handschuh ist prall und glüht; er presst, und die ganze Kraft wandert über die Schultern in den linken, der zur stählernen Riesenfaust anschwillt |  |
-| Turtle Up | ko_turtle | Rare | 4,7 | geteilt | duckt sich tief zusammen, der Panzer klappt über ihn, zwei Schläge kullern ab, dann lugt er heraus |  |
-| Come At Me | comeatme | Epic | 4,8 | vorn | breitet die Arme aus, und rund um ihn fahren Igelstacheln auf: wer zuschlägt, tut sich selbst weh |  |
-| Get Up | getup | Epic | 4,8 | geteilt | der Ringrichter zählt mit der flachen Hand auf dem Boden: sieben, acht, neun. Beim neunten Schlag steht er wieder |  |
-| Immovable | immovable | Epic | 4,8 | vorn | stampft sich fest: Steine türmen sich um die Füße, der Körper wird grauer Fels, und ein Stoß geht einfach an ihm zu Bruch |  |
-| Down With All of You | ko_down | Epic | 4,8 | vorn | holt aus wie beim Kegeln: die violette Kugel rollt durch alle Gegner, die Reihe fliegt hoch wie Kegel |  |
-| FURY FURY FURY | ko_fff | Epic | 4,8 | geteilt | Hau den Lukas: dreimal schmettert er die Faust von oben auf den Block, der Zeiger schießt höher und höher, beim dritten Mal schlägt oben die Glocke und der Turm speit Feuer |  |
-| Granite Chin | ko_granite | Epic | 4,9 | vorn | der Kopf wird zu Granit; die Faust, die ihn trifft, zerbröselt |  |
-| Muscle Memory | ko_muscle | Epic | 4,8 | geteilt | der Sandsack kracht herab, vier Schläge aus dem Gedächtnis: die alten Schläge schlagen als Schatten mit |  |
-| Overcharge | ko_overcharge | Epic | 4,8 | geteilt | zieht Blitze aus der Luft zwischen seine Fäuste, die Kugel wächst und zittert, er hält sie gerade noch |  |
-| Second Round | ko_round2 | Epic | 4,8 | geteilt | der Gong, die Rundentafel: er stemmt das Schild mit der großen Zwei hoch, geht damit auf und ab und kommt mit der Faust zurück |  |
-| Tricked You | ko_tricked | Epic | 4,8 | geteilt | stellt das Geschenk hin, klopft an, und statt Schleife springt die Federfaust heraus: reingelegt |  |
-| Double, No Triple | ko_triple | Epic | 4,9 | vorn | ein Schlag, noch einer, und der dritte kommt als Fächer aus drei Riesenfäusten |  |
-| Unleash | ko_unleash | Epic | 4,8 | vorn | Ketten halten beide Handgelenke und die Brust; er reißt die Arme auseinander, die Glieder ziehen sich lang, und dann bersten alle Ketten |  |
-| Unbreakable Will | unbreakable | Legendary | 4,8 | geteilt | ein Felsblock kracht auf seine Hände und drückt ihn in die Knie; er zittert, stemmt sich hoch, und der Fels bricht über ihm entzwei |  |
-| Counter Punch | knockout | Legendary | 4,8 | geteilt | bestehender flammender Counter Punch, unverändert (freigegeben) |  |
-| Come and Get It | ko_comeget | Legendary | 4,8 | geteilt | der ganze Ring klappt um die Gruppe auf, Scheinwerfer an, er winkt sie alle zu sich und steckt jeden Schlag weg |  |
-| I Knock You Out | ko_knockyou | Legendary | 4,8 | geteilt | hinter ihm wächst er selbst als goldener Riese und führt jeden Schlag mit; der letzte wirft Sterne |  |
-| Last Resort | ko_lastresort | Legendary | 4,8 | geteilt | letzter Ausweg: er schlägt die Scheibe des roten Notfallkastens ein, zieht die brennende Faust heraus und rammt sie in den Boden, der Riss läuft zu allen Gegnern |  |
-| Megaton Punch | ko_megaton | Legendary | 4,9 | geteilt | stemmt einen Handschuh in die Luft, der dreimal größer wird, bis er wie ein Komet brennt, und zieht ihn in die Faust |  |
-| All Mighty | ko_mighty | Legendary | 4,9 | geteilt | Faust gen Himmel: eine Lichtsäule fällt herab, die Krone setzt sich auf den Handschuh, Funken strömen in die Faust |  |
-| Round One K.O. | ko_round1 | Legendary | 4,9 | geteilt | geht hin, ein Aufwärtshaken von ganz unten, der Gegner fliegt; über ihm läutet der goldene Gong |  |
-
 ## Noten Chainweaver und gemeinsame Soulbinder-Karten (`card_anim/chainweaver.js`)
 
 Bildsprache: Kette, Kugel und Seelenfaden. Eigenbewertung durch den Zeichner neben Thornwarden-Karten gleicher Seltenheit, vergrößert angesehen (Wald und Nacht, Mitspieler daneben, drei Gegner).
@@ -709,6 +630,941 @@ Bildsprache: Hammer, Seelenamboss, Glut. Der Hammerschlag kommt immer aus Schult
 | Daunting Vigil | sf_dauntingvigil | Legendary | 4,8 | vor den Helden stemmt sich ein mannshoher Wächterhelm aus dem Boden; das Visier klappt auf, Augen aus Glut starren die Gegner an, ihr Blick trifft jeden, und dieselben Augen glühen auf dem Schild des Helden | Helm auf freiem Feld vor den Helden, Blick und Treffer vor den Gegnern |  |
 
 Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overforge, sf_quenchingblow, sf_gift_sf_off.
+
+## Noten Acolyte (`card_anim/acolyte.js`)
+
+41 Karten. Jede Karte in mehreren Bildern angesehen, die Gestalten 0 bis 4 gemischt. Noch nicht freigegeben und nicht eingebaut.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen | Anmerkung |
+|---|---|---|---|---|---|---|
+| Tentacle Guard | tentacleguard | Common | 4,8 | zwei Fangarme brechen links und rechts aus dem Boden und kreuzen sich vor ihm zum Schild, zwei weitere stehen dahinter | geteilt |  |
+| Whisper of Madness | madwhisper | Common | 4,7 | aus seiner Kapuze gleitet ein Schatten, legt sich dem Ziel an die Schulter und flüstert ihm mit der Hand am Mund zu | am Ziel, vor dem Gegner | Schatten auf dunklem Grund leise |
+| Moment of Clarity | clarity | Common | 4,7 | zieht sich mit der Klaue den schwarzen Dunst aus der Stirn, bis ein klarer Tropfen fällt und der Boden ruhig wie Wasser wird | vorn | ruhige Karte, Wasserkreis fein |
+| Restful Trance | trance | Common | 4,8 | schwebt mit geschlossenen Augen im Kerzenkreis, vorn drei Lichter, hinten vier | geteilt |  |
+| Mark of the Deep | deepmark | Common | 4,7 | ritzt mit dem Dolch das Mal der Tiefe in den Boden, der Schnitt läuft einmal um ihn herum und das Auge darin geht auf | geteilt | Mal flach am Boden |
+| Droning Chant | ac2_drone | Common | 4,8 | leiert den Singsang: aus der Kapuze quillt ein Fliegenschwarm und hüllt das Ziel ein | am Ziel, vor dem Gegner |  |
+| Muttering Ward | ac2_mutterward | Common | 4,7 | murmelt ein Schutzgebet: das Spruchband windet sich in zwei Lagen um den Schützling | geteilt | schlicht |
+| Festering Thought | ac2_festering | Common | 4,7 | schnippt dem Ziel einen faulen Gedanken auf den Kopf: das Geschwür krallt sich fest, treibt drei Beulen und platzt | am Ziel, vor dem Gegner | Geschwür in Spielgröße klein, bewusst dezent |
+| Black Tide | blacktide | Uncommon | 4,8 | reißt die Arme hoch: die schwarze Flut bäumt sich hinter der ganzen Gruppe auf und bricht, vorn läuft die Gischt um die Füße | geteilt |  |
+| Void Gaze | voidgaze | Uncommon | 4,8 | zieht mit gekrümmter Klaue einen Riss auf: hinter dem Ziel öffnet sich die Leere wie ein Auge und saugt ihm das Licht aus | geteilt |  |
+| Thousand Eyes | thousandeyes | Uncommon | 4,8 | ringsum schieben sich Stielaugen aus dem Boden und starren das Ziel an; ab Stufe 3 auch die Nachbarn, ab Stufe 4 alle | geteilt |  |
+| Isolation from Thoughts | isolation | Uncommon | 4,8 | ein Fangarm senkt eine Glasglocke über ihn, die Flüsterschatten prallen draußen ab | geteilt |  |
+| Evil Thoughts | evilthoughts | Uncommon | 4,8 | sein Schatten löst sich vom Boden, wächst gehörnt über ihn hinaus und legt ihm die Klauen an die Schläfen | hinten, ragt weit hinaus |  |
+| Chorus of the Deep | ac2_chorus | Uncommon | 4,8 | drei Tiefseeaale steigen um das Ziel aus schwarzem Wasser, singen kurz mit offenem Maul und stoßen von oben zu | am Ziel, vor dem Gegner |  |
+| Recitation | ac2_recitation | Uncommon | 4,8 | lässt eine lange Schriftrolle bis auf den Boden fallen, Zeile um Zeile glüht unter dem Dolch auf und spricht | vorn |  |
+| Hollow Hymn | ac2_hollowhymn | Uncommon | 4,8 | um jeden Helden schließt sich ein hohler Brustkorb aus altem Gebein und tönt wie eine Orgel | geteilt |  |
+| Choir of the Forge | sf_g_choirforge | Uncommon | 4,8 | ein Fangarm hebt den glühenden Schmiedehammer weit über die Schulter und lässt ihn auf das Ziel krachen | am Ziel, vor dem Gegner |  |
+| Lucid Bulwark | sf_g_lucidbulwark | Uncommon | 4,8 | rammt ein geschmiedetes Bollwerk vor sich in den Boden; das Auge darin geht auf, ganz klar und ruhig | vorn |  |
+| Mad Offering | madoffering | Rare | 4,8 | reißt sich das Herz aus der Brust und hält es hoch; ein Greifarm aus der Höhe schnappt es und lässt zwei Seelenlichter zurück | vorn |  |
+| Flesh of the Forgotten | fleshforgotten | Rare | 4,8 | streift eine alte Haut ab: die leere Hülle steht hinter ihm auf, sackt zusammen, und der Boden holt sie sich | geteilt |  |
+| Steadfast | steadfast | Rare | 4,7 | rammt den Dolch auf, hinter ihm wächst ein schwarzer Obelisk; der Sturm der Stimmen teilt sich daran | geteilt | Stimmensturm feine Linien |
+| Piercing Tentacle | piercingtentacle | Rare | 4,8 | eine Knochenharpune auf einem Riesenfangarm bricht vor den Gegnern aus dem Boden und jagt durch die ganze Reihe | am Ziel, vor dem Gegner |  |
+| Abyssal Binding | abyssalbinding | Rare | 4,8 | Fangarme legen sich in drei Windungen fest um seinen Leib, davor schnappt ein Schloss mit wachem Auge zu | geteilt |  |
+| Ceaseless Whisper | ac2_ceaseless | Rare | 4,8 | ein Fangarm hält ihm ein Muschelhorn ans Ohr: das Flüstern daraus kreist ohne Ende um seinen Kopf | geteilt |  |
+| Shriek of Truth | ac2_shriek | Rare | 4,8 | hinter jedem Gegner steht der Spiegel der Wahrheit; jeder Schrei reißt ihn tiefer, der letzte zersprengt ihn in Scherben | geteilt |  |
+| It Waits Beneath | ac2_waits | Rare | 4,8 | unter dem Ziel wird der Boden schwarz, zwei Augen gehen darin auf; dann schlägt die Pranke des Leviathans von oben zu und zieht sich zurück | am Ziel, vor dem Gegner |  |
+| Sanity Hold | sanityhold | Epic | 4,8 | birgt die klare Flamme der Vernunft zwischen den Händen; Schattenhände greifen danach und verbrennen, als sie auflodert | geteilt |  |
+| Gaze into the Abyss | gazeabyss | Epic | 4,8 | starrt in den Abgrund: aus dem Boden vor den Reihen steigt ein Riesenauge, wendet sich ihm zu und starrt zurück | Lücke zwischen den Reihen |  |
+| Whispering Void | whisperingvoid | Epic | 4,8 | ballt die Leere über der Handfläche zur Kugel: sie dreht sich, schluckt das Licht ringsum und gibt zwei Seelenlichter frei | vorn |  |
+| Eldritch Restraint | eldritchrestraint | Epic | 4,8 | Ketten schießen aus dem Boden und reißen ihn nieder; er stemmt sich hoch, sie bersten und seine Fangarme brechen frei | geteilt |  |
+| Anchor of Will | anchorwill | Epic | 4,8 | ein uralter Anker stürzt neben ihm in den Boden, die Kette rasselt nach; er greift den Schaft und steht fest | geteilt |  |
+| Whispers of R'lyeh | whispersrlyeh | Epic | 4,8 | hinter den Gegnern hebt sich die versunkene Stadt aus dem Dunst; dreimal öffnet sich ihr Tor und ein Flüsterschatten fährt ins Ziel | geteilt |  |
+| The Silence | ac2_silence | Epic | 4,8 | zwischen den Reihen steigt die verhüllte Stille auf, legt den Finger an den vernähten Mund, und jedes Flüstern erstarrt und fällt | Lücke zwischen den Reihen |  |
+| Many Mouths | ac2_manymouths | Epic | 4,8 | aus seinem Rücken fächern sich sechs Fangarme mit sprechenden Mäulern auf, alle reden durcheinander | hinten, ragt weit hinaus |  |
+| Swallow the Words | ac2_swallow | Epic | 4,8 | ein Schlundwurm schießt aus dem Boden, wölbt sich über das Ziel, stülpt sich von oben darüber und würgt es wieder aus | am Ziel, vor dem Gegner |  |
+| Regain Control | regaincontrol | Legendary | 4,8 | hinter ihm bäumt sich sein ungeheures Selbst auf; er wirft ihm die Kette um, reißt es Ruck um Ruck nieder und zwingt es zurück in die Brust | geteilt |  |
+| The Forbidden One | forbiddenone | Legendary | 4,8 | der angekettete Götze erhebt sich hinter der Gruppe, seine Augen gehen nacheinander auf, die Ketten reißen, die Pranken schlagen neben ihm auf | hinten, ragt weit hinaus |  |
+| Embrace the Void | embracevoid | Legendary | 4,8 | ein Wesen voller Sterne beugt sich über ihn und schließt ihn in die Arme: Rücken und Oberarme hinter, Unterarme und Hände vor ihm | geteilt |  |
+| The Choir Assembles | ac2_choir | Legendary | 4,8 | er dirigiert: zwischen den Reihen und hinter der Gruppe steigen verhüllte Sänger mit Kerzen auf und fallen im Takt ein | geteilt |  |
+| Fhtagn | ac2_fhtagn | Legendary | 4,8 | der Träumer erhebt sich hinter den Gegnern, die Augen gehen auf, seine Pranken fahren von oben auf alle nieder | geteilt |  |
+| Eternal Litany | ac2_litany | Legendary | 4,7 | endlose Gebetskette: Perlen aus Schädel, Auge und Goldstein kreisen um ihn, jede springt in seiner Klaue weiter und leuchtet auf | geteilt | Perlen in Spielgröße klein |
+
+## Noten Tidecaller (`card_anim/tidecaller.js`)
+
+44 Karten; Undertow, Riptide, Tidal Surge, Maelstrom, Pressure Wave und Tsunami behalten ihre eigene Animation. Kreaturen sind dieselben wie in den Dienerkacheln. Jede Karte in mehreren Bildern angesehen. Noch nicht freigegeben und nicht eingebaut.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen | Anmerkung |
+|---|---|---|---|---|---|---|
+| Call from Below | callfrombelow | Common | 4,8 | stampft auf: unter ihm wird der Boden zu tiefem Wasser, etwas Riesiges antwortet, seine Fluke hebt sich hinter ihm und klatscht nieder | hinten, ragt weit hinaus |  |
+| Drowned Spawn | summonspawn | Common | 4,8 | lockt mit der Schwimmhauthand: neben ihm springt ein Anglerfisch aus der Lache, schnappt zweimal und hüpft an seinen Platz | vorn |  |
+| Brine Shield | brineshield | Common | 4,8 | neigt den Dreizack: eine Welle richtet sich hinter dem Helden auf, Salzwasser läuft vor ihm hoch und erstarrt zu Kristallen | geteilt |  |
+| Feed the Beast | feedbeast | Common | 4,7 | wirft einen Fisch hoch; der Rachen seines stärksten Dieners bricht aus dem Wasser und schnappt ihn aus der Luft | vorn | Rachen verdeckt den Dreizack |
+| Ink Cloud | inkcloud | Common | 4,8 | ein Tintenkalmar taucht zwischen den Reihen auf, bläht sich und spritzt Tinte über alle Gegner; sie rinnt an ihnen herab | Lücke zwischen den Reihen |  |
+| Sacrificial Offering | offering | Common | 4,7 | sein schwächster Diener kreist im Strudel vor ihm und wird hinabgezogen; aus dem Auge steigt die Kraft in die Kugel am Dreizack | vorn | kleiner Diener |
+| Tentacle Wall | tentaclewall | Common | 4,8 | reißt den Dreizack hoch: eine Palisade dicker Fangarme schießt rings um ihn auf, vorn verschränken sich zwei und schlagen die Saugnäpfe nach außen | geteilt |  |
+| Fling | fling | Common | 4,7 | holt aus: ein Fangarm packt den Diener wie in einer Schleuder, kreist einmal über ihm und schnellt nach vorn | vorn | die geschleuderte Kreatur zeigt die vorhandene Darstellung |
+| Abyssal Healer | summonhealer | Common | 4,8 | eine Blase löst sich aus der Flut; in ihr erwacht die Heilqualle, pulsiert zweimal sanftes Licht und zieht an ihren Platz | vorn |  |
+| Abyssal Fusion | abyssfusion | Uncommon | 4,8 | rührt mit dem Dreizack: zwei Diener jagen einander im Wasserwirbel, prallen zusammen und werden eine größere Kreatur | vorn |  |
+| Abyssal Guardian | summonguardian | Uncommon | 4,7 | stößt den Dreizack in den Grund: vor ihm stemmt sich die Riesenkrabbe aus dem Wasser und schlägt die Scheren zusammen | vorn | steht vor ihm und deckt den Rumpf kurz ab, Gesicht frei |
+| Feeding Frenzy | feedfrenzy | Uncommon | 4,8 | Finnen ziehen enger werdende Kreise um ihn, das Wasser schäumt, Kiefer schnappen aus der Flut | geteilt |  |
+| Spawn Brood | spawnbrood | Uncommon | 4,8 | neben ihm quillt eine Traube Laich empor, die Eier beben; eines platzt, der Schlüpfling springt heraus | vorn |  |
+| Tribute of the Deep | deeptribute | Uncommon | 4,8 | der Diener löst sich in einer Welle auf; sie rollt hinter der ganzen Gruppe her und legt vor jeden Helden einen Schild aus Wasser | geteilt |  |
+| Command: Devour | cmddevour | Uncommon | 4,8 | zeigt nach vorn: hinter ihm wächst das Wasserbild seines stärksten Dieners als riesiges Gebiss, reißt auf und schlägt zu | hinten, ragt weit hinaus |  |
+| Abyssal Assassin | summonassassin | Uncommon | 4,8 | nur eine Finne schneidet um ihn herum durchs Wasser, dann schnellt der Assassine vor ihm heraus und stößt mit dem ganzen Leib zu | geteilt |  |
+| Call of the Abyss | callabyss | Uncommon | 4,8 | beugt sich über das schwarze Wasser: tief unten glimmt ein Köder auf, kommt näher, ein Auge öffnet sich, dann schließt sich die Flut | vorn |  |
+| Call the Specialists | callspecialists | Uncommon | 4,7 | drei Wassersäulen brechen auf, auf jeder reitet ein Spezialist; der Dreizack weist sie der Reihe nach an | geteilt | hinterer Diener halb hinter der Schulter |
+| Thick Hide | c3_thickhide | Uncommon | 4,8 | Wasser läuft an ihm hoch und wird zu Panzerplatten; sie schlagen von unten nach oben an, bis er im Schuppenkleid steht | vorn |  |
+| Tidal Hatchling | sf_gift_tc_off | Uncommon | 4,8 | ein Schneckenhaus rollt aus der Brandung heran, bekommt Risse und bricht auf: der Jüngling sitzt darin und schnappt nach Luft | vorn |  |
+| Kelp Bulwark | sf_gift_tc_def | Uncommon | 4,7 | Kelp wächst vor ihm aus dem Boden, die Halme verflechten sich zum Bollwerk, Muscheln setzen sich darauf | vorn | Muscheln dicht gesetzt |
+| Blood in the Water | bloodwater | Rare | 4,8 | von der Dreizackspitze fällt ein Tropfen Blut; das Wasser färbt sich rot, sein stärkster Diener schießt daraus hervor, setzt über ihn hinweg und taucht wieder ein | geteilt |  |
+| Deep Current | deepcurrent | Rare | 4,7 | eine Wassersäule legt sich in drei gegenläufigen Bändern um den Helden, Fische ziehen darin vorn und hinten vorbei, sie dreht sich fest | geteilt | Bänder recht gleichmäßig |
+| Leviathan | summonleviathan | Rare | 4,8 | hebt den Dreizack: zwischen den Reihen steigt die Seeschlange auf, Buckel ragen aus dem Wasser, sie brüllt und taucht zu ihrem Platz ab | Lücke zwischen den Reihen |  |
+| Tidal Offering | tidaloffering | Rare | 4,8 | ein Geysir hebt den schwächsten Diener in die Höhe, dort zerstiebt er; der Regen fällt auf alle Helden und wird zu Muschelschilden | geteilt |  |
+| Command: Crush | cmdcrush | Rare | 4,8 | ballt die Hand: vor jedem Gegner brechen zwei Riesenscheren aus dem Boden und klappen von beiden Seiten über ihm zu | am Ziel, vor dem Gegner |  |
+| Abyssal Instincts | abyssinstinct | Rare | 4,8 | hinter ihm taucht ein uralter Anglerfisch auf und schließt ihn in den offenen Rachen; über den Zähnen pendelt der Köder, das Auge am Dreizack antwortet | geteilt |  |
+| Abyssal Exploder | summonexploder | Rare | 4,8 | lockt den Kugelfisch heran: er pumpt sich in drei Stößen auf, die Stacheln fahren aus, dann lässt er Luft ab und hüpft an seinen Platz | vorn |  |
+| Abyssal Sacrifice | abyssacrifice | Rare | 4,8 | alle Diener werden in einen schwarzen Mahlstrom gerissen; er bricht als Reihe dunkler Wellen über den Gegnern nieder | geteilt |  |
+| Last Offering | lastoffering | Rare | 4,7 | die Diener lösen sich in Lichtblasen auf, steigen über die Gruppe und zerplatzen; auf jeden Helden fällt ein heilender Tropfen | geteilt | ruhige Karte |
+| Apex Predator | c3_apex | Rare | 4,8 | ruft den Urhai: er bricht hinter der Reihe aus dem Wasser, zieht im Bogen über den Rufer und schlägt vor ihm ein, seine Finne bleibt lauernd stehen | geteilt |  |
+| Abyssal Pact | abyssalpact | Epic | 4,8 | streckt die Schwimmhauthand aus: aus der Lache wächst ein Arm aus Wasser, umfasst sie, der Pakt leuchtet auf und läuft in den Dreizack | vorn |  |
+| Brood Mother | broodmother | Epic | 4,7 | ruft die Brutmutter: eine alte Riesenkrabbe wuchtet sich mit Eiern auf dem Panzer an Land, die Eier platzen, die Jungen springen ins Wasser | vorn | die Mutter ist die Kreatur aus der Kachel, groß und mit Laich |
+| Hive Fusion | hivefusion | Epic | 4,8 | zwei Brutlinge springen in einen Kokon aus Rogen, er wird fest, pocht immer schneller und birst: heraus kommt ein einziger, viel größerer | vorn |  |
+| The Awakening | awakening | Epic | 4,8 | hebt beide Arme: hinter der Gruppe wird das Wasser schwarz, sechs riesige Augen gehen nacheinander auf und folgen dem Dreizack zu den Gegnern | hinten, ragt weit hinaus |  |
+| Abyssal Commander | abysscommander | Epic | 4,8 | stößt den Dreizack in den Grund: ein Korallenriff wächst hinter ihm zur Thronwand, seine Diener steigen vor ihm auf und verneigen sich | geteilt |  |
+| Mass Fling | massfling | Epic | 4,7 | holt weit aus: Fangarme packen die Diener und schleudern sie einer nach dem anderen, zuletzt schlägt die ganze Flut am Ziel ein | geteilt | Welle deckt die geworfenen Diener kurz zu |
+| Abyssal Mutation | abyssmutation | Epic | 4,8 | zeigt auf seinen Brutling: er schwillt an, bekommt Stacheln und Fangarme und steht nach drei Schüben als Ungeheuer da | vorn |  |
+| Call the Endless Brood | endlessbrood | Epic | 4,8 | reißt den Dreizack hoch: eine Fontäne schießt aus dem Boden und speit Brutling um Brutling in hohem Bogen, sie landen rings um ihn und hüpfen davon | vorn |  |
+| Consume the Brood | c3_consumebrood | Epic | 4,8 | der Stärkste reißt das Maul auf und schlingt die Geschwister hinunter, mit jedem Bissen wächst er; am Ende rülpst er eine Blase | vorn |  |
+| Commander of the Sea | seacommander | Legendary | 4,8 | hebt den Dreizack: hinter der Gruppe rollt eine gewaltige Welle an, auf ihrem Kamm reiten alle fünf Diener, sie bricht und jeder springt an seinen Platz | geteilt |  |
+| The Sleeping One | summonsleeper | Legendary | 4,8 | beugt sich ehrfürchtig: hinter den Helden hebt sich der Schläfer aus der Tiefe, atmet, ein Lid öffnet sich einen Spalt, dann sinkt er zurück | geteilt |  |
+| Heart of the Abyss | heartabyss | Legendary | 4,8 | reißt die Hand hoch: aus der Tiefe steigt ein gewaltiges Herz, seine Adern greifen nach ihm und schlagen mit ihm im Takt; Wellen laufen durch alles | geteilt |  |
+| Ancient Command | ancientcommand | Legendary | 4,8 | stampft auf: hinter ihm erhebt sich der ertrunkene König und stampft mit ihm, der Befehl läuft als Schockwelle durchs Wasser bis unter die Gegner, die Diener antworten | geteilt |  |
+
+## Noten Knockout Champion und gemeinsame Brawler-Karten (`card_anim/knockout.js`)
+
+64 Karten. Je Karte 5 bis 10 Bilder angesehen, danach Video mit Mitspieler und drei Gegnern, Wald und Nacht im Wechsel. Schläge nach Regel 1f, Ebenen nach Regel 8b. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Ebene | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Chokehold | chokehold | Common | 4,7 | vorn | packt den Gegner mit beiden Fäusten am Kragen und drückt zu, bis ihm schwindlig wird |  |
+| Deep Breath | deepbreath | Common | 4,7 | vorn | zieht die Luft in Strömen ein, die Brust schwillt, dann stößt er sie weit nach vorn aus |  |
+| Grit Teeth | grit | Common | 4,8 | vorn | beißt auf eine Eisenstange und zieht beide Enden nach unten: sie biegt sich, die Zähne halten, und dann ist sie durch |  |
+| Iron Jaw | ironjaw | Common | 4,8 | vorn | schlägt sich selbst ans Kinn: es klingt nach Eisen, und eine genietete Kieferplatte sitzt da, wo der Schlag traf |  |
+| Planning Ahead | planahead | Common | 4,7 | vorn | hebt eine große Sanduhr vor die Brust, dreht sie um und stellt sie neben sich: der grüne Sand läuft schon für die nächste Runde |  |
+| Provoke | provoke | Common | 4,7 | vorn | schwingt ein rotes Tuch wie ein Stierkämpfer: die Gegner schauen nur noch darauf | ruhige Geste |
+| Sturdy Body | sturdybody | Common | 4,9 | vorn | spannt den Rumpf an, und Ziegel für Ziegel mauert sich eine Wand auf seinem Bauch auf |  |
+| Drop the Guard | dropguard | Common | 4,7 | vorn | er läßt die Fäuste sinken, der Schild, der vor ihm schwebte, kippt um und scheppert auf den Boden |  |
+| Flex | flexcard | Common | 4,8 | vorn | spannt erst den einen, dann beide Arme an, der Bizeps wächst zu einem Berg |  |
+| Hand Wraps | handwraps | Common | 4,7 | vorn | wickelt sich die weiße Bandage um die Faust, Lage für Lage, und zieht sie fest |  |
+| Cover Up | ko_cover | Common | 4,8 | vorn | Doppeldeckung: drei Schläge prallen an den Unterarmen ab, jeder schiebt ihn ein Stück, dahinter glüht grün das Herz |  |
+| Ring Entrance | ko_entrance | Common | 4,8 | geteilt | Einmarsch: verhüllt in der roten Kapuzenrobe unter dem Scheinwerfer, dann reißt er sie herunter |  |
+| New Boxing-Gloves | ko_gloves | Common | 4,7 | vorn | ein nagelneues Paar pinker Handschuhe schwebt an der Schnur herab, er fährt hinein und schlägt sie zusammen |  |
+| Jump Rope | ko_jumprope | Common | 4,8 | geteilt | springt Seil: der Bogen läuft vor den Füßen durch und hinter dem Kopf wieder hoch |  |
+| Rope-a-Dope | ko_rope | Common | 4,8 | geteilt | läßt sich in die Ringseile fallen und deckt sich: kommt ruhig, ich warte |  |
+| Mouthguard | mouthguard | Common | 4,7 | vorn | schiebt den türkisen Mundschutz ein, beißt zu, und die Zähne blitzen |  |
+| Curfew | curfew | Uncommon | 4,8 | geteilt | zieht die nächtliche Straße hoch: Häuser mit warmen Fenstern stehen hinter der Gruppe, er zeigt „Ruhe“, und ein Licht nach dem anderen geht aus |  |
+| Fire Escape | fireescape | Uncommon | 4,8 | geteilt | eine Feuerleiter rasselt herab, er springt hinauf, unter ihm züngeln die Flammen, und er landet daneben |  |
+| Ice Bath | icebath | Uncommon | 4,8 | geteilt | lässt sich in eine Wanne voll Eiswasser fallen, das Wasser schwappt über den Rand, er schlottert und strahlt danach |  |
+| Again | ko_again | Uncommon | 4,7 | vorn | haut zu; sein violettes Abbild tritt aus ihm heraus und haut an seiner Stelle noch einmal zu, weiter vorn und härter |  |
+| Big Talk | ko_bigtalk | Uncommon | 4,8 | geteilt | das Mikrofon fährt hoch, er brüllt, und mit jedem Wort wird die Sprechblase größer, bis sie lichterloh brennt und die Gegner zurückdrückt |  |
+| Driven into a Corner | ko_corner | Uncommon | 4,8 | geteilt | taumelt in die Ringecke, ist am Ende, da glüht die Ecke golden und hält ihn |  |
+| Stare Down | ko_focus | Uncommon | 4,8 | vorn | Kopf vor, Blick starr: sein Schatten wird schmal, aus den Augen fällt das Zielkreuz auf den Gegner und rastet ein |  |
+| Your Mate Too! | ko_mate | Uncommon | 4,8 | vorn | ein Schlag, drei Fäuste: der Hieb platzt auf und schießt auf jeden Kumpel einzeln los |  |
+| Preparation | ko_prep | Uncommon | 4,7 | geteilt | setzt sich auf den Hocker in der Pause, Handtuch um den Hals, Wasser über den Kopf, Atem geht |  |
+| Showboat | ko_showboat | Uncommon | 4,8 | geteilt | Ali-Shuffle: die Füße fliegen, der rechte Arm dreht das Schaufelrad, Wellen schäumen um die Stiefel |  |
+| Thick Skin | ko_skin | Uncommon | 4,8 | vorn | verschränkt die Arme, ein Pfeil trifft die nackte Brust und zerbricht wie ein Zahnstocher |  |
+| Standing Strong | ko_standing | Uncommon | 4,8 | geteilt | stampft sich auf einen Felssockel und stemmt sich in einen Orkan: Böen, Bretter und Blätter jagen an ihm vorbei, er rückt keinen Fingerbreit |  |
+| I Am Strong | ko_strong | Uncommon | 4,8 | geteilt | reißt eine Langhantel vom Boden über den Kopf, die Knie zittern, dann steht er |  |
+| Taped Up | sf_gift_ko_def | Uncommon | 4,8 | geteilt | wickelt Silberklebeband um die Rippen: die Rolle umkreist ihn vorn und hinten |  |
+| Ringside Roar | sf_gift_ko_off | Uncommon | 4,8 | geteilt | reißt die Faust hoch, sie fängt Feuer, sein Gebrüll läßt den Ring beben |  |
+| Bring It | bringit | Rare | 4,8 | vorn | scharrt mit dem Fuß wie ein Nashorn, schnaubt Dampf und senkt die Stirn: kommt schon |  |
+| Chokeslam | chokeslam | Rare | 4,8 | geteilt | packt den Gegner am Hals, stemmt ihn über den Kopf und schmettert ihn in den Boden, daß die Nachbarn springen |  |
+| Push Back | pushback | Rare | 4,8 | vorn | stemmt sich mit beiden Händen gegen den vordersten Gegner und schiebt ihn durch den zweiten hindurch |  |
+| Safety Net | safetynet | Rare | 4,8 | geteilt | zwischen zwei Pfosten schnellt ein Netz hoch, er wirft sich hinein und wird weich zurückgefedert |  |
+| Roaring Crowd | ko_crowd | Rare | 4,8 | geteilt | Arme hoch: hinter ihm springt das Publikum auf, Schaumfinger, Fahnen, Konfetti |  |
+| Feint | ko_feint | Rare | 4,8 | geteilt | sein rotes Trugbild schlägt eine Gerade, er selbst taucht darunter ab und kommt mit dem Haken hoch |  |
+| Hard Choice | ko_hard | Rare | 4,8 | vorn | in der einen Faust lodert die Wut, in der anderen wächst der Schild, beide werden schwer wie Waagschalen; dann schlägt er beides vor der Brust zusammen |  |
+| Hit Me Baby | ko_hitme | Rare | 4,8 | vorn | zeigt aufs Kinn, breitet die Arme aus, kassiert die Riesenfaust und lacht: die Faust ist platt |  |
+| Quick Jab | ko_jab | Rare | 4,7 | vorn | drei Geraden so schnell, daß die Fäuste wie ein Fächer in der Luft stehen |  |
+| Tough as Nails | ko_nails | Rare | 4,8 | vorn | Eisennägel schieben sich aus dem Handschuh, eine graue Faust prallt drauf, die Nägel verbiegen, sein Herz lacht |  |
+| Battle Tactics | ko_tactics | Rare | 4,8 | geteilt | die Kreidetafel klappt auf, er zeigt drauf: Kreuz, Pfeil, Treffer, alles nach Plan |  |
+| Transfer | ko_transfer | Rare | 4,8 | geteilt | der rechte Handschuh ist prall und glüht; er presst, und die ganze Kraft wandert über die Schultern in den linken, der zur stählernen Riesenfaust anschwillt |  |
+| Turtle Up | ko_turtle | Rare | 4,7 | geteilt | duckt sich tief zusammen, der Panzer klappt über ihn, zwei Schläge kullern ab, dann lugt er heraus |  |
+| Come At Me | comeatme | Epic | 4,8 | vorn | breitet die Arme aus, und rund um ihn fahren Igelstacheln auf: wer zuschlägt, tut sich selbst weh |  |
+| Get Up | getup | Epic | 4,8 | geteilt | der Ringrichter zählt mit der flachen Hand auf dem Boden: sieben, acht, neun. Beim neunten Schlag steht er wieder |  |
+| Immovable | immovable | Epic | 4,8 | vorn | stampft sich fest: Steine türmen sich um die Füße, der Körper wird grauer Fels, und ein Stoß geht einfach an ihm zu Bruch |  |
+| Down With All of You | ko_down | Epic | 4,8 | vorn | holt aus wie beim Kegeln: die violette Kugel rollt durch alle Gegner, die Reihe fliegt hoch wie Kegel |  |
+| FURY FURY FURY | ko_fff | Epic | 4,8 | geteilt | Hau den Lukas: dreimal schmettert er die Faust von oben auf den Block, der Zeiger schießt höher und höher, beim dritten Mal schlägt oben die Glocke und der Turm speit Feuer |  |
+| Granite Chin | ko_granite | Epic | 4,9 | vorn | der Kopf wird zu Granit; die Faust, die ihn trifft, zerbröselt |  |
+| Muscle Memory | ko_muscle | Epic | 4,8 | geteilt | der Sandsack kracht herab, vier Schläge aus dem Gedächtnis: die alten Schläge schlagen als Schatten mit |  |
+| Overcharge | ko_overcharge | Epic | 4,8 | geteilt | zieht Blitze aus der Luft zwischen seine Fäuste, die Kugel wächst und zittert, er hält sie gerade noch |  |
+| Second Round | ko_round2 | Epic | 4,8 | geteilt | der Gong, die Rundentafel: er stemmt das Schild mit der großen Zwei hoch, geht damit auf und ab und kommt mit der Faust zurück |  |
+| Tricked You | ko_tricked | Epic | 4,8 | geteilt | stellt das Geschenk hin, klopft an, und statt Schleife springt die Federfaust heraus: reingelegt |  |
+| Double, No Triple | ko_triple | Epic | 4,9 | vorn | ein Schlag, noch einer, und der dritte kommt als Fächer aus drei Riesenfäusten |  |
+| Unleash | ko_unleash | Epic | 4,8 | vorn | Ketten halten beide Handgelenke und die Brust; er reißt die Arme auseinander, die Glieder ziehen sich lang, und dann bersten alle Ketten |  |
+| Unbreakable Will | unbreakable | Legendary | 4,8 | geteilt | ein Felsblock kracht auf seine Hände und drückt ihn in die Knie; er zittert, stemmt sich hoch, und der Fels bricht über ihm entzwei |  |
+| Counter Punch | knockout | Legendary | 4,8 | geteilt | bestehender flammender Counter Punch, unverändert (freigegeben) |  |
+| Come and Get It | ko_comeget | Legendary | 4,8 | geteilt | der ganze Ring klappt um die Gruppe auf, Scheinwerfer an, er winkt sie alle zu sich und steckt jeden Schlag weg |  |
+| I Knock You Out | ko_knockyou | Legendary | 4,8 | geteilt | hinter ihm wächst er selbst als goldener Riese und führt jeden Schlag mit; der letzte wirft Sterne |  |
+| Last Resort | ko_lastresort | Legendary | 4,8 | geteilt | letzter Ausweg: er schlägt die Scheibe des roten Notfallkastens ein, zieht die brennende Faust heraus und rammt sie in den Boden, der Riss läuft zu allen Gegnern |  |
+| Megaton Punch | ko_megaton | Legendary | 4,9 | geteilt | stemmt einen Handschuh in die Luft, der dreimal größer wird, bis er wie ein Komet brennt, und zieht ihn in die Faust |  |
+| All Mighty | ko_mighty | Legendary | 4,9 | geteilt | Faust gen Himmel: eine Lichtsäule fällt herab, die Krone setzt sich auf den Handschuh, Funken strömen in die Faust |  |
+| Round One K.O. | ko_round1 | Legendary | 4,9 | geteilt | geht hin, ein Aufwärtshaken von ganz unten, der Gegner fliegt; über ihm läutet der goldene Gong |  |
+
+## Noten Drunken Master (`card_anim/drunkmaster.js`)
+
+43 Karten. Je Karte 5 bis 10 Bilder angesehen, danach Video mit Mitspieler und drei Gegnern, Wald und Nacht im Wechsel. Schläge nach Regel 1f, Ebenen nach Regel 8b. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Ebene | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Chaser | chaser | Common | 4,7 | geteilt | kippt ein Gläschen, wirft es über die Schulter und beißt in die Limette |  |
+| Oopsie Doopsie | dmoopsie | Common | 4,8 | geteilt | bestehender eigener Angriff, bleibt |  |
+| I Thrive in Sadness | dmthrive | Common | 4,8 | geteilt | Regenwolke weint ihr in die Schale, dann schickt sie die Wolke zum Gegner, dort regnet Gift |  |
+| Fume Jab | dmx_jab | Common | 4,7 | vorn | drei Handstöße, die Faust in grünem Dunst |  |
+| Firewater Rinse | dmx_rinse | Common | 4,7 | vorn | gießt aus der umgedrehten Flasche brennenden Schnaps von oben, Feuersäulen schlagen hoch |  |
+| Sobering Slap | dmx_sober | Common | 4,8 | geteilt | bestehende eigene Ohrfeigen, bleibt |  |
+| Drunken Fist | drunkenfist | Common | 4,8 | vorn | drei Taumelfäuste mit doppelt gesehenen Händen |  |
+| Hiccup Burst | hiccupburst | Common | 4,8 | vorn | aus dem Mund bläht sich eine dicke Hicks-Blase und platzt am Gegner in viele kleine |  |
+| Bottle Smash | bottlesmash | Uncommon | 4,8 | geteilt | dicke grüne Weinflasche saust über die Schulter herab, zerspringt auf dem Kopf, der Flaschenhals bleibt in der Hand |  |
+| Hit Back | dmhitback | Uncommon | 4,8 | vorn | bindet die Kürbisflasche an ein Seil um den Unterarm: grauer Schlag prallt am Bauch der Flasche ab und fliegt zurück |  |
+| Ehh, He Touched Me | dmtouched | Uncommon | 4,8 | geteilt | sieht den giftgrünen Handabdruck auf ihrer Brust, erstarrt, wischt ihn mit spitzen Fingern weg: Gift spritzt nach allen Seiten |  |
+| Toxic Drink | dmtoxic | Uncommon | 4,7 | vorn | saugt das Gift in einem grünen Bogen aus dem Gegner in ihre Schale und trinkt sie leer |  |
+| You Wanna Fight? | dmwannafight | Uncommon | 4,7 | vorn | schlägt sich an die Brust, dann Kopfnuss und Rückhand mit Schaum |  |
+| Fever Sweat | dmx_fever | Uncommon | 4,8 | vorn | peitscht mit dem nassen Schweißtuch, Dampf steigt vom Kopf |  |
+| Fume Lure | dmx_lure | Uncommon | 4,8 | geteilt | bindet die Flasche als Räucherampel ans Seil, der Dunst kriecht in Haken zu den Gegnern und zieht sie heran |  |
+| Prickly Drunk | dmx_prickly | Uncommon | 4,8 | geteilt | bläht sich auf, die Flasche treibt Stacheln und wächst hinter ihr zu einem riesigen Igelkürbis |  |
+| Liquor Breath | firebreath | Uncommon | 4,8 | geteilt | bestehender eigener Feueratem, bleibt |  |
+| Morning Draught | sf_gift_dm_def | Uncommon | 4,8 | vorn | zwei Hiebe mit dem dampfenden Teekrug von oben |  |
+| Firewater Flask | sf_gift_dm_off | Uncommon | 4,8 | vorn | schleudert brennende Flachmänner, am Boden züngelt Feuer |  |
+| Swig | swig | Uncommon | 4,7 | vorn | setzt die Flasche an, kippt sie steil hoch, der Bauch wird rund, dann ein zufriedener Seufzer |  |
+| The Next Morning | dmnextmorning | Rare | 4,8 | vorn | drei Hiebe mit dem Kopfkissen, die Federn fliegen |  |
+| Drunken Thief | dmthief | Rare | 4,8 | vorn | wirft die Kutte über, schleicht geduckt vor, schnappt einem Gegner den Schild weg und stopft ihn in die Kürbisflasche |  |
+| Tipsy Insight | dmx_insight | Rare | 4,8 | vorn | blickt in die Schale, die hinter ihr groß aufsteigt: im Wein öffnet sich ein Auge |  |
+| Pour One Out | dmx_pour | Rare | 4,8 | vorn | gießt aus der hoch gehaltenen Flasche: der Strahl füllt vor dem Verbündeten einen Schild bis zum Rand |  |
+| Stale Breath | dmx_stale | Rare | 4,7 | vorn | holt tief Luft, bläht die Backen, dann rülpst sie drei dicke Gestankwolken durch die Reihe | Wolken schlicht |
+| Hiccup Combo | hiccup | Rare | 4,8 | vorn | Hicks: hinter ihr platzt ein rosa Elefant hervor und rammt mit dem Rüssel zu | der Elefant verdeckt kurz ihren Unterkörper |
+| Jug Toss | jugtoss | Rare | 4,8 | geteilt | zwei Krüge so groß wie ihr Oberkörper fliegen trudelnd und zerplatzen |  |
+| Lean Back | leanback | Rare | 4,8 | geteilt | läßt sich rücklings auf die lila Couch fallen, setzt die Schale an den Mund, Beine hoch |  |
+| Rice Wine Spray | winespray | Rare | 4,8 | geteilt | bestehender eigener Sprühstrahl, bleibt |  |
+| Bottomless Gourd | bottomless | Epic | 4,8 | geteilt | riesige Kürbisflasche steigt hinter ihr auf, aus dem Hals schießt eine Weinfontäne, die sich um sie herumlegt |  |
+| Afterparty Strike | dmafterstrike | Epic | 4,8 | vorn | Partyhut auf, Wecker gestellt: die Faust lädt sich mit Konfetti und Zeigern auf und hält zum Schlag bereit |  |
+| Dual Edged Bottle | dmdual | Epic | 4,8 | geteilt | bestehender eigener Angriff mit zwei Flaschen, bleibt |  |
+| Rehab | dmrehab | Epic | 4,8 | geteilt | Rehab: sie rammt ein Verbotsschild an seiner Stange in den Boden, kippt den Rest aus der Flasche darüber hinweg weg und lehnt sich nüchtern und stolz daran |  |
+| Distill the Venom | dmx_distill | Epic | 4,9 | geteilt | Destille: Gift und Glut laufen aus dem Gegner durch die Kühlschlange, unten tropft rosa Lebenssaft in ihre Schale |  |
+| Drunken Haze | dmx_haze | Epic | 4,9 | geteilt | schwankt so heftig, dass sie sich vervierfacht; ein grauer Schlag fährt durch ein Trugbild und verpufft |  |
+| Leeching Fumes | dmx_leech | Epic | 4,8 | geteilt | zwei Dunstfäden, giftgrün und glutrot, winden sich aus den Gegnern zu einem Zopf und nähren das Herz vor ihrer Brust |  |
+| Wobbly Fortress | wobblyfort | Epic | 4,8 | geteilt | Fässer stapeln sich von selbst zur Burg, Fahne drauf, alles wackelt und hält |  |
+| Afterparty | dmafterparty | Legendary | 4,9 | geteilt | Party: Lichterkette über alle Helden, jeder bekommt einen Hut, die Bowle schwappt über, alle Fäuste dampfen giftgrün |  |
+| Bottle Cap | dmbottlecap | Legendary | 4,8 | geteilt | tellergroße Kronkorken sägen von Kopf zu Kopf, der vierte ist ein Wagenrad |  |
+| Fallback | dmfallback | Legendary | 4,9 | geteilt | läßt sich rücklings fallen: ein Faß fängt sie, zerbirst, die Weinwoge wirft sie wieder auf die Beine, aus einer Faust werden drei |  |
+| Hangover Breakfast | dmhangover | Legendary | 4,8 | geteilt | Spiegeleier klatschen gegen die Beine, dann Würste und Speck, zuletzt trifft die riesige Bratpfanne flach die Scheitel der ganzen Reihe, Gesichter und Balken bleiben frei |  |
+| Iron Liver | dmx_liver | Legendary | 4,8 | geteilt | drückt sich die eigene Leber vor den Bauch, nietet mit dem Hammer von oben drei Eisenplatten darauf, reckt die Fäuste, und das Gift perlt ab |  |
+| Thousand-Cup Sage | dmx_sage | Legendary | 4,8 | geteilt | sechs Schläge im Kreis der Schalen, hinter jedem Ziel wächst ein Schalenberg, zuletzt kippt die Meisterschale aus und alles stürzt | bei drei Zielen verteilt sich der Schalenberg |
+
+## Noten Nightfighter (`card_anim/nightfighter.js`)
+
+45 Karten. Je Karte 5 bis 10 Bilder angesehen, danach Video mit Mitspieler und drei Gegnern, Wald und Nacht im Wechsel. Schläge nach Regel 1f, Ebenen nach Regel 8b. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Ebene | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Boxing Strike | boxingstrike | Common | 4,7 | vorn | Koffer als Deckung vor der Brust, dann die Gerade mit dem großen goldenen Schlagring |  |
+| Brass Knuckles | brassknucks | Common | 4,8 | vorn | Gerade und Haken, der Ring drückt vier Male ein |  |
+| Elbow Flurry | elbowflurry | Common | 4,7 | vorn | vier Ellbogenstöße mit breiten Schwungbögen |  |
+| Loosen the Tie | loosentie | Common | 4,7 | vorn | zieht den Krawattenknoten auf, der Schlips schwingt frei, der oberste Knopf springt ab, tiefer Atemzug |  |
+| Pocket Sand | pocketsand | Common | 4,7 | geteilt | greift in die Tasche und schleudert Sand: eine große Wolke hüllt den Kopf ein, danach kreisen Sternchen |  |
+| Grease the Palm | sfg_grease | Common | 4,7 | geteilt | schnippt einen Goldtaler, der im Flug tellergroß wird und dem Gegner vor die Brust schlägt |  |
+| Shakedown | sfg_shakedown | Common | 4,7 | vorn | dreht den Gegner auf den Kopf und schüttelt ihm Münzen aus den Taschen | die Hand hält den Fuß nicht bei jeder Gegnerform genau |
+| Velvet Rope | sfg_velvet | Common | 4,8 | vorn | spannt die Kordel zwischen zwei goldenen Pfosten vor dem Schützling auf, bei gefüllter Kasse vor allen |  |
+| Slip Away | slipaway | Common | 4,8 | geteilt | zieht den Hut, der Schützling versinkt in Rauchschwaden, nur der Hut schwebt noch und landet wieder auf dem Kopf |  |
+| Briefcase Bonk | briefcasebonk | Uncommon | 4,8 | geteilt | bestehender eigener Kofferhieb über Kopf, bleibt |  |
+| Call Them Out | callout | Uncommon | 4,7 | geteilt | brüllt dreimal ins Megafon: immer größere Schallwellen treffen, zuletzt steht der Gegner im Scheinwerferkegel |  |
+| Nice Suit! | nicesuit | Uncommon | 4,8 | geteilt | läßt sich maßschneidern: das Maßband wirbelt um ihn, dann ein Ruck am Revers, goldene Nähte und Knöpfe blitzen auf |  |
+| You Are Paying My Provision | provision | Uncommon | 4,7 | vorn | rollt eine endlose Rechnung zum Gegner aus und zieht ihn daran in die erste Reihe |  |
+| Rabbit Punches | rabbitpunch | Uncommon | 4,7 | vorn | schlüpft mit Hasenohren hinter den Gegner, fünf Schläge in den Nacken | nutzt die vorhandenen Schläge von hinten, neu sind Ohren und Treffer |
+| On the House | sf_gift_sn_def | Uncommon | 4,7 | vorn | serviert dem Gegner einen Cocktail aufs Haus: das Tablett deckt ihn selbst, das Glas segelt hinüber |  |
+| Unpaid Tab | sf_gift_sn_off | Uncommon | 4,8 | vorn | zieht den langen Bierdeckelzettel aus, das Stempelholz schlägt von schräg oben auf den Leib des Gegners: dort steht DUE, das Gesicht bleibt frei |  |
+| Collection Day | sfg_collection | Uncommon | 4,8 | vorn | Koffer, Gerade, Haken, je Treffer reißt ein Kalenderblatt ab |  |
+| Hush Money | sfg_hush | Uncommon | 4,8 | vorn | Finger auf die Lippen, dann stapelt sich vor dem Schützling eine Mauer aus Geldbündeln |  |
+| Generous Tip | sfg_tip | Uncommon | 4,8 | geteilt | wirft dem Mitspieler das volle Trinkgeldglas zu, dort platzt es in Scheine und blaue Funken |  |
+| Sucker Punch | suckerpunch | Uncommon | 4,8 | vorn | pfeift unschuldig, dann der Haken: der Gegner hebt vom Boden ab, Münzen spritzen |  |
+| Too Hard to Hit | toohard | Uncommon | 4,8 | vorn | er klopft sich zweimal auf die Brust: vor der ganzen Gruppe fährt eine Stahlwand hoch und schiebt eine zweite Reihe aus, Flasche und Barhocker fliegen im Bogen heran und zerbrechen daran |  |
+| Alley Ambush | alleyambush | Rare | 4,8 | geteilt | Hinterhof mit Ziegelwand und Laterne, vier Schläge von hinten | Kulisse hinten, Laterne seitlich frei |
+| Black Ledger | blackledger | Rare | 4,8 | vorn | schlägt das schwarze Buch auf, schreibt fünf Kreuze hinein; jedes brennt sich dem Gegner auf |  |
+| I See You All | iseeyou | Rare | 4,8 | vorn | hält sich eine riesige Lupe vors Gesicht: sein Auge darin schaut die Reihe ab, der Lichtkegel nimmt jeden ins Visier |  |
+| Last Call | lastcall | Rare | 4,8 | vorn | sechs Hiebe, der Bierkrug schwappt und schäumt |  |
+| Next Time | nexttime | Rare | 4,8 | vorn | zieht die Taschenuhr am Rädchen auf, rote Glut der Vergeltung wird hineingesogen, Deckel zu |  |
+| Daypay | payday | Rare | 4,8 | vorn | zwei Hiebe mit dem vollen Geldsack von oben, Nebenmänner bekommen Münzen ab |  |
+| Hired Muscle | sfg_hired | Rare | 4,7 | geteilt | der gemietete Hüne stapft herbei, stellt sich neben den Schützling und schlägt zweimal die Faust in die Hand | Hüne steht neben dem Schützling |
+| Paid Off the Ref | sfg_paidref | Rare | 4,8 | geteilt | pfeift auf der goldenen Pfeife ab und wirft jedem Gegner ein dickes Geldbündel zu, es platzt in Scheine auf |  |
+| On the Take | sfg_take | Rare | 4,7 | vorn | die Umschläge der Bestochenen fliegen ihm zu, er steckt sie ein und klopft sich auf die Brusttasche | Umschläge klein |
+| Briefcase Swing | briefcaseswing | Epic | 4,8 | geteilt | der Koffer wächst im Schwung zum Ungetüm, Scheine und Münzen fliegen vom Ziel auf alle anderen |  |
+| Compound Interest | interest | Epic | 4,8 | vorn | schnippt: neben jedem Gegner wachsen Münztürme, das rote Kreuz verdoppelt sich und verdoppelt sich wieder |  |
+| Last Warning | lastwarning | Epic | 4,9 | vorn | die Warntafel saust von oben auf den Kopf, zwei kleine Tafeln bleiben stehen, Sternchen kreisen |  |
+| Overtime | overtime | Epic | 4,8 | geteilt | sieben schnelle Schläge neben der großen Straßenuhr, deren Zeiger rasen |  |
+| Selling All Savings | sellsavings | Epic | 4,8 | vorn | zwölf Münzstrahlen aus dem Sparschwein mit Rückstoß in Arm und Schulter, es bekommt Risse, wird am Ende leer geschüttelt (eine letzte Münze) und am Boden zerschlagen |  |
+| Payroll | sfg_payroll | Epic | 4,8 | geteilt | Klemmbrett in der Hand, hakt Namen ab; zu jedem Haken steigt ein Lohnumschlag auf, alle drei kreisen um ihn |  |
+| Everyone Has a Price | sfg_price | Epic | 4,8 | vorn | Auktion: der Hammer saust von oben nieder, dem Gegner hängt ein Preisschild um den Hals, verkauft |  |
+| Make It Rain | sfg_rain | Epic | 4,8 | geteilt | bestehender eigener Geldregen, bleibt |  |
+| Stock Market Genius | stockgenius | Epic | 4,9 | vorn | reißt den Arm hoch: neben ihm klettern Kurskerzen Stufe um Stufe, der goldene Pfeil schießt obenauf, Münzen regnen |  |
+| Final Notice | finalnotice | Legendary | 4,9 | geteilt | Koffer über Kopf, der Riesenbrief kracht mit ihm auf den Gegner |  |
+| I Got Your Back | gotyourback | Legendary | 4,8 | vorn | spannt den großen Schirm auf und stellt sich vor die Gruppe: Kugeln prallen von jedem Schirm ab |  |
+| Pyramid Scheme | pyramid | Legendary | 4,9 | geteilt | breitet die Arme aus: neben ihm türmt sich die goldene Pyramide, das Auge schickt jedem Gegner einen Strahl | steht neben ihm, sehr breite Gruppen: ragt Richtung Gegner |
+| Kingpin | sfg_kingpin | Legendary | 4,9 | geteilt | der Thron wächst hinter ihm, die Krone senkt sich auf sein Haupt, alle Gegner beugen das Knie und ihr Gold rollt zum Thron | Thron hinten, Armlehnen und Krone vorn |
+| Hostile Takeover | sfg_takeover | Legendary | 4,8 | geteilt | je Treffer stürzt ein ganzes Hochhaus senkrecht auf den Gegner |  |
+| Whole Block's Watching | wholeblock | Legendary | 4,8 | geteilt | eine ganze Häuserzeile wächst hinter den Gegnern, bei jedem der drei Beben gehen Fenster mit Zaungästen an |  |
+
+## Noten Deadeye und gemeinsame Ranger-Karten (`card_anim/deadeye.js`)
+
+65 Karten neu, 1 vorhandene eigene bleiben. Jede Karte in mehreren Zeitpunkten vergrößert angesehen (Mitspieler daneben, drei Gegner), Maßstab sind die Thornwarden-Karten. Ebenen je Karte gemessen (`card_anim_mess.py`); Karten, deren Hauptmotiv überwiegend hinter der Figur lag, sind danach umgebaut; ganz hinten bleiben nur Kulissen, die deutlich über die Figur hinausragen. Bogenhaltung nach Regel 1f: Bogenarm und Zugarm in einer Linie, Ellbogen hinten auf Schulterhöhe. Die gemeinsamen Karten tragen je Figur eigene Pfeile, der Rift Architect schießt sie durch seine Tore.
+
+| Karte | Schlüssel | Seltenheit | Note | Ebenen | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Spark Arrow | sparkarrow | Common | 4,7 | vorn | ein Funke springt aus der Spitze: kleiner Zackenring am Ziel, sonst nichts | sehr leise, erzeugte Karte |
+| Loose Arrow | ar_loosearrow | Common | 4,8 | vorn | ohne langes Zielen: der Pfeil steckt, eine Feder löst sich und segelt herab |  |
+| Hunter's Crouch | ar_crouch | Common | 4,8 | vorn | geht hinter hohem Gras in die Hocke |  |
+| Twin Arrows | ar_twinarrows | Common | 4,7 | vorn | zwei Pfeile sitzen am Ende dicht nebeneinander, beim zweiten zittern beide |  |
+| Scout Ahead | ar_scoutahead | Common | 4,8 | vorn | Hand über den Augen, sucht den Horizont ab; vor ihm wehen zwei Karten aus Wegzeichen auf |  |
+| Leather Guard | ar_leatherguard | Common | 4,8 | vorn | Schuppe um Schuppe klappt ein genähter Lederschurz um die Hüfte, der Gurt zieht ihn fest |  |
+| Heavy Draw | ar_heavydraw | Uncommon | 4,8 | vorn | der Bogen ächzt; der Pfeil schlägt so schwer ein, dass hinter dem Ziel der Boden aufreißt |  |
+| Volley | ar_volley | Uncommon | 4,8 | vorn | Salve: hinter der Front gehen weitere Pfeile nieder und bleiben im Boden stehen |  |
+| Field Dressing | ar_fielddressing | Uncommon | 4,8 | vorn | wickelt eine Binde: das Band läuft um das Ziel, zieht fest und wird mit einem Knoten geschlossen |  |
+| Tag Shot | de_tagshot | Common | 4,8 | geteilt | aus der Hüfte: Bogen quer, kurzer Schuss, die Kreidepatrone platzt und malt ein Kreuz |  |
+| Steady Shot | de_steadyshot | Common | 4,8 | vorn | der Peilstrahl zittert, sie atmet aus, er wird ruhig, dann ein glatter Schuss genau auf den Punkt |  |
+| Finishing Shot | de_finishing | Common | 4,8 | geteilt | setzt einen Schritt nach und schießt den schwarzen Pfeil glatt hindurch: er steckt hinter dem Ziel im Boden |  |
+| Spotter's Glass | de_spotglass | Common | 4,8 | vorn | dreht am Rädchen des Monokels: das Glas wirft eine Linse auf das Ziel, die scharf gestellt wird |  |
+| Light Feet | de_lightfeet | Common | 4,7 | geteilt | zwei leichte Hüpfer: weg vom Fleck, noch ehe der Staub liegt |  |
+| Overwatch | de_overwatch | Common | 4,7 | geteilt | steckt dem Schützling einen Pfeil vor die Füße, ihr Laser zieht davor einen Wachbogen über den Boden | der Wachbogen liegt beim Verbündeten nah am linken Bildrand |
+| Sandbag Wall | de_sandbag | Common | 4,9 | vorn | fünf Sandsäcke klatschen nacheinander zu einer Brustwehr zusammen, sie duckt sich dahinter und klopft den obersten fest |  |
+| Sentry Shot | de_sentry | Common | 4,8 | vorn | schießt, kniet ab und steckt den nächsten Pfeil griffbereit vor sich in den Boden: hier wird Wache gehalten |  |
+| Bell Wire | de_bellwire | Common | 4,7 | vorn | spannt dem Gegner einen Draht mit Glöckchen vor die Füße | geht ohne Sprung in die liegende Falle über (`TRAPART`) |
+| Nock and Draw | de_nockdraw | Common | 4,7 | vorn | zieht einen Pfeil, lässt ihn einmal um die Finger wirbeln und legt ihn auf | dezent, Lichtsichel folgt der Hand aus dem Köcher, Glanz an der Spitze beim Einrasten |
+| Double Nock | de_doublenock | Common | 4,7 | geteilt | zwei Pfeile auf einer Sehne: einer geht gerade, der andere steigt steil auf und fällt als zweiter Treffer herab |  |
+| Low Profile | de_lowprofile | Common | 4,8 | geteilt | flach auf den Boden hinter einen herangerollten Stamm; nur der Laser tastet am Boden die Gegner ab |  |
+| Perfect Aim | sf_g_perfectaim | Uncommon | 4,8 | vorn | peilt über den Schaft; zwei Visiere gleiten aus zwei Richtungen aufs Ziel und werden eins |  |
+| Defensive Precision | sf_g_defprecision | Uncommon | 4,7 | geteilt | hält den Bogen quer vor sich, vier Peilwinkel rasten an ihr ein, ein anfliegender Bolzen zerbricht daran |  |
+| Paint Target | de_painttarget | Uncommon | 4,8 | vorn | malt mit dem Laser: der Strahl zieht Kreis um Kreis eine rote Zielscheibe, die Farbe läuft herunter |  |
+| Piercing Round | de_piercinground | Uncommon | 4,8 | vorn | kniet ab, Stahlspitze dreht sich im Flug; hinter dem Ziel bricht der Schuss heraus und das Zeichen zerspringt |  |
+| Hunter's Volley | de_huntvolley | Uncommon | 4,8 | geteilt | Pfeile mit langen roten Bändern: jedes Band wickelt sich um den Getroffenen |  |
+| Double Tap | de_doubletap | Uncommon | 4,8 | vorn | der zweite Pfeil spaltet den ersten im Ziel der Länge nach |  |
+| Spring Snare | de_springsnare | Uncommon | 4,7 | geteilt | eine Schlinge legt sich um die Füße des Gegners, die gebogene Rute dahinter steht unter Spannung | geht ohne Sprung in die liegende Falle über |
+| Spotter's Call | de_spottercall | Uncommon | 4,8 | geteilt | zeigt mit dem Pfeil auf jeden Angreifer, auf sie zu schnellen rote Winkel heran; dem Schützling ruft sie Deckung zu |  |
+| Watchtower | de_watchtower | Uncommon | 4,8 | geteilt | hinter der Gruppe wächst ein Wachturm mit Laterne in die Höhe |  |
+| Return Fire | de_returnfire | Uncommon | 4,8 | geteilt | duckt sich unter einem feindlichen Bolzen weg, der in ihrem Rücken einschlägt, und antwortet aus der Hocke |  |
+| Covering Signal | de_signal | Uncommon | 4,8 | geteilt | schießt einen Leuchtpfeil steil hinauf; der helle Stern sinkt neben dem Schützling herab |  |
+| Read the Field | de_readfield | Uncommon | 4,8 | vorn | legt die Hand auf den Boden: Fährten glühen auf und laufen von jedem Gegner zu ihr |  |
+| Camouflage Net | de_camonet | Uncommon | 4,8 | geteilt | wirft ein Tarnnetz über die ganze Gruppe: es senkt sich, das Laub bleibt an allen hängen |  |
+| Marked for Death | de_markeddeath | Rare | 4,8 | geteilt | an jeden Gegner schlägt ein Steckbrief, mit einem Pfeil festgenagelt |  |
+| Deadly Precision | de_deadlyprec | Rare | 4,9 | vorn | das Ziel erscheint im großen Fernrohr, es zoomt zweimal heran, dann sitzt der Schuss genau im Fadenkreuz und sprengt das Glas |  |
+| Blast Arrow | de_blastarrow | Rare | bleibt | wie bisher | eigener Angriff der Klasse | vorhandene Animation unverändert |
+| Hunter's Focus | de_huntfocus | Rare | 4,8 | geteilt | schließt das eigene Auge, das Monokel glüht auf; über ihrer Schulter rüttelt ein Falke |  |
+| Snare Field | de_snarefield | Rare | 4,8 | geteilt | wirft eine Handvoll Schlingen: vor jedem Gegner spannen sich drei Schlingen zwischen Pflöcken und bleiben liegen | geht ohne Sprung in die liegende Falle über |
+| Rooftop Perch | de_rooftop | Rare | 4,9 | geteilt | springt auf einen Dachfirst, der unter ihr hochwächst, und legt von oben an; die Peillinie streicht über die Reihe |  |
+| Crossfire | de_crossfire | Rare | 4,9 | geteilt | ihr Spiegelbild legt von der anderen Seite an: zwei Peillinien kreuzen sich über der Reihe, zwei Pfeile kreuzen ihren Weg |  |
+| Suppressing Fire | de_suppress | Rare | 4,7 | geteilt | legt sich fest und jagt Pfeil um Pfeil flach vor die Füße der Reihe: ein Zaun aus Schäften, dahinter stockt alles |  |
+| Hunter's Rhythm | de_huntrhythm | Rare | 4,8 | geteilt | zupft die Sehne im Takt des Herzens: jeder Schlag läuft als Welle über den Boden, der dritte trifft |  |
+| Brothers in Arms | de_brothers | Rare | 4,8 | geteilt | zwei Pfeile gekreuzt hinter der Gruppe, ein rotes Band schnürt sie zusammen: einer für alle |  |
+| Ghillie Suit | de_ghillie | Rare | 4,8 | geteilt | aus jeder Naht wachsen Halme und Laub, bis nur noch das rote Glas herausschaut |  |
+| Fire Discipline | de_firedisc | Rare | 4,8 | geteilt | geballte Faust: halt. Dann sinkt die Hand, und vor jedem Helden schlagen Pfeile im gleichen Abstand ein |  |
+| Volley of Death | de_deathvolley | Epic | 4,9 | geteilt | fünf Salven schwarzer Pfeile: der große trifft und bleibt stecken, zwei weitere schlagen vor und hinter dem Ziel in den Boden |  |
+| Lock On | de_lockon | Epic | 4,8 | geteilt | drei Ringe rasten nacheinander entlang der Schusslinie ein, die Pfeilspitze glüht auf |  |
+| Rhythm of the Hunt | de_rhythmhunt | Epic | 4,9 | hinten | pfeift; ein Lichthirsch setzt hinter ihr zum Sprung an und nimmt sie mit in seinen Takt |  |
+| Bear Trap | de_beartrap | Epic | 4,7 | geteilt | wirft ein großes Fangeisen: es schlägt offen auf, die Kette rasselt fest, die Backen klappen auf und bleiben scharf liegen | geht ohne Sprung in die liegende Falle über |
+| Trapper's Instinct | de_trapinstinct | Epic | 4,8 | geteilt | legt die Hand auf die Erde und spürt jede Falle: um sie klappt ein Geistereisen hoch, unter den Gegnern glimmen Umrisse |  |
+| Guardian Angel | de_guardian | Epic | 4,9 | geteilt | zwei Schwingen aus weißen Pfeilen öffnen sich hinter dem Schützling und schlagen einmal |  |
+| Firing Line | de_firingline | Epic | 4,8 | geteilt | hebt die Hand, zwei rote Schattenschützen treten hinter ihr an, alle drei lassen im selben Moment los |  |
+| Steady Vigil | de_steadyvigil | Epic | 4,8 | geteilt | entzündet einen Brandkorb und wacht im Knien: je länger das Feuer steht, desto dichter die Pfeile |  |
+| Hunter's Bulwark | de_bulwark | Epic | 4,9 | geteilt | rammt den Bogen in den Boden: eine Palisade schießt hoch, hinten Pfähle, vorn Pfähle mit Seil |  |
+| Glancing Round | de_glancing | Epic | 4,8 | geteilt | der Pfeil prallt ab, zerspringt in der Luft zu mehreren und kehrt um: vor jedem Helden schlägt einer als Deckung ein |  |
+| Marked Pack | de_markedpack | Epic | 4,8 | geteilt | zieht am roten Faden: vom Gezeichneten spannt er sich zu jedem anderen, das Zeichen läuft daran entlang |  |
+| Headshot | de_headshot | Legendary | 4,9 | vorn | hält den Atem an, alles wird still, dann ein einziger Schuss mitten in den Kopf: das Zeichen springt, ein Lichtstrich steht quer im Bild |  |
+| Ballista Shot | de_ballista | Legendary | 4,9 | geteilt | der Bogen liegt auf einem Bock und wird zur Ballista: ein mannslanger Bolzen, der Rückstoß wirft sie zurück, der Bolzen geht durch das Ziel hindurch |  |
+| Grand Detonation | de_granddet | Legendary | 4,9 | geteilt | drei Sprengpfeile, und die ganze Reihe geht in einer Feuerwand auf: Feuer hinter den Gegnern, Flammen nur zu ihren Füßen |  |
+| Watcher's Verdict | de_verdict | Legendary | 4,9 | vorn | alle Deckungspfeile der Gruppe heben sich, sammeln sich hinter ihr zu einem Rad und jagen mit dem großen Pfeil ins Ziel |  |
+| Eternal Vigil | de_eternalvigil | Legendary | 4,8 | geteilt | sie spannt voll und schwenkt den Bogen wachsam übers Feld, der Peilstrahl geht mit; hinter ihr öffnet sich das große rote Wächterauge, ein Kranz aus Pfeilen dreht sich um sie, vorn und hinten | die Iris liegt hinter dem Kopf, der Lidrand und der Pfeilkranz tragen den Moment |
+| Overdrive | de_overdrive | Legendary | 4,8 | geteilt | dreht am Monokel, bis es glüht, dann reißt sie zwei Pfeile heraus: überdreht, schneller als ihr eigenes Bild, Dampf schießt aus den Rollen des Bogens; das Räderwerk dahinter ist nur Kulisse |  |
+| Endless Hunt | de_endlesshunt | Legendary | 4,9 | geteilt | der Mond steigt hinter ihr auf, ein Geisterrudel bricht aus ihrem Schatten und hetzt durch die Reihe der Gegner | das Rudel läuft kurz hinter den Namensschildern |
+| Killing Ground | de_killground | Legendary | 4,7 | geteilt | der Boden unter den Gegnern wird zur roten Zone, Grube um Grube bricht auf und Pfähle schießen heraus | Power, legt beim Ausspielen noch keine Falle: Gruben wie die liegende Falle, schließen sich am Ende |
+| No Man's Land | de_nomansland | Legendary | 4,8 | geteilt | die Fläche zwischen den Seiten wird zu Niemandsland: Pfähle, Stacheldraht, Pfeile, alle Gegner gezeichnet |  |
+
+## Noten Stormweaver (`card_anim/stormweaver.js`)
+
+55 Karten neu, 3 vorhandene eigene bleiben. Jede Karte in mehreren Zeitpunkten vergrößert angesehen (Mitspieler daneben, drei Gegner), Maßstab sind die Thornwarden-Karten. Ebenen je Karte gemessen (`card_anim_mess.py`); Karten, deren Hauptmotiv überwiegend hinter der Figur lag, sind danach umgebaut; ganz hinten bleiben nur Kulissen, die deutlich über die Figur hinausragen. Bogenhaltung nach Regel 1f: Bogenarm und Zugarm in einer Linie, Ellbogen hinten auf Schulterhöhe. Die Datei braucht `deadeye.js` davor (Baukasten `window.CAR`).
+
+| Karte | Schlüssel | Seltenheit | Note | Ebenen | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Crackle Shot | sw_crackleshot | Common | 4,8 | vorn | beim Loslassen springt ein Funke vom Bogen zurück in ihre Hand und wird zum nächsten Pfeil |  |
+| Chain Volley | sw_chainvolley | Common | 4,8 | geteilt | drei Pfeile; von Pfeil zu Pfeil spannt sich eine Kette aus Blitz, die mit jedem Treffer länger wird |  |
+| Rapid Fire | sw_rapidfire | Common | 4,7 | vorn | ein Zug, drei Pfeile dicht hintereinander im selben Loch: Nachbilder, die einholen |  |
+| Spark Screen | sw_sparkscreen | Common | 4,8 | geteilt | zwei Pfeile rammen vor dem Schützling in den Boden, dazwischen spannt sich ein Gitter aus Blitzfäden |  |
+| Nock Sparks | sw_nocksparks | Common | 4,7 | vorn | hebt zwei Pfeile, sie reibt sie aneinander: beide Spitzen zünden |  |
+| Gathering Clouds | sw_gatheringclouds | Common | 4,8 | geteilt | kreist mit dem Bogen über dem Kopf: drei Wolken ziehen hinter ihr zu einer Bank zusammen |  |
+| Rain Shield | sw_rainshield | Common | 4,8 | geteilt | ein Schirm aus Wasser spannt sich hinter dem Schützling auf, der Regen spritzt daran ab |  |
+| Downdraft | sw_downdraft | Common | 4,8 | geteilt | eine Windsäule schlägt von oben auf das Ziel und drückt es zu Boden |  |
+| Gust | sw_gust | Common | 4,7 | geteilt | eine Böe fährt von hinten durch Umhang und Haar, Blätter und ein Pfeil wirbeln ihr in die Hand |  |
+| Crack of Thunder | sw_crackthunder | Common | 4,8 | geteilt | stößt den Bogen auf den Boden: eine Schockwelle aus Zacken läuft durch die Reihe, unter jedem schlägt der Blitz nach oben |  |
+| Weathered Stance | sw_weatheredstance | Common | 4,8 | geteilt | der Wind bricht sich vor dem Schützling: ein Bogen verwitterter Steine fügt sich zusammen, Laub und Regen teilen sich daran |  |
+| Gale Shot | sw_galeshot | Common | bleibt | wie bisher | eigener Angriff der Klasse | vorhandene Animation unverändert |
+| Overcharged Soul | sf_g_overchargedsoul | Uncommon | 4,7 | geteilt | die Seele tritt als Blitzgestalt aus ihr heraus und wirft drei Pfeile in die Höhe, die in ihre Hand fallen | die drei erzeugten Karten des Spiels liegen kurz über dem Bild |
+| Static Barrier | sf_g_staticbarrier | Uncommon | 4,8 | geteilt | fünf Blitzsäulen wachsen als Käfig um sie, oben schließen sie sich zu einer Krone |  |
+| Static Barrage | sw_staticbarrage | Uncommon | 4,8 | geteilt | schnelle Folge kleiner Blitzkugeln von der Sehne, jede knistert am Ziel nach |  |
+| Supercharge | sw_supercharge | Uncommon | 4,7 | geteilt | hält einen Pfeil hoch, der Bogen lädt ihn auf: er wächst zum gleißenden Blitz | der Kettenblitz des Spiels überlagert die Aufladung kurz |
+| Grounding Spike | sw_groundingspike | Uncommon | 4,9 | geteilt | wirft einen eisernen Blitzableiter hinter den Gegner; der erste Funke schlägt sofort ein |  |
+| Stormwall | sw_stormwall | Uncommon | 4,9 | geteilt | eine Wand aus Sturmwolken rollt vor die Gruppe, in ihr zucken Blitze |  |
+| Forked Lightning | sw_forkedlightning | Uncommon | 4,8 | vorn | ein Blitz, der sich gabelt: drei Zinken schlagen auf drei Höhen ein und brechen hinten wieder heraus |  |
+| Siphon Storm | sw_siphonstorm | Uncommon | 4,8 | geteilt | saugt zwei Wolken in einer Spirale in ihre Handfläche; übrig bleibt eine blaue Kugel |  |
+| Quickening | sw_quickening | Uncommon | 4,8 | geteilt | verschwimmt vor Tempo: blaue Nachbilder greifen je einen Pfeil, alle fallen in ihr zusammen |  |
+| Charged Air | sw_chargedair | Uncommon | 4,8 | geteilt | geladene Luft: Kugeln schweben um den Schützling, Funken springen von einer zur nächsten und schließen ein Netz |  |
+| Echo Bolt | sw_echobolt | Uncommon | 4,7 | vorn | der Schuss hallt nach: jeder Wiederholung antwortet ein blasserer Blitz aus der anderen Richtung |  |
+| Gale Force | sw_galeforce | Uncommon | bleibt | wie bisher | eigener Angriff der Klasse | vorhandene Animation unverändert |
+| Splitting Arrow | sw_splittingarrow | Uncommon | 4,8 | vorn | der Pfeil teilt sich im Flug in zwei; der eine kommt von unten, der andere von oben |  |
+| Crackling Aura | sw_cracklingaura | Uncommon | 4,7 | geteilt | Funken kriechen über Brustpanzer, Gürtel und Schultern, um die Füße steht ein Zackenring |  |
+| Call Lightning | sw_calllightning | Rare | 4,8 | geteilt | reckt den Bogen; der Blitz schlägt in seine Spitze, sie schleudert ihn über die Wolken weiter auf die ganze Reihe |  |
+| Brewing Tempest | sw_brewingtempest | Rare | 4,8 | geteilt | rührt mit dem Bogen; um ihre Hüfte dreht sich eine Scheibe aus Sturmwolken immer schneller |  |
+| Cloudburst | sw_cloudburst | Rare | 4,8 | geteilt | Wolkenbruch: eine geschlossene Bank zieht über die ganze Reihe, Regen peitscht herab, Blitze stehen darin |  |
+| Ion Tips | sw_iontips | Rare | 4,8 | geteilt | fünf Pfeile stecken im Fächer vor ihr; sie streicht darüber und Spitze um Spitze zündet |  |
+| Static Burst | sw_staticburst | Rare | 4,9 | vorn | lädt sich auf und stößt alles auf einmal aus: ein Blitzkranz fährt aus dem Bogen durch jeden Gegner |  |
+| Pressure Drop | sw_pressuredrop | Rare | 4,7 | geteilt | der Luftdruck fällt: Ringe sinken von oben herab, Laub fällt schwer, am Boden quillt ein Wolkenkranz auf |  |
+| Stormcoat | sw_stormcoat | Rare | 4,8 | geteilt | ein Mantel aus Gewölk legt sich um den Schützling, am Saum läuft ein Blitz entlang |  |
+| Lingering Clouds | sw_lingeringclouds | Rare | 4,8 | geteilt | legt sich in die Wolken zurück: ein Polster trägt sie, der Bogen lehnt, unter ihr grollt es leise |  |
+| Rolling Thunder | sw_rollingthunder | Rare | 4,8 | vorn | eine Donnerkugel rollt als Wolkenwalze über den Boden ins Ziel und platzt |  |
+| Live Current | sw_livecurrent | Rare | 4,8 | geteilt | der Strom läuft vom Boden durch Stiefel, Rumpf und Arm bis in den Bogen und schließt den Kreis |  |
+| Humming Quiver | sw_hummingquiver | Rare | 4,8 | geteilt | der Köcher sirrt und leuchtet, die Funkenpfeile zittern darin, springen von selbst heraus und stürzen in hohem Bogen auf die Gegner |  |
+| Storm Rhythm | sw_stormrhythm | Rare | 4,8 | geteilt | stampft mit dem Bogen dreimal den Takt; jeder Schlag wirft einen Ring aus Blitz und eine Wolke hoch |  |
+| Arc Flood | sw_arcflood | Epic | 4,8 | geteilt | die Pfeile der Hand fächern sich vor ihr auf, Blitze verbinden sie zur Front, dann stürmen alle los |  |
+| Skybreaker | sw_skybreaker | Epic | 4,9 | vorn | der Himmel reißt über dem Gegner auf und entlädt sich in einem einzigen gewaltigen Blitz |  |
+| High Voltage | sw_highvoltage | Epic | 4,7 | geteilt | zwei Spulen fahren hinter ihr hoch, zwischen den Köpfen klettert ein Lichtbogen | der Kettenblitz des Spiels überlagert den Bogen kurz |
+| Galvanic Flurry | sw_galvanicflurry | Epic | 4,8 | geteilt | drei Treffer zeichnen ein Dreieck aus Blitzen auf den Gegner, der letzte schließt es |  |
+| Cloud Surge | sw_cloudsurge | Epic | 4,8 | hinten | eine Wolke teilt sich in zwei, zwei in vier; die Bank steht hinter ihr und grollt |  |
+| Static Ward | sw_staticward | Epic | 4,8 | geteilt | vor jedem Helden zieht sich ein Schild aus Blitzen zusammen, ein Strang verbindet sie alle |  |
+| Cloud Fortress | sw_cloudfortress | Epic | 4,9 | geteilt | eine Burg aus Sturmwolken wächst um den Schützling: Türme mit Zinnen hinten, die Mauer vorn |  |
+| Lightning Speed | sw_lightningspeed | Epic | 4,8 | geteilt | sie wird zum Blitz: Zickzack durch vier Orte, an jedem bleibt ein Bild von ihr stehen |  |
+| Hurricane Volley | sw_hurricanevolley | Epic | bleibt | wie bisher | eigener Angriff der Klasse | vorhandene Animation unverändert |
+| Lightning Spear | sw_lightningspear | Epic | 4,9 | geteilt | schleudert einen mannslangen Speer aus Blitz; er bleibt stecken und zieht drei Einschläge an |  |
+| Capacitor | sw_capacitor | Epic | 4,8 | geteilt | zwei Kupferplatten über und unter ihr laden sich auf und entladen sich quer durch den Raum |  |
+| Endless Storm | sw_endlessstorm | Legendary | 4,7 | geteilt | eine Endlosschleife aus Blitz steht hinter ihr, zwei Kugelblitze jagen sich darin | die Schleife läuft jetzt vorn an der Hüfte vorbei, der Kettenblitz des Spiels überlagert sie kurz |
+| Perfect Storm | sw_perfectstorm | Legendary | 4,9 | geteilt | ein Wirbelsturm wächst hinter ihr in den Himmel, sie steht aufrecht in seinem Fuß |  |
+| Living Lightning | sw_livinglightning | Legendary | 4,9 | geteilt | aus dem Blitzschlag hinter ihr steigt ein Donnervogel und schlägt mit den Schwingen | Kopf des Vogels hinter den Energiekugeln |
+| Skyfall | sw_skyfall | Legendary | 4,9 | geteilt | der Himmel selbst zerspringt und stürzt in Scherben auf die Reihe, jede Scherbe zieht einen Blitz nach |  |
+| Lightning Rider | sw_lightningrider | Legendary | 4,8 | geteilt | springt auf einen liegenden Blitz und reitet ihn in weitem Bogen um den Platz, Pfeile und Wolken im Schlepp |  |
+| Shared Sky | sw_sharedsky | Legendary | 4,8 | geteilt | über jedem Helden öffnet sich die Wolkendecke, ein Lichtschacht fällt herab und darin ein Pfeil |  |
+| Stormcaller's Brand | sw_stormbrand | Legendary | 4,8 | geteilt | reckt den Bogen gegen den Feind; drei Blitze brennen ihm das Zeichen des Sturms ein |  |
+| Eye of the Hurricane | sw_eyehurricane | Legendary | 4,9 | geteilt | im Auge des Orkans: zwei Wolkenkränze kreisen um sie, sie selbst steht still mit geschlossenen Augen |  |
+| Grand Arc | sw_grandarc | Legendary | 4,9 | geteilt | der große Bogen: jeder Pfeil steigt in anderer Höhe über das Feld und zieht einen armdicken Blitzbogen nach, mit jedem Treffer dicker und wuchtiger |  |
+
+## Noten Rift Architect (`card_anim/rift.js`)
+
+57 Karten neu, 0 vorhandene eigene bleiben. Jede Karte in mehreren Zeitpunkten vergrößert angesehen (Mitspieler daneben, drei Gegner), Maßstab sind die Thornwarden-Karten. Ebenen je Karte gemessen (`card_anim_mess.py`); Karten, deren Hauptmotiv überwiegend hinter der Figur lag, sind danach umgebaut; ganz hinten bleiben nur Kulissen, die deutlich über die Figur hinausragen. Bogenhaltung nach Regel 1f: Bogenarm und Zugarm in einer Linie, Ellbogen hinten auf Schulterhöhe. Die Datei braucht `deadeye.js` davor (Baukasten `window.CAR`).
+
+| Karte | Schlüssel | Seltenheit | Note | Ebenen | Handlung | Anmerkung |
+|---|---|---|---|---|---|---|
+| Rift Shot | ra_riftshot | Common | 4,7 | geteilt | der Pfeil fährt aus dem Portal im Rücken; zwei Splitter kehren zu seinem Kristall zurück |  |
+| Shard Volley | ra_shardvolley | Common | 4,8 | geteilt | über jedem Gegner klappt ein Portal auf, drei Kristallsplitter regnen heraus |  |
+| Glint Arrow | ra_glintarrow | Common | 4,8 | geteilt | ein Glanz läuft über den Pfeil, er trifft von schräg oben und hinterlässt ein sechseckiges Zielzeichen |  |
+| Shardfall | ra_shardfall | Common | 4,8 | geteilt | ein einzelner schwerer Kristall fällt aus dem Himmelsportal, zerspringt; die Trümmer stehen als Zacken um das Ziel |  |
+| Crystal Ward | ra_crystalward | Common | 4,8 | geteilt | drei Kristallplatten wachsen aus seinem Portal und schließen sich vor ihm |  |
+| Waystone | ra_waystone | Common | 4,7 | geteilt | ein Wegstein steigt hinter dem Helden aus dem Boden, seine Rune leuchtet auf; zwei kleine Portale kreisen ein Stück weit |  |
+| Scaffold | ra_scaffold | Common | 4,8 | geteilt | ein Gerüst aus Kristallbalken steckt sich Stück für Stück um den Helden zusammen |  |
+| Prism Screen | ra_prismscreen | Common | 4,8 | geteilt | ein hohes Prisma dreht sich vor ihm ein; Licht fällt hinein und tritt hinter ihm als Farbfächer aus |  |
+| Open Portal | ra_openportal | Common | 4,9 | geteilt | ein großes Portal geht hinter dem Helden auf, der Rand tritt vor ihn: er steht mitten darin |  |
+| Measure Twice | ra_measure | Common | 4,7 | vorn | er misst zweimal: ein Lichtmaßstab läuft an ihm hoch, die Schieblehre schließt sich einmal und noch einmal |  |
+| Trace the Lines | ra_tracelines | Common | 4,7 | geteilt | er zieht mit dem Finger Linien in die Luft; am Gegner entsteht Strich um Strich ein Bauplan mit Knoten |  |
+| Blueprint | ra_blueprint | Common | 4,8 | geteilt | ein Bauplan entrollt sich hinter ihm in der Luft, die Zeichnung des Bogens leuchtet auf |  |
+| Rune Forge | ra_runeforge | Common | 4,8 | geteilt | drei Runenplatten kreisen, eine fällt auf den Kristallamboss; der Schlag brennt das Zeichen ein |  |
+| Soulscribed Rune | sf_g_soulscribedrune | Uncommon | 4,7 | geteilt | sein Seelenbild tritt aus ihm heraus und schreibt mit dem Finger eine Rune; sie setzt sich in den Bogen |  |
+| Relay Bulwark | sf_g_relaybulwark | Uncommon | 4,8 | geteilt | eine Kristallbastion fährt vor ihm durch ein Portal und kommt hinter ihm wieder heraus: beide Seiten sind gedeckt |  |
+| Gateway Arrow | ra_gatewayarrow | Uncommon | 4,8 | geteilt | ein Tor mit Zackenkranz steht um den Gegner, der Pfeil fährt durch dessen Mitte; ein zweites Tor öffnet sich beim Helden |  |
+| Rift Hook | ra_rifthook | Uncommon | 4,8 | geteilt | die Kette kommt aus dem Portal, der Haken fliegt am Ziel vorbei, beißt von hinten und reißt es nach vorn |  |
+| Glyph Barrage | ra_glyphbarrage | Uncommon | 4,8 | geteilt | Runenplatten fliegen aus Portalen und prägen sich in den Gegner |  |
+| Shatter Line | ra_shatterline | Uncommon | 4,8 | geteilt | der Pfeil schlägt in den Boden; eine Bruchlinie rast durch die Reihe und unter jedem Gegner brechen Kristalle auf |  |
+| Vector Shift | ra_vectorshift | Uncommon | 4,7 | geteilt | er versetzt sich: Nachbilder links und rechts, drei Kristallvektoren zeigen die Bahn, dann steht er hinter der Platte |  |
+| Anchor Point | ra_anchorpoint | Uncommon | 4,8 | geteilt | ein Kristallanker fährt an Lichtketten in sein Portal und hält; Ringe laufen zu allen mit Portal |  |
+| Conduit | ra_conduit | Uncommon | 4,7 | geteilt | zwei Kristallzangen fassen einen Energiestrom aus dem Bodenportal und leiten ihn in seine Hand |  |
+| Crystal Mend | ra_crystalmend | Uncommon | 4,8 | geteilt | zerbrochene Kristallteile fliegen heran und fügen sich vor seiner Brust zu einem heilen Kristall, der grün aufleuchtet |  |
+| Chalk Rune | ra_chalkrune | Uncommon | 4,7 | geteilt | er schreibt mit Kreide eine große Rune auf eine Schieferplatte in der Luft, Staub rieselt | der Mitspieler verdeckt den linken Rand der Tafel |
+| Kinetic Transfer | ra_kinetictransfer | Uncommon | 4,8 | geteilt | Kugelstoßpendel aus Kristall über dem Helden: ein Ende schlägt an, das andere gibt den Schwung als Energie weiter |  |
+| Riftwalk | ra_riftwalk | Uncommon | 4,8 | geteilt | er sinkt in sein Bodenportal; der Schützling tritt zwischen zwei Toren hindurch, sein Bild geht von einem zum anderen |  |
+| Runic Resonance | ra_runicresonance | Uncommon | 4,7 | geteilt | eine Stimmgabel aus Kristall schlägt an, drei Runenkränze laufen als Schwingung nach außen |  |
+| Inscribed Bolt | ra_inscribedbolt | Rare | 4,8 | geteilt | ein langer Pfeil mit drei Runenplatten; beim Treffer lösen sie sich und schlagen eine nach der anderen nach |  |
+| Rift Lance | ra_riftlance | Rare | 4,9 | geteilt | die Lanze fährt durch den Gegner in ein Portal dahinter und stößt aus dem nächsten von oben noch einmal hindurch |  |
+| Refraction Volley | ra_refraction | Rare | 4,7 | geteilt | über der Reihe schwebt ein Prisma: der Schuss trifft es und bricht sich in farbige Strahlen, einer je Gegner | Prisma liegt teils hinter den HP-Leisten |
+| Mirror Shard | ra_mirrorshard | Rare | 4,8 | geteilt | ein hoher Kristallspiegel klappt vor dem Helden auf, darin steht sein Gegenbild; Verbündete: auch vor ihm selbst einer |  |
+| Phase Barrier | ra_phasebarrier | Rare | 4,7 | geteilt | zwei Schilde aus Sechsecken: der vordere ist fest, der hintere flackert noch zwischen den Phasen |  |
+| Portal Network | ra_portalnetwork | Rare | 4,8 | geteilt | hinter jedem Helden steht ein Tor, Lichtleitungen verbinden sie, Knoten laufen hin und her |  |
+| Second Forge | ra_secondforge | Rare | 4,8 | geteilt | zwei Runenhälften werden von Kristallstempeln zusammengepresst, die fertige Platte glüht und dreht sich |  |
+| Rift Sanctuary | ra_sanctuary | Rare | 4,8 | geteilt | spitze Kristallbögen wachsen wie Kirchenfenster hinter jedem Helden, warmes Licht fällt herab, Splitter tragen das Übel fort |  |
+| Displace | ra_displace | Rare | 4,9 | geteilt | ein Kristallrammbock schießt aus einem Tor und stößt den Gegner durch die Reihe zurück |  |
+| Perpetual Engine | ra_perpetual | Rare | 4,8 | geteilt | ein Rad mit Kristallgewichten dreht sich hinter ihm von selbst immer weiter |  |
+| Kinetic Insight | ra_kineticinsight | Rare | 4,8 | geteilt | er wirft den Kristall aus der Hand in eine Umlaufbahn, der wird immer schneller; er fängt ihn wieder, und aus dem Schwung klappt eine Karte auf |  |
+| Crystal Storm | ra_crystalstorm | Epic | 4,8 | geteilt | vier Salven aus wechselnden Portalen, jede etwas größer als die vorige |  |
+| Bound Arrow | ra_boundarrow | Epic | 4,8 | geteilt | der Pfeil zieht eine Lichtkette hinter sich her; sie wickelt sich um das Ziel und zieht sich zu |  |
+| Through the Breach | ra_breach | Epic | 4,9 | geteilt | über dem Gegner reißt der Raum auf; die Lanze bricht heraus, dann greift eine Kristallfaust je Tor nach |  |
+| Event Horizon | ra_eventhorizon | Epic | 4,9 | geteilt | ein schwarzes Loch hängt hinter ihm, seine glühende Scheibe läuft hinten hinauf und vorn vorbei |  |
+| Crystal Bastion | ra_crystalbastion | Epic | 4,9 | geteilt | vor und hinter der Gruppe wächst eine Mauer aus Kristallzacken, Welle für Welle |  |
+| Harmonic Lattice | ra_harmonic | Epic | 4,8 | hinten | ein Sechseckgitter aus Licht spannt sich hinter allen Helden auf, die Knoten schwingen im Gleichklang |  |
+| Gravity Lock | ra_gravitylock | Epic | 4,9 | geteilt | Schwerkraft: ein dunkler Körper senkt sich über jeden Gegner, Ringe drücken ihn nieder, Zacken halten ihn fest |  |
+| Relay Beacon | ra_relaybeacon | Epic | 4,8 | hinten | ein Leuchtturm aus Kristall steigt hinter ihm auf, sein Lichtkegel streicht über die Gruppe |  |
+| Wormhole | ra_wormhole | Epic | 4,8 | geteilt | er reißt hinter sich einen Schlund in den Raum: Ringe laufen in die Tiefe, die geworfene Karte wird hineingezogen und kommt aus dem Schlund hinter dem anderen Helden heraus | bei vier Helden liegt der Schlauch hinter den Mitspielern dazwischen |
+| Living Runes | ra_livingrunes | Epic | 4,9 | geteilt | die Runen werden lebendig: Kristallplatten mit schlagenden Flügeln schwirren um ihn |  |
+| Open Rift | ra_openrift | Epic | 4,9 | geteilt | er reißt mit beiden Händen einen Riss hinter sich auf, dahinter Sterne; Trümmer treiben heraus und hinein |  |
+| Grand Design | ra_granddesign | Legendary | 4,8 | geteilt | der große Entwurf: Kreise, Dreieck und Achsen zeichnen sich hinter ihm, dreimal schlägt eine Rune in die Ecken ein | die obere Rune sitzt halb hinter dem Kopf |
+| Runeheart Bow | ra_runeheart | Legendary | 4,9 | geteilt | der Bogen schlägt wie ein Herz; zwei Pfeile mit Runenherz, der zweite größer, sechs Runen sprengen heraus |  |
+| Singularity | ra_singularity | Legendary | 4,9 | geteilt | ein schwarzes Loch geht in der Mitte der Reihe auf: Scheibe hinter und vor den Gegnern, alle werden hingezogen, dann bricht es zusammen |  |
+| Prism Citadel | ra_prismcitadel | Legendary | 4,9 | geteilt | eine Zitadelle aus Prismen erhebt sich hinter der Gruppe, vorn schließt eine niedrige Mauer mit zwei Toren |  |
+| Grand Nexus | ra_grandnexus | Legendary | 4,8 | geteilt | ein strahlender Knoten entsteht über ihm und schickt jedem Helden einen Strom aus Licht mit einer Energiekugel | die obere Spitze reicht an die Energiekugeln |
+| Infinite Corridor | ra_infinitecorridor | Legendary | 4,9 | hinten | hinter ihm Tor in Tor in Tor, die Rahmen laufen endlos auf den Betrachter zu, seine Bilder gehen mit |  |
+| Keystone | ra_keystone | Legendary | 4,7 | hinten | Stein um Stein wölbt sich ein Bogen über ihm, zuletzt fällt der Schlussstein mit der Rune ein und alles leuchtet | der Schlussstein sitzt teils hinter Kopf und Energiekugeln, das Einrasten ist trotzdem klar |
+| Kinetic Bulwark | ra_kineticbulwark | Legendary | 4,8 | geteilt | Kristallklingen kreisen immer schneller um ihn und rasten vor jedem Helden zu einem Schild ein |  |
+
+## Noten Melody (`card_anim/melody.js`)
+
+47 Karten mit eigener Animation. Noch nicht freigegeben und nicht eingebaut. „Vorn“ heißt vor dem Helden oder Gegner auf Bein- und Bauchhöhe, Gesichter frei; „geteilt“ heißt Kulisse, Schein oder Rückseite hinten, das Hauptmotiv ragt darüber hinaus oder liegt vorn.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen | Anmerkung |
+|---|---|---|---|---|---|---|
+| Hum | sghum | Common | 4,7 | summt mit geschlossenem Mund, wiegt sich, die Hand auf der Brust. Um die Füße des Ziels gehen kleine Blüten auf | vorn |  |
+| Soft Chord | sgsoftchord | Common | 4,7 | zieht vier Saiten aus der Blume auf und streicht darüber: der Akkord schwingt, legt sich als Notenzaun vor das Ziel | geteilt |  |
+| Prelude | sgprelude | Common | 4,8 | knickst mit weitem Rock. Das Vorspiel öffnet sich wie eine Knospe und schließt sich um die Beine des Ziels | vorn |  |
+| Cleansing Sound | sgcleansing | Common | 4,8 | schnippt an die Glockenblume wie an eine Stimmgabel. Ein klarer Ton läuft herab und spült dunkle Tropfen vom Ziel | geteilt |  |
+| Loud Noise | sgloudnoise | Common | 4,7 | holt tief Luft und schreit in die Blume wie in ein Sprachrohr, das Haar fliegt nach hinten, der Klang fegt über die Gegner | vorn | Wellen laufen hinter Mitspielern vorbei |
+| Warm Sound | sgwarmsound | Common | 4,8 | hebt die Blume wie eine Laterne hoch über sich. Ihr warmes Licht fällt auf die ganze Gruppe, hinter jedem geht eine Sonnenblume auf | geteilt |  |
+| Pep Talk | sgpeptalk | Common | 4,7 | schwebt zum Ziel, beugt sich zu seinem Ohr und spricht ihm Mut zu, dann stupst sie es mit der Hand an | vorn | Blüten am Ziel klein, Handlung trägt die Karte |
+| Grace Note | sggracenote | Common | 4,8 | ein Schmetterling sitzt auf ihrem Finger, sie pustet ihn an und er landet beim Ziel | vorn |  |
+| Upbeat | sgtempo | Common | 4,7 | gibt den Auftakt: ein Schlag nach unten, dann reißt sie die Blume hoch, das Seidenband malt den Takt in die Luft | geteilt |  |
+| Cradle Song | sglullaby | Common | 4,8 | wiegt die Arme wie um ein Kind. Ein großes Blatt schaukelt das Ziel, der Mond steht dahinter | geteilt |  |
+| Change Melody | sgchangemel | Common | 4,8 | dreht sich in ihrem Kleid, drei Blumen in drei Farben kreisen um sie, eine fliegt dem Ziel zu | geteilt |  |
+| Melancholy | sgmel_melancholy | Common | 4,8 | senkt den Kopf, die Glockenblume hängt nach unten, Regen fällt aus ihr und auf alle Helden: ein trauriges Lied | geteilt |  |
+| Drive | sgmel_drive | Common | 4,8 | schlägt mit den Flügeln einen Trommelwirbel: drei Schläge, bei jedem fährt eine rote Welle durch den Boden, alle Helden glühen auf | geteilt |  |
+| Lament | sgmel_lament | Common | 4,8 | spielt auf dem eigenen Haar wie auf einer Harfe: zieht eine Strähne nach vorn und zupft, vor jedem Helden stellt sich ein blaues Saitenspiel auf | geteilt |  |
+| Cue | sgcue | Common | 4,8 | Einsatz: die Blume an den Lippen, die freie Hand zeigt auf den Verbündeten. Eine leuchtende Knospe springt zu ihm über und öffnet sich zum Kelch, in dem er steht | geteilt | hohe Blätter hinten, kurze vor den Beinen |
+| Lingering Note | sglinger | Common | 4,7 | hält einen einzigen Ton: er bleibt als Ranke neben dem Ziel stehen, Tau perlt von ihren Blüten | geteilt |  |
+| Clear Voice | sgclearvoice | Common | 4,8 | legt die Finger an die Kehle und singt rein und hoch: eine gläserne Glocke senkt sich über das Ziel | geteilt |  |
+| Small Note | sgsmallnote | Uncommon | 4,8 | pustet eine Pusteblume an, die Samen schweben zum Ziel und jeder treibt dort eine Blüte | vorn |  |
+| Listen | sglisten | Uncommon | 4,8 | legt den Finger an die Lippen: Stille. Eine schwarze Tulpe schließt sich um den Gegner | geteilt |  |
+| Backing Vocals | sgbacking | Uncommon | 4,8 | große Glockenblumen wachsen hinter jedem Helden hoch und singen mit, sie gibt mit der Hand den Einsatz | vorn |  |
+| Counterpoint | sgcounterpoint | Uncommon | 4,7 | führt mit beiden Händen zwei Stimmen gegeneinander: ein helles und ein dunkles Band kreuzen sich um den Gegner und ziehen sich fest | geteilt |  |
+| Metronome | sgmetronome | Uncommon | 4,7 | wird selbst zum Pendel: ihr ganzer Körper schwingt im Takt nach links und rechts, vor ihr schlägt das Blütenpendel mit, bei jedem Ausschlag springt am Rand eine Blüte auf | geteilt | Gehäuse hinten, Pendel vorn unter dem Gesicht |
+| Refrain | sgrefrain | Uncommon | 4,8 | zieht mit der Blume einen Kreis um sich, das Notenband läuft dem eigenen Anfang nach und schließt sich | geteilt |  |
+| Belt It Out | sgbelt | Uncommon | 4,8 | wirft den Arm aus und singt aus voller Brust: der Ton schwillt zu einem breiten Strom an und hüllt das Ziel ein | geteilt |  |
+| Rousing Verse | sf_gift_mel_off | Uncommon | 4,8 | schlägt ein Liederblatt aus Birkenrinde auf und trägt daraus vor, mit gestrecktem Arm. Die Zeilen lösen sich und stellen sich hinter das Ziel | geteilt |  |
+| Soothing Coda | sf_gift_mel_def | Uncommon | 4,7 | fliegt neben das Ziel und schließt ein Paar Flügel um es, die Augen zu: der Schlussklang | vorn |  |
+| Octave | sgoctave | Rare | 4,8 | atmet die Flüche aus den Verbündeten in ihre Blume, die sich dunkel färbt, und singt sie eine Oktave höher dem Gegner entgegen | geteilt | Blüte klappt hinter und vor dem Gegner zu, Gesicht frei |
+| Reverberation | sgreverb | Rare | 4,8 | läutet eine große Glockenblume, die hinter der Gruppe hängt: sie schwingt zweimal, jeder Schlag läuft als Blütenring unter allen durch und kommt als Echo zurück | geteilt |  |
+| Duett | sgduett | Rare | 4,8 | reicht dem Partner eine zweite Glockenblume. Ein rosa und ein blaues Band flechten sich zwischen beiden | geteilt |  |
+| Headphones | sgheadphones | Rare | 4,7 | reißt sich zwei Mohnblüten als Kopfhörer über die Ohren, die Welt wird rot: Augen zu, der Kopf hämmert im Takt | geteilt |  |
+| Up-Tempo | sguptempo | Rare | 4,7 | schwirrt auf der Stelle, die Flügel surren, dann saust sie dicht ans Ziel heran, ein gelber Wirbel legt sich um dessen Beine | geteilt | hält Abstand, damit das Gesicht des Ziels frei bleibt |
+| Anthem | sganthem | Rare | 4,8 | pflanzt ein Banner aus Blättern und Blüten hinter die Gruppe, die Hand auf dem Herzen, alle Helden stehen darunter auf | geteilt |  |
+| Sustain | sgsustain | Rare | 4,8 | hält den Ton und die offene Hand: über ihr füllt sich ein Blattkelch mit Tau, läuft über und erstarrt um sie zur blauen Schale | geteilt |  |
+| Descant | sgdescant | Rare | 4,8 | steigt hoch über die Gruppe und singt die Oberstimme, zwei violette Bannringe mit Schlüssel senken sich von dort um das Ziel | geteilt |  |
+| Sonata | sgsonata | Epic | 4,9 | drei Sätze: jede Armbewegung lässt hinter dem nächsten Helden der Reihe eine Fingerhut-Säule aufschießen, hoch, mittel, klein | vorn |  |
+| Favourite Song | sgfavourite | Epic | 4,7 | legt ihre Lieblingsplatte auf: eine Sonnenblume groß wie sie selbst dreht sich hinter ihr, ein Dornenzweig ist die Nadel. Sie drückt die Blume an sich und wiegt sich | geteilt |  |
+| Crescendo | sgcrescendo | Epic | 4,8 | die Glockenblume wächst in ihrer Hand in drei Stufen zur Lilientrompete, jeder Ton ist lauter als der vorige | geteilt |  |
+| Requiem | sgrequiem | Epic | 4,9 | kniet, neigt den Kopf und singt leise. Weiße Lilien und Kerzen wachsen um das Ziel, ein weißer Falter steigt aus der Brust auf und kehrt zurück | geteilt |  |
+| Polyphony | sgpolyphony | Epic | 4,8 | dirigiert vier Schilfpfeifen, die hinter ihr aufschießen. Jede singt eine eigene Farbe, sie schwingen gegeneinander | geteilt |  |
+| Fortissimo | sgfortissimo | Epic | 4,8 | holt weit aus, reißt die Blume zum Mund und singt mit aller Kraft: das Haar fliegt, die Erde reißt auf, eine goldene Riesenblüte springt hinter ihr auf | geteilt |  |
+| Ripple Aria | sgripple | Epic | 4,8 | zupft einen Klangtropfen aus der Blume. Er fällt in eine Wasserfläche unter dem Ziel, und aus der Krone springt der nächste zum schwächsten Mitstreiter weiter | geteilt |  |
+| Wall of Sound | sgwallsound | Epic | 4,9 | beide Arme heben sich, hinter der ganzen Gruppe wächst eine Heckenmauer mit Zinnen empor, fünf Notenlinien und Blüten laufen darüber | geteilt |  |
+| Rising Orchestra | sgrising | Legendary | 4,9 | hebt beide Arme, und hinter dem Ziel wächst ein ganzes Pflanzenorchester: Cello, Harfe, Lilientrompeten, Pilztrommel. Auf ihren Einsatz spielen alle | geteilt |  |
+| Sing my Song | sgsingsong | Legendary | 4,8 | singt ihr Lied allen vor: aus der Blume laufen goldene Bänder zu jedem Mitstreiter, Lichtsamen wandern hinüber und lassen dort eine Sonnenblüte aufgehen | geteilt |  |
+| Magnum Opus | sgmagnum | Legendary | 4,9 | ihr Lebenswerk: ein riesiges Buch aus Rinde und Moos schlägt hinter ihr auf, die Seiten blättern, das Notenband windet sich heraus und um sie empor, fünf Blüten bleiben auf dem Rand sitzen | geteilt |  |
+| Fermata | sgfermata | Legendary | 4,8 | hält mitten im Lied inne, die Hand erhoben: über dem Ziel steht das Fermate-Zeichen, die Blütenblätter hängen still in der Luft, eine Bernsteinkuppel schließt sich. Dann fällt alles weiter | geteilt |  |
+| Evergreen Ballad | sgevergreen | Legendary | 4,9 | wiegt sich in ihrer Ballade. Hinter der Gruppe wächst eine immergrüne Tanne, ihre Lichter gehen in drei Wellen an und heilen alle | geteilt |  |
+
+## Noten Pop Idol (`card_anim/popidol.js`)
+
+44 Karten mit eigener Animation. Ihre bisherige eigene Animation behalten: Catchy Hook, Chorus, Light Show, Final Bow. Noch nicht freigegeben und nicht eingebaut. „Vorn“ heißt vor dem Helden oder Gegner auf Bein- und Bauchhöhe, Gesichter frei; „geteilt“ heißt Kulisse, Schein oder Rückseite hinten, das Hauptmotiv ragt darüber hinaus oder liegt vorn.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen | Anmerkung |
+|---|---|---|---|---|---|---|
+| High Note | sghighnote | Common | 4,7 | reißt den Arm hoch und trifft den höchsten Ton: vor dem Gegner steht ein Glas-Notenblatt, bekommt Risse und zerspringt | vorn |  |
+| Pose | sgpose | Common | 4,8 | wirft sich in Pose, Hand am Kinn, zwinkert. Ein Sofortbild rahmt den Helden, Kamerablitze | vorn |  |
+| Warm-Up | sgwarmup | Common | 4,8 | Aufwärmen: rollt die Schultern, Pegelbalken steigen links und rechts mit jeder Bewegung höher | vorn |  |
+| Glitter Burst | sgglitter | Common | 4,7 | pustet Glitzer von der flachen Hand, die Wolke aus Sternen und Funken weht durch alle Gegner | vorn |  |
+| Dance Step | sgdancestep | Common | 4,7 | gleitet zur Seite und zurück, Nachbilder in Pink und Türkis bleiben stehen, der LED-Boden leuchtet unter jedem Schritt auf | geteilt | Boden unter der Figur, zum Teil von ihr verdeckt |
+| Blow a Kiss | sgblowkiss | Common | 4,7 | küsst die Fingerspitzen und schickt den Kuss los: ein Kussmund fliegt am Herzband zum Gegner und bleibt als Lippenstift auf ihm kleben | vorn |  |
+| Step Into the Light | sgstepinto | Common | 4,8 | zeigt nach oben: ein Suchscheinwerfer schwenkt über die ganze Gruppe und hält | geteilt |  |
+| Pop Beat | sgpopbeat | Common | 4,7 | tanzt nach vorn und tritt ein Drumpad durch: bei jedem Treffer springt vor dem Gegner eine leuchtende Trommel | vorn |  |
+| Fan Service | sgfanservice | Common | 4,8 | winkt den Fans, sie kreuzen vor ihr die Leuchtstäbe zum Schutzgitter | vorn |  |
+| Guest Spot | sgguestspot | Common | 4,7 | winkt den Gast herbei: unter ihm klappt ein goldener Stern aus dem Boden, der VIP-Pass pendelt vor ihm am Band | geteilt |  |
+| Fan Wall | sgfanwall | Common | 4,8 | ruft ihre Fans: sie springen vor den Helden und bilden eine Mauer aus Rücken, Leuchtstäben und einem Herzbanner | vorn |  |
+| Extended Set | sgextset | Common | 4,7 | zieht eine Setliste auf, sie rollt sich bis zum Boden aus, eine Zugabe nach der anderen wird abgehakt | vorn |  |
+| Costume Change | sgcostume | Uncommon | 4,8 | dreht sich einmal um sich selbst, ein Vorhang aus Sternenstoff zieht sich um sie zu und wieder auf: das Kostüm glitzert neu | geteilt |  |
+| Viral Hit | sgviral | Uncommon | 4,7 | dreht sich zum Handy und filmt sich: der große Bildschirm neben ihr zählt Herzen hoch, sie quellen über den Rand | vorn |  |
+| Backup Dancers | sgbackup | Uncommon | 4,8 | zwei Tänzerinnen treten hinter ihr hervor und tanzen im Gleichschritt, vor jedem Helden gehen Leuchtstäbe über Kreuz | geteilt |  |
+| Diva Moment | sgdivamoment | Uncommon | 4,7 | rollt dem Star den roten Teppich aus, goldene Absperrungen klappen vor ihm hoch, Blitzlichtgewitter | geteilt |  |
+| Pass the Mic | sgpassmic | Uncommon | 4,8 | wirft dem Nächsten das Mikrofon zu: es überschlägt sich im Bogen, der Lichtkegel wandert mit hinüber | geteilt |  |
+| Spotlight Solo | sgsolo | Uncommon | 4,8 | zieht eine Sternengitarre hervor und haut in die Saiten: drei Akkorde, Blitze schlagen aus dem Korpus, die Helden im Licht glühen auf | vorn |  |
+| Glow Up | sgglowup | Uncommon | 4,8 | tupft sich an, und hinter jedem Helden geht ein Ringlicht an: Funkeln, frisches Make-up, ein Spiegelstern vorn | geteilt |  |
+| Encore Burst | sf_gift_pi_off | Uncommon | 4,7 | zweimal Zugabe: springt heran und schickt den Stern in den Gegner, der beim zweiten Mal als Doppelstern zurückkommt | vorn |  |
+| Backstage Pass | sf_gift_pi_def | Uncommon | 4,8 | hält den Backstage-Ausweis hoch, hinter den Helden ziehen sich von beiden Seiten Vorhänge zu, vor ihnen klappt eine Absperrung auf | geteilt |  |
+| The Show Must Go On | sgshowgoeson | Rare | 4,8 | geht in die Knie, die goldene Maske bekommt einen Riss. Dann reißt sie sich hoch, die Scheinwerfer gehen wieder an, sie lacht | geteilt |  |
+| Stage Presence | sgstagepres | Rare | 4,9 | unter ihr fährt ein rundes Podest hoch, Lichtstrahlen fächern hinter ihr auf, sie steht wie eine Statue | geteilt |  |
+| Collab | sgcollab | Rare | 4,7 | ihr Duettpartner erscheint als Hologramm neben ihr, beide schlagen ein, der Funke springt auf den Helden im Licht über | geteilt |  |
+| Earworm | sgearworm | Rare | 4,8 | singt, und aus dem Mikrofon springt ein dicker Wurm mit Kopfhörern: ein Satz über den Boden, er beißt zu, schlingt sich um den Gegner und trällert ihm das Lied ins Ohr | umläuft den Gegner, Rückseite hinter ihm | umläuft den Gegner, Rückseite hinter ihm |
+| Laser Finale | sglaser | Rare | 4,8 | lädt das Mikrofon mit Licht auf, drei Laser schießen heraus, laufen zusammen und werden ein breiter Strahl, der durch alle Gegner geht. Weitere Treffer: Bodenstrahler kreuzen sich auf jedem | breiter Strahl läuft rund 0,1 s auf Brusthöhe durch die Gegner, weitere Treffer kreuzen von unten | breiter Strahl läuft rund 0,1 s auf Brusthöhe durch die Gegner, weitere Treffer kreuzen von unten |
+| Standing Room Only | sgsro | Rare | 4,8 | ausverkauft: über ihr leuchtet die Anzeigetafel, davor drängen sich die Fans hinter dem Gitter | vorn |  |
+| Meet & Greet | sgmeetgreet | Rare | 4,8 | formt mit beiden Händen ein Herz vor der Brust und schickt es los: es teilt sich, jeder Held bekommt eines | vorn |  |
+| Big Reveal | sgbigreveal | Rare | 4,9 | reißt am Seil: vor dem Star fährt der rote Vorhang auf, Funkenfontänen, volles Licht | geteilt |  |
+| Shared Spotlight | sgmeetsplit | Rare | 4,8 | ein Bühnentor spannt sich über beide, zwei Kegel kreuzen sich und werden zu einem, die Schutzgitter klappen vorn hoch | geteilt |  |
+| Fan Favorite | sgfanfav | Rare | 4,8 | schwenkt einen riesigen Herzfächer wie die Fans in der ersten Reihe, unten recken sich Fächer und Leuchtstäbe | vorn |  |
+| Afterglow | sgafterglow | Rare | 4,7 | der Scheinwerfer sinkt wie eine Abendsonne hinter ihr, sie schaut ihm nach, der warme Schein bleibt an allen haften | geteilt |  |
+| Chart Topper | sgcharttopper | Epic | 4,7 | hinter ihr wachsen die Balken der Charts zu Stufen, sie springt hinauf auf die Eins, die Krone fällt ihr zu | geteilt |  |
+| Encore, Encore! | sgencenc | Epic | 4,8 | aus dem Publikum fliegen Rosen auf die Bühne. Sie fängt den Strauß, drückt ihn an sich und verneigt sich tief | vorn |  |
+| Prismatic Stage | sgprismatic | Epic | 4,9 | dreht ein Prisma ins Licht: ein weißer Strahl fällt hinein und fächert sich als Regenbogen über die ganze Bühne auf | geteilt |  |
+| Blinding Lights | sgblinding | Epic | 4,8 | zieht die Discokugel herab und reißt den Arm nach vorn: weiße Strahlen schießen auf alle Gegner, vor ihren Augen tanzen Sterne | geteilt |  |
+| Stadium Lights | sgstadium | Epic | 4,9 | gibt das Zeichen, links und rechts der Gruppe stehen Flutlichtmasten, Reihe um Reihe geht an, bis jeder im eigenen Licht steht | geteilt |  |
+| Showstopper | sgshowstop | Epic | 4,8 | „Stopp!“: sie wirft die Hand hoch, die Vorstellung hält an. Zwei schwere Samtvorhänge fahren von links und rechts heran, schlagen vor dem Helden zusammen und werden mit der Goldkordel verriegelt. Die Lichter der anderen erlöschen und fliegen als Sterne auf den Stoff | geteilt |  |
+| Residency | sgresidency | Epic | 4,9 | ihre eigene Show in der Leuchtreklame: die Tafel fährt hinter ihr hoch, die Lampen laufen im Kreis, sie wirft sich in die Showgirl-Pose | geteilt |  |
+| Superstar | sgsuperstar | Legendary | 4,9 | wird selbst zum Stern: drei Kometen kreisen in sie hinein, dann springt hinter ihr ein riesiger Stern auf, sie hebt ab | geteilt |  |
+| One More Time | sgonemore | Legendary | 4,7 | spult zurück: ein großer Rückspul-Pfeil dreht sich um sie, ihre letzten Posen laufen als Abbilder rückwärts in sie hinein, dann alles noch einmal | geteilt | spielt danach die Karten der Runde erneut, dann laufen deren Bilder mit |
+| Legends Never Die | sglegends | Legendary | 4,9 | bricht in die Knie, das Licht geht aus. Aus dem Boden steigt ein goldenes Mikrofon im Lorbeer, Flügel aus Licht reißen sie wieder hoch | geteilt | Flügel als Schein hinten, Lorbeer und Goldmikrofon vorn |
+| Star Maker | sgstarmaker | Legendary | 4,9 | springt, greift einen Stern vom Himmel und schleudert ihn ihrem Schützling zu: sein Name steht jetzt auf dem Boulevard | geteilt |  |
+| Crowd Goes Wild | sgcrowdwild | Legendary | 4,9 | reißt die Faust hoch, und die ganze Halle tobt: Fans vor allen Helden, Fontänen, Konfettikanonen, La Ola läuft durch die Reihe | geteilt |  |
+
+## Noten Diss Rapper (`card_anim/dissrapper.js`)
+
+39 Karten mit eigener Animation. Ihre bisherige eigene Animation behalten: Punchline, Career Ender, Rap Sheet. Noch nicht freigegeben und nicht eingebaut. „Vorn“ heißt vor dem Helden oder Gegner auf Bein- und Bauchhöhe, Gesichter frei; „geteilt“ heißt Kulisse, Schein oder Rückseite hinten, das Hauptmotiv ragt darüber hinaus oder liegt vorn.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen | Anmerkung |
+|---|---|---|---|---|---|---|
+| Mic Check | sgmiccheck | Common | 4,7 | klopft aufs Mikrofon und spricht eine Silbe: ein gezackter Knall fährt in den Gegner | vorn |  |
+| Hook | sghook | Common | 4,7 | wirft das Mikrofonkabel als Schlinge. Hype: sie legt sich golden um den Helden und strafft ihn. Diss: sie reißt den Gegner heran | geteilt |  |
+| Duck | sgduck | Common | 4,7 | duckt sich weg: Dosen fliegen drüber. Vor den Helden rutscht eine Box, an der der Rest zerplatzt | vorn |  |
+| Opening Bars | sgopeningbars | Common | 4,8 | die ersten Takte stehen: Pegelbalken schießen aus dem Boden. Hype: als Zaun vor dem Helden. Diss: als Spieße in den Gegner | vorn |  |
+| Name Drop | sgnamedrop | Common | 4,7 | klatscht dem Gegner einen Namensaufkleber auf die Brust, der Name ist durchgestrichen, ein Pfeil zeigt drauf | vorn |  |
+| Shout-Out | sgshoutout | Common | 4,8 | ruft den Namen des Freundes: ein gezackter Knall geht hinter ihm auf, eine Goldkette fällt ihm vor die Brust | geteilt |  |
+| Crowd Work | sgcrowdwork | Common | 4,7 | hält das Mikrofon in die Menge und legt die Hand ans Ohr. Hype: Fäuste und Rückhall in Gold. Diss: Daumen runter | vorn |  |
+| Heckle | sgheckle | Common | 4,9 | lacht sie aus und zeigt mit dem Finger: vor jedem Gegner platzt ein „BOO“ auf | vorn |  |
+| Bounce | sgbounce | Common | 4,8 | federt auf dem Bass: zwei Boxen pumpen links und rechts, bei jeder Landung läuft ein gezackter Ring durch den Boden | vorn |  |
+| Double Time | sgdoubletime | Uncommon | 4,8 | rappt doppelt so schnell: zwei Abbilder reißen sich links und rechts los, eines gold, eines rot, die Silben hämmern im Gleichtakt | geteilt |  |
+| Ad-Lib | sgadlib | Uncommon | 4,7 | wirft „YEAH“ und „UH“ dazwischen: die Wörter knallen dem Gegner vor den Bauch | vorn |  |
+| Call and Response | sgcallresp | Uncommon | 4,7 | Ruf nach links, Antwort nach rechts: vor jedem Helden stoßen Fäuste hoch, auf jeden Gegner sprüht sich ein Fadenkreuz | vorn | Fäuste nur auf Beinhöhe |
+| Roast | sgroast | Uncommon | 4,8 | speit Feuer durchs Mikrofon. Diss: der Gegner steht in Flammen. Hype: vor allen Helden lodert ein Lagerfeuerkranz | vorn |  |
+| Beef | sgbeef | Uncommon | 4,8 | zieht mit dem Schuh die Grenze und winkt: na komm. Ein rohes Steak klatscht dem Gegner auf die Brust, er kocht | vorn |  |
+| Freestyle | sgfreestyle | Uncommon | 4,8 | schließt die Augen und lässt es laufen: Zettel und Zeilen wirbeln aus ihm heraus um ihn herum, zwei fängt er | geteilt |  |
+| Clean Version | drcleanver | Uncommon | 4,7 | zieht den Zensurbalken über den Helden: das Böse wird überpiept und platzt ab, zurück bleibt ein sauberes Siegel | vorn | zufälliger Held: Bild läuft am übergebenen Ziel |
+| Sixteen Bars | sf_gift_dr_off | Uncommon | 4,7 | sechzehn Felder auf dem Taktbrett laufen voll, dann schlägt er drauf. Hype: sechzehn Pegelbalken um den Helden, acht hohe hinten, acht vorn unter dem Gesicht. Diss: rote Balken fahren in den Gegner | geteilt |  |
+| Crowd Cover | sf_gift_dr_def | Uncommon | 4,8 | pfeift die Crew zusammen. Hype: Rücken an Rücken stehen sie vor dem Helden. Diss: sie umringen den Gegner, Daumen runter | geteilt |  |
+| Diss Track | sgdisstrack | Rare | 4,9 | legt die Platte auf und scratcht. Zwei Kassetten klatschen den Gegner von beiden Seiten zusammen: alles doppelt | vorn |  |
+| Hype Train | sghypetrain | Rare | 4,8 | zieht an der Pfeife: ein Zug aus Boxen rollt vor der ganzen Gruppe durch, wer vorbeifährt, leuchtet auf | geteilt |  |
+| Haters Gonna Hate | sghaters | Rare | 4,7 | klopft sich den Staub von der Schulter: Buhrufe prallen als Daumen an ihm ab und schlagen beim Gegner ein | vorn |  |
+| Call Out | sgcallout | Rare | 4,9 | „Du da!“: er stößt den Finger vor, sein Ruf rollt als gezackter Schall hinüber, der Scheinwerfer springt auf den Genannten. Ein Wink zurück, und der Gegner schlittert samt Lichtkreis nach vorn | geteilt |  |
+| Mic Drop | sgmicdrop | Rare | 4,8 | streckt den Arm, öffnet die Hand und sieht nicht hin: das Mikrofon überschlägt sich, wird größer, bohrt sich mit dem Kopf in den Boden. Die Erde reißt bis zum Gegner auf, unter ihm bricht der Bass hoch | ohne Boo fällt nur das kleine Mikrofon, es gibt dann keinen Treffer | ohne Boo fällt nur das kleine Mikrofon, es gibt dann keinen Treffer |
+| Crowd Surf | sgcrowdsurf | Rare | 4,8 | lässt sich nach hinten in die Menge fallen: Hände tragen ihn und werfen ihn wieder auf die Füße, der Schwung schützt alle | vorn |  |
+| Remix | sgremix | Rare | 4,9 | zwei Plattenteller. Hype: von Rot auf Gold gedreht. Diss: von Gold auf Rot. Die Platten springen hoch und tauschen die Seiten | geteilt |  |
+| Triple Threat | drtriple | Rare | 4,7 | drei Dosen, drei Farben: sprüht Glut, Gift und Eis auf den Gegner, jede Farbe schlägt anders ein | vorn |  |
+| Shots Fired | drshots | Rare | 4,7 | schießt aus dem Fingerlauf: Silben prallen von Gegner zu Gegner ab | vorn | Bahn auf Brusthöhe, unter den Gesichtern der Mitspieler |
+| Platinum Record | sgplatinum | Epic | 4,8 | bekommt die Platte in Platin: der Rahmen schlägt neben ihm ein, er lehnt sich lässig dagegen, Funken und Blitzlicht | geteilt |  |
+| Riot Starter | sgriot | Epic | 4,9 | tritt die Tonne um seine Wut herum an: Feuer in zwei Fässern, vorn schütteln sie die Fäuste, der Boden bricht auf | vorn |  |
+| Feature | sgfeature | Epic | 4,9 | holt den Gast auf die Platte: sein Plakat rollt sich hinter ihm auf, sein Abbild tritt heraus, zwei Mikrofone kreuzen sich vor ihm | geteilt |  |
+| Cancel Culture | sgcancel | Epic | 4,9 | der große rote Stempel: „CANCELLED“ quer über den Gegner, der Abdruck springt auf alle anderen über | geteilt |  |
+| Royalties | drroyal | Epic | 4,7 | lässt es regnen: schnippt Scheine vom Bündel, sie wirbeln hoch und fallen vor und hinter ihm, unten wächst der Haufen | geteilt |  |
+| Crew Love | drcrewlove | Epic | 4,8 | schlägt mit der Crew ein: eine Goldkette spannt sich vor allen Helden, an jedem hängt ein Medaillon, das Schlechte splittert ab | vorn |  |
+| Encore! | sgdencore | Legendary | 4,8 | will noch eins: tritt die riesige Boombox auf, drei gezackte Wellen in Gold, Rot und Orange reißen nach beiden Seiten durch die Szene | geteilt | Text „Nothing to repeat“ kommt aus dem Spiel, wenn nichts zu wiederholen ist |
+| Curtain Call | sgcurtain | Legendary | 4,9 | der letzte Vorhang fällt vor ihm zu. Dann schlägt seine Stimme ihn von innen auf: Fetzen fliegen, er steht im Licht und verlangt mehr | geteilt |  |
+| G.O.A.T. | sggoat | Legendary | 4,9 | G.O.A.T.: verschränkt den Arm, hinter ihm steigt ein goldener Ziegenkopf mit geringelten Hörnern auf, die Krone kommt von selbst | geteilt | Ziegenkopf steht hinten und ist zum Teil verdeckt, deshalb zusätzlich als Medaillon vorn |
+| World Tour | sgworldtour | Legendary | 4,9 | tippt die Weltkugel an: sie dreht sich hinter ihm, ein Flugzeug zieht die Route um ihn herum, in jeder Stadt steckt eine Nadel | geteilt |  |
+| Exposed | drexposed | Legendary | 4,8 | zwei Scheinwerfer fangen den Gegner, eine Maske liegt auf ihm. Der erste Ruf reißt sie an, der zweite sprengt sie: beide Hälften fliegen, alles Verborgene wirbelt heraus, er steht im grellen Licht | Maske verdeckt den Gegner bis zum Bruch absichtlich | Maske verdeckt den Gegner bis zum Bruch absichtlich |
+| Hype Man | drhypeman | Legendary | 4,9 | holt den Hype Man: ein zweiter, goldener Rapper springt neben ihn, links und rechts wachsen Boxentürme, das Schlechte wird weggeblasen | geteilt |  |
+
+## Noten Buddy
+
+| Karte | Schlüssel | Note | Anmerkung |
+|---|---|---|---|
+| Buddy | __buddy, buddy<n> | 4,7 | ein Eintrag für alle Figuren (`card_anim/buddy.js`): Held beugt sich zum Messingroboter hinunter, das Herz steigt zur Brust und geht in ihn über, er richtet sich auf. Gesichter bleiben frei, geprüft an acht Figuren. Buddy-Karten vom Typ Attack behalten den Schlag der Klasse. |
+
+Funke, Blitz und Kartenflug starten an Hand oder Werkzeug (`heroHandPt` in `floatfx2.js`), nie auf dem Gesicht; die Bahnen laufen unter den Gesichtern durch.
+
+## Noten Elemental (`card_anim/elemental.js`)
+
+Je Karte 5 bis 7 Bilder vergrößert angesehen (Wald, zwei Helden), dazu Stichprobe Nacht und mit 1, 2 und 4 Helden. Zweite Runde: eigene Hauptbilder für Magma, Inferno, Sunfall, Cataclysm und Eternal Flame, danach jede Karte darauf geprüft, was vor und was hinter der Figur liegt. Eigenbewertung durch den Zeichner, neben Thornwarden-Karten gleicher Seltenheit gehalten. Maßstab: Thornwarden = 5. Gelenke nach Regel 1h geprüft (`tests/gelenk_t.py`, alle Gestalten, Angriffe, Tod und Übergänge): keine Meldung mit den Figuren, die `HR6.arms` nutzen; Bilder vorher und nachher in `bilder/pruefung/gelenke/`.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Spark Initiate | sparkinit | Common | 4,7 | wirft den Blitz aus der Faust in den Himmel, er fährt als breiter Strahl in den Gegner und läuft in den Boden ab | Einschlag vorn, Blitz kommt von oben | Schaden kommt beim Blitz schon nach 40 ms, darum kurzer Aufbau |
+| Arcane Circuit | arcanecircuit | Common | 4,8 | schlägt den Blitz quer an den Stab: der Kreis schließt sich, der Strom läuft durch ihn hindurch | Strombahn geteilt, sie läuft um ihn herum |  |
+| Ember Shot | embershot | Common | 4,7 | reißt den Stab hoch und schleudert einen Feuerball, er platzt am Gegner auf, drei Glutnester brennen nach | Glut hinter Mitspielern, Feuerfächer vorn aus dem Einschlag nach beiden Seiten | der Fächer deckt niedrige Gegner knapp eine halbe Sekunde am Körper |
+| Frost Needle | frostneedle | Common | 4,7 | schießt eine lange Eisnadel vom hochgerissenen Stab, sie bleibt stecken, Frost kriecht über die Füße | Nadel hinter Mitspielern, steckt vorn, Eis am Fuß vorn |  |
+| Kindle | ekindle | Common | 4,7 | pustet einen Funken von der Stabspitze: er landet im Gras vor dem Gegner und fängt Feuer | Flamme am Fuß vorn | Glut bewusst klein |
+| Chain Flicker | chainflicker | Common | 4,7 | der Funke springt vom letzten Getroffenen zum nächsten | Blitzkette vorn, sie springt von Gegner zu Gegner |  |
+| Frost Armor | efrostarmor | Common | 4,7 | stößt den Stab auf, Reif läuft los und wächst am Schützling empor | Eiszacken geteilt, vordere niedrig |  |
+| Fire Armor | efirearmor | Common | 4,9 | zieht mit der Stabflamme einen Feuerkreis: die Flammen stehen als Ring um den Schützling | Flammenring geteilt, vordere Flammen niedrig |  |
+| Static Armor | estaticarmor | Common | 4,8 | weist mit dem Blitz auf den Schützling: ein Käfig aus Funken springt um ihn | Funkenkäfig geteilt, Stangen und Funkenknoten vorn, Gesicht frei |  |
+| Cinder Toss | cindertoss | Common | 4,8 | greift Glut aus der Stabflamme und wirft zwei glühende Kohlen im Bogen, sie zerspringen in Brocken | Brocken im Bogen hinter Mitspielern, glühende Hälften und Asche vorn |  |
+| Lightning Repeater | lightrepeater | Uncommon | 4,8 | hält den Blitz quer wie eine Armbrust, jeder Schuss ist ein kurzer Bolzen mit Rückstoß | Strahlen hinter Mitspielern, Einschlag vorn |  |
+| Voltage Surge | voltagesurge | Uncommon | 4,8 | reckt den Blitz in den Himmel, er wächst und prasselt, der Bart sträubt sich | Entladungen hinten lang, vorn kurz am Arm, Erdblitz vorn | Blitze laufen spitz aus |
+| Flame Detonation | flamedet | Uncommon | 4,8 | schnippt: am Gegner zieht sich die Glut zu einem Punkt zusammen und geht hoch | Feuerpilz hinten über Kopf und Schultern, Feuerwalze vorn am Boden |  |
+| Infernal Mark | infernalmark | Uncommon | 4,7 | zeichnet mit der Stabflamme ein Mal, es brennt sich unter dem Gegner in den Boden und steigt als Glut in ihn | Mal am Boden, Flammen schlagen vorn hoch | Mal liegt flach unter dem Gegner |
+| Crystal Prison | crystalprison | Uncommon | 4,8 | schließt die Faust um den Stab: Kristalle brechen rund um den Gegner hoch und klappen über ihm zusammen | Kristall geteilt, vorn durchscheinend |  |
+| Shatterpoint | shatterpoint | Uncommon | 4,8 | tippt mit dem Stab: Eiskristalle wachsen rings um den Gegner, Sprünge laufen hindurch, beim Kontakt zerspringt alles | hohe Kristalle hinten, niedrige vorn, Gesicht frei |  |
+| Frozen Echo | frozenecho | Uncommon | 4,9 | sein Ebenbild aus Eis löst sich aus ihm, hebt den Stab und kehrt in ihn zurück | Abbilder links und rechts hinter ihm, Eis am Fuß vorn |  |
+| Thunderstep | ethunderstep | Uncommon | 4,9 | tritt in den Blitz: ein Schlag, er ist fort, steht im nächsten Einschlag wieder da und die Erde kracht | Nachbild hinten, Ring vorn am Boden |  |
+| Blazing Heart | blazingheart | Uncommon | 4,8 | legt die Hand auf die Brust: die Stola fängt Feuer, sein Herzschlag treibt Flammen rund um ihn hoch, von jedem brennenden Gegner kommt Glut | hohe Flammen hinten, niedrige vorn, Herzschein vorn |  |
+| Prismatic Core | sf_g_prismaticcore | Uncommon | 4,8 | nimmt das gewählte Element auf die Stabspitze, die beiden anderen kreisen mit, alle drei schlagen als ein Prisma ein | Kern hinter Mitspielern, Splitter geteilt | Element des Einschlags am größten Strahl zu erkennen |
+| Rimeforged Ward | sf_g_rimeforgedward | Uncommon | 4,8 | hämmert mit dem Blitz auf den Kristall an seiner Stabseite, Schlag für Schlag wächst die Eisplatte | Eisplatten geteilt, vordere nur bis zum Knie |  |
+| Infinite Circuit | infcircuit | Rare | 4,8 | zieht mit dem Blitz eine liegende Acht um sich, der Strom jagt darin endlos im Kreis | Strombahn geteilt, liegende Acht am Boden vorn |  |
+| Storm Engine | stormengine | Rare | 4,8 | drei Gewitterwolken ziehen auf, zwei zünden nacheinander, die dritte fährt in seinen Stab | Wolke hinten über den Schultern, Blitze vorn |  |
+| Lightning Barrage | lightbarrage | Rare | 4,8 | Speere im hohen Bogen, einer nach dem anderen, sie stecken im Boden rund um den Gegner und entladen sich | Blitze und Einschläge vorn |  |
+| Inferno Spiral | infernospiral | Rare | 4,8 | drei Flammen schrauben sich umeinander, am Gegner legt sich die Spirale um ihn und steigt hoch | Feuerbälle hinter Mitspielern, Spirale vorn um den Bauch |  |
+| Icebreaker | icebreaker | Rare | 4,8 | jagt eine Reihe Eiszacken über den Boden, unter dem Gegner bricht sie auf | Eisspur am Boden, Zacken geteilt, vordere niedrig |  |
+| Elemental Resonance | eresonance | Rare | 4,7 | Flamme, Kristall und Blitz kreisen im Dreiklang um ihn und schlüpfen der Reihe nach in den Stab | drei Zeichen kreisen, vorn und hinten geteilt | drei Elemente kreisen, ruhiger als die anderen Rare-Karten |
+| Mana Surge | eoverclock | Rare | 4,8 | drei Speere aus Blitz fächern hinter ihm auf, jeder Handschlag spannt einen weiteren | Blitzspeere geteilt über den Schultern, Ring vorn |  |
+| Glacial Bastion | glacialbastion | Rare | 4,9 | rammt den Stab in den Boden: hinter dem Schützling türmt sich ein Gletscher mit Zinnen auf, vorn eine niedrige Eiswand | Mauer hinten, niedrige Zinnen vorn |  |
+| Thermal Shock | thermalshock | Rare | 4,8 | presst Feuer aus der Linken und Eis aus dem Stab zusammen: es zischt, Dampf und Scherben schlagen heraus | Feuer links, Eis rechts, beides geteilt |  |
+| Thunderstorm | thunderstorm | Epic | 4,8 | eine geschlossene Wolkenbank zieht über die Reihe, jeder Blitz reißt den Boden auf | Wolke über den Anzeigen, Blitz und Einschlag vorn |  |
+| Magma Eruption | magmaeruption | Epic | 4,8 | schlägt den Stab von oben in den Boden: erst brechen Spalten auf, dann schießen Lavafontänen, Schollen und Brocken hoch | Fontänen hinten, vorn nur niedrige Lava |  |
+| Absolute Zero | zeroabsolute | Epic | 4,8 | sammelt Splitter an der Stabspitze, eine schwere Eislanze trifft, der Gegner friert ein und der Block platzt | Speer hinter Mitspielern, Eiskranz geteilt |  |
+| Elemental Fusion | efusion | Epic | 4,8 | kreuzt Blitz und Stab: aus dem Gegner steigen Glut und Frost auf, prallen über ihm zusammen und fallen als ein Schlag zurück | Glut und Eis prallen über dem Gegner zusammen, Stoß hinten, Reste vorn am Fuß | Feuer links, Eis rechts; ohne Eis oder Brand auf dem Ziel dasselbe Bild |
+| Storm Collapse | stormcollapse | Epic | 4,9 | die Wolken ziehen sich über der Reihe zu einem Knäuel zusammen, beim letzten Schlag stürzt es hinter den Gegnern auf den Boden | Wolken über den Anzeigen, stürzen vor den Gegnern herab |  |
+| Prismatic Ward | prismward | Epic | 4,9 | hebt den Stab: um den Schützling drehen sich drei Prismen (Feuer, Eis, Blitz), dahinter steht ein hoher Kristall, durch den Licht bricht | Kristallwand hinten, Edelsteine kreisen vorn |  |
+| Inferno | inferno | Epic | 4,9 | stößt eine Feuerwoge los, die sich überschlägt und die ganze Reihe überrollt, er selbst fängt Feuer | hohe Feuerwoge hinten, ihr Kamm läuft hüfthoch vor jedem Gegner durch |  |
+| Storm of a Thousand | thousandstorm | Legendary | 4,9 | schwebt mit ausgebreiteten Armen, zwei Wolkenbänke schieben sich gegeneinander, dazwischen wetterleuchtet es, Blitze auf der ganzen Reihe | Wolkenwand über den Anzeigen, Blitze vorn |  |
+| Sunfall | sunfall | Legendary | 4,9 | zieht eine Sonne über die Reihe und reißt sie mit dem Stab herunter, sie versinkt als glühende Kuppel im Boden | Sonne und Kuppel hinten, Flammen schlagen vorn hoch |  |
+| Frozen Eternity | frozeneternity | Legendary | 4,9 | der Winter bricht an: er selbst erstarrt im Eispanzer, ein Gletscher schiebt sich hinter der ganzen gegnerischen Reihe hoch, Schnee fällt | Gletscher geteilt, vordere Zacken unter Brusthöhe |  |
+| Elemental Cataclysm | ecataclysm | Legendary | 4,9 | Feuer, Eis und Blitz kreisen als Kugeln über der Reihe, stürzen zusammen und schlagen gemeinsam ein; das gewählte Element führt | Strahlenstoß hinten, Flammen, Eis und Brocken vorn | im Koop mit nur einem Gegner stehen die Kugeln eng |
+| Elemental Cataclysm | ecata_fire | Legendary | 4,9 | der Boden bricht auf: aus jedem Riss schlägt eine Feuersäule | Strahlenstoß hinten, Flammen und Brocken vorn |  |
+| Elemental Cataclysm | ecata_light | Legendary | 4,9 | alle Blitze auf einmal: der Schlag springt von Gegner zu Gegner durch die ganze Reihe | Kugeln über den Anzeigen, Einschläge vorn |  |
+| Elemental Cataclysm | ecata_ice | Legendary | 4,9 | lässt den Stab kreisen: der Gegner gefriert von den Füßen an, dann stürzt eine Eissäule auf ihn und bleibt stehen | Strahlenstoß hinten, Eis geteilt |  |
+| Avatar of the Elements | avatarel | Legendary | 4,9 | steigt empor, hinter ihm wachsen seine drei Gestalten auf: Feuer, Eis und Blitz, dann fahren sie in ihn zurück | drei Gestalten hinten und seitlich, Feuer und Eis am Fuß vorn |  |
+| Eternal Flame | eternalflame | Legendary | 4,8 | hinter ihm dreht sich ein geschlossener Feuerring; bei den Gegnern sinkt die Flamme fast auf null und schießt höher auf als zuvor | Feuerring hinten, Flammen am Saum vorn, bei den Gegnern ebenso |  |
+
+Gemeinsame Mage-Karten in dieser Fassung:
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Arcane Pulse | arcanepulse | Common | 4,7 | klopft den Stab nach vorn: aus der Krone springt ein Komet roher Magie, am Gegner schlägt er als Runenscheibe auf und zerspringt | Kristall hinter Mitspielern, Einschlag vorn |  |
+| Mana Barrier | manabarrier | Common | 4,8 | pflanzt den Stab auf: um den Schützling klappen Waben aus Mana zu einer Schale hoch, hinten hoch, vorn niedrig | Platten geteilt, vordere am Boden |  |
+| Arcane Focus | arcanefocus | Common | 4,7 | streicht den Stab hinauf, ein Runenring zieht sich um die Krone zusammen und sitzt als Stern auf der Spitze | Runenring geteilt um die Stabspitze |  |
+| Spell Recall | spellrecall | Common | 4,7 | zieht die Hand zurück: drei Blätter mit Runen flattern aus der Ferne in seine Faust | Karten vorn |  |
+| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | stampft mit dem Stab: eine violette Sonne reißt unter dem Ziel auf und wirft Runen nach allen Seiten | Stern hinten, Siegel und Splitter vorn |  |
+| Mana Flow | manaflow | Uncommon | 4,8 | zwei Bänder aus Mana steigen am Stab empor, er nimmt sie mit der Faust ab und seine Robe leuchtet auf | Bänder geteilt |  |
+| Mystic Protection | mysticprot | Uncommon | 4,8 | schreibt mit dem Stab ein Siegel: es legt sich dem Schützling zu Füßen, Runen steigen an ihm hoch und tragen dunkle Schleier fort | Runen kreisen, geteilt |  |
+| Arcane Overload | arcaneoverload | Rare | 4,8 | saugt die Magie von allen Seiten ein, bis ihm Licht aus den Nähten bricht, und entlädt sich in einem Ring | Stern hinten, Ring und Risse vorn |  |
+| Spell Mastery | spellmastery | Epic | 4,9 | ein großes Runenrad dreht sich hinter ihm auf, drei Tafeln lösen sich, kreisen um ihn und schnappen in den Stab | Siegel hinten, Tafeln kreisen vorn und hinten |  |
+
+## Noten Celestial (`card_anim/celestial.js`)
+
+Jede Karte in Licht und Zorn, vergrößert angesehen (Wald, zwei Helden), dazu Stichproben in der Nacht, mit Mitspieler vor und hinter ihr, Ziel Ritter, Schützin und sie selbst, Gegner links, Mitte, rechts und als großer Boss. Zweite Runde: jede Karte darauf geprüft, was vor und was hinter der Figur liegt. Eigenbewertung durch den Zeichner, neben Thornwarden-Karten gleicher Seltenheit gehalten. Maßstab: Thornwarden = 5. Die Note gilt für die schwächere der beiden Gestalten. Gelenke nach Regel 1h geprüft (`tests/gelenk_t.py`, alle Gestalten, Angriffe, Tod und Übergänge): keine Meldung mit den Figuren, die `HR6.arms` nutzen; Bilder vorher und nachher in `bilder/pruefung/gelenke/`.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Celestial Mend | celmend | Common | 4,8 | gibt den Stern aus ihrer Hand weiter, er sinkt in die Brust. Zorn: die flache Hand brennt sich als Abdruck ein | Licht: Stern vorn auf dem Leib, zwei Bänder geteilt um den Körper. Zorn: Brandhand und seitliche Flammen vorn, hohe Flammen hinten |  |
+| Starlit Renewal | starlit | Common | 4,7 | drei kleine Sterne lösen sich aus der Hand und bleiben als Reigen um den Schützling. Zorn: drei Glutsplitter bohren sich ein und glimmen nach | Licht: drei Sterne geteilt, sie kreisen. Zorn: Dornen und Glut vorn, sie stecken im Gegner |  |
+| Astral Remedy | astralremedy | Common | 4,7 | zieht mit zwei Fingern einen Schattenwurm heraus, er zerplatzt in ihrer Hand zum Stern. Zorn: reißt dem Gegner einen glühenden Strang aus der Brust | Licht: Schatten vorn, er kommt aus dem Körper. Zorn: Strang hinter den Mitspielern, Haken vorn | Zorn: nur ein glühender Strang, kurz |
+| Holy Spark | holyspark | Common | 4,7 | schnippt einen Lichtfunken in den Gegner. Zorn: schlägt ihm die Glut mit der Kralle ein | Beide: Funke fliegt hinter Mitspielern, Einschlag vorn |  |
+| Blessing of the Stars | starblessing | Common | 4,8 | zeichnet mit erhobener Hand einen Stern, er fällt herab und klappt hinter dem Schützling groß auf. Zorn: ein glühender Stern spießt den Gegner auf | Licht: großer Stern geteilt mit Fenster fürs Gesicht. Zorn: Einschlag vorn, Schein hinten |  |
+| Angelic Veil | angelicveil | Common | 4,8 | ein Flügelschlag schickt einen Schleier los, er hängt sich hinter und um den Schützling. Zorn: Asche schlägt über dem Gegner zusammen | Licht: Schleier geteilt, Gesicht frei. Zorn: Vorhang geteilt, vorn durchscheinend, bei Bossen stärker | Zorn: das Auge auf dem Gegner ist die Debuff-Animation des Spiels, nicht die der Karte |
+| Guiding Light | guidinglight | Common | 4,7 | hebt den Stern hoch wie ein Leuchtfeuer, Strahlen drehen sich, der Kegel zieht über die Gruppe. Zorn: aus der Hand lodert eine Fackel | Beide: Kegel hinter den Gegnern (Licht), Stern an der Hand vorn | Kegel weich, zieht über die Gruppe |
+| Sacred Flame | sacredflame | Common | 4,7 | eine helle Flamme steigt unter dem Gegner auf. Zorn: dieselbe Flamme schlägt schwarzrot und höher | Beide: Flamme geteilt, Zungen vorn nur am Fuß |  |
+| Astral Infusion | astralinfusion | Common | 4,8 | neigt die Hand und gießt Licht über den Schützling, am Boden spritzt es als Krone hoch. Zorn: flüssige Glut läuft über den Gegner | Beide: Guss geteilt, vorn fließt er am Körper herab |  |
+| Hymn of Dawn | hymndawn | Common | 4,8 | schlägt den Stab an wie eine Glocke, helle Klangbögen tragen eine halbe Sonne heran. Zorn: die Glocke dröhnt, eine rote Halbsonne reißt den Boden auf | Beide: halbe Sonne geteilt, Strahlen ragen seitlich heraus |  |
+| Quiet Vespers | quietvespers | Common | 4,8 | senkt das Haupt und schließt die Flügel, drei Kerzen brennen ruhig auf. Im Zorn fällt dabei die Glut in Schuppen von ihr ab | Beide: Bogenfenster aus Licht hinten, Kerzen seitlich hinten und vorn. Zorn: dieselben Kerzen um sie selbst | ruhig |
+| Greater Celestial Mend | greatermend | Uncommon | 4,8 | hält den Stern mit gestreckten Armen über sich, er wird groß und geht als Säule auf den Schützling nieder | Licht: Stern vorn, Säule geteilt und vorn schwach. Zorn: Säule vorn, Stoß hinten |  |
+| Eternal Radiance | eternalradiance | Uncommon | 4,8 | legt einen Lichtkranz um den Schützling, der viermal atmet. Zorn: ein Feuerreif zieht sich viermal enger | Beide: Ringe geteilt, sie laufen um den Körper |  |
+| Cleansing Ray | cleansingray | Uncommon | 4,8 | der Stab zeigt nach oben, ein breiter Lichtschacht wandert über den Schützling und brennt das Dunkel von ihm ab. Zorn: der Strahl kommt rot aus dem Boden | Licht: Strahl geteilt, vorn halb durchsichtig. Zorn: Strahl hinten, Flammenspur vorn |  |
+| Seraphic Protection | seraphicprot | Uncommon | 4,8 | zwei Flügel aus Licht wachsen hinter dem Schützling und schließen sich um ihn. Zorn: verbrannte Schwingen klammern den Gegner ein | Beide: Schwingen geteilt, Spitzen schließen vorn, Gesicht frei | Zorn: das Auge auf dem Gegner ist die Debuff-Animation des Spiels |
+| Light of Conviction | lightconviction | Uncommon | 4,7 | richtet die Hand aus: ein gerader Strahl fährt in den Gegner. Zorn: der Strahl schneidet rot | Beide: Strahl hinter Mitspielern, Lanze steckt vorn | die Zahl beim kritischen Treffer steht über der Lanze |
+| Astral Convergence | astralconv | Uncommon | 4,8 | von beiden Seiten treiben zwei Sterne aufeinander zu und werden im Schützling eins. Zorn: zwei Feuerbälle zermalmen den Gegner | Beide: Sterne und innere Strahlen vorn, äußere Strahlen und Schein hinten |  |
+| Dawn's Embrace | dawnembrace | Uncommon | 4,8 | zwei Bänder aus Morgenlicht legen sich wie Arme um den Schützling. Zorn: glühende Bänder schnüren den Gegner ein | Beide: Bänder geteilt, sie umschlingen den Körper |  |
+| Starbound Promise | starbound | Uncommon | 4,8 | aus ihrer Hand steigt ein Bogen aus sieben verbundenen Sternen über den Schützling und schließt sich mit einem Reif. Zorn: eine glühende Kette spannt sich zum Gegner | Beide: Sternkranz geteilt. Zorn: Kette hinter Mitspielern |  |
+| Fractured Halo | fracturedhalo | Uncommon | 4,8 | ihr Heiligenschein wird groß, bekommt Risse und bleibt als kreisende Bruchstücke stehen | Beide: großer Reif geteilt, oben hinter den Flügeln, unten vor dem Körper; Splitter vorn | startet erst mit der Wahl (m2DoPick), nicht unter dem abgedunkelten Fenster |
+| Twin Stars | twinstars | Uncommon | 4,8 | zwei ungleiche Sterne, gold und blau, tanzen umeinander und klappen nacheinander hinter dem Schützling zu großen Sternen auf. Zorn: zwei Krallenhiebe über Kreuz | Licht: zwei Sterne geteilt mit Fenster. Zorn: Einschläge vorn, Schein hinten |  |
+| Patient Light | c3_patientlight | Uncommon | 4,8 | hält ein kleines Licht in beiden Händen, bis es ganz ruhig brennt, und lässt es langsam hinüberschweben. Zorn: die Glut wartet am Gegner und geht dann hoch | Licht: Laterne vor allen Helden, kommt vor der Brust an. Zorn: Laterne vorn, Glut am Boden vorn |  |
+| Soulforged Halo | sf_g_soulforgedhalo | Uncommon | 4,8 | zwei Hammerschläge mit dem Stab, ein frisch geschmiedeter Reif sinkt über den Schützling. Zorn: der Reif fliegt als Klinge, hin und zurück | Beide: Reif geteilt über dem Kopf, vordere Kante vor der Stirn |  |
+| Starforged Aegis | sf_g_starforgedaegis | Uncommon | 4,8 | acht Sternplatten fügen sich hinter dem Schützling zu einem großen Schild | Beide: Schildstern geteilt mit Fenster fürs Gesicht |  |
+| Divine Restoration | divinerest | Rare | 4,8 | breitet Arme und Flügel aus, ein Wasserfall aus Licht und Federn stürzt auf den Schützling. Zorn: eine Feuersäule bricht aus dem Boden | Licht: Ringe geteilt, Säule vorn schwach. Zorn: hohe Flammen hinten, niedrige vorn |  |
+| Astral Purification | astralpurif | Rare | 4,8 | ein Brunnen aus Licht steigt aus dem Boden, spült den Schatten nach oben fort. Zorn: ein Geysir aus Glut | Licht: Brunnen geteilt. Zorn: Lavaguss geteilt |  |
+| Seraph's Blessing | seraphblessing | Rare | 4,8 | sechs Federn stellen sich als Krone um den Kopf des Schützlings auf. Zorn: ein Sturm schwarzer Kiele nagelt den Gegner fest | Licht: Federkranz geteilt, unten vorn. Zorn: Federn stecken vorn |  |
+| Wrathful Judgment | wrathjudg | Rare | 4,8 | ruft ein Urteil über den Gegner: Flügel und Reif aus Licht senken sich auf ihn. Zorn: brennende Schwingen schlagen zu | Licht: Waage vorn und seitlich. Zorn: Hammer vorn, schwingt nach dem Schlag vom Gesicht weg, Stoß hinten | Zorn: der Hammer verdeckt den Gegner nur im Moment des Schlags |
+| Celestial Overgrowth | celoverg | Rare | 4,8 | goldene Ranken sprießen am Schützling empor und öffnen fünf Blüten. Zorn: Dornen aus Glut wuchern über den Gegner | Beide: Ranken geteilt, Blüten vorn |  |
+| Reforged Halo | reforgedhalo | Rare | 4,8 | greift nach oben, die Bruchstücke fliegen zurück und schließen sich mit einem Schlag zum Ring, das Dunkel fällt ab | Licht: Reif hinter dem Kopf, Funken vorn |  |
+| Divine Intervention | divineinterv | Rare | 4,8 | eine große Hand aus Licht senkt sich hinter dem Schützling und birgt ihn. Zorn: eine Klaue aus Glut wächst hinter dem Gegner hoch, packt ihn und drückt zu | Licht: Hand hinten hoch über den Schultern, vier Finger greifen vorn. Zorn: Handfläche hinten, vier Krallenfinger vorn um den Leib, Gesicht frei |  |
+| Starlight Constellation | constellation | Rare | 4,8 | hinter dem Schützling zündet ein Sternbild Punkt für Punkt, jeder dritte Stern groß. Zorn: ein Siegel aus Brandnarben | Beide: Linien geteilt, Sterne vorn |  |
+| Shattered Grace | shatteredgrace | Rare | 4,8 | krümmt sich, der Heiligenschein zerspringt, schwarze Splitter und Glut brechen aus ihr. Der Umschlag in den Zorn gehört ihr allein | Beide: Scherben vorn, Reif geteilt |  |
+| Litany of Light | litanylight | Rare | 4,8 | vier Glockenschläge, jeder legt eine Zeile Licht auf den Schützling, jede höher und breiter. Zorn: vier verschiedene Hiebe | Beide: Klangringe geteilt, Zeichen vorn |  |
+| Slow Sunrise | c3_slowsunrise | Rare | 4,8 | hebt die Hand Stufe um Stufe, die Sonne steigt viermal hinter dem Schützling und wächst dabei. Zorn: eine schwarze Sonne sinkt herab | Licht: Sonne hinten, sie steht hoch über Kopf und Schultern. Zorn: dunkle Sonne hinten, Glut vorn | steigt absichtlich in drei Schritten |
+| Seraphim's Grace | seraphgrace | Epic | 4,9 | große Seraph-Gestalt hinter einer Figur: Kopf, Reif, Gewand und sechs Schwingen, nur aus Licht | Licht: Engel hinten, Schwingen schließen vorn. Zorn: brennender Engel ebenso |  |
+| Wings of the Firmament | wingsfirm | Epic | 4,9 | gewaltige Sternenschwingen spannen sich hinter dem Schützling auf und bleiben schützend stehen. Zorn: sie sind verkohlt und drücken ihn nieder | Beide: Schwingen geteilt, Handschwingen vorn, Spitzen über den Schultern |  |
+| Light of Absolution | lightabsol | Epic | 4,8 | ein Rosenfenster aus farbigem Glas setzt sich hinter dem Schützling zusammen, sein Licht fällt in bunten Bahnen. Zorn: das Fenster glüht und birst | Beide: Rosette geteilt mit Fenster fürs Gesicht |  |
+| Wrath of Heaven | wrathheaven | Epic | 4,8 | zieht das Licht vom Himmel auf alle Gegner herab. Zorn: ein Feuersturz | Beide: Einschläge vorn, Lichtsäulen hinten |  |
+| Aegis of the Seraphim | aegisseraph | Epic | 4,8 | sechs Federklingen fächern sich vor den Füßen und hinter dem Rücken auf, wie ein Schild aus Schwertern. Zorn: die Klingen stecken im Gegner fest | Beide: Schildblätter geteilt, untere vorn |  |
+| Celestial Bond | celestialbond | Epic | 4,8 | ein Band aus Licht bindet beide, knüpft sich zur Schleife und pulst dreimal wie ein Herz. Zorn: eine brennende Leine reißt den Gegner heran | Licht: Herz geteilt, die Enden kreuzen sich vorn. Zorn: Fessel geteilt |  |
+| Overflowing Light | c3_overflow | Epic | 4,8 | ein Kelch füllt sich hinter dem Schützling und läuft über. Zorn: im Kelch kocht Glut, die über den Gegner schwappt | Beide: Kelch geteilt, vorn die Schale, Gesicht frei |  |
+| Atonement | atonement | Epic | 4,8 | sinkt auf ein Knie, senkt den Stab; aus ihrem Licht steigen Tropfen auf und fallen auf alle Helden. Der Zorn bröckelt dabei von ihr | Ring geteilt am Boden, Tropfen über den Köpfen, Strahlenkranz hinter den Schultern |  |
+| Harvest of Dawn | harvestdawn | Epic | 4,8 | ein weiter Schnitt mit einer Lichtsichel, goldene Ähren fallen und alles Licht fährt auf einmal ein. Zorn: die Sichel mäht den Gegner nieder | Beide: Ähren vorn, Sichel vorn |  |
+| Divine Rebirth | divinerebirth | Legendary | 4,9 | ein Phönix aus Licht steigt hinter dem Schützling auf, breitet die Schwingen aus und löst sich in Federn. Zorn: der brennende Phönix stürzt heran und reißt hinter dem Gegner die Schwingen auf | Licht: Phönix hinten und hoch, Schwung und Schweif vorn. Zorn: Phönix und Flammen hinten, Federn und Glut vorn |  |
+| A Thousand Years of Light | thousandyears | Legendary | 4,9 | eine Sonnenuhr liegt am Boden, ihr Zeiger läuft durch fünf Stunden, bei jeder schießt ein Strahl hoch. Zorn: die Uhr ist aus Glut und läuft rückwärts | Beide: Säulen geteilt links und rechts neben dem Körper |  |
+| Celestial Immortality | celimmortal | Legendary | 4,9 | eine liegende Acht aus Gold umkreist den Schützling, vorn und hinten, sein Körper wird golden. Zorn: dieselbe Schleife aus Glut lässt den Gegner nicht mehr los | Beide: Strahlenkranz hinten, Unendlichkeitsband vorn unterhalb des Gesichts |  |
+| Starfall Judgment | starfall | Legendary | 4,9 | reißt die Sterne herunter, einer nach dem anderen schlägt ein. Zorn: brennende Sterne |  |  |
+| Astral Benediction | astralbened | Legendary | 4,9 | eine Spirale aus Sternen dreht sich hinter dem Schützling auf und regnet in ihn ein. Zorn: sie saugt als glühender Strudel an ihm | Beide: Sternspirale geteilt, Arme laufen vorn vorbei, Gesicht frei |  |
+| Eclipse | eclipse | Legendary | 4,9 | der Mond schiebt sich hinter dem Schützling über die Sonne, die Korona flammt als Ring auf. Zorn: die verfinsterte Sonne stürzt in den Gegner | Licht: Sonne und Mond hinten, hoch über dem Kopf, damit die Scheibe lesbar bleibt. Zorn: schwarze Sonne geteilt, sie trifft |  |
+
+Gemeinsame Mage-Karten in dieser Fassung:
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Arcane Pulse | arcanepulse | Common | 4,7 | flache Hand nach vorn: ein geflügelter Stern schießt los, am Gegner schlagen seine Schwingen links und rechts der Brust auf | Welle hinter Mitspielern, Einschlag vorn |  |
+| Mana Barrier | manabarrier | Common | 4,7 | ein Flügelschlag stellt eine Wand aus übereinandergelegten Federn um den Schützling | Federkranz geteilt, niedrige Federn vorn |  |
+| Arcane Focus | arcanefocus | Common | 4,7 | führt beide Hände zusammen, um die geschlossene Hand ziehen sich drei Ringe zu einem Lichtpunkt | Ring geteilt um die Hand | klein, sitzt an der Hand |
+| Spell Recall | spellrecall | Common | 4,7 | winkt: drei lose Seiten flattern aus der Höhe zurück in ihre Hand | Karten vorn |  |
+| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | breitet die Schwingen aus und schlägt sie zusammen: ein großer Lichtstern sprengt aus dem Boden durch alle Gegner | Blüte hinten, Splitter vorn |  |
+| Mana Flow | manaflow | Uncommon | 4,8 | lässt Kraft durch den Körper laufen: zwei gegenläufige Ströme winden sich um sie herum nach oben | Bänder geteilt |  |
+| Mystic Protection | mysticprot | Uncommon | 4,8 | legt dem Schützling einen Mantel aus Licht über die Schultern, das Dunkel tropft ab | Mantel geteilt, Gesicht frei |  |
+| Arcane Overload | arcaneoverload | Rare | 4,8 | überlädt sich: Risse aus Licht laufen über den Körper, dann springt alles in einem Strahlenkranz ab | Risse vorn, Stern hinten |  |
+| Spell Mastery | spellmastery | Epic | 4,8 | schlägt vor sich ein großes Buch aus Licht auf, Seiten blättern, das Siegel steigt aus ihm | Siegel hinten, Tafeln vorn |  |
+
+## Noten Druid (`card_anim/druid.js`)
+
+Je Karte 6 bis 8 Bilder vergrößert angesehen (Wald, zwei Helden), dazu Stichprobe Nacht, mit 1, 2 und 4 Helden und in allen fünf Gestalten. Eigenbewertung durch den Zeichner, neben Thornwarden-Karten gleicher Seltenheit gehalten. Maßstab: Thornwarden = 5. Fünf Karten hatten schon eine eigene Animation und bleiben unverändert: Ursine Swipe, Shadow Talons, Twin Fangs, Hoof Strike, Spider Swarm. Wechselt eine Karte die Gestalt, steht die neue Figur sofort da und spielt die Haltung; das kleine Tierzeichen auf ihrem Gesicht stammt von der Verwandlung des Spiels, nicht von der Karte. Gelenke nach Regel 1h geprüft (`tests/gelenk_t.py`, alle Gestalten, Angriffe, Tod und Übergänge): keine Meldung mit den Figuren, die `HR6.arms` nutzen; Bilder vorher und nachher in `bilder/pruefung/gelenke/`.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Wolf Spirit | sp_wolf | Common | 4,7 | obere und untere Zahnreihe | Wolf springt vorn an, Kopf des Gegners frei | im Wolfsgewand steht der eigene Kopf dicht am Tier |
+| Bear Spirit | sp_bear | Common | 4,8 | stampft auf, hinter dem Schützling steht der Bär auf und setzt die Pranken vor ihn | Bär und Oberarme hinten, Tatzen vorn |  |
+| Deer Spirit | sp_deer | Common | 4,8 | führt den Hirsch heran, er senkt den Kopf zum Schützling, ringsum blüht es auf | Hirsch vorn links neben der Figur, Blüten vorn am Boden |  |
+| Raven Spirit | sp_raven | Common | 4,7 | reckt den Arm, der Rabe streicht vorbei und lässt ihr eine Feder in die Hand fallen | Rabe fliegt vorn vorbei, Feder vorn |  |
+| Spider Spirit | sp_spider | Common | 4,7 | streut die Hand aus, die Spinne seilt sich auf den Gegner ab und beißt | Spinne vorn vor dem Gegner, Faden dahinter |  |
+| Call of the Wolf | callwolf | Common | 4,8 | der Wolf läuft an ihr vorbei nach vorn, heult und fährt in sie ein | Wolf ganz vorn auf ihrer freien Seite, nur der Mond hinten |  |
+| Call of the Bear | callbear | Common | 4,8 | springt auf und stampft, der Bär bricht neben ihr aus dem Boden, beide Pranken schlagen ein | Kopf neben ihr auf der freien Seite, Tatzen und Bodenriss vorn, nur der Rücken hinten |  |
+| Call of the Deer | calldeer | Common | 4,8 | hebt die Arme, ein großes Geweih wächst hinter ihr, der Hirsch tritt heran und geht in sie über | Geweih und Hirsch hinten, Triebe vorn |  |
+| Call of the Raven | callraven | Common | 4,8 | der Rabe kreist, Schwungfedern schlagen hinter ihr auf und schließen sich um sie | Schwungfedern hinten, Rabe vorn über dem Kopf |  |
+| Nature's Touch | naturestouch | Common | 4,7 | reicht Licht hinüber, aus dem Boden am Schützling sprießen Ranken und Blüten | Ranken und Blüten vorn links und rechts |  |
+| Crippling Bite | thornwhip | Common | 4,8 | springt an und verbeißt sich tief in den Beinen, der Kiefer hält den Gegner fest | Kiefer hinten, vordere Kieferhälfte rund 0,2 s vorn, Bissband vorn | Kiefer aus derselben Familie wie Snapping Jaws, andere Stelle und Bissband |
+| Barkskin | dbarkskin | Common | 4,7 | schickt eine Wurzel, am Schützling legen sich Rindenplatten an | hohe Platten hinten und seitlich, niedrige vorn |  |
+| Cleansing Spores | cleansespores | Common | 4,8 | rings um den Schützling platzen Pilze auf, ihre Sporen nehmen das Dunkel mit | Pilze geteilt, Sporen vorn |  |
+| Call of the Spider | callspider | Common | 4,8 | die Spinne fällt am Faden neben ihr herab, hinter ihr spannt sich ein Netz | Spinne ganz vorn auf der freien Seite, Netz hinten | Beine mit Kniegelenk und Kralle |
+| Spider Bite | spiderbite | Common | 4,8 | zwei Giftzähne schlagen ein, aus den Bissen quillt Gift | Zähne und Gift vorn |  |
+| Snapping Jaws | c3_snapjaws | Common | 4,8 | der Wolfskiefer schnappt zweimal schräg von der Seite zu, erst von links oben, dann von rechts oben | Kiefer hinten, vordere Kieferhälfte rund 0,2 s vorn |  |
+| Fawn's Blessing | c3_fawnbless | Common | 4,8 | ein Kitz springt vor dem Schützling entlang, wo es aufsetzt, blüht es | Kitz springt vorn, Blüten vorn am Boden |  |
+| Ill Omen | c3_illomen | Common | 4,9 | ein Rabe streicht heran und wird zu einem bösen Auge, sein Blick trifft den Gegner | Auge offen vor und neben dem Gegner, bei breiten Bossen über dem Rücken, nur der Blickkegel hinten |  |
+| Shroud of Feathers | c3_shroudfeath | Common | 4,9 | Federn legen sich Schicht um Schicht als Umhang um den Schützling | Mantel geteilt, vordere Federn unter Brusthöhe |  |
+| Silk Snare | c3_silksnare | Common | 4,7 | schießt einen Faden, er wickelt den Gegner ein | Faden hinter Mitspielern, Wicklung vorn |  |
+| Toxic Web | toxicweb | Uncommon | 4,8 | ein Netz spannt sich quer hinter allen Gegnern, Gift läuft die Fäden herab | Netz geteilt, vorn schwächer |  |
+| Purging Venom | purgingvenom | Uncommon | 4,8 | Gift steigt in allen Helden hoch, wird oben hinausgedrückt und verweht als Blätter | Tropfen und Ring vorn, Blätter geteilt |  |
+| Spirit Shift | spiritshift | Uncommon | 4,8 | fünf Tierköpfe wirbeln um sie, einer bleibt stehen | fünf Zeichen kreisen, geteilt |  |
+| Healing Rain | healingrain | Uncommon | 4,8 | eine Wolke zieht über alle Anzeigen, warmer Regen fällt, unten sprießt es | Wolken über den Anzeigen, Tropfen vorn |  |
+| Purifying Roots | purifyroots | Uncommon | 4,8 | Wurzeln brechen auf, legen sich um die Beine und ziehen den Schatten in die Erde | große Wurzeln hinten, kleine vorn, Knollen vorn |  |
+| Spirit Momentum | spiritmomentum | Uncommon | 4,7 | Windspuren und Pfotenabdrücke jagen an ihr vorbei, sie wirft sich nach vorn | Abbilder hinten, Windstreifen geteilt, Fährte vorn | reine Bewegung, nach einer halben Sekunde bleibt nur die Fährte |
+| Spirit Bond | spiritbond | Uncommon | 4,7 | Tier und Druidin stehen Rücken an Rücken, eine Schnur aus Licht läuft um beide | Tier vorn links, der Rabe über der Schulter, Band geteilt | Rune klein |
+| Nature's Balance | naturesbalance | Uncommon | 4,8 | Hirsch links, Bär rechts, dazwischen dreht sich ein Kreis aus Blatt und Stein | Hirsch und Bär vorn am Fuß, Scheibe am Boden |  |
+| Raven's Insight | raveninsight | Uncommon | 4,8 | hinter ihr öffnet sich ein Rabenauge, die Wimpern sind Federn, das Licht fällt nach vorn | großes Auge vorn unter der Brust, Gesicht frei, Federn geteilt |  |
+| Feathered Omen | c3_omen | Uncommon | 4,8 | drei Federn stecken im Boden und zeigen gefächert nach oben, die mittlere glüht | Federn stecken vorn links und rechts |  |
+| Wild Leap | c3_wildleap | Uncommon | 4,7 | Wölfe springen durch die Reihe, grüne Krallenspuren links und rechts | Rudel und Spuren vorn | viele Spuren auf kleinem Raum |
+| Wildsoul Calling | sf_g_wildsoulcalling | Uncommon | 4,8 | der Stab wird aufgestoßen, fünf Lichter fahren fächerförmig heraus und stehen als Tiere am Himmel, das gewählte wird groß | Zeichen seitlich und über den Schultern | startet erst mit der Wahl (m2DoPick), nicht unter dem abgedunkelten Fenster; die Verwandlung läuft dabei ungestört |
+| Heartwood Aegis | sf_g_heartwoodaegis | Uncommon | 4,8 | aus dem Boden wächst eine Baumscheibe mit leuchtendem Kern, sie steht halb hinter ihr | Baumscheibe geteilt, vorn nur unterhalb der Brust | sie bleibt in jeder Gestalt im Bild |
+| Neurotoxin | neurotoxin | Rare | 4,7 | zwei lange Fänge senken sich von oben ein, das Gift läuft als leuchtendes Geflecht durch den Körper | Zähne neben dem Gesicht, Adern vorn | Adern dünn, der Saum trägt den Moment |
+| Spirit Selection | spiritselect | Rare | 4,8 | der gewählte Geist tritt groß neben ihr hervor, die anderen vier weichen zurück; er fährt in sie, während sie sich wandelt, und steht dann als Schein hinter ihr | das gewählte Zeichen vorn, die anderen und der Schein hinten | startet erst mit der Wahl (m2DoPick), nicht unter dem abgedunkelten Fenster; die Verwandlung läuft dabei ungestört |
+| Circle of Life | circleoflife | Rare | 4,8 | um alle Helden läuft ein Kranz: Spross, Blüte, rotes Laub, Schnee; er schließt sich im Boden | Blüten, Laub und Schnee kreisen, geteilt |  |
+| Ancient Forest | ancientforest | Rare | 4,9 | hinter jedem Helden wächst ein alter Baum aus dem Boden, unten schließen sich Wurzeln | Bäume hinten, Wurzelwerk vorn |  |
+| Spirit Awakening | spiritawaken | Rare | 4,8 | ihr Schatten reißt auf, links und rechts springt je ein Tier aus ihr heraus | zwei Tiere vorn links und rechts (Raben hinten), Stoß hinten |  |
+| Spirit Wolf | spiritwolf | Rare | 4,9 | ein riesiger Wolf legt sich hinter sie, hebt den Kopf und heult; er bleibt, bis er verblasst | großer Wolf und Mond hinten, Kopf ragt rechts heraus, Nebel vorn |  |
+| Bloom of Renewal | bloomrenew | Rare | 4,9 | eine Lotosblüte öffnet sich um den Schützling, hinten hohe, vorn niedrige Blätter | Blüte geteilt, vordere Blätter bis zur Hüfte |  |
+| Spirit Conduit | spiritconduit | Rare | 4,8 | drei Runen flammen am Stab übereinander auf, von oben und unten schießt Licht hinein | Lichtsäule hinten, drei Zeichen vorn am Stab |  |
+| Sacred Grove | c3_grove | Rare | 4,8 | junge Bäume und Steine wachsen im Kreis, hinten tritt der Hirsch zwischen die Stämme | Bäume und Hirsch hinten, Steine vorn |  |
+| Grove Attunement | c3_attune | Rare | 4,8 | aus ihrem Stab laufen Wurzeln zu jedem Helden, dort klappt ein Blattrund auf und pulst | Blätter geteilt, Gesicht frei |  |
+| Howling Rush | c3_howlrush | Rare | 4,7 | heult den Mond hinter sich an, das Rudel jagt durch alle Gegner | Mond hinten, Rudel und Spuren vorn | wie Wild Leap das Rudel der Klasse, eigen sind Mond und Schall |
+| Mother Bear's Shelter | c3_grz_shelter | Rare | 4,8 | eine große Bärin steht hinter der ganzen Gruppe und legt ihre Arme mit den Tatzen um alle | Bärin und Oberarme hinten, Unterarme mit Tatzen vorn |  |
+| Augury | c3_augury | Rare | 4,8 | wirft Runensteine, sie rollen, bleiben liegen und leuchten; ein Rabe landet und liest | Rabe hinten auf der Schulter, Runen vorn am Boden |  |
+| Silken Cocoon | c3_cocoon | Rare | 4,8 | Fäden wickeln sich von unten nach oben um den Schützling, hinten steht die Hülle, vorn offen | Hülle geteilt, vorn durchscheinend |  |
+| Plague Garden | plaguegarden | Epic | 4,9 | sät im Bogen; unter jedem Gegner wachsen Kannenpflanzen und speien Giftwolken | Kannen seitlich vorn neben den Gegnern |  |
+| Venom Bloom | venombloom | Epic | 4,9 | auf dem Gegner springt eine Giftblume auf und wird doppelt so groß, ihr Staub fliegt zu allen Helden | große Blüte hinten, Kelch vorn am Bauch, Gesicht frei |  |
+| Alpha's Call | alphacall | Epic | 4,9 | der Leitwolf steigt auf einen Felsen neben ihr, heult, und das Rudel jagt durch die Gegner | Leitwolf auf der freien Seite sichtbar, Rudel vorn |  |
+| Colossus Awakening | colossus | Epic | 4,9 | der Boden hebt sich, ein Bär aus Fels und Moos richtet sich riesig auf; jedem Helden wachsen Steinplatten | Bär hinten, Felsen und Risse vorn |  |
+| Eternal Spring | eternalspring | Epic | 4,8 | der Hirsch stampft auf, ein Springbrunnen schießt hoch, seine Tropfen und eine Blumenwelle laufen zu allen | Hirsch vorn links, Brunnen rechts hinten, Blüten vorn am Boden |  |
+| Raven's Prophecy | ravenprophecy | Epic | 4,9 | ein großer Rabe breitet über ihr die Schwingen aus, an ihrer Hand steht eine Sternkugel mit Zeichen | Kopf und Schwingen über der Figur, Kugel und Karten vorn |  |
+| Spirit Communion | spiritcommunion | Epic | 4,8 | alle fünf Tiere stehen im Halbkreis vor ihr und neigen sich, ihr Licht trifft sich über dem Stab | alle fünf Tiere ganz vorn, Kreis am Boden | fünf Tiere auf engem Raum |
+| Murder of Crows | c3_crows | Epic | 4,8 | ihr Mantel zerfällt zu Raben, der Schwarm stürzt sich auf die Gegner | Schwarm hinter den Gegnern, Schnitte vorn | sie bleibt stehen und schickt den Raben auch, wenn sie schon Rabe ist |
+| Primal Focus | c3_primal | Epic | 4,8 | zwei Raubtiertatzen schlagen links und rechts von ihr zu und spreizen die Krallen, Kraft und Wind laufen über den Körper | Tatzen hinten daneben, kleine Tatzen kreisen vorn |  |
+| Bloodmoon Fangs | c3_bloodfangs | Epic | 4,8 | neben dem Gegner geht der Blutmond auf, rote Fänge schlagen im Takt zu | Blutmond und Kiefer hinten, vordere Kieferhälfte rund 0,2 s vorn |  |
+| Great Bear's Roar | c3_bearroar | Epic | 4,8 | ein riesiger Bär steht hinter ihr und brüllt über ihre Schulter, Schallkeile rollen zu den Gegnern und drehen sie um | Bär ganz hinten, Maul rechts neben ihrem Gesicht, Schall vorn | steht rechts ein Mitspieler, hebt sich der Kopf über ihn |
+| White Hart | c3_whitehart | Epic | 4,9 | ein weißer Hirsch mit Mondreif springt im Bogen hinter ihr her, wo er aufsetzt, wächst Klee; sein Reif bleibt über ihr | Hirsch vorn links, Reif hinten, Triebe vorn |  |
+| Broodmother | c3_brood | Epic | 4,9 | die große Spinne senkt sich neben ihr herab, Eier platzen, die Brut läuft los | Spinne vorn auf der einen, Eier auf der anderen Seite |  |
+| Widow's Kiss | c3_widowkiss | Epic | 4,7 | ein Kuss mit Giftzähnen, hinter dem Gegner spannt sich das Netz der Witwe, drei rote Sanduhren glimmen | Netz hinten, kleiner Kussabdruck an der Schulter und Zähne vorn |  |
+| Web of Life | weboflife | Legendary | 4,9 | hinter ihr steht ein goldgrünes Netz, Fäden laufen von jedem Gegner zu jedem Helden, das Gift wird unterwegs zu Licht | Netze geteilt, Fäden vorn |  |
+| Heart of the Forest | heartforest | Legendary | 4,8 | hinter der Gruppe wächst der Weltenbaum, in seiner Krone schlägt ein grünes Herz; jeder Schlag geht durch die Wurzeln zu allen | Baum hinten mittig, Herz frei daneben, Wurzeln vorn |  |
+| Eternal Cycle | eternalcycle | Legendary | 5,0 | ein Ring aus vier Tierköpfen dreht sich hinter ihr, viermal rastet er ein, viermal schlägt das Licht des Geistes heraus | Köpfe stehen schräg außerhalb der Figur, die Tiere laufen vorn und hinten durch | Ring bleibt stehen, bis alle vier Geistkarten durch sind |
+| Avatar of the Wild | avatarwild | Legendary | 4,9 | sie wächst als Schattenriesin über sich hinaus, Geweih, Schwingen, Pranken und Spinnenbeine brechen aus ihr hervor | Geweih, Flügel und Oberarme hinten, Tatzen vorn | Spinnenbeine mit Gelenk über den Tatzen sichtbar |
+| Primal Calling | c3_primalcall | Legendary | 4,8 | eine riesige Tatze schlägt neben ihr auf, rings glühen Augen, eine Urkarte tritt heraus | Tatze und Karte vorn auf der freien Seite |  |
+| Pack Frenzy | c3_spw_frenzy | Legendary | 4,7 | das Rudel fällt von beiden Seiten über den Gegner her, zuletzt schließt sich der große Kiefer | Rudel von beiden Seiten, Kiefer hinten, Zähne kurz vorn | dicht, weil Rudel, Figur und Zahlen am selben Platz sind |
+| Verdant Grace | c3_spd_grace | Legendary | 4,9 | der große Hirsch schreitet hinter der ganzen Gruppe entlang, unter seinen Hufen blüht der Boden auf, aller Schatten weht fort | Kopf und Geweih treten rechts neben der Gruppe frei heraus, Blüten vorn |  |
+| Ursine Bulwark | c3_spb_bulwark | Legendary | 4,9 | vor jedem Helden rammt eine Tatze einen Wall aus Stämmen in den Boden, hinter der Gruppe steht der Bär auf | Bär hinten, Palisade vorn bis zur Hüfte |  |
+| Raven's Council | c3_spr_council | Legendary | 4,9 | hinter der Gruppe wächst ein kahler Ast, fünf Raben landen darauf, ihre Federn fallen allen in die Hand | Raben geteilt, seitlich und über den Schultern |  |
+| Queen of Venom | c3_sps_venom | Legendary | 4,9 | die gekrönte Königin lässt sich neben dem Gegner herab und beißt zu, das Gift bricht als Welle über die anderen | Königin ganz vorn neben dem Gegner, bei breiten Bossen hinter der Schulter, nur das Netz hinten |  |
+
+Gemeinsame Mage-Karten in dieser Fassung:
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebenen (vor und hinter der Figur) | Anmerkung |
+|---|---|---|---|---|---|---|
+| Arcane Pulse | arcanepulse | Common | 4,7 | drei Blattklingen aus Magie und ein Runenstein fahren in den Gegner | Klingen und Runenstein vorn | ruhig |
+| Mana Barrier | manabarrier | Common | 4,7 | Farnwedel schlagen von beiden Seiten hoch und bilden eine Laube | Farne vorn links und rechts, Gesicht frei |  |
+| Arcane Focus | arcanefocus | Common | 4,7 | beide Hände am Stab, Nebel zieht sich aus dem Boden in die Kugel, drei Blätter schließen sich zur Knospe | Blätter geteilt um die Stabspitze |  |
+| Spell Recall | spellrecall | Common | 4,7 | der Wind bringt drei Runenblätter zurück, sie legen sich in die offene Hand | Blätter vorn |  |
+| Arcane Explosion | arcaneexplosion | Uncommon | 4,8 | eine Blüte aus Blattklingen sprengt unter den Gegnern auf und schleudert Runensteine | Blüte aus Klingen geteilt, Runensteine vorn |  |
+| Mana Flow | manaflow | Uncommon | 4,8 | der Saft steigt aus den Wurzeln, blaue Ranken laufen an ihr hoch und treiben Blüten | Ranken geteilt, Blüten vorn und hinten |  |
+| Mystic Protection | mysticprot | Uncommon | 4,8 | ein hohler Stamm wächst hinter dem Schützling, der Nebel darin zieht den Schatten fort | Torbogen hinten, Runensteine vorn am Boden |  |
+| Arcane Overload | arcaneoverload | Rare | 4,8 | die Kugel am Stab platzt aus der Fassung, Lianen und Licht schießen nach allen Seiten | Ranken und Stern hinten über dem Stab |  |
+| Spell Mastery | spellmastery | Epic | 4,8 | hinter ihr steht ein Ring aus sechs Runensteinen, sie rücken ein und zünden der Reihe nach, in der Mitte öffnet sich ein Auge aus Blättern | Runensteine hinten und seitlich, Blätter hinten |  |
+
+## Noten Plaguedoctor (`card_anim/deathbringer.js`)
+
+65 Karten, davon 8 gemeinsame mit eigener Geste. Je Karte 5 bis 12 Bilder angesehen (Wald, ein und zwei Helden, drei Gegner), schwache neu gezeichnet; Gas und Rauch zuletzt überarbeitet, Totenköpfe und Säure liegen unter dem Gesicht der Gegner, danach neben den Thornwarden-Karten gleicher Seltenheit. Lance the Boil und Hollow Death hatten schon eine eigene und bleiben. Dazu Nacht mit zwei Helden (jede zweite Achtergruppe im Video) und Stichprobe mit 4 Helden. Eigenbewertung durch den Zeichner.
+
+| Karte | Schlüssel | Seltenheit | Note | Handlung | Ebene | Anmerkung |
+|---|---|---|---|---|---|---|
+| Pox Cloak | db2_poxcloak | Common | 4,8 | reißt den Mantel vor sich: das pockennarbige Tuch fängt alles ab, eine Beule platzt und ihr Erreger fliegt zum Gegner | vorn |  |
+| Toxic Mist | toxicmist | Common | 4,8 | holt tief Luft und bläst eine lange, schwere Giftbahn aus dem Schnabel; sie sinkt und kriecht allen Gegnern um die Füße | geteilt |  |
+| Contaminated Blood | contamblood | Common | 4,8 | setzt sich selbst die Spritze an die Brust und drückt ab: Gift läuft durch die Adern, Kraft schießt hoch | geteilt |  |
+| Spreading Infection | spreadinfect | Common | 4,7 | schlägt auf die Beule am Ziel: sie platzt, die Erreger springen auf die Nachbarn über | vorn |  |
+| Antidote | antidote | Common | 4,8 | hebt das blaue Fläschchen an den Schnabel und trinkt: das Grün weicht aus ihm, Heilung steigt auf | geteilt |  |
+| Venomous Preparation | venomprep | Common | 4,7 | der Gehstock wird zum Stößel: er rührt im Mörser vor sich, es brodelt über, eine Karte springt aus dem Dampf | geteilt |  |
+| Incubate | db2_incubate | Common | 4,8 | stülpt eine Glasglocke über das Ziel, darin wächst der Erreger mit drei Schlägen zu voller Größe | geteilt |  |
+| Tainted Needle | taintneedle | Common | 4,7 | wirft eine Spritze wie einen Dart: sie steckt, der Kolben fährt sichtbar hinein und das Gift kriecht in Adern weiter | vorn | kostet 0, bewusst klein |
+| Venom Fang | venomfang | Common | 4,8 | eine Giftschlange schießt aus dem Ärmel und schlägt die Zähne hinein | vorn |  |
+| Toxic Cut | toxiccut | Common | 4,7 | zieht das Skalpell waagerecht durch: die Wunde bleibt offen und tropft giftgrün | vorn |  |
+| Plague Bite | db2_plaguebite | Common | 4,7 | hackt mit dem Schnabel der Maske zu | vorn |  |
+| Evade | evade | Common | 4,7 | schlägt den Mantel vor und gleitet zurück: ein Umriss aus Gift bleibt stehen und verpufft | vorn |  |
+| Stab | stab | Common | 4,7 | stößt den Stock wie einen Degen gerade durch | geteilt | bewusst trocken |
+| Precision | precision | Common | 4,8 | hält die Lupe über den Gegner, sucht die Stelle und wirft das Skalpell mitten hindurch | vorn |  |
+| Vanish | vanish | Common | 4,9 | zerfällt in einen Schwarm Krähen, der einmal kreist und sich wieder zu ihm fügt | geteilt |  |
+| Venom Carapace | venomcarapace | Uncommon | 4,8 | zieht dem Gegner sein Gift ab: aus dem Strom schmieden sich sechs grüne Panzerplatten vor ihm | vorn |  |
+| Miasma Mantle | sf_g_miasmamantle | Uncommon | 4,8 | sein Mantel zergeht zu langen violetten Bändern, die sich vorn und hinten um ihn winden; wer angreifen will, atmet sie ein | vorn |  |
+| Venom Tolerance | venomtol | Uncommon | 4,8 | eine Schlange kriecht aus dem Ärmel und beißt ihn; er hält still, das Gift wird zu Heilkraft | geteilt |  |
+| Blight | blight | Uncommon | 4,8 | stößt den Stock in die Erde: unter allen Gegnern bricht verdorrtes, eiterndes Gestrüpp hervor | geteilt |  |
+| Plague Rat | plaguerat | Uncommon | 4,8 | pfeift: eine Pestratte huscht unter dem Mantel hervor, springt den Gegner an und beißt sich fest | vorn |  |
+| Venom Sacrifice | venomsac | Uncommon | 4,8 | zerdrückt den prallen Giftsack über sich: die eine Hälfte schießt zum Gegner, die andere läuft über ihn selbst | vorn |  |
+| Toxic Amplifier | toxicamp | Uncommon | 4,8 | schlägt mit dem Stock gegen die Phiole: der Klang läuft in Wellen zum Gegner, dort schwillt der Gifttropfen mit jedem Ton | vorn |  |
+| Sealed Veins | c3_sealedveins | Uncommon | 4,7 | ballt die Faust: um jeden Gegner schließt sich eine Kette, das Schloss schnappt zu, das Gift darin kann nicht mehr heraus | vorn |  |
+| Fevered Tithe | sf_g_feveredtithe | Uncommon | 4,8 | hält die Opferschale hoch: aus dem Sud steigt ein Geist auf, kreist einmal und fährt in den Gegner | geteilt |  |
+| Fever Spike | db2_feverspike | Uncommon | 4,7 | hält das Fieberthermometer hoch und zeigt auf den Kranken: die Säule steigt in seiner Hand, dem Gegner schießt die Hitze aus dem Boden hoch, bis das Glas platzt | geteilt |  |
+| Flea Swarm | db2_fleaswarm | Uncommon | 4,8 | schüttelt den Umhang aus: ein Schwarm Flöhe hüpft in Bögen über das Feld und auf den Gegnern herum | vorn |  |
+| Tainted Edge | db3_taintedge | Uncommon | 4,8 | legt mit der Spritze an wie mit einem Gewehr: der violette Strahl trifft, am Boden zieht sich das Zielkreuz um den Gegner zu, die Klingen aller Helden tropfen davon | geteilt |  |
+| Corrode | corrode | Uncommon | 4,7 | wirft eine Säureflasche hoch über das Ziel: sie zerspringt, die Säure läuft an ihm herab und frisst Löcher | vorn |  |
+| Fester | fester | Uncommon | 4,7 | bohrt die Stockspitze hinein: drei Beulen schwellen an und platzen nacheinander | vorn |  |
+| Caustic Blade | causticblade | Uncommon | 4,8 | tränkt den Stock mit Säure und haut von oben: ein ätzender Bogen brennt sich ein | vorn | Rückstand des Bogens ist kurz |
+| Infected Lancet | db2_lancet | Uncommon | 4,8 | setzt die Lanzette tief an und schlitzt nach oben auf: aus dem Schnitt quellen Erreger | vorn |  |
+| Cheap Shot | cheapshot | Uncommon | 4,8 | hakt den Stockgriff hinter den Knöchel und reißt dem Gegner die Beine weg; er schlägt hart auf und sieht Sterne | vorn |  |
+| Dirty Trick | dirtytrick | Uncommon | 4,8 | drückt aus der Spritze einen Strahl direkt in die Augen | vorn |  |
+| Rot Ward | rotward | Rare | 4,8 | klopft mit dem Stock auf: drei morsche Bohlen schießen vor dem Helden hoch, Pilze sprießen, ihre Sporen treiben zu den Gegnern | vorn |  |
+| Grave Gas | gravegas | Rare | 4,8 | winkt mit der offenen Hand nach oben: hinter dem Gegner bricht ein Grabstein aus der Erde, Grabgas quillt an ihm hoch und schlägt sich als Seuchenschleim nieder | geteilt |  |
+| Toxic Burst | toxicburst | Rare | 4,8 | schleudert eine große Phiole hoch über das Feld; sie zerspringt an ihm, das Gift schlägt als Krone hoch, läuft herunter und kriecht als Schwade davon | vorn |  |
+| Poison Extraction | poisonextract | Rare | 4,7 | setzt die große Spritze an und zieht den Kolben: das Gift wird in Strängen aus dem Gegner gerissen, bis er grau dasteht | vorn |  |
+| Blood Catalyst | bloodcatalyst | Rare | 4,8 | gießt sein eigenes Blut in den Kolben: der Sud schlägt um, schießt hoch und drei Giftladungen umkreisen ihn | geteilt |  |
+| Patient Zero | db2_patientzero | Rare | 4,8 | zeigt mit dem Stock auf den Ersten: er wird ganz grün, ein Kranz aus Erregern kreist um ihn, Fäden greifen nach allen anderen | geteilt |  |
+| Fever Break | db2_feverbreak | Rare | 4,8 | der Kranke glüht und schwitzt, da stößt er ihm den Stock vor die Brust: das Fieber bricht, Dampf schießt aus den Schultern und die Seuche läuft herunter | vorn |  |
+| Septic Bloom | db2_septic | Rare | 4,8 | träufelt aus der Phiole auf das Gift des Gegners: daraus öffnet sich eine riesige violette Blüte mit Erreger im Kelch | geteilt |  |
+| Plague Pit | db3_plaguepit | Rare | 4,8 | reißt die Hand zu sich: unter dem Ziel klafft eine Pestgrube, die Erreger aller anderen stürzen hinein und schießen als Fangarme heraus | geteilt |  |
+| Necrotic Touch | necrotouch | Rare | 4,8 | krallt die Finger: hinter dem Gegner steigt eine Knochenhand aus dem Boden, greift ihm mit Daumen und Fingern um den Leib und drückt zu | geteilt | als Knochenhand neu gezeichnet, vorn nur Fingerspitzen |
+| Pestilence | pestilence | Rare | 4,7 | breitet den Mantel aus und bläst eine Seuchenwoge los, ein Schädel reitet an ihrer Spitze durch alle Gegner | geteilt |  |
+| Prepare | prepare | Rare | 4,7 | klappt den Mantel auf: innen stecken seine Phiolen in Reihe, zwei leuchten auf und springen ihm als Karten in die Hand | vorn | das Mantelfutter ist recht groß |
+| Miasma Shroud | miasmashroud | Epic | 4,8 | atmet das Gift aller Gegner ein: hinter ihm wächst ein riesiger Nebelwächter mit glühenden Augen und schließt die Arme um ihn | geteilt |  |
+| Venom Lord | venomlord | Epic | 4,8 | hebt die Phiole zum Himmel: hinter ihm richtet sich eine riesige Schlange auf, die Krone senkt sich auf ihr Haupt, sie reißt das Maul auf | geteilt |  |
+| Self-Inflicted Mutation | selfmutation | Epic | 4,8 | spritzt sich das eigene Mutagen: eine Doppelhelix windet sich um ihn, aus dem Rücken brechen vier Fangarme | geteilt |  |
+| Plague Engine | plagueengine | Epic | 4,8 | legt den Stock wie einen Hebel um: hinter ihm greifen drei große Zahnräder ineinander, aus den Rohren quillt Pestgas | geteilt |  |
+| Fever Pitch | db2_feverpitch | Epic | 4,8 | beugt sich keuchend vor: hinter ihm steigt das riesige Thermometer bis zum Anschlag, Hitze flimmert, die Kugel glüht | geteilt |  |
+| Black Death | blackdeath | Epic | 4,9 | breitet die Arme aus: eine schwarze Wolkenwand mit Riesenschädel rollt über alle Gegner und verschlingt sie | vorn |  |
+| Death's Door | deathsdoor | Epic | 4,9 | klopft dreimal mit dem Stock: hinter den Gegnern steigt das Totentor auf, springt auf und grünes Licht verschlingt sie | geteilt |  |
+| Toxic Eruption | toxiceruption | Epic | 4,8 | rammt den Stock hinab: unter jedem Gegner wölbt sich ein Giftvulkan auf und schleudert ihn mit einer Fontäne hoch | geteilt |  |
+| Epidemic | db2_epidemic | Epic | 4,7 | pustet eine Handvoll Erreger wie Pusteblumen aus: sie landen auf allen Gegnern und spannen ein leuchtendes Seuchennetz zwischen ihnen | vorn |  |
+| Carrion Swarm | carrionswarm | Epic | 4,8 | reißt den Mantel auf: drei Wellen von Krähen stürzen heraus, jede größer, und hacken aus einer anderen Richtung | vorn |  |
+| Corpse Spores | db3_corpsespores | Epic | 4,8 | schleudert dem Gegner einen Totenschädel vor die Füße: Pilze brechen ringsum daraus hervor, blähen sich und die Sporen gehen hoch | geteilt |  |
+| Smoke Bomb | smokebomb | Epic | 4,8 | zerschmettert eine Flasche vor den Füßen: violetter Qualm schießt hoch und rollt als Wand über alle Gegner, er verschwindet darin | geteilt |  |
+| Heart of Venom | heartvenom | Legendary | 4,9 | presst die Faust aufs Herz: es tritt riesig hinter ihm hervor, eine Schlange windet sich darum, beißt zu und es schlägt grün weiter | geteilt |  |
+| Endless Plague | db2_endless | Legendary | 4,9 | beschreibt mit dem Stock einen Kreis: hinter ihm schließt sich der Ring der Schlange, die sich in den Schwanz beißt, und dreht sich ohne Ende | geteilt |  |
+| Herald of Pestilence | db2_herald | Legendary | 4,9 | fasst den Mantel vor der Brust, reißt ihn auf und wird selbst zum Herold: der Mantel wird zu riesigen Rabenschwingen auf, sie schlagen und ein Krähenschwarm stiebt los | hinten |  |
+| Wasting Sickness | db3_wasting | Legendary | 4,8 | hält eine Rose hoch, sie welkt in der Hand: ihr Staub weht zu den Gegnern, deren Waffen zerbröckeln und sie sacken zusammen | vorn |  |
+| Plague of Ages | plagueofages | Legendary | 4,9 | schlägt das Buch der Seuchen auf: vier Plagen brechen nacheinander aus den Seiten und rasen über alle Gegner | vorn |  |
+| Plaguelord's Touch | plaguetouch | Legendary | 4,9 | streckt den Arm: er wächst als langer Seuchenarm aus dem Ärmel quer über das Feld, tippt den Gegner mit der Kralle an und schwarze Adern reißen auf | geteilt |  |
+| Pandemic | pandemic | Legendary | 4,8 | hebt ein bauchiges Glas voller Erreger und wirft es: es zerspringt, der Schwarm kreist den Gegner ein, bricht aus und springt auf alle anderen über | vorn |  |
+| Plague Bell | db2_plaguebell | Legendary | 4,9 | zieht am Seil der Pestglocke: zwei schwere Schläge, die Wellen rollen über das Feld und jede Seuche bricht aus | geteilt |  |
 
 ## Stand je Subklasse
 
