@@ -338,69 +338,69 @@ Maßstab des Nutzers (5 von 5 für die Klasse insgesamt). Hier stehen nur Karten
 
 | Karte | Schlüssel | Seltenheit | Note | Handlung | Anmerkung |
 |---|---|---|---|---|---|
-| Axe Cleave | axecleave | Common | 4,8 | knapper Hieb über die Schulter, schräg nach unten | knapper Hieb über die Schulter, schräg nach unten, beidhändig |
-| Reckless Swing | recklessswing | Common | 4,9 | dreht sich einmal ganz mit der Axt, trifft, und der Schwung reißt ihn selbst aus dem Stand | Axt kreist über dem Kopf, der Hieb reißt ihn mit |
+| Axe Cleave | axecleave | Common | 4,7 | Diagonalhieb, eine große rote Sichel | Wucht 4,7 (24.12. neu) |
+| Reckless Swing | recklessswing | Common | 4,7 | heller Ring in Hüfthöhe, Ziel fliegt weit | Wucht 4,7 (24.12. neu) |
 | Blood Rush | bloodrush | Common | 4,7 | ballt die Faust vor sich, das Blut schießt durch den Arm bis in die Brust, dann reißt er die Faust hoch | Adern am Arm klein, der Farbsaum trägt den Moment |
 | Savage Roar | savageroar | Common | 4,8 | beugt sich vor und brüllt die Gegner an, der Schall rollt flach über den Boden zu ihnen | Axt aufrecht zur Seite gestellt |
-| Deep Wound | deepwound | Common | 4,8 | schlägt von oben ein und zieht die Klinge nach unten durch: die Wunde klafft und tropft weiter | Überkopfschlag, dann zieht er die Klinge nach unten durch |
+| Deep Wound | deepwound | Common | 4,7 | Axt steckt, Stiefel dagegen, reißt sie heraus | Wucht 4,7 (24.12. neu) |
 | Blood Feast | bloodfeast | Common | 4,9 | zieht eine Keule vom Gürtel, beißt ab, kaut, wirft den Knochen weg |  |
-| Wild Charge | wildcharge | Common | 4,8 | senkt den Kopf wie ein Stier und rammt das Ziel mit der Schulter weg | Axt quer in beiden Händen, Schulter voran |
+| Wild Charge | wildcharge | Common | 4,7 | Schulterrammstoß hebt das Ziel aus | Wucht 4,7 (24.12. neu) |
 | War Cry | bwarcry | Common | 4,8 | setzt das Kriegshorn an und bläst, die Töne steigen schräg nach oben und zünden die Schneiden der Axt |  |
 | Bloodletting | bloodletting | Common | 4,8 | legt die Axt quer und zieht den Unterarm über die Schneide: es tropft, die Lache unter ihm glüht auf |  |
-| Bloodied Advance | bloodiedadv | Common | 4,8 | stapft heran, jeder Tritt lässt einen blutigen Abdruck, dann hakt er die Axt ein und zieht das Ziel zu sich | Überkopfschlag und Rückzug |
+| Bloodied Advance | bloodiedadv | Common | 4,7 | Blutspuren, Axthaken, Kopfstoß | Wucht 4,7 (24.12. neu) |
 | Thunderous Bellow | wc_bellow | Common | 4,8 | stampft auf und brüllt nach oben: die Erschütterung läuft unter den Gegnern durch und wirft Brocken hoch | stößt das Stielende auf den Boden |
 | Open Veins | bb_openveins | Common | 4,7 | fängt das Blut an seinem Arm in der Faust und schleudert es dem Ziel ins Gesicht |  |
-| Bloodletter | bloodletter | Uncommon | 4,8 | reißt die Klinge von unten hoch: aus der Wunde steigt eine Blutfontäne und regnet nieder | schräger Hieb, tief durchgezogen |
+| Bloodletter | bloodletter | Uncommon | 4,7 | waagerechter Halsschnitt, Blutfächer | Wucht 4,7 (24.12. neu) |
 | Unrelenting Rage | unrelenting | Uncommon | 4,8 | ballt die Faust, sie fängt Feuer, er hält sie hoch und lässt nicht nach |  |
-| Berserker's Charge | berserkcharge | Uncommon | 4,8 | schleift die Axt funkenschlagend hinter sich her und schlägt aus dem Lauf über Kopf zu | Sprung mit Überkopfschlag |
+| Berserker's Charge | berserkcharge | Uncommon | 4,8 | schleifende Axt zieht Feuerspur, Ziel brennt | Wucht 4,8 (24.12. neu) |
 | Intimidating Presence | intimidating | Uncommon | 4,8 | tritt vor, senkt den Kopf und starrt: hinter ihm wächst sein Schatten, die Gegner weichen | nachts mit rotem Rand nachgebessert |
 | Blood Pact | bbloodpact | Uncommon | 4,8 | schneidet sich in die Hand und schlägt sie auf den Boden: der Blutkreis leuchtet, zwei Runen steigen auf |  |
-| Bone Crusher | bonecrusher | Uncommon | 4,8 | dreht die Axt auf den Rücken und drischt sie flach wie einen Hammer nieder, Knochen splittern |  |
+| Bone Crusher | bonecrusher | Uncommon | 4,7 | hoher Sprung, Axt senkrecht auf den Schädel, Ziel platt | Wucht 4,8 (24.12. neu) |
 | Last Stand | blaststand | Uncommon | 4,8 | drei Pfeile stecken in seiner Brust; er spannt sich an und sie brechen heraus |  |
 | Blood Recovery | bloodrecovery | Uncommon | 4,8 | zieht vergossenes Blut mit der Hand vom Boden zurück in sich hinein, die Wunde an der Brust schließt sich |  |
-| Brutal Drag | brutaldrag | Uncommon | 4,9 | wirft eine Hakenkette aus der Faust und reißt das Ziel mit beiden Armen zu sich, er selbst bleibt stehen |  |
+| Brutal Drag | brutaldrag | Uncommon | 4,8 | Kettenhaken reißt das Ziel im Bogen heran | Wucht 4,7 (24.12. neu) |
 | Blood for Blood | bloodforblood | Uncommon | 4,8 | schlägt sich mit der Faust an die Brust: das Blut spritzt heraus und kreist um ihn |  |
 | Scent of Blood | c3_scentblood | Uncommon | 4,8 | reckt die Nase vor und wittert: rote Duftfäden ziehen von den Gegnern zu ihm |  |
 | Bloodforged Fury | sf_gift_bb_off | Uncommon | 4,8 | legt die Axt quer und zieht den Wetzstein über die Schneide, Funken sprühen, die Schärfe blitzt |  |
 | Bloodforged Resolve | sf_gift_bb_def | Uncommon | 4,8 | stößt den Axtstiel auf und brüllt den Schildwall herbei: vor jedem Helden stellt sich ein gehörnter Helm auf Stahl | Schild steht vor den Beinen |
-| Echoing Cleave | wc_echocleave | Uncommon | 4,8 | ein Hieb, und der Schrei schlägt ihn noch einmal: ein Abbild aus Schall holt hinter ihm nach | schräger Hieb |
+| Echoing Cleave | wc_echocleave | Uncommon | 4,7 | einhändig, dann zwei wachsende goldene Geisteräxte | Wucht 4,7 (24.12. neu) |
 | Rally the Warband | wc_rally | Uncommon | 4,8 | reißt die Axt mit beiden Händen in die Höhe, hinter jedem Helden schießt ein Feldzeichen aus dem Boden |  |
-| Executioner's Axe | execaxe | Rare | 4,9 | hebt die Axt langsam mit beiden Händen, die Schneide blitzt, dann fällt sie senkrecht | steiler Fall von ganz oben |
+| Executioner's Axe | execaxe | Rare | 4,8 | riesige Stahlaxt fällt wie ein Fallbeil mit | Wucht 4,8 (24.12. neu) |
 | Blood Rage | bloodrage | Rare | 4,8 | schüttelt den Kopf, bis er brennt: eine große Flamme steht hinter dem Schädel |  |
-| Rampage | brampage | Rare | 4,8 | Amoklauf: erst das Stielende in den Leib, dann hört die Schneide nicht mehr auf | schneller Einhandhieb statt Stoß mit dem Stielende, freier Arm schwingt gegen |
+| Rampage | brampage | Rare | 4,7 | Stielstoß, Tritt, Sprunghieb | Wucht 4,7 (24.12. neu) |
 | Bloodlust | bbloodlust | Rare | 4,8 | leckt das Blut von der Klinge, dann schlagen drei Kraftwellen durch ihn |  |
 | Fearless | fearless | Rare | 4,8 | breitet die Arme aus und brüllt mit offener Brust: die Schattenhände der Angst zerstieben an ihm |  |
-| Carnage | carnage | Rare | 4,9 | springt hoch und schlägt ein, alles rundum wird rot |  |
+| Carnage | carnage | Rare | 4,8 | Salto, Sägeblatt fräst im Ziel | Wucht 4,8 (24.12. neu) |
 | Blood Transfusion | transfusion | Rare | 4,7 | zwei Herzen: das Blut läuft vom schwachen in das starke, der Schlag geht durch den ganzen Körper | zwei Herzen sind Bildzeichen, aber in den Händen gehalten |
 | Unstoppable | bunstoppable | Rare | 4,9 | eine Mauer wächst vor ihm hoch, er geht mit der Schulter hindurch |  |
-| Blood-Crazed Charge | crazedcharge | Rare | 4,9 | wirbelt als Kreisel quer durchs Feld und reißt das Ziel im Schwung herum | zwei Kreise über dem Kopf, dann der Hieb |
-| Ruinous Cleave | ruinouscleave | Rare | 4,9 | der Hieb öffnet alle Wunden auf einmal: das Blut springt in die Klinge, sie glüht auf | schräger Hieb, lange tief gehalten |
-| Tear Open | c3_tearopen | Rare | 4,7 | packt mit der bloßen Faust zu und reißt die Wunde quer auf | Axt hoch erhoben, die freie Hand reißt; Statuskachel daneben zieht den Blick |
+| Blood-Crazed Charge | crazedcharge | Rare | 4,7 | Blutwirbel hebt das Ziel | Wucht 4,8 (24.12. neu) |
+| Ruinous Cleave | ruinouscleave | Rare | 4,8 | Bodenhieb, Blutstacheln, Blut strömt zurück | Wucht 4,7 (24.12. neu) |
+| Tear Open | c3_tearopen | Rare | 4,7 | bloße Hand reißt die Wunde quer auf | Wucht 4,7 (24.12. neu) |
 | Blood Howl | wc_howl | Rare | 4,9 | wirft den Kopf in den Nacken und heult: hinter ihm geht ein roter Mond auf, den Gegnern tropft das Blut |  |
 | Rising Chorus | wc_chorus | Rare | 4,9 | stimmt den Kriegsgesang an: zwei Ahnen aus Licht singen links und rechts hinter ihm mit, Wärme strömt zu den Helden |  |
-| Sanguine Cleave | bb_sanguine | Rare | 4,8 | streift sein Blut über die Klinge und schlägt aus der Ferne: eine rote Sichel fliegt los | Hieb über die Schulter im Stand, das Blut fliegt aus der Schneide zum Gegner |
+| Sanguine Cleave | bb_sanguine | Rare | 4,7 | Fernhieb, zwei Blutsicheln, Bodenfurche | Wucht 4,7 (24.12. neu) |
 | Blood Tide | bb_bloodtide | Rare | 4,8 | hebt die Arme: hinter ihm steigt eine Blutwoge auf und legt sich um seine Beine |  |
-| Mountain Splitter | mountainsplit | Epic | 4,9 | springt hoch und spaltet den Boden: der Riss läuft unter dem Ziel durch, zwei Felsplatten klappen auf |  |
+| Mountain Splitter | mountainsplit | Epic | 4,8 | Berg spaltet sich, Hälften stürzen | Wucht 4,8 (24.12. neu) |
 | Endless Fury | endlessfury | Epic | 4,8 | stampft auf, ein Feuerring schließt sich um ihn und dreht sich |  |
-| Bloodstorm | bloodstorm | Epic | 4,8 | Klingensturm unter einer Blutwolke: jeder Treffer lässt es stärker regnen | Kreis über dem Kopf in den Hieb |
+| Bloodstorm | bloodstorm | Epic | 4,7 | drei Hiebe unter der Blutwolke, vierter mit Blutsäule | Wucht 4,8 (24.12. neu) |
 | Berserker's Heart | berserkheart | Epic | 4,8 | greift sich an die Brust: das brennende Herz schlägt sichtbar, zwei Hörner aus Glut wachsen über ihm |  |
-| Rupture | rupture | Epic | 4,8 | rammt die Speerspitze hinein, hält einen Atemzug, dann platzt die Wunde von innen auf | beidhändiger Stich mit der Dornspitze |
+| Rupture | rupture | Epic | 4,7 | Dornstoß, glühende Risse, Berststern | Wucht 4,8 (24.12. neu) |
 | Warpath | warpath | Epic | 4,7 | zieht sich mit der Hand die Kriegsbemalung durchs Gesicht, sie leuchtet; dann brüllt er drei Krallenspuren in die Luft | Krallen ziehen kurz über die Axtklinge |
-| Blood Reaper | bloodreaper | Epic | 4,9 | Schnitter: die Axt greift hinter das Ziel und mäht zu ihm zurück, eine riesige rote Sense folgt der Klinge | Hieb und Rückzug mit der Klinge |
+| Blood Reaper | bloodreaper | Epic | 4,8 | riesige Blutsense mäht das Ziel heran | Wucht 4,7 (24.12. neu) |
 | Blood-Soaked Frenzy | soakedfrenzy | Epic | 4,7 | hält die blutige Axt über sich, das Blut läuft über Haar, Gesicht und Brust, darunter glühen die Augen auf | Axt waagerecht, Energiekugeln frei |
-| Butcher's March | butchermarch | Epic | 4,7 | Schlachter: kurze Beilhiebe senkrecht von oben, bei jedem Schritt zieht er das Stück näher | schnelle Einhandhiebe |
+| Butcher's March | butchermarch | Epic | 4,7 | Stampfanlauf mit Kratern, Hieb, Stiefeltritt | Wucht 4,8 (24.12. neu) |
 | Reclaim the Blood | reclaimblood | Epic | 4,8 | kniet nieder, das Blut fließt von allen Seiten in seine offene Hand und wird dort zum Herzen, er drückt es an die Brust |  |
 | Ironless Berserker | ironless | Epic | 4,9 | spannt sich an und sprengt die eigene Rüstung vom Leib: Brustplatte, Schulterstücke und Schienen fliegen |  |
 | Unquenchable Blood | unquenchable | Epic | 4,8 | leert einen Kelch, der nicht leer wird: es läuft über, über Bart und Brust, und der Durst bleibt | trinkt aus der freien Hand, Kelch vor dem Bart |
 | Blood Reservoir | reservoir | Epic | 4,8 | zerschlägt den gefüllten Krug vor sich am Boden: das Blut steigt als Schildkuppel um ihn auf |  |
 | Call of the Clans | wc_clans | Epic | 4,9 | rammt die Axt in den Boden und bläst zum Krieg: hinter jedem Helden wachsen zwei Banner, die Klingen glühen |  |
 | Warlord's Rhythm | wc_rhythm | Epic | 4,8 | setzt eine Kriegstrommel vor sich und schlägt mit beiden Fäusten den Takt, jeder Schlag geht als Welle über den Boden |  |
-| Worldbreaker | worldbreaker | Legendary | 4,9 | der Hieb, der die Welt spaltet. Sprung aus dem Bild, Einschlag, die Erde bricht in Schollen auf, Licht aus der Tiefe |  |
+| Worldbreaker | worldbreaker | Legendary | 4,8 | Feuerkomet, Riss unter der ganzen Reihe | Wucht 4,9 (24.12. neu) |
 | Unbound Berserker | unbound | Legendary | 4,9 | Ketten legen sich um Arme und Brust und halten ihn fest, er zerreißt sie; die Glieder fliegen, rote Glut bricht aus |  |
 | Feast of Blood | feastofblood | Legendary | 4,8 | sinkt mit offenen Armen auf ein Knie: das Blut aller Gegner strömt in ihn, dann steht er auf, hell und heil |  |
-| Apocalypse | apocalypse | Legendary | 4,9 | die Axt steht in Flammen; hinter den Zielen steigt ein brennender Schädel auf |  |
+| Apocalypse | apocalypse | Legendary | 4,8 | Flammenschädel, zweiter Hieb mit Lava | Wucht 4,9 (24.12. neu) |
 | Avatar of Rage | avatarrage | Legendary | 4,9 | er wird zum Zorn selbst: hinter ihm richtet sich ein gehörnter Riese aus Glut auf und brüllt mit ihm | Hörner rahmen die Energiekugeln, verdecken sie nicht |
-| Blood Apocalypse | bloodapoc | Legendary | 4,9 | ein Meer aus Blut steigt hinter dem Ziel auf und spült es ihm vor die Axt |  |
+| Blood Apocalypse | bloodapoc | Legendary | 4,8 | befehligte Blutwelle bricht über das Ziel | Wucht 4,8 (24.12. neu) |
 | The Last Drop | lastdrop | Legendary | 4,8 | entkorkt mit den Zähnen die Phiole und lässt den letzten Tropfen fallen: Stille, dann schlägt er in ihm ein |  |
 | Roar That Shakes the Mountain | wc_mountain | Legendary | 4,9 | ein Schrei, der Berge spaltet: hinter den Gegnern wächst ein Gipfel, reißt in der Mitte auf und Brocken fallen auf sie | Axt aufrecht zur Seite gestellt |
 | Thousand-Throat Echo | wc_thousand | Legendary | 4,8 | tausend Kehlen: hinter ihm antworten Reihe um Reihe die Krieger, jeder Schrei rollt als eigene Welle vor | Chor wird nach 260 ms von den wiederholten Schreien abgelöst |
