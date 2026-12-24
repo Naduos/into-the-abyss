@@ -58,6 +58,14 @@ async function fight(s){
   take();
 }
 
+/* Karten, die erst mit einer Vorbedingung etwas tun (Thorns, Block, Boo, Cheer, Whisper), bekommen sie hier. Zahlen im Rahmen des Spiels */
+const NEED = {
+  thornsjudg:h => { h.status.thorns = 8; },
+  gshieldstrike:h => { h.block = 15; }, gshieldexpl:h => { h.block = 15; }, gbarrage:h => { h.block = 15; }, gtitanstrike:h => { h.block = 15; },
+  sgmicdrop:h => { sgS(h).boo = 5; }, sggrandfinale:h => { sgS(h).cheer = 5; },
+  eldritchroar:h => { h.sanity = 50; },
+  ac2_swallow:h => { Object.keys(CARDS).filter(k => CARDS[k].spec === 'acolyte' && (CARDS[k].c3kw || []).includes('Whisper') && k !== 'ac2_swallow').slice(0, 3).forEach((k, i) => h.hand.push({key:k, id:'kvw' + i + Math.random(), gems:[]})); }
+};
 function ready(form){
   document.querySelectorAll('#m2Pick,#cpPick').forEach(e => e.remove());
   restore();
@@ -75,13 +83,14 @@ async function play(m, my){
   if(m.spec !== spec){ say({t:'state', s:'lade'}); await fight(m.spec); }
   const h = ready(m.form), D = CARDS[m.k];
   document.body.classList.remove('kv-load');
-  h.hand.push({key:m.k, id:'kv' + Math.random(), gems:[]}); renderHand();
+  h.hand.push({key:m.k, id:'kv' + Math.random(), gems:[]}); try { NEED[m.k] && NEED[m.k](h); } catch(e){} updateUnit(h); renderHand();
   await wait(60);
   const s = stats(h.hand[0]), ally = heroList().find(x => x !== h) || h;
   const onHero = D.allyTarget || (typeof heroTargetable === 'function' && heroTargetable(D, h.hand[0]) && !(s.dmg > 0));
   say({t:'state', s:'spielt', k:m.k});
   const open = () => document.querySelector('#m2Pick,#cpPick,#bmSkip'); let end = false;
-  const p = playCard(h, 0, onHero ? ally : S.enemies[0]); Promise.resolve(p).catch(e => say({t:'err', k:m.k, e:String(e)})).finally(() => { end = true; });
+  if(m.k === 'knockout'){ h.koMark = S.enemies[0].id; h.status.fury = 5; }
+  const p = m.k === 'knockout' && typeof knockoutPunch === 'function' ? knockoutPunch(h) : playCard(h, 0, onHero ? ally : S.enemies[0]); Promise.resolve(p).catch(e => say({t:'err', k:m.k, e:String(e)})).finally(() => { end = true; });
   for(let i = 0; i < 180 && !end; i++){ await wait(50); if(open()){ say({t:'state', s:'wahl', k:m.k}); if(my !== job) break; } }
   if(!end) spec = null;     // haengt noch etwas: naechste Karte bekommt einen frischen Kampf
   if(my === job) say({t:'state', s:open() ? 'wahl' : 'fertig', k:m.k});
