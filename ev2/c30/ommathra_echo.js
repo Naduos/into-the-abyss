@@ -33,13 +33,15 @@ const isSh = v => !!(v && typeof v === 'object' && PXS.has(v) && v[REAL] && v[RE
 const unwrap = v => (v && typeof v === 'object' && PXS.has(v)) ? v[REAL] : v;
 let MX = null;                                   // aktive Sitzung
 window.omBackTaunt = AL => { const f = MX && MX.e && AL[0]; return f && f.status && (f.status.taunt | 0) > 0 && !(f.status.invis) ? f : null; };   // 13.12.: Back Attack des Echos trifft den Taunt-Helden (vorne)
+/* 24.12.: Object.create(P) (z. B. cpPlan, Counter Punch) schreibt in die Ableitung, nie ins Echo: sonst kam die verbrauchte Fury sofort zurueck -> Endlosschleife, Spiel steht */
+const own = (r, k, v) => Reflect.defineProperty(r, k, {value:v, writable:true, enumerable:true, configurable:true});
 function shadow(h){
   const p = new Proxy(h, {
     get(t, k){ if(k === REAL) return t; if(k === 'hero') return false;
       if(k === 'passive') return Object.assign({}, t.passive || {}, {thorns:(t.status && t.status.thorns) | 0});   // Helden-Thorns schlagen das Echo wie Gegner-Thorns
       if(k === 'intent') return t.intent || null;
       return t[k]; },
-    set(t, k, v){ t[k] = unwrap(v); return true; } });
+    set(t, k, v, r){ if(r !== p) return own(r, k, v); t[k] = unwrap(v); return true; } });
   PXS.add(p); return p; }
 const OWN_E = new Set(['hp', 'maxHp', 'block', 'status', 'dead', 'el', 'servants', 'frozen', 'freezeCD', 'ccImmune', 'mindStun', 'name', '_miss', 'passive', 'intent', 'echo', 'mult', 'key', 'summoner', 'intentDone']);
 function heroProxy(e){
@@ -47,7 +49,7 @@ function heroProxy(e){
   const p = new Proxy(e, {
     get(t, k){ if(k === REAL) return t; if(k === 'hero') return true; if(k === 'key' || k === 'id') return px[k];
       if(typeof k === 'string' && Object.prototype.hasOwnProperty.call(px, k)) return px[k]; return t[k]; },
-    set(t, k, v){ v = unwrap(v);
+    set(t, k, v, r){ if(r !== p) return own(r, k, v); v = unwrap(v);
       if(k === 'key' || k === 'id') return true;
       if(typeof k === 'string' && (Object.prototype.hasOwnProperty.call(px, k) || !(OWN_E.has(k) || Object.prototype.hasOwnProperty.call(t, k)))) px[k] = v; else t[k] = v; return true; },
     has(t, k){ return (typeof k === 'string' && k in px) || k in t; },
@@ -55,8 +57,18 @@ function heroProxy(e){
   PXS.add(p); return p; }
 /* Welt-Felder, die getauscht werden */
 const WF = ['enemies', 'heroes', 'party', 'formation', 'actor', 'stats', 'rs', 'history', 'histStack'];
-const grab = () => { const o = {}; for(const k of WF) o[k] = S[k]; return o; };
-const put = o => { for(const k of WF) S[k] = o[k]; };
+/* 24.12.: Kampf-Felder an S, die Karten setzen (Nachwirkungen, Rundenmarken, Soulbind-/Runen-Register, Spotlight, Zaehler). Jedes Echo hat seinen eigenen Satz in
+   e.echo.sw (JSON-sauber, geht mit Spielstand und Koop-Abgleich mit). Vorher schrieb das Echo in die Felder der echten Partie: Phase Barrier heilte den Helden,
+   Ghillie Suit gab ihm Energie, Chainweaver-Karten gaben ihm Essence. Setzt eine Karte ein neues Feld an S: hier eintragen (tests/echo_nachwirkung_t.py meldet es). */
+const IF = ['pendingFx', 'c3life', 'c3sealed', 'c3grove', 'piShare', 'dmParty', 'rb', 'rbImp', 'sb', 'sbTok', 'sbCtx', 'sfSnap', 'sfSeq', 'sfResR', 'nmCount', 'gmWdUsed', 'anyFade', 'dbSporeBy',
+  'c3pcN', 'c3pcg', 'c3heat', 'c3tight', 'sgBlind', 'sgRequiem', 'sgSpot', 'sgT2', 'playOpt', 'playPick', 'playReplace'], AF = WF.concat(IF);
+const grab = () => { const o = {}; for(const k of AF) if(k in S) o[k] = S[k]; return o; };
+const put = o => { for(const k of AF) if(k in o) S[k] = o[k]; else if(k in S) delete S[k]; };
+const swOpen = (e, ui) => { const w = e.echo.sw || {}, o = {}; for(const k of IF) if(w[k] != null) o[k] = ui ? pvClone(w[k], new Map()) : w[k]; return o; };   // Hover arbeitet auf einer Kopie
+function swClose(e){ const w = {}; for(const k of IF) if(S[k] != null) w[k] = unwrap(S[k]);
+  delete w.rbImp; delete w.sbTok; delete w.sbCtx; if(w.rb) w.rb.play = {}; if(w.sb){ w.sb.edges = {}; w.sb.manual = {}; }   // haengen an Karten-IDs des Spiegelstapels, die nur eine Karte lang gelten
+  delete w.c3grove; delete w.c3sealed;   // wirken nur ueber Regeln fuer echte Helden/Gegner -> verfallen
+  e.echo.sw = w; }
 /* Grenz-Funktionen: Schatten -> echter Held, P -> Echo, Aufruf in der echten Welt */
 function inReal(fn){
   if(!MX || MX.depth) return fn();
@@ -167,18 +179,19 @@ function mxOpen(e, o = {}){
   const sh = order.map(shadow);
   MX = {ui:!!o.ui, react:o.react || null, noScale:!!o.noScale, e, P, real, real0actor:real.actor, depth:0, f:o.f || 1, rec:o.rec || null, ci:o.ci == null ? -1 : o.ci, turn:!!o.turn, single:false, ff0:FASTFWD, sl0:window.SIM_LITE, snap:heroSnap(), keep:null, sh};
   MX.keep = install();
-  put({enemies:sh, heroes:{[e.echo.px.id]:P}, party:[e.echo.px.id], formation:[e.echo.px.id], actor:P, stats:null, rs:null, history:null, histStack:[]});
+  put({enemies:sh, heroes:{[e.echo.px.id]:P}, party:[e.echo.px.id], formation:[e.echo.px.id], actor:P, stats:null, rs:null, history:null, histStack:[], ...swOpen(e, MX.ui)});
   FASTFWD = true; window.SIM_LITE = true;
   return MX; }
 function mxClose(){
   if(!MX) return; const M = MX;
+  if(!M.ui) swClose(M.e);
   try { put(M.real); S.actor = M.real0actor; FASTFWD = M.ff0; window.SIM_LITE = M.sl0; uninstall(M.keep); }
   finally { MX = null; }
   // keine Seiteneffekte auf die echten Helden: Gold/Energie/Stapel unveraendert
   for(const x of M.snap){ const h = x.h; h.gold = x.gold; h.energy = x.energy; h.corruption = x.corr; }
   // Lecks aufraeumen (Proxys in Zustandsfeldern)
   const clean = o => { if(!o || typeof o !== 'object') return; for(const k of Object.keys(o)){ const v = o[k]; if(v && typeof v === 'object' && PXS.has(v)) o[k] = v[REAL]; } };
-  for(const h of heroList()) clean(h); clean(M.e); clean(M.e.echo.px); clean(M.e.status);
+  for(const h of heroList()){ clean(h); delete h.status.c3sealed; } clean(M.e); clean(M.e.echo.sw); delete M.e.status.c3grove; clean(M.e.echo.px); clean(M.e.status);
   sanitizePx(M.e);
   const e = M.e;
   if(e.status && (e.status.taunt | 0) > 0 && !e.dead){                 // Taunt gespiegelt: die Helden muessen mit Einzelziel-Angriffen dieses Echo treffen (Gegner-Taunt, vorne)
@@ -318,11 +331,23 @@ async function playOne(e, k, o){
 /* Wirkung = irgendein Kampfzustand von Echo, Helden oder Ommathra hat sich geaendert (Gold/Energie/Karten zaehlen nicht) */
 function fpOf(){ const M = MX, u = [M.e, ...((M.real.party || []).map(id => M.real.heroes[id])), ...(M.real.enemies || []).filter(isB)];
   return JSON.stringify(u.map(x => x ? [x.hp, x.block, x.dead ? 1 : 0, x.status, (x.servants || []).length, x.m2dot, x.m2hot, x.m2later] : 0)) + JSON.stringify(M.e.echo.px.m2 || 0) + (M.e.echo.px.sanity | 0); }
+/* Nachwirkungen aus dem letzten Zug des Echos (S.pendingFx der Spiegelwelt): Heilung/Block aufs Echo, Debuffs auf den Helden, mit denselben Faktoren und in der
+   Vorschau enthalten. Alles andere (Energie, Diener, verzoegerter Schaden) verfaellt. */
+async function lateFx(P){
+  const due = (S.pendingFx || []).filter(f => f.round <= S.round); S.pendingFx = (S.pendingFx || []).filter(f => f.round > S.round);
+  for(const f of due){
+    if(f.kind === 'heal') heal(P, f.n);
+    else if(f.kind === 'c3raphase') await C3H.raphase.delayed(P, f);
+    else if(f.kind === 'blockEcho'){ for(const [id, n] of f.amounts) if(id === P.id) gainBlock(P, n, true); }
+    else if(f.kind === 'premon'){ const t = alive().find(x => x.id === f.t); if(t){ if(f.dream) addDream(t, f.dream); if(f.vuln && !t.dead) applyStatus(t, 'vulnerable', f.vuln); } } } }
 async function turnStart(P){
   P.turnDone = false;
+  if(S.sb) S.sb = {seq:0, edges:{}, manual:{}, essence:{}, done:0};   // Essence gilt einen Zug, wie beim Helden (m2TeamTurnStart)
+  S.dmParty = null; delete P.status.dmparty;
   { const e = MX.e; if((e.echo.taunt | 0) > 0){ e.echo.taunt--; if(!e.echo.taunt) delete e.status.etaunt; }
     delete e.status.deCover; delete e.status.deSafeguard; e.deCovBy = {};
     const b = MX.real.enemies.find(isB); if(b && b.omOvBy === e.id){ delete b.status.sgOvation; delete b.omOvBy; } }
+  try { await lateFx(P); } catch(x){ console.warn('echo lateFx', x); }
   try { krTurnStart(P); } catch(x){ console.warn('echo krTurnStart', x); }
   Object.assign(P, {cardsTurn:0, atkTurn:0, manaTurn:0, noDraw:false, killGemTurn:false, killGemDraw:0, killBonus:false, lastType:null, turnPlays:0, kinshipGot:0, forcedEnd:false, turnPlayed:{}, runeTurn:0});
   try { plTurnStart(P); } catch(x){}
@@ -335,6 +360,7 @@ async function turnStart(P){
   if(P.spec === 'knockout'){ try { await checkPunch(P); } catch(x){ console.warn('echo punch', x); } }
   return false; }
 async function turnEnd(P){
+  S.dmParty = null; delete P.status.dmparty;
   if((P.servants || []).length && !P.dead){ try { await servantsAct(P); } catch(x){ console.warn('echo servants', x); } } }
 /* ganzer Zug; o = {f, rec, live}; live: echte Ausfuehrung mit Bildern zwischen den Karten */
 /* eigener Zufallsstrom je Echo und Runde: Vorschau (Sandbox) und echter Zug ziehen dieselben Zahlen, egal was andere Einheiten vorher wuerfeln */
