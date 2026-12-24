@@ -157,7 +157,7 @@ function foeArt(f){ try { const e = f.mk()[0]; if(f.id === 'morrgan'){ e.form = 
 /* Karten, die erst mit einer Vorbedingung etwas tun (Thorns, Block, Boo, Cheer, Whisper), bekommen sie hier. Zahlen im Rahmen des Spiels */
 const NEED = {
   thornsjudg:h => { h.status.thorns = Math.max(8, h.status.thorns || 0); },
-  gshieldstrike:h => { h.block = 15; }, gshieldexpl:h => { h.block = 15; }, gbarrage:h => { h.block = 15; }, gtitanstrike:h => { h.block = 15; },
+  gshieldstrike:h => { h.block = 15; }, gshieldexpl:h => { h.block = 15; }, gbarrage:h => { h.block = 15; }, gtitanstrike:h => { h.block = 15; }, gaegiscata:h => { h.block = 15; },
   sgmicdrop:h => { sgS(h).boo = 5; }, sggrandfinale:h => { sgS(h).cheer = 5; },
   eldritchroar:h => { h.sanity = 50; },
   ac2_swallow:h => { Object.keys(CARDS).filter(k => CARDS[k].spec === 'acolyte' && (CARDS[k].c3kw || []).includes('Whisper') && k !== 'ac2_swallow').slice(0, 3).forEach((k, i) => h.hand.push({key:k, id:'kvw' + i + Math.random(), gems:[]})); }
