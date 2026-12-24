@@ -1055,14 +1055,14 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Waystone | ra_waystone | Common | 4,7 | geteilt | ein Wegstein steigt hinter dem Helden aus dem Boden, seine Rune leuchtet auf; zwei kleine Portale kreisen ein Stück weit | 2. Durchgang, abgenommen (mind. 4,7) |
 | Scaffold | ra_scaffold | Common | 4,8 | geteilt | ein Gerüst aus Kristallbalken steckt sich Stück für Stück um den Helden zusammen |  |
 | Prism Screen | ra_prismscreen | Common | 4,8 | geteilt | ein hohes Prisma dreht sich vor ihm ein; Licht fällt hinein und tritt hinter ihm als Farbfächer aus | 2. Durchgang, abgenommen (mind. 4,7) |
-| Open Portal | ra_openportal | Common | 4,9 | geteilt | ein großes Portal geht hinter dem Helden auf, der Rand tritt vor ihn: er steht mitten darin |  |
+| Open Portal | ra_openportal | Common | 4,9 | geteilt | ein großes Portal geht hinter dem Helden auf, der Rand tritt vor ihn: er steht mitten darin | ebenen_t misst 0,56, im Bild abgenommen |
 | Measure Twice | ra_measure | Common | 4,7 | vorn | er misst zweimal: ein Lichtmaßstab läuft an ihm hoch, die Schieblehre schließt sich einmal und noch einmal | 2. Durchgang, abgenommen (mind. 4,7) |
 | Trace the Lines | ra_tracelines | Common | 4,7 | geteilt | er zieht mit dem Finger Linien in die Luft; am Gegner entsteht Strich um Strich ein Bauplan mit Knoten | 2. Durchgang, abgenommen (mind. 4,7) |
-| Blueprint | ra_blueprint | Common | 4,8 | geteilt | ein Bauplan entrollt sich hinter ihm in der Luft, die Zeichnung des Bogens leuchtet auf |  |
+| Blueprint | ra_blueprint | Common | 4,8 | geteilt | ein Bauplan entrollt sich hinter ihm in der Luft, die Zeichnung des Bogens leuchtet auf | ebenen_t misst 0,56, im Bild abgenommen |
 | Rune Forge | ra_runeforge | Common | 4,8 | geteilt | drei Runenplatten kreisen, eine fällt auf den Kristallamboss; der Schlag brennt das Zeichen ein |  |
 | Soulscribed Rune | sf_g_soulscribedrune | Uncommon | 4,7 | geteilt | sein Seelenbild tritt aus ihm heraus und schreibt mit dem Finger eine Rune; sie setzt sich in den Bogen | 2. Durchgang, abgenommen (mind. 4,7) |
 | Relay Bulwark | sf_g_relaybulwark | Uncommon | 4,8 | geteilt | eine Kristallbastion fährt vor ihm durch ein Portal und kommt hinter ihm wieder heraus: beide Seiten sind gedeckt |  |
-| Gateway Arrow | ra_gatewayarrow | Uncommon | 4,8 | geteilt | ein Tor mit Zackenkranz steht um den Gegner, der Pfeil fährt durch dessen Mitte; ein zweites Tor öffnet sich beim Helden |  |
+| Gateway Arrow | ra_gatewayarrow | Uncommon | 4,8 | geteilt | ein Tor mit Zackenkranz steht um den Gegner, der Pfeil fährt durch dessen Mitte; ein zweites Tor öffnet sich beim Helden | ebenen_t misst 0,52, im Bild abgenommen |
 | Rift Hook | ra_rifthook | Uncommon | 4,8 | geteilt | die Kette kommt aus dem Portal, der Haken fliegt am Ziel vorbei, beißt von hinten und reißt es nach vorn |  |
 | Glyph Barrage | ra_glyphbarrage | Uncommon | 4,8 | geteilt | Runenplatten fliegen aus Portalen und prägen sich in den Gegner |  |
 | Shatter Line | ra_shatterline | Uncommon | 4,8 | geteilt | der Pfeil schlägt in den Boden; eine Bruchlinie rast durch die Reihe und unter jedem Gegner brechen Kristalle auf |  |
@@ -1079,23 +1079,23 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Refraction Volley | ra_refraction | Rare | 4,7 | geteilt | über der Reihe schwebt ein Prisma: der Schuss trifft es und bricht sich in farbige Strahlen, einer je Gegner | Prisma liegt teils hinter den HP-Leisten |
 | Mirror Shard | ra_mirrorshard | Rare | 4,8 | geteilt | ein hoher Kristallspiegel klappt vor dem Helden auf, darin steht sein Gegenbild; Verbündete: auch vor ihm selbst einer |  |
 | Phase Barrier | ra_phasebarrier | Rare | 4,7 | geteilt | zwei Schilde aus Sechsecken: der vordere ist fest, der hintere flackert noch zwischen den Phasen | 2. Durchgang, abgenommen (mind. 4,7) |
-| Portal Network | ra_portalnetwork | Rare | 4,8 | geteilt | hinter jedem Helden steht ein Tor, Lichtleitungen verbinden sie, Knoten laufen hin und her |  |
+| Portal Network | ra_portalnetwork | Rare | 4,8 | geteilt | hinter jedem Helden steht ein Tor, Lichtleitungen verbinden sie, Knoten laufen hin und her | ebenen_t misst 0,43, im Bild abgenommen |
 | Second Forge | ra_secondforge | Rare | 4,8 | geteilt | zwei Runenhälften werden von Kristallstempeln zusammengepresst, die fertige Platte glüht und dreht sich | 2. Durchgang, abgenommen (mind. 4,7) |
-| Rift Sanctuary | ra_sanctuary | Rare | 4,8 | geteilt | spitze Kristallbögen wachsen wie Kirchenfenster hinter jedem Helden, warmes Licht fällt herab, Splitter tragen das Übel fort |  |
+| Rift Sanctuary | ra_sanctuary | Rare | 4,8 | geteilt | spitze Kristallbögen wachsen wie Kirchenfenster hinter jedem Helden, warmes Licht fällt herab, Splitter tragen das Übel fort | ebenen_t misst 0,44, im Bild abgenommen |
 | Displace | ra_displace | Rare | 4,9 | geteilt | ein Kristallrammbock schießt aus einem Tor und stößt den Gegner durch die Reihe zurück |  |
-| Perpetual Engine | ra_perpetual | Rare | 4,8 | geteilt | ein Rad mit Kristallgewichten dreht sich hinter ihm von selbst immer weiter |  |
+| Perpetual Engine | ra_perpetual | Rare | 4,8 | geteilt | ein Rad mit Kristallgewichten dreht sich hinter ihm von selbst immer weiter | ebenen_t misst 0,54, im Bild abgenommen |
 | Kinetic Insight | ra_kineticinsight | Rare | 4,8 | geteilt | er wirft den Kristall aus der Hand in eine Umlaufbahn, der wird immer schneller; er fängt ihn wieder, und aus dem Schwung klappt eine Karte auf | 2. Durchgang, abgenommen (mind. 4,7) |
 | Crystal Storm | ra_crystalstorm | Epic | 4,8 | geteilt | vier Salven aus wechselnden Portalen, jede etwas größer als die vorige |  |
-| Bound Arrow | ra_boundarrow | Epic | 4,8 | geteilt | der Pfeil zieht eine Lichtkette hinter sich her; sie wickelt sich um das Ziel und zieht sich zu |  |
+| Bound Arrow | ra_boundarrow | Epic | 4,8 | geteilt | der Pfeil zieht eine Lichtkette hinter sich her; sie wickelt sich um das Ziel und zieht sich zu | ebenen_t misst 0,54, im Bild abgenommen |
 | Through the Breach | ra_breach | Epic | 4,9 | geteilt | über dem Gegner reißt der Raum auf; die Lanze bricht heraus, dann greift eine Kristallfaust je Tor nach |  |
 | Event Horizon | ra_eventhorizon | Epic | 4,9 | geteilt | ein schwarzes Loch hängt hinter ihm, seine glühende Scheibe läuft hinten hinauf und vorn vorbei | 2. Durchgang, abgenommen (mind. 4,7) |
 | Crystal Bastion | ra_crystalbastion | Epic | 4,9 | geteilt | vor und hinter der Gruppe wächst eine Mauer aus Kristallzacken, Welle für Welle |  |
 | Harmonic Lattice | ra_harmonic | Epic | 4,8 | hinten | ein Sechseckgitter aus Licht spannt sich hinter allen Helden auf, die Knoten schwingen im Gleichklang | 2. Durchgang, abgenommen (mind. 4,7) |
 | Gravity Lock | ra_gravitylock | Epic | 4,9 | geteilt | Schwerkraft: ein dunkler Körper senkt sich über jeden Gegner, Ringe drücken ihn nieder, Zacken halten ihn fest | 2. Durchgang, abgenommen (mind. 4,7) |
 | Relay Beacon | ra_relaybeacon | Epic | 4,8 | hinten | ein Leuchtturm aus Kristall steigt hinter ihm auf, sein Lichtkegel streicht über die Gruppe |  |
-| Wormhole | ra_wormhole | Epic | 4,8 | geteilt | er reißt hinter sich einen Schlund in den Raum: Ringe laufen in die Tiefe, die geworfene Karte wird hineingezogen und kommt aus dem Schlund hinter dem anderen Helden heraus | bei vier Helden liegt der Schlauch hinter den Mitspielern dazwischen |
+| Wormhole | ra_wormhole | Epic | 4,8 | geteilt | er reißt hinter sich einen Schlund in den Raum: Ringe laufen in die Tiefe, die geworfene Karte wird hineingezogen und kommt aus dem Schlund hinter dem anderen Helden heraus | bei vier Helden liegt der Schlauch hinter den Mitspielern dazwischen; ebenen_t misst 0,55, im Bild abgenommen |
 | Living Runes | ra_livingrunes | Epic | 4,9 | geteilt | die Runen werden lebendig: Kristallplatten mit schlagenden Flügeln schwirren um ihn |  |
-| Open Rift | ra_openrift | Epic | 4,9 | geteilt | er reißt mit beiden Händen einen Riss hinter sich auf, dahinter Sterne; Trümmer treiben heraus und hinein |  |
+| Open Rift | ra_openrift | Epic | 4,9 | geteilt | er reißt mit beiden Händen einen Riss hinter sich auf, dahinter Sterne; Trümmer treiben heraus und hinein | ebenen_t misst 0,55, im Bild abgenommen |
 | Grand Design | ra_granddesign | Legendary | 4,8 | geteilt | der große Entwurf: Kreise, Dreieck und Achsen zeichnen sich hinter ihm, dreimal schlägt eine Rune in die Ecken ein | die obere Rune sitzt halb hinter dem Kopf; ebenen_t misst 0,53, im Bild abgenommen |
 | Runeheart Bow | ra_runeheart | Legendary | 4,9 | geteilt | der Bogen schlägt wie ein Herz; zwei Pfeile mit Runenherz, der zweite größer, sechs Runen sprengen heraus |  |
 | Singularity | ra_singularity | Legendary | 4,9 | geteilt | ein schwarzes Loch geht in der Mitte der Reihe auf: Scheibe hinter und vor den Gegnern, alle werden hingezogen, dann bricht es zusammen |  |
