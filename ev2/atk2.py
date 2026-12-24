@@ -6,10 +6,13 @@
 a0 = s.index("let gxAtkQ = null;")
 a1 = s.index("const ATK_FX = {};")
 s = s[:a0] + r"""const gxAtkQs = new Map();
+/* Treffer warten zwei Bilder. Stockt die Anzeige länger als eine Karte dauert, dürfen sie nie mit Treffern der nächsten Karte zusammenlaufen: am Ende oder Anfang einer Karte wird Überfälliges gezeichnet, unter seiner eigenen Karte. Läuft die Anzeige flüssig, ändert sich nichts.
+   Gewollt: ein Effekt, der während eines stehenden Bildes abläuft, wird nicht nachgeholt. Sonst liefen nach einem verdeckten Fenster mehrere Karten auf einmal ab */
+const gxAtkRun = h => { const q = gxAtkQs.get(h); if(!q) return; gxAtkQs.delete(h); const c = h._gxCard, a = h._gxAtkType; h._gxCard = q.card; h._gxAtkType = q.at; try { gxAtkFlush(q); } finally { h._gxCard = c; h._gxAtkType = a; } }, gxAtkSpaet = h => { const q = gxAtkQs.get(h); if(q && performance.now() - q.t0 > 60) gxAtkRun(h); };
 function gxAtk(h, t){
   if(gxOff() || !t.el || !h._gxCard || !ATK_FX[h.spec]) return false;
-  let q = gxAtkQs.get(h);
-  if(!q){ q = {h, ts:[], card:h._gxCard, pierce:h._gxAtkType === 'pierce'}; gxAtkQs.set(h, q); requestAnimationFrame(() => requestAnimationFrame(() => { gxAtkQs.delete(h); gxAtkFlush(q); })); }
+  let q = gxAtkQs.get(h); if(q && q.card !== h._gxCard){ gxAtkRun(h); q = null; }
+  if(!q){ const x = q = {h, ts:[], card:h._gxCard, at:h._gxAtkType, t0:performance.now(), pierce:h._gxAtkType === 'pierce'}; gxAtkQs.set(h, q); requestAnimationFrame(() => requestAnimationFrame(() => { if(gxAtkQs.get(h) === x) gxAtkRun(h); })); }
   if(!q.ts.includes(t)) q.ts.push(t);
   return true;
 }
@@ -27,9 +30,9 @@ function gxAtkFlush(q){
 
 # Karte merken, solange ein Held sie ausspielt (nur Kartenangriffe bekommen die Klassen-Animation)
 rep("  const c0 = h.hand[i]; const hi = c0 ? histBegin(h, cardName(c0)) : null;",
-    "  const c0 = h.hand[i]; const hi = c0 ? histBegin(h, cardName(c0)) : null; const gxPrevCard = h._gxCard; h._gxCard = c0 ? CARDS[c0.key] : null; h._atkN = 0; h._gxHitsTotal = 0; const gxPrevAT = h._gxAtkType; try { h._gxAtkType = c0 ? (stats(c0).atkType || CARDS[c0.key].atk) : null; } catch(e){ h._gxAtkType = c0 && CARDS[c0.key].atk; }")
+    "  gxAtkSpaet(h); const c0 = h.hand[i]; const hi = c0 ? histBegin(h, cardName(c0)) : null; const gxPrevCard = h._gxCard; h._gxCard = c0 ? CARDS[c0.key] : null; h._atkN = 0; h._gxHitsTotal = 0; const gxPrevAT = h._gxAtkType; try { h._gxAtkType = c0 ? (stats(c0).atkType || CARDS[c0.key].atk) : null; } catch(e){ h._gxAtkType = c0 && CARDS[c0.key].atk; }")
 rep("  try { return await playCardInner(h, i, target); } finally { histEnd(hi); }",
-    "  try { return await playCardInner(h, i, target); } finally { histEnd(hi); h._gxCard = gxPrevCard; h._gxAtkType = gxPrevAT; }")
+    "  try { return await playCardInner(h, i, target); } finally { histEnd(hi); gxAtkSpaet(h); h._gxCard = gxPrevCard; h._gxAtkType = gxPrevAT; }")
 
 rep("      const hits = s.hitsMax ? rand(s.hitsMin, s.hitsMax) : s.hits;", "      const hits = s.hitsMax ? rand(s.hitsMin, s.hitsMax) : s.hits; h._gxHitsTotal = hits;")
 rep("/* ---------- Kampf-Effekte (29.11.) ---------- */", r"""/* ---------- Angriffs-Bausteine ---------- */

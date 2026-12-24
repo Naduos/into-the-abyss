@@ -95,4 +95,4 @@ async def saum(p):     # liegt der Farbsaum in jedem Bild auf seiner Figur? Abwe
 async def main():
     async with async_playwright() as p: await {'zeit': zeit, 'sonder': sonder, 'vier': vier, 'last': last, 'saum': saum}[MODE](p)
     chk('keine Fehler', not ERR, ERR[:4]); print(MODE, 'ok' if not FAIL else 'FEHLER', OK[0], 'bestanden,', len(FAIL), 'nicht')
-asyncio.run(main())
+asyncio.run(main()); sys.exit(bool(FAIL))
