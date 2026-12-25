@@ -60,12 +60,12 @@ async def main():
         print('   gleich aussehende Varianten:', len(r['same']), r['same'][:6])
         H = "const h = activeHero();"
         for name, js, keep in [
-            ('nichts geaendert', "0", True), ('Mitspieler-Refresh', "refreshUI()", True), ('Energie 10 -> 0 (Karten grau)', "h.energy = 0", False), ('Energie zurueck', "h.energy = 10", False),
+            ('nichts geaendert', "0", True), ('Mitspieler-Refresh', "refreshUI()", True), ('Energie 10 -> 0 (Karten grau)', "h.energy = 0", True), ('Energie zurueck', "h.energy = 10", True),
             ('Upgrade', "{ const c = h.hand.find(canUpgrade); c.upgraded = true; }", False), ('Foil', "h.hand[1].foil = true", False),
             ('Edelstein', "{ const c = h.hand.find(c => stats(c).dmg > 0); c.gems = [{id:77, type:'ruby' in GEM_TYPES ? 'ruby' : Object.keys(GEM_TYPES)[0], tier:3}]; }", False), ('Edelstein-Stufe', "h.hand.find(c => c.gems.length).gems[0].tier = 4", False),
-            ('Prisma-Edelstein', "h.hand.find(c => c.gems.length).gems[0].tier = 5", False), ('generierte Karte', "h.hand.push({...newCard(h.hand[0].key), id:910050, gems:[], tmp:true})", False), ('Karte gewaehlt', "S.selected = 0", False), ('Wahl aufgehoben', "S.selected = null", False),
+            ('Prisma-Edelstein', "h.hand.find(c => c.gems.length).gems[0].tier = 5", False), ('generierte Karte', "h.hand.push({...newCard(h.hand[0].key), id:910050, gems:[], tmp:true})", False), ('Karte gewaehlt', "S.selected = 0", True), ('Wahl aufgehoben', "S.selected = null", True),
             ('zweite gleiche Karte', "h.hand.push({...newCard(h.hand[2].key), id:910051, gems:[]})", False), ('zwei gleiche getauscht', "{ const n = h.hand.length, c = h.hand[2]; h.hand[2] = h.hand[n - 1]; h.hand[n - 1] = c; }", False),
-            ('erste gleiche Karte weg', "h.hand.splice(2, 1)", False), ('Zug beendet (grau)', "h.turnDone = true", False), ('Zug wieder offen', "h.turnDone = false", False)]:
+            ('erste gleiche Karte weg', "h.hand.splice(2, 1)", False), ('Zug beendet (grau)', "h.turnDone = true", True), ('Zug wieder offen', "h.turnDone = false", True)]:
             r = await pg.evaluate("()=>T.step(()=>{ " + H + js + " })"); ck(r['kept'] == keep and r['right'] and not r['dup'] and not r['miss'], f'{name}: ' + ('steht' if r['kept'] else 'neu') + ('' if r['right'] and not r['dup'] and not r['miss'] and r['kept'] == keep else ' ' + str(r)[:400]))
         r = await pg.evaluate("""() => { const o = {}; const h = activeHero(); renderHand(); let kk = 0; const res = [];
           for(const k in CARDS){ const d = CARDS[k]; if(d.unplayable || !/cndOn|cnd\\(/.test(String(d.c3txt || d.desc || ''))) continue; const old = h.hand; h.hand = [{...newCard(k), id:920000 + (++kk), gems:[]}]; let r1; try { renderHand();

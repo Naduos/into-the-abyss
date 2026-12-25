@@ -1346,7 +1346,34 @@ R("b.style.display = fn ? '' : 'none'; if(fn) b.innerHTML = `← ${label || 'Bac
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'nightmarefx.js').read() + '\n</script>' + s[_i:]   # 23.12.: Dream und Nightmare auf Gegnern (Mond, Auge, Tentakel); eigenes Skript hinter dem Hauptskript, braucht DBF_FX und HRS
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'dbffx.js').read() + open(_D + 'dbffx2.js').read() + '\n</script>' + s[_i:]   # 24.12.: Auftragen von Debuffs als Moment an der Figur; braucht FROSTICE.sil, HRS, DBF_FX (nach nightmarefx.js)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen
+R("handHover = c.id; showKeywords(el, c); });", "handHover = c.id; kwGleich(el, c); });")
+R("const bh0 = box.offsetHeight, bw0 = box.offsetWidth || w;", "const [bh0, bw0] = window.kwMass ? kwMass(box, w, list) : [box.offsetHeight, box.offsetWidth || w];")
+# Reine Auffrischungen der Hand einmal je Bild (handtakt.js)
+R("  renderHand(); try { showBlackMarket();", "  (window.handSpaet || renderHand)(); try { showBlackMarket();")
+R("  renderHand();\n  for(const e of S.enemies) if(e.boss && !e.dead) await checkBossPhase(e);", "  handSpaet();\n  for(const e of S.enemies) if(e.boss && !e.dead) await checkBossPhase(e);")
+R("  if(s.drawAll){ for(const x of living()) if(x !== h) drawCards(x, s.drawAll); drawCards(h, s.drawAll); }\n  renderHand(); heroList()", "  if(s.drawAll){ for(const x of living()) if(x !== h) drawCards(x, s.drawAll); drawCards(h, s.drawAll); }\n  handSpaet(); heroList()")
+R("if(u) setTimeout(() => syncRage(u), 0);", "if(u) rageSpaet(u);")
+R("function updateUnit(u){ if(PREVIEW) return;", "const RAGE_Q = new Set(); function rageSpaet(u){ if(!RAGE_Q.size) setTimeout(() => { const L = [...RAGE_Q]; RAGE_Q.clear(); L.forEach(syncRage); }, 0); RAGE_Q.add(u); }\nfunction updateUnit(u){ if(PREVIEW) return;")
+R("\n  renderHand();\n  const recipient = (target", "\n  renderHand(); if(!PREVIEW) await sleep(0);   // Browser zwischendurch zeichnen lassen\n  const recipient = (target")
+# 25.12.: Ausspielen fluessiger: unveraenderte Handkarten bleiben stehen (nur Faecher, Tastenziffer und Zustand nachziehen) statt die ganze Hand neu zu bauen; Klick und Ziehen lesen ihren Platz aus der Hand
+R("    const el = makeCard(c);\n    const off = i - (n-1)/2;\n", "    const el = makeCard(c); el._kern = svgSig(el.outerHTML);\n    const off = i - (n-1)/2, platz = () => { const k = [...hand.children].filter(e => e._card).indexOf(el); return k < 0 ? i : k; };\n")
+R("onCardClick(i); });\n    el.addEventListener('pointerdown', ev => dragDown(ev, i));", "onCardClick(platz()); });\n    el.addEventListener('pointerdown', ev => dragDown(ev, platz()));")
+R("oldEls[k]._card === els[k]._card && !oldEls[k]._out)) return;", "oldEls[k]._card === els[k]._card && !oldEls[k]._out)){ els.forEach(e => { e._weg = true; }); return; }")
+R("el.classList.add('keephov'); showKeywords(el, el._card); } });", "el.classList.add('keephov'); if(el !== still) showKeywords(el, el._card); } });")
+R("if(!el.isConnected){ if(tries < 20) fitCardDesc(el, tries + 1); return; }", "if(!el.isConnected){ if(tries < 20 && !el._weg) fitCardDesc(el, tries + 1); return; }", 2)   # verworfene Vergleichskarten nicht 20 Bilder lang verfolgen
+R("  hand.innerHTML = ''; hideLinkGhost();\n", """  const altK = new Map(); oldEls.forEach(e => { if(e._card && e._kern && !e._out) altK.set(e._card, e); }); let still = null;
+  els.forEach((el, k) => { const o = altK.get(el._card); if(!o || newIds.includes(el._card.id)) return;
+    if(o._kern !== el._kern){ if(o.classList.contains('playing')) el.classList.add('playing'); return; }
+    for(const f of ['unplayable', 'spectate', 'selected', 'dragging']) if(o.classList.contains(f) !== el.classList.contains(f)) o.classList.toggle(f);
+    const p0 = o.style.margin + o.style.getPropertyValue('--r'); o.style.margin = el.style.margin; for(const v of ['--r', '--y']) if(o.style.getPropertyValue(v) !== el.style.getPropertyValue(v)) o.style.setProperty(v, el.style.getPropertyValue(v));
+    const a = o.querySelector(':scope > .ckey'), b = el.querySelector(':scope > .ckey'); if(a && b){ if(a.textContent !== b.textContent) a.textContent = b.textContent; } else if(a) a.remove(); else if(b) o.appendChild(b);
+    if(old && old.length === sig.length && kwFor === o && p0 === o.style.margin + o.style.getPropertyValue('--r')) still = o;
+    el._weg = true; els[k] = o; });
+  { const da = new Set(els); [...hand.childNodes].forEach(e => { if(!da.has(e)) e.remove(); }); let z = hand.firstChild; els.forEach(el => { if(z === el) z = z.nextSibling; else hand.insertBefore(el, z); }); } hideLinkGhost();
+""")
+R("  els.forEach(el => { hand.appendChild(el); if(handHover", "  els.forEach(el => { if(handHover")
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'takt.js').read() + '\n</script>' + s[_i:]   # 25.12.: gemeinsamer 30er-Takt fuer Dauerbewegung, die der Haupt-Thread zeichnet
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'handtakt.js').read() + '\n</script>' + s[_i:]   # 25.12.: Hand und Stichwort-Tafel ohne doppelte Arbeit
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'camprest.js').read() + '\n</script>' + s[_i:]   # 24.12.: Lagerfeuer-Moment (Rasten, Entsockeln, Verbessern); umhuellt postFlow ganz aussen
 # 25.12.: Edelsteine: dunkler Aussenrand, Facetten als Flaechen statt weisser Linien ueber dem Motiv (auch klein lesbar)
 R("""stroke="${r}" stroke-width="${size>24?2.5:3.5}" stroke-linejoin="round" ${g.fleeting""", """stroke="#120a1c" stroke-width="${size>24?6:7}" stroke-linejoin="round"/><path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="${c}" ${g.fleeting ? 'fill-opacity=".75"' : ''} stroke="${r}" stroke-width="${size>24?2.6:3.4}" stroke-linejoin="round" ${g.fleeting""")

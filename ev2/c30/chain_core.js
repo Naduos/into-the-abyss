@@ -56,7 +56,8 @@ window.cwEssence = h => (S.sb && S.sb.essence[h.id]) || 0;
 window.cwGainEssence = function(h, n){ if(!h || h.dead || n <= 0) return; cwEssSet(h, cwEssence(h) + n); if(!PREVIEW){ try { cwFxEssence(h, n); } catch(x){} } };
 function cwSyncStatus(){
   if(!S.heroes) return;
-  for(const h of heroList()){ const n = h.dead ? 0 : cwEssence(h); if(n > 0) h.status.cwEssence = n; else if(h.status.cwEssence) delete h.status.cwEssence; if(!PREVIEW && h.el){ try { updateUnit(h); } catch(x){} } }
+  /* waehrend einer Aktion nur Helden nachziehen, bei denen sich etwas geaendert hat: am Ende der Aktion werden ohnehin alle aufgefrischt */
+  for(const h of heroList()){ const n = h.dead ? 0 : cwEssence(h), alt = h.status.cwEssence || 0; if(n > 0) h.status.cwEssence = n; else if(h.status.cwEssence) delete h.status.cwEssence; if(!PREVIEW && h.el && (alt !== n || !qRunning)){ try { updateUnit(h); } catch(x){} } }
   if(!PREVIEW && typeof cwUiRefresh === 'function') try { cwUiRefresh(); } catch(x){}
 }
 window.cwSyncStatus = cwSyncStatus;
