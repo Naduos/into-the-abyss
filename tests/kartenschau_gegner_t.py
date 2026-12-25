@@ -8,7 +8,7 @@ NUR = [x for x in os.environ.get('GEGNER', '').split(',') if x]; BAD = []; N = [
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=A.ordner)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-ZAEHL = """() => { window.KVN = 0; const a = Element.prototype.animate; Element.prototype.animate = function(){ if(this.closest && this.closest('#stage')) KVN++; return a.apply(this, arguments); }; const rt = retrigger; retrigger = function(){ KVN++; return rt.apply(this, arguments); }; }"""
+ZAEHL = """() => { window.KVN = 0; const a = Element.prototype.animate; Element.prototype.animate = function(){ if(this.closest && this.closest('#stage')) KVN++; return a.apply(this, arguments); }; const rt = retrigger; retrigger = function(){ KVN++; return rt.apply(this, arguments); }; new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => { if(n.classList && n.classList.contains('dfx')) KVN++; }))).observe(document.body, {childList:true, subtree:true}); }"""
 async def seite(b, er):
     pg = await b.new_page(viewport={'width': 900, 'height': 800}); pg.on('pageerror', lambda e: er.append(str(e)[:160])); pg.on('console', lambda m: er.append(m.text[:200]) if 'Kartenschau' in m.text or 'nvalid keyframe' in m.text else None)
     await pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html'); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000)
@@ -34,6 +34,7 @@ async def lauf(b, q):
                     try: await pg.wait_for_function("ST === 'fertig'", timeout=16000, polling=50)
                     except Exception: er.append('kein Ende')
                     n0 = await f.evaluate('[KVN, S.enemies.filter(e => !e.dead).length, S.phase]')
+                    if n0[0] < 1 and j != 'death': await pg.wait_for_timeout(700); n0 = await f.evaluate('[KVN, S.enemies.filter(e => !e.dead).length, S.phase]')      # Debuff-Moment kommt 140 ms nach dem Einschlag, unter Last nach "fertig"
                     if er: BAD.append(f'{fid} {p} {n}: {er[0]}')
                     elif n0[0] < 1 and j != 'death' and n.split(': ')[-1] not in STILL: BAD.append(f'{fid} {p} {n}: keine sichtbare Wirkung')
         except Exception as e: BAD.append(f'{fid}: {str(e)[:140]}'.replace('\n', ' ')); await pg.close(); pg, f = await seite(b, er)

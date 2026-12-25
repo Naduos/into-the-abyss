@@ -24,7 +24,14 @@ const DFX = window.DFX = (() => {
   const spOf = u => u && u.el && u.el.querySelector('.sprite'), svgOf = sp => sp.querySelector(':scope > svg.hr-fig:not(.hr-old)') || sp.querySelector(':scope > svg');
   /* Umriss je Figur gemerkt, bis sich Zeichnung oder Zustand aendern (5 bis 15 ms je Messung). Wer gerade zuschlaegt, wird nur kurz gemerkt */
   const SH = new WeakMap(), sig = svg => (svg.dataset.hr || '') + (svg.dataset.eaSig || '') + (svg.dataset.omSig || ''), busyOf = sp => sp.getAnimations().some(t => t.playState === 'running' && t.animationName !== 'bob' && !(t.effect.getTiming().iterations > 5));
-  const shape = (u, sp, svg) => { const t = performance.now(), g = sig(svg); let q = SH.get(u); if(!q || q.svg !== svg || q.g !== g || t > q.end){ q = {svg, g, end:t + (busyOf(sp) || u.hero && typeof HATK !== 'undefined' && HATK.busy && HATK.busy(u) ? 900 : 60000), q:FROSTICE.sil(u, 1)}; SH.set(u, q); } return q.q; };
+  const shape = (u, sp, svg) => { const t = performance.now(), g = sig(svg); let q = SH.get(u); if(q && q.svg === svg && q.g === g && t > q.end && !q.kurz){ warm(u, true); return q.q; }     // abgelaufen: alten Umriss nehmen, im Leerlauf neu messen
+    if(!q || q.svg !== svg || q.g !== g || t > q.end){ const kurz = busyOf(sp) || !!(u.hero && typeof HATK !== 'undefined' && HATK.busy && HATK.busy(u)); q = {svg, g, kurz, end:t + (kurz ? 900 : 60000), q:FROSTICE.sil(u, 1)}; SH.set(u, q); } return q.q; };
+  /* Umrisse vorab messen: im Leerlauf, je Durchgang nur eine Figur, nie waehrend sie sich bewegt. Sonst kostet der erste Debuff im Kampf alle Messungen auf einmal */
+  const WQ = new Map(), idle = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout:4000}) : setTimeout(f, 300); let wt = 0;
+  function warm(u, neu){ if(!u || !u.el || WQ.has(u)) return; WQ.set(u, {neu, n:0}); if(!wt) wt = setTimeout(() => idle(warmStep), neu ? 200 : 900); }
+  function warmStep(){ wt = 0; const [u, o] = WQ.entries().next().value || []; if(!u) return; WQ.delete(u);
+    try { const sp = spOf(u), svg = sp && u.el.isConnected && !u.dead && svgOf(sp); if(svg && !PREVIEW && !(typeof FASTFWD !== 'undefined' && FASTFWD)){ const q = SH.get(u), alt = q && q.svg === svg && q.g === sig(svg) && !q.kurz; if(!alt || o.neu){ if(busyOf(sp) || u.hero && typeof HATK !== 'undefined' && HATK.busy && HATK.busy(u)){ if(o.n++ < 12) WQ.set(u, o); } else { SH.delete(u); body(u); } } } } catch(e){}
+    if(WQ.size && !wt) wt = setTimeout(() => idle(warmStep), 60); }
   function body(u){ const sp = spOf(u), svg = sp && svgOf(sp), q = svg && shape(u, sp, svg); if(!q || !q.mk) return null; const c = core(q), Hh = q.y1 - q.y0; let g = q.geo;
     /* Lage der Zeichnung im Rahmen: gemerkt wie der Umriss, damit nicht jeder Moment das Layout neu rechnen laesst */
     if(!g){ const busy = sp.getAnimations().some(t => t.playState === 'running' && t.animationName !== 'bob'), ow = sp.offsetWidth, oh = sp.offsetHeight, a = !busy && svg.getBoundingClientRect(), b = a && sp.getBoundingClientRect(), k = a ? b.width / (ow || 1) || 1 : 1; g = {ow, oh, x:busy ? (ow - q.W) / 2 : (a.left - b.left) / k, y:busy ? 0 : (a.top - b.top) / k}; if(!busy) q.geo = g; }
@@ -176,11 +183,11 @@ const DFX = window.DFX = (() => {
   };
 
   /* ---------- Ablauf ---------- */
-  const LIVE = new WeakMap(), Q = new WeakMap(), MINI = {dbVir:1}; let WAVE = {k:'', t:0, n:0};
+  const LIVE = new WeakMap(), Q = new WeakMap(); let WAVE = {k:'', t:0, n:0};
   /* je Ziel: was gerade lief. Bleibt der Debuff liegen, zeigt erneutes Auftragen die kleine Fassung */
   const st = u => { let q = Q.get(u); if(!q) Q.set(u, q = {seen:new Map(), next:0}); return q; }, has = (u, k) => k === 'dbVir' || k === 'dbInfect' ? (u.status.dbInfect || 0) > 0 : (u.status[k] || 0) > 0;
   function play(u, key, delay = 0){ if(off() || !u || !u.el || !u.el.isConnected || u.dead || !FX[key]) return false; const q = st(u), now = performance.now(), l = q.seen.get(key); if(l && now + delay - l.t < T(330)) return false;     // gleicher Moment: Mehrfachtreffer, zwei Wege
-    if(key === 'dbVir' && q.seen.has('dbInfect') && now + delay - q.seen.get('dbInfect').t < T(500)) return false; const m = !!(MINI[key] || (l && l.on)); let t = Math.max(now + delay, q.next); const late = t > now + delay + 60;
+    if(key === 'dbVir' && q.seen.has('dbInfect') && now + delay - q.seen.get('dbInfect').t < T(500)) return false; const m = !!(l && l.on); let t = Math.max(now + delay, q.next); const late = t > now + delay + 60;
     if(WAVE.k === key && now - WAVE.t < 60){ if(WAVE.u !== u){ WAVE.n++; WAVE.u = u; } t += T(55) * Math.min(WAVE.n, 4); } else WAVE = {k:key, t:now, n:0, u}; if(t - now > T(1400)) return false; q.next = t + T(m ? 170 : late ? 270 : 320); q.seen.set(key, {t, on:1}); setTimeout(() => { SP = late ? .84 : 1; try { run(u, key, m); } finally { SP = 1; } }, t - now); return true; }
   /* Treffer aus einem Angriff: Moment kurz nach dem Einschlag; ersetzt eine Karte das Bild (CANIM.covers), bleibt es weg */
   const hit = (u, key) => { if(off() || !u || !u.el) return; if(!FX[key]) return tile(u, key); if(DBF_FX[key] === OWN[key] && play(u, key, 140)) AUDIO.sfx('dbf', {k:key}); }, OWN = {};
@@ -191,9 +198,9 @@ const DFX = window.DFX = (() => {
     const end = Math.max(...K.A.map(a => { const c = a.effect.getComputedTiming(); return c.endTime; }), 100); setTimeout(() => { K.B.remove(); K.F.remove(); }, end + 30); if(!dot) setTimeout(() => tile(u, key), T(m ? 120 : 240)); }
   /* Antwort der Kachel in der Statusleiste statt eines fliegenden Symbols */
   const tile = (u, key) => { try { if(u.el && !u.dead && window.UFX) UFX.ufxPulse(u, [key === 'dbVir' ? 'dbInfect' : key], null); } catch(e){} };
-  { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { const q = !PREVIEW && u && Q.get(u); if(q && u.status) for(const [k, v] of q.seen) if(v.on && !has(u, k) && performance.now() - v.t > 100) v.on = 0; } catch(e){} return r; }; }
+  { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(!PREVIEW && u && u.el && !SH.has(u) && !u.dead) warm(u); const q = !PREVIEW && u && Q.get(u); if(q && u.status) for(const [k, v] of q.seen) if(v.on && !has(u, k) && performance.now() - v.t > 100) v.on = 0; } catch(e){} return r; }; }
   const css = document.createElement('style'); css.textContent = `.dfx,.dfx-p,.dfx-w,.dfx-t{position:absolute;pointer-events:none}.dfx,.dfx-p{width:0;height:0}.dfx-p{left:0;top:0;will-change:transform,opacity}.dfx-w{overflow:hidden}.dfx-t{will-change:opacity}.dfx svg{position:absolute!important;left:0;top:0;display:block;overflow:visible;margin:0;animation:none!important;transform:none!important;translate:none!important;filter:none!important}`; document.head.appendChild(css);
-  return {FX, OWN, play, hit, tick, recent, body, mine:k => !!FX[k], Z:{n, cl, H, OUT, IN, IO, F, L, P, C, G, sm, drop, bub, flame, puff, uid:() => 'dfx' + (++UID)}};
+  return {FX, OWN, play, hit, tick, burst:(u, key, m) => run(u, key, m, true), warm, recent, body, mine:k => !!FX[k], Z:{n, cl, H, OUT, IN, IO, F, L, P, C, G, sm, drop, bub, flame, puff, uid:() => 'dfx' + (++UID)}};
 })();
 /* ---------- Klaenge: kurz, tief bis mittel, leiser als der Treffer davor ---------- */
 Object.assign(HRS.S, {

@@ -40,16 +40,9 @@ Object.assign(STATUS, {
 Object.assign(STATUS_LABEL, {dbInfect:'Infection', dbVir:'Infection', dbZero:'Patient Zero', dbFever:'Fever Pitch', dbEndless:'Endless Plague', dbHerald:'Herald of Pestilence'});
 
 /* ---------- Animationen (Debuff + Outbreak) ---------- */
-const DB_GERM = c => `<svg viewBox="-24 -24 48 48" width="50" height="50"><g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path transform="rotate(${i * 45})" d="M10 0 L19 0"/>`).join('')}</g><circle r="10" fill="${c}" stroke="#0a0612" stroke-width="2"/><circle cx="-3" cy="-3" r="3" fill="#fff" opacity=".7"/></svg>`;
-function dbOutbreakFx(e, small){
+function dbOutbreakFx(e, small){                                            // Zeichnung und Klang: dbffx2.js
   if(PREVIEW || !e || !e.el || (typeof gxOff === 'function' && gxOff())) return;
-  try {
-    AX.ring(e, '#b04aff', 110, {at:'feet', flat:true, dur:520, s:1.5});
-    AX.sparks(e, ['#b04aff', '#e0b0ff', '#7cd42a', '#d8ff9a'], small ? 10 : 20, {dist:small ? 52 : 80, sz:6, shape:'bubble', dur:700});
-    AX.flash(e, '#b04aff', {b:1.5, dur:480});
-    if(!small) AX.icon(e, DB_GERM('#b04aff'), [{transform:'scale(.3)', opacity:0}, {transform:'scale(1.5)', opacity:1, offset:.35}, {transform:'scale(2.4)', opacity:0}], 620, {cls:'ax-g', c:'#b04aff', z:28});
-    AUDIO.sfx('dbf', {k:'dbZero'}); AUDIO.sfx('dottick', {k:'poison'});
-  } catch(x){}
+  try { DFX.burst(e, 'dbOutbreak', small); AUDIO.sfx('dbf', {k:'dbOutbreak'}); } catch(x){}
 }
 
 /* ---------- Kernlogik ---------- */
