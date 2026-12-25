@@ -4585,7 +4585,7 @@ css += s; let e = document.getElementById('hrCss'); if(!e){ e = document.createE
 
 
 
-let live = null; const FPS = 15, now = () => performance.now() / 1000;
+let live = null; const FPS = 30, now = () => performance.now() / 1000;
 
 const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true); return {N, fr, T:tracks(fr)}; })()), {N, fr, T} = F, o = {N, k:{}};
 for(const k in T){ if(!T[k][0]) continue; const v = []; let ref = null, id = -1; for(let i = 0; i < N; i++){ const q = fr[i][k], m = [q.P ? q.P[0] : 0, q.P ? q.P[1] : 0, (q.a || 0) * .7, (q.k || 0) * 1.2, (q.sx == null ? 1 : q.sx) * 60, (q.sy == null ? 1 : q.sy) * 60, (q.op == null ? 1 : q.op) * 3];
@@ -4596,13 +4596,12 @@ const put = (h, i) => { for(const b of h.b){ const id = b.t.v[i]; if(id === b.id
 const time = (svg, fig) => (now() + (+svg.dataset.hoff || 0)) % fig.T;
 function tick(force){ const L = live; if(!L) return; clearTimeout(L.tm); if(document.hidden) return; L.n++;
 
-for(const svg of L.list){ const h = svg._hb; if(!h || L.n % 8) continue; if(h.mini) continue; h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
+for(const svg of L.list){ const h = svg._hb; if(!h || L.n % 16) continue; if(h.mini || h.bild) continue; h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
 if(h.vis){ const z = zOf(svg), fig = FIG[svg.dataset.hr]; if(z !== h.z && fig){ h.z = z; const B = baked(fig, z); for(const b of h.b) b.t = B.k[b.e.dataset.hp]; } } }
 for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, z:1, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n, par:L.p = (L.p || 0) + 1, mini:!!svg.closest('#heroSwitch')}; if(h.mini){ put(h, 0); h.vis = false; }
 if(!fig._hd && !fig._hq){ fig._hq = 1; job(hardG(fig)); } }
 if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
-if(L.n % 8 === 0 || h.halb == null) h.halb = fig._bk.weit <= 2 && !!svg.closest('.unit.player.idle,.cpx-hero:not(.cur)') || fig._bk.weit * h.z <= 1 && !!svg.closest('.hs-art'); if(h.halb && (L.n + h.par) % 2) continue;
-put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
+const i = Math.floor(time(svg, fig) / fig.T * h.N) % h.N; if(h.bild) h.bild(i); else put(h, i); }
 L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
 const wach = () => { if(live){ live.n = -1; tick(); } };
 function run(){ if(live || still() || typeof document === 'undefined') return; live = {list:document.getElementsByClassName('hr-fig'), n:0}; const e = document.getElementById('hrCss'); if(e) e.remove(); document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); }); tick(); }
@@ -4643,7 +4642,7 @@ fade(nu, [{opacity:0}, {opacity:0, offset:a}, {opacity:1, offset:b}, {opacity:1}
 
 function pose(html){ const d = document.createElement('div'); d.innerHTML = html; const svg = d.querySelector('svg'), fig = svg && FIG[svg.dataset.hr]; if(!fig) return html;
 const B = baked(fig); put({b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1}))}, 0); svg.classList.remove('hr-fig'); svg.removeAttribute('data-hr'); return svg.outerHTML; }
-return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, job, wach, stop, run, pose, swap, FIG, still};
+return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, job, wach, stop, run, pose, swap, FIG, still, intern:{baked, put, time}};
 })();
 
 HR6.run();
@@ -27408,16 +27407,20 @@ const C3_SNAP_EXTRA = [
 ['uid', () => uid, v => { uid = v; }],
 ];
 let C3_SREG = null;
-function c3SnapReg(){
-if(C3_SREG) return C3_SREG;
+
+function c3SnapReg(){ if(!C3_SREG) for(const x of c3SnapRegG()); return C3_SREG; }
+let c3RegLaeuft = 0;
+function c3SnapRegVor(){ if(C3_SREG || c3RegLaeuft || window.__SIM) return; c3RegLaeuft = 1; const g = c3SnapRegG(), los = () => { if(C3_SREG) return; const t = performance.now(); try { while(performance.now() - t < 5) if(g.next().done) return; } catch(e){ return; } setTimeout(los, 12); }; setTimeout(los, 600); }
+{ const _sm = showMap; showMap = function(){ const r = _sm.apply(this, arguments); c3SnapRegVor(); return r; }; }
+function* c3SnapRegG(){
 const obj = new Map(), fn = new Map(), G = n => { try { return (0, eval)(n); } catch(e){ return undefined; } };
 for(const k of Object.getOwnPropertyNames(window)){ let v; try { v = window[k]; } catch(e){ continue; } if(typeof v === 'function' && !fn.has(v)) fn.set(v, 'w:' + k); }
-const walk = (v, p, d) => {
+const walk = function*(v, p, d){
 if(!v || d > 5) return;
 if(typeof v === 'function'){ if(!fn.has(v)) fn.set(v, p); return; }
 if(typeof v !== 'object' || (typeof Node !== 'undefined' && v instanceof Node) || obj.has(v)) return;
-obj.set(v, p); for(const k of Object.keys(v)) walk(v[k], p + '\u0001' + k, d + 1); };
-for(const n of C3_SNAP_TABLES){ const v = G(n); if(v && typeof v === 'object') walk(v, n, 0); }
+obj.set(v, p); yield; for(const k of Object.keys(v)){ const w = v[k]; if(w && (typeof w === 'object' || typeof w === 'function')) yield* walk(w, p + '\u0001' + k, d + 1); } };
+for(const n of C3_SNAP_TABLES){ const v = G(n); if(v && typeof v === 'object') yield* walk(v, n, 0); }
 C3_SREG = {obj, fn}; return C3_SREG;
 }
 function c3SnapPath(p){
@@ -47441,7 +47444,7 @@ const dx = (pr.left + pr.width / 2 - (r.left + r.width / 2)) * k, dy = (pr.top +
 const s0 = Math.max(.18, (pr.width * k) / 140), y = el.style.getPropertyValue('--y') || '0px', rr = el.style.getPropertyValue('--r') || '0deg';
 const T = (a, b, c, d, e) => `translate(${a}px,${b}px) translateY(${y}) rotate(${rr}) rotate(${c}deg) perspective(700px) rotateY(${d}deg) scale(${e})`;
 const cov = cardBackEl(140); cov.classList.add('cb-hcover', 'cb-still'); el.appendChild(cov); el.classList.add('cbhid');
-const dur = 380 * sp, delay = (i * 90 + extra) * sp;
+const dur = 420 * sp, delay = (i * 90 + extra) * sp;
 const a = el.animate([
 {transform:T(dx, dy, -8, 0, s0), offset:0},
 {transform:T(dx * .12, dy * .12 - 30, 5, 0, .95), offset:.5, easing:'ease-in'},
@@ -50122,7 +50125,7 @@ const t = A.ctx.currentTime; if(t - (last[n] === undefined ? -9 : last[n]) < .09
 
 const SNDMIX = (() => {
 
-const T = {'acwhisper': 7.0, 'atk:axe': 1.5, 'atk:axe!': 1.5, 'atk:beam': 3.0, 'atk:beam!': 2.5, 'atk:bite': 1.0, 'atk:bite!': 2.5, 'atk:chain': 3.5, 'atk:chain!': 3.5, 'atk:claw': 5.5, 'atk:claw!': 5.5, 'atk:dagger': 8.5, 'atk:dagger!': 9.0, 'atk:dream': 5.5, 'atk:dream!': 5.5, 'atk:fire': 2.0, 'atk:fire!': 1.5, 'atk:holy': 6.5, 'atk:holy!': 6.5, 'atk:ice': 7.5, 'atk:ice!': 8.0, 'atk:light': 12.0, 'atk:light!': 12.0, 'atk:vine': 5.0, 'atk:vine!': 5.5, 'atk:maul': 1.5, 'atk:maul!': 1.5, 'atk:ram': 2.5, 'atk:ram!': 3.0, 'atk:peck': 1.5, 'atk:peck!': 2.0, 'atk:venom': 5.0, 'atk:venom!': 5.0, 'atk:water': 3.5, 'atk:water!': 3.0, 'atk:poison': 4.5, 'atk:poison!': 5.0, 'atk:shadow': 5.0, 'atk:shadow!': 5.0, 'atk:spear': 6.0, 'atk:spear!': 6.5, 'atk:tentacle': 4.5, 'atk:tentacle!': 5.0, 'atk:wind': 5.5, 'atk:wind!': 5.5, 'atk:zaparrow': 3.0, 'atk:zaparrow!': 2.5, 'bleed': 9.5, 'block': 12.0, 'card': 1.0, 'coin': 12.0, 'coinloss': -2.0, 'critfx': 12.0, 'cthulhu': -5.0, 'dbf:benedBurn': 7.0, 'dbf:binding': 5.0, 'dbf:bleed': 7.5, 'dbf:brittle': 12.0, 'dbf:burn': 8.5, 'dbf:bwSilenced': 3.5, 'dbf:condemned': 4.0, 'dbf:corruptedMind': 9.0, 'dbf:drained': 8.5, 'dbf:frozen': 5.0, 'dbf:hShut': 12.0, 'dbf:hauled': 6.5, 'dbf:hunted': 6.0, 'dbf:ice': 11.0, 'dbf:mark': 4.5, 'dbf:owed': 11.0, 'dbf:paralyze': 9.0, 'dbf:poison': 5.5, 'dbf:radiance': 7.0, 'dbf:rust': 11.0, 'dbf:scorch': 8.5, 'dbf:sentence': 4.0, 'dbf:sfBribed': 11.0, 'dbf:spotted': 9.0, 'dbf:strings': -2.0, 'dbf:vulnerable': 11.0, 'dbf:weak': 10.5, 'death:citadel': 4.0, 'death:desert': 5.0, 'death:forest': 3.5, 'death:mountain': 9.0, 'death:night': 2.0, 'dottick:burn': 11.5, 'dottick:poison': 6.0, 'ferrycoin': 2.5, 'fuse': -5.5, 'gong': -3.0, 'heal': 2.5, 'heartbeat': 2.0, 'hit': 12.0, 'hit:blocked': 6.0, 'hit:hero': 12.0, 'nfpunch': 12.0, 'poof': -6.0, 'radtick': -2.0, 'register': -4.0, 'rest': -2.5, 'reveal': -5.5, 'roar': -5.0, 'rock': 12.0, 'rumble': 2.5, 'runefusestone': 5.0, 'sandfx': 6.0, 'sell': -2.0, 'sgcheer': 5.5, 'sgfinale': -10.5, 'shuffle': 12.0, 'socket': -4.5, 'swirl': -8.0, 'thdoubles': -2.0, 'upgraded': -4.0, 'upwhoosh': -6.0, 'whoosh': 5.5, 'win': -2.0};
+const T = {'acwhisper': 7.0, 'atk:axe': 1.5, 'atk:axe!': 1.5, 'atk:beam': 3.0, 'atk:beam!': 2.5, 'atk:bite': 1.0, 'atk:bite!': 2.5, 'atk:chain': 3.5, 'atk:chain!': 3.5, 'atk:claw': 5.5, 'atk:claw!': 5.5, 'atk:dagger': 8.5, 'atk:dagger!': 9.0, 'atk:dream': 5.5, 'atk:dream!': 5.5, 'atk:fire': 2.0, 'atk:fire!': 1.5, 'atk:holy': 6.5, 'atk:holy!': 6.5, 'atk:ice': 7.5, 'atk:ice!': 8.0, 'atk:light': 12.0, 'atk:light!': 12.0, 'atk:vine': 5.0, 'atk:vine!': 5.5, 'atk:maul': 1.5, 'atk:maul!': 1.5, 'atk:ram': 2.5, 'atk:ram!': 3.0, 'atk:peck': 1.5, 'atk:peck!': 2.0, 'atk:venom': 5.0, 'atk:venom!': 5.0, 'atk:water': 3.5, 'atk:water!': 3.0, 'atk:poison': 4.5, 'atk:poison!': 5.0, 'atk:shadow': 5.0, 'atk:shadow!': 5.0, 'atk:spear': 6.0, 'atk:spear!': 6.5, 'atk:tentacle': 4.5, 'atk:tentacle!': 5.0, 'atk:wind': 5.5, 'atk:wind!': 5.5, 'atk:zaparrow': 3.0, 'atk:zaparrow!': 2.5, 'bleed': 12.5, 'block': 12.0, 'card': 1.0, 'coin': 0.0, 'coinloss': 3.0, 'critfx': 14.0, 'cthulhu': -5.0, 'dbf:benedBurn': 7.0, 'dbf:binding': 5.0, 'dbf:bleed': 7.5, 'dbf:brittle': 12.0, 'dbf:burn': 8.5, 'dbf:bwSilenced': 3.5, 'dbf:condemned': 4.0, 'dbf:corruptedMind': 9.0, 'dbf:drained': 8.5, 'dbf:frozen': 5.0, 'dbf:hShut': 12.0, 'dbf:hauled': 6.5, 'dbf:hunted': 6.0, 'dbf:ice': 11.0, 'dbf:mark': 4.5, 'dbf:owed': 11.0, 'dbf:paralyze': 9.0, 'dbf:poison': 5.5, 'dbf:radiance': 7.0, 'dbf:rust': 11.0, 'dbf:scorch': 8.5, 'dbf:sentence': 4.0, 'dbf:sfBribed': 11.0, 'dbf:spotted': 9.0, 'dbf:strings': -2.0, 'dbf:vulnerable': 11.0, 'dbf:weak': 10.5, 'death:citadel': 9.0, 'death:desert': 5.0, 'death:forest': 3.5, 'death:mountain': 4.0, 'death:night': 5.0, 'dottick:burn': 11.5, 'dottick:poison': 11.0, 'ferrycoin': 2.5, 'fuse': -5.5, 'gong': 1.0, 'heal': 5.5, 'heartbeat': 2.0, 'hit': 16.0, 'hit:blocked': 6.0, 'hit:hero': 15.0, 'nfpunch': 12.0, 'poof': -3.0, 'radtick': -2.0, 'register': 3.0, 'rest': 1.5, 'reveal': -0.5, 'roar': -5.0, 'rock': 12.0, 'rumble': 2.5, 'runefusestone': 5.0, 'sandfx': 6.0, 'sell': 2.0, 'sgcheer': 5.5, 'sgfinale': -13.5, 'shuffle': 12.0, 'socket': 1.5, 'swirl': -8.0, 'thdoubles': 1.0, 'upgraded': 2.0, 'upwhoosh': -3.0, 'whoosh': 5.5, 'win': -2.0, 'snow': -8.0, 'suck': -4.0, 'coinclink': 6.0, 'chain': 6.0, 'vine': 6.0, 'blade': 6.0, 'shopsell': 4.0, 'shatter': 4.0, 'crackle': 4.0, 'fire': 5.0, 'bump': 3.0, 'smoke': 3.0, 'shine': 3.0, 'hrev:fall': 5.0, 'hrev:crash': 4.0, 'hrev:thunk': 4.0, 'hrev:click': 9.0, 'hrev:tick': 12.0, 'hrev:lock': 5.0, 'hrev:rattle': 5.0, 'hrev:set': 5.0, 'hrev:whet': 5.0, 'hrev:cross': 2.5, 'hrev:swish': 4.5, 'hrev:glint': 4.0, 'hrev:glass': 3.0, 'hrev:clink': 2.5, 'hrev:shatter': 2.5, 'hrev:crystal': 2.0, 'hrev:crack': 6.5, 'hrev:chain': 5.5, 'hrev:snap': 1.0, 'hrev:coin': 1.5, 'hrev:coins': 2.5, 'hrev:flick': 1.5, 'hrev:jingle': 5.0, 'hrev:bell': 2.0, 'hrev:tock': 0.5, 'hrev:tap': 5.5, 'hrev:skitter': 12.0, 'hrev:nock': 12.0, 'hrev:flame': 1.5, 'hrev:burn': 2.0, 'hrev:burst': 4.0, 'hrev:ember': 5.0, 'hrev:zap': 3.0, 'hrev:charge': 1.0, 'hrev:frost': 4.5, 'hrev:freeze': 4.0, 'hrev:drip': 2.0, 'hrev:splash': 1.0, 'hrev:whoosh': 3.0, 'hrev:cloth': 7.5, 'hrev:whirl': 3.0, 'hrev:brush': 10.5, 'hrev:rustle': 12.0, 'hrev:page': 6.5, 'hrev:quill': 12.0, 'hrev:flap': 6.5, 'hrev:wings': 4.5, 'hrev:land': 12.0, 'hrev:thud': 4.0, 'hrev:thud2': 4.0, 'hrev:slump': 4.0, 'hrev:slam': 4.0, 'hrev:hit': 4.0, 'hrev:scrape': 7.5, 'hrev:bump': 4.0, 'hrev:snort': 5.0, 'hrev:hic': 2.0, 'hrev:laugh': 2.5, 'hrev:whisper': 10.5, 'hrev:giggle': 6.0, 'hrev:gasp': 4.5, 'hrev:breath': 5.5, 'hrev:inhale': 5.5, 'hrev:exhale': 7.0, 'hrev:cough': 8.5, 'hrev:hush': 8.0, 'hrev:pff': 7.0, 'hrev:blow': 3.5, 'hrev:clench': 8.0, 'hrev:point': 7.0, 'hrev:jab': 5.0, 'hrev:uppercut': 1.5, 'hrev:cheer': 5.5, 'hrev:ting': 3.0, 'hrev:lift': 11.5, 'hrev:yo': 0.5, 'hrev:uh': 1.5, 'hrev:ha': 1.5, 'hrev:sing': 3.0, 'hrev:trill': 3.0, 'hrev:high': 0.5, 'hrev:lastnote': 0.5, 'hrev:wink': 2.0, 'hrev:toss': 3.5, 'hrev:curtsy': 2.5, 'hrev:sweep': 5.0, 'hrev:feedback': 2.0, 'hrev:water': 2.0, 'hrev:bubble': 1.5, 'hrev:squelch': 1.0, 'hrev:drain': 3.5, 'hrev:rune': 0.5, 'hrev:runes': 2.5, 'hrev:orb': 1.5, 'hrev:orb2': 2.5, 'hrev:light': 0.5, 'hrev:stars': 2.0, 'hrev:star': 1.5, 'hrev:grow': 1.0, 'hrev:bloom': 1.5, 'hrev:smoke': 2.5, 'hrev:warp': 1.0, 'hrev:split': 3.0, 'hrev:join': 1.5, 'hrev:merge': 2.0, 'hrev:flutter': 12.0, 'hrev:shade': 3.0, 'hrev:fade': 2.5, 'hrev:lightoff': 3.5, 'hrev:flicker': 12.0, 'hrev:draw': 2.5, 'hrev:stow': 9.5, 'hrev:thump': 4.0, 'hrev:punch': 4.0, 'hrev:meld': 2.0, 'hrev:dw_grab': 1.5, 'hrev:dw_whimper': 3.0, 'hrev:dw_laugh': 5.0, 'hrev:dw_web': 1.5, 'hrev:dw_whisper': 11.5, 'hrev:dw_ting': 0.5, 'hrev:dw_drip': 0.5, 'hrev:dw_crown': 1.5, 'hrev:kfx_buff_util': 0.5, 'hrev:rfx_burn': 1.0, 'hrev:kfx_flutter': 7.5, 'hrev:kfx_dodge': 4.5};
 
 const EQ = {
 atk: {ls: -5, ex: .35}, hit: {ls: -5, ex: .5}, 'hit:hero': {ls: -5, ex: .5}, critfx: {ls: -4, ex: .45}, nfpunch: {ls: -4, ex: .5},
@@ -50184,10 +50187,15 @@ if(n === 'nfpunch'){ LAYER.slap(c, out, t + .005, 1100, .6); return; }
 if(n === 'rock'){ LAYER.crack(c, out, t + .005, 1200, .55); return; }
 if(n === 'heartbeat'){ [0, .22].forEach((d, i) => nz(c, out, t + .005 + d, 'bandpass', 650, 1.4, i ? .3 : .38, .07, .004)); return; }
 }
+let lastHit = -1e9, lastDot = -1e9;
 function install(){
+
+{ const _ft = floatText; floatText = function(u, x, cls){ const r = _ft.apply(this, arguments);
+try { if(!PREVIEW && !FASTFWD && !window.__SIM && u && u.el && (cls === 'dmg' && /^-\d/.test(x) || cls === 'blk' && x === 'Blocked')){ const t = performance.now(); if(!S.dotTick && t - lastHit > 70 && t - lastDot > 150) AUDIO.sfx('hit', {hero:!!u.hero, blocked:cls === 'blk'}); } } catch(e){} return r; }; }
 const _sfx = AUDIO.sfx;
 AUDIO.sfx = function(n, o){
 let A = null; try { A = AUDIO.state; } catch(e){}
+if(n === 'hit') lastHit = performance.now(); else if(n === 'dottick') lastDot = performance.now();
 if(!A || !A.ctx || !A.g || !A.g.sfx || (typeof FASTFWD !== 'undefined' && FASTFWD)) return _sfx.apply(this, arguments);
 const k = keyOf(n, o), kb = k.replace(/!$/, '');
 const db = T[k] !== undefined ? T[k] : T[kb] !== undefined ? T[kb] : (T[n] || 0);
@@ -78580,7 +78588,7 @@ return `<svg class="mr-plate" width="${w}" height="${h + D}" viewBox="0 0 ${w} $
 function plates(root){ root.querySelectorAll('button.ti-btn').forEach(b => { const w = b.offsetWidth, h = b.offsetHeight; if(!w || !h) return; const kind = b.classList.contains('ti-play') ? 'gold' : 'sec', k = w + 'x' + h + kind; if(b._mrk === k && b.querySelector('.mr-plate')) return; b._mrk = k; const o = b.querySelector('.mr-plate'); if(o) o.remove(); b.insertAdjacentHTML('afterbegin', plate(w, h, kind)); });
 const bd = document.getElementById('mm2Badge'); if(bd){ const w = bd.offsetWidth, h = bd.offsetHeight, k = w + 'x' + h; if(w && bd._mrk !== k){ bd._mrk = k; const o = bd.querySelector('.mr-plate'); if(o) o.remove(); bd.insertAdjacentHTML('afterbegin', plate(w, h, 'badge')); } } }
 
-const V = {px:0, py:0, gx:0, gy:0, nextG:0, blink:-1, at:0, dbl:0, last:0, raf:0, mx:0, my:0, scar:null, lv:-1, mon:null};
+const V = {px:0, py:0, gx:0, gy:0, nextG:0, blink:-1, at:0, dbl:0, last:0, dt:33, raf:0, mx:0, my:0, scar:null, lv:-1, mon:null};
 const scene = () => `<div class="mr-scene" id="mrScene">${sky().replace('data-d=".5"', 'data-d=".05"')}${free(twinkle() + meteors() + clouds(), '', '.12')}${free(storm(), '', '.14')}${far().replace('data-d=".5"', 'data-d=".18"')}${free(bats() + ravens(), '', '.22')}${mid()}${litFar()}${ground()}${litGround()}${abyss()}${litPit()}${floaters()}<div class="mr-vig"></div></div>`;
 const parts = () => { V.E.par = [...document.querySelectorAll('#mrScene > .mr-l')]; V.pm = ''; };
 function scar(){ const on = !!(typeof OMMA !== 'undefined' && OMMA.MENU && OMMA.MENU.on), t = document.getElementById('titleScreen'); if(t && V.scar !== on){ V.scar = on; } if(t) t.classList.toggle('mr-scarred', on); return on; }
@@ -78597,16 +78605,16 @@ function lid(c){ const E = V.E; if(!E || !E.T) return; const e = c * c * (3 - 2 
 function eyeStep(now, sc){ const E = V.E; if(!E || !E.iris || !E.iris.isConnected) return; let tx, ty;
 if(now - MM2L.lastMove < 4000 && MM2L.cx != null){ const r = E.svg.getBoundingClientRect(), ex = r.left + r.width / 2, ey = r.top + r.height * .54; tx = 40 * Math.tanh((MM2L.cx - ex) / 420); ty = 8 * Math.tanh((MM2L.cy - ey) / 300); }
 else { if(now > V.nextG){ V.gx = (Math.random() * 2 - 1) * 34; V.gy = (Math.random() * 2 - 1) * 5; V.nextG = now + 2000 + Math.random() * 3000; } tx = V.gx; ty = V.gy; }
-V.px += (tx - V.px) * .13; V.py += (ty - V.py) * .13; const s = `translate(${f(V.px)} ${f(V.py)})`; if(s !== V.ps){ V.ps = s; E.iris.setAttribute('transform', s); E.pup.setAttribute('transform', `translate(${f(V.px * .12)} ${f(V.py * .12)})`); }
+{ const k = 1 - Math.pow(.87, V.dt / 33.3); V.px += (tx - V.px) * k; V.py += (ty - V.py) * k; } const s = `translate(${f(V.px)} ${f(V.py)})`; if(s !== V.ps){ V.ps = s; E.iris.setAttribute('transform', s); E.pup.setAttribute('transform', `translate(${f(V.px * .12)} ${f(V.py * .12)})`); }
 
 if(V.blink < 0 && now >= V.at){ V.blink = now; V.deep = now > V.long; if(V.deep) V.long = now + 26000 + Math.random() * 16000; } const [a, b, d] = V.deep ? [620, 2600, 1300] : sc ? [240, 160, 420] : [95, 50, 170]; if(V.blink >= 0){ const k = now - V.blink; let c = 0;
 if(k < a) c = k / a; else if(k < a + b) c = 1; else if(k < a + b + d) c = 1 - (k - a - b) / d; else { V.blink = -1; if(!sc && !V.deep && !V.dbl && Math.random() < .2){ V.dbl = 1; V.at = now + 170; } else { V.dbl = 0; V.at = now + (sc ? 4200 : 2800) + Math.random() * 5600; } } lid(c); } }
 function loop(now){ V.raf = 0; const t = document.getElementById('titleScreen'); if(!t || !t.classList.contains('show') || document.hidden) return; if(RM.matches){ scar(); if(V.lv !== (+OPT.light || 0)) lights(); setTimeout(() => live(), 1000); return; }
-next(V.ruhig ? 90 : 18); if(now - V.last < 28) return; V.last = now; const ps0 = V.ps; V.mx += (MM2L.tx - V.mx) * .06; V.my += (MM2L.ty - V.my) * .06;
+next(V.ruhig ? 60 : 0); if(now - V.last < 12) return; V.dt = Math.min(100, now - V.last); V.last = now; const ps0 = V.ps; const k = 1 - Math.pow(.94, V.dt / 33.3); V.mx += (MM2L.tx - V.mx) * k; V.my += (MM2L.ty - V.my) * k;
 const m = `${V.mx.toFixed(3)} ${V.my.toFixed(3)}`; if(m !== V.pm){ V.pm = m; V.E.par.forEach(e => { const d = +e.dataset.d; e.style.translate = `${(-V.mx * d * 10).toFixed(2)}px ${(-V.my * d * 3).toFixed(2)}px`; }); }
 if(V.lv !== (+OPT.light || 0)) lights(); const pm0 = m === V.pm0; V.pm0 = m; eyeStep(now, scar()); V.ruhig = pm0 && V.ps === ps0 && V.blink < 0 && now < V.at - 100; }
 
-function next(ms){ V.raf = 1; clearTimeout(V.tm); const G = 1000 / 30, n = performance.now(); V.tm = setTimeout(() => { V.tm = 0; requestAnimationFrame(loop); }, Math.ceil((n + ms - 8) / G) * G - n + 1); }
+function next(ms){ V.raf = 1; clearTimeout(V.tm); if(!ms) return void requestAnimationFrame(loop); V.tm = setTimeout(() => { V.tm = 0; requestAnimationFrame(loop); }, ms); }
 function live(){ if(!V.raf) V.raf = requestAnimationFrame(loop); }
 addEventListener('pointermove', () => { if(V.ruhig && V.tm){ V.ruhig = 0; clearTimeout(V.tm); V.tm = 0; requestAnimationFrame(loop); } }, {passive:true});
 { const _s = showTitle; showTitle = function(){ const r = _s.apply(this, arguments); try { apply(); } catch(e){ console.error('menurev', e); } return r; }; }
@@ -92739,14 +92747,14 @@ const SCOL = { lake:'#ffb45c', ruin:'#ffcb50', pass:'#ffe2a0', summit:'#ffd884',
 
 const css = document.createElement('style'); css.id = 'ltCss';
 css.textContent = `#ltFx,#ltOld{position:absolute;inset:0;overflow:hidden;pointer-events:none}#ltFx canvas,#ltFx .lt-l,#ltOld canvas,#ltOld .lt-l{position:absolute;left:0;top:0;width:100%;height:100%}
-#ltFx .lt-in{opacity:0;transition:opacity 1.2s ease}#ltFx .lt-in.on{opacity:1}#ltFx.cloud .lt-sunf{opacity:.4;transition:opacity 2.6s ease}#ltFx.dark .lt-sunf{opacity:0;transition:opacity 1.4s ease}#ltFx .lt-gf{animation:ltFf 2.9s steps(2) infinite;will-change:opacity}@keyframes ltFf{0%,100%{opacity:.8}19%{opacity:1}38%{opacity:.84}56%{opacity:.97}77%{opacity:.78}}#ltFx.cloud .lt-sunl{opacity:.38;transition:opacity 2.6s ease}#ltFx .lt-shade,#ltOld .lt-shade{background:#0a0a26;opacity:0;transition:opacity 2.6s ease}#ltFx.cloud .lt-shade{opacity:.06}
+#ltFx .lt-in{opacity:0;transition:opacity 1.2s ease}#ltFx .lt-in.on{opacity:1}#ltFx.cloud .lt-sunf{opacity:.4;transition:opacity 2.6s ease}#ltFx.dark .lt-sunf{opacity:0;transition:opacity 1.4s ease}#ltFx .lt-gf{animation:ltFf 2.9s linear infinite;will-change:opacity}@keyframes ltFf{0%,100%{opacity:.8}19%{opacity:1}38%{opacity:.84}56%{opacity:.97}77%{opacity:.78}}#ltFx.cloud .lt-sunl{opacity:.38;transition:opacity 2.6s ease}#ltFx .lt-shade,#ltOld .lt-shade{background:#0a0a26;opacity:0;transition:opacity 2.6s ease}#ltFx.cloud .lt-shade{opacity:.06}
 #ltFx.dark .lt-shade{opacity:.34;background:#03040f;transition:opacity 1.8s ease}#ltFx.dark .lt-sunl{opacity:0;transition:opacity 1.4s ease}
-#ltFx .lt-b{will-change:opacity;animation:ltShim 12s steps(12) infinite}@keyframes ltShim{0%,100%{opacity:.12}50%{opacity:1}}
-#ltFx .lt-g,#ltOld .lt-g{position:absolute;will-change:opacity,transform;animation:ltFk 2.3s steps(2) infinite}@keyframes ltFk{0%,100%{opacity:.78;transform:scale(1)}14%{opacity:.95;transform:scale(1.025)}27%{opacity:.8;transform:scale(.99)}45%{opacity:1;transform:scale(1.035)}58%{opacity:.86;transform:scale(1)}74%{opacity:.97;transform:scale(1.02)}88%{opacity:.76;transform:scale(.985)}}
+#ltFx .lt-b{will-change:opacity;animation:ltShim 12s linear infinite}@keyframes ltShim{0%,100%{opacity:.12}50%{opacity:1}}
+#ltFx .lt-g,#ltOld .lt-g{position:absolute;will-change:opacity,transform;animation:ltFk 2.3s linear infinite}@keyframes ltFk{0%,100%{opacity:.78;transform:scale(1)}14%{opacity:.95;transform:scale(1.025)}27%{opacity:.8;transform:scale(.99)}45%{opacity:1;transform:scale(1.035)}58%{opacity:.86;transform:scale(1)}74%{opacity:.97;transform:scale(1.02)}88%{opacity:.76;transform:scale(.985)}}
 /* aktiver Held hat schon seinen gelben Schein: Kante dort noch schwaecher */
 #arena .unit.player.active .lt-r{stroke-opacity:calc(var(--o)*.85)}
 #ltFx .lt-sw{position:absolute;left:0;width:2560px;height:110px;background-size:1280px 110px;will-change:transform;animation:ltSw 18s linear infinite}@keyframes ltSw{to{transform:translateX(-1280px)}}
-#ltFx .lt-d{position:absolute;width:3px;height:3px;border-radius:50%;background:#fffbe0;opacity:0;will-change:opacity,transform;animation:ltDust steps(24) infinite}@keyframes ltDust{0%{opacity:0;transform:translate(0,0)}25%{opacity:.75}60%{opacity:.5}100%{opacity:0;transform:translate(-34px,46px)}}
+#ltFx .lt-d{position:absolute;width:3px;height:3px;border-radius:50%;background:#fffbe0;opacity:0;will-change:opacity,transform;animation:ltDust linear infinite}@keyframes ltDust{0%{opacity:0;transform:translate(0,0)}25%{opacity:.75}60%{opacity:.5}100%{opacity:0;transform:translate(-34px,46px)}}
 #ltFx.rest .lt-gf,#ltFx.rest .lt-sw,#ltFx.rest .lt-b,#ltFx.rest .lt-g,#ltFx.rest .lt-d{animation-play-state:paused}#ltFx.eco .lt-bw,#ltFx.eco .lt-dw{opacity:0;transition:opacity 2s ease}#ltFx.eco2 .lt-b,#ltFx.eco2 .lt-d{display:none}#ltFx.eco .lt-sw{opacity:0;transition:opacity 2s ease}#ltFx.eco2 .lt-g,#ltFx.eco2 .lt-gf{animation:none;opacity:.9}
 #ltFx .lt-fl{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;opacity:0;will-change:opacity,transform}
 .sprite>.lt-sh,.fly-gr>.lt-sh{position:absolute;z-index:-1;pointer-events:none;background-size:100% 100%;transition:opacity 1.2s ease;border:0;margin:0;border-radius:0;animation:none}
@@ -93122,23 +93130,13 @@ let rest = 0; const svgs = new Set(), an = new Map(), kl = new WeakMap(); let la
 const ap0 = P.animationsPaused, pa0 = P.pauseAnimations, un0 = P.unpauseAnimations;
 
 P.animationsPaused = function(){ return this._tk && !this._spOwn ? false : ap0.call(this); };
-P.pauseAnimations = function(){ if(this._fl) this._fl.forEach(a => { an.delete(a); a.pause(); }); if(this._tk){ this._tk = 0; svgs.delete(this); } return pa0.call(this); };
+P.pauseAnimations = function(){ if(this._fl) this._fl.forEach(a => a.pause()); if(this._tk){ this._tk = 0; svgs.delete(this); } return pa0.call(this); };
 P.unpauseAnimations = function(){ if(this._fl) this._fl.forEach(a => { if(a.playState === 'paused') a.play(); }); return un0.call(this); };
 
 const GPU = /^(transform|opacity|translate|scale|rotate|offset|computedOffset|easing|composite)$/;
 const SVG = /^(transform|opacity|offset|computedOffset|easing|composite)$/;
 
-
-
-const drehung = t => { let w = 0; for(const m of (t || '').matchAll(/rotate[XYZ]?\(\s*([-+\d.e]+)(deg|turn|rad)?/g)) w += +m[1] * (m[2] === 'turn' ? 360 : m[2] === 'rad' ? 57.3 : 1); return w; };
-function stufe(a){ let v = kl.get(a); if(v !== undefined) return v; v = 0; try { const e = a.effect, t = e && e.target, z = e.getComputedTiming(); if(t && z.iterations === Infinity && z.duration > 0){ const K = e.getKeyframes(), G2 = t.ownerSVGElement ? SVG : GPU; v = 1;
-if(K.some(k => Object.keys(k).some(p => !G2.test(p)))) v = 2; else { const b = t.getBoundingClientRect(), gr = Math.max(b.width, b.height, 8), M = K.map(k => { const q = k.transform; if(!q || q === 'none') return q ? new DOMMatrix() : null; try { return new DOMMatrix(q); } catch(x){ return 0; } });
-for(let i = 0; i < K.length - 1 && v < 2; i++){ const A = K[i], B = K[i + 1], n = Math.max(1, (B.computedOffset - A.computedOffset) * z.duration / 66.7), f = (A.easing && A.easing !== 'linear' ? 1.6 : 1) / n; let w = 0;
-if(M[i] === 0 || M[i + 1] === 0 || A.translate || A.rotate || A.scale || A.offsetDistance) w = 9;
-else if(M[i] && M[i + 1]){ const x = M[i], y = M[i + 1]; w = Math.max(Math.hypot(x.e - y.e, x.f - y.f) + Math.max(Math.abs(x.a - y.a), Math.abs(x.b - y.b), Math.abs(x.c - y.c), Math.abs(x.d - y.d)) * gr / 2, Math.abs(drehung(A.transform) - drehung(B.transform)) * Math.PI / 180 * gr / 2); }
-if(w * f > FLINK || Math.abs((A.opacity == null ? 1 : A.opacity) - (B.opacity == null ? 1 : B.opacity)) * f > .14) v = 2; } } } } catch(x){} kl.set(a, v); return v; }
-
-const RUHT = '.cback.cb-still *,.pile.cbon.cbquiet .cback *,#ltFx.rest *,.unit.frz .sprite>svg,.unit.frz .sprite>svg *,.unit.flyer.frz .sprite,.unit.flyer.frz .fly-gr i';
+function schwer(a){ let v = kl.get(a); if(v !== undefined) return v; v = false; try { const e = a.effect, t = e && e.target; if(t && e.getComputedTiming().iterations === Infinity && t.closest('#stage')){ const G2 = t.ownerSVGElement ? SVG : GPU; v = e.getKeyframes().some(k => Object.keys(k).some(p => !G2.test(p))); } } catch(x){} kl.set(a, v); return v; }
 
 
 const FLINK = 1.5, BG = '#wall svg,.shx-bg svg,.evx-bg svg', zahl = v => (v || '').trim().split(/[\s,]+/).map(Number), sek = v => { const m = /^\s*([-+]?[\d.]+)(ms|s)?\s*$/.exec(v || ''); return m ? m[1] * (m[2] === 'ms' ? .001 : 1) : NaN; };
@@ -93179,22 +93177,21 @@ let wahl = false;
 function raum(nurAuf){ const st = document.getElementById('stage'), z = deckt(), w = z && voll('heroSelect'); if(st && w !== wahl && !(nurAuf && w)){ wahl = w; st.classList.toggle('hw-zu', w); const e = document.getElementById('heroSelect'); if(e && !e._tkObs){ e._tkObs = 1; new MutationObserver(() => raum(true)).observe(e, {attributes:true, attributeFilter:['class', 'style']}); } if(!w && typeof HR6 !== 'undefined' && HR6.wach) HR6.wach(); } if(!st || z === zu || nurAuf && z) return; zu = z; st.classList.toggle('rm-zu', z); if(!z){ sehen(); if(typeof HR6 !== 'undefined' && HR6.wach) HR6.wach(); } }
 
 const halt = s => s._fl && s._fl.forEach(a => { if(a.playState !== 'idle'){ a._t = a.currentTime; a.cancel(); } }), los = s => s._fl && s._fl.forEach(a => { if(a.playState !== 'running'){ if(a.playState === 'idle') a.currentTime = a._t; a.play(); } });
-const sehen = () => { for(const s of svgs){ const w = !sicht(s); if(w !== !!s._weg) w ? halt(s) : los(s); s._weg = w; } for(const [a, r] of an){ const t = a.effect && a.effect.target; r.weg = !!t && (!sicht(t) || t.matches(RUHT)); } };
+const sehen = () => { for(const s of svgs){ const w = !sicht(s); if(w !== !!s._weg) w ? halt(s) : los(s); s._weg = w; } for(const [a, r] of an) r.weg = !!(a.effect && a.effect.target) && !sicht(a.effect.target); };
 function scan(){ if(!api.on) return; raum(); sehen();
 for(const e of document.querySelectorAll('#stage ' + SEL.replace(/,/g, ',#stage '))){ const s = e.ownerSVGElement; if(!s || s._tk || s._pfKeep || s._c3still || ap0.call(s)) continue; s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); if(!s._bg && s.matches(BG)) flink(s); }
 for(const s of document.querySelectorAll(BG)) if(s._fl && !s._tk && !s._pfKeep && !s._c3still && !ap0.call(s)){ s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); s._weg = false; los(s); }
-for(const a of document.getAnimations()) if(a.playState === 'running' && !an.has(a) && stufe(a)) nimm(a); }
-function nimm(a){ const t = a.currentTime; if(t == null) return; a.pause(); a.currentTime = t; an.set(a, {t:+t, l:kl.get(a) === 1}); }
+for(const a of document.getAnimations()) if(a.playState === 'running' && !an.has(a) && schwer(a)) nimm(a); }
+function nimm(a){ const t = a.currentTime; if(t == null) return; a.pause(); a.currentTime = t; an.set(a, {t:+t}); }
 
 api.lauf = L => { if(api.on) for(const a of L) try { if(an.has(a) || a.playState !== 'running') continue; nimm(a); const r = an.get(a); if(r) r.ende = a.effect.getComputedTiming().endTime; } catch(e){} };
 function tick(){ const now = performance.now(); let dt = Math.min(250, now - last); last = now;
 
 mittel += (dt - mittel) * .05; if(mittel > 45){ lahm = 1; bis = now + 20000; } else if(lahm && now > bis) lahm = 0; api.lahm = lahm; setTimeout(tick, G - (performance.now() % G) + 1); if(document.hidden || !api.on) return; if(api.n++ % 15 === 0) scan();
 if(lahm){ rest += dt; if(Math.round(now / G) % 2) return; dt = Math.min(400, rest); rest = 0; }
-const zwei = !lahm && Math.round(now / G) % 2;
 for(const s of svgs){ if(!s.isConnected || !s._tk){ svgs.delete(s); if(!s.isConnected){ if(s._tk) un0.call(s); halt(s); } s._tk = 0; continue; }
-if(s._spOwn || s._weg) continue; if(!ap0.call(s)) pa0.call(s); s._tt += dt / 1000; if(!(zwei && s._lang)){ s.setCurrentTime(s._tt); if(s._op) blinke(s); } }
-for(const [a, r] of an){ if(a.playState !== 'paused'){ an.delete(a); continue; } if(r.weg && !r.ende) continue; r.t += dt * a.playbackRate; if(zwei && r.l) continue; if(r.ende && r.t >= r.ende){ an.delete(a); a.finish(); continue; } a.currentTime = r.t; } }
+if(s._spOwn || s._weg) continue; if(!ap0.call(s)) pa0.call(s); s._tt += dt / 1000; { s.setCurrentTime(s._tt); if(s._op) blinke(s); } }
+for(const [a, r] of an){ if(a.playState !== 'paused'){ an.delete(a); continue; } if(r.weg && !r.ende) continue; r.t += dt; if(r.ende && r.t >= r.ende){ an.delete(a); a.finish(); continue; } a.currentTime = r.t; } }
 { const st = document.createElement('style'); st.textContent = '#stage.hw-zu>#titleScreen{visibility:hidden!important}#stage.rm-zu>:is(#arena,#wall,#floor,#spLink,#drawPile,#discardPile,#leftDock,#handOwner,#hand,#endTurn){visibility:hidden!important}#stage.rm-zu #ltFx{display:none!important}#stage.rm-zu>#roomScreen{backdrop-filter:none!important}'; document.head.appendChild(st);
 for(const r of [document.getElementById('roomScreen'), document.getElementById('titleScreen')]) if(r) new MutationObserver(() => raum(true)).observe(r, {attributes:true, attributeFilter:['class', 'style']}); }
 last = performance.now(); setTimeout(tick, G);
@@ -93395,6 +93392,62 @@ const i = new Image(+s.getAttribute('width') + 2 * RAND, +s.getAttribute('height
 document.head.insertAdjacentHTML("beforeend", "<style>.hsw>.hsw-fig{flex:none;display:block;margin:-8px;pointer-events:none}</style>");
 window.LEICHT = {L, weg, her};
 }
+
+</script><script>
+
+
+
+
+const FIGBILD = (() => {
+const {baked, put, time} = HR6.intern, MAX = 200e6, MAXF = 64e6, RUHE = 700, B = new Map(), ON = new Set(), UI = new WeakMap();
+const api = {on:true, B, ON, wach:() => { for(const s of [...ON]) aus(s); }}; let calm = 0, sum = 0, dran = null;
+const st = document.createElement('style'); st.textContent = '.fb-on>svg.hr-fig{visibility:hidden!important}.fb-on>svg.hr-fig *{visibility:hidden!important}.shs-face{position:relative}.fb-cv{position:absolute;pointer-events:none;display:block;max-width:none}'; document.head.append(st);
+const PR = ['opacity', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'fill-opacity', 'mix-blend-mode', 'display', 'filter'];
+const ruhig = () => !document.hidden && api.on && !(typeof FASTFWD !== 'undefined' && FASTFWD) && !PREVIEW && !qRunning && !Q.length && S.runActive && (S.phase === 'hero' || !(S.enemies || []).some(e => !e.dead));
+
+function ui(svg){ let u = UI.get(svg); if(u) return u; u = {key:null, at:performance.now()}; UI.set(svg, u);
+new MutationObserver(M => { if(!ON.has(svg)){ M = M.filter(m => !(m.attributeName === 'style' && m.target !== svg && m.target.dataset && m.target.dataset.hp)); if(!M.length) return; } if(M.some(m => m.type === 'childList' || m.target === svg || m.attributeName !== 'style')) u.key = null; u.at = performance.now(); aus(svg); }).observe(svg, {subtree:true, childList:true, attributes:true});
+if(svg.parentNode) new MutationObserver(M => { if(M.some(m => [...m.addedNodes, ...m.removedNodes].some(n => n !== u.cv && !(n.classList && n.classList.contains('lt-sh'))))){ u.at = performance.now(); aus(svg); } }).observe(svg.parentNode, {childList:true});
+return u; }
+const frei = (svg, h, u) => { if(!svg.isConnected || h.mini || svg._soft || svg._frz || svg.dataset.static || performance.now() - u.at < RUHE) return false; const p = svg.parentNode; if(!p || p.querySelectorAll(':scope>svg.hr-fig').length !== 1 || svg.closest('.dead,.dying,.hatk')) return false;
+return !svg.getAnimations({subtree:true}).some(a => a.playState !== 'finished'); };
+function vorlage(svg, h){ const c = svg.cloneNode(true), a = svg.getElementsByTagName('*'), b = c.getElementsByTagName('*'), x = [];
+for(let i = 0; i < a.length; i++) if(a[i].getAttribute('class') && !(a[i].dataset.hp && a[i].getAttribute('class') === '')){ const s = getComputedStyle(a[i]); const fl = a[i].classList.contains('lt-kf') && parseFloat(s.getPropertyValue('--o')); for(const p of PR){ const v = p === 'stroke-opacity' && fl ? String(fl * .87) : s.getPropertyValue(p); if(v && (p !== 'opacity' || !a[i].dataset.hp)) b[i].style.setProperty(p, v); } }
+c.removeAttribute('style'); c.removeAttribute('class'); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); for(const e of c.querySelectorAll('[data-hp]')){ const t = h.b.find(q => q.e.dataset.hp === e.dataset.hp); if(t) x.push({e, t:t.t, id:-1}); } put({b:x}, 0); return {c, b:x}; }
+const mass = svg => { const r = svg.getBoundingClientRect(), d = devicePixelRatio || 1, v = svg.viewBox.baseVal, M = svg.getScreenCTM(), mir = !!M && M.a < 0, l = mir ? -r.right * d : r.left * d; return {r, d, l, mir,
+k:r.width * d / v.width, fx:Math.round((l % 1 + 1) % 1 * 4) / 4 % 1, fy:Math.round((r.top * d % 1 + 1) % 1 * 4) / 4 % 1}; };
+function schluessel(svg, h, u){ const m = mass(svg), g = m.k.toFixed(3) + '|' + m.fx + '|' + m.fy; if(u.key && u.g === g) return u.key; const V = vorlage(svg, h), I = {}; let n = 0, x = 7; const t = new XMLSerializer().serializeToString(V.c).replace(/(\bid="|url\(&quot;#|url\(#|href="#)([^")&]+)/g, (q, a, b) => a + (I[b] = I[b] || ++n));
+for(let i = 0; i < t.length; i++) x = Math.imul(x ^ t.charCodeAt(i), 16777619); u.V = V; u.g = g; return u.key = svg.dataset.hr + '|' + g + '|' + h.N + '|' + (x >>> 0) + '|' + t.length; }
+const laden = async t => { const u = URL.createObjectURL(new Blob([t], {type:'image/svg+xml'})), i = new Image(); i.src = u; try { await i.decode(); } finally { URL.revokeObjectURL(u); } return i; };
+const pause = ms => new Promise(r => setTimeout(r, ms)), leer = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+const text = (V, i, x, y, w, h, W, H) => { put(V, i); const c = V.c; c.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); c.setAttribute('width', W); c.setAttribute('height', H); return new XMLSerializer().serializeToString(c); };
+
+async function backe(svg, h, u, key){ const V = u.V, v = svg.viewBox.baseVal, m = mass(svg), N = h.N, E = {F:[], bytes:0, N}, ok = () => svg.isConnected && u.key === key;
+const warte = async () => { while(ok() && (!ruhig() || performance.now() - calm < 300)) await pause(200); await leer(); return ok(); };
+
+const P = 45, z = .5, cw = Math.ceil((v.width + 2 * P) * z), ch = Math.ceil((v.height + 2 * P) * z), cv = document.createElement('canvas'), cx = (cv.width = cw, cv.height = ch, cv.getContext('2d', {willReadFrequently:true})); let x0 = cw, y0 = ch, x1 = 0, y1 = 0;
+for(let i = 0; i < 12; i++){ if(!await warte()) return; cx.drawImage(await laden(text(V, Math.floor(i * N / 12), v.x - P, v.y - P, v.width + 2 * P, v.height + 2 * P, cw, ch)), 0, 0); }
+{ const D = cx.getImageData(0, 0, cw, ch).data; for(let y = 0; y < ch; y++) for(let x = 0; x < cw; x++) if(D[(y * cw + x) * 4 + 3] > 2){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; } } if(x1 <= x0) return;
+const L = Math.floor((x0 / z - P - 5) * m.k + m.fx), T = Math.floor((y0 / z - P - 5) * m.k + m.fy), W = Math.ceil(((x1 + 1) / z - P + 5) * m.k + m.fx) - L, H = Math.ceil(((y1 + 1) / z - P + 5) * m.k + m.fy) - T;
+E.bytes = W * H * 4 * N; if(E.bytes > MAXF){ E.zu = 1; B.set(key, E); return; } while(sum + E.bytes > MAX){ const o = [...B].find(([k, q]) => q.F.length && ![...ON].some(s => UI.get(s).an === k)); if(!o){ E.zu = 1; B.set(key, E); setTimeout(() => B.delete(key), 60000); return; } o[1].F.forEach(b => b.close()); sum -= o[1].bytes; B.delete(o[0]); }
+sum += E.bytes; const id = []; for(let i = 0; i < N; i++){ if(!await warte()){ E.F.forEach((b, j) => id[j] === j && b.close()); sum -= E.bytes; return; }
+E.F.push(await createImageBitmap(await laden(text(V, i, v.x + (L - m.fx) / m.k, v.y + (T - m.fy) / m.k, W / m.k, H / m.k, W, H)))); id.push(i); }
+Object.assign(E, {L, T, W, H, fx:m.fx, fy:m.fy}); B.set(key, E); }
+function ein(svg, h, u, E, key){ const p = svg.parentNode, m = mass(svg), pr = p.getBoundingClientRect(), s = pr.width / p.offsetWidth; if(!(s > 0)) return; const c = u.cv || (u.cv = document.createElement('canvas')), cs = getComputedStyle(svg), x = Math.floor(m.l + .125) + E.L, y = Math.floor(m.r.top * m.d + .125) + E.T;
+c.className = 'fb-cv'; if(c.width !== E.W || c.height !== E.H){ c.width = E.W; c.height = E.H; } c.style.cssText = `left:${((x / m.d - (m.mir ? -pr.right : pr.left)) / s - p.clientLeft).toFixed(3)}px;top:${((y / m.d - pr.top) / s - p.clientTop).toFixed(3)}px;width:${(E.W / m.d / s).toFixed(3)}px;height:${(E.H / m.d / s).toFixed(3)}px;opacity:${cs.opacity};filter:${cs.filter};z-index:${cs.zIndex}`;
+if(getComputedStyle(p).position === 'static') return; if(c.parentNode !== p) svg.after(c); const g = c.getContext('2d'); let l = -1; u.an = key; u.w = m.r.width; B.delete(key); B.set(key, E);
+h.bild = i => { if(i === l) return; l = i; g.clearRect(0, 0, E.W, E.H); g.drawImage(E.F[i], 0, 0); }; h.bild(Math.floor(time(svg, HR6.FIG[svg.dataset.hr]) / HR6.FIG[svg.dataset.hr].T * h.N) % h.N); p.classList.add('fb-on'); ON.add(svg); }
+function aus(svg){ if(!ON.delete(svg)) return; const u = UI.get(svg), h = svg._hb; u.an = null; if(h){ h.bild = null; const fig = HR6.FIG[svg.dataset.hr]; h.vis = true; if(fig) put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); } if(u.cv){ if(u.cv.parentNode) u.cv.parentNode.classList.remove('fb-on'); u.cv.remove(); } u.wart = 1; }
+api.aus = svg => { const u = svg && UI.get(svg); if(u) u.at = performance.now(); if(svg) aus(svg); };
+function schau(){ try { if(!ruhig()){ calm = performance.now(); if(ON.size) api.wach(); return; } if(performance.now() - calm < RUHE) return;
+for(const svg of ON){ const u = UI.get(svg); if(!svg.isConnected || Math.abs(svg.getBoundingClientRect().width - u.w) > .3 || svg.closest('.hatk,.dead')) aus(svg); }
+for(const svg of document.querySelectorAll('#playerSide .unit.player .sprite>svg.hr-fig,#roomScreen .cpx-fig>svg.hr-fig,.shs-face>svg.hr-fig')){ const h = svg._hb; if(!h || !h.vis || ON.has(svg)) continue; const u = ui(svg); if(!frei(svg, h, u)) continue; const k = schluessel(svg, h, u), E = B.get(k); if(E){ if(!E.zu) ein(svg, h, u, E, k); } else if(!dran){ dran = k; backe(svg, h, u, k).catch(e => { api.err = String(e); }).then(() => { dran = null; }); } } } catch(e){ api.err = String(e && e.stack || e); } }
+setInterval(schau, 150);
+for(const n of ['play', 'soft', 'stop', 'swap']){ const f = HR6[n]; HR6[n] = function(svg){ if(svg && n !== 'soft') api.aus(svg); return f.apply(this, arguments); }; }
+{ const _d = dispatch; dispatch = function(){ api.wach(); return _d.apply(this, arguments); }; }
+addEventListener('resize', api.wach); return api;
+})();
+window.FIGBILD = FIGBILD;
 
 </script><script>
 
