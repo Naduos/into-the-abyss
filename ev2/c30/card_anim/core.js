@@ -224,7 +224,7 @@ const CANIM = window.CANIM = (() => {
   function state(key){ const d = CARDS[key] || {}, w = d.spec || d.char; if(w && DEF[w] && DEF[w][key]) return 'eigen'; if(OLD[key]) return 'eigen'; const S0 = HATK.SPEC[d.spec]; if(S0 && S0.card){ const f = k => { const q = CARDS[k], s = stats({key:k, id:'x', gems:[]}); if(!(s.dmg || s.dmgMax || q.type === 'attack')) return null; const kind = s.aoe ? 'area' : s.atkType === 'pierce' ? 'pierce' : s.atkType === 'splash' ? 'splash' : (s.hitsMax || s.hits || 1) > 1 ? 'multi' : 'single'; try { return S0.card(q.name.toLowerCase().replace(/[^a-z]+/g, ''), kind, q, {spec:d.spec, status:{}}); } catch(x){ return null; } }, me = f(key); if(!me) return 'allgemein';
       return Object.keys(CARDS).some(k => k !== key && CARDS[k].spec === d.spec && f(k) === me) ? 'geteilt' : 'eigen'; } return 'allgemein'; }
   const OLD = {};                                             // ältere eigene Animationen außerhalb von HATK: key -> Fundstelle (CANIM.old)
-  const warm = h => { const s = svgOf(h); if(s && s.dataset.hr && HR6.job) HR6.job((function*(){ if(s.isConnected) yield* innerG(s); })()); };
+  const warm = h => { const s = svgOf(h); if(s && s.dataset.hr && HR6.job) HR6.job((function*(){ if(s.isConnected) yield* innerG(s); })(), 1); };
   return {warm, free, sweep, quiet, cast, reg, vary, pose, keys, dist, base:baseClips, more, state, old:o => Object.assign(OLD, o), DEF, PS, G, OL, n, lerp, cl, clear, find, LIVE, again, plain, rimF, covers};
 })();
 /* Verdeckte Flaechen je Held (innerG) kurz nach Rundenbeginn vorab rechnen, in Happen unter 4 ms; sonst haengt die erste Karte jedes Helden */

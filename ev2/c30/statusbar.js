@@ -151,17 +151,21 @@ function srFit(u){
     if(c.style.left !== l) c.style.left = l; if(c.style.top !== t) c.style.top = t; }
 }
 /* Schadensvorschau und Zusatzanzeigen ueber den Helden: benachbarte duerfen sich nicht beruehren, sonst werden sie gerade so weit verkleinert */
-let srStackQ = 0;
+let srStackQ = 0, srStackM = null;
 function srStackFit(){
   if(srStackQ || PREVIEW) return;
   srStackQ = requestAnimationFrame(() => { srStackQ = 0; try {
     const st = document.getElementById('stage'), sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
     const L = heroList().filter(h => h.el && h.el.offsetParent && !h.dead).map(h => h.el.querySelector('.hudstack')).filter(Boolean).flatMap(s => [...s.children]).filter(c => c.offsetParent && c.offsetWidth);
+    /* Steht alles genau so wie nach dem letzten Einpassen, bleibt es dabei: kein Zuruecksetzen, kein zweites Layout */
+    const lage = () => x0 + '|' + sc + L.map(c => { const r = c.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom, c.style.zoom].join(); }).join('|');
+    if(srStackM && srStackM.L.length === L.length && srStackM.L.every((c, i) => c === L[i]) && srStackM.k === lage()) return;
     const z0 = L.map(c => { const z = c.style.zoom; if(z) c.style.zoom = ''; return z; });
     const B = L.map(c => c.getBoundingClientRect()), f = L.map(() => 1);
     for(let i = 0; i < L.length; i++){ const a = B[i], ca = (a.left + a.right) / 2; if(ca - a.width / 2 < x0 + 3 * sc) f[i] = Math.min(f[i], (ca - x0 - 3 * sc) / (a.width / 2));
       for(let j = 0; j < L.length; j++){ const b = B[j]; if(i === j || L[i].parentNode === L[j].parentNode || a.top >= b.bottom || b.top >= a.bottom) continue; const cb = (b.left + b.right) / 2, soll = (a.width + b.width) / 2 + 3 * sc, ist = Math.abs(ca - cb); if(ist < soll) f[i] = Math.min(f[i], (ist - 3 * sc) / (soll - 3 * sc)); } }
     L.forEach((c, i) => { const v = f[i] < .995 ? Math.max(.7, f[i]).toFixed(3) : ''; if(c.style.zoom !== v) c.style.zoom = v; });
+    srStackM = {L, k:lage()};
   } catch(e){ console.error(e); } });
 }
 { const _ui = updateIncoming; updateIncoming = function(){ const r = _ui.apply(this, arguments); srStackFit(); return r; }; }

@@ -27,7 +27,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
   const busy = svg => svg && svg._hrk && performance.now() < svg._hrk.t ? svg._hrk.r : 0;
   const hold = (svg, k, ms) => { svg._hrk = {k, r:rank(k), t:performance.now() + ms}; };
   function play(h, name, o = {}){ const svg = svgOf(h); if(!svg || h.dead || off()) return 0; const r = o.rank || rank(name); if(busy(svg) > r) return 0;
-    const ms = HR6.play(svg, name, {ev:k => { if(!o.mute) say(h.spec, k); fx(h, name, k); if(o.ev) o.ev(k); }}); if(ms){ hold(svg, name, ms); svg._hrk.r = r; } return ms; }
+    const ms = HR6.play(svg, name, {spaet:o.spaet, ev:k => { if(!o.mute) say(h.spec, k); fx(h, name, k); if(o.ev) o.ev(k); }}); if(ms){ hold(svg, name, ms); svg._hrk.r = r; } return ms; }
   /* ---------- Figur und Zustand ---------- */
   function keyOf(u){ const s = u.spec; if(!s) return '';
     if(s === 'acolyte') return 'acolyte_' + Math.max(0, Math.min(4, corruptStage(u) || 0));
@@ -67,7 +67,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
     const l = c.length > 1 ? c.filter(k => k !== h._hrLast) : c, k = l[Math.floor(Math.random() * l.length)]; h._hrLast = k; HR6.soft(svg, k, () => { if(svgOf(h) === svg && play(h, k, {rank:1}) && svg._hr && typeof TAKT !== 'undefined') TAKT.lauf(svg._hr.an); }); return null; }
   /* ---------- Angriff, Treffer ---------- */
   function strike(h, area){ if(!h || own.has(h.spec)) return; const n = performance.now(); if(n - (h._hrAtk || 0) < 260) return; if(play(h, area ? 'cast' : 'atk', {mute:1})) h._hrAtk = n; }
-  function hurt(h, d){ const n = performance.now(); if(n - (h._hrHurt || 0) < 200) return; if(play(h, d >= h.maxHp * .15 ? 'hurtBig' : 'hurt', {mute:1})) h._hrHurt = n; }
+  function hurt(h, d){ const n = performance.now(); if(n - (h._hrHurt || 0) < 200) return; if(play(h, d >= h.maxHp * .15 ? 'hurtBig' : 'hurt', {mute:1, spaet:1})) h._hrHurt = n; }
   { const _f = gxAtkFlush; gxAtkFlush = function(q){ const r = _f.apply(this, arguments); try { if(q && q.h && q.h.hero) strike(q.h, q.ts && q.ts.length > 1); } catch(e){} return r; }; }
   { const _d = dealDamage; dealDamage = function(t){ const f = t && t.hero && !t.dead && !off(), hp = f ? t.hp : 0, bl = f ? t.block || 0 : 0, r = _d.apply(this, arguments); try { if(f && !t.dead){ const d = hp - t.hp; if(d > 0) hurt(t, d); else if(bl > (t.block || 0)) hurt(t, 0); } } catch(e){} return r; }; }
   { const _s = summonServant; summonServant = function(h){ const r = _s.apply(this, arguments); try { if(!PREVIEW && h && h.el && h.spec === 'tidecaller') play(h, 'cast', {mute:1}); } catch(e){} return r; }; }   // Diener rufen

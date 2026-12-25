@@ -145,6 +145,8 @@ const LTFX = (() => {
   function crop(c, H = root.offsetHeight || 720, Y = 0){ const w = c.width, h = c.height, d = c._x.getImageData(0, 0, w, h).data; let x0 = w, x1 = -1, y0 = h, y1 = -1; for(let j = 0; j < h; j += 2) for(let i = 0; i < w; i += 2) if(d[(j * w + i) * 4 + 3] > 2){ if(i < x0) x0 = i; if(i > x1) x1 = i; if(j < y0) y0 = j; if(j > y1) y1 = j; } if(x1 < 0) return c;
     x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(w, x1 + 3); y1 = Math.min(h, y1 + 3); const q = cv(x1 - x0, y1 - y0); q._x.drawImage(c, -x0, -y0); q.className = c.className; q.style.cssText = `left:${x0 / w * 100}%;top:${Y + y0 / h * H}px;width:${(x1 - x0) / w * 100}%;height:${(y1 - y0) / h * H}px`; return q; }
   let bld = 0; async function build(){ bld++; try { await build0(); } finally { bld--; } }
+  /* Neues Licht mitten im Kampf (Sonne der Khepri, Bosswechsel) in Stuecken: sonst 100 ms am Stueck. Alles blendet ohnehin ueber 1,1 s ein */
+  const luft = () => new Promise(r => setTimeout(r, 0));
   async function build0(){
     clear(!!scene && scene.id === sceneId() && scene.lvl === lvl()); if(!lvl() || !wall() || !wall().querySelector('.abg')) return; const my = tok, F = frame(), hi = lvl() > 1, L = sources(), id = sceneId(), tone = TONE[S.biome] && !/^(citram|deep)$/.test(id) ? TONE[S.biome] : TONE[id] || TONE.night;
     const tw = k => (TW[wall().dataset.bgvar] || {})[k] || 1; root = document.createElement('div'); root.id = 'ltFx'; const fl = $1('#floor'); fl.after(root); root.innerHTML = `<div class="lt-l lt-shade" style="background:${S.biome === 'mountain' ? 'rgb(20,48,150)' : `rgb(${tone.sh})`}"></div>`;
@@ -166,7 +168,7 @@ const LTFX = (() => {
         else if(sky && sky.sky) S1.push({x:sky.x - 60, y:30, rx:330, ry:90, c:sky.c, a:.26 * tw('fl')}); else if(main && main.t === 'clock') P.push({x:main.x, y:6, rx:260, ry:60, c:colOf(main), a:.26}); else if(main && main.t === 'vortex') P.push({x:main.x, y:6, rx:330, ry:80, c:colOf(main), a:.3});
         if(id === 'citram'){ P.push({x:640, y:-6, rx:1100, ry:34, c:'#ff9a52', a:.42});
           if(hi && !calm()){ const flat = new Float32Array(W * 300).fill(1), c = floorLight(flat, [50, 420, 830, 1190, -90].map((x, i) => ({x:x < 0 ? 1280 + x : x, y:2, rx:92 - i % 2 * 14, ry:44, c:'#ffa548', a:.4})), 215), t = cv(W, 110); t._x.drawImage(c, 0, 0); const w2 = document.createElement('div'); w2.className = 'lt-sw'; const svg = wall().querySelector('.abg'); w2.style.cssText = `top:${fTop}px;background-image:url(${t.toDataURL()});animation-delay:-${((svg && svg.getCurrentTime && svg.getCurrentTime()) || 0) % 18}s`; root.appendChild(w2); } }
-        const e = add(S1, 'lt-in'); if(e) e.classList.add('lt-sunf'); add(P, 'lt-in'); add(Q, 'lt-gf'); } }
+        const e = add(S1, 'lt-in'); if(e) e.classList.add('lt-sunf'); await luft(); if(my !== tok) return; add(P, 'lt-in'); await luft(); if(my !== tok) return; add(Q, 'lt-gf'); await luft(); if(my !== tok) return; } }
     /* 2. Feuer und Schmelze flackern (eigene kleine Ebenen, nur opacity/transform) */
     fires.forEach((q, i) => { const k = KIND[q.t], R = radOf(q), hw = R * (q.w > q.h * 2 ? 1.5 : 1), hh = R * 2, c = cv(hw * 2 * z, hh * z); c._x.scale(z, z); c._x.translate(hw - q.x, R - q.y); glow(c._x, q, R, colOf(q), k, fTop); c.className = 'lt-g'; c.style.cssText = `left:${q.x - hw}px;top:${q.y - R}px;width:${hw * 2}px;height:${hh}px;transform-origin:${hw}px ${R}px;animation-delay:-${(i * .83).toFixed(2)}s;animation-duration:${(2.1 + i % 3 * .37).toFixed(2)}s`; root.appendChild(c); });
     /* 3. bewegte Quellen: Schein in dieselbe Gruppe der Zeichnung */
@@ -180,7 +182,7 @@ const LTFX = (() => {
           if(hi){ const bw = document.createElement('div'); bw.className = 'lt-l lt-in lt-bw'; const b = crop(R.b); b.className = 'lt-b'; bw.appendChild(b); wrap.appendChild(bw); requestAnimationFrame(() => bw.classList.add('on'));
             const dw = document.createElement('div'); dw.className = 'lt-l lt-dw'; R.dust.slice(0, 2).forEach(([u, v], i) => { const d = document.createElement('i'), sh = []; d.className = 'lt-d'; for(let n = 0; n < 5; n++){ const A = n * 2.4 + i, r = 34 + n * 21; sh.push(`${Math.round(Math.cos(A) * r * 1.3)}px ${Math.round(Math.sin(A) * r)}px 0 ${n % 2 ? .3 : -.3}px rgba(255,251,224,${(1 - n * .14).toFixed(2)})`); } d.style.cssText = `left:${u}px;top:${v}px;box-shadow:${sh.join()};animation-duration:${11 + i * 3.4}s;animation-delay:-${i * 6}s`; dw.appendChild(d); }); wrap.appendChild(dw); } } }
       requestAnimationFrame(() => a.classList.add('on')); if(hi) cloudInit(); }
-    root.classList.toggle('rest', !inFight()); ecoApply(); units(true); clearTimeout(tFl); tFl = setTimeout(flick, 600); if(dbg) debug(true);
+    root.classList.toggle('rest', !inFight()); ecoApply(); await luft(); if(my !== tok) return; units(true); clearTimeout(tFl); tFl = setTimeout(flick, 600); if(dbg) debug(true);
   }
   function glow(x, q, R, c, k, fTop){ const lw = Math.max(1, q.w / Math.max(18, q.h)); x.save(); x.translate(q.x, q.y); if(lw > 2.2) x.scale(Math.min(1.5, 1 + (lw - 1) * .08), .8); blob(x, 0, 0, R, c, k.a, Math.min(q.w, q.h) / 2); x.restore();
   }

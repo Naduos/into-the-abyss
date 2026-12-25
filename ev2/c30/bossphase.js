@@ -61,8 +61,8 @@ function bphBase(e, ph){
         if(bphPhased(u)){ sp = pa; rc = cur.getBoundingClientRect(); if(!rc.width) sp = null; } } } catch(x){ sp = null; }
     const r = _rw.apply(this, arguments);
     if(sp) try { if(nu.parentNode === sp){ sp.querySelectorAll(':scope > svg.bph-old').forEach(o => o.remove());
-        const z = sp.getBoundingClientRect().width / Math.max(1, sp.offsetWidth) || 1;
         cur.classList.add('bph-old'); cur.style.left = '0px'; cur.style.top = '0px'; nu.after(cur);
+        const z = sp.getBoundingClientRect().width / Math.max(1, sp.offsetWidth) || 1;   // erst schreiben, dann alles auf einmal messen: ein Layout weniger je Bosswechsel
         const a = cur.getBoundingClientRect(), b = nu.getBoundingClientRect(), t = b.width ? b : rc;   // genau auf das neue Bild legen
         cur.style.left = ((t.left - a.left) / z) + 'px'; cur.style.top = ((t.top - a.top) / z) + 'px';
         cur.style.width = (rc.width / z) + 'px'; cur.style.height = (rc.height / z) + 'px';

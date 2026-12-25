@@ -167,7 +167,7 @@ window.KFX = (() => {
   /* Block hält oder bricht: gemerkt beim Ausrechnen, gezeigt zusammen mit der Zahl (bei Heldenangriffen erst beim Aufprall) */
   let REC = null; const within = (r, f) => { const p = REC; REC = r; try { return f(); } finally { REC = p; } };
   function damage(f, me, a){ const t = a[0]; if(PREVIEW || !t || !t.el || !(t.block > 0)) return within(null, () => f.apply(me, a)); const b0 = t.block, old = new Set(t._dq || []); let b1 = null; const r = {u:t, b0, b1:() => b1 == null ? t.block : b1}, v = within(r, () => f.apply(me, a)); b1 = t.block; if(b1 < b0) for(const q of t._dq || []) if(!old.has(q) && !q.done){ const g = q.fn; q.fn = function(){ return within(r, () => g.apply(this, arguments)); }; } return v; }
-  setTimeout(PR, 1200);
+  setTimeout(PR, 1200); setTimeout(FNT, 1500);   // Schriftname vorab: beim ersten Treffer erzwang er sonst einen vollen Stil-Lauf
   return {carry, chinY:u => { const c = chin(u); return c.up; }, PIX, bake:PR, frame, body, pose, heal, block, guard, buff, kind, dodge, dodged, vanish, appear, sync, dot, float, WORDS, damage, isVan, BF, COUNT, mem};
 })();
 

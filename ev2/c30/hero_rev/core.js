@@ -137,8 +137,8 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true); return {N, fr, T:tracks(fr)}; })()), {N, fr, T} = F, o = {N, k:{}};
     for(const k in T){ if(!T[k][0]) continue; const v = []; let ref = null, id = -1; for(let i = 0; i < N; i++){ const q = fr[i][k], m = [q.P ? q.P[0] : 0, q.P ? q.P[1] : 0, (q.a || 0) * .7, (q.k || 0) * 1.2, (q.sx == null ? 1 : q.sx) * 60, (q.sy == null ? 1 : q.sy) * 60, (q.op == null ? 1 : q.op) * 3];
         if(!ref || m.some((x, j) => Math.abs(x - ref[j]) * (j < 6 ? z : 1) > .06)){ ref = m; id = i; } v.push(id); } o.k[k] = {v, q:T[k]}; }
-    /* ruhig: kein Teil wandert in zwei Schritten mehr als 2 Einheiten (rund 1,5 px). Abgedunkelte, wartende Helden mit so ruhiger Haltung reicht jeder zweite Schritt */
-    if(M.ruhig == null){ M.ruhig = true; for(const k in T) for(let i = 0; i + 2 <= N; i++){ const a = fr[i][k], b = fr[i + 2][k]; if(a && b && a.P && (a.op == null || a.op > .1) && (b.op == null || b.op > .1) && len(a.P, b.P) + Math.abs((a.a || 0) - (b.a || 0)) * .25 > 2) M.ruhig = false; } } return o; })()); }, ZS = [.13, .2, .28, .4, .6], zOf = svg => { const w = svg.getBoundingClientRect().width / 150; return w > 0 && ZS.find(z => z >= w) || 1; };
+    /* ruhig: kein Teil wandert in zwei Schritten mehr als 2 Einheiten (rund 1,5 px). Abgedunkelte, wartende Helden mit so ruhiger Haltung reicht jeder zweite Schritt; ebenso den kleinen Figuren der Heldenwahl, wenn der doppelte Schritt dort unter 1 px bleibt (weit x Massstab) */
+    if(M.weit == null){ M.weit = 0; for(const k in T) for(let i = 0; i + 2 <= N; i++){ const a = fr[i][k], b = fr[i + 2][k]; if(a && b && a.P && (a.op == null || a.op > .1) && (b.op == null || b.op > .1)) M.weit = Math.max(M.weit, len(a.P, b.P) + Math.abs((a.a || 0) - (b.a || 0)) * .25); } } return o; })()); }, ZS = [.13, .2, .28, .4, .6], zOf = svg => { const w = svg.getBoundingClientRect().width / 150; return w > 0 && ZS.find(z => z >= w) || 1; };
   const put = (h, i) => { for(const b of h.b){ const id = b.t.v[i]; if(id === b.id) continue; b.id = id; const q = b.t.q[id]; if(q.transform !== b.tr) b.e.style.transform = b.tr = q.transform; if(q.opacity !== b.op) b.e.style.opacity = b.op = q.opacity; } };
   const time = (svg, fig) => (now() + (+svg.dataset.hoff || 0)) % fig.T;
   function tick(force){ const L = live; if(!L) return; clearTimeout(L.tm); if(document.hidden) return; L.n++;
@@ -148,7 +148,7 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
     for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, z:1, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n, par:L.p = (L.p || 0) + 1, mini:!!svg.closest('#heroSwitch')}; if(h.mini){ put(h, 0); h.vis = false; }   // Mini-Figuren der Heldenleiste (18 px): Standbild wie vor dem Umbau, Atmen ist dort nicht zu sehen
       if(!fig._hd && !fig._hq){ fig._hq = 1; job(hardG(fig)); } }
       if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
-      if(L.n % 8 === 0 || h.halb == null) h.halb = fig._bk.ruhig && !!svg.closest('.unit.player.idle,.cpx-hero:not(.cur)'); if(h.halb && (L.n + h.par) % 2) continue;
+      if(L.n % 8 === 0 || h.halb == null) h.halb = fig._bk.weit <= 2 && !!svg.closest('.unit.player.idle,.cpx-hero:not(.cur)') || fig._bk.weit * h.z <= 1 && !!svg.closest('.hs-art'); if(h.halb && (L.n + h.par) % 2) continue;
       put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
     L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
   const wach = () => { if(live){ live.n = -1; tick(); } };   // Buehne wieder sichtbar: gleich neu pruefen statt erst nach 8 Schritten
@@ -159,19 +159,26 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   const phase = svg => { if(live) return time(svg, FIG[svg.dataset.hr]); for(const e of svg.querySelectorAll('[data-hp]')){ const a = e.getAnimations && e.getAnimations().find(x => x.animationName); if(a && a.currentTime != null) return a.currentTime / 1000; } return 0; };
   /* Clip auf einem SVG abspielen. o.end = nur Endbild (Tod nach Neuaufbau), o.hold = Endbild halten. Liefert Dauer in ms (0 = nichts). ev(name) wird zu den im Clip genannten Zeiten gerufen (Klang, Bodeneffekte). */
   function play(svg, name, o = {}){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl) return 0; const hold = o.hold || cl.hold; if(still() && !hold) return 0;
-    const ms = cl.D * 1000, end = o.end || still(), sf = svg._soft; let an = [], late = 0;
+    const ms = cl.D * 1000, end = o.end || still(), sf = svg._soft; let an = [], late = 0, sp = 0;
     if(sf && sf.ok && sf.name === name && !end && !hold && !o.fps && Math.abs(now() - sf.at) < .25){ svg._soft = null; stop(svg); an = sf.an; late = now() - sf.at; }   // vorgerechnet: laeuft schon im Takt
-    else { stop(svg); const T = tracks(frames(fig, cl, phase(svg) % fig.T, o.fps || 24)), H = hard(fig);
-      svg.querySelectorAll('[data-hp]').forEach(e => { const q = T[e.dataset.hp]; if(!q || !q[0]) return; if(!end) step(q, H, e.dataset.hp); const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); an.push(a); }); }
-    svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, Math.max(0, (t - late) * 1000)))}; return ms; }
+    else { stop(svg); const ph = phase(svg) % fig.T, los = z => { const T = tracks(frames(fig, cl, ph, o.fps || 24)), H = hard(fig);
+        for(const e of svg.querySelectorAll('[data-hp]')){ const q = T[e.dataset.hp]; if(!q || !q[0] || ruht(svg, e, q, hold)) continue; if(!end) step(q, H, e.dataset.hp); const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); if(z) a.startTime = z; an.push(a); } };
+      /* spaet: Treffer. Rechnen und Anlegen in der naechsten Aufgabe statt mitten im Schaden; lag schon ein Bild dazwischen, beginnt der Clip rueckwirkend bei diesem */
+      if(o.spaet && !end){ const z = document.timeline.currentTime; sp = setTimeout(() => { if(!svg.isConnected) return; const n = document.timeline.currentTime; los(n > z ? n : 0); }, 0); } else los(); }
+    svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, Math.max(0, (t - late) * 1000))).concat(sp || [])}; return ms; }
+  /* Teile, die im Clip genau so stehen bleiben wie in der Ruhe, brauchen keine Animation (jede kostet eine eigene Ebene) */
+  const ruht = (svg, e, q, hold) => { const b = !hold && live && svg._hb && svg._hb.b.find(b => b.e === e), v = b && b.t.v; return !!b && b.id >= 0 && v[0] === v[v.length - 1] && b.tr === q[0].transform && b.op === q[0].opacity && q.every(x => x.transform === b.tr && x.opacity === b.op) && v.every(i => i === v[0]); };
   const step = (q, H, k) => { if(H.is(k)) for(let i = 0; i < q.length - 1; i++) if(q[i].opacity != null && q[i + 1] && Math.abs(q[i].opacity - q[i + 1].opacity) > .5) q[i].easing = 'steps(1, end)'; };
   /* 25.12.: Ruhe-Animation ohne Ruckler: Bilder und Animationen eines Clips in Haeppchen von 4 ms vorrechnen (vorher 60 bis 120 ms am Stueck), dann go() zum passenden Takt; go ruft das normale play. Auch die Grundtabelle (hard) je Figur wird so im Leerlauf gefuellt */
-  const JOBS = []; let jobT = 0;
-  function jobRun(){ jobT = 0; const t = performance.now(); while(JOBS.length && performance.now() - t < 4){ let d; try { d = JOBS[0].next().done; } catch(e){ d = true; } if(d) JOBS.shift(); } if(JOBS.length) jobT = setTimeout(jobRun, 16); }
-  const job = g => { JOBS.push(g); if(!jobT) jobT = setTimeout(jobRun, 16); };
+  /* Haeppchen laufen gleich nach einem fertigen Bild: dann ist das Layout frisch und getBBox/getTotalLength rechnen nicht jedes Mal die ganze Seite neu. LATER (nur Vorrat fuer spaetere Karten) kommt zuletzt und nie im Gegnerzug */
+  const JOBS = [], LATER = []; let jobT = 0;
+  const jobL = () => JOBS.length ? JOBS : LATER.length && (typeof S === 'undefined' || !S || S.phase === 'hero' || !S.runActive) ? LATER : null;
+  const jobN = ms => { if(!jobT) jobT = setTimeout(() => { if(document.hidden) return jobRun(); requestAnimationFrame(() => setTimeout(jobRun, 0)); }, ms); };
+  function jobRun(){ jobT = 0; const t = performance.now(); let L; while((L = jobL()) && performance.now() - t < 4){ let d; try { d = L[0].next().done; } catch(e){ d = true; } if(d) L.shift(); } if(JOBS.length || LATER.length) jobN(jobL() ? 8 : 400); }
+  const job = (g, spaeter) => { (spaeter ? LATER : JOBS).push(g); if(!spaeter && jobT && JOBS.length === 1 && LATER.length){ clearTimeout(jobT); jobT = 0; } jobN(8); };
   function* prep(svg, fig, name, go, s){ const H = fig._hd || (yield* hardG(fig)), cl = fig.clips[name], t0 = now() + .45, fr = yield* framesG(fig, cl, (phase(svg) + .45) % fig.T, 24), T = yield* tracksG(fr);
     s.at = t0; while(s.at < now() + .2) s.at += fig.T;   // zu spaet fertig: gleiche Stelle im naechsten Atemzug
-    for(const e of svg.querySelectorAll('[data-hp]')){ if(svg._soft !== s) return; const k = e.dataset.hp, q = T[k]; if(!q || !q[0]) continue; step(q, H, k); const a = e.animate(q, {duration:cl.D * 1000, easing:'linear', fill:'none', id:'hr'}); const v = performance.now() - document.timeline.currentTime; a.startTime = s.at * 1000 - (Math.abs(v) < 500 ? 0 : v);   // Zeitleiste und performance.now haben denselben Nullpunkt, die Zeitleiste steht nur je Bild
+    for(const e of svg.querySelectorAll('[data-hp]')){ if(svg._soft !== s) return; const k = e.dataset.hp, q = T[k]; if(!q || !q[0] || ruht(svg, e, q)) continue; step(q, H, k); const a = e.animate(q, {duration:cl.D * 1000, easing:'linear', fill:'none', id:'hr'}); const v = performance.now() - document.timeline.currentTime; a.startTime = s.at * 1000 - (Math.abs(v) < 500 ? 0 : v);   // Zeitleiste und performance.now haben denselben Nullpunkt, die Zeitleiste steht nur je Bild
       s.an.push(a); yield; }
     s.ok = true; s.tm = setTimeout(() => { if(svg._soft !== s) return; if(svg.isConnected && !document.hidden) go(); if(svg._soft === s) unsoft(svg); }, Math.max(0, (s.at - now()) * 1000)); }
   const unsoft = svg => { const s = svg._soft; if(s){ svg._soft = null; clearTimeout(s.tm); s.an.forEach(a => a.cancel()); } };
