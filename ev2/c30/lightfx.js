@@ -322,15 +322,16 @@ const LTFX = (() => {
       G.setAttribute('class', 'lt-r'); G.id = id; for(const [k, v] of [['gradientUnits', 'userSpaceOnUse'], ['x1', f(x1)], ['y1', f(y1)], ['x2', f(x2)], ['y2', f(y2)]]) G.setAttribute(k, v); G.innerHTML = stops(col);
       q.setAttribute('class', 'lt-r fi ' + cls); for(const a of t.attributes) if(!/^(class|id|style|fill|filter)$|^data-/.test(a.name)) q.setAttribute(a.name, a.value); if(t.style.transform) q.style.transform = t.style.transform; q.style.fill = `url(#${id})`; t.after(G, q); } }
   let busyU = false, again = 0;
+  const ortOf = el => { const p = el.parentElement || el, q = p.style; return [el.offsetLeft, el.offsetTop, el.offsetWidth, p.offsetLeft, p.offsetWidth, q.scale, el.classList.contains('flyer')].join('|'); };
   async function units(force){
-    if(busyU){ again |= force ? 2 : 1; return; } if(!root || !scene) return; busyU = true; const my = tok;
+    if(busyU){ again = Math.max(again, force === true ? 3 : force ? 2 : 1); return; } if(!root || !scene) return; busyU = true; const my = tok;
     try { for(const el of document.querySelectorAll('#arena .unit')){ if(my !== tok) break; const sp = el.querySelector('.sprite'), svg = sp && sp.querySelector(':scope > svg'); if(!svg) continue;
-        const dead = el.classList.contains('dead') || !!el.dataset.death; if(!force && svg._lt === tok && svg._ltn === svg.childElementCount && svg._ltd === dead) continue;
+        const dead = el.classList.contains('dead') || !!el.dataset.death; const ort = ortOf(el); if((!force || (force === 'ort' && svg._lto === ort)) && svg._lt === tok && svg._ltn === svg.childElementCount && svg._ltd === dead) continue;
         const hr = svg.dataset.hr || (svg.classList.contains('hr-fig') && [...svg.classList].join('_')); const raw = hr ? 'hr' + hr + svg.querySelectorAll('*:not(.lt-r)').length : svg.innerHTML.replace(/<linearGradient class="lt-r[\s\S]*?<\/linearGradient>|<\w+ class="lt-r[^>]*>(<\/\w+>)?/g, ''), key = hash(raw.replace(/_[a-z]*\d+_?(q\d+)?/g, '')) + '_' + raw.length % 97 + (el.dataset.art || '');
         const stale = () => my !== tok || !svg.isConnected;
         try { await figUnit(el, sp, svg, key, dead, stale); } catch(e){ if(window.LTDEBUG) console.warn('lightfx', e); }
-        if(stale()) continue; svg._lt = tok; svg._ltn = svg.childElementCount; svg._ltd = dead; await new Promise(r => setTimeout(r, 0)); } }
-    finally { busyU = false; if(again){ const f = again > 1; again = 0; units(f); } }
+        if(stale()) continue; svg._lt = tok; svg._lto = ort; svg._ltn = svg.childElementCount; svg._ltd = dead; await new Promise(r => setTimeout(r, 0)); } }
+    finally { busyU = false; if(again){ const f = again > 2 || (again > 1 && 'ort'); again = 0; units(f); } }
   }
   async function figUnit(el, sp, svg, key, dead, stale){
     const old = el.querySelectorAll('.lt-sh'); if(dead){ strip(svg); old.forEach(o => { o.style.opacity = 0; setTimeout(() => o.remove(), 1300); }); return; }
@@ -367,21 +368,24 @@ const LTFX = (() => {
   /* ---------- Steuerung: Beobachter statt Schleifen ---------- */
   let pend = 0, pu = 0, sig = '';
   const later = (ms = 60) => { clearTimeout(pend); pend = setTimeout(() => { pend = 0; build(); }, ms); };
+  /* Kurzlebige Effektteile (Kartenanimation, Schwebetext, Licht) aendern weder Figur noch Stelle */
+  const FXC = ['lt-r', 'lt-sh', 'ca-l', 'ca-in', 'ca-rim', 'ax', 'float', 'slash'], FXN = m => { const A = [...m.addedNodes, ...m.removedNodes]; return A.length > 0 && A.every(n => n.classList && FXC.some(c => n.classList.contains(c))); };
   const unitsSoon = () => { if(!pu && root) pu = setTimeout(() => { pu = 0; if(root) root.classList.toggle('rest', !inFight()); units(false); }, 90); };
   const sigOf = () => { const w = wall(); return w ? [w.dataset.biome, w.dataset.bgvar, w.dataset.kst, w.childElementCount ? w.firstElementChild._ltId || (w.firstElementChild._ltId = ++sigN) : 0].join('|') : ''; }; let sigN = 0;
   const check = () => { const s = sigOf(); if(s === sig) return; const k0 = sig.split('|')[2], ks = wall().dataset.kst; sig = s; if(!lvl()) return; later(ks !== k0 && ks ? 350 : 40); };
   function init(){ const w = wall(), a = $1('#arena'); if(!w || !a) return; new MutationObserver(check).observe(w, {childList:true, attributes:true, attributeFilter:['data-biome', 'data-bgvar', 'data-kst']});
-    new MutationObserver(ms => { if(root) for(const m of ms){ if(m.type === 'attributes'){ if(m.target.classList.contains('unit') && m.target.classList.contains('dead') !== !!m.target._ltDead){ m.target._ltDead = !m.target._ltDead; unitsSoon(); } continue; } const t = m.target; if(t.classList && (t.classList.contains('sprite') || t.id === 'enemySide' || t.id === 'playerSide' || t.tagName === 'svg')){ if([...m.addedNodes].every(n => n.classList && (n.classList.contains('lt-r') || n.classList.contains('lt-sh'))) && m.addedNodes.length) continue; if(t.id) placeSoon(); unitsSoon(); return; } } }).observe(a, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+    new MutationObserver(ms => { if(root) for(const m of ms){ if(m.type === 'attributes'){ if(m.target.classList.contains('unit') && m.target.classList.contains('dead') !== !!m.target._ltDead){ m.target._ltDead = !m.target._ltDead; unitsSoon(); } continue; } const t = m.target; if(FXN(m)) continue; if(t.classList && (t.classList.contains('sprite') || t.id === 'enemySide' || t.id === 'playerSide' || t.tagName === 'svg')){ if([...m.addedNodes].every(n => n.classList && (n.classList.contains('lt-r') || n.classList.contains('lt-sh'))) && m.addedNodes.length) continue; if(t.id) placeSoon(); unitsSoon(); return; } } }).observe(a, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
     let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if(lvl()) build(); }, 220); }); document.addEventListener('visibilitychange', () => { if(root) root.classList.toggle('rest', document.hidden || !inFight()); });
     row(); sig = sigOf(); if(lvl()) later(0); setInterval(tick, 2500); }
   /* Figuren rutschen nach (Tod, Beschwoerung): Licht neu ausrichten, wenn die Aufstellung ruht */
-  let pl = 0; const placeSoon = () => { clearTimeout(pl); pl = setTimeout(() => { if(root) units(true); }, 900); };
+  /* Aufstellung neu: nur Einheiten neu beleuchten, die wirklich anders stehen (Stelle, Breite, Verkleinerung der Seite) */
+  let pl = 0; const placeSoon = () => { clearTimeout(pl); pl = setTimeout(() => { if(root) units('ort'); }, 900); };
   /* Khepri traegt die Sonne: nach dem Stationswechsel noch einmal messen, wenn die Bewegung fertig ist */
   /* ---------- Bildrate: dauerhaft unter 45 -> Schimmer, Staub, Flackern weich ausblenden (Einstellung bleibt) ---------- */
-  let low = 0, eco = false, mon = 0;
+  let low = 0, eco = false, mon = 0, gut = 0, aus = 0;
   const goEco = () => { eco = true; if(root){ root.classList.add('eco'); setTimeout(() => { if(root && eco) root.classList.add('eco2'); }, 2200); } };
   const ecoApply = () => { if(root && eco) root.classList.add('eco', 'eco2'); };
-  function tick(){ if(!root || document.hidden) return; const r = !inFight(); if(root.classList.contains('rest') !== r) root.classList.toggle('rest', r); if(r || lvl() < 2 || eco || mon || api.noEco) return; mon = 1; const t0 = performance.now(); let n = 0; const f = t => { n++; if(performance.now() - t0 < 900) return requestAnimationFrame(f); mon = 0; const fps = n / ((performance.now() - t0) / 1000); api.fps = Math.round(fps); low = fps < 45 && !document.hidden ? low + 1 : 0; if(low >= 4)goEco(); }; requestAnimationFrame(f); }
+  function tick(){ if(!root || document.hidden) return; const r = !inFight(); if(root.classList.contains('rest') !== r) root.classList.toggle('rest', r); if(r || lvl() < 2 || eco || mon || api.noEco) return; if(gut > 3 && ++aus % 4) return;   /* laeuft es fluessig, nur noch alle 10 s messen: das Messen selbst fordert 0,9 s lang jedes Bild an */ mon = 1; const t0 = performance.now(); let n = 0; const f = t => { n++; if(performance.now() - t0 < 900) return requestAnimationFrame(f); mon = 0; const fps = n / ((performance.now() - t0) / 1000); api.fps = Math.round(fps); low = fps < 45 && !document.hidden ? low + 1 : 0; gut = low ? 0 : gut + 1; if(low >= 4)goEco(); }; requestAnimationFrame(f); }
   /* ---------- Einstellung ---------- */
   function row(){ const ref = document.getElementById('optFlash'), at = ref && ref.closest('.orow'); if(!at || document.getElementById('optLight')) return; const d = document.createElement('div'); d.className = 'orow'; d.innerHTML = `<span>${ref.closest('#mOpts') && at.querySelector('.tpl-oi') ? '<i class="tpl-oi"><svg width="16" height="16" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></i>' : ''}Light effects</span><div class="seg" id="optLight"><button data-v="0">Off</button><button data-v="1">Low</button><button data-v="2">High</button></div>`; at.after(d); d.querySelectorAll('button').forEach(b => b.addEventListener('click', () => set(+b.dataset.v))); mark(); }
   const mark = () => document.querySelectorAll('#optLight button').forEach(b => b.classList.toggle('on', +b.dataset.v === lvl()));

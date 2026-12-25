@@ -40,6 +40,7 @@ function c3ThrShow(c, owner){
 }
 document.addEventListener('mouseover', ev => {
   const el = ev.target.closest && ev.target.closest('#hand .card, .hand .card'); if(!el) return;
+  if(ev.relatedTarget && el.contains(ev.relatedTarget)) return;   // Maus wandert nur innerhalb der Karte
   const c = el._card || (el.dataset && el.dataset.id && heroList().flatMap(h => h.hand).find(x => String(x.id) === el.dataset.id)); if(!c) return;
   const owner = heroList().find(h => h.hand.includes(c)); c3ThrShow(c, owner);
 });

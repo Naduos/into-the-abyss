@@ -189,8 +189,8 @@ document.addEventListener('transitionend', ev => { const x = ev.target; if(ev.pr
       if(prev[key] !== undefined) continue;
       const ic = sb.querySelector('.status.s-' + key); if(!ic || ic.classList.contains('sr-d')) continue;
       ic.querySelectorAll('.gx-bump').forEach(x => x.remove());
-      ic.getAnimations().forEach(a => a.cancel());
-      ic.classList.remove('sr-new'); void ic.offsetWidth; ic.classList.add('sr-new');
+      const alt = ic.classList.contains('sr-new'); if(alt) ic.getAnimations().forEach(a => a.cancel()); else if(ic._bmp) ic._bmp.cancel();   // frisches Symbol: ohne erzwungenes Layout (24.12., Leistung)
+      if(alt){ ic.classList.remove('sr-new'); void ic.offsetWidth; } ic.classList.add('sr-new');
       setTimeout(() => ic.classList.remove('sr-new'), 900);
     }
     return r;

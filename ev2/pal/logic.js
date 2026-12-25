@@ -5,7 +5,7 @@ function plGroundCrack(u, dx, k = 1){ if(PREVIEW || FASTFWD) return;   // Bodenr
   e.querySelectorAll('path').forEach((p, i) => { const L = p.getTotalLength(), dl = P[i >> 1][1]; p.style.strokeDasharray = L; p.animate([{strokeDashoffset:L}, {strokeDashoffset:L, offset:dl / 520}, {strokeDashoffset:0}], {duration:520, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'}); });
   e.querySelectorAll('.gc').forEach(p => p.animate([{opacity:1}, {opacity:1, offset:.35}, {opacity:.55, offset:.7}, {opacity:0}], {duration:1700, fill:'forwards'}));
   e.animate([{opacity:1}, {opacity:1, offset:.7}, {opacity:0}], {duration:2200, fill:'forwards'}); setTimeout(() => e.remove(), 2300); }
-function plPulse(u, cls, ms){ if(PREVIEW || FASTFWD || !u || !u.el) return; const el = u.el; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el['_t' + cls]); el['_t' + cls] = setTimeout(() => el.classList.remove(cls), ms); }
+function plPulse(u, cls, ms){ if(PREVIEW || FASTFWD || !u || !u.el) return; const el = u.el; if(cls !== 'pl-runeon' && el.classList.contains(cls)){ el.classList.remove(cls); void el.offsetWidth; } el.classList.add(cls); clearTimeout(el['_t' + cls]); el['_t' + cls] = setTimeout(() => el.classList.remove(cls), ms); }
 function plThornHitFx(h){ if(h.spec === 'templar' && h.status && h.status.thorns) plPulse(h, 'pl-thhit', 450); }
 function plRuneFx(u){ if(u && u.hero && u.spec === 'templar') plPulse(u, 'pl-runeon', 900); }
 function plThornFx(h, e){ if(PREVIEW || FASTFWD || !h || !e || !h.el || !e.el || h.spec !== 'templar') return;   // gespeicherte Energie fliegt als goldene Splitter zum Angreifer

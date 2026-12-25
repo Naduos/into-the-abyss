@@ -256,10 +256,13 @@ function eyeStep(now, sc){ const E = V.E; if(!E || !E.iris || !E.iris.isConnecte
   if(V.blink < 0 && now >= V.at){ V.blink = now; V.deep = now > V.long; if(V.deep) V.long = now + 26000 + Math.random() * 16000; } const [a, b, d] = V.deep ? [620, 2600, 1300] : sc ? [240, 160, 420] : [95, 50, 170]; if(V.blink >= 0){ const k = now - V.blink; let c = 0;
     if(k < a) c = k / a; else if(k < a + b) c = 1; else if(k < a + b + d) c = 1 - (k - a - b) / d; else { V.blink = -1; if(!sc && !V.deep && !V.dbl && Math.random() < .2){ V.dbl = 1; V.at = now + 170; } else { V.dbl = 0; V.at = now + (sc ? 4200 : 2800) + Math.random() * 5600; } } lid(c); } }
 function loop(now){ V.raf = 0; const t = document.getElementById('titleScreen'); if(!t || !t.classList.contains('show') || document.hidden) return; if(RM.matches){ scar(); if(V.lv !== (+OPT.light || 0)) lights(); setTimeout(() => live(), 1000); return; }
-  V.raf = requestAnimationFrame(loop); if(now - V.last < 32) return; V.last = now; V.mx += (MM2L.tx - V.mx) * .06; V.my += (MM2L.ty - V.my) * .06;
+  next(V.ruhig ? 90 : 18); if(now - V.last < 28) return; V.last = now; const ps0 = V.ps; V.mx += (MM2L.tx - V.mx) * .06; V.my += (MM2L.ty - V.my) * .06;
   const m = `${V.mx.toFixed(3)} ${V.my.toFixed(3)}`; if(m !== V.pm){ V.pm = m; V.E.par.forEach(e => { const d = +e.dataset.d; e.style.translate = `${(-V.mx * d * 10).toFixed(2)}px ${(-V.my * d * 3).toFixed(2)}px`; }); }
-  if(V.lv !== (+OPT.light || 0)) lights(); eyeStep(now, scar()); }
+  if(V.lv !== (+OPT.light || 0)) lights(); const pm0 = m === V.pm0; V.pm0 = m; eyeStep(now, scar()); V.ruhig = pm0 && V.ps === ps0 && V.blink < 0 && now < V.at - 100; }
+/* Ein staendig angefordertes Bild laesst den Browser alle laufenden Animationen auf dem Hauptthread mitrechnen: zwischen zwei Schritten (30/s) pausieren, bei ruhigem Auge laenger. Die Maus weckt sofort. */
+function next(ms){ V.raf = 1; clearTimeout(V.tm); V.tm = setTimeout(() => { V.tm = 0; requestAnimationFrame(loop); }, ms); }
 function live(){ if(!V.raf) V.raf = requestAnimationFrame(loop); }
+addEventListener('pointermove', () => { if(V.ruhig && V.tm){ V.ruhig = 0; clearTimeout(V.tm); V.tm = 0; requestAnimationFrame(loop); } }, {passive:true});
 { const _s = showTitle; showTitle = function(){ const r = _s.apply(this, arguments); try { apply(); } catch(e){ console.error('menurev', e); } return r; }; }
 { const _h = tiHeroes; tiHeroes = function(){ const r = _h.apply(this, arguments); lights(); monPlan(true); return r; }; }
 document.addEventListener('visibilitychange', () => { if(!document.hidden) live(); });

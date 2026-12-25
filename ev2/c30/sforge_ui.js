@@ -178,8 +178,8 @@ function saIsPrep(c){
 async function saSim(h, c, tid, seed){
   for(let i = 0; PREVIEW && i < 200; i++) await saSleep(10);
   if(PREVIEW || qRunning) return null;
-  window.SF_REC = []; let out = null;
-  try { await simulatePlay(h.id, c.id, tid, seed); out = window.SF_REC; } finally { window.SF_REC = null; }
+  const rec = window.SF_REC = []; let out = null;
+  try { await simulatePlay(h.id, c.id, tid, seed); out = rec; } finally { if(window.SF_REC === rec) window.SF_REC = null; }
   return out;
 }
 function saMerge(a, b){ if(b.gn){ a.gn = a.gn ? [Math.min(a.gn[0], b.gn[0]), Math.max(a.gn[1], b.gn[1])] : b.gn.slice(); } for(const k in b.keys){ const x = a.keys[k]; if(!x) a.keys[k] = b.keys[k].slice(); else { x[0] = Math.min(x[0], b.keys[k][0]); x[1] = Math.max(x[1], b.keys[k][1]); } }

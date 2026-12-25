@@ -3,6 +3,8 @@
    die Heldenseite wird nur bei absurder Breite gestaucht. Gemessen werden Sprite, Balken, Block-Schild, Statusreihe, Intent und Name –
    ohne die Sprite-Verschiebung von Angriffs-Ausfallschritten (sonst würden die Gegner mitten im Angriff zucken). Rein optisch. */
 const FG_GAP = 60, FG_HERO_MAX = 610, FG_MIN_Z = 0.3, FG_PREF_Z = 0.9, FG_E_LEFT = 500, FG_E_RIGHT = 24, FG_MARGIN = 8, FG_PARTS = '.sprite, .sprite > svg, .bars, .bars .blockb, .bars .hp, .statuses, .intent, .uname, .servants, .energy, .shiftctr, .hcchip, .bars > .sfprev';
+/* wie querySelectorAll, steigt aber nicht in die Figuren (SVG, bis 1000 Teile) und Effektebenen hinab: dort liegt nie ein gesuchtes Teil */
+function fgFind(u, sel){ const o = [], go = e => { for(let c = e.firstElementChild; c; c = c.nextElementSibling){ if(c.matches(sel)) o.push(c); if(c.tagName !== 'svg' && !c.classList.contains('ca-l')) go(c); } }; go(u); return o; }
 function fgExtent(side){                                              // [links, rechts] in Bühnenpixeln, null wenn leer
   const st = document.getElementById('stage'); if(!st || !side) return null;
   const sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
@@ -18,7 +20,7 @@ function fgExtent(side){                                              // [links,
     const du = tx(u);                                                    // die Endposition zählt, nicht der Gleit-Zwischenstand
     const take = (r, dx) => { if(r.width < 1 || r.height < 1) return; L = Math.min(L, r.left - dx - du); R = Math.max(R, r.right - dx - du); };
     take(ur, 0);
-    u.querySelectorAll(FG_PARTS).forEach(p => {
+    fgFind(u, FG_PARTS).forEach(p => {
       if(p.offsetParent === null && getComputedStyle(p).position !== 'fixed') return;
       take(p.getBoundingClientRect(), p.classList.contains('sprite') ? tx(p) : p.parentElement.classList.contains('sprite') ? tx(p) + tx(p.parentElement) : 0);   // 12.12.: svg erbt Sprung/Lunge der .sprite (lungeL -60 px) -> mit abziehen, sonst stauchte jeder Angriff kurz die Gegnerhälfte
     });
@@ -31,7 +33,7 @@ function fgUnitBoxes(u, sc, x0){                                      // Kästen
   const ur = u.getBoundingClientRect(); const k = ur.width / (u.offsetWidth || ur.width), cs = getComputedStyle(u);
   let du = 0; if(cs.transform && cs.transform !== 'none'){ try { du += new DOMMatrix(cs.transform).m41; } catch(e){} } if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) du += n; }
   du *= k; const st = document.getElementById('stage').getBoundingClientRect(), out = [];
-  u.querySelectorAll(FG_NB).forEach(p => { if(p.offsetParent === null) return; let r = p.getBoundingClientRect();
+  fgFind(u, FG_NB).forEach(p => { if(p.offsetParent === null) return; let r = p.getBoundingClientRect();
     if(p.classList.contains('statuses')){   /* Statusleiste: nur die sichtbaren Symbole samt Zahlen zaehlen (die Leiste ist so breit wie die Einheit und wird beim Helden-Block nach rechts geschoben) */
       let l = 1e9, rr = -1e9, t = 1e9, b = -1e9; for(const c of p.querySelectorAll(':scope > *, :scope > * > span')){ if(c.offsetParent === null) continue; const q = c.getBoundingClientRect(); if(q.width < 1) continue; l = Math.min(l, q.left); rr = Math.max(rr, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom); }
       if(l > rr) return; r = {left:l, right:rr, top:t, bottom:b, width:rr - l, height:b - t}; }
@@ -169,13 +171,17 @@ let fgBase = null;
       try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']}); }   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
     /* 20.12.: Leistung – Aenderungen ohne Wirkung auf die Masse ignorieren (gleicher Text/gleiche Klasse neu gesetzt, Effekt-Elemente ax/float/slash);
        vorher loeste jedes updateUnit/jeder Funke eine volle Vermessung beider Seiten aus (Hunderte getBoundingClientRect je Bild). */
-    const fxEl = n => n.nodeType === 1 && n.classList && (n.classList.contains('ax') || n.classList.contains('dfx') || n.classList.contains('float') || n.classList.contains('slash') || n.classList.contains('ca-l'));
-    const noop = m => { if(m.target.closest('.ca-l, .dfx, .ax, .float')) return true;   // Teile innerhalb eines Effekts
-      if(m.type === 'attributes'){ const c = v => (v || '').replace(/\b(spulse|ca-on)\b/g, '').replace(/\s+/g, ' ').trim(); return c(m.oldValue) === c(m.target.getAttribute(m.attributeName)); }   // Pulsieren der Statuskachel aendert keine Masse
+    /* 24.12.: ebenso die Teile der Kartenanimationen und des Lichts. Eine Effektebene in #playerSide galt als neue Einheit und loeste 0,7 s lang je Bild eine volle Vermessung aus. */
+    const FXC = ['ax', 'dfx', 'float', 'slash', 'ca-l', 'ca-in', 'ca-rim', 'lt-r', 'lt-sh'];
+    const fxEl = n => n.nodeType === 1 && n.classList && FXC.some(c => n.classList.contains(c)), CLS = new Set(['spulse', 'ca-on', 'ca-act', 'hatk', 'pl-runeon', 'pl-thhit']),
+      clsNoop = (a, b) => { const A = new Set((a || '').split(/\s+/)), B = new Set((b || '').split(/\s+/)); for(const x of A) if(!B.has(x) && !CLS.has(x)) return false; for(const x of B) if(!A.has(x) && !CLS.has(x)) return false; return true; };
+    const noop = m => {
+      if(m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName); return m.oldValue === v || clsNoop(m.oldValue, v); }
+      if(m.target.closest && m.target.closest('.ca-l,.dfx,.ax,.float,.lt-r,.ca-in,.ca-rim')) return true;
       const A = m.addedNodes, R = m.removedNodes;
       if([...A, ...R].every(fxEl)) return true;
       if(A.length !== R.length) return false;
       for(let i = 0; i < A.length; i++){ const a = A[i], r = R[i]; if(!(a.nodeType === r.nodeType && (a.nodeType === 3 ? a.data === r.data : a.isEqualNode(r)))) return false; }
       return true; };
-    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { if(!ms.every(noop)) sched(); if(ms.some(m => m.type === 'childList' && m.target === s && [...m.addedNodes].some(e => !fxEl(e)))) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class'], attributeOldValue:true});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
+    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { if(!ms.every(noop)) sched(); if(ms.some(m => m.type === 'childList' && m.target === s && [...m.addedNodes].some(n => !fxEl(n)))) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class'], attributeOldValue:true});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
       s.addEventListener('animationend', ev => { if(!fxEl(ev.target)) sched(); }, true); } } }, 0); }

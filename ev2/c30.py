@@ -108,6 +108,7 @@ _files += ['intenticons.js']   # 16.12.: Gegner-Absichtssymbole neu (Runde 3, /t
 _files += ['intentplate.js']   # 16.12.: Absichts-Platten (Farbe je Kategorie, geteilte Platte, Boss-Sonderplatten, War Horn/Swaying); legt seine Huelle erst nach dem Laden als aeusserste
 _files += ['golemtick.js']   # 21.12.: verbuendeter Golem: Dauer-Status laufen zu Rundenbeginn ab (nicht in S.party), Namensschild 'Bob'
 _files += ['evgain.js']   # 22.12.: Event-Auswahl: HP-Leisten, Karten und Gems ploppen auf und fliegen ins Inventar (alte Fenster entfernt ev2/evgain_cut.py)
+_files += ['pvmemo.js']   # 25.12.: Vorschau-Rechnungen gemerkt und in Haeppchen; muss nach allen simulatePlay-Huellen stehen
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -294,7 +295,12 @@ R('base + (e.status.strength || 0) + (e.status.eclipse || 0) - (e.status.shaken 
 R('box.innerHTML = `<div class="orbs">${h}</div>`;', '{ const v = `<div class="orbs">${h}</div>`; if(box.innerHTML !== v) box.innerHTML = v; }')
 R("el.querySelector('.hptext').textContent = `${dHp}/${u.maxHp}`;", "{ const t = el.querySelector('.hptext'), v = `${dHp}/${u.maxHp}`; if(t.textContent !== v) t.textContent = v; }")
 R("el.querySelector('.blockb span').textContent = dBl;", "{ const t = el.querySelector('.blockb span'), v = String(dBl); if(t.textContent !== v) t.textContent = v; }")
-R("function retrigger(el, cls){ if(PREVIEW) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }", "function retrigger(el, cls){ if(PREVIEW) return; el.classList.remove(cls); void (el instanceof HTMLElement ? getComputedStyle(el).animationName : el.offsetWidth); el.classList.add(cls); }")   # 20.12.: Animation neu starten nur mit Stil-Neuberechnung statt erzwungenem Layout (Banner/Treffer kosteten im Ommathra-Finale je ein volles Layout)
+# 25.12.: Hover und Ziehen: erst messen, dann schreiben (keine erzwungenen Layouts je Mausbewegung)
+R("box.style.top = Math.max(50, (r.top - sr.top) / k - 30 - Math.max(0, box.offsetHeight - 240)) + 'px';", "const bh0 = box.offsetHeight, bw0 = box.offsetWidth || w;   // einmal messen: Masse haengen nicht von der Lage ab\n  box.style.top = Math.max(50, (r.top - sr.top) / k - 30 - Math.max(0, bh0 - 240)) + 'px';")
+R('{ const bh = box.offsetHeight, bw = box.offsetWidth || w;', '{ const bh = bh0, bw = bw0;')
+R("DRAG.ghost.style.left = ev.clientX + 'px'; DRAG.ghost.style.top = ev.clientY + 'px';\n  const u = dragUnitAt(ev.clientX, ev.clientY);", "const u = dragUnitAt(ev.clientX, ev.clientY), hoch = aboveHand(ev.clientY);   // erst messen, dann schreiben\n  DRAG.ghost.style.left = ev.clientX + 'px'; DRAG.ghost.style.top = ev.clientY + 'px';")
+R('!!u || (aboveHand(ev.clientY) && (DRAG.kind', '!!u || (hoch && (DRAG.kind')
+R("function retrigger(el, cls){ if(PREVIEW) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }", "function retrigger(el, cls){ if(PREVIEW) return; if(el.classList.contains(cls)){ if(cls === 'hit' && el.classList.contains('shield') && !document.querySelector('.noshake')) return; el.classList.remove(cls); void (el instanceof HTMLElement ? getComputedStyle(el).animationName : el.offsetWidth); } el.classList.add(cls); }")   # 20.12.: Animation neu starten nur mit Stil-Neuberechnung statt erzwungenem Layout (Banner/Treffer kosteten im Ommathra-Finale je ein volles Layout)
 # 07.12.: Hard – Morrgan Restless 1 Karte frueher (mind. 3); 20.12. Nutzer: Grundwert 6 statt 5 (1 Karte mehr bis zum Transform, Wald-Boss war Ausreisser)
 R("const shiftLimit = () => 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2));", "const shiftLimit = () => { const v = 6 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return ((S.difficulty === 'hard' || S.difficulty === 'nightmare') && S.runActive) ? Math.max(3, v - 1) : v; };")
 R("const removeCost = h => REMOVE_COST + 25 * ((h && h.removals) || 0);", "let removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
@@ -1315,6 +1321,24 @@ R("""    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""", """    if(krBleedTick(e)){ await sleep(350); if(e.hp <= 0){ killEnemy(e); await sleep(300); continue; } if(e.boss) await checkBossPhase(e); }
     if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
     if(e.mindStun){""")
+# 24.12.: Leistung: keine Attribut-Auswahl auf style mehr (sonst prueft der Browser bei jeder Stilaenderung jeder Figur alle Regeln)
+_i = s.index('function gxBuffBump(u, sb){'); _j = s.index("ic.animate([{transform:'none'}", _i); assert _j - _i < 1400; s = s[:_j] + 'ic._bmp = ' + s[_j:]   # statusbar.js bricht sie gezielt ab
+# Eigene Klasse fuer den HUD: die Regel "#hud.idle …>*:not(#menuBtn)" machte bei jedem Wechsel von .idle an einem Helden dessen ganze Figur (bis 1000 Teile) neu berechnungspflichtig
+R("#hud.idle .fightLbl,#hud.idle>div:nth-child(2),#hud.idle>div:last-child>*:not(#menuBtn){", "#hud.hudidle .fightLbl,#hud.hudidle>div:nth-child(2),#hud.hudidle>div:last-child>*:not(#menuBtn){")
+R("$('#hud').classList.toggle('idle', !S.runActive);", "$('#hud').classList.toggle('hudidle', !S.runActive);")
+R("$('#hud').classList.add('idle'); document.body", "$('#hud').classList.add('hudidle'); document.body")
+# Heldenleiste: gleiche Helden -> nur Klassen und Beschriftung nachziehen; ausserhalb des Heldenzugs nur unsichtbar schalten. Der Neubau (rund 3000 SVG-Teile) kostete je Kartenwechsel und Rundenbeginn 30 bis 80 ms
+R("""  if(list.length < 2){ box.innerHTML = ''; return; }
+  box.innerHTML = list.map((x, k) => `<button class="hsw """, """  const B = [...box.children], art = x => x.spec && SPEC_ART[x.spec] ? SPEC_ART[x.spec] : SVG[clsOf(x.id)];
+  if(list.length < 2){ if(!B.length || box._off) return; if(!S.runActive || !S.enemies || !S.enemies.length){ box.innerHTML = ''; return; }
+    box._off = 1; box.style.opacity = 0; box.style.transform = 'translateX(-400px)'; B.forEach(b => { b.classList.remove('mh-spent', 'mh-ready'); b.querySelectorAll('.mhb,.cwhd').forEach(e => e.remove()); }); return; }
+  if(box._off){ box._off = 0; box.style.opacity = box.style.transform = ''; }
+  if(B.length === list.length && B.every((b, i) => b.dataset.id === String(list[i].id) && b._art === art(list[i]))){
+    B.forEach((b, i) => { const x = list[i], n = heroLabel(x.id); b.classList.toggle('on', S.active === x.id); b.classList.toggle('done', !!x.turnDone); if(b._lab !== n){ b._lab = n; b.title = `Show ${n}'s hand (Tab switches heroes)`; b.querySelector(':scope > span').innerHTML = n; } }); return; }
+  box.innerHTML = list.map((x, k) => `<button class="hsw """)
+R("""  box.querySelectorAll('.hsw').forEach(b => b.onclick = ev => { ev.stopPropagation(); switchHero(b.dataset.id); });""", """  box.querySelectorAll('.hsw').forEach((b, i) => { b._art = art(list[i]); b._lab = heroLabel(list[i].id); b.onclick = ev => { ev.stopPropagation(); if(!box._off) switchHero(b.dataset.id); }; });""")
+R('<button id="vBack" style="display:none">', '<button id="vBack" class="vb0" style="display:none">')
+R("b.style.display = fn ? '' : 'none'; if(fn) b.innerHTML = `← ${label || 'Back'}", "b.style.display = fn ? '' : 'none'; b.classList.toggle('vb0', !fn); if(fn) b.innerHTML = `← ${label || 'Back'}")
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'nightmarefx.js').read() + '\n</script>' + s[_i:]   # 23.12.: Dream und Nightmare auf Gegnern (Mond, Auge, Tentakel); eigenes Skript hinter dem Hauptskript, braucht DBF_FX und HRS
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'dbffx.js').read() + open(_D + 'dbffx2.js').read() + '\n</script>' + s[_i:]   # 24.12.: Auftragen von Debuffs als Moment an der Figur; braucht FROSTICE.sil, HRS, DBF_FX (nach nightmarefx.js)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen

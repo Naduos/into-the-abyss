@@ -685,10 +685,10 @@ function cbDrawFx(newIds){
   const hr = hand.getBoundingClientRect(), k = hand.offsetWidth / (hr.width || 1);
   const extra = performance.now() - cbShufAt < 120 ? 260 : 0;                  // gerade neu gemischt: Ruecken erst landen lassen
   const sp = (typeof OPT !== 'undefined' && OPT.speed > 1) ? 1 / Math.min(2, OPT.speed) : 1;
-  els.forEach(el => {
-    const i = newIds.indexOf(el._card && el._card.id); if(i < 0) return;
-    el.classList.remove('drawn'); el.style.animationDelay = '';
-    const r = el.getBoundingClientRect(), dx = (pr.left + pr.width / 2 - (r.left + r.width / 2)) * k, dy = (pr.top + pr.height / 2 - (r.top + r.height / 2)) * k;
+  /* erst alle Karten freigeben, dann alle vermessen, dann einhaengen: sonst rechnet der Browser fuer jede Karte neu */
+  const neu = els.map(el => [el, newIds.indexOf(el._card && el._card.id)]).filter(x => x[1] >= 0); neu.forEach(([el]) => { el.classList.remove('drawn'); el.style.animationDelay = ''; });
+  neu.map(([el, i]) => [el, i, el.getBoundingClientRect()]).forEach(([el, i, r]) => {
+    const dx = (pr.left + pr.width / 2 - (r.left + r.width / 2)) * k, dy = (pr.top + pr.height / 2 - (r.top + r.height / 2)) * k;
     const s0 = Math.max(.18, (pr.width * k) / 140), y = el.style.getPropertyValue('--y') || '0px', rr = el.style.getPropertyValue('--r') || '0deg';
     const T = (a, b, c, d, e) => `translate(${a}px,${b}px) translateY(${y}) rotate(${rr}) rotate(${c}deg) perspective(700px) rotateY(${d}deg) scale(${e})`;
     const cov = cardBackEl(140); cov.classList.add('cb-hcover', 'cb-still'); el.appendChild(cov); el.classList.add('cbhid');

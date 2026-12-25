@@ -31,9 +31,9 @@ const cpSleep = ms => new Promise(r => setTimeout(r, ms));
 async function cpSim(h, c, tid, seed){                    // eine Simulation; null = nicht möglich
   for(let i = 0; PREVIEW && i < 200; i++) await cpSleep(10);
   if(PREVIEW || qRunning) return null;
-  CP_CAP = {}; let out = null;
-  try { const r = await simulatePlay(h.id, c.id, tid, seed); if(r && r._heal) out = CP_CAP.out || null; }
-  finally { CP_CAP = null; }
+  const cap = CP_CAP = {}; let out = null;
+  try { const r = await simulatePlay(h.id, c.id, tid, seed); if(r && r._heal) out = cap.out || null; }
+  finally { if(CP_CAP === cap) CP_CAP = null; }
   return out; }
 /* Ergebnis je Ziel: heroId -> key -> {v0, v1, rnd} (v1 = Wert danach, 0 = ganz weg) */
 async function cpCompute(h, c, tok){

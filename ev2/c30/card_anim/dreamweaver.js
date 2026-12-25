@@ -73,8 +73,7 @@ const mistRing = (F, o = {}) => { const y = o.y || 146, w = o.w || 74, m = o.ms 
 /* Band aus einem Stück: wächst am Mund schmal heraus, wird breit und läuft von hinten nach vorn aus */
 const band = (F, f, o) => { const N = o.n || 26, out = [], W = q => (o.w || 11) * Math.min(1, .34 + q * 3.4) * (1 - .3 * q), P1 = (q, k) => { const p = f(q); return [p[0], p[1] + k * Math.sin(q * 26) * W(q) * .3]; }, D = (i, k) => { const a = P1(i / N, k), b = P1((i + 1) / N, k), m = P1((i + .5) / N, k); return `M${n(a[0])} ${n(a[1])} Q${n(2 * m[0] - (a[0] + b[0]) / 2)} ${n(2 * m[1] - (a[1] + b[1]) / 2)} ${n(b[0])} ${n(b[1])}`; };
   for(let i = 0; i < N; i++){ const w = W((i + .5) / N), d = D(i, 0), e = D(i, 1); out.push([L(d, OL, w + 3.2), L(d, DK, w), L(e, PK, w * .34), L(e, '#ffe0ee', w * .1, .8)]); }
-  const d = F.seq(out, o), G = [...d.querySelectorAll('[data-q]')], A = G.map(g => g.getAnimations()[0]); if(!A[0]) return d; const L0 = A.reduce((a, b) => b && b.onfinish ? b : a, A[0]), fin = L0.onfinish, k = A[0].effect.getTiming().duration / (o.ms + o.hold + o.out * (1 - 1 / N)); L0.onfinish = null;
-  A.forEach((a, q) => { const i = q % N; a.effect.updateTiming({duration:k * (o.ms * (1 - i / N) + o.hold + o.out * (i + 1) / N)}); }); A[A.length - 1].onfinish = fin; return d; };
+  return F.seq(out, {...o, rev:1}); };
 const cord = (p, o = {}) => vine(p, {th:0, wb:0, w:o.w || 2.6, n:o.n || 18, c:o.c || TH, hi:o.hi || '#ffffff'}).map(x => [x[0], x[2]]), thread = (F, p, o = {}) => F.seq(cord(p, o), {ms:o.ms || 200, hold:o.hold == null ? 260 : o.hold, out:o.out || 170, t:o.t, b:o.b});
 /* geschlängelte Traumfahne von A nach B, läuft durch und zieht ihren Schweif nach */
 const dream = (F, A, B, o = {}) => F.stream(A, B, {col:VIh, core:'#fff0fb', w:7, ms:240, tail:210, lift:26, wave:7, ...o});

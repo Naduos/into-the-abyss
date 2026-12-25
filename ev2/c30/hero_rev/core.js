@@ -99,23 +99,27 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
     for(const g of fig._fc){ if(g.length === 1){ const q = T[g[0]]; q.op = q.op >= .5 ? 1 : 0; continue; } let b = null, m = .02; for(const k of g) if(T[k].op >= m){ m = T[k].op; b = k; } for(const k of g) T[k].op = k === b ? 1 : 0; } return T; };
   const tf = T => `translate(${n(T.P[0])}px,${n(T.P[1])}px) rotate(${n(T.a || 0)}deg)${T.k ? ` skewX(${n(T.k)}deg)` : ''}${T.sx != null || T.sy != null ? ` scale(${n(T.sx == null ? 1 : T.sx)},${n(T.sy == null ? 1 : T.sy)})` : ''} translate(${n(-T.p[0])}px,${n(-T.p[1])}px)`;
   /* Steuerwerte abtasten; lag = Stoff-Federn {ziel:{src:c=>Zahl, w:Eigenfrequenz, z:Daempfung, g:Staerke}} */
-  function frames(fig, clip, ph0, fps, loop){ const D = clip.D, N = Math.max(2, Math.round(D * fps)), out = [], st = {}, eb = {}, dt = D / N, go = (t, keep) => { const c = {t, ph:(ph0 + t) / fig.T}, br = 1 - val(clip.calm || 0, t); fig.breath(c, br); const c0 = !loop && !clip.hold && t > D - .7 ? {...c} : null, u = c0 ? ES.q(Math.min(1, (t - D + .7) / .65)) : 0;   // Stoff laeuft am Clip-Ende ohne Sprung in die Grundbewegung aus
+  /* 25.12.: *G-Fassungen geben nach jedem Bild ab, damit Ruhe-Animationen ueber mehrere Browser-Aufgaben verteilt vorgerechnet werden koennen (soft) */
+  const drain = g => { let r; do r = g.next(); while(!r.done); return r.value; };
+  const frames = (...a) => drain(framesG(...a)), tracks = fr => drain(tracksG(fr));
+  function* framesG(fig, clip, ph0, fps, loop){ const D = clip.D, N = Math.max(2, Math.round(D * fps)), out = [], st = {}, eb = {}, dt = D / N, go = (t, keep) => { const c = {t, ph:(ph0 + t) / fig.T}, br = 1 - val(clip.calm || 0, t); fig.breath(c, br); const c0 = !loop && !clip.hold && t > D - .7 ? {...c} : null, u = c0 ? ES.q(Math.min(1, (t - D + .7) / .65)) : 0;   // Stoff laeuft am Clip-Ende ohne Sprung in die Grundbewegung aus
         for(const k in clip.tr) c[k] = (c[k] || 0) + val(clip.tr[k], t);
         for(const k in fig.lag || {}){ const L = fig.lag[k], s = L.src(c), q = st[k] || (st[k] = {y:s, v:0}), h = dt / 4; for(let i = 0; i < 4; i++){ q.v += (L.w * L.w * (s - q.y) - 2 * L.z * L.w * q.v) * h; q.y += q.v * h; } let w = (q.y - s) * L.g; if(!loop && !clip.hold){ if(!c0) q.b = null; else { const sb = L.src(c0), b = q.b || (q.b = {y:sb, v:0}); for(let i = 0; i < 4; i++){ b.v += (L.w * L.w * (sb - b.y) - 2 * L.z * L.w * b.v) * h; b.y += b.v * h; } w += ((b.y - sb) * L.g - w) * u; } } c[k] = (c[k] || 0) + w; }
         if(clip.fn) clip.fn(c, t); if(keep || fig.arms){ const T = tame(fig, fig.solve(c), eb, dt); if(keep) out.push(face(fig, T)); } };
-    if(loop) for(let i = 0; i < N * 2; i++) go(i * dt, false); else for(let i = Math.ceil(1.4 / dt); i > 0; i--) go(-i * dt, false);   // Federn eingeschwungen, sonst Sprung am Clip-Anfang
-    for(let i = 0; i <= N; i++) go(i * dt, true); return out; }
-  function tracks(fr){ const T = {}; for(const k in fr[0]){ let pa = null; T[k] = fr.map(f => { const q = f[k]; if(!q) return null; if(q.P){ let a = q.a || 0; if(pa != null){ while(a - pa > 180) a -= 360; while(a - pa < -180) a += 360; } else a = ((a + 540) % 360) - 180; pa = a; q.a = a; }
+    if(loop) for(let i = 0; i < N * 2; i++){ go(i * dt, false); yield; } else for(let i = Math.ceil(1.4 / dt); i > 0; i--){ go(-i * dt, false); yield; }   // Federn eingeschwungen, sonst Sprung am Clip-Anfang
+    for(let i = 0; i <= N; i++){ go(i * dt, true); yield; } return out; }
+  function* tracksG(fr){ const T = {}; for(const k in fr[0]){ yield; let pa = null; T[k] = fr.map(f => { const q = f[k]; if(!q) return null; if(q.P){ let a = q.a || 0; if(pa != null){ while(a - pa > 180) a -= 360; while(a - pa < -180) a += 360; } else a = ((a + 540) % 360) - 180; pa = a; q.a = a; }
       const o = {}; if(q.P) o.transform = tf(q); if(q.op != null) o.opacity = n(Math.max(0, Math.min(1, q.op))); return o; }); } return T; }
   /* Teil-Huelle im SVG. o.op = Anfangsdeckkraft (fuer Effekte, die in Ruhe unsichtbar sind) */
   const part = (name, svg, o = {}) => `<g data-hp="${name}"${o.cls ? ` class="${o.cls}"` : ''}${o.op != null ? ` opacity="${o.op}"` : ''}>${svg}</g>`;
   /* Harte Teile (Lider, offene Augen, Haende, Muender): kennen nur an und aus und schalten ohne halb durchsichtiges Zwischenbild.
      hard(fig).t = Teil -> Stufen [[Anteil der Atemdauer, 0|1], ...] in 1/60 s, von selbst erkannt (Deckkraft in der Grundbewegung genau 0 oder 1). Weiches (Leuchten, Nebel) hat Zwischenwerte und bleibt weich.
      Dazu alles aus face(). fig.hard = Muster fuer weitere Teile, die nur in Clips schalten (Handwechsel, Requisiten). */
-  const hard = fig => fig._hd || (fig._hd = (() => { const N = Math.round(fig.T * 60), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), t = {}, j = {};
+  const hard = fig => fig._hd || drain(hardG(fig));
+  function* hardG(fig){ const N = Math.round(fig.T * 60), fr = yield* framesG(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), t = {}, j = {}; if(fig._hd) return fig._hd;
     for(const k in fr[0]){ if(!fr[0][k] || fr[0][k].op == null) continue; const v = fr.map(f => f[k] ? f[k].op : null), q = []; if(!v.every(o => o === 0 || o === 1) || v.every(o => o === v[0])) continue; v.forEach((o, i) => { if(!i || i === N || o !== v[i - 1]) q.push([i / N, o]); }); t[k] = q;
       if(fr[0][k].P) for(let i = 1; i <= N; i++){ const a = fr[i - 1][k], b = fr[i][k]; if(a && b && len(a.P, b.P) > 3) (j[k] = j[k] || []).push([(i - 1) / N, tf(a)], [(i - .5) / N, tf(b)]); } }   // unsichtbarer Ruecksprung (Tropfen): eigene Stuetzstellen, sonst zieht die Mischung das Teil sichtbar zurueck
-    return {t, j, is:k => !!t[k] || (fig._fc || []).some(g => g.includes(k)) || !!(fig.hard && fig.hard.test(k))}; })());
+    return fig._hd = {t, j, is:k => !!t[k] || (fig._fc || []).some(g => g.includes(k)) || !!(fig.hard && fig.hard.test(k))}; }
   let css = ''; const done = new Set();
   function baseCss(fig){ if(done.has(fig.key) || typeof document === 'undefined') return; if(live) return; done.add(fig.key); if(still()) return;
     const fps = 14 / fig.T,   // 14 Stuetzstellen mit je 7 Schritten: rund 21 Bilder/s, spart Neuzeichnen
@@ -129,14 +133,17 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
      HR6.run() direkt nach core.js (vor den Figuren) rufen. Alle Figuren werden im selben Takt (15/s) weitergesetzt, geschrieben wird nur, was sich sichtbar aendert.
      Verdeckte Fenster und unsichtbare Figuren stehen. Ohne run() laeuft die Grundbewegung wie bisher als CSS (Werkzeug, Testseiten). data-hoff="s" am SVG = Phasenversatz. */
   let live = null; const FPS = 15, now = () => performance.now() / 1000;
-  const baked = fig => fig._bk || (fig._bk = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), T = tracks(fr), o = {N, k:{}};
+  /* z = Verkleinerung der Figur auf dem Schirm: die Schwelle, ab der ein Teil neu gesetzt wird, gilt in Bildpunkten. Kleine Bilder (Heldenleiste) lassen so nur Schritte weg, die niemand sehen kann */
+  const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true); return {N, fr, T:tracks(fr)}; })()), {N, fr, T} = F, o = {N, k:{}};
     for(const k in T){ if(!T[k][0]) continue; const v = []; let ref = null, id = -1; for(let i = 0; i < N; i++){ const q = fr[i][k], m = [q.P ? q.P[0] : 0, q.P ? q.P[1] : 0, (q.a || 0) * .7, (q.k || 0) * 1.2, (q.sx == null ? 1 : q.sx) * 60, (q.sy == null ? 1 : q.sy) * 60, (q.op == null ? 1 : q.op) * 3];
-        if(!ref || m.some((x, j) => Math.abs(x - ref[j]) > .06)){ ref = m; id = i; } v.push(id); } o.k[k] = {v, q:T[k]}; } return o; })());
+        if(!ref || m.some((x, j) => Math.abs(x - ref[j]) * (j < 6 ? z : 1) > .06)){ ref = m; id = i; } v.push(id); } o.k[k] = {v, q:T[k]}; } return o; })()); }, ZS = [.13, .2, .28, .4, .6], zOf = svg => { const w = svg.getBoundingClientRect().width / 150; return w > 0 && ZS.find(z => z >= w) || 1; };
   const put = (h, i) => { for(const b of h.b){ const id = b.t.v[i]; if(id === b.id) continue; b.id = id; const q = b.t.q[id]; if(q.transform !== b.tr) b.e.style.transform = b.tr = q.transform; if(q.opacity !== b.op) b.e.style.opacity = b.op = q.opacity; } };
   const time = (svg, fig) => (now() + (+svg.dataset.hoff || 0)) % fig.T;
   function tick(force){ const L = live; if(!L) return; clearTimeout(L.tm); if(document.hidden) return; L.n++;
-    for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n}; }
-      else if((L.n + h.at) % 8 === 0) h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
+    /* erst alle Abfragen (Sichtbarkeit, Groesse), dann alle Aenderungen: abwechselnd muesste der Browser nach jeder Figur neu rechnen */
+    for(const svg of L.list){ const h = svg._hb; if(!h || L.n % 8) continue; h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
+      if(h.vis){ const z = zOf(svg), fig = FIG[svg.dataset.hr]; if(z !== h.z && fig){ h.z = z; const B = baked(fig, z); for(const b of h.b) b.t = B.k[b.e.dataset.hp]; } } }
+    for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, z:1, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n}; if(!fig._hd && !fig._hq){ fig._hq = 1; job(hardG(fig)); } }
       if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
       put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
     L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
@@ -146,16 +153,30 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
     baseCss(fig); scope('h' + fig.key.replace(/\W/g, '') + '_'); fig.html = `<svg class="hr-fig hr-${fig.key}" data-hr="${fig.key}" width="150" height="176" viewBox="-13 -8 150 176" style="overflow:visible">${fig.svg()}</svg>`; return fig.html; }
   const phase = svg => { if(live) return time(svg, FIG[svg.dataset.hr]); for(const e of svg.querySelectorAll('[data-hp]')){ const a = e.getAnimations && e.getAnimations().find(x => x.animationName); if(a && a.currentTime != null) return a.currentTime / 1000; } return 0; };
   /* Clip auf einem SVG abspielen. o.end = nur Endbild (Tod nach Neuaufbau), o.hold = Endbild halten. Liefert Dauer in ms (0 = nichts). ev(name) wird zu den im Clip genannten Zeiten gerufen (Klang, Bodeneffekte). */
-  function play(svg, name, o = {}){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl) return 0; const hold = o.hold || cl.hold; if(still() && !hold) return 0; stop(svg);
-    const ph = phase(svg) % fig.T, T = tracks(frames(fig, cl, ph, o.fps || 24)), an = [], ms = cl.D * 1000, end = o.end || still(), H = hard(fig);
-    svg.querySelectorAll('[data-hp]').forEach(e => { const q = T[e.dataset.hp]; if(!q || !q[0]) return; if(!end && H.is(e.dataset.hp)) for(let i = 0; i < q.length - 1; i++) if(q[i].opacity != null && q[i + 1] && Math.abs(q[i].opacity - q[i + 1].opacity) > .5) q[i].easing = 'steps(1, end)'; const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); an.push(a); });
-    svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, t * 1000))}; return ms; }
-  function stop(svg){ const h = svg && svg._hr; if(h){ h.an.forEach(a => a.cancel()); h.tm.forEach(clearTimeout); svg._hr = null; } }
+  function play(svg, name, o = {}){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl) return 0; const hold = o.hold || cl.hold; if(still() && !hold) return 0;
+    const ms = cl.D * 1000, end = o.end || still(), sf = svg._soft; let an = [], late = 0;
+    if(sf && sf.ok && sf.name === name && !end && !hold && !o.fps && Math.abs(now() - sf.at) < .25){ svg._soft = null; stop(svg); an = sf.an; late = now() - sf.at; }   // vorgerechnet: laeuft schon im Takt
+    else { stop(svg); const T = tracks(frames(fig, cl, phase(svg) % fig.T, o.fps || 24)), H = hard(fig);
+      svg.querySelectorAll('[data-hp]').forEach(e => { const q = T[e.dataset.hp]; if(!q || !q[0]) return; if(!end) step(q, H, e.dataset.hp); const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); an.push(a); }); }
+    svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, Math.max(0, (t - late) * 1000)))}; return ms; }
+  const step = (q, H, k) => { if(H.is(k)) for(let i = 0; i < q.length - 1; i++) if(q[i].opacity != null && q[i + 1] && Math.abs(q[i].opacity - q[i + 1].opacity) > .5) q[i].easing = 'steps(1, end)'; };
+  /* 25.12.: Ruhe-Animation ohne Ruckler: Bilder und Animationen eines Clips in Haeppchen von 4 ms vorrechnen (vorher 60 bis 120 ms am Stueck), dann go() zum passenden Takt; go ruft das normale play. Auch die Grundtabelle (hard) je Figur wird so im Leerlauf gefuellt */
+  const JOBS = []; let jobT = 0;
+  function jobRun(){ jobT = 0; const t = performance.now(); while(JOBS.length && performance.now() - t < 4){ let d; try { d = JOBS[0].next().done; } catch(e){ d = true; } if(d) JOBS.shift(); } if(JOBS.length) jobT = setTimeout(jobRun, 16); }
+  const job = g => { JOBS.push(g); if(!jobT) jobT = setTimeout(jobRun, 16); };
+  function* prep(svg, fig, name, go, s){ const H = fig._hd || (yield* hardG(fig)), cl = fig.clips[name], t0 = now() + .45, fr = yield* framesG(fig, cl, (phase(svg) + .45) % fig.T, 24), T = yield* tracksG(fr);
+    s.at = t0; while(s.at < now() + .2) s.at += fig.T;   // zu spaet fertig: gleiche Stelle im naechsten Atemzug
+    for(const e of svg.querySelectorAll('[data-hp]')){ if(svg._soft !== s) return; const k = e.dataset.hp, q = T[k]; if(!q || !q[0]) continue; step(q, H, k); const a = e.animate(q, {duration:cl.D * 1000, easing:'linear', fill:'none', id:'hr'}); const v = performance.now() - document.timeline.currentTime; a.startTime = s.at * 1000 - (Math.abs(v) < 500 ? 0 : v);   // Zeitleiste und performance.now haben denselben Nullpunkt, die Zeitleiste steht nur je Bild
+      s.an.push(a); yield; }
+    s.ok = true; s.tm = setTimeout(() => { if(svg._soft !== s) return; if(svg.isConnected && !document.hidden) go(); if(svg._soft === s) unsoft(svg); }, Math.max(0, (s.at - now()) * 1000)); }
+  const unsoft = svg => { const s = svg._soft; if(s){ svg._soft = null; clearTimeout(s.tm); s.an.forEach(a => a.cancel()); } };
+  function soft(svg, name, go){ const fig = svg && FIG[svg.dataset.hr], cl = fig && fig.clips[name]; if(!cl || cl.hold || still() || !live) return go(); unsoft(svg); const s = svg._soft = {name, an:[], ok:false}; job(prep(svg, fig, name, go, s)); }
+  function stop(svg){ if(svg && svg._soft) unsoft(svg); const h = svg && svg._hr; if(h){ h.an.forEach(a => a.cancel()); h.tm.forEach(clearTimeout); svg._hr = null; } }
   /* Formwechsel: neu liegt deckungsgleich ueber alt (gleicher Elternknoten). Beide spielen den Wandel (Clips morph, morphIn, morphOut, gleiche Dauer), am tiefsten Punkt a..b blendet neu ein. Dauer in ms, danach alt entfernen */
   function swap(old, nu, up, a = .25, b = .36){ const cl = FIG[nu.dataset.hr].clips, nn = up && cl.morphIn ? 'morphIn' : 'morph', D = cl[nn].D * 1000, fade = (e, k, h) => e.animate(k, {duration:D, fill:h ? 'forwards' : 'none'}); play(old, !up && FIG[old.dataset.hr].clips.morphOut ? 'morphOut' : 'morph', {hold:true}); const ms = play(nu, nn); if(!ms) return 0;
     fade(nu, [{opacity:0}, {opacity:0, offset:a}, {opacity:1, offset:b}, {opacity:1}]); fade(old, [{opacity:1}, {opacity:1, offset:b}, {opacity:0, offset:b + .06}, {opacity:0}], true); return ms; }
   /* Standbild: Teile fest in Grundhaltung, nimmt nicht mehr am Takt teil (Echo, Symbole mit Filter) */
   function pose(html){ const d = document.createElement('div'); d.innerHTML = html; const svg = d.querySelector('svg'), fig = svg && FIG[svg.dataset.hr]; if(!fig) return html;
     const B = baked(fig); put({b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1}))}, 0); svg.classList.remove('hr-fig'); svg.removeAttribute('data-hr'); return svg.outerHTML; }
-  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, stop, run, pose, swap, FIG, still};
+  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, stop, run, pose, swap, FIG, still};
 })();

@@ -89,7 +89,10 @@ const ENATK = window.ENATK = (() => {
   /* ---------- Ziele ---------- */
   /* weicht das Ziel gerade aus (Dodge), geht der Schlag trotzdem dorthin, nur trifft er nicht */
   const tgOf = (e, it) => { try { const L = atkTargets(e, it).filter(([h]) => h && !h.dead && h.el); return L.length || !window.KFX ? L : KFX.dodged(e); } catch(x){ return []; } };
-  function box(u){ const s = u && u.el && (u.el.querySelector('.sprite > svg') || u.el.querySelector('.sprite')); if(!s) return null; const r = s.getBoundingClientRect(); if(!r.width) return null; const w = Math.min(r.width, r.height * .85);
+  /* Treffer auf mehrere Helden im selben Takt: alle Figuren einmal zusammen ablesen (gilt nur innerhalb derselben Browser-Aufgabe, solange ist nichts Neues zu sehen), statt nach jedem Treffer alles neu rechnen zu lassen */
+  const figOf = u => u && u.el && (u.el.querySelector('.sprite > svg') || u.el.querySelector('.sprite')); let BR = null;
+  const rectOf = s => { if(!BR){ BR = new Map(); setTimeout(() => { BR = null; }, 0); for(const h of heroList()){ const q = !h.dead && figOf(h); if(q) BR.set(q, q.getBoundingClientRect()); } } if(!BR.has(s)) BR.set(s, s.getBoundingClientRect()); return BR.get(s); };
+  function box(u){ const s = figOf(u); if(!s) return null; const r = rectOf(s); if(!r.width) return null; const w = Math.min(r.width, r.height * .85);
     return {x:r.left, y:r.top, w, h:r.height, cx:r.left + r.width / 2, cy:r.top + r.height * .56, bot:r.top + r.height * .94, front:r.left + r.width / 2 + w * .2, back:r.left + r.width / 2 - w * .2}; }
 
   /* ---------- Hooks ---------- */

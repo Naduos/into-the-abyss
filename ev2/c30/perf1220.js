@@ -51,4 +51,7 @@ setTimeout(() => {
     if(PREVIEW) return _rh.apply(this, arguments);
     if(SM || window.PF_NOMEMO){ const r = _rh.apply(this, arguments); window.PF_RH_N++; return r; }
     SM = new Map(); try { const r = _rh.apply(this, arguments); window.PF_RH_N++; return r; } finally { SM = null; } };
+  /* 25.12.: dasselbe beim Ueberfahren einer Karte (Begriffe, HP-Schwellen, Reinigungs-Pruefung): sonst rechnen die Texte die Werte derselben Karte dutzendfach */
+  const memo = f => function(){ if(SM || PREVIEW || window.PF_NOMEMO) return f.apply(this, arguments); SM = new Map(); try { return f.apply(this, arguments); } finally { SM = null; } };
+  showKeywords = memo(showKeywords); c3ThrShow = memo(c3ThrShow); cpIsCleanse = memo(cpIsCleanse);
 }, 0);

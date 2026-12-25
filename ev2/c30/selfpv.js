@@ -4,7 +4,7 @@
    kosten kann, kurz nach dem Überfahren und je Karte und Kampfstand nur einmal (kein Ruckeln). */
 (() => {
   const DOTS = [['bleed', 'Bleed'], ['poison', 'Poison'], ['burn', 'Burn']];
-  let CAP = null, ver = 0, tok = 0, hov = null, cur = null, timer = 0;
+  let ver = 0, tok = 0, hov = null, cur = null, timer = 0;
   const memo = new Map(), wait = ms => new Promise(r => setTimeout(r, ms));
   const bridge = (h, c) => { try { return h.status.lowBridge && cardD(c).type === 'attack' ? BRIDGE_X((S.enemies || []).find(o => o.elk === 'conductor')) : 0; } catch(e){ return 0; } };
   function may(h, c, s){
@@ -14,16 +14,13 @@
     return (s.dmg > 0 || s.dmgMax > 0) && alive().some(e => e.passive && Object.keys(e.passive).length || e.elk || e.efk || e.status.thorns || e.status.bastionThorns);
   }
   { const _pc = playCard; playCard = async function(h, i, t){
-      const cap = PREVIEW && CAP && h && CAP.id === h.id ? CAP : null, b = cap ? DOTS.map(([k]) => h.status[k] || 0) : null;
+      const cap = PREVIEW && window.PV_DOT && h && PV_DOT.id === h.id ? PV_DOT : null, b = cap ? DOTS.map(([k]) => h.status[k] || 0) : null;
       const r = await _pc.apply(this, arguments);
       if(cap && !cap.dot) cap.dot = DOTS.map(([k], n) => Math.max(0, (h.status[k] || 0) - b[n]));
       return r; }; }
   async function sim(h, c, tid, seed){
-    for(let i = 0; PREVIEW && i < 200; i++) await wait(10);
-    if(PREVIEW || qRunning) return null;
-    CAP = {id:h.id};
-    try { const r = await simulatePlay(h.id, c.id, tid, seed); return r._hurt ? {loss:r._hurt[h.id] || 0, dot:CAP.dot || [0, 0, 0]} : null; }
-    finally { CAP = null; }
+    if(qRunning) return null;
+    const r = await simulatePlay(h.id, c.id, tid, seed); return r._hurt ? {loss:r._hurt[h.id] || 0, dot:r._dot || [0, 0, 0]} : null;   // Warten, Merken und _dot (Selbst-Bleed usw.) macht pvmemo.js
   }
   async function compute(h, c, live){
     const s = stats(c), d = cardD(c);

@@ -96,7 +96,6 @@ html body #menu .mpanel.tpl h1{margin:0}
 #menu #mMain .tpl-list{display:flex;flex-direction:column;gap:9px;padding:4px 0 0}
 #menu #mMain .tpl-info{min-height:0}
 #menu #mMain .tpl-sep{margin:6px 0 2px}
-#menu #mMain .tpl-btn[style*="display: none"]{display:none!important}
 #menu #mConfirm p{margin:10px auto 16px;font:14.5px/1.45 Georgia,serif;color:#cfc6da}
 #menu #mConfirm .mrow{justify-content:center}
 #menu #mConfirm .mrow .mbtn{flex:none;min-width:130px;width:auto;margin:0}

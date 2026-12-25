@@ -72,7 +72,7 @@ const TIPS = [
     text:'You beat the biome! End the run with your victory, or go deeper into the next biome.'},
   {id:'vote', form:'C', ok:() => { if(!S.runActive || S.mode === 'solo' || (typeof playerSlots === 'function' && playerSlots().length < 2)) return null; const r = document.getElementById('roomScreen'); return r && r.classList.contains('show') && r.querySelector('.ev2-obj.vote') ? true : null; },
     text:'Everyone votes here. The option with the most votes wins once all votes are in.'},
-  {id:'coop_switch', form:'A', ok:() => { if(!inFight()) return null; const b = document.getElementById('heroSwitch'); return own().length >= 2 && vis(b) && b.querySelectorAll('.hsw').length >= 2 ? b : null; },
+  {id:'coop_switch', form:'A', ok:() => { if(!inFight()) return null; const b = document.getElementById('heroSwitch'); return own().length >= 2 && vis(b) && !b._off && b.querySelectorAll('.hsw').length >= 2 ? b : null; },
     text:'Switch between your heroes with the buttons, Tab or Shift+1-4. The turn only ends when you press End Turn, so use every hero first.'},
   {id:'coop_join', form:'C', ok:() => S.runActive && S.mode === 'guest' && (S.phase === 'hero' || S.phase === 'enemy') ? true : null,
     text:'You control the heroes your host gave you. Everyone plays at the same time.'}

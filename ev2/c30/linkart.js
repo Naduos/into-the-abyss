@@ -149,8 +149,8 @@ const LINKART = window.LINKART = (() => {
 
   /* ---------- je Bild ---------- */
   const STR = {taut:false};
-  function frame(){ const E0 = typeof S !== 'undefined' && S && S.enemies; if(!E0 || PREVIEW) return; const PA = ebaPairs(), G = S.c3pcg && inCombat() ? Object.values(S.c3pcg) : [], m = E0.find(o => o.elk === 'marionettist' && !o.dead && o.el), SP = m ? heroList().filter(h => !h.dead && h.el && h.status && h.status.strings > 0).map(h => [h, Math.min(4, h.status.strings | 0)]) : [];
-    if(!PA.length && !G.length && !SP.length && !LK.items.size && !LK.wraps.size) return; if(!stage()) return clear(); LK.n++; RECT = new Map(); HR = LK.host.getBoundingClientRect(); KX = HR.width / (LK.host.offsetWidth || HR.width) || 1;
+  function frame(){ const E0 = typeof S !== 'undefined' && S && S.enemies; if(!E0 || PREVIEW) return 1; const PA = ebaPairs(), G = S.c3pcg && inCombat() ? Object.values(S.c3pcg) : [], m = E0.find(o => o.elk === 'marionettist' && !o.dead && o.el), SP = m ? heroList().filter(h => !h.dead && h.el && h.status && h.status.strings > 0).map(h => [h, Math.min(4, h.status.strings | 0)]) : [];
+    if(!PA.length && !G.length && !SP.length && !LK.items.size && !LK.wraps.size) return 1; if(!stage()){ clear(); return 1; } LK.n++; RECT = new Map(); HR = LK.host.getBoundingClientRect(); KX = HR.width / (LK.host.offsetWidth || HR.width) || 1;
     const W = [], seen = new Set(), wr = new Set(), get = (key, kind, a, b, o) => { seen.add(key); let it = LK.items.get(key); if(it && (it.a !== a || it.b !== b)){ LK.items.delete(key); tear(it); it = null; } return it || make(key, kind, a, b, o); };
     const cnt = {}; for(const [a, b, kind] of PA){ const K = KINDS[kind]; if(!K) continue; const pa = anchor(a, kind, K.fa, cxOf(b)), pb = anchor(b, kind, K.fb, cxOf(a)); if(!pa || !pb) continue; const i = cnt[kind] = (cnt[kind] || 0) + 1; W.push([get(`${a.id}>${b.id}:${kind}`, kind, a, b, {lag:(i - 1) * 20, delay:(i - 1) * 90}), pa, pb]); }
     const tight = !!(S.c3tight && S.c3tight.r === S.round); for(const g of G){ const U = g.ids.map(id => E0.find(x => x.id === id)).filter(e => e && !e.dead && e.el && svgOf(e)).map(e => [e, belt(e), rect(svgOf(e))]).filter(x => x[1]).sort((a, b) => a[2].x + a[2].w / 2 - b[2].x - b[2].w / 2); if(U.length < 2) continue;
@@ -170,7 +170,8 @@ const LINKART = window.LINKART = (() => {
   function taut(on){ on = !!on; if(STR.taut === on) return; STR.taut = on; try { for(const h of heroList()) if(on ? !h.dead && h.status && h.status.strings > 0 : PULL.has(h)) pull(h, on); } catch(x){} }
 
   /* ---------- Anschluss ---------- */
-  const tick = () => { requestAnimationFrame(tick); try { frame(); } catch(x){ if(!LK.err){ LK.err = 1; console.error('linkart', x); } } };
+  /* ohne Verbindung nur 12-mal je Sekunde nachsehen: ein staendig angefordertes Bild laesst den Browser alle laufenden Animationen auf dem Hauptthread mitrechnen */
+  const tick = () => { let r = 0; try { r = frame(); } catch(x){ if(!LK.err){ LK.err = 1; console.error('linkart', x); } } r ? setTimeout(tick, 80) : requestAnimationFrame(tick); };
   window.ebaRootPulse = pulseRoot;
   /* Pain Chain: gezeichnet wird in frame(), der Aufruf frischt nur noch die Statussymbole auf */
   window.c3ChainDraw = function(){ if(PREVIEW || S._c3sy) return; S._c3sy = true; try { (S.enemies || []).forEach(e => { if(e.el && !e.dead) updateUnit(e); }); } catch(x){} S._c3sy = false; };

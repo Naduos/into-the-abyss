@@ -12,13 +12,14 @@ const REF = /url\(#([^)"']+)\)/g;
    anderen Kopien auf die versteckte -> Verlauf faellt weg, Bild wird dunkel. Umbenannt werden nur IDs, die im selben SVG
    auch benutzt werden (url(#…)/href="#…"); IDs, auf die nur von aussen gezeigt wird (gemeinsame defs), bleiben unveraendert. */
 const HREF = /^#(.+)$/;
+  const SELREF = ['fill', 'stroke', 'clip-path', 'mask', 'filter', 'marker', 'marker-start', 'marker-mid', 'marker-end', 'style', 'values', 'from', 'to', 'begin', 'end', 'cursor'].map(a => `[${a}*="url(#"]`).join(',') + ',[*|href],[href],style';
 function uniq(svg){
   if(!svg) return;
   if(svg.dataset.uq){   // schon umbenannt – aber als Kopie (cloneNode/outerHTML) eingefuegt? Dann ID doppelt -> neu vergeben
     const f = svg.querySelector('[id]'); if(!f || !svg.isConnected || document.getElementById(f.id) === f) return; }
   svg.dataset.uq = '1';
   const ids = svg.querySelectorAll('[id]'); if(!ids.length) return;
-  const all = svg.querySelectorAll('*'), used = new Set();
+  const all = svg.querySelectorAll(SELREF), used = new Set();   // 24.12.: nur Elemente mit Verweis, statt jedes Attribut aller Teile durchzugehen (Figuren haben bis 1000)
   for(const el of all){
     for(const a of el.attributes){ const v = a.value;
       if(v.indexOf('url(#') >= 0){ let m; REF.lastIndex = 0; while((m = REF.exec(v))) used.add(m[1]); }

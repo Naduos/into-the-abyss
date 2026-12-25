@@ -190,7 +190,7 @@ rep("function drawHeroSelect(){", "const HS_POS = ['Front', '2.', '3.', 'Rear'];
 # Fenster: „Esc“ nur auf einem Knopf (Back, falls da – sonst Close)
 rep('<button id="vClose">Close <small>Esc</small></button>', '<button id="vClose">Close <small>Esc</small></button>')
 rep(".bl-affix svg{width:14px!important;height:14px!important}", """.bl-affix svg{width:14px!important;height:14px!important}
-#vBack:not([style*="none"]) + #vClose small{display:none}
+#vBack:not(.vb0) + #vClose small{display:none}
 .biomeLbl .bl-name{display:none}.biomeLbl{margin-top:8px}.biomeLbl .bl-affix{width:30px;height:30px;margin-top:0;border-color:var(--blc,#c8a050);box-shadow:0 0 10px var(--blg,rgba(0,0,0,.7))}.biomeLbl .bl-affix svg{width:18px!important;height:18px!important}""")
 # Biom-Name nur noch beim Drübermausen über das Affix-Symbol
 rep("""  delete el.dataset.tip;                                             // Affix nur über dem Affix-Symbol, nicht über dem Namen""",
