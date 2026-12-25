@@ -200,7 +200,7 @@ const DFX = window.DFX = (() => {
   const tile = (u, key) => { try { if(u.el && !u.dead && window.UFX) UFX.ufxPulse(u, [key === 'dbVir' ? 'dbInfect' : key], null); } catch(e){} };
   { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(!PREVIEW && u && u.el && !SH.has(u) && !u.dead) warm(u); const q = !PREVIEW && u && Q.get(u); if(q && u.status) for(const [k, v] of q.seen) if(v.on && !has(u, k) && performance.now() - v.t > 100) v.on = 0; } catch(e){} return r; }; }
   const css = document.createElement('style'); css.textContent = `.dfx,.dfx-p,.dfx-w,.dfx-t{position:absolute;pointer-events:none}.dfx,.dfx-p{width:0;height:0}.dfx-p{left:0;top:0;will-change:transform,opacity}.dfx-w{overflow:hidden}.dfx-t{will-change:opacity}.dfx svg{position:absolute!important;left:0;top:0;display:block;overflow:visible;margin:0;animation:none!important;transform:none!important;translate:none!important;filter:none!important}`; document.head.appendChild(css);
-  return {FX, OWN, play, hit, tick, burst:(u, key, m) => run(u, key, m, true), warm, recent, body, mine:k => !!FX[k], Z:{n, cl, H, OUT, IN, IO, F, L, P, C, G, sm, drop, bub, flame, puff, uid:() => 'dfx' + (++UID)}};
+  return {FX, OWN, play, hit, tick, burst:(u, key, m) => run(u, key, m, true), warm, recent, body, FACE, lowF, mine:k => !!FX[k], Z:{n, cl, H, OUT, IN, IO, F, L, P, C, G, sm, drop, bub, flame, puff, uid:() => 'dfx' + (++UID)}};
 })();
 /* ---------- Klaenge: kurz, tief bis mittel, leiser als der Treffer davor ---------- */
 Object.assign(HRS.S, {

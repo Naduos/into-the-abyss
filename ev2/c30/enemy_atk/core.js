@@ -87,7 +87,8 @@ const ENATK = window.ENATK = (() => {
   function relax(e, ms = 180){ const R = RS.get(svgOf(e)); if(!R || !R.on) return; R.G = R.G || [0, 0]; const q = {...R.q}; R.G = null; start(R, {tr:{}, D:ms}, 0, ms, ms); R.cur.from = q; }
 
   /* ---------- Ziele ---------- */
-  const tgOf = (e, it) => { try { return atkTargets(e, it).filter(([h]) => h && !h.dead && h.el); } catch(x){ return []; } };
+  /* weicht das Ziel gerade aus (Dodge), geht der Schlag trotzdem dorthin, nur trifft er nicht */
+  const tgOf = (e, it) => { try { const L = atkTargets(e, it).filter(([h]) => h && !h.dead && h.el); return L.length || !window.KFX ? L : KFX.dodged(e); } catch(x){ return []; } };
   function box(u){ const s = u && u.el && (u.el.querySelector('.sprite > svg') || u.el.querySelector('.sprite')); if(!s) return null; const r = s.getBoundingClientRect(); if(!r.width) return null; const w = Math.min(r.width, r.height * .85);
     return {x:r.left, y:r.top, w, h:r.height, cx:r.left + r.width / 2, cy:r.top + r.height * .56, bot:r.top + r.height * .94, front:r.left + r.width / 2 + w * .2, back:r.left + r.width / 2 - w * .2}; }
 
@@ -124,5 +125,5 @@ const ENATK = window.ENATK = (() => {
   { const _bu = buildUnit; buildUnit = function(u, isHero){ const el = _bu.apply(this, arguments); try { if(!isHero && !PREVIEW && keyOf(u)) rig(u); } catch(x){ console.error('enatk rig', x); } return el; }; }
   { const _ke = killEnemy; killEnemy = function(e){ const r = _ke.apply(this, arguments); try { if(e && e.dead) relax(e, 160); } catch(x){} return r; }; }
 
-  return {RIG, CLIP, HIT, OL, T, zz, n, cl, lerp, rad, EASE, off, spd, keyOf, rig, ready, takes, relax, sample, get, pt, measure, box, val, RS, RUN, rng};
+  return {RIG, CLIP, HIT, OL, T, zz, n, cl, lerp, rad, EASE, off, spd, keyOf, rig, start, ready, takes, relax, sample, get, pt, measure, box, val, RS, RUN, rng};
 })();

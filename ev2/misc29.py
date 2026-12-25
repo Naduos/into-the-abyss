@@ -46,7 +46,7 @@ s = s[:_a] + _mid + "  let fledPoison = 0;\n" + _flee + "\n" + _cont2 + s[_d + 1
 # Während er eingegraben ist, ist er angreifbar, nimmt aber nur 1 Schaden pro Treffer (Intangible). Seine nächste Aktion ist immer
 # ein Angriff, mit dem er auftaucht (Colossal Sandworm/Khepri: Front Attack, Dune Burrower: Back Attack).
 rep("  if(it.burrow || it.vanish){ e.status.intangible = 1; e.burrowed = true; floatText(e, it.vanish ? 'Vanishes!' : 'Burrows!', 'status-f'); updateUnit(e); }",
-    "  if(it.burrow || it.vanish){ e.status.intangible = 1; e.burrowed = true; e.burrowHole = !!it.burrow; floatText(e, it.vanish ? 'Vanishes!' : 'Burrows!', 'status-f'); updateUnit(e); if(it.burrow) gxBurrowFx(e, true); }")
+    "  if(it.burrow || it.vanish){ e.status.intangible = 1; e.burrowed = true; e.burrowHole = !!it.burrow; if(it.vanish && window.KFX) KFX.vanish(e); updateUnit(e); if(it.burrow) gxBurrowFx(e, true); }")
 rep("  if(e.burrowed){ delete e.status.intangible; e.burrowed = false; updateUnit(e); }",
     "  if(e.burrowed){ const hole = e.burrowHole; delete e.status.intangible; e.burrowed = false; e.burrowHole = false; updateUnit(e); if(hole){ gxBurrowFx(e, false); floatText(e, 'Emerges!', 'dmg'); await sleep(260); } }")
 rep("${it.vanish ? 'Vanishes into the shadows' : 'Burrows'}: Intangible until its next turn", "${it.vanish ? 'Vanishes into the shadows: Intangible until its next turn' : 'Burrows into the sand: Intangible (takes only 1 damage per hit) until it surfaces with its next attack'}")

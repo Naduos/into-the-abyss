@@ -9,7 +9,7 @@ D = V.C30 + 'card_anim/'; S0 = V.scripts; ERR = []; FAIL = []; OK = [0]
 CODE = '\n'.join(open(D + f + '.js').read() for f in ['core', 'props'] + FILES)
 _G = open(V.GAME, encoding='utf-8').read(); BUILT = 'CANIM = ' in _G; G_ON = G_OFF = V.GAME
 if BUILT:     # eingebaut: fuer den Vergleich ohne Kartenanimationen eine Kopie ohne dieses Skript
-    i = _G.rindex('CANIM = '); a, z = _G.rindex('<script', 0, i), _G.index('</script>', i) + 9; G_OFF = V.GAME + '.ohne.html'; open(G_OFF, 'w', encoding='utf-8').write(_G[:a] + '<script>var c3TrapRender = () => 0, c3TrapFireFx = () => 0, C3_TRAP_SVG = () => "";</script>' + _G[z:])     # die Fallen (trapart.js) stehen im selben Skript
+    i = _G.rindex('CANIM = '); a, z = _G.rindex('<script', 0, i), _G.index('</script>', i) + 9; G_OFF = V.GAME + '.ohne.html'; open(G_OFF, 'w', encoding='utf-8').write(__import__('ohne_kfx').ohne(_G[:a] + '<script>var c3TrapRender = () => 0, c3TrapFireFx = () => 0, C3_TRAP_SVG = () => "";</script>' + _G[z:]))     # die Fallen (trapart.js) stehen im selben Skript
 del _G
 def chk(n, ok, i=''):
     if ok: OK[0] += 1

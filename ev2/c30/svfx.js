@@ -16,15 +16,10 @@ var SVFX = (() => {
 
   /* ---------- Helfer ---------- */
   const move = (el, kf, dur, o = {}) => { try { return el.animate(kf, {duration:dur, delay:o.delay || 0, easing:o.ease || 'ease-out', composite:'add'}); } catch(e){ return null; } };
-  function stackFloat(t){                                         // Schadenszahlen mehrerer Diener nicht uebereinander
-    try { const now = performance.now(); t._svFl = (t._svFl || []).filter(x => now - x < 650); const n = t._svFl.length; t._svFl.push(now);
-      if(!n) return; const fl = t.el && [...t.el.querySelectorAll(':scope > .float')].pop(); if(!fl) return;
-      const X = [0, 18, -18, 32, -32, 10][n % 6]; fl.style.marginLeft = X + 'px'; fl.style.marginTop = (-15 * Math.min(n, 3)) + 'px'; } catch(e){}
-  }
   function fire(t, ms){                                           // ausstehende Anzeige im Trefferframe ausloesen (wie gxDqFire, plus Stapeln)
     const L = (t._dq || []).filter(x => !x.done && !x.at); if(!L.length) return;
     const at = performance.now() + ms; L.forEach(x => x.at = at);
-    setTimeout(() => { L.forEach(x => { gxDqRun(t, x); stackFloat(t); }); if(t.el && t.el.isConnected) updateUnit(t); }, ms);
+    setTimeout(() => { L.forEach(x => { gxDqRun(t, x); }); if(t.el && t.el.isConnected) updateUnit(t); }, ms);
   }
 
   /* ---------- Klang (dezent, Mitten, keine grellen Hoehen) ---------- */

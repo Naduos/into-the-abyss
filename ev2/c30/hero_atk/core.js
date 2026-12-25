@@ -133,6 +133,7 @@ const HATK = window.HATK = (() => {
     const old = e.G0; goal(R, d, e, c); if(old && R.cur === e && Math.hypot(old[0] - e.G[0], old[1] - e.G[1]) > 3){ e.from = {...R.v}; e.fg = [...R.g]; e.a2 = now; e.bl = T_(70); }
     RUN.add(R); kick(); step(R, now);
     ts.forEach((t, i) => ATM.set(t, d.D + tm[i]));
+    if(window.KFX) ts.forEach((t, i) => mi[i] && KFX.dodge(t, Math.max(0, d.D + tm[i] - 90)));     // Fehlschlag: das Ziel weicht aus, bevor der Schlag ankommt
     if(clip.fx) rec1(R, () => clip.fx(c)); ts.forEach((t, i) => { const f = clip.hit || d.hit; if(f && !mi[i]) c.at(tm[i], () => { const b = box(t) || c.B[i]; if(b) f(c, i, b, t); }); }); if(clip.snd !== 0) try { if(c.miss) QUI = SND.at(c, -12); rec1(R, () => (clip.snd || d.snd)(c)); } catch(x){} finally { QUI = 1e9; }
     return true; }
 
@@ -190,5 +191,5 @@ const HATK = window.HATK = (() => {
       const list = {}; keys.forEach(k => list[k] = []); for(let x = 0; x <= D + .01; x += dt){ const nx = cur + 1; if(L[nx] && x >= Math.max(w + cur * gap + (L[cur].stay || 40), w + nx * gap - L[nx].w)){ cur = nx; from = prev; at = x; } const c = L[cur], C = w + cur * gap, w0 = Math.min(c.w, C - at || 1), t = x >= C ? x - C : cur ? lerp(-c.w + (c.w - w0) * .5, 0, (x - at) / (C - at)) : x - w, q = sample(c, t), bl = Math.min(90, Math.max(50, (C - at) * .45)); const o = {};
         keys.forEach(k => { let b = q[k] == null ? dflt(k) : q[k]; if(from && x - at < bl){ const a = from[k] == null ? dflt(k) : from[k], g = io((x - at) / bl); b = d.hs && d.hs.test(k) ? (g > .5 ? b : a) : mixv(k, a, b, g); } o[k] = b; list[k].push([x / 1000, b, 'l']); }); prev = o; }
       keys.forEach(k => { if(!ROOT.includes(k)) tr[k] = list[k]; }); f.clips['atk_' + nm] = {D:D / 1000 + .3, tr}; } }
-  return {reg, SPEC, ready, strike, rest, takes, box, react, shake, trail, rush, crack, SND, toHR, T:T_, zz, n, cl, lerp, OL, sample, busy:h => { const R = RS.get(h); return !!(R && RUN.has(R)); }, stop:h => { const R = RS.get(h); if(R && RUN.has(R)) drop(R); }, _rec:rec};
+  return {reg, SPEC, ready, strike, rest, takes, box, react, shake, trail, rush, crack, SND, toHR, T:T_, zz, n, cl, lerp, OL, sample, act:h => { const R = RS.get(h); return !R || !RUN.has(R) ? 0 : Math.abs(R.g[0]) + Math.abs(R.g[1]) > 4 || R.cur && R.cur.G ? 2 : R.cur && !R.cur.idle || R.q.length ? 1 : 0; }, busy:h => { const R = RS.get(h); return !!(R && RUN.has(R)); }, stop:h => { const R = RS.get(h); if(R && RUN.has(R)) drop(R); }, _rec:rec};
 })();

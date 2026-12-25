@@ -169,13 +169,13 @@ let fgBase = null;
       try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']}); }   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
     /* 20.12.: Leistung – Aenderungen ohne Wirkung auf die Masse ignorieren (gleicher Text/gleiche Klasse neu gesetzt, Effekt-Elemente ax/float/slash);
        vorher loeste jedes updateUnit/jeder Funke eine volle Vermessung beider Seiten aus (Hunderte getBoundingClientRect je Bild). */
-    const fxEl = n => n.nodeType === 1 && n.classList && (n.classList.contains('ax') || n.classList.contains('dfx') || n.classList.contains('float') || n.classList.contains('slash'));
-    const noop = m => {
-      if(m.type === 'attributes'){ const c = v => (v || '').replace(/\bspulse\b/, '').trim(); return c(m.oldValue) === c(m.target.getAttribute(m.attributeName)); }   // Pulsieren der Statuskachel aendert keine Masse
+    const fxEl = n => n.nodeType === 1 && n.classList && (n.classList.contains('ax') || n.classList.contains('dfx') || n.classList.contains('float') || n.classList.contains('slash') || n.classList.contains('ca-l'));
+    const noop = m => { if(m.target.closest('.ca-l, .dfx, .ax, .float')) return true;   // Teile innerhalb eines Effekts
+      if(m.type === 'attributes'){ const c = v => (v || '').replace(/\b(spulse|ca-on)\b/g, '').replace(/\s+/g, ' ').trim(); return c(m.oldValue) === c(m.target.getAttribute(m.attributeName)); }   // Pulsieren der Statuskachel aendert keine Masse
       const A = m.addedNodes, R = m.removedNodes;
       if([...A, ...R].every(fxEl)) return true;
       if(A.length !== R.length) return false;
       for(let i = 0; i < A.length; i++){ const a = A[i], r = R[i]; if(!(a.nodeType === r.nodeType && (a.nodeType === 3 ? a.data === r.data : a.isEqualNode(r)))) return false; }
       return true; };
-    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { if(!ms.every(noop)) sched(); if(ms.some(m => m.type === 'childList' && m.target === s && m.addedNodes.length)) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class'], attributeOldValue:true});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
+    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { if(!ms.every(noop)) sched(); if(ms.some(m => m.type === 'childList' && m.target === s && [...m.addedNodes].some(e => !fxEl(e)))) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class'], attributeOldValue:true});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
       s.addEventListener('animationend', ev => { if(!fxEl(ev.target)) sched(); }, true); } } }, 0); }

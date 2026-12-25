@@ -63,27 +63,8 @@ function gxOrbFill(){                                                  // Energi
   }, i * 90));
 }
 function gxSpriteBox(u){ const sp = u.el && (u.el.querySelector('.sprite') || u.el); return sp; }
-function gxHealFx(u){
-  if(gxOff() || !u.el) return;
-  const sp = gxSpriteBox(u); if(!sp) return;
-  sp.animate([{filter:'drop-shadow(0 0 0 rgba(90,255,140,0))'}, {filter:'drop-shadow(0 0 14px rgba(90,255,140,.95)) brightness(1.25)', offset:.35}, {filter:'drop-shadow(0 0 0 rgba(90,255,140,0))'}], {duration:700, easing:'ease-out'});
-  const p = document.createElement('i'); p.className = 'gx-hplus'; p.innerHTML = '<b></b>'; u.el.appendChild(p);
-  p.animate([{transform:'translate(-50%,10px) scale(.4)', opacity:0}, {transform:'translate(-50%,-6px) scale(1.15)', opacity:1, offset:.3}, {transform:'translate(-50%,-14px) scale(1)', opacity:1, offset:.6}, {transform:'translate(-50%,-30px) scale(.9)', opacity:0}], {duration:750, easing:'ease-out', fill:'forwards'});
-  for(let i = 0; i < 6; i++){ const q = document.createElement('i'); q.className = 'gx-hspark'; q.style.left = (30 + Math.random() * 40) + '%'; u.el.appendChild(q);
-    q.animate([{transform:'translateY(0) scale(.6)', opacity:0}, {opacity:1, offset:.3}, {transform:`translateY(${-40 - Math.random() * 30}px) scale(1)`, opacity:0}], {duration:600 + Math.random() * 300, delay:Math.random() * 200, fill:'both'}); setTimeout(() => q.remove(), 1100); }
-  setTimeout(() => p.remove(), 800);
-}
-function gxBlockFx(u){
-  if(gxOff() || !u.el) return;
-  const sp = gxSpriteBox(u); if(!sp) return;
-  const sh = document.createElement('i'); sh.className = 'gx-bshield'; sh.innerHTML = `<svg viewBox="0 0 40 46" width="40" height="46"><path d="M20 2 L37 8 V22 C37 33 29 40 20 44 C11 40 3 33 3 22 V8Z" fill="url(#gxbsg)" stroke="#0e2a4a" stroke-width="2.5"/><defs><linearGradient id="gxbsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset=".5" stop-color="#4aa8ff"/><stop offset="1" stop-color="#1a5aa8"/></linearGradient></defs><path d="M20 7 V39 M8 12 L20 8 L32 12" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/></svg>`;
-  u.el.appendChild(sh);
-  sh.animate([{transform:'translate(-50%,-50%) scale(.3)', opacity:0}, {transform:'translate(-50%,-50%) scale(1.2)', opacity:1, offset:.25}, {transform:'translate(-50%,-50%) scale(1)', opacity:1, offset:.6}, {transform:'translate(-50%,-50%) scale(1.1)', opacity:0}], {duration:700, easing:'ease-out', fill:'forwards'});
-  const sw = document.createElement('i'); sw.className = 'gx-bsweep'; sp.appendChild(sw);
-  sw.animate([{backgroundPosition:'160% 0', opacity:0}, {opacity:1, offset:.15}, {backgroundPosition:'-60% 0', opacity:1, offset:.85}, {opacity:0}], {duration:620, easing:'ease-in-out', fill:'forwards'});
-  sp.animate([{filter:'none'}, {filter:'drop-shadow(0 0 10px rgba(90,170,255,.9)) brightness(1.15)', offset:.35}, {filter:'none'}], {duration:620});
-  setTimeout(() => { sh.remove(); sw.remove(); }, 720);
-}
+function gxHealFx(u){ if(window.KFX) KFX.heal(u); }              // c30/kampffx.js
+function gxBlockFx(u){ if(window.KFX) KFX.block(u); }
 let gxShufT = 0;
 function gxShuffleFx(h, n){
   if(gxOff() || !inCombat() || h !== viewHero()) return;
@@ -137,12 +118,6 @@ rep("function gxAfter(){", JS4)
 rep(".gxfx{position:fixed;inset:0;z-index:9998;pointer-events:none}", """.gxfx{position:fixed;inset:0;z-index:9998;pointer-events:none}
 .float.bighit{font-size:44px;color:#ffd75a;text-shadow:0 3px 0 #7a2606,2px 0 0 #2a0f04,-2px 0 0 #2a0f04,0 -2px 0 #2a0f04;animation-duration:1.1s}
 .float.bighit.bigA{color:#f1dcff;text-shadow:0 3px 0 #2a0d4a,2px 0 0 #1a0a2c,-2px 0 0 #1a0a2c,0 -2px 0 #1a0a2c}
-.gx-hplus{position:absolute;left:80%;top:30%;z-index:24;pointer-events:none;width:34px;height:34px}
-.gx-hplus b{position:absolute;inset:0;background:#5aff8a;clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%);filter:drop-shadow(0 0 6px #3aff7a)}
-.gx-hplus::before{content:'';position:absolute;inset:-3px;background:#0a4a1a;clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%)}
-.gx-hspark{position:absolute;bottom:22%;width:6px;height:6px;border-radius:50%;background:#aaffc4;box-shadow:0 0 6px #3aff7a;pointer-events:none;z-index:23}
-.gx-bshield{position:absolute;left:20%;top:44%;z-index:24;pointer-events:none;filter:drop-shadow(0 0 8px rgba(90,170,255,.9))}
-.gx-bsweep{position:absolute;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 30%,rgba(140,200,255,.0) 38%,rgba(150,210,255,.75) 47%,rgba(230,245,255,.95) 50%,rgba(150,210,255,.75) 53%,transparent 62%) no-repeat;background-size:250% 100%;-webkit-mask:radial-gradient(ellipse 48% 50% at 50% 52%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 48% 50% at 50% 52%,#000 60%,transparent 100%)}
 .gx-shcard{position:absolute;left:0;top:0;width:30px;height:42px;border-radius:4px;background:linear-gradient(160deg,#4a3a6a,#1e1630);border:2px solid #c8a85a;box-shadow:0 4px 8px rgba(0,0,0,.5)}
 .gxl.gxboss{z-index:9990}
 .gxb-vig{position:absolute;inset:0;background:radial-gradient(circle 240px at var(--x) var(--y),transparent 0,rgba(0,0,0,.25) 45%,rgba(0,0,0,.72) 100%);opacity:0}

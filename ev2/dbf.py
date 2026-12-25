@@ -30,10 +30,8 @@ function gxDebuffFx(u, key, delay = 0){
 /* Platz links neben dem Kopf: hoechstens halber Abstand zum linken Nachbarn, nie ueber einem Gesicht, nie aus dem Bild */
 AX.side = u => { const b = AX.box(u), k = AX.sc(u) || 1, r = AX.sp(u).getBoundingClientRect(), x = r.left + r.width / 2; let d = b.w / 2 + 12; [...heroList(), ...S.enemies].forEach(o => { if(o === u || o.dead || !o.el || !o.el.isConnected) return; const q = AX.sp(o).getBoundingClientRect(), y = q.left + q.width / 2; if(q.width && y < x - 8) d = Math.min(d, (x - y) / k / 2); }); return Math.max(30, Math.min(d, (x - 24) / k)); };
 function gxDebuffHit(u, key){ try { DFX.hit(u, key); } catch(e){ console.warn('dbf', e); } }   // aus Angriffen und auf Helden
-function gxDotFx(u, kind){                                             // Gift-/Feuer-Tick: kleine Fassung des jeweiligen Debuffs
-  if(gxOff() || !u.el) return;
-  try { AUDIO.sfx('dottick', {k:kind}); } catch(e){}
-  try { DFX.tick(u, kind); } catch(e){ console.warn('dbf', e); }
+function gxDotFx(u, kind){                                             // Gift-/Feuer-Tick (c30/kampffx.js)
+  try { KFX.dot(u, kind); } catch(e){ console.warn('dbf', e); }
 }
 /* ---------- Kampf-Effekte (29.11.) ---------- */""")
 

@@ -175,7 +175,7 @@ function dmzDodges(e, it, h, m){
   let best = -1; L.forEach((thr, i) => { if((thr === 0 || dmg > thr) && (best < 0 || thr > L[best])) best = i; });
   const yes = best >= 0;
   if(DZ && DZ.e === e){ DZ.dec.set(h, yes);
-    if(yes){ L.splice(best, 1); if(L.length) h.status.dmzDodge = L.length; else delete h.status.dmzDodge; if(!PREVIEW){ floatText(h, 'Dodged', 'blk'); updateUnit(h); try { retrigger(h.el, 'dodge'); } catch(x){} } } }
+    if(yes){ L.splice(best, 1); if(L.length) h.status.dmzDodge = L.length; else delete h.status.dmzDodge; if(!PREVIEW){ floatText(h, 'Dodged', 'blk'); updateUnit(h); } } }
   return yes;
 }
 { const _at = atkTargets; atkTargets = function(e, it){ const L = _at.apply(this, arguments);
