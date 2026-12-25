@@ -394,16 +394,20 @@ const C3_SNAP_EXTRA = [
   ['uid', () => uid, v => { uid = v; }],
 ];
 let C3_SREG = null;
-function c3SnapReg(){
-  if(C3_SREG) return C3_SREG;
+/* 26.12.: Das Verzeichnis fuer den Spielstand (rund 0,4 s Arbeit) entstand am Stueck beim Betreten des ersten Raums: kurzer Aussetzer. Jetzt nach dem Run-Start in Haeppchen von 5 ms; wird es frueher gebraucht, entsteht es wie bisher sofort */
+function c3SnapReg(){ if(!C3_SREG) for(const x of c3SnapRegG()); return C3_SREG; }
+let c3RegLaeuft = 0;
+function c3SnapRegVor(){ if(C3_SREG || c3RegLaeuft || window.__SIM) return; c3RegLaeuft = 1; const g = c3SnapRegG(), los = () => { if(C3_SREG) return; const t = performance.now(); try { while(performance.now() - t < 5) if(g.next().done) return; } catch(e){ return; } setTimeout(los, 12); }; setTimeout(los, 600); }
+{ const _sm = showMap; showMap = function(){ const r = _sm.apply(this, arguments); c3SnapRegVor(); return r; }; }
+function* c3SnapRegG(){
   const obj = new Map(), fn = new Map(), G = n => { try { return (0, eval)(n); } catch(e){ return undefined; } };
   for(const k of Object.getOwnPropertyNames(window)){ let v; try { v = window[k]; } catch(e){ continue; } if(typeof v === 'function' && !fn.has(v)) fn.set(v, 'w:' + k); }
-  const walk = (v, p, d) => {
+  const walk = function*(v, p, d){
     if(!v || d > 5) return;
     if(typeof v === 'function'){ if(!fn.has(v)) fn.set(v, p); return; }
     if(typeof v !== 'object' || (typeof Node !== 'undefined' && v instanceof Node) || obj.has(v)) return;
-    obj.set(v, p); for(const k of Object.keys(v)) walk(v[k], p + '\u0001' + k, d + 1); };
-  for(const n of C3_SNAP_TABLES){ const v = G(n); if(v && typeof v === 'object') walk(v, n, 0); }
+    obj.set(v, p); yield; for(const k of Object.keys(v)){ const w = v[k]; if(w && (typeof w === 'object' || typeof w === 'function')) yield* walk(w, p + '\u0001' + k, d + 1); } };
+  for(const n of C3_SNAP_TABLES){ const v = G(n); if(v && typeof v === 'object') yield* walk(v, n, 0); }
   C3_SREG = {obj, fn}; return C3_SREG;
 }
 function c3SnapPath(p){

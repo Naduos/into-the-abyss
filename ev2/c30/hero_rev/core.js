@@ -130,9 +130,9 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
       if(!same) s += `@keyframes ${nm}{${q.map((x, i) => [i / (q.length - 1), x]).concat((HJ[k] || []).map(([p, m]) => [p, {transform:m}])).sort((a, b) => a[0] - b[0]).map(([p, x]) => `${n(p * 100)}%{${x.transform ? `transform:${x.transform};` : ''}${x.opacity != null ? `opacity:${x.opacity}` : ''}}`).join('')}}`; s += `.hr-${fig.key} [data-hp="${k}"]{animation:${an.join(',')}}`; }
     css += s; let e = document.getElementById('hrCss'); if(!e){ e = document.createElement('style'); e.id = 'hrCss'; (document.head || document.documentElement).appendChild(e); } e.textContent = css; }
   /* ---------- Grundbewegung im Spiel: EINE gemeinsame Schleife statt ueber 100 CSS-Animationen ----------
-     HR6.run() direkt nach core.js (vor den Figuren) rufen. Alle Figuren werden im selben Takt (15/s) weitergesetzt, geschrieben wird nur, was sich sichtbar aendert.
+     HR6.run() direkt nach core.js (vor den Figuren) rufen. Alle Figuren werden im selben Takt (30/s, 26.12. Nutzer: nichts Sichtbares unter 30) weitergesetzt, geschrieben wird nur, was sich sichtbar aendert.
      Verdeckte Fenster und unsichtbare Figuren stehen. Ohne run() laeuft die Grundbewegung wie bisher als CSS (Werkzeug, Testseiten). data-hoff="s" am SVG = Phasenversatz. */
-  let live = null; const FPS = 15, now = () => performance.now() / 1000;
+  let live = null; const FPS = 30, now = () => performance.now() / 1000;
   /* z = Verkleinerung der Figur auf dem Schirm: die Schwelle, ab der ein Teil neu gesetzt wird, gilt in Bildpunkten. Kleine Bilder (Heldenleiste) lassen so nur Schritte weg, die niemand sehen kann */
   const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true); return {N, fr, T:tracks(fr)}; })()), {N, fr, T} = F, o = {N, k:{}};
     for(const k in T){ if(!T[k][0]) continue; const v = []; let ref = null, id = -1; for(let i = 0; i < N; i++){ const q = fr[i][k], m = [q.P ? q.P[0] : 0, q.P ? q.P[1] : 0, (q.a || 0) * .7, (q.k || 0) * 1.2, (q.sx == null ? 1 : q.sx) * 60, (q.sy == null ? 1 : q.sy) * 60, (q.op == null ? 1 : q.op) * 3];
@@ -143,13 +143,12 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   const time = (svg, fig) => (now() + (+svg.dataset.hoff || 0)) % fig.T;
   function tick(force){ const L = live; if(!L) return; clearTimeout(L.tm); if(document.hidden) return; L.n++;
     /* erst alle Abfragen (Sichtbarkeit, Groesse), dann alle Aenderungen: abwechselnd muesste der Browser nach jeder Figur neu rechnen */
-    for(const svg of L.list){ const h = svg._hb; if(!h || L.n % 8) continue; if(h.mini) continue; h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
+    for(const svg of L.list){ const h = svg._hb; if(!h || L.n % 16) continue; if(h.mini || h.bild) continue; h.vis = !svg.checkVisibility || svg.checkVisibility({checkVisibilityCSS:true, checkOpacity:true});
       if(h.vis){ const z = zOf(svg), fig = FIG[svg.dataset.hr]; if(z !== h.z && fig){ h.z = z; const B = baked(fig, z); for(const b of h.b) b.t = B.k[b.e.dataset.hp]; } } }
     for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, z:1, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n, par:L.p = (L.p || 0) + 1, mini:!!svg.closest('#heroSwitch')}; if(h.mini){ put(h, 0); h.vis = false; }   // Mini-Figuren der Heldenleiste (18 px): Standbild wie vor dem Umbau, Atmen ist dort nicht zu sehen
       if(!fig._hd && !fig._hq){ fig._hq = 1; job(hardG(fig)); } }
       if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
-      if(L.n % 8 === 0 || h.halb == null) h.halb = fig._bk.weit <= 2 && !!svg.closest('.unit.player.idle,.cpx-hero:not(.cur)') || fig._bk.weit * h.z <= 1 && !!svg.closest('.hs-art'); if(h.halb && (L.n + h.par) % 2) continue;
-      put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
+      const i = Math.floor(time(svg, fig) / fig.T * h.N) % h.N; if(h.bild) h.bild(i); else put(h, i); }   // h.bild: ruhende Figur aus gespeicherten Bildern (figbild.js)
     L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
   const wach = () => { if(live){ live.n = -1; tick(); } };   // Buehne wieder sichtbar: gleich neu pruefen statt erst nach 8 Schritten
   function run(){ if(live || still() || typeof document === 'undefined') return; live = {list:document.getElementsByClassName('hr-fig'), n:0}; const e = document.getElementById('hrCss'); if(e) e.remove(); document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); }); tick(); }
@@ -190,5 +189,5 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   /* Standbild: Teile fest in Grundhaltung, nimmt nicht mehr am Takt teil (Echo, Symbole mit Filter) */
   function pose(html){ const d = document.createElement('div'); d.innerHTML = html; const svg = d.querySelector('svg'), fig = svg && FIG[svg.dataset.hr]; if(!fig) return html;
     const B = baked(fig); put({b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1}))}, 0); svg.classList.remove('hr-fig'); svg.removeAttribute('data-hr'); return svg.outerHTML; }
-  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, job, wach, stop, run, pose, swap, FIG, still};
+  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, job, wach, stop, run, pose, swap, FIG, still, intern:{baked, put, time}};
 })();

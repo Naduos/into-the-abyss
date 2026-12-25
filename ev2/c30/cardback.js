@@ -693,7 +693,7 @@ function cbDrawFx(newIds){
     const s0 = Math.max(.18, (pr.width * k) / 140), y = el.style.getPropertyValue('--y') || '0px', rr = el.style.getPropertyValue('--r') || '0deg';
     const T = (a, b, c, d, e) => `translate(${a}px,${b}px) translateY(${y}) rotate(${rr}) rotate(${c}deg) perspective(700px) rotateY(${d}deg) scale(${e})`;
     const cov = cardBackEl(140); cov.classList.add('cb-hcover', 'cb-still'); el.appendChild(cov); el.classList.add('cbhid');
-    const dur = 380 * sp, delay = (i * 90 + extra) * sp;
+    const dur = 420 * sp, delay = (i * 90 + extra) * sp;
     const a = el.animate([
       {transform:T(dx, dy, -8, 0, s0), offset:0},
       {transform:T(dx * .12, dy * .12 - 30, 5, 0, .95), offset:.5, easing:'ease-in'},
