@@ -56,7 +56,7 @@ const prismRarHTML = g => g && !g.rune && g.tier >= 6 ? '<span class="pz-txt">Pr
 { const _gs = gemSVG; gemSVG = function(g, size = 16){ return g && !g.rune && g.tier >= 6 && GEM_TYPES[g.type] ? prismGemSVG(GEM_TYPES[g.type].color, size, g.fleeting) : _gs(g, size); }; }
 { const _gt = gemTileHTML; gemTileHTML = function(g, extra = ''){ const h = _gt(g, extra); if(!g || g.rune || g.tier < 6) return h;
   return h.replace('<div class="gemtile ', '<div class="gemtile prism ').replace('class="gt-r"', 'class="gt-r pz-txt"').replace('class="gt-name"', 'class="gt-name pz-txt soft"'); }; }
-{ const _xt = gxTile; gxTile = function(g, cls, isNew){ const h = _xt(g, cls, isNew); if(!g || g.rune || g.tier < 6) return h;
+{ const _xt = gxTile; gxTile = function(g, cls, isNew, full){ const h = _xt(g, cls, isNew, full); if(!g || g.rune || g.tier < 6) return h;
   return h.replace('<div class="gxt ', '<div class="gxt prism ').replace(/^<div [^>]*?>/, m => m.slice(0, -1) + ` data-pz="${g.type}"${g.fleeting ? ' data-pzf="1"' : ''}>`)
     .replace('<b>', '<b class="pz-txt soft">').replace('<small>Prismatic</small>', '<small class="pz-txt">Prismatic</small>'); }; }
 { const _st = showTip, _ht = hideTip;                                  // Tooltip für Prismatic-Edelsteine (Regenbogenrahmen)

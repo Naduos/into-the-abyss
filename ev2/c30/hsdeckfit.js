@@ -23,14 +23,18 @@
       ro = new ResizeObserver(() => { if(!deck._fitBusy){ deck._fitBusy = true; try { fitStartDeck(deck); } finally { setTimeout(() => { deck._fitBusy = false; }, 0); } } });
       ro.observe(deck);
     }
-    const cs = getComputedStyle(deck);
-    const W = deck.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-    const H = deck.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    /* 25.12.: Rechnung immer ohne Scrollleiste (hsbar.js gibt der Liste mit Leiste rechts --sbp Einzug). Sonst jagten sich beide: Leiste da -> Karten kleiner -> passt -> Leiste weg -> Karten groesser -> ... */
+    const cs = getComputedStyle(deck), px = v => parseFloat(v) || 0;
+    if(!deck.classList.contains('hs-barred')) deck._pr0 = px(cs.paddingRight);
+    const W = deck.clientWidth - px(cs.paddingLeft) - (deck._pr0 || 0), H = deck.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom), BAR = 26;
     if(W <= 0 || H <= 0) return;
     grid.style.gridTemplateColumns = 'repeat(5, 140px)';        // immer 5 Karten pro Zeile
     grid.style.zoom = 1;
     const w = grid.offsetWidth, h = grid.offsetHeight;
-    const Z = Math.min(1, W / w, fitRef(H) / h);          // gleiche Kartengroesse bei allen Klassen; was nicht passt, wird gescrollt
-    grid.style.zoom = Z.toFixed(3);
+    let Z = Math.min(1, W / w, fitRef(H) / h);            // gleiche Kartengroesse bei allen Klassen; was nicht passt, wird gescrollt
+    const Zb = Math.min(Z, (W + (deck._pr0 || 0) - BAR) / w), leiste = h * Zb > H + 8;   // hsbar zeigt die Leiste ab 4 px, mit Abstand dazu bleiben beide einig
+    if(leiste) Z = Zb; else if(h * Z > H) Z = (H - 1) / h;      // fehlen nur ein paar Pixel: Karten einen Hauch kleiner statt Leiste
+    grid.style.zoom = (Math.floor(Z * 1000) / 1000).toFixed(3);
+    if(leiste !== deck.classList.contains('hs-barred')){ if(leiste) deck.style.setProperty('--sbp', BAR + 'px'); deck.classList.toggle('hs-barred', leiste); }   // sofort, nicht erst wenn hsbar nachsieht
   };
 })();

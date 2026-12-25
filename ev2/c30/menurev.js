@@ -42,9 +42,9 @@ const tower = (x, w, y, b, roof, wins = []) => { const l = x - w / 2, q = w * .1
     + wins.map(([wx, wy, k]) => `<path d="M${wx - 4.5} ${wy + 17}V${wy + 4}Q${wx} ${wy - 5} ${wx + 4.5} ${wy + 4}V${wy + 17}Z" fill="${k ? '#ffc45a' : '#1a0e34'}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`).join('')
     + L(`M${f(x - w * .28)} ${y + 34}h6M${f(x - w * .36)} ${y + 40}h7${b - y > 80 ? `M${f(x + w * .08)} ${b - 7}h9M${f(x - w * .34)} ${b - 12}h7` : ''}`, '#8a72c4', 1.5, op(.6)); };
 function castle(){ const r = R(12);
-  const crag = 'M-60 480L-44 424L-20 410L-10 372L16 352L26 318L58 300H206L226 322L244 330L254 364L286 384L296 414L330 432L346 480Z';
+  const crag = 'M-60 480L-44 424L-20 410L-10 372L16 352L26 318L58 300H206L226 309L240 321L246 330L254 364L286 384L296 414L330 432L346 480Z';
   return `<defs>${rg('mrWl', [[0, '#ffc860', .55], [1, '#ff9a50', 0]])}</defs>
-  ${form(crag, '#352a5c', P('M-70 490L-44 424L-20 410L-10 372L16 352L26 318L58 300H96L78 336L92 368L58 398L70 432L44 490Z', '#231a44') + P('M206 300L226 322L244 330L254 364L286 384L250 392L218 360L192 344ZM296 414L330 432L346 480H290L262 440Z', '#4e4180', '', 0, op(.8)) + L('M120 312L134 346L122 372L146 402L138 440M176 306L192 344L218 360L250 392L262 440M192 344L172 374L182 410M78 336L104 350M58 398L90 408', '#2a1d50', 2, op(.85)), 2.7)}
+  ${form(crag, '#352a5c', P('M-70 490L-44 424L-20 410L-10 372L16 352L26 318L58 300H96L78 336L92 368L58 398L70 432L44 490Z', '#231a44') + P('M206 300H206L226 309L240 321L246 330L254 364L286 384L250 392L218 360L192 344ZM296 414L330 432L346 480H290L262 440Z', '#4e4180', '', 0, op(.8)) + L('M120 312L134 346L122 372L146 402L138 440M176 306L192 344L218 360L250 392L262 440M192 344L172 374L182 410M78 336L104 350M58 398L90 408', '#2a1d50', 2, op(.85)), 2.7)}
   <circle cx="150" cy="196" r="74" fill="url(#mrWl)"/>
   ${tower(60, 38, 238, 312, 62, [[62, 268, 1]])}${tower(206, 34, 252, 314, 54, [[208, 280, 1]])}
   ${form('M72 314V262H80V254H92V262H104V254H116V262H128V254H140V262H152V254H164V262H176V254H188V262H196V314Z', '#41356e', P('M72 314V252H110V314Z', '#30265a'), 2.5)}
@@ -111,13 +111,15 @@ const SBR = 'M-41 -20L-53 -22L-59 -29M-31 4L-19 -1L-13 -10M-18 25L-31 30L-36 38M
 /* Riss mit gezackten Raendern, Glut innen */
 const crackS = (q, w, sd = 1) => { const n = q.length, A = [], B = []; q.forEach((p, i) => { const z = q[Math.max(0, i - 1)], e = q[Math.min(n - 1, i + 1)], x = e[0] - z[0], y = e[1] - z[1], l = Math.hypot(x, y) || 1, h = w * Math.pow(Math.sin(Math.PI * (.03 + .94 * i / (n - 1))), .55) / 2, a = h * (i % 2 ? 1.25 : .62 + hs(i + sd) * .2), b = h * (i % 2 ? .6 + hs(i * 3 + sd) * .2 : 1.25); A.push([p[0] - y / l * a, p[1] + x / l * a]); B.push([p[0] + y / l * b, p[1] - x / l * b]); }); return poly(A.concat(B.reverse())); };
 const glowC = (q, w, br = '') => L(poly(q.slice(1, -1)).slice(0, -1), '#c03cf0', w * 1.7, op(.1)) + L(poly(q.slice(1, -1)).slice(0, -1), '#c03cf0', w * 1.35, op(.14)) + (br ? L(br, '#1c0428', 4) + L(br, '#c04af0', 1.7) : '') + P(crackS(q, w), '#7a1cb0', '#16031f', 3) + P(crackS(q, w * .62, 4), '#d450f4') + P(crackS(q, w * .24, 7), '#ffd8ff');
+/* Im Augapfel nur eine schmale, matte Narbe: Iris und Pupille bleiben gut zu sehen */
+const scarIn = q => P(crackS(q, 9), '#5a1450', '#2a0620', 1.4, op(.5)) + P(crackS(q, 5.4, 4), '#b04a9c', '', 0, op(.55)) + P(crackS(q, 1.9, 7), '#f2b4dc', '', 0, op(.5));
 function eye(){
   const ray = [[-150, 4, -112, -4, -96, 5, -62, 0], [-116, 20, -92, 14, -80, 24, -56, 18], [-108, -20, -88, -14, -76, -22, -54, -16], [150, 2, 112, -4, 94, 6, 62, 2], [112, 22, 92, 14, 80, 22, 56, 18], [108, -22, 86, -14, 74, -20, 54, -16]].map(q => `M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}L${q[6]} ${q[7]}M${q[2]} ${q[3]}l${q[0] < 0 ? 10 : -10} ${q[3] > 0 ? 8 : -8}`).join('');
   const lidE = () => [22, 14, 7].map(w => `<path d="${EDT}" fill="none" stroke="${BLK}" stroke-width="${w}" opacity=".45"/>`).join('') + `<path d="${EDT}" fill="none" stroke="url(#mrLe)" stroke-width="1.8"/>`;
   return `<g clip-path="url(#mrEc)"><rect x="-180" y="-70" width="360" height="150" fill="url(#mrScl)"/>${L(ray, '#c8202e', 2.2, op(.55))}<circle r="92" fill="url(#mrIg)"/>
     <g id="mrIris"><circle r="50" fill="url(#mrIr)"/>${P(star(27, 49, 28), '#7a1008', '', 0, op(.5))}${P(star(13, 31, 15, .1), '#fff0a0', '', 0, op(.7))}<circle r="47" fill="none" stroke="#5a0a08" stroke-width="3" opacity=".8"/><circle r="50" fill="none" stroke="#12030c" stroke-width="3.4"/>
       <g id="mrPup"><path d="${SLIT}" fill="#07020c" stroke="#8a1a08" stroke-width="1.6" stroke-linejoin="round"/></g><path d="M-27 -26L-19 -35L-13 -37L-18 -27Z" fill="#fff" opacity=".3"/></g>
-    <g class="mr-sc">${glowC(SCE, 15)}</g></g>
+    <g class="mr-sc">${scarIn(SCE)}</g></g>
   <g clip-path="url(#mrEo)"><g id="mrLidB"><path d="${EDT}V130H-190Z" fill="${BLK}"/>${lidE()}</g><g id="mrLidT"><path d="${EDT}V-150H-190Z" fill="${BLK}"/>${lidE()}</g></g>
   <g id="mrLidBs"><g class="mr-sc" clip-path="url(#mrLbC)">${glowC(SCL, 15, SBR)}</g></g><g id="mrLidTs"><g class="mr-sc" clip-path="url(#mrLtC)">${glowC(SCL, 15, SBR)}</g></g>`; }
 const EDEFS = `<defs><linearGradient id="mrLe" gradientUnits="userSpaceOnUse" x1="-130" x2="130"><stop offset="0" stop-color="#a03a28" stop-opacity="0"/><stop offset=".5" stop-color="#a03a28" stop-opacity=".55"/><stop offset="1" stop-color="#a03a28" stop-opacity="0"/></linearGradient>${lg('mrDp', [[0, BLK, 0], [.2, BLK, .1], [.55, BLK, .78], [.72, BLK, 1]])}${rg('mrDk', [[0, BLK, 1], [.6, BLK, .92], [1, BLK, 0]])}

@@ -190,3 +190,5 @@ shadow_prism_t.py
 dotprev_t.py
 grimhorn_hud_t.py
 cosm_cls_t.py
+heldenwahl_t.py
+gembeutel_t.py
