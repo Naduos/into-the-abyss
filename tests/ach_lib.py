@@ -29,7 +29,7 @@ window.TT = {
   async newRun(party, o = {}){ this.reset(); await this.boot(party, o); await this.idle(); this.reset(); ACH.f = achNewF(); return S.phase; },
   /* Run gewinnen: letzter Raum, Kampf als Boss-Kampf markiert, Gegner per echter Karte toeten -> victory -> runWon */
   async winRun(o = {}){ S.room = ROOMS_PER_RUN; S.special = {boss:true, name:'Final'}; S.fin = {st:'boss', hero:{}}; await this.killAll();   /* gewonnen zaehlt erst nach Ommathra */ return S.phase; },
-  async loseRun(){ for(const h of heroList()){ h.hp = 1; } for(const h of heroList()){ loseHP(h, 99); } checkHeroDeaths(); defeat(); await this.idle(); return S.phase; },
+  async loseRun(){ for(const h of heroList()){ h.hp = 1; } for(const h of heroList()){ loseHP(h, 99); } checkHeroDeaths(); for(let i = 0; i < 80 && S.phase !== 'lost'; i++) await new Promise(r => setTimeout(r, 50)); if(S.phase !== 'lost') defeat(); /* checkHeroDeaths beendet selbst nach kurzer Pause; ein zweites defeat() traf den naechsten Run */ await this.idle(); return S.phase; },
   async act(e){ const pa = S.actor; S.actor = e; try { await enemyAct(e); } finally { S.actor = pa; } await this.idle(); },
   async killAll(max = 40){
     for(let i = 0; i < max && S.phase === 'hero'; i++){
