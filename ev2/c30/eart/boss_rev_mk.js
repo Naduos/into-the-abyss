@@ -1,12 +1,10 @@
 /* ===== 22.12. Endbosse Malgrath und Khepri neu gezeichnet (Malgrath ohne Gesicht: nur Seelenfeuer) =====
    Einbau: in ev2/c30.py NACH eart/rework_1222.js (nutzt dessen Helfer RW22):  _js += '\n' + open(_D + 'eart/boss_rev_mk.js').read()
-   Abschaltbar je Boss: Eintrag in BOSS_REV_MK auf 0 -> altes Bild aus bossart5.js bleibt.
    Unverändert: Größe, viewBox, Fußpunkt, Teil 'arm' (78/106), .mgScroll/.mgScrollSlot (Lage der Rolle, mgscroll.js), Anker 'sun' (Ort und Radius je Station).
    Zusatzzustände nur für Eventszenen: malgrath {empty:1} = leere Rüstung ohne Krone und Seelenfeuer, khepri {nosun:1} = ohne Sonnenscheibe. */
-const BOSS_REV_MK = {malgrath:1, khepri:1};
 const BRMK = (() => { const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const calm = s => still ? s.replace(/<animate(?:Transform)?\b[^>]*\/>/g, '') : s;
-  return {set:(k, fn) => { if(BOSS_REV_MK[k]) EBA_ART[k] = (st = {}) => calm(fn(st || {})); }}; })();
+  return {set:(k, fn) => { EBA_ART[k] = (st = {}) => calm(fn(st || {})); }}; })();
 /* ---------- MALGRATH, THE HOLLOW KING: leere Königsrüstung, nur Seelenfeuer zwischen Kragen und schwebender Krone (kein Gesicht) ---------- */
 (() => {
 const {OL, n, mix, lt, dk, lg, rg, defs, P, C, E, limb, line, shadow, svg, pv} = EBA, {bob, pulse, lgU, sway} = BA5H, {uid, form, f, sd, glow, thorn} = RW22;
@@ -180,4 +178,4 @@ BRMK.set('khepri', st => { const u = uid(), sg = st.stage == null ? 0 : st.stage
   return bsvg(250, 290, d + back + (nt ? '' : halo) + shadow(X, 281, 98, 8) + hind + (nt ? mid + halo + sunG : '') + `<g>${nt ? '' : mid}${abdo}${ely}${dial}${fore}${pron}${head}${breathe}</g>` + (nt ? '' : sunG) + anc('sun', sx, sy)); });
 })();
 /* Grundbilder (SVG[...]) neu setzen */
-if(typeof lazySvg === 'function' && typeof SVG !== 'undefined') try { for(const k in BOSS_REV_MK) if(BOSS_REV_MK[k] && EBA_KEYS[k]) lazySvg(EBA_KEYS[k], () => EBA_ART[k]()); } catch(x){}
+if(typeof lazySvg === 'function' && typeof SVG !== 'undefined') try { for(const k of ['malgrath', 'khepri']) if(EBA_KEYS[k]) lazySvg(EBA_KEYS[k], () => EBA_ART[k]()); } catch(x){}

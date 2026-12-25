@@ -1,7 +1,8 @@
 /* ===== Druid, Modell 6 (Idee A: Geister um ihn herum), ENTWURF 23.12. (nicht eingehaengt). Braucht hero_rev/core.js und hero_rev/spirits.js =====
+   Idee A ist verworfen: die Datei liefert nur die Bausteine (DRU6) fuer druid_b.js.
    Grundidee wie bisher: Hirschschaedel als Maske, bluehendes Geweih, Rabenfedern auf den Schultern, moosige Kutte mit gekreuzten Riemen und Knochenanhaengern, Stab mit gruener Kugel,
    linker Arm aus lebendem Holz. Neu: gebeugter Waldschamane auf den Stab gestuetzt, offene Holzhand mit Trieb, Spiralrune auf dem Medaillon (traegt auch jeder Tiergeist).
-   Clips: spirits (die fuenf Geister steigen aus der Kugel und umkreisen ihn), bloom (Bluete waechst in der Holzhand, Blaetter verwehen), shake (schuettelt das Geweih wie ein Hirsch), death (Geister verlassen ihn, er wird zum bluehenden Huegel). */
+   Clips: bloom (Bluete waechst in der Holzhand, Blaetter verwehen), shake (schuettelt das Geweih wie ein Hirsch), death (Geister verlassen ihn, er wird zum bluehenden Huegel). */
 (() => {
 const {OL:LN, n, lt, dk, mix, F, P, L, C, EL, sd, hl, at, grad, form, seg, ang, on, body, skirt, part, reg} = HR6, W2 = Math.PI * 2;
 const RB = '#5e5136', RBd = '#2c2516', RBl = '#857448', MO = '#5c9438', MOd = '#2f5a24', WO = '#7c5434', WOd = '#3c2414', WOl = '#b08050', BO = '#ece0c0', BOd = '#a8946a', GL = '#7affa8', FE = '#3a3858', FEd = '#141322', PK = '#ff9cc8', SK = '#cfa27a';
@@ -90,12 +91,6 @@ function solve(c){ const g = k => c[k] || 0, X = this || {}; if(X.pose){ const m
   T.dust = {p:[0, 0], P:[60 + g('dux'), 157], a:0, sx:.5 + g('dus'), sy:.5 + g('dus') * .8, op:g('duo')}; if(X.more) X.more(T, c, g, ph, hd, H); return T; }
 
 const K = {}, sh = (a, b, h, k) => t => t < a || t > b ? 0 : h * Math.sin((t - a) * k) * Math.sin(Math.PI * (t - a) / (b - a));
-/* Ruhe 1: hebt den Stab, die Kugel flammt auf, die fuenf Tiergeister ziehen einmal um sein Geweih und kehren zurueck. ev spirit: der Begleiter antwortet mit seiner Geste */
-K.spirits = {D:6.4, ev:[[.55, 'glow'], [2.6, 'spirit'], [5.95, 'tock']], tr:{
-  ry:[[0, 0], [.6, -9, 's'], [5.4, -9], [5.95, 0, 'i'], [6.4, 0]], rx:[[0, 0], [.6, -1], [5.4, -1], [5.95, 0], [6.4, 0]], ra:[[0, 0], [.6, -7, 's'], [3, -8], [5.4, -7], [5.95, 0, 'i'], [6.4, 0]],
-  hy:[[0, 0], [.3, 1.6], [.75, -1.6, 's'], [5.4, -1.4], [6, 1.6, 'i'], [6.35, 0]], tw:[[0, 0], [.6, -2.6, 's'], [2, -1], [3.4, 2.4], [5.2, -2.4], [6, 1.6], [6.35, 0]], hd:[[0, 0], [.6, -3.4, 's'], [1.3, -3], [2, 6], [3.2, 11], [4, 5], [5, -2], [6, 2], [6.4, 0]], hdx:[[0, 0], [.7, -1.6], [2, 1], [3.4, 2.6], [5, -1], [6, 0]], hdy:[[0, 0], [1.3, 0], [2.4, 1.6], [3.8, 1.4], [5, 0]],
-  lx:[[0, 0], [.8, 4, 's'], [5.2, 4], [6.1, 0]], ly:[[0, 0], [.8, -13, 's'], [3, -10], [5.2, -13], [6.1, 0]], la:[[0, 0], [.8, -8], [5.2, -6], [6.1, 0]], sul:[[0, 0], [.8, 1.6], [5.2, 1.6], [6.1, 0]], sur:[[0, 0], [.6, 1.6], [5.4, 1.6], [6, 0]],
-  ogs:[[0, 0], [.4, 0], [.64, .5, 'o'], [1.6, .3], [5, .3], [5.5, .5], [6.1, 0]], obs:[[0, 0], [.4, 0], [.64, .14, 'o'], [1.6, .05], [5.2, .05], [5.6, .14], [6.1, 0]], gt:[[0, 0], [.55, 0], [6.05, 5.5, 'l'], [6.4, 5.6]], fea:[[0, 0], [.7, 4, 's'], [5.2, 3], [6, 0]], sps:[[0, 0], [1, .12], [5.2, .1], [6.2, 0]]}};
 /* Ruhe 2: die Holzhand hebt sich, der Trieb oeffnet sich zur Bluete, er neigt sich hin, die Blaetter verwehen */
 K.bloom = {D:5, ev:[[1.2, 'bloom'], [3.2, 'wind']], tr:{
   lx:[[0, 0], [.9, 4, 's'], [3.4, 4], [4.5, 0]], ly:[[0, 0], [.9, -13, 's'], [2.8, -14], [3.4, -15], [4.5, 0]], la:[[0, 0], [.9, -8], [3.4, -8], [4.5, 0]], sul:[[0, 0], [.9, 2], [3.4, 2], [4.4, 0]],
@@ -118,6 +113,5 @@ K.death = {D:4.4, hold:true, calm:[[0, 0], [1, .7], [2, 1]], ev:[[.1, 'hit'], [.
 const FIG = {key:'druid', arms:1, T:4.2, J, pose:{lx:5, ly:4}, solve, svg, clips:K,
   breath(c, k){ const w = c.ph * W2, b = (1 - Math.cos(w)) / 2; c.hy = (c.hy || 0) - .4 * b * k; c.ts = (c.ts || 0) + .02 * b * k; c.tw = (c.tw || 0) + (1.4 + .9 * Math.sin(w - .3)) * k; c.hd = (c.hd || 0) + (1 + 1.5 * Math.sin(w - .9)) * k; c.sur = (c.sur || 0) + .7 * b * k; c.sul = (c.sul || 0) + .7 * b * k; c.fea = (c.fea || 0) + 1.3 * Math.sin(w - .5) * k; c.ly = (c.ly || 0) - 1.5 * Math.sin(w - .6) * k; c.la = (c.la || 0) + 2.4 * Math.sin(w - 1) * k; c.sw = [0, 1, 2].map(i => 1 * Math.sin(w - .9 - i * .6) * k); const q = c.ph % 1; c.lid = (c.lid || 0) + (q > .6 && q < .64 ? 1 : 0) * k; },
   lag:{cloth:{src:c => (c.hx || 0) + (c.tw || 0) * .5, w:8.6, z:.34, g:1.3}, hair:{src:c => (c.hx || 0) + (c.tw || 0) * .5 + (c.hd || 0) * .8 + (c.hdx || 0), w:8.6, z:.26, g:1.3}}};
-const A = window.HR_ART = window.HR_ART || {}; A.druid = reg(FIG);
 window.DRU6 = {pre:v => PRE = v, FIG, K, svg, solve, J, ORB, fea, lf, sh};
 })();

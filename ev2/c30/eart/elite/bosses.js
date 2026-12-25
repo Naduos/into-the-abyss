@@ -105,48 +105,7 @@ EBA_STATES.morrganWolf = [['Wolf', {}], ['Shifting', {shifting:1}]];
 EBA_STATES.morrganBear = [['Bear', {}], ['Shifting', {shifting:1}]];
 EBA_STATES.morrganSerpent = [['Serpent', {}], ['Shifting', {shifting:1}]];
 EBA_STATES.morrganHawk = [['Hawk', {}], ['Shifting', {shifting:1}]];
-/* ---------------- Malgrath, the Hollow King ---------------- */
-const DECREE = {none:'#c8202a', silence:'#8a5cff', steel:'#5aa8d8', fealty:'#e8b830', haste:'#ff6a2a'};
-EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3, sc = DECREE[st.decree || 'none'];
-  const ST = '#4c5a7c', STD = '#1c2238', VI = '#b45cff';
-  const d = defs(lg(id + 'a', '#7686aa', ST, false, STD) + lg(id + 'av', '#5a6890', '#20263e') + lg(id + 'cp', '#5a1c44', '#1e0a1a') + lg(id + 'gd', '#ffe590', '#c8901e', true, '#8a5a0a')
-    + lg(id + 'bl', '#e4e8f0', '#8a94a8', false) + lg(id + 'pa', '#f4e6c0', '#d6bf8a') + glowG(id + 'vg', VI, .75) + glowG(id + 'rg', '#ff3030', .8) + glowG(id + 'sg', sc, .6));
-  const o = p3 ? 2 : 1, f = (dx, dy, x) => `<g transform="translate(${dx * o} ${dy * o})">${x}</g>`;   // Geisterrüstung: Teile schweben getrennt (Phase 3 weiter auseinander)
-  const EC = '#c89aff', drip = (x, y, l) => `<path d="M${x - 3} ${y} Q${x - 3} ${y + l * .6} ${x} ${y + l} Q${x + 3} ${y + l * .6} ${x + 3} ${y}Z" fill="${EC}" stroke="${OL}" stroke-width="1.2" opacity=".9"/><circle cx="${x}" cy="${y + l + 5}" r="2.2" fill="${EC}" opacity=".8"/>`;
-  const wisp = (x, y, k) => `<path d="M${x} ${y} q${-6 * k} ${-8} 0 ${-16} q${6 * k} ${-8} 0 ${-16}" stroke="${EC}" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>`;
-  const cape = P('M74 92 Q120 76 168 92 Q190 160 206 252 L188 244 L176 258 L160 246 L144 260 L128 248 L112 260 L96 246 L80 258 L66 244 L40 254 Q56 160 74 92Z', `url(#${id}cp)`, 2.4)
-    + line('M96 120 Q90 190 86 246 M146 120 Q154 190 160 246', '#12060f', 1.6, .7) + shade('M168 92 Q190 160 206 252 L188 244 Q176 170 160 100Z', '#000', .3);
-  const legs = f(0, 3, P('M98 186 L94 238 L84 252 Q84 258 92 258 L112 258 L112 238 L114 186Z', `url(#${id}av)`, 2.2) + P('M128 186 L128 238 L128 258 L150 258 Q156 258 154 252 L146 238 L144 186Z', `url(#${id}a)`, 2.2)
-    + P('M92 212 L114 210 L114 226 L92 226Z', `url(#${id}a)`, 1.8) + P('M128 210 L148 212 L148 226 L128 226Z', `url(#${id}a)`, 1.8));
-  const fauld = P('M84 168 L156 168 L162 196 Q140 204 120 198 Q100 204 78 196Z', `url(#${id}av)`, 2.2) + line('M86 182 L154 182', STD, 1.4) + line('M120 170 L120 198', STD, 1.4);
-  const torso = P('M84 92 Q120 82 156 92 L162 150 Q152 172 120 176 Q88 172 78 150Z', `url(#${id}a)`, 2.6)
-    + shade('M140 90 Q150 92 156 92 L162 150 Q154 166 136 172 Q148 130 140 90Z', STD, .5)
-    + line('M120 98 L120 168 M96 108 Q120 116 144 108', STD, 1.5, .9) + hl('M90 100 Q96 124 92 146', .22)
-    + glow(120, 134, 26, id + 'vg') + P('M112 124 L120 114 L128 124 L124 146 L116 146Z', '#2a0a3a', 1.8) + `<path d="M116 128 L120 120 L124 128 L122 142 L118 142Z" fill="${VI}" opacity=".9"/>`;
-  const neck = E(120, 86, 22, 7, '#0e0a18', 2.4) + `<ellipse cx="120" cy="86" rx="16" ry="4" fill="${VI}" opacity=".55"/>` + glow(120, 78, 22, id + 'vg');
-  const pauld = (x, flip, g) => f(flip * 5, -5, P(`M${x} 84 Q${x + flip * 30} 76 ${x + flip * 40} 96 Q${x + flip * 42} 112 ${x + flip * 34} 118 L${x + flip * 26} 110 L${x + flip * 18} 120 L${x + flip * 10} 108 L${x} 112Z`, g, 2.4)
-    + line(`M${x + flip * 4} 96 Q${x + flip * 22} 88 ${x + flip * 36} 100`, '#ffd76a', 1.6, .85) + spike(x + flip * 26, 80, -90 - flip * 30, 14, 6, `url(#${id}av)`));
-  const backArm = f(6, 0, limb('M164 108 Q178 130 176 150', 13, `url(#${id}av)`) + P('M168 146 Q182 142 186 154 L182 164 L168 160Z', `url(#${id}av)`, 2));
-  const scroll = p3 ? '<g class="mgScrollSlot"></g>' : '<g class="mgScroll">' + P('M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z', `url(#${id}pa)`, 2) + E(185, 150, 16, 4, '#e8d4a0', 1.8) + E(190, 224, 15, 4, '#cbb27a', 1.8)
-    + line('M180 164 L196 166 M180 172 L198 174 M180 180 L196 182 M180 188 L198 190 M180 196 L192 198', '#6a5030', 1.2, .8)
-    + glow(190, 208, 20, id + 'sg') + `<g transform="translate(190 208) scale(1.45) translate(-190 -208)"><path d="M182 206 Q184 198 192 200 Q200 202 198 210 Q196 218 188 216 Q180 214 182 206Z" fill="${sc}" stroke="${OL}" stroke-width="1.6"/>`
-    + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
-  const sword = `<g transform="translate(56 0)">` + P('M-5 40 L0 22 L5 40 L5 196 L-5 196Z', `url(#${id}bl)`, 2) + line('M0 40 L0 192', '#6a7488', 1.2) + P('M-20 196 L20 196 L16 204 L-16 204Z', `url(#${id}gd)`, 2)
-    + P('M-4 204 L4 204 L4 226 L-4 226Z', '#3a1a2a', 1.8) + C(0, 232, 7, `url(#${id}gd)`, 2) + C(0, 232, 3.2, '#ff3a3a', 0) + C(0, 200, 3.2, '#b45cff', 0) + `</g>`;
-  const armLimb = f(-6, 2, limb('M84 106 Q66 144 62 206', 14, `url(#${id}a)`)), armFist = f(-6, 2, P('M51 206 Q62 199 71 207 L69 222 Q60 226 51 220Z', `url(#${id}a)`, 2.2) + line('M54 212 L67 212 M54 217 L67 217', STD, 1.2));   // Nutzer 05.12.: Schwert vor dem Arm, Faust darueber
-  const crownY = p3 ? 34 : 40;
-  const crown = glow(120, crownY + 18, 34, id + 'vg') + `<path d="M108 ${crownY + 40} Q112 ${crownY + 30} 116 ${crownY + 36} M132 ${crownY + 40} Q128 ${crownY + 30} 124 ${crownY + 36}" stroke="${VI}" stroke-width="2" fill="none" opacity=".6"/>`
-    + `<g transform="translate(120 ${crownY})">` + P('M-26 18 L-30 -10 L-16 2 L-8 -20 L0 -4 L8 -20 L16 2 L30 -10 L26 18Z', `url(#${id}gd)`, 2.4)
-    + P('M-26 12 L26 12 L26 22 L-26 22Z', `url(#${id}gd)`, 2.2) + [-30, -8, 8, 30].map((x, i) => C(x, [-10, -20, -20, -10][i], 2.6, '#ff4a3a', 1.2)).join('')
-    + glow(0, 6, 14, id + 'rg') + C(0, 6, 6.5, '#d81a2a', 1.8) + C(-2, 4, 2, '#ffb0a0', 0, ' opacity=".7"') + [-16, 16].map(x => E(x, 17, 3, 2.4, '#7a4ad8', 1)).join('')
-    + hl('M-22 15 L-6 15', .3) + (p3 ? `<path d="M2 -4 L-3 4 L3 10 L-2 22" stroke="#ff6a3a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M2 -4 L-3 4 L3 10 L-2 22" stroke="#fff0a0" stroke-width=".9" fill="none"/>` : '') + `</g>`;
-  const p3fx = p3 ? [[70, 100], [170, 98], [120, 180], [96, 200], [150, 196]].map(([x, y]) => glow(x, y, 10, id + 'vg')).join('') : '';
-  const spirit = `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="${VI}" opacity=".32"/>` + `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="none" stroke="#e0c0ff" stroke-width="1.4" opacity=".45"/>`;
-  const aura = glow(120, 150, 100, id + 'vg') + spirit + `<ellipse cx="122" cy="260" rx="84" ry="9" fill="${VI}" opacity=".35"/>` + `<path d="M60 260 q10 -6 20 0 q10 6 20 0 M140 260 q10 -6 20 0 q10 6 20 0" stroke="${EC}" stroke-width="2" fill="none" opacity=".6"/>`;
-  const ecto = drip(98, 176, 10) + drip(140, 176, 14) + drip(120, 200, 9) + drip(58, 216, 12) + drip(182, 166, 9) + wisp(70, 96, 1) + wisp(176, 92, -1) + wisp(110, 250, 1) + wisp(150, 250, -1);
-  const upper = `<g opacity=".82">` + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + pv('arm', 78, 106, armLimb + sword + armFist) + `</g>`;
-  return bsvg(240, 268, d + aura + `<g opacity=".55">${cape}</g>` + `<g opacity=".78">${legs}${f(0, 1.5, fauld)}</g>` + glow(120, 172, 22, id + 'vg') + upper + ecto + crown);
-};
+/* ---------------- Malgrath, the Hollow King (Bild: eart/boss_rev_mk.js) ---------------- */
 EBA_KEYS.malgrath = 'boss';
 EBA_STATES.malgrath = [['Phase 1', {}], ['Silence', {decree:'silence'}], ['Steel', {decree:'steel'}], ['Fealty', {decree:'fealty'}], ['Haste', {decree:'haste'}], ['Phase 3', {phase:3, decree:'haste'}]];
 
@@ -194,59 +153,7 @@ EBA_ART.vaelor = (st = {}) => { const id = uid('va', st), L = st.layers == null 
 EBA_KEYS.vaelor = 'aegis';
 EBA_STATES.vaelor = [['Aegis 3/3', {}], ['2/3', {layers:2}], ['1/3', {layers:1}], ['4/4 (<50%)', {layers:4, max:4}], ['Charging 1', {layers:2, charge:1}], ['Charging 2', {layers:1, charge:2}], ['Staggered', {layers:0, stagger:1}]];
 
-/* ---------------- Khepri, the Sun Devourer ----------------
-   Aufgerichteter Skarabäus (Vorderansicht, kniend auf den Hinterbeinen), hält die Sonne mit beiden Vorderbeinen über dem Kopf
-   und betet sie an: Kopf im Nacken, Rechen-Kopfschild und Augen zur Sonne. Mittelbeine in Anbetung erhoben.
-   Night: Sonne sinkt hinter ihm, Arme hängen, Kopf gesenkt. Eclipse: hält die schwarze Sonne ekstatisch hoch, alle Arme oben, rote Augen. */
-EBA_ART.khepri = (st = {}) => { const id = uid('kh', st), stage = st.stage == null ? 0 : st.stage, ecl = stage === 'eclipse', night = stage === 3, rad = ecl || night ? 0 : (st.rad || 1), dial = ecl ? -1 : stage;
-  const LA = '#2c4cb0', LAD = '#14245e', GD = '#f2c23a', TQ = '#3ad0c0', X = 125;
-  const SUN = [['#fff8c8', '#ffc21a', X, 52], ['#fffbe0', '#ffd23a', X, 48], ['#ffd08a', '#e8641a', X, 54], ['#c8502a', '#4a1008', 74, 186]];
-  const [s0, s1, sx, sy] = ecl ? ['#2a1a1a', '#050304', X, 46] : SUN[stage], sr = night ? 44 : 36;
-  const d = defs(lg(id + 'el', '#5a7ae8', LA, false) + lg(id + 'er', LA, LAD, false) + lg(id + 'pn', '#4a6ad8', LA, true, LAD) + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'lg', '#34407a', '#121a3c')
-    + rg(id + 'sun', s0, s1, .45, .4, .7) + glowG(id + 'sg', ecl ? '#ff3a1a' : night ? '#a8301a' : stage === 2 ? '#ff8a2a' : '#ffd23a', ecl ? .9 : night ? .4 : .45 + rad * .12) + glowG(id + 'eg', ecl ? '#ff2a2a' : '#5ff0e0', night ? .35 : .8));
-  const rays = (k, len, col) => { let s = ''; for(let i = 0; i < k; i++){ const a = i / k * Math.PI * 2 + .2, r0 = sr + 3, w = .09;
-      s += `<path d="M${n(sx + Math.cos(a - w) * r0)} ${n(sy + Math.sin(a - w) * r0)} L${n(sx + Math.cos(a) * (r0 + len))} ${n(sy + Math.sin(a) * (r0 + len))} L${n(sx + Math.cos(a + w) * r0)} ${n(sy + Math.sin(a + w) * r0)}Z" fill="${col}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>`; } return s; };
-  let sun;
-  if(ecl) sun = glow(sx, sy, sr * 2.1, id + 'sg') + rays(16, 13, '#e8321a') + C(sx, sy, sr + 4, '#ff5a1a', 2.2) + C(sx, sy, sr, `url(#${id}sun)`, 2.4) + `<circle cx="${sx}" cy="${sy}" r="${sr - 6}" fill="none" stroke="#ff2a1a" stroke-width="1.2" opacity=".6"/>`;
-  else sun = glow(sx, sy, sr * (night ? 1.5 : 1.3 + rad * .3), id + 'sg') + (rad >= 2 ? rays(rad === 3 ? 16 : 10, rad === 3 ? 15 : 9, stage === 2 ? '#ff9a3a' : '#ffd23a') : '') + C(sx, sy, sr, `url(#${id}sun)`, 2.6)
-    + `<circle cx="${sx}" cy="${sy}" r="${sr - 7}" fill="none" stroke="${night ? '#2a0804' : '#e08a10'}" stroke-width="1.6" opacity=".6"/>` + (night ? '' : hl(`M${sx - 24} ${sy - 12} Q${sx - 18} ${sy - 25} ${sx - 5} ${sy - 30}`, .28, 1.2));
-  const legC = `url(#${id}lg)`, leg = (dd, w = 9) => limb(dd, w, legC);
-  /* Spiegeln an der Mittelachse: f(s) mit s = -1 links, +1 rechts */
-  const both = f => f(-1) + f(1), x = (s, dx) => n(X + s * dx);
-  /* Hinterbeine: kniend, Knie am Boden, Füße nach außen */
-  const hind = both(s => leg(`M${x(s, 30)} 250 Q${x(s, 58)} 258 ${x(s, 62)} 278 L${x(s, 86)} 281`, 10) + spike(+x(s, 86), 281, s < 0 ? 180 : 0, 9, 4, legC));
-  /* Mittelbeine: Anbetung (Hände seitlich erhoben), Night hängend, Eclipse weit nach oben */
-  const midP = ecl ? [[50, 186], [86, 160], [96, 122]] : night ? [[50, 190], [76, 214], [80, 250]] : [[50, 188], [84, 178], [102, 150]];
-  const mid = both(s => { const [a, b, c] = midP; return leg(`M${x(s, a[0])} ${a[1]} Q${x(s, b[0])} ${b[1]} ${x(s, c[0])} ${c[1]}`, 8) + spike(+x(s, c[0]), c[1], night ? 90 : s < 0 ? (ecl ? -125 : -150) : (ecl ? -55 : -30), 8, 4, legC); });
-  /* Flügeldecken: zwei Hälften, goldene Naht, Sonnenuhr-Intarsie */
-  const ely = P(`M${X} 164 Q72 166 70 212 Q74 262 ${X} 268Z`, `url(#${id}el)`, 2.6) + P(`M${X} 164 Q178 166 180 212 Q176 262 ${X} 268Z`, `url(#${id}er)`, 2.6)
-    + shade(`M${X + 40} 180 Q178 214 168 248 Q150 266 ${X + 4} 266 Q160 250 ${X + 40} 180Z`, LAD, .45) + line(`M${X} 166 L${X} 267`, GD, 1.6)
-    + line('M84 188 Q90 230 108 256', GD, 1.6, .85) + line('M166 188 Q160 230 142 256', GD, 1.6, .85) + (night ? '' : hl('M84 196 Q88 180 104 172', .22, 1.2));
-  const dcx = X, dcy = 214, dr = 18, ang = [200, 250, 290, 340].map(a => a * Math.PI / 180);
-  const dialSvg = C(dcx, dcy, dr + 4, LAD, 1.6) + `<path d="M${n(dcx + Math.cos(ang[0]) * dr)} ${n(dcy + Math.sin(ang[0]) * dr)} A${dr} ${dr} 0 0 1 ${n(dcx + Math.cos(ang[3]) * dr)} ${n(dcy + Math.sin(ang[3]) * dr)}" stroke="${GD}" stroke-width="2" fill="none" opacity=".9"/>`
-    + ang.map((a, i) => C(dcx + Math.cos(a) * dr, dcy + Math.sin(a) * dr, i === dial ? 3.6 : 2, i === dial ? (i === 3 ? '#8aa0ff' : '#ffe58a') : '#8a6a20', 1)).join('')
-    + (ecl ? C(dcx, dcy - dr, 3.6, '#ff3a1a', 1) : `<path d="M${dcx} ${dcy} L${n(dcx + Math.cos(ang[dial]) * (dr - 4))} ${n(dcy + Math.sin(ang[dial]) * (dr - 4))}" stroke="${GD}" stroke-width="2" stroke-linecap="round"/>`) + C(dcx, dcy, 2.4, GD, 1);
-  /* Halsschild */
-  const pron = P(`M80 166 Q80 134 ${X} 128 Q170 134 170 166 Q150 176 ${X} 172 Q100 176 80 166Z`, `url(#${id}pn)`, 2.6) + line(`M88 162 Q${X} 172 162 162`, GD, 1.8, .9)
-    + line(`M${X - 14} 146 Q${X} 138 ${X + 14} 146`, GD, 1.6, .8) + (night ? '' : hl('M92 146 Q100 136 116 133', .22, 1.1));
-  /* Vorderbeine: Sonne mit beiden Händen über dem Kopf (Night: hängend) – Schienbein mit Grabzähnen */
-  const hand = s => ecl ? [x(s, 40), sy + 14] : [x(s, 36), sy + 12];
-  const elb = s => ecl ? [x(s, 92), 104] : night ? [x(s, 64), 186] : [x(s, 82), 116];
-  const fore = both(s => { const [hx, hy] = night ? [x(s, 52), 228] : hand(s), [ex, ey] = elb(s), sh = [x(s, 38), 146];
-    const teethS = night ? '' : [.35, .6].map(t => { const px = +ex + (hx - ex) * t, py = ey + (hy - ey) * t; return spike(px, py, s < 0 ? (ecl ? 200 : 210) : (ecl ? -20 : -30), 8, 4, legC); }).join('');
-    return leg(`M${sh[0]} ${sh[1]} L${ex} ${ey} L${hx} ${hy}`, 10) + teethS
-      + (night ? spike(+hx, hy, 90, 9, 4, legC) : spike(+hx, hy, s < 0 ? -40 : 220, 9, 4, legC) + spike(+hx, hy, s < 0 ? -80 : 260, 8, 4, legC)); });
-  /* Kopf: im Nacken (Rechen-Kopfschild zeigt nach oben, Pupillen oben) bzw. gesenkt (Night) */
-  const ec = ecl ? '#ff3a2a' : night ? '#2a8a80' : TQ;
-  const eyeU = (ex, ey, up) => glow(ex, ey, 12, id + 'eg') + E(ex, ey, 6, 5, ec, 1.4) + C(ex, ey + (up ? -2 : 2), 2.3, OL, 0) + C(ex - 1.6, ey - 1.6, 1.1, '#fff', 0, ' opacity=".8"');
-  const ant = both(s => night ? line(`M${x(s, 18)} 128 Q${x(s, 34)} 132 ${x(s, 40)} 140`, OL, 2.6) + E(+x(s, 42), 142, 4, 5, GD, 1.2)
-    : line(`M${x(s, 22)} 120 Q${x(s, 36)} 112 ${x(s, 44)} 104`, OL, 2.8) + `<g transform="rotate(${s * 35} ${x(s, 46)} 100)">` + E(+x(s, 46), 100, 4, 7, GD, 1.3) + line(`M${x(s, 46) - 3.5} 98 L${+x(s, 46) + 3.5} 98 M${x(s, 46) - 3.5} 102 L${+x(s, 46) + 3.5} 102`, OL, 1) + `</g>`);
-  const head = night
-    ? ant + P(`M100 132 Q98 118 ${X} 114 Q152 118 150 132 L146 146 L140 138 L134 148 L${X} 140 L116 148 L110 138 L104 146Z`, `url(#${id}gd)`, 2.4) + eyeU(106, 128, false) + eyeU(144, 128, false)
-    : ant + P(`M100 134 Q92 118 96 104 Q98 96 104 94 Q106 88 112 89 Q116 84 121 86 Q${X} 82 129 86 Q134 84 138 89 Q144 88 146 94 Q152 96 154 104 Q158 118 150 134 Q${X} 141 100 134Z`, `url(#${id}gd)`, 2.4)
-      + line(`M${X} 110 L${X} 89 M${X} 110 L113 92 M${X} 110 L137 92 M${X} 110 L103 99 M${X} 110 L147 99`, '#c8901e', 1.3, .8) + eyeU(105, 120, true) + eyeU(145, 120, true) + hl('M106 104 Q112 96 118 94', .25, 1);
-  return bsvg(250, 290, d + shadow(X, 281, 92, 8) + sun + hind + mid + ely + dialSvg + fore + pron + head + anc('sun', sx, sy));
-};
+/* ---------------- Khepri, the Sun Devourer (Bild: eart/boss_rev_mk.js) ---------------- */
 EBA_KEYS.khepri = 'b_khepri';
 EBA_STATES.khepri = [['Dawn (Radiance 1)', {stage:0, rad:1}], ['Zenith (2)', {stage:1, rad:2}], ['Dusk (3)', {stage:2, rad:3}], ['Night', {stage:3}], ['Eclipse', {stage:'eclipse'}]];
 })();

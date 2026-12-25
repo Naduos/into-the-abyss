@@ -1,9 +1,7 @@
 /* ===== 22.12. Boss-Bilder neu: Archimedes Gearheart (Thron, vier Arme, Reactor Core) und Ommathra (alle vier Phasen) =====
-   Je Boss einzeln abschaltbar: Eintrag in BOSS_REV_GO auf 0 setzen -> altes Bild bleibt.
    Einbau: in ev2/c30.py als LETZTE _js-Zeile (nach eart/rework_1222.js):  _js += '\n' + open(_D + 'eart/boss_rev_go.js').read()
    Gleich wie vorher: Größe, viewBox, Fußpunkt, Teile (.eaP mit Drehpunkt), Anker (.ebaAnc), om-Klassen und data-Werte (pose()/idle()),
    Augenmitte 150/128, Runenring 150/50 R19. citadel_p3atk.js, linkart.js, enemyart.js und die Ommathra-Effekte brauchen keine Änderung. */
-const BOSS_REV_GO = {gearheart:1, gearArm:1, reactorcore:1, ommathra:1};
 const BRG = (() => {
   const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, shade, line, shadow, glow, spike, svg} = EBA;
   let cnt = 0; const uid = () => 'brg' + (cnt++).toString(36) + '_';
@@ -211,8 +209,8 @@ const BRG_GH = (() => {
       + (ice >= 3 ? f('M32 116 Q36 96 48 100 Q60 92 72 100 Q84 96 88 116Z', '#c8f2ff', .62) + cr(114, 72, 58, 17, 9) + cr(112, 80, 92, 13, 7) + cr(40, 112, -14, 22, 10) + cr(80, 112, 12, 24, 10) : '')
       + (ice >= 4 ? f('M28 42 H92 V118 H28Z', '#d4f6ff', .3) + line('M36 62 L46 70 L42 80 M84 60 L74 70 L80 80 L72 88 M56 104 L62 96', '#fff', 1.8) + cr(60, 112, 0, 20, 11) + cr(34, 26, -24, 15, 9) + cr(86, 26, 22, 17, 9) + cr(24, 31, -46, 12, 7) : '');
     return calm(svg(100, 150, d + shadow(60, 176, 50, 4) + pipe(-1) + pipe(1) + base + vessel + ribs + caps + frost, '0 0 120 180')); };
-  if(BOSS_REV_GO.gearArm){ EBA_ART.gearArm = arm; for(const k of ['saw', 'cannon', 'grabber', 'repair']) SVG['b_arm' + k] = arm({kind:k}); }
-  if(BOSS_REV_GO.reactorcore){ EBA_ART.reactorcore = reactor; SVG.b_gearcore = reactor(); }
+  EBA_ART.gearArm = arm; for(const k of ['saw', 'cannon', 'grabber', 'repair']) SVG['b_arm' + k] = arm({kind:k});
+  EBA_ART.reactorcore = reactor; SVG.b_gearcore = reactor();
 })();
 
 /* ====================================================================== Ommathra, It That Remembers
@@ -389,8 +387,8 @@ const BRG_SHARD = (() => {
 })();
 
 /* ---- einbauen: Bilder ersetzen, schon angelegte Grundbilder neu setzen ---- */
-if(BOSS_REV_GO.gearheart){ EBA_ART.gearheart = BRG_GH.throne; SVG.b_gearheart = EBA_ART.gearheart({phase:1}); }
-if(BOSS_REV_GO.ommathra && typeof OMMA !== 'undefined') (() => {
+EBA_ART.gearheart = BRG_GH.throne; SVG.b_gearheart = EBA_ART.gearheart({phase:1});
+if(typeof OMMA !== 'undefined') (() => {
   const st = document.createElement('style'); st.textContent = '.om-rev .om-bar{fill:#ffd95a}.om-rev .om-nglow{fill:#ffb02a}.om-rev .om-notch.lit>rect:not(.om-bar):not(.om-nglow){stroke:#ffc44a}'; document.head.appendChild(st);
   OMMA.svg = BRG_OM.svg; OMMA.shardSvg = BRG_SHARD; try { if(typeof SVG !== 'undefined' && SVG.b_omshard) SVG.b_omshard = BRG_SHARD([], ''); } catch(x){}
   EBA_ART.ommathra = (o = {}) => BRG_OM.svg(o.phase || 1, o);

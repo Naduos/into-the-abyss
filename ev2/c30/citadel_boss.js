@@ -66,8 +66,6 @@ const CORE_AI = () => ({name:'Reactor', elx:'idle'});
 const tmpl = (k) => ({key:'b_arm' + k, name:ARMN[k], hp:ARMHP[k], passive:{}, ai:ARM_AI[k], elk:'arm' + k, desc:'An arm of the Clockwork King. Destroy it, and he rebuilds it as a stronger Mk II.', flyer:false});
 const BOSS_T = {id:'gearheart', key:'b_gearheart', name:'Archimedes Gearheart', hp:150, boss:true, phased:true, passive:{}, ai:bodyAI, elk:'gearheart', desc:BDESC, flyer:false};
 const CORE_T = {key:'b_gearcore', name:'Reactor Core', hp:60, passive:{}, ai:CORE_AI, elk:'gearcore', desc:'The exposed reactor. Immune to damage, only Ice can cool it. Only hit by targeted attacks, splash and area damage.', flyer:false};
-SVG.b_gearheart = EBA_ART.gearheart({phase:1}); SVG.b_gearcore = EBA_ART.reactorcore();
-for(const k of ARMK) SVG['b_arm' + k] = EBA_ART.gearArm({kind:k});
 const FULL = Object.assign({}, BOSS_T, {name:'Archimedes Gearheart, the Clockwork King'});
 BIOME_BOSSES.gearheart = {id:'gearheart', key:'b_gearheart', name:'Archimedes Gearheart, the Clockwork King', hp:150, boss:true, phased:true, desc:BDESC, ai:bodyAI};
 BIOME_BOSSES.gearheart.partAI = Object.assign({core:CORE_AI}, ARM_AI);   // registriert fuer c3SnapEnc/Dec (siehe oben)

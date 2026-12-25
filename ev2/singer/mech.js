@@ -420,8 +420,6 @@ krPost = async function(h, c, s, d, K){
   if(x.sgEnergy && rec && rec.spec !== 'melody'){ rec.energy = Math.min(MAX_SAVED_ENERGY, rec.energy + x.sgEnergy); sgFloat(rec, `+${x.sgEnergy} Energy`, 'blk'); }
   if(x.sgCresc && rec) applyStatus(rec, 'power', Math.min(x.sgCresc, (h.sgCardsTurn || 0)));
   if(x.sgRequiem){ S.sgRequiem = {round:S.round, n:x.sgRequiem}; if(!PREVIEW) living().forEach(updateUnit); }
-  if(x.sgRefrain){ const L = (h.sgPlayedTurn || []).filter(p => p.c !== c && CARDS[p.c.key].type !== 'buff' && h.discard.includes(p.c)); const p = L[L.length - 1];
-    if(p){ h.discard = h.discard.filter(y => y !== p.c); h.hand.push(p.c); if(!x.sgRefrainFree) p.c.sgTax = (p.c.sgTax || 0) + 1; sgFloat(h, `${CARDS[p.c.key].name} returns`, 'status-f'); } }
   if(x.sgSingSong){ const n = h.energy; h.energy = 0; const got = new Set(); const others = living().filter(u => u !== h && u.spec !== 'melody');
     for(let k = 0; k < n && others.length; k++){ const open = others.filter(o => o.energy < MAX_SAVED_ENERGY); if(!open.length) break; const lo = Math.min(...open.map(o => o.energy)); const u = pick(open.filter(o => o.energy === lo));   // zuerst an die mit der wenigsten Energie, nichts verfällt
  u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + 1); got.add(u); sgFx(() => sgNoteFx(h, u, '#ffd24a')); }
