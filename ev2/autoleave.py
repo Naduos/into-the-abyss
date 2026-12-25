@@ -6,7 +6,7 @@ const AUTO_LV = {key:'', had:false, since:0};
 const AUTO_LV_ACT = 'button:not([disabled]), .ev2-obj.vote:not([disabled]), .ev2-obj.hero:not([disabled]), .ar-item.can, .evx-fight:not([disabled])';
 function autoLeaveTick(){
   try {
-    if(!S.runActive || busy() || PREVIEW || FASTFWD || menuOpen() || document.querySelector('#upPreview, body > .gxl, body > .gxfx, body > .gxpoof') || (typeof gxEvUntil !== 'undefined' && performance.now() < gxEvUntil) || !roomScreen.classList.contains('show')){ AUTO_LV.since = 0; return; }
+    if(!S.runActive || busy() || PREVIEW || FASTFWD || menuOpen() || (typeof gxEvUntil !== 'undefined' && performance.now() < gxEvUntil) || !roomScreen.classList.contains('show') || document.querySelector('#upPreview, body > .gxl, body > .gxfx, body > .gxpoof')){ AUTO_LV.since = 0; return; }
     let key = '', ready = false, go = null;
     if(S.phase === 'event' && S.event){
       const ev = S.event, lv = $('#evLeave'); key = 'ev|' + S.room + '|' + ev.type;

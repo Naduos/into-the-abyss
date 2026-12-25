@@ -527,9 +527,9 @@ function idleLoop(now){
     echoList = [...document.querySelectorAll('.unit:not(.dead) .sprite > svg.om-echo-svg')]; }
   const bgOn = !!document.querySelector('#wall .om-bgrings');
   if(!idleList.length && !bgOn && !echoList.length) return;
-  idleRaf = requestAnimationFrame(idleLoop);
+  idleRaf = setTimeout(() => idleLoop(performance.now()), 1000 / 30 - performance.now() % (1000 / 30) + 1);   // 25.12.: 30er-Takt wie takt.js statt jedes Bild
   if(echoList.length){ if(!EYE_MC) eyeFlush(); else if(!eyePend){ eyePend = true; EYE_MC.port2.postMessage(0); } }
-  if(now - idleLast < 40) return; idleLast = now; const t = now / 1000;
+  if(now - idleLast < 30) return; idleLast = now; const t = now / 1000;
   if(bgOn && now - bgLast > 80){ bgLast = now; bgStep(t); }
   for(const s of idleList){ if(s._omBusy || s.dataset.static) continue; const ph = +s.dataset.ph, st = idle(ph, t + (+s.dataset.seed || 0));
     if(ph === 1){ try { const w = typeof heroList === 'function' && heroList().find(h => h.status && h.status.omWatched && h.el); if(w){ const r = s.getBoundingClientRect(), hr = (w.el.querySelector('.sprite') || w.el).getBoundingClientRect(), a = Math.atan2(hr.top + hr.height * .45 - r.top - r.height * .45, hr.left + hr.width / 2 - r.left - r.width / 2);
