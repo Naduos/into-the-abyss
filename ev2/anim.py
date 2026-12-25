@@ -43,6 +43,18 @@ let gxSockPending = null;
 const gxK = () => GX_FX_SLOW || 1;
 const gxOff = () => FASTFWD || PREVIEW;
 function gxLayer(cls, ms){ const d = document.createElement('div'); d.className = 'gxl ' + (cls || ''); document.body.appendChild(d); if(ms) setTimeout(() => d.remove(), ms); return d; }
+/* 26.12. (Nutzer): Jede veraenderte Karte (Verwandeln, Upgrade, Foil) bleibt GX_HOLD ms stehen, ein Klick schliesst sofort. Die Flaeche faengt Klicks ab, damit darunter nichts ausgeloest wird.
+   wait: ms bis zum Halt, go: weiter (genau einmal; Zeit oder Klick), y: Hoehe des Hinweises in Pixeln (0 = ohne) */
+const GX_HOLD = 5000;
+function gxHold(wait, go, y){
+  document.querySelectorAll('.gx-hold').forEach(e => e.gxGo && e.gxGo());
+  const d = document.createElement('div'), t0 = performance.now(); let done = false; d.className = 'gx-hold';
+  if(y){ d.innerHTML = '<span>Click to continue</span>'; d.firstChild.style.cssText = `top:${Math.min(innerHeight - 34, y)}px;font-size:${Math.max(12, 15 * Math.min(innerWidth / 1280, innerHeight / 720))}px;animation-delay:${wait}ms`; }
+  const fin = () => { if(done) return; done = true; clearInterval(iv); d.remove(); try { go(); } catch(e){ console.error('gxHold', e); } };
+  d.gxGo = fin; d.onclick = e => { e.stopPropagation(); if(performance.now() - t0 >= wait) fin(); };
+  const iv = setInterval(() => { const t = performance.now() - t0; if(t >= wait + GX_HOLD) fin(); }, 40);   // auch wenn das Event nach der Wahl gleich zur Karte wechselt
+  document.body.appendChild(d); return d;
+}
 function gxClone(el, layer){                                         // Kopie eines Elements exakt an seiner Bildschirmposition
   const r = el.getBoundingClientRect(), box = document.createElement('div'); box.className = 'gxc';
   box.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
@@ -181,13 +193,17 @@ const GX_HAMMER = `<svg viewBox="0 0 220 70" width="220" height="70" overflow="v
   <path d="M8 16 V54" stroke="#f2c890" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg>`;
 function gxUpgradeFx(oldEl, getNew){
   if(gxOff()) return;
-  const k = gxK(), T = 2700 * k, L = gxLayer('gxup', T + 80);
+  const k = gxK(), T = 2700 * k, L = gxLayer('gxup');
   L.innerHTML = '<div class="gxup-dim"></div>';
-  L.firstChild.animate([{opacity:0}, {opacity:1, offset:.07}, {opacity:1, offset:.9}, {opacity:0}], {duration:T, fill:'forwards'});
+  const A = [];
+  A.push(L.firstChild.animate([{opacity:0}, {opacity:1, offset:.07}, {opacity:1, offset:.9}, {opacity:0}], {duration:T, fill:'forwards'}));
   const st = document.createElement('div'); st.className = 'gxup-card'; st.appendChild(oldEl); L.appendChild(st);
   const cx = innerWidth / 2, cy = innerHeight * .48, sc = Math.min(innerWidth / 1280, innerHeight / 720) * 1.5;
   st.style.transform = `translate(-50%,-50%) scale(${sc})`;
-  st.animate([{opacity:0, transform:`translate(-50%,-46%) scale(${sc * .9})`}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.08}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.9}, {opacity:0, transform:`translate(-50%,-52%) scale(${sc * .97})`}], {duration:T, fill:'forwards'});
+  A.push(st.animate([{opacity:0, transform:`translate(-50%,-46%) scale(${sc * .9})`}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.08}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.9}, {opacity:0, transform:`translate(-50%,-52%) scale(${sc * .97})`}], {duration:T, fill:'forwards'}));
+  /* Halt bei 88 % der Szene, danach ausblenden; camprest.js wartet ueber data-hold */
+  L.dataset.hold = '1'; setTimeout(() => A.forEach(a => a.pause()), T * .88);
+  gxHold(T * .88, () => { delete L.dataset.hold; A.forEach(a => a.play()); setTimeout(() => L.remove(), T * .12 + 80); }, cy + 107 * sc + 26 * sc / 1.5);
   const hs = sc / 1.5 * 1.7, ham = document.createElement('div'); ham.className = 'gxup-ham'; ham.innerHTML = GX_HAMMER; L.appendChild(ham);
   const px = cx + 205 * hs, py = cy + 70 * hs;                        // Drehpunkt am Griffende rechts unten
   ham.style.cssText = `left:${px - 214}px;top:${py - 35}px;transform-origin:214px 35px`;
@@ -247,6 +263,7 @@ rep("function gxAfter(){", JS)
 CSS = """
 @property --gxr{syntax:'<percentage>';inherits:false;initial-value:0%}
 .gxl{position:fixed;inset:0;z-index:9997;pointer-events:none}.gxl.gxtop{z-index:9999}
+.gx-hold{position:fixed;inset:0;z-index:9999;cursor:pointer}.gx-hold span{position:absolute;left:0;right:0;width:fit-content;margin:0 auto;padding:.3em 1.1em;border-radius:1em;background:rgba(16,9,26,.92);white-space:nowrap;font-weight:700;color:#e2d8f0;text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;animation:gxHoldIn .3s ease-out both}@keyframes gxHoldIn{from{opacity:0}to{opacity:1}}
 .gxc{position:absolute}
 .gx-wipe{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:6}
 .gx-wipe b{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);mix-blend-mode:overlay;transform:translateX(-130%)}

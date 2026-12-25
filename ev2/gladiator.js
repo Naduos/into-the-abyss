@@ -52,7 +52,7 @@ krAdd({
   gaegiscata:    {name:'Aegis Cataclysm',     rarity:'legendary', cost:3, type:'attack', aoe:true, kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:50}}, upText:'175%'},
   gtitanstrike:  {name:"Titan's Shieldstrike",rarity:'legendary', cost:2, type:'attack', atk:'front', kx:{blockDmgPct:175}, up:{kx:{blockDmgPct:50}}, upText:'225%'},
 }, 'gladiator');
-SPECS.knight.find(x => x.id === 'gladiator').starter = ['gcounterattack','gcounterattack','gcounterattack','gshieldup','gshieldup','gshieldup','gquickjab','gdefstance','gshieldbash','gcrowdfav'];
+SPECS.knight.find(x => x.id === 'gladiator').starter = ['gcounterattack','gcounterattack','gcounterattack','gshieldup','gshieldup','gchallcrowd','gquickjab','gdefstance','gshieldbash','gcrowdfav'];
 SPECS.knight.find(x => x.id === 'gladiator').desc = 'A balanced arena fighter: he stacks Block and turns it into damage – counters, Shieldstrikes and Crits when his guard is up.';
 /* ---------- Mechanik ---------- */
 function glPre(h, c, s, d, target, K){

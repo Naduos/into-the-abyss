@@ -235,6 +235,7 @@ _js += "\n" + open(_D + "eart/poach_rev.js").read()   # 22.12.: Wilderer (Brute,
 _js += "\n" + open(_D + "eart/boss_rev_mk.js").read()   # 22.12.: Bosse Malgrath, Khepri neu
 _js += "\n" + open(_D + "eart/boss_rev_go.js").read()   # 22.12.: Bosse Gearheart (Arme, Reactor Core), Ommathra (Memory Shard) neu
 _js += "\n" + open(_D + "kontur_fix.js").read()   # 22.12.: von Schatten uebermalte Umrisslinien nachziehen (erzeugt von tools/kontur_fix.py); bleibt hinter allen Bildmodulen
+_js += '\n' + open(_D + 'gemshort.js').read()   # 26.12.: Kurztexte im Edelstein-Beutel, Tooltip rechts daneben
 _js += '\n' + open(_D + 'scr_art.js').read() + '\n' + open(_D + 'screens1.js').read()   # 25.12.: Statistik, Gem Found, Aufwerten, Tutorial-Fenster neu (Szenen + Einkleidung, nur Anzeige)
 _js += '\n' + open(_D + 'menurev.js').read()   # 23.12.: Hauptmenue neu (Szene, Auge im Schlund, Wesen am Rand, Knopfplatten, Licht); letztes Modul
 _js += '\n' + open(_D + 'scr_art2.js').read() + '\n' + open(_D + 'screens2.js').read()   # 25.12.: Sieg/Niederlage, Punkte-Fenster, Rangliste, Biom-Intro, Beiwerk der Wegwahl (Szenen + Einkleidung, nur Anzeige)
@@ -1288,6 +1289,8 @@ s = _re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', s)
 assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-Verweis uebrig'
 # 13.12.: Anomaly/Forge-Oberflaeche (c30/anforge.js): Forge mit offener Kartenwahl laeuft wie Anomaly innen ueber showEventWork
 s = s.replace('</head>', '<style>' + open(_D + 'anforge.css').read() + '</style></head>', 1)
+# 26.12. (Nutzer): Forge: nur der Host wertet auf; Anfragen von Gaesten dazu verwirft der Host
+R("if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;", "if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;\n    if(a.t === 'ev' && (a.op === 'forge' || a.op === 'forgeview')) return;")
 R("if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "if((ev.type === 'anomaly' && ev.entered) || (typeof anfForgeOn === 'function' && anfForgeOn(ev))) return showEventWork(ev);")
 # 15.12.: Buddy-Event Koop-Desync: Wuerfel-Marke aus dem Spiel-Seed statt Uhrzeit (alte Spielstaende mit Zahl bleiben gueltig, nur Animations-Marke)
 R("ev.rolled = Date.now();", "ev.rolled = 'b' + (_seed >>> 0);")

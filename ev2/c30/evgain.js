@@ -1,6 +1,6 @@
 /* ===== 22.12. (Grafiker): Gewinn-/Verlust-Anzeige der Events, ein Bausteinset fuer alles =====
    Was ein Held durch eine Event-Option bekommt oder verliert, laeuft ueber DIESE Bausteine, alle in derselben Bewegungssprache und zur selben Zeit (nicht nacheinander):
-     Karte, Edelstein  Plopp 0,6 -> 1,06 -> 1 mit leisem Schein in Seltenheitsfarbe, kurzer Halt, Bogenflug zum Inventar-Knopf, Knopf tippt an (zusammen 1,1 s, je weiteres Stueck 70 ms versetzt; 23.12. auf Nutzerwunsch etwas laenger sichtbar)
+     Karte, Edelstein  Plopp 0,6 -> 1,06 -> 1 mit leisem Schein in Seltenheitsfarbe, kurzer Halt, Bogenflug zum Inventar-Knopf, Knopf tippt an (1,6 s Zeitleiste, mit EVTEMPO etwa 2,7 s echt, je weiteres Stueck 70 ms versetzt; 26.12. auf Nutzerwunsch deutlich laenger sichtbar)
      Gold              derselbe Plopp, dann Muenzen zum Goldzaehler; Ausgaben fallen nach unten weg
      Upgrade, Foil     Karte ploppt, ein Hammerschlag bzw. ein Schimmer, neue Fassung, Flug zum Inventar
      Verlust           Karte zerfaellt zu Asche (oder wird weggegeben: lost:'give')
@@ -11,7 +11,7 @@
 const EVGAIN = (() => {
 const DK = '#140b1c', X = () => EVOFX, {ease, cl, seg} = EVOFX;
 const RARC = r => (RARITY[r] || RARITY.common).color;
-const POP = 200, HOLD = 740, FLY = 360, GAP = 70, HPD = 930, TOT = HOLD + FLY;   // ms bei Spieltempo 1
+const POP = 200, HOLD = 1250, FLY = 360, GAP = 70, HPD = 1200, TOT = HOLD + FLY;   // ms bei Spieltempo 1
 let until = 0, pre = null, click = null, relic = null;
 
 /* ---------------------------------------------------------------- Schnappschuss: merkt sich auch Upgrade/Foil je Karte */
@@ -108,11 +108,13 @@ function ash(c, w, b, at, x, y, s, pop, sand){
 function change(c, it, at, x, y, s, o, kind){
   const HIT = kind === 'rift' ? 600 : 230, hold = o.hold || HIT + (kind === 'rift' ? 680 : 580), b = box(140, 214), old = it.oldEl || null; it.col = kind === 'up' ? '#ffcf4a' : kind === 'foil' ? '#ff9ad8' : RARC(it.rar);
   if(old){ old.style.margin = '0'; old.style.position = 'absolute'; old.style.left = old.style.top = '0'; b.appendChild(old); } else cardIn(b, it.old);
+  const ob = b.firstElementChild;
   const nb = div('position:absolute;inset:0;opacity:0'); b.appendChild(nb); if(it.c) cardIn(nb, it.c);
   const fl = div('position:absolute;inset:-3px;border-radius:12px;background:#fff6dc;opacity:0'); b.appendChild(fl);
-  const w = wrapEl(b); if(it.tag || kind === 'rift') w.appendChild(w.lab = label(kind === 'rift' ? '' : tagHTML(it.tag), 113)); it.nb = nb;
+  const w = wrapEl(b); if(it.tag || kind === 'rift') w.appendChild(w.lab = label(kind === 'rift' ? '' : tagHTML(it.tag), kind === 'rift' ? 122 : 113)); if(kind === 'rift' && o.cap){ w.lab.innerHTML = o.cap; w.lab.firstChild.style.opacity = '0'; } it.nb = nb;
   c.snd(at, 'pop'); shine(c, x, y, it.col, at + HIT - 40, 200 * s, 460);
-  const tick = (e, t) => { const u = t - HIT; nb.style.opacity = String(cl(u / 60)); fl.style.opacity = String(u < 0 ? 0 : .4 * (1 - cl(u / 190)));
+  const tick = (e, t) => { const u = t - HIT; nb.style.opacity = String(cl(u / 60)); if(ob) ob.style.visibility = u >= 60 ? 'hidden' : ''; /* alte Karte ganz weg: ihre runde Energiekugel schaute sonst hinter einer Flamme hervor */ fl.style.opacity = String(u < 0 ? 0 : .4 * (1 - cl(u / 190)));
+    if(o.cap && w.lab) w.lab.firstChild.style.opacity = String(cl((u - 80) / 160));
     const j = kind === 'rift' ? (t > 160 && t < HIT ? 1 : 0) : 0, hit = kind === 'up' && u > 0 && u < 130 ? Math.sin(u / 130 * Math.PI) : 0; b.style.transform = `translate(${(Math.sin(t * .5) * 2 * j).toFixed(1)}px,${(5 * hit).toFixed(1)}px) scale(${1 + .015 * hit},${1 - .035 * hit})`; };
   const end = place(c, it, w, at, x, y, s, {...o, hold, tick});
   if(!X().calm()){
@@ -125,6 +127,12 @@ function change(c, it, at, x, y, s, o, kind){
   return end;
 }
 
+/* Halt einer veraenderten Karte (26.12. Nutzer): at = Beginn, hit = Umschlag, hold = Ende des Halts (alles Zeitleiste). Frueher weiter: Zeitleiste springt ans Ende des Halts, wartende Banner und Kartenwahlen ziehen mit */
+const flush = () => document.querySelectorAll('.gx-hold').forEach(e => e.gxGo && e.gxGo());   // eine neue Verwandlung loest die alte ab
+function halt(at, hit, hold, y){
+  const fin = X().t + at + hold, sp = X().speed();
+  gxHold((at + hit + 100) / sp, () => { const d = fin - X().t; if(d <= 0) return; X().step(d); const ms = d / sp; gxEvUntil -= ms; if(pickT) holdPick(Math.max(0, pickT - performance.now() - ms)); }, y);
+}
 /* HP-Leisten: alle Helden nebeneinander */
 const BCOL = {crimson:'#ff4a5a', thorns:'#7dd87a', snow:'#e8f4ff', sand:'#e8c070', blades:'#e8edf4', curse:'#b06aff', smoke:'#c58aff', crystal:'#8fe8ff', steam:'#f0e6d8', boom:'#ff9a4a', gold:'#ffd35a'};
 function bars(c, L, at, y, cfg){
@@ -166,24 +174,28 @@ const W0 = {card:158, lost:158, up:158, foil:158, gem:172, gold:150, relic:190},
 const pickOpen = () => { const p = S.phase === 'event' && S.event && S.event.pend; return !!p && evMyHeroes().some(h => (p[h.id] || []).length); };
 function show(D, cfg = {}){
   if(gxOff()) return 0;
-  let L = D.items, gone = X().gone; const B = D.bars; X().gone = null; if(gone && performance.now() - gone.t < 2500) L = L.filter(i => i.k !== 'lost');
-  const spot = X().takeSpot(), ck = click && performance.now() - click.t < 2500 ? click : null; click = null;
+  let L = D.items, gone = X().gone; const B = D.bars; X().gone = null; if(gone && performance.now() - gone.t < 4500) L = L.filter(i => i.k !== 'lost');
+  const spot = X().takeSpot(), ck = click && performance.now() - click.t < 4500 ? click : null; click = null;
   const notes = cfg.notes || []; if(!L.length && !B.length && !notes.length && !cfg.solo) return 0;
   if(notes.length || !L.length && !B.length) note(cfg.title || '', notes, cfg.col || BCOL[cfg.theme] || '#ffd770');
   if(!L.length && !B.length) return 260;
+  if(L.some(i => i.k === 'up' || i.k === 'foil')) flush();
   const c = X().ctx({}), at = Math.max(0, until - X().t - 150), wait = pickLater(), open = !wait && pickOpen(), by = open ? .7 : .46, cy = c.H * (open ? .72 : B.length && L.length ? .55 : .5); let end = at;
   if(B.length) end = Math.max(end, bars(c, B, at, L.length ? cy - (Math.max(...L.map(i => H0[i.k])) / 2 * 1.1 + 66) * c.z : c.H * by, cfg));
   /* Reihen: hoechstens 7 Stueck nebeneinander, passend verkleinert */
+  const mod = L.some(i => i.k === 'up' || i.k === 'foil'), HM = mod ? 330 + GX_HOLD * X().speed() : 0;   // veraenderte Karten bleiben stehen, neue Karten daneben ebenso lange
   const rows = []; for(let i = 0; i < L.length; i += 7) rows.push(L.slice(i, i + 7)); let j = 0;
   const one = L.length === 1 ? 1.16 : L.length <= 3 ? 1.04 : .92, rs = rows.length > 1 ? .62 : 1;
   rows.forEach((R, ri) => { const tw = R.reduce((a, i) => a + W0[i.k], 0), s = Math.min(one * rs * c.z, c.W * .92 / tw); let x = c.W / 2 - tw * s / 2; const y = cy + (ri - (rows.length - 1) / 2) * 236 * s;
     for(const it of R){ const w = W0[it.k] * s, o = {}; 
       if(it.k === 'card' && ck && ck.key === it.c.key && L.filter(q => q.k === 'card').length === 1){ o.from = ck; o.stay = true; o.hold = 380; }
       else if(spot && ['card', 'gem', 'gold'].includes(it.k)) o.from = spot; else if(it.from) o.from = it.from;
+      if(HM && ['up', 'foil', 'card', 'gem'].includes(it.k)){ o.hold = HM - j * GAP; o.stay = false; }
       if(it.k === 'lost'){ o.give = cfg.lost === 'give'; o.sand = cfg.theme === 'sand'; }
       const px = o.stay ? ck.x : x + w / 2, py = o.stay ? ck.y : y, ps = o.stay ? ck.s : s;
       end = Math.max(end, MAKE[it.k](c, it, at + j * GAP, px, py, ps, o)); x += w; j++; } });
-  c.dim(wait ? .72 : .3, at, end - at, '10,6,18');   // wartet eine Kartenwahl, tritt der alte Bildschirm ganz zurueck
+  if(HM) halt(at, 330 + (L.length - 1) * GAP, HM, L.length ? cy + ((rows.length - 1) / 2 * 236 + 135) * Math.min(one * rs * c.z, 1.3) : 0);
+  c.dim(wait || HM ? .72 : .3, at, end - at, '10,6,18');   // wartet eine Kartenwahl, tritt der alte Bildschirm ganz zurueck
   /* ruhiges dunkles Band hinter allem: Schrift des Events scheint nicht durch */
   const hi = L.length ? (rows.length > 1 ? 250 : Math.max(...L.map(i => H0[i.k])) * .58 + 46) * c.z : 0, y1 = L.length ? cy + hi : c.H * by + 80 * c.z, y0 = L.length ? cy - hi * .92 - (B.length ? 92 * c.z : 0) : c.H * by - 80 * c.z;
   c.draw(at, end - at, (g, p, t) => { const k = .8 * Math.min(cl(t / 90), cl((end - at - t) / 170)), f = 46 * c.z, gr = g.createLinearGradient(0, y0 - f, 0, y1 + f), w = 2 * f / (y1 - y0 + 2 * f), C = a => `rgba(18,10,28,${(a * k).toFixed(3)})`;
@@ -194,7 +206,7 @@ function show(D, cfg = {}){
 /* Kartenwahl oeffnet immer erst nach Gewinnen und Leisten: nichts verdeckt sich, und ihre Unschaerfe laeuft nicht gleichzeitig mit (Bildrate). Nur Anzeige. */
 let pickT = 0;
 const pickLater = () => pickOpen() && !roomScreen.querySelector('.ev2-claim');
-const holdPick = ms => { const ev = S.event; pickT = performance.now() + ms; setTimeout(() => { pickT = 0; try { if(S.phase === 'event' && S.event === ev) ev2Show(); } catch(x){ console.error('evgain', x); } }, ms); };
+let pickTm = 0; const holdPick = ms => { const ev = S.event; pickT = performance.now() + ms; clearTimeout(pickTm); pickTm = setTimeout(() => { pickT = 0; try { if(S.phase === 'event' && S.event === ev) ev2Show(); } catch(x){ console.error('evgain', x); } }, ms); };
 { const _c = ev2ClaimHTML; ev2ClaimHTML = function(){ return pickT > performance.now() ? '' : _c.apply(this, arguments); }; }
 gxEvShow = function(snap, cfg = {}){ pre = null; if(gxOff() || !snap) return 0; const D = diff(snap, cfg.lost === 'give'); if(relic){ D.items.unshift(relic); relic = null; } return show(D, cfg); };
 
@@ -229,8 +241,9 @@ gxRockFx = function(list){ if(gxOff() || !list.length) return; show({items:[], b
 { const _up = gxUpgradeFx; gxUpgradeFx = function(oldEl, getNew){
     const ev = S.phase === 'event' && S.event; if(gxOff()) return; if(!ev && !(performance.now() - lastEv < 900)) return _up.apply(this, arguments);
     if(ev ? EV2[ev.type] : lastEv2) return;
-    let n = 0; const go = () => { const ne = getNew(); if(!ne){ if(++n < 120) setTimeout(go, 25); return; }
-      const c = X().ctx({}), at = Math.max(0, until - X().t - 150), it = {k:'up', oldEl}; const end = change(c, it, at, c.W / 2, c.H * .5, 1.16 * c.z, {}, 'up'); ne.style.margin = '0'; it.nb.appendChild(ne); c.dim(.46, at, end - at, '10,6,18'); until = X().t + end; };
+    gxEvUntil = Math.max(gxEvUntil, performance.now() + 500);   // der Schmied kommt erst, wenn die Karte zu sehen war (Banner warten darauf)
+    X().ctx({}); let n = 0; const go = () => { const ne = getNew(); if(!ne){ if(++n < 120) setTimeout(go, 25); return; }
+      flush(); const c = X().ctx({}), at = Math.max(0, until - X().t - 150), it = {k:'up', oldEl}, hold = 230 + GX_HOLD * X().speed(); const end = change(c, it, at, c.W / 2, c.H * .47, 1.5 * c.z, {hold}, 'up'); gxEvUntil = performance.now() + end / X().speed(); halt(at, 230, hold, c.H * .47 + 135 * 1.5 * c.z); ne.style.margin = '0'; it.nb.appendChild(ne); c.dim(.7, at, end - at, '10,6,18'); until = X().t + end; };
     go(); }; }
 let lastEv = -1e9, lastEv2 = false;
 { const _dp = dispatch; dispatch = function(a){ try { if(a && a.t === 'ev' && S.event){ lastEv = performance.now(); lastEv2 = !!EV2[S.event.type]; } } catch(x){} return _dp.apply(this, arguments); }; }
@@ -238,10 +251,13 @@ let lastEv = -1e9, lastEv2 = false;
 { const _pf = gxPoofFx; gxPoofFx = function(el){ if(gxOff() || S.phase !== 'event') return _pf.apply(this, arguments);
     try { const r = el.getBoundingClientRect(); if(!r.width) return; const c = X().ctx({}), b = box(140, 214), k = el.cloneNode(true); k.style.margin = '0'; k.style.position = 'absolute'; k.style.left = k.style.top = '0'; k.style.visibility = ''; k.style.transform = 'none'; k.classList.remove('pickable'); b.appendChild(k); ash(c, wrapEl(b), b, 0, r.left + r.width / 2, r.top + r.height / 2, r.width / (el.offsetWidth || 140), false); X().gone = {t:performance.now()}; } catch(x){} }; }
 
-/* Anomalie: Farbwirbel durch die Seltenheiten, Blitz, neue Karte, Inventar (1,4 s, kein Weiter-Knopf) */
-anomalyFx = function(oldC, newC){ if(gxOff()) return;
-  const c = X().ctx({}), at = Math.max(0, until - X().t - 150), x = c.W / 2, y = c.H * .48, s = 1.3 * c.z, rar = CARDS[newC.key].rarity, up = RARITY_ORDER.indexOf(rar), it = {k:'card', old:oldC, c:newC, rar};
-  const end = change(c, it, at, x, y, s, {}, 'rift'), N = 6, still = X().calm();
+/* Anomalie: Farbwirbel durch die Seltenheiten, Blitz, neue Karte gross mit Namen. 26.12. (Nutzer): bleibt GX_HOLD ms stehen (gxHold in anim.py), ein Klick schickt sie sofort ins Inventar */
+anomalyFx = function(oldC, newC){ if(gxOff()) return; flush();
+  const c = X().ctx({}), at = Math.max(0, until - X().t - 150), x = c.W / 2, y = c.H * .45, s = 1.75 * c.z, rar = CARDS[newC.key].rarity, up = RARITY_ORDER.indexOf(rar), it = {k:'card', old:oldC, c:newC, rar};
+  const hold = 600 + GX_HOLD * X().speed(),
+    cap = `<div><span style="display:block;font-size:14px">${cardName(oldC)} became <span style="color:${RARC(rar)}">${cardName(newC)}</span></span></div>`;
+  const end = change(c, it, at, x, y, s, {hold, cap}, 'rift'), N = 6, still = X().calm();
+  halt(at, 600, hold, y + 146 * s);
   for(let i = 0; i < N; i++){ const ri = i === N - 1 ? up : (up + 1 + i) % RARITY_ORDER.length, col = RARC(RARITY_ORDER[ri]), t = at + 130 + i * 78; if(!still){ c.glow(x, y, 250 * s, col, t, 150, .75); c.ring(x, y, 60 * s, 170 * s, col, 5, t, 240); } c.at(t, () => { try { anomSnd('tick', {i:i * 2}); } catch(e){} }); }
   if(!still){ c.draw(at + 60, 560, (g, p, t) => { g.globalAlpha = env2(p) * .7; g.translate(x, y); g.rotate(t * .008); g.lineCap = 'round'; for(let i = 0; i < 3; i++){ g.rotate(Math.PI * 2 / 3); g.beginPath(); for(let j = 0; j <= 24; j++){ const u = j / 24, r = (70 + u * 120) * s * (1 - .25 * p); g.lineTo(Math.cos(u * 2.6) * r, Math.sin(u * 2.6) * r); } g.strokeStyle = i % 2 ? '#c9a8ff' : '#8a5aff'; g.lineWidth = 5 * c.z; g.stroke(); } });
     c.glow(x, y, 260 * s, it.col, at + 590, 420, .8); c.ring(x, y, 60 * s, 230 * s, it.col, 7, at + 600, 340, true); c.burst(x, y, {s:at + 600, n:20, shape:'spark', cols:[it.col, '#fff'], spd:380 * c.z, size:5 * c.z, life:420, front:true}); }

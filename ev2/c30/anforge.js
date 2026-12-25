@@ -1,7 +1,7 @@
 /* ===== 13.12.: Anomaly (innen) und Forge (Kartenwahl) als eigene Event-Oberflaeche im Spielstil (Nutzerauftrag).
    Anomaly: nur die eigenen Helden (Tabs oben), Kartenraster des gewaehlten Helden, Klick = Transform (anomalyFx bleibt), fremde Spieler nur
-   als kleine Statusanzeige. Forge: alle Helden als Tabs, Schmied-Risiko als Leiste, eigene Helden klickbar (Upgrade-Vorschau wie bisher),
-   fremde nur ansehbar. Beide laufen ueber showEventWork (Basis-showEvent ruft es fuer Anomaly innen und Forge mit offener Ansicht auf,
+   als kleine Statusanzeige. Forge: alle Helden als Tabs, Schmied-Risiko als Leiste, nur der Host kann klicken (Upgrade-Vorschau wie bisher),
+   Gaeste sehen zu. Beide laufen ueber showEventWork (Basis-showEvent ruft es fuer Anomaly innen und Forge mit offener Ansicht auf,
    Patch in c30.py). Kein Flackern im Koop: Kopf/Tabs nur bei geaendertem HTML neu, Kartenraster nur bei geaendertem Deck/Tab. ===== */
 const ANF = {sel:{}, ev:null};
 const ANF_O = 'stroke="#0a0614" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
@@ -25,8 +25,8 @@ function anfCur(ev, hs){
   if(!hs.find(h => h.id === id)){ const m = hs.find(h => mine(h.id)); id = (m || hs[0] || {}).id; ANF.sel[t] = id; }
   return S.heroes[id] || null;
 }
-/* Nutzer 14.12.: in der Forge wertet der Host (Entscheider) alle Helden auf, jeder Spieler zusaetzlich seine eigenen */
-const anfCanAct = (ev, h) => !!h && !h.dead && (mine(h.id) || (ev.type === 'forge' && decider()));
+/* Nutzer 26.12.: in der Forge wertet nur der Host auf, dafuer die Karten aller Helden. Gaeste sehen zu (Sperre auch beim Host: Anfrage-Pruefung in c30.py) */
+const anfCanAct = (ev, h) => !!h && !h.dead && (ev.type === 'forge' ? decider() : mine(h.id));
 
 function anfTabs(ev, hs, cur){
   return hs.map(h => {
@@ -38,7 +38,6 @@ function anfTabs(ev, hs, cur){
     } else {
       const n = (ev.upBy || {})[h.id] || 0;
       sub = `Upgrades here: <b>${n}</b>`;
-      badge = anfCanAct(ev, h) || mine(h.id) ? '' : `<span class="anf-vo" title="Another player's hero">${ANF_EYE}View only</span>`;
     }
     return `<div role="button" tabindex="0" class="anf-tab${h === cur ? ' cur' : ''}${mine(h.id) || anfCanAct(ev, h) ? '' : ' foreign'}" data-h="${h.id}" title="${anfEsc(h.name)}"><span class="anf-pt">${heroPortrait(h.id, 38, true)}</span>
       <span class="anf-tx"><span class="anf-nm"><b>${anfEsc(h.name)}</b>${badge}</span><small>${sub}</small></span></div>`;
@@ -65,7 +64,7 @@ function anfHead(ev, E){
   const t = ev.type, {leftMe, lbl} = evLeaveInfo(ev);
   const sub = t === 'anomaly'
     ? ['Click a card to throw it into the rift. It comes back as a different, random card.', 'Your first try is free, every further try costs 10 Gold more.']
-    : ['Click a card to upgrade it, right-click to see all versions.', 'Every upgrade makes it more likely that the blacksmith comes back.'];
+    : [decider() ? 'Click a card to upgrade it, right-click to see all versions.' : 'The host picks the upgrades for all heroes. Right-click a card to see all versions.', 'Every upgrade makes it more likely that the blacksmith comes back.'];
   const side = t === 'anomaly' ? anfOthers(ev) + `<button class="evx-btn anf-btn" id="evLeave" ${leftMe ? 'disabled' : ''}>${lbl}</button>`
     : anfRisk(ev) + `<button class="evx-btn anf-btn" id="evmClose">Back</button>`;
   return `<div class="anf-ttl"><span class="anf-ic">${t === 'anomaly' ? ANF_RIFT : ANF_HAMMER}</span><div><div class="evx-kicker">Event</div><h1>${E.name}</h1>
@@ -80,8 +79,7 @@ function anfInfo(ev, cur){
     if(cur.gold < cost) return `<span class="anf-warn">Not enough gold for the next try (${cost} Gold).</span>`;
     return `<span>${cost ? `The next try costs <b class="anf-gtx">${cost} Gold</b>.` : 'The next try is <b class="anf-free">free</b>.'}</span>`;
   }
-  if(!anfCanAct(ev, cur)){ const sl = S.roles && S.roles[cur.id];
-    return `<span class="anf-vobar">${ANF_EYE}<b>View only.</b> ${anfEsc(typeof pName === 'function' && sl ? pName(sl) : 'Another player')} controls this hero.</span>`; }
+  if(!anfCanAct(ev, cur)) return `<span class="anf-vobar">${ANF_EYE}<b>View only.</b> ${cur.dead ? 'This hero is down.' : 'Only the host can upgrade cards here.'}</span>`;
   const n = cur.deck.filter(canUpgrade).length;
   return `<span>${n ? `${n} card${n === 1 ? '' : 's'} can be upgraded.` : 'Every card of this hero is already upgraded.'}</span>`;
 }
@@ -98,7 +96,7 @@ function anfFillGrid(grid, ev, cur){
   if(!cur) return;
   const t = ev.type, act = anfCanAct(ev, cur);
   let cards = sortCards(cur.deck);
-  if(t === 'forge' && act) cards = cards.filter(canUpgrade);       // Regel 30.11.: Upgrade-Auswahl ohne aufgewertete/nicht aufwertbare Karten
+  if(t === 'forge') cards = cards.filter(canUpgrade);       // auch bei Gaesten: alle sehen dieselbe Auswahl. Regel 30.11.: Upgrade-Auswahl ohne aufgewertete/nicht aufwertbare Karten
   if(!cards.length){ grid.innerHTML = `<div class="anf-empty">${t === 'forge' ? 'Nothing left to upgrade here.' : 'No cards.'}</div>`; return; }
   const cost = anomTries(ev, cur.id) * 10;
   cards.forEach((c, i) => {

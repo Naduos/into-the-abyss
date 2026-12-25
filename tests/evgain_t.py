@@ -7,7 +7,8 @@ from playwright.async_api import async_playwright
 GAME = os.environ.get('GAME', '/tmp/evgain/g.html')
 ONLY = sys.argv[1].split(',') if len(sys.argv) > 1 else None
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
-MAX_FX, MAX_BARS = 2450, 1050     # ms: Klick bis letzte Anzeige weg; HP-Leisten allein
+MAX_FX, MAX_BARS = 4600, 2100     # ms: Klick bis letzte Anzeige weg; HP-Leisten allein (26.12.: EVTEMPO .6 statt .92)
+MAX_HOLD = 10500                  # veraenderte Karte (Upgrade, Foil, Anomaly) bleibt 5 s stehen
 OK, BAD = [], []
 def chk(n, c, info=''):
     (OK if c else BAD).append(n)
@@ -54,12 +55,12 @@ async def main():
                     if not await opened(pg, t, bi): chk(f'{t} offen', False); break
                     names = await opts(pg); n = min(len(names), 8)
                     if k >= n: break
-                    await pg.evaluate("k => { __o[k].click(); }", k); ms = 0; quiet = 0; last = 0
-                    while ms < 5000 and quiet < 400:
-                        await pg.clock.run_for(50); ms += 50
+                    await pg.evaluate("k => { __o[k].click(); }", k); ms = 0; quiet = 0; last = 0; held = False
+                    while ms < 12000 and quiet < 400:
+                        await pg.clock.run_for(50); ms += 50; held = held or await pg.evaluate("!!document.querySelector('.gx-hold')")
                         if await pg.evaluate(REST): quiet = 0; last = ms
                         else: quiet += 50
-                    T[f'{t}.{names[k]}'] = last; lim = 2750 if t in ('fortune',) or names[k] == 'tunnel' else MAX_FX
+                    T[f'{t}.{names[k]}'] = last; lim = MAX_HOLD if held else 4900 if t in ('fortune',) or names[k] == 'tunnel' else MAX_FX
                     chk(f'{t}.{names[k]} Zeit', last <= lim, f'{last} ms')
                     chk(f'{t}.{names[k]} Rest', not await pg.evaluate(REST))
                 except Exception as e: chk(f'{t}.{k}', False, str(e)[:200]); await ctx.close(); ctx, pg = await fresh(b, errs)
@@ -67,7 +68,7 @@ async def main():
         # 2) HP-Leisten allein und Karte/Gem allein
         await ctx.close(); ctx, pg = await fresh(b, errs)
         r = await pg.evaluate("(() => { const s = GXS(); heroList().forEach(h => { h.hp -= 9; }); return GXE(s, {theme:'snow'}); })()"); chk('HP-Leisten kurz', 0 < r <= MAX_BARS, r); await idle(pg)
-        r = await pg.evaluate("(() => { const s = GXS(), h = S.heroes.knight; h.gems.push(evGem(3)); h.deck.push(newCard(h.deck[0].key)); return GXE(s, {}); })()"); chk('Karte+Gem kurz', 0 < r <= 1300, r); await idle(pg)
+        r = await pg.evaluate("(() => { const s = GXS(), h = S.heroes.knight; h.gems.push(evGem(3)); h.deck.push(newCard(h.deck[0].key)); return GXE(s, {}); })()"); chk('Karte+Gem kurz', 0 < r <= 3000, r); await idle(pg)
         r = await pg.evaluate("GXE(GXS(), {title:'x', notes:['nur ein Hinweis']})"); chk('nur Hinweis zeigt etwas', r > 0, r); await pg.clock.run_for(4000); chk('Hinweis weg', not await pg.evaluate("document.querySelectorAll('.evg-note').length"))
         chk('nichts geaendert -> 0', await pg.evaluate("GXE(GXS(), {})") == 0)
         # 3) Doppelklick: genau eine Wirkung
@@ -75,7 +76,7 @@ async def main():
             if not await opened(pg, t, bi): chk(f'{t} offen (Doppelklick)', False); continue
             a = await pg.evaluate("heroList().map(h => h.gems.length).reduce((x, y) => x + y)")
             await pg.evaluate("v => { const q = () => roomScreen.querySelector(`.ev2-obj[data-v=\"${v}\"]`); q().click(); q().click(); }", v); await pg.clock.run_for(60)
-            await pg.evaluate("v => { const e = roomScreen.querySelector(`.ev2-obj[data-v=\"${v}\"]`); if(e) e.click(); }", v); await pg.clock.run_for(900)
+            await pg.evaluate("v => { const e = roomScreen.querySelector(`.ev2-obj[data-v=\"${v}\"]`); if(e) e.click(); }", v); await pg.clock.run_for(1400)
             d = await pg.evaluate("heroList().map(h => h.gems.length).reduce((x, y) => x + y)") - a; await idle(pg)
             chk(f'{t}.{v} Doppelklick', d == (2 if t == 'glassstorm' else 1), f'{d} Edelsteine')
         # 4) Zustand haengt nicht an der Anzeige: normal, Tempo 2, reduziert, FASTFWD ergeben dasselbe
@@ -84,7 +85,7 @@ async def main():
             ctx, pg = await fresh(b, errs, sp, calm, pre); out = []
             for t, bi, v in (('altar', 'forest', 'deep'), ('glassstorm', 'desert', 'statue'), ('spring', 'forest', 'well'), ('djinn', 'desert', 'riches')):
                 await pg.evaluate(SET, [t, bi]); await pg.clock.run_for(1500); await idle(pg)
-                await pg.evaluate("v => { const e = roomScreen.querySelector(`.ev2-obj[data-v=\"${v}\"]`); if(e) e.click(); }", v); await pg.clock.run_for(3000); await idle(pg)
+                await pg.evaluate("v => { const e = roomScreen.querySelector(`.ev2-obj[data-v=\"${v}\"]`); if(e) e.click(); }", v); await pg.clock.run_for(5000); await idle(pg)
                 if nm == 'schnelllauf': chk(f'FASTFWD {t} ohne Anzeige', not await pg.evaluate("document.querySelectorAll('.evofx, .evg-note').length"))
                 out.append(await pg.evaluate(SNAP))
             res[nm] = out; await ctx.close()

@@ -20,6 +20,8 @@ const GXE = (sn, cfg) => { try { const T = gxEvShow(sn, cfg) || 0; if(T) gxEvUnt
     # Module: Banner warten auf die neue Anzeige, Reste der alten raus
     _a = "        const L = typeof gxEvLayer !== 'undefined' ? gxEvLayer : null, w = gxEvUntil - performance.now();"; assert s.count(_a) == 2
     s = s.replace(_a, "        const w = gxEvUntil - performance.now();").replace("if(L && L.isConnected && w > 0)", "if(w > 0 && document.querySelector('body > .evofx'))")
+    _b = "await new Promise(r => setTimeout(r, Math.min(w, 6000)))"; assert s.count(_b) == 2   # 26.12.: endet frueher, wenn die Karte weggeklickt wird
+    s = s.replace(_b, "for(const _t = performance.now(); gxEvUntil > performance.now() && performance.now() - _t < 8000;) await new Promise(r => setTimeout(r, 60))")
     s = _cut(s, 'const _anFx = anomalyFx;', '  return r; };\n')
     s, _n = _re.subn(r"(?m)^  try \{ (?:if\(typeof gxEvLayer|const a = document\.getElementById\('anomFx'\))[^\n]*\n|^GXT\.\w+ = [^\n]*\n", '', s); assert _n == 4, _n
     for _x in ('gxEvLayer', 'GXT[', 'GXT.', 'gxPart(', 'gxBloodFx', 'GX_ROCK', 'anomFx'): assert _x not in s, _x

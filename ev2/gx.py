@@ -20,14 +20,16 @@ function showGemScreen(h, p, mode){
 }
 const GX_TAB = {socket:'Socket gem', fuse:'Fuse gems', remove:'Remove card'};
 function gxFuseGroups(h){ const g = {}; h.gems.forEach(x => { if(!x.rune && x.tier < 5) (g[x.tier] = g[x.tier] || []).push(x); }); return g; }
-function gxTile(g, cls, isNew, full){                                 // Symbol + Name; full (Beutel links, 25.12.) oder ausgewählt: Wirkung steht direkt darunter, sonst Tooltip
+function gxTile(g, cls, isNew, full){                                 // Symbol + Name; full (Beutel links): Kurzfassung aus gemshort.js, voller Text im Tooltip
   const t = g.rune ? null : GEM_TYPES[g.type], sel = full || cls.includes('sel');
   const name = g.rune ? RUNE_TYPES[g.type].name : `${g.fleeting ? '<span class="fleet">Fleeting</span> ' : ''}${t.name}`;
   const fx = g.rune ? runeFxOf(g) : gemFx(g);
   const only = g.rune ? 'Rift Architect only' : [t.spec ? ((Object.values(SPECS).flat().find(x => x.id === t.spec) || {}).name || 'Other') + ' only' : '', t.attackOnly && !t.noOnlyLabel ? (t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean).join(', ');
-  const tip = sel ? (full && t && t.tipExtra ? ` data-tip="${t.tipExtra.replace(/<[^>]+>/g, '').trim().replace(/"/g, '&quot;')}"` : '') : ` data-tip="${(fx + (only ? ', ' + only : '') + (t && t.tipExtra ? ' ' + t.tipExtra : '')).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}"`;
+  const plain = x => x.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'), extra = t && t.tipExtra ? t.tipExtra : '';
+  const tip = full ? ` data-tip="${plain(fx + (only ? '\n' + only : '') + (extra ? ' ' + extra : ''))}" data-tiph="${encodeURIComponent(`<b style="color:${gemColor(g)}">${name}</b><div class="gxtip-fx">${fx}</div>${only ? `<div class="gxtip-only">${only}</div>` : ''}${extra ? `<div class="gxtip-ex">${extra}</div>` : ''}`)}"`
+    : sel ? '' : ` data-tip="${plain(fx + (only ? ', ' + only : '') + (extra ? ' ' + extra : ''))}"`;
   return `<div class="gxt ${cls}" data-id="${g.id}" style="--sr:${gemColor(g)}"${tip}>${gemSVG(g, 30)}
-    <div class="gxt-t"><b>${name}</b><small>${g.rune ? (typeof runeRarOf === 'function' ? RARITY[runeRarOf(g)].name + ' Rune' : 'Rune') : RARITY[gemRarity(g)].name}</small>${sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
+    <div class="gxt-t"><b>${name}</b><small>${g.rune ? (typeof runeRarOf === 'function' ? RARITY[runeRarOf(g)].name + ' Rune' : 'Rune') : RARITY[gemRarity(g)].name}</small>${full ? `<div class="gxt-fx">${gemShort(g, fx)}</div>` : sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
 }
 function gxPreselectFuse(h){
   const groups = gxFuseGroups(h), tr = Object.keys(groups).map(Number).sort((a, b) => a - b).find(t => groups[t].length >= 3);

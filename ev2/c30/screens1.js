@@ -35,23 +35,21 @@ try { const g = document.getElementById('vGrid'), v = document.getElementById('v
 const S1_TAB = {socket:'socket', fuse:'fuse', remove:'card'};
 function s1Gem(){
   const gs = document.getElementById('gemScreen'); if(!gs || !gs.classList.contains('show')) return;
-  if(!gs.querySelector('.gv-bg')){ gs.classList.add('gv'); gs.insertAdjacentHTML('afterbegin', `<div class="gv-bg">${SCRA.cave()}</div>`); gs.querySelector('.gx-main').insertAdjacentHTML('afterend', '<div class="gv-alt"><div class="gv-plate"></div><div class="gv-gem"></div></div>');
+  if(!gs.querySelector('.gv-bg')){ gs.classList.add('gv'); gs.insertAdjacentHTML('afterbegin', `<div class="gv-bg">${SCRA.cave()}</div>`); gs.querySelector('.gx-main').insertAdjacentHTML('afterend', '<div class="gv-alt"><div class="gv-gem"></div></div>');
     gs.querySelector('.gv-gem').addEventListener('pointerdown', ev => { if(gsMode === 'socket' && gsSel != null) gxDragStart(ev, gsSel); }); }
-  const h = S.heroes[gsHero], pl = gs.querySelector('.gv-plate'), gm = gs.querySelector('.gv-gem'); if(!h) return;
+  const h = S.heroes[gsHero], gm = gs.querySelector('.gv-gem'); if(!h) return;
   gs.querySelectorAll('#gsTabs .gxtab').forEach(b => { if(!b.querySelector('.s1-ti')) b.insertAdjacentHTML('afterbegin', `<i class="s1-ti">${TPL_ICON[S1_TAB[b.dataset.m]] || ''}</i>`); });
   const cam = gsMode === 'unsocket', g = gsMode === 'socket' ? h.gems.find(x => x.id === gsSel) : null, pick = gsMode === 'fuse' ? gsFuse.map(id => h.gems.find(x => x.id === id)).filter(Boolean) : [];
   const sig = [gsHero, gsMode, g ? [g.id, g.type, g.tier, g.fleeting].join() : '', pick.map(x => x.id).join(), gemColor(g || {tier:1, type:'damage'})].join('|'); if(gs._gv === sig) return; gs._gv = sig;
   gs.classList.toggle('gv-drag', !!g);
-  if(g){ const col = gemColor(g), rn = !!g.rune, tile = document.createElement('div'); tile.innerHTML = gxTile(g, 'sel', false);
-    const nm = tile.querySelector('.gxt-t b'), sm = tile.querySelector('.gxt-t small'), fx = tile.querySelector('.gxt-fx'), on = tile.querySelector('.gxt-only');
-    pl.style.cssText = `--sr:${col}`; pl.style.display = ''; pl.innerHTML = `<small>${sm ? sm.innerHTML : ''}</small><b class="${nm ? nm.className : ''}">${nm ? nm.innerHTML : ''}</b>${fx ? `<div class="gv-fx">${fx.innerHTML}</div>` : ''}${on ? `<div class="gv-only">${on.innerHTML}</div>` : ''}`;
+  if(g){ const col = gemColor(g), rn = !!g.rune;
     gm.style.cssText = `--sr:${col}`; gm.className = 'gv-gem one' + (rn ? ' rune' : ''); gm.innerHTML = `<i class="gv-gl"></i><div class="gv-fl">${gemSVG(g, 104)}</div>`;
     gm.animate && gm.animate([{opacity:.2, transform:'translateY(14px) scale(.8)'}, {opacity:1, transform:'none'}], {duration:260, easing:'cubic-bezier(.2,.9,.3,1)'});
   } else if(gsMode === 'fuse'){
     const t = pick.length ? pick[0].tier : 0, col = pick.length ? gemColor(pick[0]) : '#8a7ab0', nx = t >= 5 ? '#f0b0ff' : t ? RARITY[RARITY_ORDER[t]].color : '#8a7ab0';
-    pl.style.display = 'none'; gm.style.cssText = `--sr:${pick.length === 3 ? nx : col}`; gm.className = 'gv-gem three' + (pick.length === 3 ? ' ready' : '');
+    gm.style.cssText = `--sr:${pick.length === 3 ? nx : col}`; gm.className = 'gv-gem three' + (pick.length === 3 ? ' ready' : '');
     gm.innerHTML = `<i class="gv-gl"></i>${[0, 1, 2].map(i => `<span class="gv-s s${i}">${pick[i] ? gemSVG(pick[i], 46) : ''}</span>`).join('')}<span class="gv-res" style="color:${nx}">?</span>`;
-  } else { pl.style.display = 'none'; gm.style.cssText = ''; gm.className = 'gv-gem prop'; gm.innerHTML = gsMode === 'remove' ? SCRA.brazier() : cam ? SCRA.pliers() : ''; }
+  } else { gm.style.cssText = ''; gm.className = 'gv-gem prop'; gm.innerHTML = gsMode === 'remove' ? SCRA.brazier() : cam ? SCRA.pliers() : ''; }
 }
 { const _rg = renderGemScreen; renderGemScreen = function(){ const r = _rg.apply(this, arguments); try { s1Gem(); } catch(e){ console.warn('s1 gem', e); } return r; }; }
 

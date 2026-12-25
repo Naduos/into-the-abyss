@@ -38,7 +38,7 @@ function frame(dt){
   E.waits = E.waits.filter(w => !w.done);
   if(!E.items.length && !E.cues.length && !E.waits.length) teardown();
 }
-const EVTEMPO = .92;   // 23.12.: alle Event-Animationen knapp 9 % ruhiger (Nutzerwunsch)
+const EVTEMPO = .6;   // 26.12.: alle Event-Animationen gut 50 % laenger als vorher (.92), Nutzer: noch zu schnell
 const speed = () => EVTEMPO * Math.min(2, Math.max(1, (typeof OPT !== 'undefined' && +OPT.speed) || 1)) / (typeof gxK === 'function' ? gxK() : 1);   // Spieltempo 1/1,5/2, gxK nur zum Debuggen
 const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(x){ return false; } };
 function loop(now){ if(E.manual){ E.raf = 0; return; } const dt = Math.min(100, now - (E.last || now)) * speed(); E.last = now; frame(dt); if(E.L || E.waits.length) E.raf = requestAnimationFrame(loop); else E.raf = 0; }
@@ -167,7 +167,7 @@ function snd(kind){
   if(String(kind).startsWith('sfx:')){ try { AUDIO.sfx(kind.slice(4)); } catch(x){} return; }
   if(kind === 'bell'){ try { EV0812_ART.sfx('bellToll'); } catch(x){} return; }
   let A = null; try { A = citAud(); } catch(x){} if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
-  const Q = .62;   // 22.12.: Klaenge auf die kurzen Zeiten gestrafft
+  const Q = .57 / EVTEMPO;   // Klaenge folgen dem Event-Tempo
   const noise = (dur, type, f, q, pk, a, dec, at = 0, f2) => { dur *= Q; a = Math.max(.001, a * Q); dec *= Q; at *= Q; const nn = citNoise(c, t + at, dur), x = c.createBiquadFilter(); x.type = type; x.frequency.setValueAtTime(f, t + at); if(f2) x.frequency.exponentialRampToValueAtTime(f2, t + at + dur); x.Q.value = q || 1; const g = citEnv(c, t + at, a, pk, dec); nn.connect(x); x.connect(g); g.connect(out); };
   const tone = (f, dur, type, pk, at = 0, f2, a = .004) => { dur *= .75; at *= Q; a = Math.max(.003, a * Q); const os = c.createOscillator(); os.type = type; os.frequency.setValueAtTime(f, t + at); if(f2) os.frequency.exponentialRampToValueAtTime(f2, t + at + dur); const g = citEnv(c, t + at, a, pk, dur); os.connect(g); g.connect(out); if(A.g.sfxRev) g.connect(A.g.sfxRev); os.start(t + at); os.stop(t + at + dur + .1); };
   switch(kind){
@@ -594,7 +594,7 @@ function keyFor(ev, v){ const t = ev.type;
 @keyframes evoHov{0%,100%{filter:drop-shadow(0 8px 8px rgba(0,0,0,.55)) drop-shadow(0 0 6px color-mix(in srgb,var(--ac,#ffd35a) 55%,transparent))}50%{filter:drop-shadow(0 10px 9px rgba(0,0,0,.5)) drop-shadow(0 0 14px color-mix(in srgb,var(--ac,#ffd35a) 85%,transparent))}}
 @media (prefers-reduced-motion:reduce){.ev2-obj:hover .ev2-ic,.evx-fight:hover .door-ic{animation:none}}`; document.head.appendChild(st); }
 
-return {play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 1600 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
+return {play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 3000 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
 })();
 
 /* 12.12. (Nutzer): Klicksperre 0,4 s nach Betreten eines Events – wer gerade auf "Event" klicken wollte, waehlt sonst sofort eine Option */

@@ -80,8 +80,10 @@ html body #gemScreen.gv .gs-hint{margin:9px 286px 0 0;min-height:22px;text-align
 #gemScreen.gv .gx-bag .gxt-t{display:contents}
 #gemScreen.gv .gx-bag .gxt-t>b{grid-area:1/2;align-self:end;padding-right:4px}
 #gemScreen.gv .gx-bag .gxt-t>small{grid-area:2/2;align-self:start;line-height:1.3}
-#gemScreen.gv .gx-bag .gxt-fx{grid-area:3/1/4/3;margin-top:4px;font-size:12px;line-height:1.3;color:#ddd3ec;overflow-wrap:break-word}
-#gemScreen.gv .gx-bag .gxt-only{grid-area:4/1/5/3;margin-top:2px;line-height:1.25}
+#gemScreen.gv .gx-bag .gxt-fx{grid-area:3/1/4/3;margin-top:4px;font-size:12px;line-height:1.3;color:#ddd3ec;overflow-wrap:break-word;text-wrap:balance}
+#tip .gxtip-fx{margin-top:3px;white-space:pre-line}
+#tip .gxtip-only{margin-top:5px;color:#ffcf6a;font-size:12px}
+#tip .gxtip-ex{margin-top:6px;color:#a99dbb;font-size:12px;line-height:1.35}
 #gemScreen.gv .gxt svg{filter:none}
 #gemScreen.gv .gxt-new{top:-6px;right:-3px;border:1.5px solid #0d0a1c}
 #gemScreen.gv .gx-bag .gxt-new{top:-11px}
@@ -97,12 +99,6 @@ html body #gemScreen.gv #gsContinue.gx-leave:hover{background:linear-gradient(#6
 html body #stage #gemScreen.gv#gemScreen .gxf-go.gxf-go:disabled{opacity:1!important;filter:none!important;background:#2b2140!important;border-color:#0d0a1c!important;box-shadow:inset 0 0 0 1.5px #46356c!important;color:#a89bc4!important;text-shadow:none!important;-webkit-text-stroke:0!important}
 /* Sockel rechts: Mitte bei 143 px vom rechten Rand, Oberkante 222 px ueber dem unteren Rand (wie im Bild) */
 #gemScreen.gv>.gv-alt{position:absolute;z-index:2;right:0;bottom:0;top:112px;width:286px;pointer-events:none}
-.gv-alt .gv-plate{position:absolute;left:10px;right:14px;bottom:356px;box-sizing:border-box;padding:12px 16px 14px;border:2px solid #120a16;border-radius:14px;outline:2px solid color-mix(in srgb,var(--sr) 78%,transparent);outline-offset:-5px;background:linear-gradient(rgba(38,24,62,.96),rgba(17,10,32,.96));box-shadow:0 8px 22px rgba(0,0,0,.5);text-align:center}
-.gv-plate small{display:block;font:700 11px/1.3 Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--sr)}
-.gv-plate b{font-family:'KLilita','Lilita One',sans-serif;font-weight:400;font-size:21px;line-height:1.15;color:#fff6e0;letter-spacing:.3px}
-.gv-plate .gv-fx{margin-top:5px;font:600 13.5px/1.4 Inter,sans-serif;color:#e6dcf4;text-wrap:balance}
-.gv-plate .gv-fx b{font:inherit;font-weight:800;color:#ffd35a;letter-spacing:0}
-.gv-plate .gv-only{margin-top:4px;font:700 11.5px/1.3 Inter,sans-serif;color:#ffcf6a}
 .gv-gem{position:absolute;left:143px;bottom:222px}
 .gv-gem.one>*,.gv-gem.three>.gv-gl{position:absolute;left:0;bottom:0}
 .gv-gem.one .gv-fl{left:-52px;bottom:12px;width:104px;height:104px;pointer-events:auto;cursor:grab;touch-action:none;animation:gvFl 4.6s ease-in-out infinite}
