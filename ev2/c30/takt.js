@@ -8,13 +8,23 @@ const TAKT = (() => {
   const ap0 = P.animationsPaused, pa0 = P.pauseAnimations, un0 = P.unpauseAnimations;
   /* fuer alle anderen gilt ein getaktetes SVG als laufend; wer es anhaelt, bekommt es ganz (tote Einheit, Frost, Ziehen) */
   P.animationsPaused = function(){ return this._tk && !this._spOwn ? false : ap0.call(this); };
-  P.pauseAnimations = function(){ if(this._fl) this._fl.forEach(a => a.pause()); if(this._tk){ this._tk = 0; svgs.delete(this); } return pa0.call(this); };
+  P.pauseAnimations = function(){ if(this._fl) this._fl.forEach(a => { an.delete(a); a.pause(); }); if(this._tk){ this._tk = 0; svgs.delete(this); } return pa0.call(this); };
   P.unpauseAnimations = function(){ if(this._fl) this._fl.forEach(a => { if(a.playState === 'paused') a.play(); }); return un0.call(this); };
   /* filter gehoert nicht dazu: eine laufende Leucht-Animation (Ring der Melody) erzwang 60 Hauptbilder je Sekunde */
   const GPU = /^(transform|opacity|translate|scale|rotate|offset|computedOffset|easing|composite)$/;
   const SVG = /^(transform|opacity|offset|computedOffset|easing|composite)$/;   // auch in SVG eigene Ebene (Chrome), kostet kein Hauptbild
-  /* Dauerbewegung, die der Haupt-Thread rechnen muss? */
-  function schwer(a){ let v = kl.get(a); if(v !== undefined) return v; v = false; try { const e = a.effect, t = e && e.target; if(t && e.getComputedTiming().iterations === Infinity && t.closest('#stage')){ const G2 = t.ownerSVGElement ? SVG : GPU; v = e.getKeyframes().some(k => Object.keys(k).some(p => !G2.test(p))); } } catch(x){} kl.set(a, v); return v; }
+  /* 26.12. (Nutzer: Spiel laggt bei vielen): auch Bewegungen auf der Grafikkarte (Voegel, Schimmer, Glimmen, wippende Absichten) gehoeren in diesen Takt. Frei laufend musste die Grafikkarte dafuer bei jedem Bildschirmtakt
+     das ganze Bild neu zusammensetzen (60- bis 165-mal je Sekunde, im ruhenden Kampf ueber 40 % der gesamten Arbeit). Jetzt aendern sich alle im selben Augenblick, dazwischen steht das Bild.
+     Stufe 2 = 30 Schritte (alles, was sich sichtbar schnell bewegt), Stufe 1 = 15 Schritte gemeinsam mit den Figuren (langsames Glimmen, Ziehen), 0 = nicht unsere Sache */
+  const drehung = t => { let w = 0; for(const m of (t || '').matchAll(/rotate[XYZ]?\(\s*([-+\d.e]+)(deg|turn|rad)?/g)) w += +m[1] * (m[2] === 'turn' ? 360 : m[2] === 'rad' ? 57.3 : 1); return w; };
+  function stufe(a){ let v = kl.get(a); if(v !== undefined) return v; v = 0; try { const e = a.effect, t = e && e.target, z = e.getComputedTiming(); if(t && z.iterations === Infinity && z.duration > 0){ const K = e.getKeyframes(), G2 = t.ownerSVGElement ? SVG : GPU; v = 1;
+      if(K.some(k => Object.keys(k).some(p => !G2.test(p)))) v = 2; else { const b = t.getBoundingClientRect(), gr = Math.max(b.width, b.height, 8), M = K.map(k => { const q = k.transform; if(!q || q === 'none') return q ? new DOMMatrix() : null; try { return new DOMMatrix(q); } catch(x){ return 0; } });
+        for(let i = 0; i < K.length - 1 && v < 2; i++){ const A = K[i], B = K[i + 1], n = Math.max(1, (B.computedOffset - A.computedOffset) * z.duration / 66.7), f = (A.easing && A.easing !== 'linear' ? 1.6 : 1) / n; let w = 0;
+          if(M[i] === 0 || M[i + 1] === 0 || A.translate || A.rotate || A.scale || A.offsetDistance) w = 9;   // Prozentwerte und Einzelangaben: lieber fluessig
+          else if(M[i] && M[i + 1]){ const x = M[i], y = M[i + 1]; w = Math.max(Math.hypot(x.e - y.e, x.f - y.f) + Math.max(Math.abs(x.a - y.a), Math.abs(x.b - y.b), Math.abs(x.c - y.c), Math.abs(x.d - y.d)) * gr / 2, Math.abs(drehung(A.transform) - drehung(B.transform)) * Math.PI / 180 * gr / 2); }
+          if(w * f > FLINK || Math.abs((A.opacity == null ? 1 : A.opacity) - (B.opacity == null ? 1 : B.opacity)) * f > .14) v = 2; } } } } catch(x){} kl.set(a, v); return v; }
+  /* Hier haelt CSS die Bewegung an (animation-play-state): gilt fuer uebernommene Bewegungen nicht mehr von selbst */
+  const RUHT = '.cback.cb-still *,.pile.cbon.cbquiet .cback *,#ltFx.rest *,.unit.frz .sprite>svg,.unit.frz .sprite>svg *,.unit.flyer.frz .sprite,.unit.flyer.frz .fly-gr i';
   /* Hintergruende (Kampf, Lager, Laden, Event): was sich je Schritt weiter als FLINK Bildpunkte bewegt (Voegel, Fledermaeuse, Sandkoerner), laeuft als Transform-Animation auf der Grafikkarte, mit vollen 60 Bildern und ohne Hauptbild.
      Bleibt nur Langsames uebrig, genuegen diesem Bild 15 Schritte je Sekunde, gemeinsam mit den Figuren (_lang). Geht ein flinkes Teil nicht zu wandeln, bleibt es bei 30 */
   const FLINK = 1.5, BG = '#wall svg,.shx-bg svg,.evx-bg svg', zahl = v => (v || '').trim().split(/[\s,]+/).map(Number), sek = v => { const m = /^\s*([-+]?[\d.]+)(ms|s)?\s*$/.exec(v || ''); return m ? m[1] * (m[2] === 'ms' ? .001 : 1) : NaN; };
@@ -55,12 +65,12 @@ const TAKT = (() => {
   function raum(nurAuf){ const st = document.getElementById('stage'), z = deckt(), w = z && voll('heroSelect'); if(st && w !== wahl && !(nurAuf && w)){ wahl = w; st.classList.toggle('hw-zu', w); const e = document.getElementById('heroSelect'); if(e && !e._tkObs){ e._tkObs = 1; new MutationObserver(() => raum(true)).observe(e, {attributes:true, attributeFilter:['class', 'style']}); } if(!w && typeof HR6 !== 'undefined' && HR6.wach) HR6.wach(); } if(!st || z === zu || nurAuf && z) return; zu = z; st.classList.toggle('rm-zu', z); if(!z){ sehen(); if(typeof HR6 !== 'undefined' && HR6.wach) HR6.wach(); } }
   /* Schon angehaltene Bewegungen verdoppeln in Chrome die Hauptbilder: wegen Unsichtbarkeit wird ganz abgebrochen und spaeter an derselben Stelle fortgesetzt */
   const halt = s => s._fl && s._fl.forEach(a => { if(a.playState !== 'idle'){ a._t = a.currentTime; a.cancel(); } }), los = s => s._fl && s._fl.forEach(a => { if(a.playState !== 'running'){ if(a.playState === 'idle') a.currentTime = a._t; a.play(); } });
-  const sehen = () => { for(const s of svgs){ const w = !sicht(s); if(w !== !!s._weg) w ? halt(s) : los(s); s._weg = w; } for(const [a, r] of an) r.weg = !!(a.effect && a.effect.target) && !sicht(a.effect.target); };
+  const sehen = () => { for(const s of svgs){ const w = !sicht(s); if(w !== !!s._weg) w ? halt(s) : los(s); s._weg = w; } for(const [a, r] of an){ const t = a.effect && a.effect.target; r.weg = !!t && (!sicht(t) || t.matches(RUHT)); } };
   function scan(){ if(!api.on) return; raum(); sehen();
     for(const e of document.querySelectorAll('#stage ' + SEL.replace(/,/g, ',#stage '))){ const s = e.ownerSVGElement; /* auch ein verschachteltes <svg> hat seine eigene Uhr */ if(!s || s._tk || s._pfKeep || s._c3still || ap0.call(s)) continue; s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); if(!s._bg && s.matches(BG)) flink(s); }
     for(const s of document.querySelectorAll(BG)) if(s._fl && !s._tk && !s._pfKeep && !s._c3still && !ap0.call(s)){ s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); s._weg = false; los(s); }   // wieder eingehaengter Hintergrund
-    for(const a of document.getAnimations()) if(a.playState === 'running' && !an.has(a) && schwer(a)) nimm(a); }
-  function nimm(a){ const t = a.currentTime; if(t == null) return; a.pause(); a.currentTime = t; an.set(a, {t:+t}); }
+    for(const a of document.getAnimations()) if(a.playState === 'running' && !an.has(a) && stufe(a)) nimm(a); }
+  function nimm(a){ const t = a.currentTime; if(t == null) return; a.pause(); a.currentTime = t; an.set(a, {t:+t, l:kl.get(a) === 1}); }
   /* Einmalige Clips (Ruhe-Momente der Helden) mit 30 statt 60 Schritten: Chrome rechnet SVG-Gruppen auf dem Haupt-Thread, nicht auf der Grafikkarte */
   api.lauf = L => { if(api.on) for(const a of L) try { if(an.has(a) || a.playState !== 'running') continue; nimm(a); const r = an.get(a); if(r) r.ende = a.effect.getComputedTiming().endTime; } catch(e){} };
   function tick(){ const now = performance.now(); let dt = Math.min(250, now - last); last = now;
@@ -70,8 +80,8 @@ const TAKT = (() => {
     const zwei = !lahm && Math.round(now / G) % 2;
     for(const s of svgs){ if(!s.isConnected || !s._tk){ svgs.delete(s); if(!s.isConnected){ if(s._tk) un0.call(s); halt(s); } s._tk = 0; continue; }   // sonst fordern Endlos-Bewegungen an ausgetauschten Hintergruenden weiter 60 Hauptbilder an
       if(s._spOwn || s._weg) continue; if(!ap0.call(s)) pa0.call(s); s._tt += dt / 1000; if(!(zwei && s._lang)){ s.setCurrentTime(s._tt); if(s._op) blinke(s); } }
-    for(const [a, r] of an){ if(a.playState !== 'paused'){ an.delete(a); continue; } if(r.weg && !r.ende) continue; r.t += dt; if(r.ende && r.t >= r.ende){ an.delete(a); a.finish(); continue; } a.currentTime = r.t; } }
-  { const st = document.createElement('style'); st.textContent = '#stage.hw-zu>#titleScreen{visibility:hidden!important}#stage.rm-zu>#arena,#stage.rm-zu>#wall{visibility:hidden!important}#stage.rm-zu #ltFx{display:none!important}#stage.rm-zu>#roomScreen{backdrop-filter:none!important}'; document.head.appendChild(st);
+    for(const [a, r] of an){ if(a.playState !== 'paused'){ an.delete(a); continue; } if(r.weg && !r.ende) continue; r.t += dt * a.playbackRate; if(zwei && r.l) continue; if(r.ende && r.t >= r.ende){ an.delete(a); a.finish(); continue; } a.currentTime = r.t; } }
+  { const st = document.createElement('style'); st.textContent = '#stage.hw-zu>#titleScreen{visibility:hidden!important}#stage.rm-zu>:is(#arena,#wall,#floor,#spLink,#drawPile,#discardPile,#leftDock,#handOwner,#hand,#endTurn){visibility:hidden!important}#stage.rm-zu #ltFx{display:none!important}#stage.rm-zu>#roomScreen{backdrop-filter:none!important}'; document.head.appendChild(st);
     for(const r of [document.getElementById('roomScreen'), document.getElementById('titleScreen')]) if(r) new MutationObserver(() => raum(true)).observe(r, {attributes:true, attributeFilter:['class', 'style']}); }
   last = performance.now(); setTimeout(tick, G);
   return api;

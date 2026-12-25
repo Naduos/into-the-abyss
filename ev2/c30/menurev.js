@@ -262,7 +262,7 @@ function loop(now){ V.raf = 0; const t = document.getElementById('titleScreen');
   const m = `${V.mx.toFixed(3)} ${V.my.toFixed(3)}`; if(m !== V.pm){ V.pm = m; V.E.par.forEach(e => { const d = +e.dataset.d; e.style.translate = `${(-V.mx * d * 10).toFixed(2)}px ${(-V.my * d * 3).toFixed(2)}px`; }); }
   if(V.lv !== (+OPT.light || 0)) lights(); const pm0 = m === V.pm0; V.pm0 = m; eyeStep(now, scar()); V.ruhig = pm0 && V.ps === ps0 && V.blink < 0 && now < V.at - 100; }
 /* Ein staendig angefordertes Bild laesst den Browser alle laufenden Animationen auf dem Hauptthread mitrechnen: zwischen zwei Schritten (30/s) pausieren, bei ruhigem Auge laenger. Die Maus weckt sofort. */
-function next(ms){ V.raf = 1; clearTimeout(V.tm); V.tm = setTimeout(() => { V.tm = 0; requestAnimationFrame(loop); }, ms); }
+function next(ms){ V.raf = 1; clearTimeout(V.tm); const G = 1000 / 30, n = performance.now(); V.tm = setTimeout(() => { V.tm = 0; requestAnimationFrame(loop); }, Math.ceil((n + ms - 8) / G) * G - n + 1); }   // auf das Raster des gemeinsamen Takts (takt.js): Auge und Szene aendern sich im selben Bild
 function live(){ if(!V.raf) V.raf = requestAnimationFrame(loop); }
 addEventListener('pointermove', () => { if(V.ruhig && V.tm){ V.ruhig = 0; clearTimeout(V.tm); V.tm = 0; requestAnimationFrame(loop); } }, {passive:true});
 { const _s = showTitle; showTitle = function(){ const r = _s.apply(this, arguments); try { apply(); } catch(e){ console.error('menurev', e); } return r; }; }

@@ -640,7 +640,8 @@ function cbRefreshPilesNow(force){
     if(!pile.classList.contains('cbon')) pile.classList.add('cbon');
     todo.push([stack, box, layers]);
   }
-  const geo = todo.map(([stack]) => [stack.offsetHeight, stack.offsetLeft, stack.offsetWidth, stack.offsetTop]);
+  /* Masse der Zahl haengen nur von ihrer Stellenzahl ab: einmal messen und merken. Das Auslesen zwang den Browser sonst nach jeder Karte, die ganze Seite sofort neu zu rechnen (bis 19 ms) */
+  const geo = todo.map(([stack]) => { const k = stack.textContent.trim().length + '|' + innerWidth + '|' + innerHeight, m = stack._cbGeo; if(m && m.k === k && !force) return m.v; const v = [stack.offsetHeight, stack.offsetLeft, stack.offsetWidth, stack.offsetTop]; if(v[0] && document.fonts.status === 'loaded') stack._cbGeo = {k, v}; return v; });
   todo.forEach(([stack, box, layers], i) => {
     const [oh, ol, ow, ot] = geo[i];
     const w = Math.round(oh * .70), hgt = Math.round(w * CB_VB[1] / CB_VB[0]), off = Math.min(4, layers) * 1.6;
