@@ -219,6 +219,7 @@ _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Bel
 _js += '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement je Subklasse mit animiertem Profil-Icon
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
 _js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Optionsbilder, Armory-Schaetze und Lore neu gezeichnet; nach allen Event-Modulen
+_js += '\n' + open(_D + 'shopscene.js').read()   # 24.12.: Laden je Biom mit eigenem Haendler, Anordnung, Kauf-Animation; nach evart_1222.js, meta_fx.js
 for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js'): _js += '\n' + open(_D + _f).read()   # 22.12.: 3-4 Kampfhintergruende je Biom (Wald/Nacht/Berge, Wueste/Citadel), dazu Tram und The Deep; Auswahl je Kampf aus Run-Seed
 s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{[^\n]*', 'const BIOME_BG = {}, BIOME_FLOOR = {};', s, count=1)   # alte Hintergruende raus
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
@@ -277,7 +278,15 @@ if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>'
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
 R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
-R('const SHOPBG = () => {', 'const SHOPBG_BASE = () => {')
+# 24.12.: Laden je Biom (shopscene.js): alte Regal-Szene samt Kapuzen-Haendler und ihren Bewegungen geloescht, Hintergrund und Klasse sms kommen aus SHOPX
+_i = s.index('const SHOPBG = () => {'); _j = s.index('</svg>`;\n};', _i) + len('</svg>`;\n};'); s = s[:_i] + s[_j:]
+import re as _re0
+s = _re0.sub(r'\.shx-(?:orbglow|flick|eye|glint|spark)\{[^}]*\}\n?', '', s); s = _re0.sub(r'@keyframes shx(?:Flick|Blink|Spark)\{(?:[^{}]*\{[^}]*\})*\}\n?', '', s)
+R("roomScreen.className = 'show shop shopx shx' + (carv ? ' carv' : '');", "roomScreen.className = 'show shop shopx shx sms' + (carv ? ' carv' : '');")
+R("bg0.dataset.k !== (carv ? 'c' : 's')", "bg0.dataset.k !== (carv ? 'c' : 's_' + SHOPX.key())")
+R("""data-k="${carv ? 'c' : 's'}">${carv ? CARAVANSHOPBG() : SHOPBG()}</div>""", """data-k="${carv ? 'c' : 's_' + SHOPX.key()}">${SHOPX.scene(SHOPX.key(), carv)}</div>""")
+R("h.gems.length > 12 ? ', scroll ↓' : ''", "h.gems.length > 18 ? ', scroll ↓' : ''")
+R("sr.classList.toggle('more', h.gems.length > 12)", "sr.classList.toggle('more', h.gems.length > 18)")
 R('base + (e.status.strength || 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)', 'base + (e.status.strength || 0) + (typeof citWindPend === "function" ? citWindPend(e) : 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)')
 # 20.12.: Leistung 4 Helden – updateUnit schreibt Energie-Kugeln/HP-/Block-Text nur bei Aenderung (vorher bei jedem Aufruf neu -> Stil-Neuberechnung + Beobachter)
 R('box.innerHTML = `<div class="orbs">${h}</div>`;', '{ const v = `<div class="orbs">${h}</div>`; if(box.innerHTML !== v) box.innerHTML = v; }')

@@ -32,10 +32,19 @@ SFX2 = r"""
       const o = osc(c, 'sine', 1800, t, t + 0.04), og = decayEnv(c, t, 0.001, 0.05, 0.025); o.frequency.exponentialRampToValueAtTime(900, t + 0.03); o.connect(og); og.connect(g.sfx);
       const n = noiseSrc(c, t, t + 0.02), nx = hp(c, 4000), ng = decayEnv(c, t, 0.001, 0.04, 0.01); n.connect(nx); nx.connect(ng); ng.connect(g.sfx);
     },
-    register(c, g, t){                                    // Kauf: Kassen-Klingeln
-      [[88, 0, 0.09], [93, 0.09, 0.1]].forEach(([m, d, a]) => { [[1, a], [2.7, a * 0.4], [5.1, a * 0.2]].forEach(([r, aa]) => { const og = decayEnv(c, t + d, 0.001, aa, 0.6); osc(c, 'sine', hz(m) * r, t + d, t + d + 0.9).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); }); });
-      for(let i = 0; i < 5; i++) SFX.coin(c, g, t + 0.2 + i * rnd(0.04, 0.07));
-      const n = noiseSrc(c, t, t + 0.06), nx = bp(c, 1200, 2), ng = decayEnv(c, t, 0.001, 0.12, 0.04); n.connect(nx); nx.connect(ng); ng.connect(g.sfx);
+    shoptone(c, g, t, n, d0, gap){                        // Laden: gedaempfte Muenzen (Tiefpass, keine hellen Klingeltoene)
+      const x = lp(c, 2300); x.connect(g.sfx); x.connect(g.sfxRev);
+      for(let i = 0; i < n; i++){ const q = t + d0 + i * gap, b = [980, 1110, 1040, 1240, 1170][i % 5]; [[1, .075], [1.52, .035]].forEach(([r, a]) => { const og = decayEnv(c, q, 0.002, a, 0.11); osc(c, 'triangle', b * r, q, q + 0.2).connect(og); og.connect(x); }); }
+    },
+    register(c, g, t){                                    // Kauf im Laden: Ware vom Brett, Muenzen in die Hand, warmer Dank
+      const n = noiseSrc(c, t, t + 0.2), nx = bp(c, 620, 0.9), ng = gainEnv(c, t, 0.02, 0.14, 0.05, 0.12); n.connect(nx); nx.connect(ng); ng.connect(g.sfx);
+      SFX.shoptone(c, g, t, 5, 0.42, 0.048);
+      [[62, 0.6], [69, 0.68]].forEach(([m, d]) => { const og = decayEnv(c, t + d, 0.012, 0.06, 0.34); osc(c, 'triangle', hz(m), t + d, t + d + 0.45).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
+    },
+    shopsell(c, g, t){                                    // Verkauf im Laden: Edelstein in die Hand, Muenzen zurueck
+      const n = noiseSrc(c, t, t + 0.16), nx = bp(c, 760, 1), ng = gainEnv(c, t, 0.02, 0.1, 0.04, 0.09); n.connect(nx); nx.connect(ng); ng.connect(g.sfx);
+      SFX.shoptone(c, g, t, 5, 0.66, 0.036);
+      { const og = decayEnv(c, t + 0.42, 0.006, 0.07, 0.16); osc(c, 'triangle', hz(67), t + 0.42, t + 0.7).connect(og); og.connect(g.sfx); }
     },
     sell(c, g, t){ for(let i = 0; i < 7; i++) SFX.coin(c, g, t + i * rnd(0.035, 0.075)); },
     crackle(c, g, t){                                     // Lagerfeuer: Knacken
@@ -70,7 +79,7 @@ rep("  e.dead = true; e.intentDone = true; e.status = {}; e.frozen = false;", " 
 rep("    e.phase++;", "    e.phase++; " + S2('roar'))
 rep("async function startFight(kind){", "async function startFight(kind){\n  if(kind === 'boss') setTimeout(() => { " + S2('rumble') + " }, 150);")
 rep("      h.gold -= item.price; item.sold = true;", "      h.gold -= item.price; item.sold = true; if(mine(h.id)) " + S2('register'))
-rep("      h.gems = h.gems.filter(x => x !== g); h.gold += sellPrice(g);", "      h.gems = h.gems.filter(x => x !== g); h.gold += sellPrice(g); if(mine(h.id)) " + S2('sell'))
+rep("      h.gems = h.gems.filter(x => x !== g); h.gold += sellPrice(g);", "      h.gems = h.gems.filter(x => x !== g); h.gold += sellPrice(g); if(mine(h.id)) " + S2('shopsell'))
 rep("$('#campRest').onclick = () => { if(chosen || busy()) return; dispatch({t:'rest', h:h.id}); };", "$('#campRest').onclick = () => { if(chosen || busy()) return; " + S2('rest') + " dispatch({t:'rest', h:h.id}); };")
 # Knopf-Klicks und Lagerfeuer-Geräusch
 rep("/* ---------- Kleine Animationen (28.11.) ---------- */", r"""/* ---------- Klicks auf Knöpfe/Türen, Lagerfeuer-Atmosphäre (28.11.) ---------- */

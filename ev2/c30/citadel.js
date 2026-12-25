@@ -129,26 +129,3 @@ for(const t of Object.keys(CIT_RICON)){ const _i = ROOM_TYPES[t].icon; ROOM_TYPE
 
 /* ---------- Schrift (Google Fonts) steht im Kopf der Seite (c30.py); Offline faellt sie auf Serif zurueck ---------- */
 
-/* ---------- Shop: Haendler ist ein Verkaufsautomat, Ware haengt an Haken auf einem Foerderband ---------- */
-const SHOPBG_CITADEL = () => {
-  const O = '#1c1014', hooks = Array.from({length:7}, (_, i) => { const x = 300 + i * 130, c = ['#e0443a', '#4ad07a', '#5a9aff', '#ffd34a', '#ff5ad8', '#c8d0dc', '#f0a040'][i];
-    return `<g><path d="M${x} 330V372" stroke="#6a5a4a" stroke-width="3"/><path d="M${x} 372q-9 0 -9 9" fill="none" stroke="#a89878" stroke-width="3"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0" dur="${3 + i % 3}s" repeatCount="indefinite"/><rect x="${x - 15}" y="384" width="30" height="40" rx="6" fill="${c}" stroke="${O}" stroke-width="2.5"/><rect x="${x - 8}" y="376" width="16" height="9" rx="2" fill="#7a5a30" stroke="${O}" stroke-width="2"/><rect x="${x - 10}" y="392" width="4" height="24" rx="2" fill="#fff" opacity=".28"/></g></g>`; }).join('');
-  return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
-   <linearGradient id="shCw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3040"/><stop offset="1" stop-color="#22141c"/></linearGradient>
-   <linearGradient id="shBr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#c8903a"/><stop offset="1" stop-color="#7a4a1a"/></linearGradient>
-   <radialGradient id="shCl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc870" stop-opacity=".5"/><stop offset="1" stop-color="#ffc870" stop-opacity="0"/></radialGradient></defs>
-   <rect width="1280" height="720" fill="url(#shCw)"/>
-   ${Array.from({length:8}, (_, i) => `<path d="M${i * 180} 0V720" stroke="#1c1014" stroke-width="3" opacity=".5"/>${[40, 200, 360, 520, 680].map(y => `<circle cx="${i * 180 + 12}" cy="${y}" r="3" fill="#8a6a40" stroke="${O}"/>`).join('')}`).join('')}
-   <path d="M0 90H1280M0 180H1280" stroke="#6a5a4a" stroke-width="14" opacity=".8"/><path d="M0 90H1280M0 180H1280" stroke="#a89878" stroke-width="5" opacity=".7"/>
-   <g opacity=".5">${[[120, 140, 70, 14, 1], [1150, 160, 56, 12, -1]].map(([x, y, r, n, d]) => citGear(x, y, r, n, ['#8a6a40', '#6a4a28', '#3a2418'], 90, d, {noShine:true})).join('')}</g>
-   <rect x="270" y="320" width="880" height="12" fill="#5a4a3a" stroke="${O}" stroke-width="3"/>${hooks}
-   <rect x="60" y="150" width="190" height="400" rx="14" fill="url(#shBr)" stroke="${O}" stroke-width="5"/><rect x="78" y="168" width="154" height="170" rx="8" fill="#2a1a22" stroke="${O}" stroke-width="4"/>
-   <ellipse cx="124" cy="226" rx="17" ry="20" fill="#fff4c8" stroke="${O}" stroke-width="3"/><ellipse cx="186" cy="226" rx="17" ry="20" fill="#fff4c8" stroke="${O}" stroke-width="3"/>
-   <circle cx="127" cy="230" r="8" fill="#1c1014"><animate attributeName="cx" values="127;121;127;133;127" dur="6s" repeatCount="indefinite"/></circle><circle cx="189" cy="230" r="8" fill="#1c1014"><animate attributeName="cx" values="189;183;189;195;189" dur="6s" repeatCount="indefinite"/></circle>
-   <rect x="128" y="282" width="52" height="9" rx="4" fill="#0a0608" stroke="#f0c070" stroke-width="2"/><path d="M104 196q20 -14 40 0M166 196q20 -14 40 0" stroke="#1c1014" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <rect x="86" y="360" width="138" height="70" rx="6" fill="#3a2a30" stroke="${O}" stroke-width="3"/><rect x="100" y="452" width="110" height="68" rx="6" fill="#1a1014" stroke="${O}" stroke-width="3"/>
-   ${[0, 1, 2].map(i => `<circle cx="${112 + i * 40}" cy="395" r="9" fill="#e0a845" stroke="${O}" stroke-width="2.5"/>`).join('')}
-   <circle cx="640" cy="260" r="330" fill="url(#shCl)"/><rect y="640" width="1280" height="80" fill="#140c10"/><path d="M0 640H1280" stroke="#c8903a" stroke-opacity=".4" stroke-width="3"/>
-   ${citSteam(1100, 640, 3, 1, 5, '#cbb8b0')}</svg>`;
-};
-const SHOPBG = () => (typeof S !== 'undefined' && S.biome === 'citadel') ? SHOPBG_CITADEL() : SHOPBG_BASE();
