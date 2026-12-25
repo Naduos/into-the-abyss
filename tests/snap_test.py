@@ -23,7 +23,7 @@ PARTIES = [
   ({'knight':'gladiator','assassin':'assassin','singer':'dissrapper','brawler':'knockout'}, 26),
 ]
 ENC = "JSON.stringify(c3SnapTake())"
-VOLATILE = set(os.environ.get('SNAP_IGNORE', '_h5r,_svFl,_fxLast,_fxN,_axH,_bigHit,history').split(',')) - {''}   # reine Anzeige: Ruhe-Animation, Schwebetext-Zaehler, Kampfprotokoll
+VOLATILE = set(os.environ.get('SNAP_IGNORE', '_h5r,_svFl,_fxLast,_fxN,_axH,_bigHit,_hrLast,_hrHurt,history').split(',')) - {''}   # reine Anzeige: Ruhe-Animation, Schwebetext-Zaehler, Kampfprotokoll
 def canon(v, p, defs):
     """$i/$r durch Pfade ersetzen (Nummern verschieben sich sonst bei jeder Abweichung)"""
     if isinstance(v, dict):
@@ -73,6 +73,13 @@ async def main():
                 if await pg.evaluate("c3SnapIdle() && !busy()"): return True
                 await pg.wait_for_timeout(100)
             return False
+        async def still(pg, ms=2600):
+            # Lagerfeuer-Moment (camprest.js, bis 1,9 s) meldet danach von selbst campdone/ready: warten, bis keine Aktion mehr nachkommt
+            q = -1
+            for _ in range(20):
+                n = await pg.evaluate('NET.seq')
+                if n == q: return
+                q = n; await pg.wait_for_timeout(ms)
         total = bad = 0; phases = {}
         for party, seed in PARTIES:
             if os.environ.get('SEEDS') and str(seed) not in os.environ['SEEDS'].split(','): continue
@@ -92,6 +99,7 @@ async def main():
                     if await A.evaluate(f"NET.seq >= {q0 + K}"): break
                     await A.evaluate(STEP); await A.wait_for_timeout(30); steps += 1
                 okA = await idle(A, 600)
+                await still(A)
                 if not okA: note('   A nicht ruhig: ' + str(await A.evaluate("JSON.stringify({seq:NET.seq,ph:S.phase,round:S.round,busy:busy(),idle:c3SnapIdle()})")))
                 q1 = await A.evaluate("NET.seq")
                 acts = await A.evaluate(f"JSON.stringify(NET.log.slice({q0 + 1}, {q1 + 1}))")
@@ -104,6 +112,7 @@ async def main():
                 await B.screenshot(path=f'{OUT}/restore_{tag}.png')
                 await B.evaluate(f"(()=>{{ NET.seq={q0}; NET.runStart=1; for(const a of {acts}){{ logAct(a); enqueue(a); }} }})()")
                 okB = await idle(B, 600)
+                await still(B); okB = okB and await idle(B, 600)
                 if not okB or await B.evaluate('NET.seq') != q1: note(f'   B nicht ruhig: idle {okB} ' + str(await B.evaluate("JSON.stringify({seq:NET.seq,ph:S.phase,round:S.round,busy:busy(),idle:c3SnapIdle(),en:S.enemies.map(e=>[e.name,e.hp,e.dead,e.intentDone,e.intent&&e.intent.name])})")))
                 endB = json.loads(await B.evaluate(ENC)); hB = await B.evaluate("stateHash()")
                 d = diffpath(endA['S'], endB['S']) or diffpath(endA['x'], endB['x'], 'x')

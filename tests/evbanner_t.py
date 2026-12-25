@@ -10,6 +10,7 @@ async def main():
     pg = await b.new_page(viewport={'width':1280, 'height':720}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
+    await pg.add_style_tag(content='#tipLayer,#tutLayer{display:none!important}')
     await pg.add_script_tag(path='/home/claude/dev/tools/sim_bot.js')
     await pg.evaluate("OPT.speed=8; dispatch({t:'start', seed:5, roles:Object.fromEntries(%s.map(i=>[i,'host'])), party:%s, specs:Object.fromEntries(%s.map(i=>[i,SPECS[i][0].id])), mode:'solo'})" % (json.dumps(PARTY), json.dumps(PARTY), json.dumps(PARTY)))
     for k in range(300):

@@ -32,6 +32,7 @@ async def start(b):
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     await pg.route(lambda u: not u.startswith('file:') and not u.startswith('data:'), lambda r: r.abort())
     await pg.goto('file://' + GAME, wait_until='domcontentloaded'); await pg.wait_for_timeout(3500)
+    await pg.add_style_tag(content='#tipLayer,#tutLayer{display:none!important}')   # Tipps liegen sonst ueber Leave
     await pg.evaluate("OPT.speed=3; dispatch({t:'start', seed:11, roles:{knight:'host',assassin:'host'}, party:['knight','assassin'], mode:'solo', specs:{knight:'gladiator',assassin:'deathbringer'}})")
     for i in range(60):
         if await pg.evaluate("S.phase==='hero' && !busy()"): break
