@@ -370,6 +370,7 @@ button.b-pri:disabled,button.b-sec:disabled{opacity:.45;cursor:default}
 .hudGold svg{width:18px;height:18px}
 @property --gxr{syntax:'<percentage>';inherits:false;initial-value:0%}
 .gxl{position:fixed;inset:0;z-index:9997;pointer-events:none}.gxl.gxtop{z-index:9999}
+.gx-hold{position:fixed;inset:0;z-index:9999;cursor:pointer}.gx-hold span{position:absolute;left:0;right:0;width:fit-content;margin:0 auto;padding:.3em 1.1em;border-radius:1em;background:rgba(16,9,26,.92);white-space:nowrap;font-weight:700;color:#e2d8f0;text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;animation:gxHoldIn .3s ease-out both}@keyframes gxHoldIn{from{opacity:0}to{opacity:1}}
 .gxc{position:absolute}
 .gx-wipe{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:6}
 .gx-wipe b{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);mix-blend-mode:overlay;transform:translateX(-130%)}
@@ -3750,17 +3751,27 @@ html body #gemScreen.gv .gxtab small{background:rgba(10,5,24,.6);color:#ffdf9a}
 html body #gemScreen.gv .gs-hint{margin:9px 286px 0 0;min-height:22px;text-align:left;padding-left:8px;font-size:14px;text-shadow:0 1px 3px #0a0614,0 0 8px #0a0614;color:#efe8fb}
 #gemScreen.gv .gx-main{flex:1;min-height:0;margin:8px 272px 0 0;display:flex;gap:10px}
 #gemScreen.gv .gx-bag,#gemScreen.gv .gs-deck,#gemScreen.gv .gx-fuse{border:2px solid #120a16;border-radius:14px;outline:2px solid rgba(232,184,74,.6);outline-offset:-5px;background:linear-gradient(rgba(38,24,62,.95),rgba(17,10,32,.95));box-shadow:0 8px 22px rgba(0,0,0,.45);box-sizing:border-box}
-#gemScreen.gv .gx-bag{flex:0 0 192px;width:192px;margin:0;padding:12px 11px 10px 12px;display:flex;flex-direction:column;min-height:0}
+#gemScreen.gv .gx-bag{flex:0 0 234px;width:234px;margin:0;padding:12px 11px 10px 12px;display:flex;flex-direction:column;min-height:0}
 #gemScreen.gv[data-m="fuse"] .gx-bag,#gemScreen.gv[data-m="remove"] .gx-bag,#gemScreen.gv[data-m="unsocket"] .gx-bag,#gemScreen.gv[data-m="fuse"] .gs-deck,#gemScreen.gv:not([data-m="fuse"]) .gx-fuse{display:none}
 #gemScreen.gv .gs-label{margin:0 0 6px;text-align:center;font-size:12px;font-weight:700;letter-spacing:3px;color:#f0c45a}
-#gemScreen.gv .gx-bag .gs-bag{gap:7px;padding:7px 5px 6px 2px}
+#gemScreen.gv .gx-bag .gs-bag{gap:8px;padding:12px 5px 6px 2px}
 #gemScreen.gv .gxt{border:2px solid #0d0a1c;border-radius:10px;padding:6px 9px 6px 7px;background:linear-gradient(90deg,color-mix(in srgb,var(--sr) 24%,#251a3e),#1f1636);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sr) 42%,#3a2b56),0 2px 0 #0a0614}
 #gemScreen.gv .gxt:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--sr) 36%,#2c2048),#281d44)}
 #gemScreen.gv .gxt.sel,#gemScreen.gv .gxt.pick{background:linear-gradient(90deg,color-mix(in srgb,var(--sr) 48%,#2c2048),#33255a);box-shadow:inset 0 0 0 2px var(--sr),0 0 12px color-mix(in srgb,var(--sr) 45%,transparent),0 2px 0 #0a0614}
-#gemScreen.gv .gx-bag .gxt.sel .gxt-fx,#gemScreen.gv .gx-bag .gxt.sel .gxt-only{display:none}
+/* Beutel: Wirkung steht bei jedem Edelstein (25.12. Rueckmeldung), Symbol oben neben dem Namen */
+#gemScreen.gv .gx-bag .gxt{flex:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 8px;align-items:center;padding:7px 8px 8px 8px}
+#gemScreen.gv .gx-bag .gxt>svg{grid-area:1/1/3/2;width:28px;height:28px}
+#gemScreen.gv .gx-bag .gxt-t{display:contents}
+#gemScreen.gv .gx-bag .gxt-t>b{grid-area:1/2;align-self:end;padding-right:4px}
+#gemScreen.gv .gx-bag .gxt-t>small{grid-area:2/2;align-self:start;line-height:1.3}
+#gemScreen.gv .gx-bag .gxt-fx{grid-area:3/1/4/3;margin-top:4px;font-size:12px;line-height:1.3;color:#ddd3ec;overflow-wrap:break-word;text-wrap:balance}
+#tip .gxtip-fx{margin-top:3px;white-space:pre-line}
+#tip .gxtip-only{margin-top:5px;color:#ffcf6a;font-size:12px}
+#tip .gxtip-ex{margin-top:6px;color:#a99dbb;font-size:12px;line-height:1.35}
 #gemScreen.gv .gxt svg{filter:none}
 #gemScreen.gv .gxt-new{top:-6px;right:-3px;border:1.5px solid #0d0a1c}
-#gemScreen.gv .gs-deck{flex:1;display:grid;grid-template-columns:repeat(auto-fill,124px);justify-content:space-evenly;align-content:start;padding:26px 10px 18px 18px;gap:20px 16px}
+#gemScreen.gv .gx-bag .gxt-new{top:-11px}
+#gemScreen.gv .gs-deck{flex:1;display:grid;grid-template-columns:repeat(auto-fill,124px);justify-content:space-evenly;align-content:start;padding:26px 10px 18px 18px;gap:20px 12px}
 #gemScreen.gv .gs-wrap{zoom:.886}
 #gemScreen.gv .gs-wrap.no .card{filter:grayscale(.8) brightness(.6)}
 #gemScreen.gv .gs-wrap .why{margin-top:14px;color:#b3a6c8}
@@ -3772,12 +3783,6 @@ html body #gemScreen.gv #gsContinue.gx-leave:hover{background:linear-gradient(#6
 html body #stage #gemScreen.gv#gemScreen .gxf-go.gxf-go:disabled{opacity:1!important;filter:none!important;background:#2b2140!important;border-color:#0d0a1c!important;box-shadow:inset 0 0 0 1.5px #46356c!important;color:#a89bc4!important;text-shadow:none!important;-webkit-text-stroke:0!important}
 /* Sockel rechts: Mitte bei 143 px vom rechten Rand, Oberkante 222 px ueber dem unteren Rand (wie im Bild) */
 #gemScreen.gv>.gv-alt{position:absolute;z-index:2;right:0;bottom:0;top:112px;width:286px;pointer-events:none}
-.gv-alt .gv-plate{position:absolute;left:10px;right:14px;bottom:356px;box-sizing:border-box;padding:12px 16px 14px;border:2px solid #120a16;border-radius:14px;outline:2px solid color-mix(in srgb,var(--sr) 78%,transparent);outline-offset:-5px;background:linear-gradient(rgba(38,24,62,.96),rgba(17,10,32,.96));box-shadow:0 8px 22px rgba(0,0,0,.5);text-align:center}
-.gv-plate small{display:block;font:700 11px/1.3 Inter,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--sr)}
-.gv-plate b{font-family:'KLilita','Lilita One',sans-serif;font-weight:400;font-size:21px;line-height:1.15;color:#fff6e0;letter-spacing:.3px}
-.gv-plate .gv-fx{margin-top:5px;font:600 13.5px/1.4 Inter,sans-serif;color:#e6dcf4;text-wrap:balance}
-.gv-plate .gv-fx b{font:inherit;font-weight:800;color:#ffd35a;letter-spacing:0}
-.gv-plate .gv-only{margin-top:4px;font:700 11.5px/1.3 Inter,sans-serif;color:#ffcf6a}
 .gv-gem{position:absolute;left:143px;bottom:222px}
 .gv-gem.one>*,.gv-gem.three>.gv-gl{position:absolute;left:0;bottom:0}
 .gv-gem.one .gv-fl{left:-52px;bottom:12px;width:104px;height:104px;pointer-events:auto;cursor:grab;touch-action:none;animation:gvFl 4.6s ease-in-out infinite}
@@ -4217,7 +4222,7 @@ html body #lbWin.s2.detail .lb-box.tpl{height:690px;max-height:690px;gap:9px;pad
 </style><style>/* ===== SCREENS3 (25.12.): Heldenwahl und Koop-Lobby (screens3.js) ===== */
 #heroSelect.s3{background:#120a26}
 #heroSelect .s3-bg{position:absolute;inset:0;contain:strict;will-change:transform;z-index:0;pointer-events:none}#heroSelect .s3-bg svg{display:block;width:100%;height:100%}
-#heroSelect.s3>*:not(.s3-bg){position:relative;z-index:1}
+:where(#heroSelect.s3>*:not(.s3-bg)){position:relative;z-index:1}
 #heroSelect.s3 .hs-head h1{text-shadow:0 2px 0 #0a0614,0 0 9px #0a0614}
 #heroSelect.s3 .hs-note{color:#efe6fa;text-shadow:0 1px 0 #0a0614,0 0 4px #0a0614}#heroSelect.s3 .hs-note p{display:table;margin:7px 0 3px;padding:4px 13px 5px;border:2px solid #0d0a1c;border-radius:9px;background:#1c1332;box-shadow:inset 0 0 0 1.5px #46356c;color:inherit;opacity:1}
 #heroSelect.s3 .hs-chip{border:2px solid #0d0a1c;border-radius:10px;padding:5px 12px 5px 9px;background:linear-gradient(#3a2c5e,#241a3e);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.09),0 0 0 1.5px #5b4690,0 3px 0 #0a0614;color:#efe6fa}
@@ -9970,7 +9975,7 @@ gpeople: {name:"The People's Champion", rarity:'legendary', cost:4, type:'block'
 gaegiscata: {name:'Aegis Cataclysm', rarity:'legendary', cost:3, type:'attack', aoe:true, kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:50}}, upText:'175%'},
 gtitanstrike: {name:"Titan's Shieldstrike",rarity:'legendary', cost:2, type:'attack', atk:'front', kx:{blockDmgPct:175}, up:{kx:{blockDmgPct:50}}, upText:'225%'},
 }, 'gladiator');
-SPECS.knight.find(x => x.id === 'gladiator').starter = ['gcounterattack','gcounterattack','gcounterattack','gshieldup','gshieldup','gshieldup','gquickjab','gdefstance','gshieldbash','gcrowdfav'];
+SPECS.knight.find(x => x.id === 'gladiator').starter = ['gcounterattack','gcounterattack','gcounterattack','gshieldup','gshieldup','gchallcrowd','gquickjab','gdefstance','gshieldbash','gcrowdfav'];
 SPECS.knight.find(x => x.id === 'gladiator').desc = 'A balanced arena fighter: he stacks Block and turns it into damage – counters, Shieldstrikes and Crits when his guard is up.';
 
 function glPre(h, c, s, d, target, K){
@@ -20119,14 +20124,16 @@ renderGemScreen();
 }
 const GX_TAB = {socket:'Socket gem', fuse:'Fuse gems', remove:'Remove card'};
 function gxFuseGroups(h){ const g = {}; h.gems.forEach(x => { if(!x.rune && x.tier < 6) (g[x.tier] = g[x.tier] || []).push(x); }); return g; }
-function gxTile(g, cls, isNew){
-const t = g.rune ? null : GEM_TYPES[g.type], sel = cls.includes('sel');
+function gxTile(g, cls, isNew, full){
+const t = g.rune ? null : GEM_TYPES[g.type], sel = full || cls.includes('sel');
 const name = g.rune ? RUNE_TYPES[g.type].name : `${g.fleeting ? '<span class="fleet">Fleeting</span> ' : ''}${t.name}`;
 const fx = g.rune ? runeFxOf(g) : gemFx(g);
 const only = g.rune ? 'Rift Architect only' : [t.spec ? ((Object.values(SPECS).flat().find(x => x.id === t.spec) || {}).name || 'Other') + ' only' : '', t.attackOnly && !t.noOnlyLabel ? (t.onlyLabel || (t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only')) + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean).join(', ');
-const tip = sel ? '' : ` data-tip="${(fx + (only ? ', ' + only : '') + (t && t.tipExtra ? ' ' + t.tipExtra : '')).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}"`;
+const plain = x => x.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'), extra = t && t.tipExtra ? t.tipExtra : '';
+const tip = full ? ` data-tip="${plain(fx + (only ? '\n' + only : '') + (extra ? ' ' + extra : ''))}" data-tiph="${encodeURIComponent(`<b style="color:${gemColor(g)}">${name}</b><div class="gxtip-fx">${fx}</div>${only ? `<div class="gxtip-only">${only}</div>` : ''}${extra ? `<div class="gxtip-ex">${extra}</div>` : ''}`)}"`
+: sel ? '' : ` data-tip="${plain(fx + (only ? ', ' + only : '') + (extra ? ' ' + extra : ''))}"`;
 return `<div class="gxt ${cls}" data-id="${g.id}" style="--sr:${gemColor(g)}"${tip}>${gemSVG(g, 30)}
-    <div class="gxt-t"><b>${name}</b><small>${g.rune ? (typeof runeRarOf === 'function' ? RARITY[runeRarOf(g)].name + ' Rune' : 'Rune') : RARITY[gemRarity(g)].name}</small>${sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
+    <div class="gxt-t"><b>${name}</b><small>${g.rune ? (typeof runeRarOf === 'function' ? RARITY[runeRarOf(g)].name + ' Rune' : 'Rune') : RARITY[gemRarity(g)].name}</small>${full ? `<div class="gxt-fx">${gemShort(g, fx)}</div>` : sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
 }
 function gxPreselectFuse(h){
 const groups = gxFuseGroups(h), tr = Object.keys(groups).map(Number).sort((a, b) => a - b).find(t => groups[t].length >= 3);
@@ -20163,7 +20170,7 @@ $('#gsHint').innerHTML = camp ? `Click a card to take <b>one gem</b> out. It goe
 
 const bag = $('#gsBag');
 const bagList = sortGems(h.gems).sort((a, b) => (b.id === gsNewId) - (a.id === gsNewId));
-bag.innerHTML = bagList.length ? bagList.map(g => gxTile(g, g.id === gsSel ? 'sel' : '', g.id === gsNewId)).join('') : '<div class="vempty">No gems.</div>';
+bag.innerHTML = bagList.length ? bagList.map(g => gxTile(g, g.id === gsSel ? 'sel' : '', g.id === gsNewId, true)).join('') : '<div class="vempty">No gems.</div>';
 bag.querySelectorAll('.gxt').forEach(t => {
 t.addEventListener('click', () => { if(gxDragged) return; gsSel = +t.dataset.id; renderGemScreen(); });
 t.addEventListener('pointerdown', ev => gxDragStart(ev, +t.dataset.id));
@@ -20267,6 +20274,18 @@ let gxSockPending = null;
 const gxK = () => GX_FX_SLOW || 1;
 const gxOff = () => FASTFWD || PREVIEW;
 function gxLayer(cls, ms){ const d = document.createElement('div'); d.className = 'gxl ' + (cls || ''); document.body.appendChild(d); if(ms) setTimeout(() => d.remove(), ms); return d; }
+
+
+const GX_HOLD = 5000;
+function gxHold(wait, go, y){
+document.querySelectorAll('.gx-hold').forEach(e => e.gxGo && e.gxGo());
+const d = document.createElement('div'), t0 = performance.now(); let done = false; d.className = 'gx-hold';
+if(y){ d.innerHTML = '<span>Click to continue</span>'; d.firstChild.style.cssText = `top:${Math.min(innerHeight - 34, y)}px;font-size:${Math.max(12, 15 * Math.min(innerWidth / 1280, innerHeight / 720))}px;animation-delay:${wait}ms`; }
+const fin = () => { if(done) return; done = true; clearInterval(iv); d.remove(); try { go(); } catch(e){ console.error('gxHold', e); } };
+d.gxGo = fin; d.onclick = e => { e.stopPropagation(); if(performance.now() - t0 >= wait) fin(); };
+const iv = setInterval(() => { const t = performance.now() - t0; if(t >= wait + GX_HOLD) fin(); }, 40);
+document.body.appendChild(d); return d;
+}
 function gxClone(el, layer){
 const r = el.getBoundingClientRect(), box = document.createElement('div'); box.className = 'gxc';
 box.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
@@ -20407,13 +20426,17 @@ const GX_HAMMER = `<svg viewBox="0 0 220 70" width="220" height="70" overflow="v
 <path d="M8 16V54" stroke="#f2c890" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg>`;
 function gxUpgradeFx(oldEl, getNew){
 if(gxOff()) return;
-const k = gxK(), T = 2700 * k, L = gxLayer('gxup', T + 80);
+const k = gxK(), T = 2700 * k, L = gxLayer('gxup');
 L.innerHTML = '<div class="gxup-dim"></div>';
-L.firstChild.animate([{opacity:0}, {opacity:1, offset:.07}, {opacity:1, offset:.9}, {opacity:0}], {duration:T, fill:'forwards'});
+const A = [];
+A.push(L.firstChild.animate([{opacity:0}, {opacity:1, offset:.07}, {opacity:1, offset:.9}, {opacity:0}], {duration:T, fill:'forwards'}));
 const st = document.createElement('div'); st.className = 'gxup-card'; st.appendChild(oldEl); L.appendChild(st);
 const cx = innerWidth / 2, cy = innerHeight * .48, sc = Math.min(innerWidth / 1280, innerHeight / 720) * 1.5;
 st.style.transform = `translate(-50%,-50%) scale(${sc})`;
-st.animate([{opacity:0, transform:`translate(-50%,-46%) scale(${sc * .9})`}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.08}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.9}, {opacity:0, transform:`translate(-50%,-52%) scale(${sc * .97})`}], {duration:T, fill:'forwards'});
+A.push(st.animate([{opacity:0, transform:`translate(-50%,-46%) scale(${sc * .9})`}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.08}, {opacity:1, transform:`translate(-50%,-50%) scale(${sc})`, offset:.9}, {opacity:0, transform:`translate(-50%,-52%) scale(${sc * .97})`}], {duration:T, fill:'forwards'}));
+
+L.dataset.hold = '1'; setTimeout(() => A.forEach(a => a.pause()), T * .88);
+gxHold(T * .88, () => { delete L.dataset.hold; A.forEach(a => a.play()); setTimeout(() => L.remove(), T * .12 + 80); }, cy + 107 * sc + 26 * sc / 1.5);
 const hs = sc / 1.5 * 1.7, ham = document.createElement('div'); ham.className = 'gxup-ham'; ham.innerHTML = GX_HAMMER; L.appendChild(ham);
 const px = cx + 205 * hs, py = cy + 70 * hs;
 ham.style.cssText = `left:${px - 214}px;top:${py - 35}px;transform-origin:214px 35px`;
@@ -21829,6 +21852,7 @@ const g = NET.guests[msg.peer];
 if(!g || !msg.data || !msg.data.a) return;
 const a = msg.data.a;
 if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;
+if(a.t === 'ev' && (a.op === 'forge' || a.op === 'forgeview')) return;
 hostCommit(a);
 });
 listen('resync', msg => {
@@ -28666,7 +28690,7 @@ const prismRarHTML = g => g && !g.rune && g.tier >= 6 ? '<span class="pz-txt">Pr
 { const _gs = gemSVG; gemSVG = function(g, size = 16){ return g && !g.rune && g.tier >= 6 && GEM_TYPES[g.type] ? prismGemSVG(GEM_TYPES[g.type].color, size, g.fleeting) : _gs(g, size); }; }
 { const _gt = gemTileHTML; gemTileHTML = function(g, extra = ''){ const h = _gt(g, extra); if(!g || g.rune || g.tier < 6) return h;
 return h.replace('<div class="gemtile ', '<div class="gemtile prism ').replace('class="gt-r"', 'class="gt-r pz-txt"').replace('class="gt-name"', 'class="gt-name pz-txt soft"'); }; }
-{ const _xt = gxTile; gxTile = function(g, cls, isNew){ const h = _xt(g, cls, isNew); if(!g || g.rune || g.tier < 6) return h;
+{ const _xt = gxTile; gxTile = function(g, cls, isNew, full){ const h = _xt(g, cls, isNew, full); if(!g || g.rune || g.tier < 6) return h;
 return h.replace('<div class="gxt ', '<div class="gxt prism ').replace(/^<div [^>]*?>/, m => m.slice(0, -1) + ` data-pz="${g.type}"${g.fleeting ? ' data-pzf="1"' : ''}>`)
 .replace('<b>', '<b class="pz-txt soft">').replace('<small>Prismatic</small>', '<small class="pz-txt">Prismatic</small>'); }; }
 { const _st = showTip, _ht = hideTip;
@@ -33762,15 +33786,19 @@ deck._fitRO = true;
 ro = new ResizeObserver(() => { if(!deck._fitBusy){ deck._fitBusy = true; try { fitStartDeck(deck); } finally { setTimeout(() => { deck._fitBusy = false; }, 0); } } });
 ro.observe(deck);
 }
-const cs = getComputedStyle(deck);
-const W = deck.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-const H = deck.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+
+const cs = getComputedStyle(deck), px = v => parseFloat(v) || 0;
+if(!deck.classList.contains('hs-barred')) deck._pr0 = px(cs.paddingRight);
+const W = deck.clientWidth - px(cs.paddingLeft) - (deck._pr0 || 0), H = deck.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom), BAR = 26;
 if(W <= 0 || H <= 0) return;
 grid.style.gridTemplateColumns = 'repeat(5, 140px)';
 grid.style.zoom = 1;
 const w = grid.offsetWidth, h = grid.offsetHeight;
-const Z = Math.min(1, W / w, fitRef(H) / h);
-grid.style.zoom = Z.toFixed(3);
+let Z = Math.min(1, W / w, fitRef(H) / h);
+const Zb = Math.min(Z, (W + (deck._pr0 || 0) - BAR) / w), leiste = h * Zb > H + 8;
+if(leiste) Z = Zb; else if(h * Z > H) Z = (H - 1) / h;
+grid.style.zoom = (Math.floor(Z * 1000) / 1000).toFixed(3);
+if(leiste !== deck.classList.contains('hs-barred')){ if(leiste) deck.style.setProperty('--sbp', BAR + 'px'); deck.classList.toggle('hs-barred', leiste); }
 };
 })();
 
@@ -35718,7 +35746,7 @@ return r; }; }
 banner = async function(){
 try { if(!PREVIEW && !FASTFWD && typeof gxEvUntil !== 'undefined' && !(typeof gxOff === 'function' && gxOff())){
 const w = gxEvUntil - performance.now();
-if(w > 0 && document.querySelector('body > .evofx')) await new Promise(r => setTimeout(r, Math.min(w, 6000))); } } catch(x){}
+if(w > 0 && document.querySelector('body > .evofx')) for(const _t = performance.now(); gxEvUntil > performance.now() && performance.now() - _t < 8000;) await new Promise(r => setTimeout(r, 60)); } } catch(x){}
 return _bn.apply(this, arguments); }; }
 
 
@@ -44139,7 +44167,7 @@ for(const w of E.waits) if(t >= w.at){ w.done = true; w.r(); }
 E.waits = E.waits.filter(w => !w.done);
 if(!E.items.length && !E.cues.length && !E.waits.length) teardown();
 }
-const EVTEMPO = .92;
+const EVTEMPO = .6;
 const speed = () => EVTEMPO * Math.min(2, Math.max(1, (typeof OPT !== 'undefined' && +OPT.speed) || 1)) / (typeof gxK === 'function' ? gxK() : 1);
 const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(x){ return false; } };
 function loop(now){ if(E.manual){ E.raf = 0; return; } const dt = Math.min(100, now - (E.last || now)) * speed(); E.last = now; frame(dt); if(E.L || E.waits.length) E.raf = requestAnimationFrame(loop); else E.raf = 0; }
@@ -44268,7 +44296,7 @@ function snd(kind){
 if(String(kind).startsWith('sfx:')){ try { AUDIO.sfx(kind.slice(4)); } catch(x){} return; }
 if(kind === 'bell'){ try { EV0812_ART.sfx('bellToll'); } catch(x){} return; }
 let A = null; try { A = citAud(); } catch(x){} if(!A) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
-const Q = .62;
+const Q = .57 / EVTEMPO;
 const noise = (dur, type, f, q, pk, a, dec, at = 0, f2) => { dur *= Q; a = Math.max(.001, a * Q); dec *= Q; at *= Q; const nn = citNoise(c, t + at, dur), x = c.createBiquadFilter(); x.type = type; x.frequency.setValueAtTime(f, t + at); if(f2) x.frequency.exponentialRampToValueAtTime(f2, t + at + dur); x.Q.value = q || 1; const g = citEnv(c, t + at, a, pk, dec); nn.connect(x); x.connect(g); g.connect(out); };
 const tone = (f, dur, type, pk, at = 0, f2, a = .004) => { dur *= .75; at *= Q; a = Math.max(.003, a * Q); const os = c.createOscillator(); os.type = type; os.frequency.setValueAtTime(f, t + at); if(f2) os.frequency.exponentialRampToValueAtTime(f2, t + at + dur); const g = citEnv(c, t + at, a, pk, dur); os.connect(g); g.connect(out); if(A.g.sfxRev) g.connect(A.g.sfxRev); os.start(t + at); os.stop(t + at + dur + .1); };
 switch(kind){
@@ -44695,7 +44723,7 @@ return _ea.apply(this, arguments); }; }
 @keyframes evoHov{0%,100%{filter:drop-shadow(0 8px 8px rgba(0,0,0,.55)) drop-shadow(0 0 6px color-mix(in srgb,var(--ac,#ffd35a) 55%,transparent))}50%{filter:drop-shadow(0 10px 9px rgba(0,0,0,.5)) drop-shadow(0 0 14px color-mix(in srgb,var(--ac,#ffd35a) 85%,transparent))}}
 @media (prefers-reduced-motion:reduce){.ev2-obj:hover .ev2-ic,.evx-fight:hover .door-ic{animation:none}}`; document.head.appendChild(st); }
 
-return {play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 1600 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
+return {play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 3000 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
 })();
 
 
@@ -45571,7 +45599,7 @@ if(inElite()) return;
 if(ELITE_PRE.has(t)){
 try { if(!FASTFWD && typeof gxEvUntil !== 'undefined' && !(typeof gxOff === 'function' && gxOff())){
 const w = gxEvUntil - performance.now();
-if(w > 0 && document.querySelector('body > .evofx')) await new Promise(r => setTimeout(r, Math.min(w, 6000))); } } catch(x){}
+if(w > 0 && document.querySelector('body > .evofx')) for(const _t = performance.now(); gxEvUntil > performance.now() && performance.now() - _t < 8000;) await new Promise(r => setTimeout(r, 60)); } } catch(x){}
 return; }
 return _eb.apply(this, arguments); }; }
 
@@ -50474,7 +50502,7 @@ if(!hs.find(h => h.id === id)){ const m = hs.find(h => mine(h.id)); id = (m || h
 return S.heroes[id] || null;
 }
 
-const anfCanAct = (ev, h) => !!h && !h.dead && (mine(h.id) || (ev.type === 'forge' && decider()));
+const anfCanAct = (ev, h) => !!h && !h.dead && (ev.type === 'forge' ? decider() : mine(h.id));
 
 function anfTabs(ev, hs, cur){
 return hs.map(h => {
@@ -50486,7 +50514,6 @@ badge = anfGold(h.gold);
 } else {
 const n = (ev.upBy || {})[h.id] || 0;
 sub = `Upgrades here: <b>${n}</b>`;
-badge = anfCanAct(ev, h) || mine(h.id) ? '' : `<span class="anf-vo" title="Another player's hero">${ANF_EYE}View only</span>`;
 }
 return `<div role="button" tabindex="0" class="anf-tab${h === cur ? ' cur' : ''}${mine(h.id) || anfCanAct(ev, h) ? '' : ' foreign'}" data-h="${h.id}" title="${anfEsc(h.name)}"><span class="anf-pt">${heroPortrait(h.id, 38, true)}</span>
       <span class="anf-tx"><span class="anf-nm"><b>${anfEsc(h.name)}</b>${badge}</span><small>${sub}</small></span></div>`;
@@ -50513,7 +50540,7 @@ function anfHead(ev, E){
 const t = ev.type, {leftMe, lbl} = evLeaveInfo(ev);
 const sub = t === 'anomaly'
 ? ['Click a card to throw it into the rift. It comes back as a different, random card.', 'Your first try is free, every further try costs 10 Gold more.']
-: ['Click a card to upgrade it, right-click to see all versions.', 'Every upgrade makes it more likely that the blacksmith comes back.'];
+: [decider() ? 'Click a card to upgrade it, right-click to see all versions.' : 'The host picks the upgrades for all heroes. Right-click a card to see all versions.', 'Every upgrade makes it more likely that the blacksmith comes back.'];
 const side = t === 'anomaly' ? anfOthers(ev) + `<button class="evx-btn anf-btn" id="evLeave" ${leftMe ? 'disabled' : ''}>${lbl}</button>`
 : anfRisk(ev) + `<button class="evx-btn anf-btn" id="evmClose">Back</button>`;
 return `<div class="anf-ttl"><span class="anf-ic">${t === 'anomaly' ? ANF_RIFT : ANF_HAMMER}</span><div><div class="evx-kicker">Event</div><h1>${E.name}</h1>
@@ -50528,8 +50555,7 @@ const cost = anomTries(ev, cur.id) * 10;
 if(cur.gold < cost) return `<span class="anf-warn">Not enough gold for the next try (${cost} Gold).</span>`;
 return `<span>${cost ? `The next try costs <b class="anf-gtx">${cost} Gold</b>.` : 'The next try is <b class="anf-free">free</b>.'}</span>`;
 }
-if(!anfCanAct(ev, cur)){ const sl = S.roles && S.roles[cur.id];
-return `<span class="anf-vobar">${ANF_EYE}<b>View only.</b> ${anfEsc(typeof pName === 'function' && sl ? pName(sl) : 'Another player')} controls this hero.</span>`; }
+if(!anfCanAct(ev, cur)) return `<span class="anf-vobar">${ANF_EYE}<b>View only.</b> ${cur.dead ? 'This hero is down.' : 'Only the host can upgrade cards here.'}</span>`;
 const n = cur.deck.filter(canUpgrade).length;
 return `<span>${n ? `${n} card${n === 1 ? '' : 's'} can be upgraded.` : 'Every card of this hero is already upgraded.'}</span>`;
 }
@@ -50546,7 +50572,7 @@ grid.innerHTML = '';
 if(!cur) return;
 const t = ev.type, act = anfCanAct(ev, cur);
 let cards = sortCards(cur.deck);
-if(t === 'forge' && act) cards = cards.filter(canUpgrade);
+if(t === 'forge') cards = cards.filter(canUpgrade);
 if(!cards.length){ grid.innerHTML = `<div class="anf-empty">${t === 'forge' ? 'Nothing left to upgrade here.' : 'No cards.'}</div>`; return; }
 const cost = anomTries(ev, cur.id) * 10;
 cards.forEach((c, i) => {
@@ -51152,7 +51178,7 @@ return r; }; }
 const EVGAIN = (() => {
 const DK = '#140b1c', X = () => EVOFX, {ease, cl, seg} = EVOFX;
 const RARC = r => (RARITY[r] || RARITY.common).color;
-const POP = 200, HOLD = 740, FLY = 360, GAP = 70, HPD = 930, TOT = HOLD + FLY;
+const POP = 200, HOLD = 1250, FLY = 360, GAP = 70, HPD = 1200, TOT = HOLD + FLY;
 let until = 0, pre = null, click = null, relic = null;
 
 
@@ -51249,11 +51275,13 @@ c.snd(at + t0, 'ash'); return at + D;
 function change(c, it, at, x, y, s, o, kind){
 const HIT = kind === 'rift' ? 600 : 230, hold = o.hold || HIT + (kind === 'rift' ? 680 : 580), b = box(140, 214), old = it.oldEl || null; it.col = kind === 'up' ? '#ffcf4a' : kind === 'foil' ? '#ff9ad8' : RARC(it.rar);
 if(old){ old.style.margin = '0'; old.style.position = 'absolute'; old.style.left = old.style.top = '0'; b.appendChild(old); } else cardIn(b, it.old);
+const ob = b.firstElementChild;
 const nb = div('position:absolute;inset:0;opacity:0'); b.appendChild(nb); if(it.c) cardIn(nb, it.c);
 const fl = div('position:absolute;inset:-3px;border-radius:12px;background:#fff6dc;opacity:0'); b.appendChild(fl);
-const w = wrapEl(b); if(it.tag || kind === 'rift') w.appendChild(w.lab = label(kind === 'rift' ? '' : tagHTML(it.tag), 113)); it.nb = nb;
+const w = wrapEl(b); if(it.tag || kind === 'rift') w.appendChild(w.lab = label(kind === 'rift' ? '' : tagHTML(it.tag), kind === 'rift' ? 122 : 113)); if(kind === 'rift' && o.cap){ w.lab.innerHTML = o.cap; w.lab.firstChild.style.opacity = '0'; } it.nb = nb;
 c.snd(at, 'pop'); shine(c, x, y, it.col, at + HIT - 40, 200 * s, 460);
-const tick = (e, t) => { const u = t - HIT; nb.style.opacity = String(cl(u / 60)); fl.style.opacity = String(u < 0 ? 0 : .4 * (1 - cl(u / 190)));
+const tick = (e, t) => { const u = t - HIT; nb.style.opacity = String(cl(u / 60)); if(ob) ob.style.visibility = u >= 60 ? 'hidden' : ''; fl.style.opacity = String(u < 0 ? 0 : .4 * (1 - cl(u / 190)));
+if(o.cap && w.lab) w.lab.firstChild.style.opacity = String(cl((u - 80) / 160));
 const j = kind === 'rift' ? (t > 160 && t < HIT ? 1 : 0) : 0, hit = kind === 'up' && u > 0 && u < 130 ? Math.sin(u / 130 * Math.PI) : 0; b.style.transform = `translate(${(Math.sin(t * .5) * 2 * j).toFixed(1)}px,${(5 * hit).toFixed(1)}px) scale(${1 + .015 * hit},${1 - .035 * hit})`; };
 const end = place(c, it, w, at, x, y, s, {...o, hold, tick});
 if(!X().calm()){
@@ -51266,6 +51294,12 @@ c.burst(x, y, {s:at + HIT, n:18, shape:'spark', cols:['#ff9ad8', '#fff3a0', '#9a
 return end;
 }
 
+
+const flush = () => document.querySelectorAll('.gx-hold').forEach(e => e.gxGo && e.gxGo());
+function halt(at, hit, hold, y){
+const fin = X().t + at + hold, sp = X().speed();
+gxHold((at + hit + 100) / sp, () => { const d = fin - X().t; if(d <= 0) return; X().step(d); const ms = d / sp; gxEvUntil -= ms; if(pickT) holdPick(Math.max(0, pickT - performance.now() - ms)); }, y);
+}
 
 const BCOL = {crimson:'#ff4a5a', thorns:'#7dd87a', snow:'#e8f4ff', sand:'#e8c070', blades:'#e8edf4', curse:'#b06aff', smoke:'#c58aff', crystal:'#8fe8ff', steam:'#f0e6d8', boom:'#ff9a4a', gold:'#ffd35a'};
 function bars(c, L, at, y, cfg){
@@ -51307,24 +51341,28 @@ const W0 = {card:158, lost:158, up:158, foil:158, gem:172, gold:150, relic:190},
 const pickOpen = () => { const p = S.phase === 'event' && S.event && S.event.pend; return !!p && evMyHeroes().some(h => (p[h.id] || []).length); };
 function show(D, cfg = {}){
 if(gxOff()) return 0;
-let L = D.items, gone = X().gone; const B = D.bars; X().gone = null; if(gone && performance.now() - gone.t < 2500) L = L.filter(i => i.k !== 'lost');
-const spot = X().takeSpot(), ck = click && performance.now() - click.t < 2500 ? click : null; click = null;
+let L = D.items, gone = X().gone; const B = D.bars; X().gone = null; if(gone && performance.now() - gone.t < 4500) L = L.filter(i => i.k !== 'lost');
+const spot = X().takeSpot(), ck = click && performance.now() - click.t < 4500 ? click : null; click = null;
 const notes = cfg.notes || []; if(!L.length && !B.length && !notes.length && !cfg.solo) return 0;
 if(notes.length || !L.length && !B.length) note(cfg.title || '', notes, cfg.col || BCOL[cfg.theme] || '#ffd770');
 if(!L.length && !B.length) return 260;
+if(L.some(i => i.k === 'up' || i.k === 'foil')) flush();
 const c = X().ctx({}), at = Math.max(0, until - X().t - 150), wait = pickLater(), open = !wait && pickOpen(), by = open ? .7 : .46, cy = c.H * (open ? .72 : B.length && L.length ? .55 : .5); let end = at;
 if(B.length) end = Math.max(end, bars(c, B, at, L.length ? cy - (Math.max(...L.map(i => H0[i.k])) / 2 * 1.1 + 66) * c.z : c.H * by, cfg));
 
+const mod = L.some(i => i.k === 'up' || i.k === 'foil'), HM = mod ? 330 + GX_HOLD * X().speed() : 0;
 const rows = []; for(let i = 0; i < L.length; i += 7) rows.push(L.slice(i, i + 7)); let j = 0;
 const one = L.length === 1 ? 1.16 : L.length <= 3 ? 1.04 : .92, rs = rows.length > 1 ? .62 : 1;
 rows.forEach((R, ri) => { const tw = R.reduce((a, i) => a + W0[i.k], 0), s = Math.min(one * rs * c.z, c.W * .92 / tw); let x = c.W / 2 - tw * s / 2; const y = cy + (ri - (rows.length - 1) / 2) * 236 * s;
 for(const it of R){ const w = W0[it.k] * s, o = {};
 if(it.k === 'card' && ck && ck.key === it.c.key && L.filter(q => q.k === 'card').length === 1){ o.from = ck; o.stay = true; o.hold = 380; }
 else if(spot && ['card', 'gem', 'gold'].includes(it.k)) o.from = spot; else if(it.from) o.from = it.from;
+if(HM && ['up', 'foil', 'card', 'gem'].includes(it.k)){ o.hold = HM - j * GAP; o.stay = false; }
 if(it.k === 'lost'){ o.give = cfg.lost === 'give'; o.sand = cfg.theme === 'sand'; }
 const px = o.stay ? ck.x : x + w / 2, py = o.stay ? ck.y : y, ps = o.stay ? ck.s : s;
 end = Math.max(end, MAKE[it.k](c, it, at + j * GAP, px, py, ps, o)); x += w; j++; } });
-c.dim(wait ? .72 : .3, at, end - at, '10,6,18');
+if(HM) halt(at, 330 + (L.length - 1) * GAP, HM, L.length ? cy + ((rows.length - 1) / 2 * 236 + 135) * Math.min(one * rs * c.z, 1.3) : 0);
+c.dim(wait || HM ? .72 : .3, at, end - at, '10,6,18');
 
 const hi = L.length ? (rows.length > 1 ? 250 : Math.max(...L.map(i => H0[i.k])) * .58 + 46) * c.z : 0, y1 = L.length ? cy + hi : c.H * by + 80 * c.z, y0 = L.length ? cy - hi * .92 - (B.length ? 92 * c.z : 0) : c.H * by - 80 * c.z;
 c.draw(at, end - at, (g, p, t) => { const k = .8 * Math.min(cl(t / 90), cl((end - at - t) / 170)), f = 46 * c.z, gr = g.createLinearGradient(0, y0 - f, 0, y1 + f), w = 2 * f / (y1 - y0 + 2 * f), C = a => `rgba(18,10,28,${(a * k).toFixed(3)})`;
@@ -51335,7 +51373,7 @@ return Math.round(end / X().speed());
 
 let pickT = 0;
 const pickLater = () => pickOpen() && !roomScreen.querySelector('.ev2-claim');
-const holdPick = ms => { const ev = S.event; pickT = performance.now() + ms; setTimeout(() => { pickT = 0; try { if(S.phase === 'event' && S.event === ev) ev2Show(); } catch(x){ console.error('evgain', x); } }, ms); };
+let pickTm = 0; const holdPick = ms => { const ev = S.event; pickT = performance.now() + ms; clearTimeout(pickTm); pickTm = setTimeout(() => { pickT = 0; try { if(S.phase === 'event' && S.event === ev) ev2Show(); } catch(x){ console.error('evgain', x); } }, ms); };
 { const _c = ev2ClaimHTML; ev2ClaimHTML = function(){ return pickT > performance.now() ? '' : _c.apply(this, arguments); }; }
 gxEvShow = function(snap, cfg = {}){ pre = null; if(gxOff() || !snap) return 0; const D = diff(snap, cfg.lost === 'give'); if(relic){ D.items.unshift(relic); relic = null; } return show(D, cfg); };
 
@@ -51370,8 +51408,9 @@ c.burst(a.x, a.y, {n:12, shape:'rock', cols:['#8a7a6a', '#6e6258'], spd:210 * z,
 { const _up = gxUpgradeFx; gxUpgradeFx = function(oldEl, getNew){
 const ev = S.phase === 'event' && S.event; if(gxOff()) return; if(!ev && !(performance.now() - lastEv < 900)) return _up.apply(this, arguments);
 if(ev ? EV2[ev.type] : lastEv2) return;
-let n = 0; const go = () => { const ne = getNew(); if(!ne){ if(++n < 120) setTimeout(go, 25); return; }
-const c = X().ctx({}), at = Math.max(0, until - X().t - 150), it = {k:'up', oldEl}; const end = change(c, it, at, c.W / 2, c.H * .5, 1.16 * c.z, {}, 'up'); ne.style.margin = '0'; it.nb.appendChild(ne); c.dim(.46, at, end - at, '10,6,18'); until = X().t + end; };
+gxEvUntil = Math.max(gxEvUntil, performance.now() + 500);
+X().ctx({}); let n = 0; const go = () => { const ne = getNew(); if(!ne){ if(++n < 120) setTimeout(go, 25); return; }
+flush(); const c = X().ctx({}), at = Math.max(0, until - X().t - 150), it = {k:'up', oldEl}, hold = 230 + GX_HOLD * X().speed(); const end = change(c, it, at, c.W / 2, c.H * .47, 1.5 * c.z, {hold}, 'up'); gxEvUntil = performance.now() + end / X().speed(); halt(at, 230, hold, c.H * .47 + 135 * 1.5 * c.z); ne.style.margin = '0'; it.nb.appendChild(ne); c.dim(.7, at, end - at, '10,6,18'); until = X().t + end; };
 go(); }; }
 let lastEv = -1e9, lastEv2 = false;
 { const _dp = dispatch; dispatch = function(a){ try { if(a && a.t === 'ev' && S.event){ lastEv = performance.now(); lastEv2 = !!EV2[S.event.type]; } } catch(x){} return _dp.apply(this, arguments); }; }
@@ -51380,9 +51419,12 @@ let lastEv = -1e9, lastEv2 = false;
 try { const r = el.getBoundingClientRect(); if(!r.width) return; const c = X().ctx({}), b = box(140, 214), k = el.cloneNode(true); k.style.margin = '0'; k.style.position = 'absolute'; k.style.left = k.style.top = '0'; k.style.visibility = ''; k.style.transform = 'none'; k.classList.remove('pickable'); b.appendChild(k); ash(c, wrapEl(b), b, 0, r.left + r.width / 2, r.top + r.height / 2, r.width / (el.offsetWidth || 140), false); X().gone = {t:performance.now()}; } catch(x){} }; }
 
 
-anomalyFx = function(oldC, newC){ if(gxOff()) return;
-const c = X().ctx({}), at = Math.max(0, until - X().t - 150), x = c.W / 2, y = c.H * .48, s = 1.3 * c.z, rar = CARDS[newC.key].rarity, up = RARITY_ORDER.indexOf(rar), it = {k:'card', old:oldC, c:newC, rar};
-const end = change(c, it, at, x, y, s, {}, 'rift'), N = 6, still = X().calm();
+anomalyFx = function(oldC, newC){ if(gxOff()) return; flush();
+const c = X().ctx({}), at = Math.max(0, until - X().t - 150), x = c.W / 2, y = c.H * .45, s = 1.75 * c.z, rar = CARDS[newC.key].rarity, up = RARITY_ORDER.indexOf(rar), it = {k:'card', old:oldC, c:newC, rar};
+const hold = 600 + GX_HOLD * X().speed(),
+cap = `<div><span style="display:block;font-size:14px">${cardName(oldC)} became <span style="color:${RARC(rar)}">${cardName(newC)}</span></span></div>`;
+const end = change(c, it, at, x, y, s, {hold, cap}, 'rift'), N = 6, still = X().calm();
+halt(at, 600, hold, y + 146 * s);
 for(let i = 0; i < N; i++){ const ri = i === N - 1 ? up : (up + 1 + i) % RARITY_ORDER.length, col = RARC(RARITY_ORDER[ri]), t = at + 130 + i * 78; if(!still){ c.glow(x, y, 250 * s, col, t, 150, .75); c.ring(x, y, 60 * s, 170 * s, col, 5, t, 240); } c.at(t, () => { try { anomSnd('tick', {i:i * 2}); } catch(e){} }); }
 if(!still){ c.draw(at + 60, 560, (g, p, t) => { g.globalAlpha = env2(p) * .7; g.translate(x, y); g.rotate(t * .008); g.lineCap = 'round'; for(let i = 0; i < 3; i++){ g.rotate(Math.PI * 2 / 3); g.beginPath(); for(let j = 0; j <= 24; j++){ const u = j / 24, r = (70 + u * 120) * s * (1 - .25 * p); g.lineTo(Math.cos(u * 2.6) * r, Math.sin(u * 2.6) * r); } g.strokeStyle = i % 2 ? '#c9a8ff' : '#8a5aff'; g.lineWidth = 5 * c.z; g.stroke(); } });
 c.glow(x, y, 260 * s, it.col, at + 590, 420, .8); c.ring(x, y, 60 * s, 230 * s, it.col, 7, at + 600, 340, true); c.burst(x, y, {s:at + 600, n:20, shape:'spark', cols:[it.col, '#fff'], spd:380 * c.z, size:5 * c.z, life:420, front:true}); }
@@ -78035,6 +78077,48 @@ if(typeof window !== 'undefined' && window.addEventListener) window.addEventList
 
 
 
+const GEM_SHORT = {
+damage:[/^\+(\d+) to every.*/, '+$1 Damage, Block and Heal'], linkgem:[/^\+(\d+) to every.*/, '+$1 Damage, Block and Heal'],
+radius:[/^(Hits \d+ more targets?).*/, '$1'], etchgem:[/^Amplification Imprints.* gain (\d+) (charges?).*/, 'Amplification Imprints: +$1 $2'],
+corruptgem:[/^(\+\d+ Corruption).*/, '$1'], summongem:[/^If you have (\d+) Depth: spend it and summon (.*)/, 'Spend $1 Depth: summon $2'],
+dawngem:[/^Heal over Time: (\d+) HP.*/, 'Heal over Time: $1 HP for 2 turns'], halogem:[/^Outside Wrath: heal (\d+) . in Wrath: (\d+) damage/, 'Heal $1, in Wrath $2 damage'],
+runegem:[/.*/, 'Once per fight: forge a random Rune'], foldgem:[/.*/, 'Costs 1 less after a card with a Rune'], surgegem:[/.*/, 'Spend 5 Momentum: play the card twice'],
+collectgem:[/.*(\+\d+ Gold per stack).*/, 'Cashing in: $1'], mfdgem:[/^(\+\d+% damage) against enemies (below \d+% HP)/, '$1 to enemies $2'],
+spreadgem:[/^(\d+%) of.*/, '$1 of Poison spreads to neighbors'], lullgem:[/.*lose (\d+ Strength)/, 'At 7+ Dream: enemy loses $1'],
+bloodpactgem:[/^(Lose \d+ HP).*by (\d+%).*/, '$1, card values +$2'], openergem:[/.*by (\d+%).*/, 'First card each turn: values +$1'],
+finalegem:[/.*next turn draw (\d+) more cards?(?: and gain (.*?)(?: and (.*))?)?$/, (m, n, a, b) => a ? `Last card: next turn draw ${n}, ${a}${b ? ', ' + b : ''}` : `Last card: draw ${n} next turn`],
+gamblegem:[/.*roll (\S+%)$/, 'Values roll $1'], overturegem:[/.*costs (\d+) less.*/, 'Starts in hand, costs $1 less on turn 1'],
+echogem:[/.*costs (\d+) less$/, 'Once per fight: copy that costs $1 less'], bulwarkgem:[/.*keep (\d+%) of.*/, 'Keep $1 of your Block next turn'],
+secondwindgem:[/^If you are (below \d+% HP).*(heal \d+ HP).*/, (m, a, b) => `B${a.slice(1)}: ${b}`], stoneskingem:[/.*take (\d+%) less.*/i, 'Take $1 less damage for 1 turn'],
+bolstergem:[/.*(\+\d+%).*/, 'Buff stacks $1'], malicegem:[/.*(\+\d+%).*/, 'Debuff and DoT stacks $1'], resonancegem:[/.*(\+\d+%).*/, 'Buff, debuff and DoT stacks $1'],
+flurrygem:[/^(Attack hits \d+ more times?).*/, '$1'], quenchgem:[/.*/, 'Tempers the Preparations'], gildgem:[/.*/, 'Tailored Gifts arrive Tempered'],
+glyphgem:[/.*gain (\d+ charges?).*/, 'Quicken and Radius: +$1'], anchorgem:[/.*/, 'A Soulbound card starts Resonating'],
+relaygem:[/.*heals (\d+ HP).*/, 'Heroes with Portal heal $1'], gategem:[/.*/, 'Hero with the fewest Portal gains 1'], countergem:[/.*deals (\+\d+).*/, 'Next Counterstrike $1 damage'],
+snipergem:[/^(\+\d+ Damage).*/, '$1 at 20+ Marks'], aegisgem:[/^(\+\d+ Block).*/, '$1 to the hero with the lowest HP'], tipsygem:[/.*/, 'Defensive or Offensive card: gets both'],
+blightgem:[/.*/, "Damage + the target's Poison"], pyregem:[/^Apply (\d+ Burn).*/, '$1 to ALL enemies'], glaciergem:[/^Apply (\d+ Ice).*/, '$1 to ALL enemies'], riftgem:[/^(\+\d+ Damage per Rune).*/, '$1 in your deck'],
+spiritgem:[/^Gain (?:(\d+) copies of )?your.*/, (m, n) => n ? `Gain ${n} Spirit Cards` : 'Gain your Spirit Card'],
+};
+const RUNE_SHORT = {rn_wide:[/.*?(\d+%) strength.*/, 'Single target becomes ALL at $1'], rn_focus:[/.*?(\d+%) strength.*/, 'ALL becomes one target at $1'], rn_shelter:[/.*?(\d+%) strength.*/, 'Damage becomes Block at $1'], rn_mend:[/.*/, 'Block becomes healing'],
+rn_still:[/.*/, 'Retain, 1 cheaper each turn'], rn_twin:[/.*/, 'Costs 1 more, played twice'], rn_impact:[/.*?(\+\d+ damage) per.*/, 'Spend Momentum: $1 each'],
+rn_hinder:[/.*: (.*) per (\d+) Momentum.*/, 'Weak and Vulnerable per $2 Momentum'], rn_valor:[/.*gain\D*(\d+)\D*per\D*(\d+).*/, 'ALL heroes: $1 Strength per $2 Momentum']};
+function gemShort(g, fx){
+try {
+let t = String(fx).replace(/<[^>]+>/g, '').split('\n')[0].trim();
+const nm = g.rune && RUNE_TYPES[g.type].name, r = g.rune ? RUNE_SHORT[g.type] || RUNE_SHORT[Object.keys(RUNE_SHORT).find(k => (RUNE_TYPES[k] || {}).name === nm)] : GEM_SHORT[g.type];
+if(r && r[0].test(t)) t = t.replace(/, ×2 on single-hit.*$/, '').replace(r[0], r[1]);
+else t = t.replace(/, ×2 on single-hit Attacks(?: and single-target Skills)?/g, '').replace(/\s*\([^)]*\)/g, '').replace(/^When played[:,] /, '').replace(/^Card gains /, 'Gains ').replace(/^The card gains /, 'Gains ');
+t = t.replace(/\s*\.$/, '');
+if(g.fleeting && !/Vanish/.test(t)) t += ', Vanish';
+return t.charAt(0).toUpperCase() + t.slice(1);
+} catch(e){ return fx; }
+}
+
+{ const _gst = showTip; showTip = function(el){ _gst.apply(this, arguments);
+try { if(!el.closest || !el.closest('#gemScreen .gx-bag')) return; const r = el.getBoundingClientRect(), b = el.closest('.gx-bag').getBoundingClientRect(), t = tipEl.getBoundingClientRect();
+tipEl.style.left = Math.min(innerWidth - t.width - 6, b.right + 6) + 'px'; tipEl.style.top = Math.max(6, Math.min(innerHeight - t.height - 6, r.top + r.height / 2 - t.height / 2)) + 'px'; } catch(e){} }; }
+
+
+
 const SCRA = (() => {
 const {mk, OL, f, crv, poly, P, L, EL, RC, G, at, union, taper} = EVART;
 const X = (S, d, fill, inner = '', sw = 3, ol = OL) => P(d, fill, 0) + (inner ? `<g ${S.clip(d)}>${inner}</g>` : '') + P(d, 'none', sw, ol);
@@ -78228,23 +78312,21 @@ new MutationObserver(() => { if(v.classList.contains('st1') && document.getEleme
 const S1_TAB = {socket:'socket', fuse:'fuse', remove:'card'};
 function s1Gem(){
 const gs = document.getElementById('gemScreen'); if(!gs || !gs.classList.contains('show')) return;
-if(!gs.querySelector('.gv-bg')){ gs.classList.add('gv'); gs.insertAdjacentHTML('afterbegin', `<div class="gv-bg">${SCRA.cave()}</div>`); gs.querySelector('.gx-main').insertAdjacentHTML('afterend', '<div class="gv-alt"><div class="gv-plate"></div><div class="gv-gem"></div></div>');
+if(!gs.querySelector('.gv-bg')){ gs.classList.add('gv'); gs.insertAdjacentHTML('afterbegin', `<div class="gv-bg">${SCRA.cave()}</div>`); gs.querySelector('.gx-main').insertAdjacentHTML('afterend', '<div class="gv-alt"><div class="gv-gem"></div></div>');
 gs.querySelector('.gv-gem').addEventListener('pointerdown', ev => { if(gsMode === 'socket' && gsSel != null) gxDragStart(ev, gsSel); }); }
-const h = S.heroes[gsHero], pl = gs.querySelector('.gv-plate'), gm = gs.querySelector('.gv-gem'); if(!h) return;
+const h = S.heroes[gsHero], gm = gs.querySelector('.gv-gem'); if(!h) return;
 gs.querySelectorAll('#gsTabs .gxtab').forEach(b => { if(!b.querySelector('.s1-ti')) b.insertAdjacentHTML('afterbegin', `<i class="s1-ti">${TPL_ICON[S1_TAB[b.dataset.m]] || ''}</i>`); });
 const cam = gsMode === 'unsocket', g = gsMode === 'socket' ? h.gems.find(x => x.id === gsSel) : null, pick = gsMode === 'fuse' ? gsFuse.map(id => h.gems.find(x => x.id === id)).filter(Boolean) : [];
 const sig = [gsHero, gsMode, g ? [g.id, g.type, g.tier, g.fleeting].join() : '', pick.map(x => x.id).join(), gemColor(g || {tier:1, type:'damage'})].join('|'); if(gs._gv === sig) return; gs._gv = sig;
 gs.classList.toggle('gv-drag', !!g);
-if(g){ const col = gemColor(g), rn = !!g.rune, tile = document.createElement('div'); tile.innerHTML = gxTile(g, 'sel', false);
-const nm = tile.querySelector('.gxt-t b'), sm = tile.querySelector('.gxt-t small'), fx = tile.querySelector('.gxt-fx'), on = tile.querySelector('.gxt-only');
-pl.style.cssText = `--sr:${col}`; pl.style.display = ''; pl.innerHTML = `<small>${sm ? sm.innerHTML : ''}</small><b class="${nm ? nm.className : ''}">${nm ? nm.innerHTML : ''}</b>${fx ? `<div class="gv-fx">${fx.innerHTML}</div>` : ''}${on ? `<div class="gv-only">${on.innerHTML}</div>` : ''}`;
+if(g){ const col = gemColor(g), rn = !!g.rune;
 gm.style.cssText = `--sr:${col}`; gm.className = 'gv-gem one' + (rn ? ' rune' : ''); gm.innerHTML = `<i class="gv-gl"></i><div class="gv-fl">${gemSVG(g, 104)}</div>`;
 gm.animate && gm.animate([{opacity:.2, transform:'translateY(14px) scale(.8)'}, {opacity:1, transform:'none'}], {duration:260, easing:'cubic-bezier(.2,.9,.3,1)'});
 } else if(gsMode === 'fuse'){
 const t = pick.length ? pick[0].tier : 0, col = pick.length ? gemColor(pick[0]) : '#8a7ab0', nx = t >= 5 ? '#f0b0ff' : t ? RARITY[RARITY_ORDER[t]].color : '#8a7ab0';
-pl.style.display = 'none'; gm.style.cssText = `--sr:${pick.length === 3 ? nx : col}`; gm.className = 'gv-gem three' + (pick.length === 3 ? ' ready' : '');
+gm.style.cssText = `--sr:${pick.length === 3 ? nx : col}`; gm.className = 'gv-gem three' + (pick.length === 3 ? ' ready' : '');
 gm.innerHTML = `<i class="gv-gl"></i>${[0, 1, 2].map(i => `<span class="gv-s s${i}">${pick[i] ? gemSVG(pick[i], 46) : ''}</span>`).join('')}<span class="gv-res" style="color:${nx}">?</span>`;
-} else { pl.style.display = 'none'; gm.style.cssText = ''; gm.className = 'gv-gem prop'; gm.innerHTML = gsMode === 'remove' ? SCRA.brazier() : cam ? SCRA.pliers() : ''; }
+} else { gm.style.cssText = ''; gm.className = 'gv-gem prop'; gm.innerHTML = gsMode === 'remove' ? SCRA.brazier() : cam ? SCRA.pliers() : ''; }
 }
 { const _rg = renderGemScreen; renderGemScreen = function(){ const r = _rg.apply(this, arguments); try { s1Gem(); } catch(e){ console.warn('s1 gem', e); } return r; }; }
 
@@ -78302,9 +78384,9 @@ return form(d, '#463a76', P(`M${f(l - q - 2)} ${b}V${y - 14}H${f(x - w * .12)}V$
 + wins.map(([wx, wy, k]) => `<path d="M${wx - 4.5} ${wy + 17}V${wy + 4}Q${wx} ${wy - 5} ${wx + 4.5} ${wy + 4}V${wy + 17}Z" fill="${k ? '#ffc45a' : '#1a0e34'}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`).join('')
 + L(`M${f(x - w * .28)} ${y + 34}h6M${f(x - w * .36)} ${y + 40}h7${b - y > 80 ? `M${f(x + w * .08)} ${b - 7}h9M${f(x - w * .34)} ${b - 12}h7` : ''}`, '#8a72c4', 1.5, op(.6)); };
 function castle(){ const r = R(12);
-const crag = 'M-60 480L-44 424L-20 410L-10 372L16 352L26 318L58 300H206L226 322L244 330L254 364L286 384L296 414L330 432L346 480Z';
+const crag = 'M-60 480L-44 424L-20 410L-10 372L16 352L26 318L58 300H206L226 309L240 321L246 330L254 364L286 384L296 414L330 432L346 480Z';
 return `<defs>${rg('mrWl', [[0, '#ffc860', .55], [1, '#ff9a50', 0]])}</defs>
-  ${form(crag, '#352a5c', P('M-70 490L-44 424L-20 410L-10 372L16 352L26 318L58 300H96L78 336L92 368L58 398L70 432L44 490Z', '#231a44') + P('M206 300L226 322L244 330L254 364L286 384L250 392L218 360L192 344ZM296 414L330 432L346 480H290L262 440Z', '#4e4180', '', 0, op(.8)) + L('M120 312L134 346L122 372L146 402L138 440M176 306L192 344L218 360L250 392L262 440M192 344L172 374L182 410M78 336L104 350M58 398L90 408', '#2a1d50', 2, op(.85)), 2.7)}
+  ${form(crag, '#352a5c', P('M-70 490L-44 424L-20 410L-10 372L16 352L26 318L58 300H96L78 336L92 368L58 398L70 432L44 490Z', '#231a44') + P('M206 300H206L226 309L240 321L246 330L254 364L286 384L250 392L218 360L192 344ZM296 414L330 432L346 480H290L262 440Z', '#4e4180', '', 0, op(.8)) + L('M120 312L134 346L122 372L146 402L138 440M176 306L192 344L218 360L250 392L262 440M192 344L172 374L182 410M78 336L104 350M58 398L90 408', '#2a1d50', 2, op(.85)), 2.7)}
   <circle cx="150" cy="196" r="74" fill="url(#mrWl)"/>
   ${tower(60, 38, 238, 312, 62, [[62, 268, 1]])}${tower(206, 34, 252, 314, 54, [[208, 280, 1]])}
   ${form('M72 314V262H80V254H92V262H104V254H116V262H128V254H140V262H152V254H164V262H176V254H188V262H196V314Z', '#41356e', P('M72 314V252H110V314Z', '#30265a'), 2.5)}
@@ -78371,13 +78453,15 @@ const SBR = 'M-41 -20L-53 -22L-59 -29M-31 4L-19 -1L-13 -10M-18 25L-31 30L-36 38M
 
 const crackS = (q, w, sd = 1) => { const n = q.length, A = [], B = []; q.forEach((p, i) => { const z = q[Math.max(0, i - 1)], e = q[Math.min(n - 1, i + 1)], x = e[0] - z[0], y = e[1] - z[1], l = Math.hypot(x, y) || 1, h = w * Math.pow(Math.sin(Math.PI * (.03 + .94 * i / (n - 1))), .55) / 2, a = h * (i % 2 ? 1.25 : .62 + hs(i + sd) * .2), b = h * (i % 2 ? .6 + hs(i * 3 + sd) * .2 : 1.25); A.push([p[0] - y / l * a, p[1] + x / l * a]); B.push([p[0] + y / l * b, p[1] - x / l * b]); }); return poly(A.concat(B.reverse())); };
 const glowC = (q, w, br = '') => L(poly(q.slice(1, -1)).slice(0, -1), '#c03cf0', w * 1.7, op(.1)) + L(poly(q.slice(1, -1)).slice(0, -1), '#c03cf0', w * 1.35, op(.14)) + (br ? L(br, '#1c0428', 4) + L(br, '#c04af0', 1.7) : '') + P(crackS(q, w), '#7a1cb0', '#16031f', 3) + P(crackS(q, w * .62, 4), '#d450f4') + P(crackS(q, w * .24, 7), '#ffd8ff');
+
+const scarIn = q => P(crackS(q, 9), '#5a1450', '#2a0620', 1.4, op(.5)) + P(crackS(q, 5.4, 4), '#b04a9c', '', 0, op(.55)) + P(crackS(q, 1.9, 7), '#f2b4dc', '', 0, op(.5));
 function eye(){
 const ray = [[-150, 4, -112, -4, -96, 5, -62, 0], [-116, 20, -92, 14, -80, 24, -56, 18], [-108, -20, -88, -14, -76, -22, -54, -16], [150, 2, 112, -4, 94, 6, 62, 2], [112, 22, 92, 14, 80, 22, 56, 18], [108, -22, 86, -14, 74, -20, 54, -16]].map(q => `M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}L${q[6]} ${q[7]}M${q[2]} ${q[3]}l${q[0] < 0 ? 10 : -10} ${q[3] > 0 ? 8 : -8}`).join('');
 const lidE = () => [22, 14, 7].map(w => `<path d="${EDT}" fill="none" stroke="${BLK}" stroke-width="${w}" opacity=".45"/>`).join('') + `<path d="${EDT}" fill="none" stroke="url(#mrLe)" stroke-width="1.8"/>`;
 return `<g clip-path="url(#mrEc)"><rect x="-180" y="-70" width="360" height="150" fill="url(#mrScl)"/>${L(ray, '#c8202e', 2.2, op(.55))}<circle r="92" fill="url(#mrIg)"/>
 <g id="mrIris"><circle r="50" fill="url(#mrIr)"/>${P(star(27, 49, 28), '#7a1008', '', 0, op(.5))}${P(star(13, 31, 15, .1), '#fff0a0', '', 0, op(.7))}<circle r="47" fill="none" stroke="#5a0a08" stroke-width="3" opacity=".8"/><circle r="50" fill="none" stroke="#12030c" stroke-width="3.4"/>
 <g id="mrPup"><path d="${SLIT}" fill="#07020c" stroke="#8a1a08" stroke-width="1.6" stroke-linejoin="round"/></g><path d="M-27-26L-19-35L-13-37L-18-27Z" fill="#fff" opacity=".3"/></g>
-<g class="mr-sc">${glowC(SCE, 15)}</g></g>
+<g class="mr-sc">${scarIn(SCE)}</g></g>
 <g clip-path="url(#mrEo)"><g id="mrLidB"><path d="${EDT}V130H-190Z" fill="${BLK}"/>${lidE()}</g><g id="mrLidT"><path d="${EDT}V-150H-190Z" fill="${BLK}"/>${lidE()}</g></g>
 <g id="mrLidBs"><g class="mr-sc" clip-path="url(#mrLbC)">${glowC(SCL, 15, SBR)}</g></g><g id="mrLidTs"><g class="mr-sc" clip-path="url(#mrLtC)">${glowC(SCL, 15, SBR)}</g></g>`; }
 const EDEFS = `<defs><linearGradient id="mrLe" gradientUnits="userSpaceOnUse" x1="-130" x2="130"><stop offset="0" stop-color="#a03a28" stop-opacity="0"/><stop offset=".5" stop-color="#a03a28" stop-opacity=".55"/><stop offset="1" stop-color="#a03a28" stop-opacity="0"/></linearGradient>${lg('mrDp', [[0, BLK, 0], [.2, BLK, .1], [.55, BLK, .78], [.72, BLK, 1]])}${rg('mrDk', [[0, BLK, 1], [.6, BLK, .92], [1, BLK, 0]])}
@@ -93231,7 +93315,7 @@ let own = null; W(() => { for(const [id, k] of watch()) if(mine(id) && !own && !
 if(!own){ W(rec); dim(false); return _pf.apply(self, args); }
 const [id, k] = own, x = S.heroes[id], p = S.post[id], run = () => { wait = null; if(S.phase !== 'post' || S.post[id] !== p){ hold = 0; dim(false); return postFlow(); } if(!open()) W(() => showCamp(x, p)); dim(true); start(x, k); W(rec); hold = performance.now() + DUR[k]; clearTimeout(holdT); holdT = setTimeout(() => { hold = 0; postFlow(); }, DUR[k]); };
 W(() => { showCamp(x, p); S.uiHero = id; }); dim(true); if(k !== 'up') return run();
-const t0 = performance.now(), poll = () => { const up_ = document.querySelector('body > .gxl.gxup'); if((up_ || performance.now() - t0 < 120) && performance.now() - t0 < 6000 && wait === poll){ if(up_ && performance.now() - t0 > 2400) return run(); return setTimeout(poll, 40); } if(wait === poll) run(); }; wait = poll; setTimeout(poll, 40); }; }
+const t0 = performance.now(), poll = () => { const up_ = document.querySelector('body > .gxl.gxup'); if((up_ || performance.now() - t0 < 120) && performance.now() - t0 < 9500 && wait === poll){ if(up_ && !up_.dataset.hold && performance.now() - t0 > 2400) return run(); return setTimeout(poll, 40); } if(wait === poll) run(); }; wait = poll; setTimeout(poll, 40); }; }
 
 { const _d = dispatch; dispatch = function(a){ W(() => { const h = a && S.heroes && S.heroes[a.h]; if(!h || gxOff()) return; if(a.t === 'unsocket'){ const c = h.deck.find(q => q.id === a.card); if(c) pend[a.h] = {card:{...c, gems:c.gems.slice()}, gem:c.gems.find(q => q.id === a.gem) || c.rune}; } else if(a.t === 'campup'){ const c = h.deck.find(q => q.id === a.card); if(c) pend[a.h] = {card:{...c, upgraded:true}}; } if(a.t === 'rest' || a.t === 'unsocket' || a.t === 'campup'){ for(const id of camps()) if(seen[id] == null || seen[id].split('|')[0] !== String(S.room)) seen[id] = S.room + '|' + kindOf(S.post[id]); rec(); } }); return _d.apply(this, arguments); }; }
 
