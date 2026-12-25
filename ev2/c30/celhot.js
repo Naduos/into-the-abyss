@@ -21,6 +21,8 @@ if(CARDS.starfall){ CARDS.starfall.ax.perHeal = 5; CARDS.starfall.up.ax.perHeal 
   CARDS.starfall.txt = (s, x, b) => [`${m2v(x.perHeal, b('perHeal'))} more damage for each healing effect you triggered this turn. Heal over time counts once per hero each turn.`]; }
 /* Texte: Passiv, Glossar, Halo-Tooltip */
 try { const sp = specOf('mage', 'celestial'); if(sp && sp.passive && !sp.passive.includes(CEL_HOT_RULE)) sp.passive += ' ' + CEL_HOT_RULE; } catch(e){}
+/* 25.12.: Die Figur ist weiblich (Nutzer) */
+try { const sp = specOf('mage', 'celestial'); sp.desc = 'A being that carries too much light. She heals – until the fractured halo breaks and her healing turns into burning judgment.'; } catch(e){}
 { const g = GLOSS_STATUS.find(x => x[0] === 'm2wrathIcon'); if(g && !g[2].includes(CEL_HOT_RULE)) g[2] += ' ' + CEL_HOT_RULE; }
 { const _hud = m2Hud; m2Hud = function(u){ const r = _hud.apply(this, arguments);
     try { if(!PREVIEW && u && u.el && u.spec === 'celestial'){ const box = u.el.querySelector('.m2hud');
