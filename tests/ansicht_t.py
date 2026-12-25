@@ -61,7 +61,7 @@ async def raum(b):
     pg = await neu(b, *SPECS4)
     for bi in ['forest','night','mountain','desert','citadel']:
         for r in ['shop','camp']: await js(pg, f'{r}_{bi}', RAUM, [bi, r], 3000)
-        await js(pg, f'karte_{bi}', "bi=>{ hideAllScreens(); S.phase='map'; S.biome=bi; S.mapOpts=['fight','elite','event']; showMap(); }", bi, 1500)
+        await js(pg, f'karte_{bi}', "bi=>{ hideAllScreens(); S.phase='map'; S.biome=bi; S.mapOpts=['normal','elite','event']; showMap(); }", bi, 1500)
 async def event(b):
     pg = await neu(b, *SPECS4); L = await pg.evaluate("[...EVENT_TYPES.map(t=>[t,'forest']), ...Object.entries(BIOME_EVENTS).flatMap(([b,l])=>l.map(t=>[t,b]))]")
     print('Events', L)
