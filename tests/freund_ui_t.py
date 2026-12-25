@@ -12,7 +12,7 @@ async def shot(pg, n):
     if SHOTS: await pg.mouse.move(2, 2); await pg.wait_for_timeout(350); await pg.screenshot(path=os.path.join(SHOTS, n + '.png'))
 NOTUT = "()=>{ OPT.tips=0; const s=document.createElement('style'); s.textContent='#tutLayer{display:none!important}'; document.head.appendChild(s); document.querySelectorAll('button').forEach(b=>{ if(b.textContent.trim()==='No thanks') b.click(); }); }"
 # Leiste: Lage und Ueberschneidungen
-BAR = """()=>{ const h=document.querySelector('#heroSelect'), g=h.querySelector('.hs-grid'), b=h.querySelector('.hs-sbar'), R=e=>e.getBoundingClientRect(), vis=e=>e&&e.offsetWidth>0;
+BAR = """()=>{ const h=document.querySelector('#heroSelect'), g=h.querySelector('.hs-grid'), b=h.querySelector('.hs-sbar:not(.inn)'), R=e=>e.getBoundingClientRect(), vis=e=>e&&e.offsetWidth>0;
  const hit=(a,c)=>Math.min(a.right,c.right)-Math.max(a.left,c.left)>1&&Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top)>1, over=g.scrollHeight-g.clientHeight>4;
  const o = vis(b) ? [...h.querySelectorAll('.hs-row,.hs-mini,.hs-cls small,.hs-slots,.hs-detail,.hs-sub,.hs-foot,.hs-left button:not(.hs-sb-btn):not(.hs-mini),.hs-left h2')].filter(e=>vis(e)&&!b.contains(e)).filter(e=>{ const r=R(e), q=R(g); const c={left:r.left,right:r.right,top:e.closest('.hs-grid')?Math.max(r.top,q.top):r.top,bottom:e.closest('.hs-grid')?Math.min(r.bottom,q.bottom):r.bottom}; return c.bottom>c.top&&hit(R(b),c); }).map(e=>e.className) : [];
  const r = vis(b) ? R(b) : null; return {over, bar:!!vis(b), o, w:r?Math.round(r.width):0, inside:r?r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight:true, top:g.scrollTop, max:g.scrollHeight-g.clientHeight}; }"""
@@ -20,10 +20,10 @@ TOP = "document.querySelector('#heroSelect .hs-grid').scrollTop"
 async def bis(pg, cond, ms=2500):
     try: await pg.wait_for_function(f"(()=>{{ const v={TOP}; return {cond}; }})()", timeout=ms); return True
     except Exception: return False
-async def reset(pg): await pg.evaluate("document.querySelector('#heroSelect .hs-grid').scrollTo({top:0,behavior:'instant'})"); await pg.wait_for_timeout(120); await pg.wait_for_function("/translateY\\(0(px)?\\)/.test(document.querySelector('.hs-sb-thumb').style.transform)", timeout=4000)     # Griff muss oben gezeichnet sein, sonst trifft der naechste Klick ihn statt der Bahn
+async def reset(pg): await pg.evaluate("document.querySelector('#heroSelect .hs-grid').scrollTo({top:0,behavior:'instant'})"); await pg.wait_for_timeout(120); await pg.wait_for_function("/translateY\\(0(px)?\\)/.test(document.querySelector('#heroSelect .hs-sbar:not(.inn) .hs-sb-thumb').style.transform)", timeout=4000)     # Griff muss oben gezeichnet sein, sonst trifft der naechste Klick ihn statt der Bahn
 async def bedienen(pg, tag, touch=False):
     mx = (await pg.evaluate(BAR))['max']; C = lambda s: pg.evaluate("s=>{ const r=document.querySelector(s).getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2, r.top, r.bottom, r.height]; }", s)
-    await reset(pg); t = await C('.hs-sb-thumb'); k = await C('.hs-sb-track')
+    await reset(pg); t = await C('#heroSelect .hs-sbar:not(.inn) .hs-sb-thumb'); k = await C('#heroSelect .hs-sbar:not(.inn) .hs-sb-track')
     if touch:
         s = await pg.context.new_cdp_session(pg); P = lambda ty, y: s.send('Input.dispatchTouchEvent', {'type': ty, 'touchPoints': [] if ty == 'touchEnd' else [{'x': t[0], 'y': y}]})
         await P('touchStart', t[1])
@@ -32,11 +32,11 @@ async def bedienen(pg, tag, touch=False):
     else:
         await pg.mouse.move(t[0], t[1]); await pg.mouse.down(); await pg.mouse.move(t[0], t[1] + k[4], steps=5); await pg.mouse.up()
     ok(await bis(pg, f'Math.abs(v-{mx})<=2'), f'{tag} Ziehen bis unten')
-    await reset(pg); await pg.mouse.click(k[0], k[3] - 6); ok(await bis(pg, 'v>30'), f"{tag} Klick in die Bahn {await pg.evaluate(TOP)} {await pg.evaluate('([x,y])=>[document.elementFromPoint(x,y).className, JSON.stringify(document.querySelector(\".hs-sb-thumb\").getBoundingClientRect())]',[k[0],k[3]-6])} {k}")
-    await reset(pg); await pg.click('.hs-sb-btn.down'); ok(await bis(pg, 'v>30'), f'{tag} Pfeil')
+    await reset(pg); await pg.mouse.click(k[0], k[3] - 6); ok(await bis(pg, 'v>30'), f"{tag} Klick in die Bahn {await pg.evaluate(TOP)} {await pg.evaluate('([x,y])=>[document.elementFromPoint(x,y).className, JSON.stringify(document.querySelector(\"#heroSelect .hs-sbar:not(.inn) .hs-sb-thumb\").getBoundingClientRect())]',[k[0],k[3]-6])} {k}")
+    await reset(pg); await pg.click('#heroSelect .hs-sbar:not(.inn) .hs-sb-btn.down'); ok(await bis(pg, 'v>30'), f'{tag} Pfeil')
     await reset(pg); await pg.mouse.move(k[0], k[1]); await pg.mouse.wheel(0, 200); ok(await bis(pg, 'v>30'), f'{tag} Mausrad auf der Leiste')
     await reset(pg); g = await C('#heroSelect .hs-grid'); await pg.mouse.move(g[0], g[1]); await pg.mouse.wheel(0, 200); ok(await bis(pg, 'v>30'), f'{tag} Mausrad in der Liste')
-    await reset(pg); await pg.focus('.hs-sbar'); await pg.keyboard.press('End'); ok(await bis(pg, f'Math.abs(v-{mx})<=2'), f'{tag} Taste End'); await pg.keyboard.press('Home'); ok(await bis(pg, 'v<2'), f'{tag} Taste Home')
+    await reset(pg); await pg.focus('#heroSelect .hs-sbar:not(.inn)'); await pg.keyboard.press('End'); ok(await bis(pg, f'Math.abs(v-{mx})<=2'), f'{tag} Taste End'); await pg.keyboard.press('Home'); ok(await bis(pg, 'v<2'), f'{tag} Taste Home')
     await pg.evaluate("document.activeElement.blur()"); await pg.keyboard.press('PageDown'); ok(await bis(pg, 'v>30'), f'{tag} Bild-ab ohne Fokus'); await reset(pg)
 async def leiste(b, vw, vh, touch):
     c = await b.new_context(viewport={'width': vw, 'height': vh}, has_touch=touch); await netlock.lock(c); pg = await c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:300])); tag = f'{vw}x{vh}'
@@ -52,7 +52,7 @@ async def leiste(b, vw, vh, touch):
             await pg.wait_for_timeout(100)
         f = await pg.evaluate(BAR); ok(f['bar'] == f['over'], f'{tag} Filter: Leiste passt sich an {f}')
         await pg.click('#heroSelect .hs-chip.heal')
-        try: await pg.wait_for_function("!document.querySelector('.hs-sbar').hidden", timeout=4000)
+        try: await pg.wait_for_function("!document.querySelector('#heroSelect .hs-sbar:not(.inn)').hidden", timeout=4000)
         except Exception: ok(False, f"{tag} Leiste nach Filter zurueck {await pg.evaluate(BAR)} {await pg.evaluate('[HSEL.filter, [...document.querySelectorAll(\"#heroSelect .hs-row.hs-gone\")].length]')}")
     await c.close()
 # ---------------------------------------------------------------- Laden
