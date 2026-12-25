@@ -46,6 +46,7 @@ async def main():
     groups = {}
     SPECCHAR = {}
     for k, sp, ch in lst: groups.setdefault((ch or 'knight', sp), []).append(k)
+    if os.environ.get('TEIL'): i, m = map(int, os.environ['TEIL'].split('/')); groups = {g:groups[g] for g in sorted(groups, key=str)[i - 1::m]}   # TEIL=1/4: jede vierte Gruppe, parallel laufen lassen
     print(len(lst), 'Karten,', len(groups), 'Gruppen', flush=True)
     n = 0
     async with async_playwright() as p:
