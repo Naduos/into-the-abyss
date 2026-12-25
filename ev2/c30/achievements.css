@@ -134,12 +134,12 @@ body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
 
 /* Einblendung (25.12.): Tafel mit Kranz oben links im Himmel, wo weder Helden noch Gegner oder ihre Anzeigen stehen. Bilder: restfx_art.js (a_plate, a_wreath) */
 #achToasts{position:absolute;left:14px;top:66px;z-index:96;display:flex;flex-direction:column;gap:14px;align-items:flex-start;pointer-events:none}
-.ach-tst{position:relative;width:304px;min-height:62px;box-sizing:border-box;padding:7px 28px 7px 82px;display:flex;flex-direction:column;justify-content:center;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .25s}
+.ach-tst{position:relative;width:304px;min-height:62px;box-sizing:border-box;padding:13px 28px 14px 82px;display:flex;flex-direction:column;justify-content:center;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .25s}
 .ach-tst.in{opacity:1}
 .ach-tst.out{opacity:0}
 .ach-tst-bg{position:absolute;left:34px;right:0;top:-8px;bottom:-8px;transform-origin:0 50%;animation:achUnroll .42s cubic-bezier(.2,.9,.3,1) .16s backwards;transition:opacity .16s}
 .ach-tst-bg>.rf-i{left:0;top:0;margin:0!important;width:100%!important;height:100%!important;transform:none!important}
-.ach-tst-ic{position:absolute;left:36px;top:31px;width:0;height:0;animation:achStamp .5s cubic-bezier(.3,.7,.3,1) backwards}
+.ach-tst-ic{position:absolute;left:36px;top:34px;width:0;height:0;animation:achStamp .5s cubic-bezier(.3,.7,.3,1) backwards}
 .ach-tst-ic>i{position:absolute;left:-27px;top:-31px;width:54px;height:54px;display:block}.ach-tst-ic>i svg{display:block;width:54px;height:54px}
 .ach-tst-ic>.rf-i{translate:0 -4px}
 .ach-tst-t{position:relative;display:flex;flex-direction:column;gap:1px;min-width:0;animation:achIn .26s ease-out .34s backwards;transition:opacity .16s}
