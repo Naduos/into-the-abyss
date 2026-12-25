@@ -2,6 +2,10 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 25.12.2026
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
+- Export aus Stand 95bda4ba (1257 Karten, 48 Gifts, 31 Blätter) gleich der Referenz vom 24.12.; Tabelle seit dem Abgleich vom 24.12. nicht bearbeitet. Nichts angeglichen.
+
 ## Abgleich 24.12.2026
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
 - Korrektur zum 23.12.: Beim Knockout Champion war „Guard“ zu Unrecht aus der Tabelle entfernt. Der Export hatte einen gewählten Kampfstil erwischt (offensiv zeigt nur Might). 42 Zellen auf 7 Karten zurückgestellt (Feint, Double No Triple, FURY FURY FURY, Second Round, Counter Punch, I Knock You Out, Round One K.O.).
