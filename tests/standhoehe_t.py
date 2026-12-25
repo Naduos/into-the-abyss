@@ -19,7 +19,8 @@ GETRAGEN = set('''grimrider sunking'''.split())   # sitzen auf einer anderen Fig
 TOL_S, TOL_B, TOL_A, TOL_V, TOL_X = 6, 4.6, 2.5, 2.5, 16   # Fuss zu Schattenmitte, Fuss zu Bodenlinie, Atmen (Fuesse), Versatz nach Angriff, Schatten seitlich neben den Fuessen (px)
 LINIE = {'gegner':-5, 'held':-10}                # Fussunterkante gegen die Oberkante des Namensschilds: gemeinsame Bodenlinie je Seite
 HOCH = 14                                        # so viel Luft muss ein Flieger mindestens haben
-CSS = '''#tipLayer,#tutLayer,#biomeIntro{display:none!important}
+CSS = '''.unit.stealthed .sprite>svg.hr-fig{opacity:1!important}   /* Nightblade startet unsichtbar: durchscheinend findet die Messung seine Fuesse nicht */
+#tipLayer,#tutLayer,#biomeIntro{display:none!important}
 html.sth,html.sth body,html.sth #stage{background:transparent!important}html.sth *{visibility:hidden!important}html.sth .sth-on .sprite{filter:none!important}
 html.sth .sth-on .sprite>svg,html.sth .sth-on .sprite>svg *{visibility:visible!important}html.sth .sth-on .sprite>svg{filter:none!important}html.sth .sth-on,html.sth .sth-on .sprite,html.sth .sth-on .sprite>svg{opacity:1!important}html.sth .sth-sh,html.sth .sth-sh *,html.sth .lt-r,html.sth .lt-sh{visibility:hidden!important}'''
 LISTE = '''() => { const o = {normal:Object.keys(BIOME_ENEMIES), minion:Object.keys(MINIONS), elite:Object.keys(BE), event:['smith', 'demon', 'crystalgiant', 'spiritbear', 'masterhouse'], boss:[], helden:[]};
