@@ -9,6 +9,15 @@ if(typeof showHeroSelect === 'function'){
   const UP = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 7.5L7 2.5L12 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const DOWN = UP.replace('M2 7.5L7 2.5L12 7.5', 'M2 2.5L7 7.5L12 2.5');
   const all = new Set();   // Listen mit Leiste
+  /* Fenster neu gezeichnet (z. B. Inventar, wenn ein Mitspieler etwas tut): die neue Liste bekommt noch vor dem naechsten Bild denselben Einzug,
+     und eine ans Ende gescrollte Liste bleibt am Ende (ohne Einzug war sie kuerzer und die Position abgeschnitten) */
+  const roots = new WeakSet(), kind = g => g.className.replace(/\s*hs-barred/, '');
+  const watch = g => { const R = g.parentElement && g.parentElement.closest('[id]'); if(!R || roots.has(R)) return; roots.add(R);
+    new MutationObserver(() => { const old = [...all].filter(o => !o.isConnected && o._hsRoot === R); if(!old.length) return;
+      for(const o of old){ all.delete(o); if(o._hsBarEl.hidden) continue; const n = [...R.querySelectorAll(SB_LISTS)].find(x => !x._hsbar && kind(x) === kind(o)); if(!n) continue;
+        const end = n.scrollTop > 0 && n.scrollTop >= n.scrollHeight - n.clientHeight - 2; n.style.setProperty('--sbp', o.style.getPropertyValue('--sbp')); n.classList.add('hs-barred');
+        if(end && o._hsTop > n.scrollTop) n.scrollTop = o._hsTop; }
+      find(); }).observe(R, {childList:true}); };
   const build = (g, inn) => {
     const bar = document.createElement('div'); bar.className = 'hs-sbar' + (inn ? ' inn' : ''); bar.tabIndex = 0; bar.hidden = true;
     bar.setAttribute('role', 'scrollbar'); bar.setAttribute('aria-orientation', 'vertical'); bar.setAttribute('aria-label', inn ? 'Scroll the list' : 'Scroll the hero list'); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100');
@@ -35,7 +44,7 @@ if(typeof showHeroSelect === 'function'){
       if(!g.clientHeight){ if(inn) bar.hidden = true; return; }                     // Bildschirm gerade unsichtbar
       if(!bar.isConnected && g.parentElement) g.parentElement.appendChild(bar);
       const need = max() > 4 && (!inn || /auto|scroll/.test(getComputedStyle(g).overflowY));
-      if(need !== !bar.hidden){ bar.hidden = !need; g.classList.toggle('hs-barred', need); }
+      if(need !== !bar.hidden || need !== g.classList.contains('hs-barred')){ bar.hidden = !need; g.classList.toggle('hs-barred', need); }
       if(!need) return;
       if(inn){ place(); paint(); return; }
       const k = typeof stageScale === 'function' ? stageScale() : 1;
@@ -45,7 +54,7 @@ if(typeof showHeroSelect === 'function'){
       paint();
     };
     let q = 0; const later = () => { if(!q) q = requestAnimationFrame(() => { q = 0; fit(); }); };
-    g.addEventListener('scroll', () => { if(!bar.hidden) paint(); }, {passive:true});
+    g.addEventListener('scroll', () => { g._hsTop = g.scrollTop; if(!bar.hidden) paint(); }, {passive:true});
     g.addEventListener('transitionend', later);
     const ro = new ResizeObserver(later); ro.observe(g); if(!inn){ const rows = () => g.querySelectorAll('.hs-row').forEach(r => ro.observe(r)); rows(); new MutationObserver(() => { rows(); later(); }).observe(g, {childList:true, subtree:true}); }
     if(inn){ new MutationObserver(later).observe(g, {childList:true, subtree:true}); bar.addEventListener('click', ev => ev.stopPropagation()); }
@@ -66,6 +75,7 @@ if(typeof showHeroSelect === 'function'){
     };
     bar.addEventListener('keydown', key);
     all.add(g); g._hsKey = key; g._hsBarEl = bar;
+    if(inn){ g._hsRoot = g.parentElement && g.parentElement.closest('[id]'); watch(g); }
     g._hsbar = later;
   };
   document.addEventListener('keydown', ev => {                        // ohne Fokus: die Liste unter der Maus, sonst die groesste, die wirklich vorne liegt
