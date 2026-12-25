@@ -34,7 +34,8 @@ tag='<script>window.GAME_VER='+json.dumps({'build':int(sys.argv[1]),'label':sys.
 s=s.replace('<head>','<head>'+tag,1) if '<head>' in s else tag+s
 open(p,'w',encoding='utf-8').write(s)
 PY
-sh tools/export_data.sh >/dev/null
+# 25.12.: data/*.json braucht nur der alte Godot-Nachbau (Ersatz ohne WebView). Stand 0.9.26 bleibt liegen: neu exportiert waeren es +25 MB, und ART_ANIM gibt es nicht mehr. Bei Bedarf: DATA=1
+if [ "${DATA:-0}" = 1 ]; then sh tools/export_data.sh >/dev/null; fi
 ./build.sh
 
 # 2. Versionsnummer erhöhen, Update-Adresse eintragen

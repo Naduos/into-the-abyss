@@ -26,7 +26,7 @@ window.__dump = (function(){
 </script>`;
 html = html.replace(/<\/body>/, dumpScript + '</body>');
 const vc = new VirtualConsole(); vc.on('jsdomError', e => console.error('JSDOM', e.message.slice(0, 200)));
-const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc });
+const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse: require('./jsdom_stub.js') });
 setTimeout(() => {
   const d = dom.window.__dump;
   if (!d) { console.error('no dump'); process.exit(1); }

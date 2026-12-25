@@ -6,7 +6,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const [,, src, out] = process.argv;
 let html = fs.readFileSync(src, 'utf8').replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, '<script>window.Peer=function(){};</script>');
 const vc = new VirtualConsole();
-const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc });
+const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse: require('./jsdom_stub.js') });
 setTimeout(() => {
   const r = dom.window.eval(`(() => {
     const str = v => typeof v === 'function' ? (() => { try { return v(1); } catch(e){ return ''; } })() : (v || '');
