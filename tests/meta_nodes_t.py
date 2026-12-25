@@ -219,7 +219,7 @@ async def main():
           const k = S.heroes.knight, m = S.heroes.mage; S.phase = 'post'; S.meta = {knight:['SNL'], mage:[]}; k.hp = 1; m.hp = 1; S.post = {knight:{kind:'camp'}, mage:{kind:'camp'}};
           await execute({t:'rest', h:'knight'}); const o = {mage:m.hp - 1, want:Math.max(1, Math.round(m.maxHp * 0.1))}; S.meta = {}; return o; })()""")
         check(t['mage'] == t['want'], f'Campfire Tales: andere Helden heilen 10 % {t}')
-        # G: Max HP bleibt im Kampf erhalten (Klassen mit eigener Max-HP-Logik)
+        # G: Max HP bleibt im Kampf erhalten (Klassen mit eigener Max-HP-Logik); 1 HP weniger = Scorching Sun am Rundenbeginn
         if 'G' in SEC or SEC == 'ABCDEFG':
             for cls, spec in [x for x in specs if x[1] in ('barbarian', 'knockout', 'acolyte', 'drunkmaster', 'popidol')]:
                 await E(f"startRun1('{cls}','{spec}',[],777)"); await A.wait_for_timeout(100); base = await E(f"S.heroes['{cls}'].maxHp")
@@ -228,7 +228,7 @@ async def main():
                     await E(f"(()=>{{ if(S.phase==='biome') dispatch({{t:'biomego', h:'{cls}'}}); }})()"); await A.wait_for_timeout(250)
                     if await E("S.phase==='hero'"): break
                 m = await E(f"[S.heroes['{cls}'].maxHp, S.heroes['{cls}'].hp, S.phase]")
-                check(m[0] == base + 6 and m[1] == m[0] and m[2] == 'hero', f'G {spec}: Max HP im Kampf {m} (Basis {base} + 6)')
+                check(m[0] == base + 6 and m[0] - 1 <= m[1] <= m[0] and m[2] == 'hero', f'G {spec}: Max HP im Kampf {m} (Basis {base} + 6)')
         # ---------- E: Reforge (Fenster, Aktionen, Regeln) ----------
         for nodes, nm, n in ((['CM3'], 'Reforge', 1), (['CM3', 'CN2'], 'Reforge + Greater Reforge', 3)):
             nodes = await E(f"[...new Set([...pathTo('{nodes[-1]}'), ...pathTo('{nodes[0]}')])]")

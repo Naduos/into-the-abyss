@@ -106,6 +106,8 @@ async def main():
                 await H.evaluate("(()=>{ try { if(S.event && S.event.stage==='roll' && typeof dispatch==='function') dispatch({t:'ev', op:'roll', h:S.party[0]}); } catch(e){} })()")
             elif typ == 'camp':           # ein Held ruht schon, der andere noch nicht
                 await H.evaluate("dispatch({t:'rest', h:S.party[0]})")
+                try: await H.wait_for_function("(()=>{ const p=S.post&&S.post[S.party[0]]; return !p||p.ready; })()", timeout=8000)   # der Ruhe-Moment meldet sich nach der Szene selbst fertig
+                except Exception: pass
             elif typ == 'shop':
                 await H.evaluate("(()=>{ const h=heroList()[0], p=S.post[h.id]; const it=p&&p.shop&&(p.shop.cards||p.shop.items||[]).find(x=>x && (x.price||x.cost||999)<=h.gold); if(it) dispatch({t:'buy', h:h.id, i:(p.shop.cards||p.shop.items).indexOf(it)}); })()")
             await H.wait_for_timeout(600); await idle(*pgs)
