@@ -575,7 +575,7 @@ const CAMP_DECO = {
         + lan;
     }},
   totems:{name:'Bone Totems', lvl:42, desc:'Two carved totems crowned with horned skulls. Embers glow in the empty eyes.', layer:'back',
-    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30, F = L.fx;
+    svg:(u, L = CZD_L0) => { const A = L.fl - 20, Z = L.fr + 20, F = L.fx;
       const totem = (x, flip, k) => { const s = flip ? -1 : 1, rim = flip ? 1 : -1;   // rim: Seite zum Feuer
         const skull = 'M-22 -6C-22 -24 -12 -32 0 -32C12 -32 22 -24 22 -6C22 2 17 7 13 9V18C13 21 9 23 0 23C-9 23 -13 21 -13 18V9C-17 7 -22 2 -22 -6Z';
         const horn = 'M-18 -24C-30 -30 -40 -24 -42 -10C-43 -2 -38 4 -33 2C-36 -8 -32 -16 -22 -16Z';
@@ -654,7 +654,7 @@ const CAMP_DECO = {
     }},
   /* 22.12.: fruehe Deko (Level 8/18): niedrig, ruhig, gleiche Platzierung in den Luecken Feuer-Held */
   woodpile:{name:'Woodpile', lvl:8, desc:'A neat stack of split logs and a chopping block with an old axe. The fire will not run out tonight.', layer:'back',
-    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30;
+    svg:(u, L = CZD_L0) => { const A = L.fl - 18, Z = L.fr + 18;
       const log = (x, y, r, k) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}bk)" stroke="${CZD_O}" stroke-width="2.2"/>`
         + `<circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .72)}" fill="url(#${u}rg)"/><circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .44)}" fill="none" stroke="#a8743c" stroke-width=".9" opacity=".8"/>`
         + `<circle cx="${x + .6}" cy="${y + .4}" r="${czF(r * .18)}" fill="#8a5a2a"/>` + (k % 2 ? `<path d="M${x + .6} ${y + .4}L${czF(x + r * .7)} ${czF(y - r * .2)}" stroke="#6a3e1a" stroke-width=".9"/>` : '');
@@ -670,7 +670,7 @@ const CAMP_DECO = {
         + czGl('M-2.6 527.6L1.4 522.4', .3, 1) + czdRim('M12 498L4 528', 1.2, .35) + `</g>`;
     }},
   cairns:{name:'Rune Cairns', lvl:18, desc:'Two stacked stone cairns. A faint rune glows on each top stone and fades again.', layer:'back',
-    svg:(u, L = CZD_L0) => { const A = L.fl - 30, Z = L.fr + 30;
+    svg:(u, L = CZD_L0) => { const A = L.fl - 20, Z = L.fr + 20;
       const S = [[0, 548, 19, 8.6], [1.6, 532.6, 15.6, 7.4], [-1.4, 519, 13, 6.6], [.8, 507, 10.4, 5.8], [0, 496.6, 7.4, 5]];
       const cairn = (x, k, rim) => `<g transform="translate(${x} 558) scale(1.18) translate(0 -558)"><ellipse cx="0" cy="558" rx="24" ry="4.6" fill="#000" opacity=".45"/>`
         + S.map(([dx, y, rx, ry], i) => `<ellipse cx="${dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${u}sn${i % 2})" stroke="${CZD_O}" stroke-width="2.2"/>`
@@ -711,7 +711,7 @@ function cosmCampDeco(svg, id){
   const anchor = svg.querySelector('.cpx-gl'); const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   const L = czdLayout(svg); g.setAttribute('class', 'czd-layer czd-' + id); g.dataset.fx = L.fx; g.innerHTML = D.svg(czU(), L);
   if(anchor) anchor.before(g); else svg.appendChild(g);
-  czdRelayout(svg, g, id, 0);
+  czdRelayout(svg, g, id, 0); try { LAGER.place(); } catch(e){}   // Groesse an die Luecke zwischen den Helden anpassen
   return g;
 }
 /* Szene wird oft vor Feuer/Helden aufgebaut: kurz nachmessen und die Deko neu setzen, sobald das Feuer steht bzw. sich verschoben hat */
@@ -723,10 +723,8 @@ function czdRelayout(svg, g, id, n){
 /* Vorschau-Bild einer Deko (Ausschnitt der Szene, z. B. fuer das Kosmetik-Fenster) */
 function cosmCampDecoPreview(id, w = 320){
   const D = CAMP_DECO[id]; if(!D) return '';
-  return `<svg class="czd-prev" viewBox="380 300 520 300" width="${w}" height="${Math.round(w * 300 / 520)}"><defs>${czLG('czdpvS', '#120f26', '#2a1e36')}${czRG('czdpvG', '#ffb35a', '#ff7a2a', .5, .9, .6, .5, 0)}</defs>`
-    + `<rect x="380" y="300" width="520" height="300" fill="url(#czdpvS)"/><path d="M380 470L460 420L560 452L660 404L760 446L900 420V600H380Z" fill="#1c1a32"/>`
-    + `<path d="M380 560Q640 546 900 560V600H380Z" fill="#1a1620"/><g class="czd-layer czd-${id}">${D.svg(czU())}</g><ellipse cx="640" cy="590" rx="260" ry="90" fill="url(#czdpvG)"/>`
-    + `<path d="M612 590L668 578M616 578L664 592" stroke="#6b4426" stroke-width="7" stroke-linecap="round"/><path d="M640 540C652 556 660 566 656 580C654 588 646 590 640 590C632 590 626 588 624 580C620 566 630 556 640 540Z" fill="#ff8a2a"/></svg>`;
+  const [a, b] = LAGER.preview(), im = u => `<image href="${u}" x="380" y="300" width="520" height="300"/>`;   // echte Waldszene (campscene.js), Deko dazwischen, Feuer davor
+  return `<svg class="czd-prev" viewBox="380 300 520 300" width="${w}" height="${Math.round(w * 300 / 520)}">${im(a)}<g class="czd-layer czd-${id}">${D.svg(czU())}</g>${im(b)}</svg>`;
 }
 (() => { if(typeof document === 'undefined' || document.getElementById('cosmArtCss')) return; const st = document.createElement('style'); st.id = 'cosmArtCss'; st.textContent = `
 .cz-frame .cz-spin{transform-box:fill-box;transform-origin:center;animation:czSpin 14s linear infinite}

@@ -16,8 +16,8 @@ CLOCK = r"""(()=>{ const pn=performance.now.bind(performance), dn=Date.now, st=w
  let man=false, vt=0, d0=0, id=1e9, Q=[], R=[]; const real=ms=>new Promise(r=>st(r,ms));
  performance.now=()=>man?vt:pn(); Date.now=()=>man?d0+vt:dn();
  window.setTimeout=(f,ms=0,...a)=>{ if(!man) return st(f,ms,...a); const i=++id; Q.push({i,at:vt+Math.max(0,+ms||0),f:()=>typeof f==='function'?f(...a):0}); return i; };
- window.setInterval=(f,ms=0,...a)=>{ if(!man) return si(f,ms,...a); const i=++id, g=()=>{ f(...a); Q.push({i,at:vt+Math.max(4,ms),f:g}); }; Q.push({i,at:vt+Math.max(4,ms),f:g}); return i; };
- window.clearTimeout=i=>{ if(i>1e9) Q=Q.filter(q=>q.i!==i); else ct(i); }; window.clearInterval=i=>{ if(i>1e9) Q=Q.filter(q=>q.i!==i); else ci(i); };
+ const CL=new Set(); window.setInterval=(f,ms=0,...a)=>{ if(!man) return si(f,ms,...a); const i=++id, g=()=>{ CL.delete(i); f(...a); if(!CL.delete(i)) Q.push({i,at:vt+Math.max(4,ms),f:g}); }; Q.push({i,at:vt+Math.max(4,ms),f:g}); return i; };
+ window.clearTimeout=i=>{ if(i>1e9) Q=Q.filter(q=>q.i!==i); else ct(i); }; window.clearInterval=i=>{ if(i>1e9){ CL.add(i); Q=Q.filter(q=>q.i!==i); } else ci(i); };
  window.requestAnimationFrame=f=>{ if(!man) return raf(f); const i=++id; R.push({i,f}); return i; }; window.cancelAnimationFrame=i=>{ if(i>1e9) R=R.filter(q=>q.i!==i); else ca(i); };
  const seen=new Map(), micro=async()=>{ for(let i=0;i<12;i++) await Promise.resolve(); };
  const anims=dt=>{ for(const a of document.getAnimations()){ let s=seen.get(a); if(s==null){ const c=a.currentTime; s={t:dt==null?+c||0:0}; if(a.playState!=='paused'){ a.pause(); a.currentTime=s.t; } else s.p=1; seen.set(a,s); continue; } if(s.p) continue; s.t+=dt||0; const e=a.effect&&a.effect.getComputedTiming().endTime; if(e!=null&&s.t>=e){ if(!s.f){ s.f=1; a.finish(); } } else a.currentTime=s.t; } };

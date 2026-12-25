@@ -100,6 +100,7 @@ const shade = (id, a, b) => lg(id, [[0, a, 0], [.45, a, 0], [1, b, .62]]);
 const still = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } };
 const scene = fn => () => { const s = fn('bv' + (++N) + '_'); return still() ? s.replace(/<animate(Transform|Motion)?\b[^>]*\/>/g, '') : s; };
 const VARS = {forest:[], night:[], mountain:[]};
+const X = {forest:{}, night:{}, mountain:{}};   // Bausteine je Biom, auch fuers Lagerfeuer (campscene.js)
 /* =============================== WALD =============================== */
 {
 const O = '#13200e', BK = ['#6a4628', '#4c3019'], NEAR = ['#214a20', '#2f6428', '#4c8434'], MID = ['#2f6632', '#3f7c3c', '#5a9648'], FARL = ['#4a8250', '#5a9458', '#74aa66'];
@@ -235,6 +236,7 @@ VARS.forest.push({id:'elder', name:'Heart of the Woods', floor:'bv-elder', bg:sc
 { const r = R(43); const er = elroot(-425), roots = `<g mask="url(#bvm)">${er.line}${er.fill}</g>`;
   let lv = ''; for(let i = 0; i < 60; i++){ const y = r(10, 290), k = .7 + y / 260; lv += `<path transform="translate(${f(r(0, 1280))} ${f(y)}) rotate(${f(r(0, 180))}) scale(${f(k)})" d="M-6 0Q0 -5 6 0Q0 5 -6 0Z" fill="${['#a88a34', '#7a8a34', '#9a6430'][i % 3]}" opacity=".7"/>`; }
   floor('bv-elder', '#16300f', `<rect width="1280" height="300" fill="url(#g)"/>${patches(r, 26, ['#4c8234', '#244e1e', '#3a6e2a'], .32)}${roots}${lv}${blades(r, 90, ['#4c8a34', '#2f6226', '#62a040'], .8)}<rect width="1280" height="300" fill="url(#v)"/>`, lg('g', [[0, '#37682a'], [.4, '#2e5a24'], [1, '#1c3c16']]) + shade('v', '#000000', '#061004'), 'radial-gradient(ellipse 40% 40% at 66% 0%,rgba(240,255,190,.14),transparent 72%)'); }
+  Object.assign(X.forest, {O, bow, shroom, fern, bush, deer, leafFall});
 }
 /* =============================== NACHT =============================== */
 {
@@ -376,6 +378,7 @@ VARS.night.push({id:'village', name:'Sleepless Village', floor:'bv-village', bg:
   ${bat([[-50, 150], [220, 100], [440, 130], [660, 84], [1000, 106], [1330, 64]], 23, 6, .95, 1)}${bat([[1330, 110], [1060, 72], [840, 116], [620, 70], [260, 118], [-50, 90]], 28, 17, .8, 1)}
   ${grass(26, 430, 15, ['#2c2342', '#3a2f56', '#241c38'], O, 41, 6)}${fog(u, 404, 40, 46, 12)}`; })});
 { const r = R(67); floor('bv-village', '#130e20', `<rect width="1280" height="300" fill="url(#g)"/>${flags(r, {ys:[-4, 10, 26, 44, 66, 92, 124, 162, 208, 262, 330], w:40, nc:42, c:['#4c4268', '#43395c', '#564b74', '#3c3252'], O:'#140e22', gap:1.5, r:12, hi:'#d8c8ff', ho:.15, miss:.05})}${blades(r, 40, ['#352b50', '#2a2140'], .9)}<rect width="1280" height="300" fill="url(#v)"/>`, lg('g', [[0, '#2c2340'], [1, '#181128']]) + shade('v', '#000000', '#05030a'), 'radial-gradient(ellipse 22% 30% at 35% 0%,rgba(255,190,90,.16),transparent 72%),radial-gradient(ellipse 22% 30% at 74% 0%,rgba(255,190,90,.16),transparent 72%)'); }
+  Object.assign(X.night, {O, dead, tomb, fence, fog, wisp, lamp, glowWin, bat, moon, nc, sky});
 }
 /* =============================== BERGE =============================== */
 {
@@ -547,8 +550,9 @@ VARS.mountain.push({id:'summit', name:'Above the Clouds', floor:'bv-summit', bg:
   ${snow(20, 12)}`; })});
 { const r = R(83); let s = ''; for(let i = 0; i < 21; i++){ const y = 18 + i * 13, k = .7 + y / 210; s += slab(r, (i * 571 + r(0, 160)) % 1300, y, r(70, 150) * k, k, [['#7e8ca8', '#525e78'], ['#70809c', '#4a566e']][i % 2], '#2a3448', snAt(y)); }
   floor('bv-summit', '#5a6c90', `<rect width="1280" height="300" fill="url(#g)"/>${patches(r, 26, ['#ffffff', '#a4b8da', '#dce8f8'], .42)}${s}${pebbles(r, 26, ['#8492ac', '#66728c'], '#2a3448')}<rect width="1280" height="300" fill="url(#v)"/>`, sgrad + shade('v', '#000000', '#0c1424'), PILES + ',radial-gradient(ellipse 34% 40% at 50% 0%,rgba(255,220,150,.2),transparent 72%)'); }
+  Object.assign(X.mountain, {O, SN, SS, RK, mound, fir, srock, cliff, snowEdge, eagle, smoke, flame});
 }
 { const st = document.createElement('style'); st.id = 'bgvFnmCss'; st.textContent = Object.values(FLOORS).join('\n'); document.head.appendChild(st); }
-return {VARS, H:{R, P, L, lg, rg, peak, pine, tline, hill, cloud, flags, stone, blade}};   /* H: Zeichenhilfen fuers Hauptmenue (menurev.js) */
+return {VARS, X, H:{R, P, L, lg, rg, peak, pine, tline, hill, line, cloud, clouds, flags, stone, blade, leaf, tree, stars, birds, motes, snow, drift, slab, pebbles, blades, patches, rot, tr, fade}};   /* H: Zeichenhilfen fuers Hauptmenue (menurev.js) */
 })();
 for(const k in BGV.VARS) BIOME_VARS[k] = BGV.VARS[k].map(v => ({boss:true, ...v}));

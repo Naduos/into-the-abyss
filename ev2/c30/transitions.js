@@ -106,7 +106,7 @@ try {
   if(typeof startFight === 'function') startFight = hookIn(startFight, k => scrIn(k === 'boss' ? 'boss' : 'room'));
   if(typeof bvShow === 'function') bvShow = hookIn(bvShow, () => { if(typeof roomScreen !== 'undefined' && !roomScreen.classList.contains('evx-bossvote')) scrIn('room'); });
   if(typeof showDeeperChoice === 'function') showDeeperChoice = hookIn(showDeeperChoice, () => scrIn('room'));
-  if(typeof showCamp === 'function') showCamp = hookIn(showCamp, () => scrIn('room'));
+  if(typeof showCamp === 'function') showCamp = hookIn(showCamp, () => { if(!roomScreen.classList.contains('cpx')) scrIn('room'); });   // schon am Feuer: kein erneutes Abdunkeln
   if(typeof showShop === 'function') showShop = hookIn(showShop, () => { if(!(typeof roomScreen !== 'undefined' && roomScreen.classList.contains('show') && roomScreen.classList.contains('sms'))) scrIn('room'); });   // 24.12.: nur beim Betreten, nicht nach jedem Kauf
   if(typeof showEvent === 'function') showEvent = hookIn(showEvent, () => { if(!shown('evScreen') && !(typeof roomScreen !== 'undefined' && /evx/.test(roomScreen.className))) scrIn('room'); });
   if(typeof enterRoom === 'function') enterRoom = hookIn(enterRoom, t => { if(t === 'event' || t === 'camp' || t === 'shop') scrIn('room'); });

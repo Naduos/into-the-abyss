@@ -220,7 +220,7 @@ _js += '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement 
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
 _js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Optionsbilder, Armory-Schaetze und Lore neu gezeichnet; nach allen Event-Modulen
 _js += '\n' + open(_D + 'shopscene.js').read()   # 24.12.: Laden je Biom mit eigenem Haendler, Anordnung, Kauf-Animation; nach evart_1222.js, meta_fx.js
-for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js'): _js += '\n' + open(_D + _f).read()   # 22.12.: 3-4 Kampfhintergruende je Biom (Wald/Nacht/Berge, Wueste/Citadel), dazu Tram und The Deep; Auswahl je Kampf aus Run-Seed
+for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js', 'campscene.js'): _js += '\n' + open(_D + _f).read()   # 22.12.: 3-4 Kampfhintergruende je Biom (Wald/Nacht/Berge, Wueste/Citadel), dazu Tram und The Deep; Auswahl je Kampf aus Run-Seed
 s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{[^\n]*', 'const BIOME_BG = {}, BIOME_FLOOR = {};', s, count=1)   # alte Hintergruende raus
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
 _js += '\n' + open(_D + 'cardart_rev2.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 2 (486)
@@ -276,8 +276,7 @@ if _os.path.exists(_D + 'ommathra_glitch.css'): s = s.replace('</head>', '<style
 if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
-R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
-R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
+s, _n = _re.subn(r"const CAMPBG = \(\) => \{[\s\S]*?\n\};\nconst CAMP_FIRE = \(\) => \{[\s\S]*?\n\};\n", "", s); assert _n == 1   # alte Lagerfeuer-Szene raus, neu: c30/campscene.js
 # 24.12.: Laden je Biom (shopscene.js): alte Regal-Szene samt Kapuzen-Haendler und ihren Bewegungen geloescht, Hintergrund und Klasse sms kommen aus SHOPX
 _i = s.index('const SHOPBG = () => {'); _j = s.index('</svg>`;\n};', _i) + len('</svg>`;\n};'); s = s[:_i] + s[_j:]
 import re as _re0
@@ -1316,3 +1315,4 @@ R("""    if(m2EnemyTick(e)){ killEnemy(e); await sleep(300); continue; }
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'nightmarefx.js').read() + '\n</script>' + s[_i:]   # 23.12.: Dream und Nightmare auf Gegnern (Mond, Auge, Tentakel); eigenes Skript hinter dem Hauptskript, braucht DBF_FX und HRS
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'dbffx.js').read() + open(_D + 'dbffx2.js').read() + '\n</script>' + s[_i:]   # 24.12.: Auftragen von Debuffs als Moment an der Figur; braucht FROSTICE.sil, HRS, DBF_FX (nach nightmarefx.js)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'camprest.js').read() + '\n</script>' + s[_i:]   # 24.12.: Lagerfeuer-Moment (Rasten, Entsockeln, Verbessern); umhuellt postFlow ganz aussen

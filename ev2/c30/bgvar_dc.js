@@ -4,6 +4,7 @@
    LICHT DER WUESTE (KHEPRI_BG in khepri_bg.js): der Himmel ist ein <rect fill="url(#dSky...)">, dahinter legt Khepri seine 5 Himmel;
    Sonnen sind <circle fill="url(#dSun...)"> bzw. fill="#fff4c8" (werden im Khepri-Kampf ausgeblendet). Alles weitere Sonnenlicht
    (Strahlen, Spiegelung) liegt in Gruppen .bv-sun, Feuer in .bv-lit (leuchtet bei Night/Eclipse als eigene Ebene .bv-night ueber der Toenung). Wrapper unten setzt #wall[data-kst] = Station, CSS blendet um. */
+const BGD_H = {};   // Bausteine der Wueste, auch fuers Lagerfeuer (campscene.js)
 (() => {
 const calm = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } })();
 let uid = 0;
@@ -69,6 +70,7 @@ const sandWind = (n, y0, y1) => `<g fill="#ffe8b8">${calm ? '' : arr(n, i => `<c
 const rock = (x, y, s, c = '#b06a3c', d = '#7e4426', h = '#d8925a') => at(x, y, s, `<path d="M-30 2L-24 -16L-8 -26L12 -22L26 -8L31 2Z" fill="${c}" stroke="${O}" stroke-width="2.800" stroke-linejoin="round"/><path d="M12 -20L25 -7L29 1H8L4 -10Z" fill="${d}"/><path d="M-22 -14L-8 -23L8 -20" fill="none" stroke="${h}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`);
 const grass = (x, y, s, c = '#8a7a34') => at(x, y, s, `<path d="M-9 1Q-9 -8 -15 -13M-4 1Q-4 -11 -7 -19M1 1Q1 -12 2 -21M5 1Q7 -9 11 -16M9 1Q12 -6 18 -9" stroke="${O}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-9 1Q-9 -8 -15 -13M-4 1Q-4 -11 -7 -19M1 1Q1 -12 2 -21M5 1Q7 -9 11 -16M9 1Q12 -6 18 -9" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/>`);
 
+Object.assign(BGD_H, {O, dune, ripples, pyramid, palm, camel, rock, grass, cactus, sandWind, dClouds});
 /* --- 1. Endless Dunes: Pyramiden am Horizont, halb verschuettetes Steingesicht, Fennek schaut hervor, Skarabaeus rollt seine Kugel --- */
 const D_DUNES = () => { const u = '_v' + (++uid);
   const face = `<g transform="translate(560 386) rotate(-7)"><path d="M-58 24L-52 -46Q-46 -84 0 -88Q46 -84 52 -46L58 24Z" fill="#c98f52" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
