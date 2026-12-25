@@ -83,7 +83,8 @@ body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
 #achWin .ach-tab.aby span{color:#b0646a}
 #achWin .ach-pent{position:absolute;left:50%;top:50%;width:31px;height:31px;margin:-15.5px 0 0 -15.5px;opacity:.36;pointer-events:none;transition:opacity .2s;animation:achPent 26s linear infinite}
 @keyframes achPent{to{transform:rotate(360deg)}}
-#achWin .ach-pent circle,#achWin .ach-pent path{fill:none;stroke:#ff3a2a;stroke-width:2.6;stroke-linejoin:round}
+#achWin .ach-pent{color:#ff3a2a}
+#achWin .ach-pent circle,#achWin .ach-pent path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
 #achWin .ach-pent .th{stroke-width:1.2}
 #achWin .ach-tab.aby:hover{color:#ffc2b4;background:linear-gradient(#3e121a,#220a12)}
 #achWin .ach-tab.aby:hover .ach-pent{opacity:.55}
@@ -91,7 +92,8 @@ body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
 #achWin .ach-tab.aby.on span{color:#ffd0c4}
 #achWin .ach-tab.aby.on .ach-pent{opacity:.4}
 #achWin .ach-tab.aby.on em{color:#ffe7a8}
-#achWin .ach-tab.aby.on .ach-pent circle,#achWin .ach-tab.aby.on .ach-pent path{stroke:#ffd27a}
+/* Farbe ueber color: eine Regel ".on … path" laesst Chrome bei jedem .on im Spiel (Heldenwechsel) alle Pfade darunter neu rechnen */
+#achWin .ach-tab.aby.on .ach-pent{color:#ffd27a}
 #achWin .ach-body{flex:1;overflow-y:auto;min-height:0;padding:2px 6px 4px 2px}
 #achWin .ach-body::-webkit-scrollbar{width:6px}
 #achWin .ach-body::-webkit-scrollbar-thumb{background:linear-gradient(#7a3a5a,#4a2238);border-radius:3px}

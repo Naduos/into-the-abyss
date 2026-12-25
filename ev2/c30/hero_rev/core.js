@@ -148,9 +148,10 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
     for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(!h){ const B = baked(fig); h = svg._hb = {N:B.N, z:1, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n, par:L.p = (L.p || 0) + 1, mini:!!svg.closest('#heroSwitch')}; if(h.mini){ put(h, 0); h.vis = false; }   // Mini-Figuren der Heldenleiste (18 px): Standbild wie vor dem Umbau, Atmen ist dort nicht zu sehen
       if(!fig._hd && !fig._hq){ fig._hq = 1; job(hardG(fig)); } }
       if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
-      if(L.n % 8 === 0 || h.halb == null) h.halb = fig._bk.ruhig && !!svg.closest('.unit.player.idle'); if(h.halb && (L.n + h.par) % 2) continue;
+      if(L.n % 8 === 0 || h.halb == null) h.halb = fig._bk.ruhig && !!svg.closest('.unit.player.idle,.cpx-hero:not(.cur)'); if(h.halb && (L.n + h.par) % 2) continue;
       put(h, Math.floor(time(svg, fig) / fig.T * h.N) % h.N); }
     L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
+  const wach = () => { if(live){ live.n = -1; tick(); } };   // Buehne wieder sichtbar: gleich neu pruefen statt erst nach 8 Schritten
   function run(){ if(live || still() || typeof document === 'undefined') return; live = {list:document.getElementsByClassName('hr-fig'), n:0}; const e = document.getElementById('hrCss'); if(e) e.remove(); document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); }); tick(); }
   /* Figur anmelden: {key, T:Atemdauer s, hard:Muster harter Teile, face:Gruppen, breath(c, k), solve(c), lag, clips:{name:{D, tr, calm, ev}}, svg()} -> fertiges SVG (IDs fest; svgUid des Spiels macht sie je Exemplar eindeutig) */
   function reg(fig){ FIG[fig.key] = fig; fig._hd = fig._fc = fig._bk = null;   // nie die Zwischenspeicher einer kopierten Figur erben
@@ -182,5 +183,5 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   /* Standbild: Teile fest in Grundhaltung, nimmt nicht mehr am Takt teil (Echo, Symbole mit Filter) */
   function pose(html){ const d = document.createElement('div'); d.innerHTML = html; const svg = d.querySelector('svg'), fig = svg && FIG[svg.dataset.hr]; if(!fig) return html;
     const B = baked(fig); put({b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1}))}, 0); svg.classList.remove('hr-fig'); svg.removeAttribute('data-hr'); return svg.outerHTML; }
-  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, job, stop, run, pose, swap, FIG, still};
+  return {OL, n, R, uid, scope, mix, lt, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, tent, ang, rot, add, sub, len, on, ik, arms, tame, limb, elbow, elle, body, skirt, chain, val, frames, tracks, part, reg, play, soft, job, wach, stop, run, pose, swap, FIG, still};
 })();

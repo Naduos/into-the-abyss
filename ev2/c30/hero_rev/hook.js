@@ -64,7 +64,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
     const end = el._hrEnd || off() || !inCombat(), ms = HR6.play(svg, 'death', {end, ev:k => { say(u.spec, k, 1); fx(u, 'death', k); }}); hold(svg, 'death', 1e9); if(end) svg.classList.add('hr-gone'); else setTimeout(() => { if(u.dead) svg.classList.add('hr-gone'); }, ms); return true; }
   /* ---------- Ruhe ---------- */
   function rest(h){ const svg = svgOf(h); if(!svg || busy(svg)) return null; const c = Object.keys(FIG[svg.dataset.hr].clips).filter(k => !/^(death|morph|atk|cast|hurt|act$|out$)/.test(k)); if(!c.length) return null;
-    const l = c.length > 1 ? c.filter(k => k !== h._hrLast) : c, k = l[Math.floor(Math.random() * l.length)]; h._hrLast = k; HR6.soft(svg, k, () => { if(svgOf(h) === svg) play(h, k, {rank:1}); }); return null; }
+    const l = c.length > 1 ? c.filter(k => k !== h._hrLast) : c, k = l[Math.floor(Math.random() * l.length)]; h._hrLast = k; HR6.soft(svg, k, () => { if(svgOf(h) === svg && play(h, k, {rank:1}) && svg._hr && typeof TAKT !== 'undefined') TAKT.lauf(svg._hr.an); }); return null; }
   /* ---------- Angriff, Treffer ---------- */
   function strike(h, area){ if(!h || own.has(h.spec)) return; const n = performance.now(); if(n - (h._hrAtk || 0) < 260) return; if(play(h, area ? 'cast' : 'atk', {mute:1})) h._hrAtk = n; }
   function hurt(h, d){ const n = performance.now(); if(n - (h._hrHurt || 0) < 200) return; if(play(h, d >= h.maxHp * .15 ? 'hurtBig' : 'hurt', {mute:1})) h._hrHurt = n; }

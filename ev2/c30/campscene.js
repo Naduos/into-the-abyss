@@ -213,9 +213,9 @@ const citadel = u => { const r = R(71), O = '#120a10', BR = ['#ffe08a', '#e0a845
 const SC = {forest, night, mountain, desert, citadel};
 
 /* ============================== FEUER ==============================
-   Flammen wie von Hand gezeichnet: NF Bilder, die im Kreis laufen (nur Deckkraft, 12 Bilder/s). Jedes Bild besteht aus Zungen, an denen Wellen nach oben laufen; Kontur unter allen Zungen, dann die Flaechen.
+   Flammen wie von Hand gezeichnet: NF Bilder, die im Kreis laufen (ein Streifen, der bildweise weiterspringt, 12 Bilder/s). Jedes Bild besteht aus Zungen, an denen Wellen nach oben laufen; Kontur unter allen Zungen, dann die Flaechen.
    Box 200x170 wie bisher, Mitte x 100. by = Fuss der Flammen, k = Groesse, C = Farben [Kontur, aussen unten, aussen Spitze, Mitte, innen, Kern]. */
-const NF = 16, FD = 1.36;
+const NF = 16, FD = 1.36, FW = 280;   // FW = Breite eines Bildes im Filmstreifen (die Flamme ist hoechstens 150 breit)
 const FC = {forest:['#7e1c10', '#ff7a1e', '#e23a16', '#ffa42c', '#ffd452', '#fff6c0'], night:['#5a1650', '#ff7a2a', '#c03a8c', '#ffa03a', '#ffd25a', '#fff4c8'], mountain:['#7e1c10', '#ff7a1e', '#e8401a', '#ffac34', '#ffdc62', '#fffad0'], desert:['#8a1e10', '#ff8420', '#ea4416', '#ffb030', '#ffdc5a', '#fff8c4'], citadel:['#6e160e', '#ff6a1a', '#d83414', '#ff982a', '#ffcc4c', '#fff2b4']};
 const TON = [[0, 28, 120, 0, 1], [-21, 19, 84, 2.1, 1], [22, 20, 92, 4, 1], [-36, 13, 50, 1.2, 2], [38, 13, 54, 5.1, 2], [9, 17, 104, 3.2, 2]];
 const tongue = (cx, by, w, h, ph, m, t, kx) => { const n = 9, l = [], q = [], hh = h * (1 + .13 * Math.sin(TAU * m * t + ph) + .05 * Math.sin(TAU * (m + 1) * t + ph * 2)), cxo = (100 - cx) * .34;
@@ -227,8 +227,8 @@ const lick = (x0, y0, dy, s, t, b, sw) => { const u = (t + b) % 1; if(u > .72) r
 const flameCache = {};
 function flames(kind, by, k, u){ const key = kind + by + k; let g = flameCache[key]; if(!g){ const C = FC[kind]; g = []; for(let i = 0; i < NF; i++){ const t = i / NF, T = (sw, sh, dy) => TON.map(([x, w, h, ph, m]) => tongue(100 + x * k * sw, by + dy, w * k * sw, h * k * sh, ph, m, t, 1)).join('');
       const L0 = lick(98, by - 104 * k, 40 * k, 7.5 * k, t, 0) + lick(122, by - 74 * k, 44 * k, 5.6 * k, t, .42) + lick(80, by - 66 * k, 42 * k, 5 * k, t, .74), o = T(1, 1, 0) + L0;
-      g.push(`<g class="lg-f" style="animation-delay:${(i * FD / NF - FD).toFixed(3)}s"><path d="${o}" fill="${C[0]}" stroke="${C[0]}" stroke-width="4.600" stroke-linejoin="round"/><path d="${o}" fill="url(#FLo)"/><path d="${T(.72, .74, -1)}" fill="${C[3]}"/><path d="${T(.47, .52, -2)}" fill="${C[4]}"/><path d="${T(.26, .3, -3)}" fill="${C[5]}"/></g>`); } g = flameCache[key] = g.join(''); }
-  return `<defs><linearGradient id="${u}o" gradientUnits="userSpaceOnUse" x1="0" y1="${f(by)}" x2="0" y2="${f(by - 118 * k)}"><stop offset=".1" stop-color="${FC[kind][1]}"/><stop offset=".85" stop-color="${FC[kind][2]}"/></linearGradient></defs><g class="lg-fl" style="transform-origin:100px ${by}px">${g.replace(/#FLo/g, '#' + u + 'o')}</g>`; }
+      g.push(`<g class="lg-f" transform="translate(${i * FW})"><path d="${o}" fill="${C[0]}" stroke="${C[0]}" stroke-width="4.600" stroke-linejoin="round"/><path d="${o}" fill="url(#FLo)"/><path d="${T(.72, .74, -1)}" fill="${C[3]}"/><path d="${T(.47, .52, -2)}" fill="${C[4]}"/><path d="${T(.26, .3, -3)}" fill="${C[5]}"/></g>`); } g = flameCache[key] = g.join(''); }
+  return `<defs><linearGradient id="${u}o" gradientUnits="userSpaceOnUse" x1="0" y1="${f(by)}" x2="0" y2="${f(by - 118 * k)}"><stop offset=".1" stop-color="${FC[kind][1]}"/><stop offset=".85" stop-color="${FC[kind][2]}"/></linearGradient></defs><g class="lg-fl" style="transform-origin:100px ${by}px"><svg x="${100 - FW / 2}" y="${by - 220}" width="${FW}" height="250" viewBox="${100 - FW / 2} ${by - 220} ${FW} 250" style="overflow:hidden"><g class="lg-fs">${g.replace(/#FLo/g, '#' + u + 'o')}</g></svg></g>`; }
 /* Holzscheit von a nach b mit Rinde, Glutrissen und Schnittflaeche am Ende b */
 const wood = (x1, y1, x2, y2, w, O, c = ['#6e4630', '#4a2c20', '#d8a870'], b = 0) => { const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy), a = Math.atan2(dy, dx) * 57.296;
   return `<g transform="translate(${x1} ${y1}) rotate(${f(a)})">${form(`M0 ${-w}Q${f(l * .5)} ${f(-w - 1.5)} ${f(l)} ${-w}V${w}Q${f(l * .5)} ${f(w + 1)} 0 ${w}Q-4 0 0 ${-w}Z`, c[0], P(`M-6 ${f(w * .15)}H${f(l + 4)}V${w + 3}H-6Z`, c[1]) + L(`M${f(l * .2)} ${f(-w * .4)}H${f(l * .42)}M${f(l * .56)} ${f(-w * .55)}H${f(l * .8)}M${f(l * .34)} ${f(w * .5)}H${f(l * .56)}`, c[1], 1.6) + `<g class="lg-em" style="animation-delay:-${b}s">${L(`M4 ${f(-w * .2)}l7 3l6 -4l8 4M10 ${f(w * .6)}l8 -3l6 3`, '#ff8a2a', 2)}</g>`, O, 2.4)}<ellipse cx="${f(l)}" cy="0" rx="${f(w * .55)}" ry="${w}" fill="${c[2]}" stroke="${O}" stroke-width="2.200"/><ellipse cx="${f(l)}" cy="0" rx="${f(w * .26)}" ry="${f(w * .5)}" fill="none" stroke="${c[1]}" stroke-width="1.300"/></g>`; };
@@ -284,7 +284,7 @@ const CAMPBG = () => LAGER.bg(), CAMP_FIRE = () => LAGER.fire();
   const _cw = c3CampWait; c3CampWait = function(){ const r = _cw.apply(this, arguments); try { LAGER.place(); } catch(e){} return r; };
   setInterval(() => { try { if(S.phase === 'post' && document.querySelector('#roomScreen.cpx.show')) LAGER.place(); } catch(e){} }, 500); }
 { const st = document.createElement('style'); st.id = 'campSceneCss'; st.textContent = `
-.lg-f{opacity:0;animation:lgF 1.36s steps(1,end) infinite}@keyframes lgF{0%{opacity:1}6.25%{opacity:0}100%{opacity:0}}
+.lg-fs{animation:lgF 1.36s steps(16) infinite}@keyframes lgF{to{transform:translateX(-4480px)}}   /* ein Filmstreifen, eine Bewegung: 16 einzelne Ueberblendungen kosteten in jedem Bild Stilrechnung und je eine Ebene */
 .lg-core{animation:cpxHalo 1.7s ease-in-out infinite}.lg-em{animation:lgEm 2.4s ease-in-out infinite}@keyframes lgEm{0%,100%{opacity:.55}45%{opacity:1}70%{opacity:.75}}
 .lg-cd{animation:lgCd .9s ease-in-out infinite alternate}@keyframes lgCd{0%{transform:scale(1,1)}50%{transform:scale(.9,1.12)}100%{transform:scale(1.05,.94)}}
 .lg-fire>svg{overflow:visible;z-index:1}.lg-fire .cpx-emb{z-index:2;pointer-events:none}
@@ -302,5 +302,5 @@ svg:has(.czd-layer) .lg-sm{visibility:hidden}   /* mit Lagerdeko: Kleines an der
 #roomScreen[data-cl="0"] :is(.lg-l1,.lg-l2){display:none}#roomScreen[data-cl="1"] .lg-l2{display:none}#roomScreen[data-cl="0"] :is(.cpx-gl,.cpx-halo,.lg-core){animation:none}
 .lg-pool{transform-box:fill-box;transform-origin:center;animation:lgPool 1.36s steps(8) infinite}@keyframes lgPool{0%,100%{opacity:.72;transform:scale(1)}25%{opacity:1;transform:scale(1.03)}50%{opacity:.8;transform:scale(.985)}75%{opacity:.95;transform:scale(1.02)}}
 .lg-l2{animation:lgEm 2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.lg-f{animation:none}.lg-f:first-child{opacity:1}:is(.lg-core,.lg-em,.lg-cd,.lg-pool,.lg-l2,.cpx-emb i,.lg-smoke i){animation:none!important}}
+@media (prefers-reduced-motion:reduce){.lg-fs{animation:none}:is(.lg-core,.lg-em,.lg-cd,.lg-pool,.lg-l2,.cpx-emb i,.lg-smoke i){animation:none!important}}
 `; document.head.appendChild(st); }

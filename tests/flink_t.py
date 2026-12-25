@@ -1,0 +1,28 @@
+"""Gewandelte Hintergrund-Bewegung (TAKT.flink) liegt zu jedem Zeitpunkt dort, wo die SMIL-Fassung liegt; ausgetauschte Hintergruende fordern keine Bilder mehr an; hinter einem deckenden Raum steht die Buehne still und ist beim Schliessen sofort wieder da.
+  GAME=/tmp/x/g.html python3 tests/flink_t.py"""
+import asyncio, os, sys
+from playwright.async_api import async_playwright
+JS = r"""async () => { TAKT.on = false; const Q = [], leer = {}; const nim = (n, h) => { const d = document.createElement('div'); d.innerHTML = h; const s = d.querySelector('svg'); if(s && s.querySelector('animate,animateTransform,animateMotion')) Q.push([n, s.outerHTML]); };
+ const los = (n, f) => { try { nim(n, f()); } catch(e){ leer[n] = String(e).slice(0, 80); } }, um = f => () => '<svg class="abg" viewBox="0 0 1280 470" preserveAspectRatio="xMidYMid slice">' + f() + '</svg>';
+ for(const b in LAGER.SC) los('lager_' + b, () => LAGER.SC[b]('t' + b + '_')); for(const b in BIOME_VARS) for(const v of BIOME_VARS[b]) los('kampf_' + b + '_' + v.id, um(v.bg)); for(const b in BIOME_BG) if(!BIOME_VARS[b]) los('kampf_' + b, um(BIOME_BG[b]));
+ for(const b of ['forest', 'night', 'mountain', 'desert', 'citadel']) los('laden_' + b, () => SHOPX.scene(b, false)); for(const b in EVBG) los('ev1_' + b, EVBG[b]); for(const b in EVBG2) los('ev2_' + b, EVBG2[b]);
+ const o = []; for(const [n, h] of Q){ const w = document.createElement('div'); w.style.cssText = 'position:fixed;left:0;top:0;width:1280px;height:720px;z-index:99'; w.innerHTML = h + h; document.body.append(w); const [a, b] = [...w.children]; for(const s of [a, b]){ s.style.position = 'absolute'; s.style.left = s.style.top = 0; }
+  const E = s => [...s.querySelectorAll('*')].filter(e => e.getBBox && !e.closest('defs,clipPath,mask,pattern')), A = E(a), B = E(b); const U = s => [s, ...s.querySelectorAll('svg')], ua = U(a), ub = U(b), F = []; [...ua, ...ub].forEach(x => { SVGSVGElement.prototype.pauseAnimations.call(x); x.setCurrentTime(0); }); ub.forEach(x => { x._tt = 0; TAKT.flink(x); F.push(...x._fl); }); b._fl = F; b._lang = ub.every(x => x._lang); F.forEach(x => { x.pause(); x._d = x.effect.getTiming().delay; });
+  const beg = b._fl.map(x => x.currentTime); let mx = 0, wo = '', st = 0; for(let t = 0; t < 40; t += 1.3713){ [...ua, ...ub].forEach(x => x.setCurrentTime(t)); b._fl.forEach((x, i) => x.currentTime = beg[i] + t * 1000);
+   A.forEach((e, i) => { const p = e.getBoundingClientRect(), q = B[i].getBoundingClientRect(), d = Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y), Math.abs(p.right - q.right), Math.abs(p.bottom - q.bottom)); st++; if(d > mx){ mx = d; wo = e.tagName + ' t=' + t.toFixed(1) + ' ' + e.outerHTML.slice(0, 140); } }); }
+  o.push([n, b._fl.length, !!b._lang, +mx.toFixed(2), st, mx > .8 ? wo : '']); w.remove(); }
+ return [o, leer]; }"""
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND']); pg = await b.new_page(viewport={'width': 1280, 'height': 720}); await pg.goto('file://' + os.environ['GAME']); await pg.wait_for_timeout(5000)
+        o, leer = await pg.evaluate(JS); bad = [x for x in o if x[3] > .8]
+        print(len(o), 'Bilder,', sum(x[1] for x in o), 'gewandelte Teile,', sum(x[4] for x in o), 'Vergleiche, groesste Abweichung', max(x[3] for x in o), 'px'); [print('  30 je s:', x[0], x[1]) for x in o if not x[2]]
+        for x in bad: print('  !', x)
+        r = await pg.evaluate("""async () => { TAKT.on = true; const w = document.getElementById('wall'), d = document.createElement('div'); d.innerHTML = '<svg><g><rect width="9" height="9"/><animateTransform attributeName="transform" type="translate" values="0 0;900 0" dur="2s" repeatCount="indefinite"/></g></svg>'; const s = d.firstChild; w.append(s); await new Promise(r => setTimeout(r, 1500)); const an = s._fl && s._fl.map(a => a.playState).join(); s.remove(); await new Promise(r => setTimeout(r, 300)); const aus = s._fl && s._fl.map(a => a.playState).join(); w.append(s); await new Promise(r => setTimeout(r, 1500)); const wieder = s._fl && s._fl.map(a => a.playState).join(); s.remove(); return [an, aus, wieder]; }""")
+        print('laeuft / entfernt / zurueck', r, leer or '')
+        q = await pg.evaluate("""async () => { const W = ms => new Promise(r => setTimeout(r, ms)), st = document.getElementById('stage'), r = document.getElementById('roomScreen'), w = document.getElementById('wall'), t = document.getElementById('titleScreen'); st.style.display = 'block'; if(t) t.style.display = 'none';
+          const d = document.createElement('div'); d.innerHTML = '<svg><g><rect width="9" height="9"/><animateTransform attributeName="transform" type="translate" values="0 0;900 0" dur="2s" repeatCount="indefinite"/></g></svg>'; const s = d.firstChild; w.append(s); await W(1500);
+          const z = () => [getComputedStyle(w).visibility, s._fl.map(a => a.playState).join()].join(' '), o = [z()]; r.style.cssText = 'opacity:1;background:#123;display:block;transition:none'; r.classList.add('show'); await W(1300); o.push(z()); r.classList.remove('show'); await Promise.resolve(); await new Promise(requestAnimationFrame); o.push(z()); s.remove(); return o; }""")
+        print('offen / Raum davor / sofort nach dem Schliessen', q); r_ok = q == ['visible running', 'hidden idle', 'visible running']
+        ok = r_ok and o and sum(x[1] for x in o) and not bad and r == ['running', 'idle', 'running']; print('OK' if ok else 'FEHLER'); await b.close(); sys.exit(0 if ok else 1)
+asyncio.run(main())
