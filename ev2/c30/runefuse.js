@@ -66,27 +66,6 @@ function rfuseRender(){
   });
 }
 { const _rg = renderGemScreen; renderGemScreen = function(){ _rg.apply(this, arguments); try { rfuseRender(); } catch(e){ console.error('rfuse', e); } }; }
-/* Ergebnis-Animation (06.12.): wie die Gem-Fusion, aber die echten Runensteine der 5 gewaehlten Runen wirbeln zusammen
-   (gleichmaessig im Kreis verteilt), Ringe/Funken in der Seltenheitsfarbe der neuen Rune, Beschriftung "<Seltenheit> Rune".
-   Klang: Gem-Fusion + leiser, tiefer Stein-Akzent beim Verschmelzen. */
-{ const _ff = gxFuseFx; gxFuseFx = function(from, ng){ _ff(from, ng); if(!ng || !ng.rune || FASTFWD || !RUNE_TYPES[ng.type]) return;
-  const all = document.querySelectorAll('.gxfx'), fx = all[all.length - 1]; if(!fx) return;
-  const r = rfuseRar(ng), col = RARITY[r].color, k = GX_FX_SLOW, W = innerWidth, H = innerHeight, cx = W / 2, cy = H * 0.46, sc = Math.min(W / 1280, H / 720) || 1, n = from.length || 1;
-  fx.classList.add('rfusefx'); fx.style.setProperty('--gc', col);
-  fx.querySelectorAll('.gxfx-gem').forEach(e => e.remove());
-  from.forEach((f, i) => {
-    if(!f.g || !RUNE_TYPES[f.g.type]) return;
-    const el = document.createElement('div'); el.className = 'gxfx-gem rfuse-fly'; el.style.filter = `drop-shadow(0 0 6px ${RARITY[rfuseRar(f.g)].color}) drop-shadow(0 2px 2px rgba(0,0,0,.6))`; el.innerHTML = runeSVG(f.g, 46 * sc); fx.insertBefore(el, fx.querySelector('.gxfx-new'));
-    const a0 = -1.571 + i * 6.283 / n, ox = Math.cos(a0) * 130 * sc, oy = Math.sin(a0) * 130 * sc, a1 = a0 + 2.2, mx = Math.cos(a1) * 55 * sc, my = Math.sin(a1) * 55 * sc;
-    el.animate([
-      {transform:`translate(${f.x}px,${f.y}px) translate(-50%,-50%) scale(1) rotate(0deg)`, opacity:1},
-      {transform:`translate(${cx + ox}px,${cy + oy}px) translate(-50%,-50%) scale(1.4) rotate(70deg)`, opacity:1, offset:.45},
-      {transform:`translate(${cx + mx}px,${cy + my}px) translate(-50%,-50%) scale(1.1) rotate(200deg)`, opacity:1, offset:.8},
-      {transform:`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(.3) rotate(300deg)`, opacity:0}
-    ], {duration:820 * k, delay:i * 30 * k, easing:'cubic-bezier(.5,0,.6,1)', fill:'both'});
-  });
-  const sm = fx.querySelector('.gxfx-lbl small'); if(sm){ sm.textContent = `${rfuseName(r)} Rune`; sm.style.color = col; }
-  setTimeout(() => { try { AUDIO.sfx('runefusestone'); } catch(e){} }, 800 * k); }; }
 /* Stein-Akzent: dumpfer, tiefer Aufschlag + kurzes Steinknirschen (Tiefpass, keine hohen Toene). Pegel unter 'fuse'. */
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
     if(n !== 'runefusestone') return _sfx.apply(this, arguments);

@@ -38,8 +38,8 @@
 .cbu-dr .cback{box-shadow:0 0 0 1px #0b0612,0 2px 5px rgba(0,0,0,.6)}.cbu-dr .cback.dim{filter:grayscale(.75) brightness(.5)}
 .cbu-dr .cbu-eqb.sm{margin-left:6px}
 /* Toast: eine Zeile ueber die volle Breite unter dem Achievement-Text, alles vertikal mittig */
-.ach-tst:has(.cbu-tst){flex-wrap:wrap}
-.cbu-tst{flex:1 0 100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;margin-top:2px;padding:7px 8px;border-radius:8px;background:rgba(10,6,18,.5);border:1px solid rgba(200,168,96,.28)}
+.ach-tst .cbu-tst{position:relative;margin:4px 0 4px -34px}
+.cbu-tst{flex:none;box-sizing:border-box;display:flex;align-items:center;gap:10px;margin-top:2px;padding:7px 8px;border-radius:8px;background:rgba(10,6,18,.5);border:1px solid rgba(200,168,96,.28)}
 .cbu-tst .cback{flex:none;box-shadow:0 0 0 1px #0b0612,0 0 5px color-mix(in srgb,var(--cbglow,#b88cff) 45%,transparent)}
 .cbu-tst i{font-style:normal;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1}
 .cbu-tst i small{font:600 8.5px Cinzel,serif;letter-spacing:.6px;color:#b89c60;text-transform:uppercase;white-space:nowrap}

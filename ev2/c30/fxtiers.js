@@ -39,23 +39,20 @@ function fxtChord(ms, o = {}){   // weicher Abschluss-Akkord, gestaffelt
 /* ---------- Stil ---------- */
 if(!document.getElementById('fxtCss')){ const st = document.createElement('style'); st.id = 'fxtCss'; st.textContent = `
 .fxt-g{pointer-events:auto!important;cursor:pointer}
-.fxt-glow{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,var(--gc) 0,transparent 62%);opacity:.0;transition:background .12s}
 .fxt-core{position:absolute;width:0;height:0}
 .fxt-seg{position:absolute;left:-92px;top:-92px;width:184px;height:184px;overflow:visible;transform:rotate(-90deg)}
 .fxt-seg circle{fill:none;stroke-linecap:round}
 .fxt-seg .bg{stroke:rgba(255,255,255,.09);stroke-width:7}
 .fxt-seg .k{stroke:#0a0614;stroke-width:9;stroke-dasharray:0 1;opacity:0}
-.fxt-seg .s{stroke-width:5;stroke-dasharray:0 1;filter:drop-shadow(0 0 5px currentColor)}
+.fxt-seg .s{stroke-width:5;stroke-dasharray:0 1}
 .fxt-seg .hl{stroke:#fff;stroke-opacity:.45;stroke-width:1.4;stroke-dasharray:0 1}
-.fxt-gm{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 0 16px var(--gc)) drop-shadow(0 0 4px rgba(255,255,255,.7))}
+.fxt-gm{position:absolute;transform:translate(-50%,-50%)}
 .fxt-gm svg{display:block}
-.fxt-snap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:3px solid var(--gc);box-shadow:0 0 18px var(--gc),inset 0 0 14px var(--gc);opacity:0}
-.fxt-lb{position:absolute;left:0;top:104px;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.fxt-lb small{display:block;font:800 13px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gc);text-shadow:0 0 8px var(--gc),0 2px 3px #000;transition:color .1s}
+.fxt-lb{position:absolute;left:0;top:134px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.fxt-lb small{display:block;font:800 13px Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gc);text-shadow:0 2px 3px #000;transition:color .1s}
 .fxt-lb b{display:block;margin-top:4px;font:800 20px Cinzel,serif;color:#fff;text-shadow:0 2px 6px #000;opacity:0}
 .fxt-pz{position:absolute;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;opacity:0;
   background:conic-gradient(#ff6a6a,#ffd36a,#8aff7a,#6ae0ff,#8a7aff,#ff7ae0,#ff6a6a);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 66%,transparent 68%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 66%,transparent 68%)}
-.fxt-pzr{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;border:3px solid #fff;opacity:0;box-shadow:0 0 18px #c8b8ff}
 /* ----- Score ----- */
 .fxs{position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,rgba(22,14,30,.86),rgba(4,2,8,.94) 70%);cursor:pointer;opacity:0;transition:opacity .3s}
 .fxs.on{opacity:1}
@@ -126,27 +123,20 @@ function fxtGemFx(from, ng){
   const timers = [], anims = [], at = (ms, f) => timers.push(setTimeout(f, ms)), A = (el, kf, o) => { const a = el.animate(kf, o); anims.push(a); return a; };
   /* Zeitplan: Einflug 420 ms, je Stufe 200..230 ms, Prismatic +420 ms, Halten 260 ms, Landung 320 ms */
   const FLY = 420, ST = T >= 5 ? 215 : 200, PZ = T >= 6 ? 420 : 0, HOLD = 260, LAND = 320, END = FLY + T * ST + PZ + HOLD + LAND;
-  fx.innerHTML = `<div class="gxfx-dim"></div><div class="fxt-glow" style="left:${cx}px;top:${cy}px"></div>`;
+  fx.innerHTML = `<div class="gxfx-dim"></div>`;
   A(fx.querySelector('.gxfx-dim'), [{opacity:0}, {opacity:1, offset:.1}, {opacity:1, offset:.86}, {opacity:0}], {duration:END, fill:'forwards'});
-  const glow = fx.querySelector('.fxt-glow');
-  from.forEach((f, i) => {
-    const el = document.createElement('div'); el.className = 'gxfx-gem'; const oc = gemColor(f.g); el.style.setProperty('--oc', oc); el.innerHTML = gxGemShape(oc, 38 * sc); fx.appendChild(el);
-    const a0 = i * 2.094 - 1.571, ox = Math.cos(a0) * 100 * sc, oy = Math.sin(a0) * 100 * sc;
-    A(el, [{transform:`translate(${f.x}px,${f.y}px) translate(-50%,-50%) scale(1) rotate(0deg)`, opacity:1},
-      {transform:`translate(${cx + ox}px,${cy + oy}px) translate(-50%,-50%) scale(1.4) rotate(160deg)`, opacity:1, offset:.6},
-      {transform:`translate(${cx}px,${cy}px) translate(-50%,-50%) scale(.3) rotate(360deg)`, opacity:0}], {duration:FLY, easing:'cubic-bezier(.5,0,.6,1)', fill:'forwards'});
-  });
+  RFX.fuse(fx, from.map(f => ({x:f.x, y:f.y, html:f.g.tier >= 6 ? prismGemShape(40 * sc) : gemSVG(f.g, 40 * sc)})), cx, cy, sc, FLY, a => anims.push(a));
   try { AUDIO.sfx('swirl', {d:.45}); } catch(e){}
   /* Mitte: Segmentring (eine Stufe je Segment, zeichnet sich wie die Modifier-Risse), Edelstein, Einrast-Ring, Beschriftung */
   const core = document.createElement('div'); core.className = 'fxt-core'; core.style.left = cx + 'px'; core.style.top = cy + 'px'; core.style.transform = `scale(${sc})`; fx.appendChild(core);
   const R = 80, gap = .035, segL = 1 / T - gap;
   const seg = k => { const off = -(k - 1) / T - gap / 2; return `stroke-dasharray="0 1" data-len="${segL.toFixed(4)}" stroke-dashoffset="${off.toFixed(4)}"`; };
-  core.innerHTML = `<div class="fxt-pz"></div><div class="fxt-pzr"></div><div class="fxt-pzr"></div>
+  core.innerHTML = `<div class="fxt-pz"></div>
     <svg class="fxt-seg" viewBox="-92 -92 184 184"><circle r="${R}" class="bg" pathLength="1"/>
       ${Array.from({length:T}, (_, i) => `<circle r="${R}" pathLength="1" class="k" ${seg(i + 1)}/><circle r="${R}" pathLength="1" class="s" ${seg(i + 1)} style="color:${fxtGemCol(i + 1)};stroke:${fxtGemCol(i + 1)}"/><circle r="${R - 1.2}" pathLength="1" class="hl" ${seg(i + 1)}/>`).join('')}</svg>
-    <div class="fxt-snap"></div><div class="fxt-gm"></div>
+    <div class="fxt-gm"></div>
     <div class="fxt-lb"><small></small><b>${ng.fleeting ? 'Fleeting ' : ''}${GEM_TYPES[ng.type].name} Gem</b></div>`;
-  const gm = core.querySelector('.fxt-gm'), snap = core.querySelector('.fxt-snap'), lbS = core.querySelector('.fxt-lb small'), lbB = core.querySelector('.fxt-lb b');
+  const gm = core.querySelector('.fxt-gm'), lbS = core.querySelector('.fxt-lb small'), lbB = core.querySelector('.fxt-lb b');
   A(core.querySelector('.fxt-seg'), [{opacity:0, transform:'rotate(-90deg) scale(.6)'}, {opacity:1, transform:'rotate(-90deg) scale(1)'}], {duration:260, delay:FLY - 140, fill:'both', easing:'cubic-bezier(.2,.8,.3,1)'});
   /* Tonleiter (Dur-Pentatonik, endet unter 80) */
   const NOTES = [60, 64, 67, 69, 72, 76];
@@ -155,16 +145,13 @@ function fxtGemFx(from, ng){
     fx.style.setProperty('--gc', col);
     gm.innerHTML = pz && typeof prismGemShape === 'function' ? prismGemShape(80) : gemSVG(Object.assign({}, ng, {tier:k, id:'fxt' + k}), 80);
     lbS.textContent = RARITY[FXT_RAR[k - 1]].name; lbS.className = pz ? 'pz-txt' : '';
-    A(gm, [{transform:'translate(-50%,-50%) scale(1.28) rotate(-6deg)', filter:`brightness(1.9) drop-shadow(0 0 22px ${col})`}, {transform:'translate(-50%,-50%) scale(.96) rotate(1deg)', offset:.55}, {transform:'translate(-50%,-50%) scale(1) rotate(0deg)', filter:`brightness(1) drop-shadow(0 0 16px ${col})`}], {duration:ST + 40, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
+    A(gm, [{transform:'translate(-50%,-50%) scale(1.3) rotate(-7deg)'}, {transform:'translate(-50%,-50%) scale(.95) rotate(1deg)', offset:.55}, {transform:'translate(-50%,-50%) scale(1)'}], {duration:ST + 40, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
     A(lbS, [{transform:'scale(1.3)', opacity:.4}, {transform:'scale(1)', opacity:1}], {duration:180, easing:'ease-out', fill:'forwards'});
-    A(snap, [{transform:'scale(1.45)', opacity:0}, {transform:'scale(1.02)', opacity:.95, offset:.45}, {transform:'scale(.92)', opacity:0}], {duration:ST + 60, easing:'cubic-bezier(.3,.7,.4,1)'});
-    A(glow, [{opacity:.55, transform:'scale(1.12)'}, {opacity:.32, transform:'scale(1)'}], {duration:ST + 80, fill:'forwards'});
+    RFX.ringW(core, 0, 0, .78 + k * .035, ST + 190, 0, a => anims.push(a));
     core.querySelectorAll(`.fxt-seg circle[data-len]`).forEach((c, i) => { if(Math.floor(i / 3) !== k - 1) return; const L = c.dataset.len;
       if(c.classList.contains('k')) c.style.opacity = 1;
       A(c, [{strokeDasharray:`0 1`}, {strokeDasharray:`${L} ${1 - L}`}], {duration:Math.round(ST * .8), easing:'ease-out', fill:'forwards'}); });
-    const n = 6 + k; for(let i = 0; i < n; i++){ const sp = document.createElement('i'); sp.className = 'gxfx-spark'; core.appendChild(sp);
-      const a = (i / n + k * .13) * 6.283, d = 70 + (i % 3) * 22 + k * 6, c2 = pz ? `hsl(${(i * 360 / n) | 0},90%,72%)` : col; sp.style.boxShadow = `0 0 10px 3px ${c2}`;
-      A(sp, [{transform:'translate(0,0) scale(1)', opacity:1}, {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity:0}], {duration:420 + (i % 4) * 50, easing:'cubic-bezier(.1,.8,.3,1)', fill:'forwards'}); }
+    if(k === T || k >= 4) for(let i = 0; i < 3; i++){ const a = (i / 3 + k * .13) * 6.283, d = 96 + k * 2; RFX.put(core, 'c_gstar', [[0, Math.cos(a) * 60, Math.sin(a) * 60, 0, .1, 0, 'cubic-bezier(.15,.8,.3,1)'], [.35, Math.cos(a) * d, Math.sin(a) * d, 30, .9, 1], [1, Math.cos(a) * (d + 12), Math.sin(a) * (d + 12), 90, .1, 0]], 420, {raw:1}).getAnimations().forEach(x => anims.push(x)); }
     fxtTone(NOTES[k - 1], {v:.045 + k * .003, dur:k === T ? .55 : .3});
   };
   at(FLY - 60, () => { A(gm, [{opacity:0}, {opacity:1}], {duration:120, fill:'forwards'}); });
@@ -173,7 +160,7 @@ function fxtGemFx(from, ng){
   if(T >= 6) at(tEnd - 40, () => {   // Prismatic-Abschluss: Regenbogenring dreht ein, zwei weisse Wellen, weicher Akkord
     const pz = core.querySelector('.fxt-pz');
     A(pz, [{opacity:0, transform:'scale(.5) rotate(0deg)'}, {opacity:1, transform:'scale(1.05) rotate(200deg)', offset:.4}, {opacity:.85, transform:'scale(1) rotate(420deg)'}], {duration:PZ + HOLD + 100, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards'});
-    core.querySelectorAll('.fxt-pzr').forEach((r, i) => A(r, [{transform:'scale(.4)', opacity:.9}, {transform:`scale(${2.1 + i * .6})`, opacity:0}], {duration:650 + i * 120, delay:i * 110, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'}));
+    for(const i of [0, 1]) RFX.ringW(core, 0, 0, .98, 560 + i * 80, i * 150, a => anims.push(a));
     A(gm, [{transform:'translate(-50%,-50%) scale(1)'}, {transform:'translate(-50%,-50%) scale(1.22)', offset:.35}, {transform:'translate(-50%,-50%) scale(1.1)'}], {duration:PZ, easing:'ease-out', fill:'forwards'});
     fxtChord([67, 72, 76, 79], {v:.03, st:.06, dur:1.2});
   });
@@ -183,12 +170,11 @@ function fxtGemFx(from, ng){
     const t2 = document.querySelector(`#gsBag .gxt[data-id="${ng.id}"]`), tr = t2 ? t2.getBoundingClientRect() : null;
     const land = tr ? `translate(${tr.left + 25 - cx}px,${tr.top + tr.height / 2 - cy}px) scale(${.4 * sc})` : `scale(${.8 * sc})`;
     A(core, [{transform:`translate(0,0) scale(${sc})`, opacity:1}, {transform:land, opacity:.85, offset:.9}, {transform:land, opacity:0}], {duration:LAND, easing:'cubic-bezier(.5,0,.7,1)', fill:'forwards'});
-    A(glow, [{opacity:.32}, {opacity:0}], {duration:LAND, fill:'forwards'});
   });
   let done = false;
   const finish = () => { if(done) return; done = true; timers.forEach(clearTimeout); anims.forEach(a => { try { a.cancel(); } catch(e){} }); fx.remove();
     const t2 = document.querySelector(`#gsBag .gxt[data-id="${ng.id}"]`); const col = fxtGemCol(T);
-    if(t2){ t2.style.opacity = ''; t2.animate([{boxShadow:`0 0 0 2px ${col}, 0 0 30px ${col}`}, {boxShadow:'0 0 0 0 transparent'}], {duration:700}); }
+    if(t2){ t2.style.opacity = ''; t2.animate([{transform:'scale(1.12)'}, {transform:'scale(.97)', offset:.5}, {transform:'none'}], {duration:320, easing:'ease-out'}); }
     else if(tile) tile.style.opacity = ''; };
   fx.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); finish(); });
   at(END, finish);

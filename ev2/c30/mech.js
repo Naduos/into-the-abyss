@@ -423,7 +423,7 @@ const C3_BOSS_THR = {};   // Boss-Key -> eigene Lock-Schwellen in % (z. B. b_omm
 function c3BossThr(e){ if(!e || e.hero || !e.boss) return null; const k = e.key === 'b_khepri' ? 'khepri' : e.key;
   if(C3_BOSS_THR[k]) return C3_BOSS_THR[k];
   if(BOSS_PHASES[k]) return [200 / 3, 100 / 3]; if(k === 'aegis') return [50]; return null; }
-const C3_BOSS_COL = {khepri:['#ffb84a', '#2a1404'], b_khepri:['#ffb84a', '#2a1404'], boss:['#ff4a4a', '#1a0404'], aegis:['#7ad0ff', '#04121e']};
+/* Bossfarben: restfx_art.js (COLR) */
 function c3BossChainSvg(T){                                           // je Schwelle: kurze Kette über die Leiste + Vorhängeschloss davor; gelegentlich Glanz-Wisch + Glitzern
   const geo = (m) => {                                                  // m = true: weiße Maske für den Glanz
     const K = m ? '#fff' : '#12051c', IR = m ? '#fff' : 'url(#bsIr)', GD = m ? '#fff' : 'url(#bsGd)', LK = m ? '#fff' : 'url(#bsLk)', KH = m ? '#fff' : 'url(#bsKh)';
@@ -472,24 +472,8 @@ function c3BossChainBreak(e, i, t){
 }
 async function c3BossPhaseFx(e, quick){                                // Kettenbruch: kurz zum Boss heranzoomen, Abdunkeln, Ringe/Funken in Boss-Farbe (ohne Text)
   if(gxOff() || !e || !e.el || FASTFWD) return;
-  const [c1, c2] = C3_BOSS_COL[e.key] || ['#b47cff', '#14061e'];
-  const sp = e.el.querySelector('.sprite') || e.el, r = sp.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .55;
-  const T = 1350, L = document.createElement('div'); L.className = 'c3bph'; L.style.cssText = `--c1:${c1};--c2:${c2};--x:${cx}px;--y:${cy}px`;
-  L.innerHTML = `<div class="c3bph-dark"></div><div class="c3bph-ring"></div><div class="c3bph-ring r2"></div><div class="c3bph-core"></div>`;
-  document.body.appendChild(L);
-  L.querySelector('.c3bph-dark').animate([{opacity:0}, {opacity:1, offset:.2}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-in-out', fill:'forwards'});
-  L.querySelectorAll('.c3bph-ring').forEach((g, k) => g.animate([{transform:'translate(-50%,-50%) scale(.15)', opacity:0}, {opacity:1, offset:.12}, {transform:'translate(-50%,-50%) scale(2.8)', opacity:0}], {duration:820, delay:180 + k * 170, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both'}));
-  L.querySelector('.c3bph-core').animate([{transform:'translate(-50%,-50%) scale(.2)', opacity:0}, {transform:'translate(-50%,-50%) scale(1.1)', opacity:.85, offset:.3}, {transform:'translate(-50%,-50%) scale(1.5)', opacity:0}], {duration:820, delay:120, fill:'both'});
-  sp.animate([{filter:'none'}, {filter:`brightness(.5) drop-shadow(0 0 10px ${c1})`, offset:.2}, {filter:`brightness(1.45) drop-shadow(0 0 20px ${c1})`, offset:.45}, {filter:'none'}], {duration:T, easing:'ease-in-out'});
-  const ar = document.getElementById('arena');
-  if(ar){ const ab = ar.getBoundingClientRect(), z = typeof stageScale === 'function' ? stageScale() : 1;
-    ar.style.transformOrigin = `${(cx - ab.left) / z}px ${(cy - ab.top) / z}px`;
-    ar.animate([{transform:'scale(1)'}, {transform:'scale(1.06)', offset:.28}, {transform:'scale(1.06)', offset:.68}, {transform:'scale(1)'}], {duration:T, easing:'cubic-bezier(.45,0,.3,1)'});
-    setTimeout(() => { ar.style.transformOrigin = ''; }, T + 30); }
-  setTimeout(() => krSpark(cx, cy, [c1, '#ffffff', '#b47cff'], 18, {spread:6.28, dist:80, sz:3.4, dur:760}), 260);
-  setTimeout(() => krSpark(cx, cy, [c1, '#e0c8ff'], 10, {spread:6.28, dist:120, sz:2.4, dur:820}), 420);
+  RFX.phase(e);      // Bild und Klang: restfx.js
   await sleep(quick ? 700 : 1000);
-  setTimeout(() => L.remove(), T);
 }
 /* Boss-Schwellen: ein einzelner Schaden kann den Boss nicht unter die nächste Kette bringen (auch Debuffs) */
 function c3BossCapAt(t, hp){ const T = c3BossThr(t); if(!T || t.dead) return null; for(const x of T){ const v = Math.floor(t.maxHp * x / 100); if(hp > v) return v; } return null; }
@@ -916,26 +900,11 @@ try { const sp = SPECS.eldritch.find(x => x.id === 'tidecaller'); if(sp && !/50%
     if(!nu) return p;
     nu.classList.remove('summoned');
     try { fitEnemySide(); } catch(e){}
+    { const g = S.enemies.find(o => o.el === nu); if(g) try { RFX.summon(g, kind, leader); } catch(e){ console.warn('rfx', e); } }      // vor dem Zusammenrücken vermessen
     const z1 = parseFloat(side.style.scale) || 1, D = 620, EZ = 'cubic-bezier(.33,.9,.32,1)';
     if(Math.abs(z1 - z0) > .001) side.animate([{scale:String(z0)}, {scale:String(z1)}], {duration:D, easing:EZ});
     for(const x of kids0){ if(!x.isConnected) continue; const dx = off0.get(x) - x.offsetLeft; if(Math.abs(dx) < 1) continue;
       x.animate([{translate:`${dx}px 0`}, {translate:'0 0'}], {duration:D, easing:EZ}); }
-    const col = (C3_BOSS_COL[leader && leader.key] || ['#b47cff'])[0];
-    const sp = nu.querySelector('.sprite');
-    const pt = document.createElement('div'); pt.className = 'c3sum'; pt.style.setProperty('--c', col);
-    pt.innerHTML = `<div class="c3sum-glow"></div><svg class="c3sum-ring" viewBox="0 0 120 40"><ellipse cx="60" cy="20" rx="56" ry="17" fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="7 5"/><ellipse cx="60" cy="20" rx="42" ry="12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 6"/></svg>`;
-    (sp || nu).appendChild(pt);
-    pt.animate([{transform:'translateX(-50%) scale(0,.2)', opacity:0}, {transform:'translateX(-50%) scale(1.1,1)', opacity:1, offset:.18}, {transform:'translateX(-50%) scale(1,1)', opacity:1, offset:.75}, {transform:'translateX(-50%) scale(.2,.15)', opacity:0}], {duration:1250, easing:'ease-out', fill:'forwards'});
-    setTimeout(() => pt.remove(), 1300);
-    const svg = sp && sp.querySelector(':scope > svg');
-    if(svg){ const hh = svg.getBoundingClientRect().height / (parseFloat(side.style.scale) || 1) || 120;   // steigt aus dem Portal: was unter dem Boden ist, bleibt verborgen
-      svg.animate([{clipPath:`inset(-60% -60% ${hh}px -60%)`, transform:`translateY(${hh}px)`, filter:`brightness(2.2) drop-shadow(0 0 14px ${col})`},
-        {clipPath:`inset(-60% -60% ${hh * .12}px -60%)`, transform:`translateY(${hh * .12}px)`, filter:`brightness(1.5) drop-shadow(0 0 10px ${col})`, offset:.7},
-        {clipPath:'inset(-60% -60% 0px -60%)', transform:'translateY(0)', filter:'none'}], {duration:820, delay:200, easing:'cubic-bezier(.3,.75,.35,1)', fill:'backwards'}); }
-    [...nu.children].filter(x => x !== sp).forEach(x => x.animate([{opacity:0}, {opacity:1}], {duration:320, delay:600, fill:'backwards'}));
-    if(leader && leader.el){ const ls = leader.el.querySelector('.sprite'); if(ls) ls.animate([{filter:'none'}, {filter:`brightness(1.5) drop-shadow(0 0 12px ${col})`, offset:.35}, {filter:'none'}], {duration:700}); }
-    setTimeout(() => { try { const r = (sp || nu).getBoundingClientRect(); krSpark(r.left + r.width / 2, r.bottom - 8, [col, '#ffffff', col], 14, {spread:1.2, dir:-Math.PI / 2, dist:70, sz:2.6, grav:-2, dur:900}); } catch(e){} }, 220);
-    try { AUDIO.sfx('whoosh', {d:.5, v:.16}); } catch(e){}
     await p; await sleep(650);
   }; }
 /* 30.11. nachts */

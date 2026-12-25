@@ -119,7 +119,7 @@ const CITFX = (() => {
       case 'zap': for(let i = 0; i < (o.needle ? 2 : 5); i++) K.noise(t + i * .03 + Math.random() * .015, .02, 1500, 1.2, .04); K.tone('square', 95, t, .008, .18); break;
       case 'steam': K.noise(t, .35, 2200, .7, .035, 'bandpass', .03); K.tone('sine', 160, t, .03, .15, 90); break;
       case 'throw': { const f = K.noise(t, .2, 500, 1.2, .03); f.frequency.linearRampToValueAtTime(1100, t + .18); break; }
-      case 'ratchet': for(let i = 0; i < 6; i++){ K.noise(t + i * .05, .018, 1200, 3, .035); K.tone('triangle', 420, t + i * .05, .012, .03); } K.noise(t + .3, .3, 2000, .7, .025, 'bandpass', .03); break;
+
     }
   } catch(x){} }
   function deathSnd(v){ const ax = A(); if(!ax) return; try {
@@ -189,15 +189,6 @@ const CITFX = (() => {
   { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
       if(n === 'death' && (DYING || (o && o.b === 'citadel'))){ deathSnd(DYING ? (DEATH[DYING] || {}).v : 'heavy'); return; }
       return _sfx.apply(this, arguments); }; }
-  { const _sm = summonMinion; summonMinion = async function(leader, kind){
-      const before = new Set(S.enemies || []); const p = _sm.apply(this, arguments);
-      try { if(kind === 'drone' && !off()){ const g = (S.enemies || []).find(o => !before.has(o)); if(g) setTimeout(() => summonFx(g), 30); } } catch(x){}
-      return p; }; }
-  function summonFx(g){ if(off() || !g.el) return; const r = rect(spr(g)); if(!r) return; const z = r.height / 108, L = layer(1000), cx = r.left + r.width / 2, cy = r.top + r.height * .55;
-    note('summon', 'drone'); snd('ratchet');
-    for(let i = 0; i < 4; i++) pop(L, IMG.puff(1.1, '#eef0f4'), cx + (i - 1.5) * 16 * z, cy + 10 * z, T(700), {s0:.5, s1:1.6, dy:-26 * z, delay:T(i * 50)});
-    for(let i = 0; i < 3; i++) pop(L, IMG.spark(.9), cx + (i - 1) * 18 * z, cy - 10 * z, T(360), {dx:(i - 1) * 14 * z, dy:-10 * z, delay:T(120 + i * 60)});
-    const gd = div(L, IMG.gear(1.4, '#e0a845', 10), cx, cy); gd.animate([{transform:`translate(${cx}px,${cy}px) scale(.3) rotate(0deg)`, opacity:1}, {transform:`translate(${cx}px,${cy}px) scale(1.6) rotate(200deg)`, opacity:0}], {duration:T(520), fill:'forwards'}); }
   /* Absicht: rust:n */
   { const _ih = intentHTML; intentHTML = function(e){ const r = _ih.apply(this, arguments);
       try { const it = e && e.intent; if(!it || !it.rust || e.frozen || e.mindStun) return r;
@@ -207,5 +198,5 @@ const CITFX = (() => {
         r.tipHtml += `<div class="tl"><span class="ti">${icon}</span><span>${text}</span></div>`; r.tip += (r.tip.endsWith(': ') ? '' : ', ') + text.replace(/<[^>]+>/g, '');
       } catch(x){}
       return r; }; }
-  return {log, keyOf, deathFx, summonFx, snd, deathSnd, DEATH};
+  return {log, keyOf, deathFx, snd, deathSnd, DEATH};
 })();

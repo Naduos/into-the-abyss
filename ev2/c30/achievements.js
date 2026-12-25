@@ -214,13 +214,6 @@ function achCalm(){
   return true;
 }
 function achToast(d){ ACH.q.push(d); achToastTick(); }
-/* sichtbare Zaehler/Knoepfe unten rechts (Draw/Discard, End Turn, Energie) frei lassen: Stapel sitzt dann darueber */
-function achToastPos(box, stage){
-  try { const sr = stage.getBoundingClientRect(), k = sr.height / (stage.offsetHeight || sr.height) || 1; let top = sr.bottom;
-    for(const q of ['#drawPile', '#discardPile', '#endTurn', '#energy', '#energyOrb', '.ar-continue', '#rewardGo']){ const e = document.querySelector(q); if(!e || !e.offsetParent) continue;
-      const r = e.getBoundingClientRect(); if(r.width && r.height && r.right > sr.right - 330 * k && r.bottom > sr.bottom - 260 * k) top = Math.min(top, r.top); }
-    box.style.bottom = Math.round((sr.bottom - top) / k + 16) + 'px'; } catch(e){ box.style.bottom = ''; }
-}
 /* Ziel des Fluges: Hauptmenue-Knopf, im Run (Karte und Kampf) das Medaillen-Symbol neben Stats */
 function achFlyTarget(){
   const vis = q => { const e = document.querySelector(q); return e && e.getBoundingClientRect().width ? e : null; };
@@ -234,35 +227,32 @@ function achFly(el, done){
     el.classList.add('fly');
     setTimeout(() => { try {
       if(!el.isConnected || !tg.isConnected) return done(false);
-      const a = ic.getBoundingClientRect(), b = tg.getBoundingClientRect(), er = el.getBoundingClientRect();
-      const dx = (b.left + b.width / 2 - a.left - a.width / 2) / k, dy = (b.top + b.height / 2 - a.top - a.height / 2) / k;
-      el.style.transformOrigin = ((a.left + a.width / 2 - er.left) / k) + 'px ' + ((a.top + a.height / 2 - er.top) / k) + 'px';
-      const an = el.animate([{transform:'translate(0,0) scale(1)', opacity:1}, {transform:`translate(${dx * .45}px,${dy * .45 - 36}px) scale(.8)`, opacity:1, offset:.45}, {transform:`translate(${dx}px,${dy}px) scale(.2)`, opacity:.25}],
-        {duration:820, easing:'cubic-bezier(.45,0,.7,.8)', fill:'forwards'});
+      const a = ic.getBoundingClientRect(), b = tg.getBoundingClientRect(), dx = (b.left + b.width / 2 - a.left - a.width / 2) / k, dy = (b.top + b.height / 2 - a.top - a.height / 2) / k;
+      const an = ic.animate(RFX.RM.matches ? [{opacity:1}, {opacity:0}] : [{transform:'none', opacity:1, easing:'cubic-bezier(.3,0,.5,1)'}, {transform:'scale(1.14) rotate(-8deg)', opacity:1, offset:.22, easing:'cubic-bezier(.5,0,.7,.8)'}, {transform:`translate(${dx * .6}px,${dy * .6 + 14}px) scale(.8) rotate(6deg)`, opacity:1, offset:.62}, {transform:`translate(${dx}px,${dy}px) scale(.3)`, opacity:.6}], {duration:680, fill:'forwards'});   // nur die Medaille fliegt, die Tafel ist schon weg
       an.onfinish = () => { achPulse(tg); done(true); };
-    } catch(e){ done(false); } }, 230);
+    } catch(e){ done(false); } }, 200);
   } catch(e){ done(false); }
 }
 /* 08.12. Nutzer: Datum fest englisch ("Dec 8, 2026"), unabhaengig vom Browser-Locale */
 const ACH_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function achDate(ts){ const d = new Date(ts); return isNaN(d) ? '' : `${ACH_MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; }
 /* 08.12. Nutzer: hoechstens 3 Popups gleichzeitig; weitere warten, bis eins verschwunden ist */
-const ACH_TST_MAX = 3;
+const ACH_TST_MAX = () => achInFight() ? 2 : 3;      // im Kampf höchstens zwei, damit die Anzeigen der Helden frei bleiben
 ACH.live = 0;
 function achToastTick(){
   clearTimeout(ACH.qT); ACH.qT = 0; if(!ACH.q.length) return;
   if(ACH.live && !document.querySelector('#achToasts .ach-tst') && Date.now() - (ACH.liveT || 0) > 1500) ACH.live = 0;   // Sicherung, falls die Einblendungen von aussen entfernt wurden
-  if(ACH.live >= ACH_TST_MAX) return;                                                     // freier Platz meldet sich per rm()
+  if(ACH.live >= ACH_TST_MAX()) return;                                                     // freier Platz meldet sich per rm()
   if(!achCalm()){ ACH.qT = setTimeout(achToastTick, 450); return; }
   const stage = document.getElementById('stage') || document.body; let box = document.getElementById('achToasts');
   if(!box){ box = document.createElement('div'); box.id = 'achToasts'; stage.appendChild(box); }
-  achToastPos(box, stage);
-  const list = ACH.q.splice(0, ACH_TST_MAX - ACH.live), dwell = achInFight() ? 2300 : 3300;
+  const list = ACH.q.splice(0, ACH_TST_MAX() - ACH.live), dwell = achInFight() ? 2300 : 3300;
   ACH.live += list.length; ACH.liveT = Date.now();
   list.forEach((d, i) => setTimeout(() => {
     const el = document.createElement('div'); el.className = 'ach-tst';
-    el.innerHTML = `<div class="ach-tst-ic">${achIconOf(d)}</div><div class="ach-tst-t"><small>${ACH_MEDAL(12)}Achievement unlocked</small><b>${d.name}</b><span>${d.desc || ''}</span></div>`;
+    el.innerHTML = `<div class="ach-tst-bg"></div><div class="ach-tst-ic"><i>${achIconOf(d)}</i></div><div class="ach-tst-t"><small>${ACH_MEDAL(12)}Achievement unlocked</small><b>${d.name}</b><span>${d.desc || ''}</span></div>`;
     try { if(typeof achToastExtra === 'function') achToastExtra(el, d); } catch(e){}   // 09.12. Hook cardback_ui.js: Ruecken-Vorschau + Equip-Knopf (setzt el._extra)
+    el.firstChild.appendChild(RFX.pic('a_plate')); el.querySelector('.ach-tst-ic').prepend(RFX.pic('a_wreath'));
     box.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
     if(i === 0) achSnd('unlock');
     const rm = () => { if(el._gone) return; el._gone = 1; el.remove(); const b = document.getElementById('achToasts'); if(b && !b.children.length) b.remove();

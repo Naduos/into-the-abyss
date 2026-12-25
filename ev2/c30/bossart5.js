@@ -686,21 +686,15 @@ const BA5FX = (() => {
   const off = () => { try { return (typeof gxOff === 'function' && gxOff()) || PREVIEW || FASTFWD; } catch(x){ return true; } };
   const spd = () => { try { return OPT.speed || 1; } catch(x){ return 1; } };
   /* Klon des Figuren-SVG fest über der Figur (für Morph/Tod) */
-  const ghost = (svgEl) => { const r = svgEl.getBoundingClientRect(), g = svgEl.cloneNode(true); g.removeAttribute('data-ea-sig');
+  const ghost = (svgEl) => { const r = svgEl.getBoundingClientRect(), g = svgEl.cloneNode(true); g.removeAttribute('data-ea-sig'); g._r = r;
     g.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;z-index:40;margin:0;transform-origin:50% 96%`;
     document.body.appendChild(g); return g; };
   /* ---- Morrgan: Formwechsel ---- */
   if(typeof shiftForm === 'function'){ const _sf = shiftForm;
     shiftForm = function(e){ let old = null; try { if(on(e) && !off() && e.el){ const s = e.el.querySelector('.sprite > svg'); if(s && s.getBoundingClientRect().width) old = ghost(s); } } catch(x){}
       BA5_SHIFT = true; let r; try { r = _sf.apply(this, arguments); } finally { BA5_SHIFT = false; }
-      if(old) try { const D = 760 / spd(), nu = e.el.querySelector('.sprite > svg');
-        old.animate([{transform:'scale(1,1)', opacity:1, filter:'blur(0px) saturate(1)'}, {transform:'scale(.9,.82) translateY(4%)', opacity:.85, filter:'blur(.5px) saturate(1.3) hue-rotate(20deg)', offset:.35}, {transform:'scale(.55,.3) translateY(18%)', opacity:0, filter:'blur(3px) saturate(1.6) hue-rotate(40deg)'}], {duration:D, easing:'ease-in', fill:'forwards'}).finished.then(() => old.remove(), () => old.remove());
-        setTimeout(() => old.isConnected && old.remove(), D + 400);
-        if(nu){ nu.style.transformOrigin = '50% 96%';
-          nu.animate([{transform:'scale(.5,.25)', opacity:0, filter:'blur(3px) brightness(1.4)'}, {transform:'scale(.5,.25)', opacity:0, filter:'blur(3px) brightness(1.4)', offset:.3}, {transform:'scale(1.06,1.08)', opacity:1, filter:'blur(.4px) brightness(1.15)', offset:.78}, {transform:'scale(1,1)', opacity:1, filter:'blur(0px) brightness(1)'}], {duration:D * 1.15, easing:'ease-out', fill:'backwards'}); }
-        const L = window.EATK_LIB, b = L && L.box(e); if(b){ L.burst(b.cx, b.bot - 10, {n:16, cols:['#6ac04a', '#a8c84a', '#3a7a2a'], shape:'leaf', spd:60, dir:-90, spread:200, grav:-20, size:6, life:900, drag:1.6}); L.ring(b.cx, b.bot - 6, '#7cf07a', b.w * .5, 120, 3, .25); }
-      } catch(x){ try { old.remove(); } catch(y){} }
-      return r; }; }
+      if(old) try { RFX.shift(e, {el:old, r:old._r}); } catch(x){}
+    return r; }; }
   /* ---- weiche Bildwechsel für Bosse ohne Phasen-Überblendung ---- */
   { const _rw = Element.prototype.replaceWith;
     Element.prototype.replaceWith = function(nu){ let g = null;

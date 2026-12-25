@@ -28,7 +28,7 @@ function prismGemSVG(typeCol, size = 16, fleeting = false){
     <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="none" stroke="url(#${id}s)" stroke-width="${sw}" stroke-linejoin="round"${fleeting ? ' stroke-dasharray="4 2.5"' : ''}/>
     ${small ? '' : `<path d="M15.5 9 L18.5 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>` + PRISM_SPARK(31, 6, 4.2, 0) + PRISM_SPARK(10, 24, 3, 1.1) + PRISM_SPARK(27, 27, 2.6, 1.8)}</svg>`;
 }
-// Ersatz für gxGemShape(col, size) in der Verschmelz-Animation
+// Regenbogen-Edelstein für die Verschmelz-Animation (restfx.js)
 function prismGemShape(size){
   const id = 'pz' + (++PRISM_UID), R = `url(#${id}r)`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" style="overflow:visible">${prismDefs(id, 2.4)}
@@ -68,10 +68,6 @@ const prismRarHTML = g => g && !g.rune && g.tier >= 6 ? '<span class="pz-txt">Pr
     const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect(); let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8; if(y < 6) y = r.bottom + 8;
     y = Math.max(6, Math.min(innerHeight - t.height - 6, y)); x = Math.max(6, Math.min(innerWidth - t.width - 6, x)); tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; };
   hideTip = function(){ _ht(); tipEl.classList.remove('prism'); }; }
-{ const _ff = gxFuseFx; gxFuseFx = function(from, ng){ _ff(from, ng); if(!ng || ng.rune || ng.tier < 6 || FASTFWD) return;   // Ergebnis-Animation: Regenbogen statt Seltenheitsfarbe
-  const all = document.querySelectorAll('.gxfx'), fx = all[all.length - 1]; if(!fx) return; fx.classList.add('prism');
-  const sv = fx.querySelector('.gxfx-new svg'); if(sv) sv.outerHTML = prismGemShape(+sv.getAttribute('width') || 64);
-  const sm = fx.querySelector('.gxfx-lbl small'); if(sm){ sm.removeAttribute('style'); sm.classList.add('pz-txt'); } }; }
 { const _rg = renderGemScreen; renderGemScreen = function(){ _rg.apply(this, arguments);   // Fuse-Reiter: Prismatic kann nicht weiter verschmolzen werden
   if(gsMode !== 'fuse') return; const h = S.heroes[gsHero], fv = document.querySelector('#gsFuseView'); if(!h || !fv) return;
   const pz = sortGems(h.gems.filter(g => !g.rune && g.tier >= 6)); if(!pz.length) return;

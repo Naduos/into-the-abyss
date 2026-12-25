@@ -592,7 +592,7 @@ function cardBackEl(size, opt = {}){
 .pile.cbon .stack{transform:translateY(0)}
 .pile.cbon:hover .stack{filter:none}.pile.cbon:hover .cbpile{filter:brightness(1.18)}
 .cb-hcover{position:absolute;left:-3px;top:-3px;right:-3px;bottom:-3px;width:auto!important;height:auto!important;z-index:60;border-radius:12px}
-.cb-fly-back{position:absolute;left:0;top:0;box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.cb-fly-back{position:absolute;pointer-events:none}
 .reward .cb-covered{cursor:pointer}
 .reward .cb-covered .rlabel{visibility:hidden}
 .reward .cb-covered .card,.reward .cb-covered .card:hover{border-color:#0b0612!important;background:#0b0612!important;box-shadow:0 10px 20px rgba(0,0,0,.65)!important;filter:none!important}
@@ -674,7 +674,7 @@ function cbPileCounts(){
   const r = _rh.apply(this, arguments);
   try { cbPileCounts(); } catch(e){ console.warn('cardback piles', e); }
   if(!CARDBACK_ON) return r;
-  try { cbInitPiles(); cbRefreshPiles(); cbDrawFx(newIds); } catch(e){ console.warn('cardback', e); }
+  try { cbInitPiles(); cbRefreshPiles(); const mk = RFX.fresh(viewHero()); if(mk.length){ RFX.made([...$('#hand').children].filter(e => e._card && mk.includes(e._card.id))); newIds = (newIds || []).filter(i => !mk.includes(i)); } cbDrawFx(newIds); } catch(e){ console.warn('cardback', e); }
   return r; }; }
 function cbDrawFx(newIds){
   if(!newIds || !newIds.length) return;
@@ -695,10 +695,12 @@ function cbDrawFx(newIds){
     const dur = 380 * sp, delay = (i * 90 + extra) * sp;
     const a = el.animate([
       {transform:T(dx, dy, -8, 0, s0), offset:0},
-      {transform:T(dx * .12, dy * .12 - 14, 2, 0, .92), offset:.5, easing:'ease-in'},
+      {transform:T(dx * .12, dy * .12 - 30, 5, 0, .95), offset:.5, easing:'ease-in'},
       {transform:T(0, -6, 0, 90, 1.02), offset:.74, easing:'ease-out'},
+      {transform:T(0, 3, 0, 0, '1.035,.975'), offset:.9, easing:'ease-out'},
       {transform:T(0, 0, 0, 0, 1), offset:1}], {duration:dur, delay, easing:'cubic-bezier(.3,.6,.4,1)', fill:'backwards'});
     cov.animate([{opacity:1}, {opacity:1, offset:.74}, {opacity:0, offset:.741}, {opacity:0}], {duration:dur, delay, fill:'both'});
+    RFX.trail(el, dx, dy, dur * .8, delay); if(!(i % 2)) setTimeout(() => RFX.hop(pile.querySelector('.cbpile')), delay);
     const done = () => { cov.remove(); el.classList.remove('cbhid'); }; a.finished.then(done, done); setTimeout(() => el.classList.remove('cbhid'), delay + dur * .74); setTimeout(done, dur + delay + 600);
   });
 }
@@ -710,18 +712,10 @@ function cbDrawFx(newIds){
   try {
     if(gxOff() || !inCombat() || h !== viewHero()) return;
     const a = $('#discardPile'), b = $('#drawPile'); if(!a || !b || !a.offsetWidth || !b.offsetWidth) return;
-    const sa = a.querySelector('.stack') || a, sb = b.querySelector('.stack') || b;
-    const ra = sa.getBoundingClientRect(), rb = sb.getBoundingClientRect(), L = gxLayer('gxtop', 900);
     try { AUDIO.sfx('shuffle'); } catch(e){}
-    const m = Math.min(6, Math.max(3, n)), w = Math.max(20, ra.height * .7);
-    const x0 = ra.left + ra.width / 2, y0 = ra.top + ra.height / 2, x1 = rb.left + rb.width / 2, y1 = rb.top + rb.height / 2;
-    for(let i = 0; i < m; i++){
-      const c = cardBackEl(w, {still:true}); c.classList.add('cb-fly-back'); L.appendChild(c);
-      const sgn = i % 2 ? 1 : -1;
-      c.animate(gxArc(x0, y0, x1, y1, 34 + i * 7, 10).map(([x, y, q]) => ({transform:`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${sgn * Math.sin(q * Math.PI) * (14 + i * 3)}deg) scale(${1 + Math.sin(q * Math.PI) * .12})`, opacity:q < .08 ? q / .08 : 1})),
-        {duration:360, delay:i * 42, easing:'cubic-bezier(.4,0,.3,1)', fill:'both'}).finished.then(() => c.remove(), () => {});
-    }
-    setTimeout(() => { const bx = b.querySelector('.cbpile') || sb; bx.animate([{transform:'none'}, {transform:'translateX(-2px) rotate(-3deg)'}, {transform:'translateX(2px) rotate(3deg)'}, {transform:'none'}], {duration:200}); }, 360 + (m - 1) * 42);
+    const m = Math.min(6, Math.max(3, n)), pa = RFX.pile('#discardPile .stack') || RFX.pile('#discardPile'), pb = RFX.pile('#drawPile .stack') || RFX.pile('#drawPile');
+    RFX.shuffle(m, w => { const c = cardBackEl(w, {still:true}); c.classList.add('cb-fly-back'); return c; }, pa, pb, 34);
+    setTimeout(() => RFX.hop(b.querySelector('.cbpile')), 360 + (m - 1) * 42);
   } catch(e){ console.warn('cardback shuffle', e); }
 }; }
 

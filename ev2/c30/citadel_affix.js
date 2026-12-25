@@ -33,9 +33,9 @@ const rustOn = () => S.affix === 'rust' && !PREVIEW;
     try { if(amount > 0 && u && u.status && u.status.rust > 0 && !(u.hero && u.spec === 'templar' && !fromCard && amount === 1 && S.actor === u)){   // (Holy Retribution des Thornwarden: +1 Block nach jeder Nicht-Angriffskarte ist keine eigene Gabe fuer Rust)
         if(PREVIEW) return;
         u.status.rust--; if(u.status.rust <= 0) delete u.status.rust;
-        try { floatText(u, 'Rusted!', 'status-f'); AX.sparks(u, ['#c0602a', '#8a4a1a', '#e08a3a'], 8, {dir:Math.PI / 2, spread:1.4, dist:34, sz:4, shape:'shard', grav:70, spin:3, dur:640}); citSfx('rust');
+        try { floatText(u, 'Rusted!', 'status-f'); RFX.jet(u, 'rust'); citSfx('rust');
           const ic = u.el && u.el.querySelector('.st-rust, [data-st="rust"]'); if(ic) ic.animate([{transform:'scale(1)'}, {transform:'scale(1.45) rotate(-12deg)'}, {transform:'scale(1)'}], 360);
-          const bl = u.el && u.el.querySelector('.block, .blk, .bar-block'); if(bl) AX.sparks(u, ['#c0602a', '#d88a3a'], 4, {dir:Math.PI / 2, spread:1, dist:20, sz:3, shape:'shard', grav:60, delay:120, dur:500}); } catch(e){}
+          } catch(e){}
         updateUnit(u); return; } } catch(e){}
     return _gb.call(this, u, amount, fromCard); }; }
 { const _lh = loseHP;
@@ -96,9 +96,8 @@ function ventGauge(){                                                // Zaehler 
 setInterval(() => { try { ventGauge(); } catch(e){} }, 300);
 window.citVentBurst = async () => {
   const a = citAfx(), he = afxHist('steamVents'), hero = formationLiving()[0], en = alive()[0], tg = [hero, en].filter(Boolean);
-  try { gxAffixFlash('Steam Vents!', '#e8e8e0'); citSfx('steam'); const g = document.querySelector('#biomeLbl .bl-affix');
-    if(g) g.animate([{transform:'scale(1)'}, {transform:'scale(1.4)'}, {transform:'scale(1)'}], 500);
-    tg.forEach(u => { AX.sparks(u, ['#ffffff', '#e8e4dc', '#cfc8bc'], 14, {at:'feet', dir:-Math.PI / 2, spread:1.1, dist:90, sz:13, shape:'dust', grow:true, delay:0, dur:900}); }); await sleep(420); } catch(e){}
+  try { gxAffixFlash('Steam Vents!', '#e8e8e0'); citSfx('steam');
+    tg.forEach(u => RFX.jet(u, 'steam')); await sleep(420); } catch(e){}
   for(const u of tg){ const d = Math.max(1, Math.round(u.maxHp * a.vent / 100)); loseHP(u, d, 'dmg'); }
   histEnd(he);
   for(const e of alive()) if(e.hp <= 0) killEnemy(e);
