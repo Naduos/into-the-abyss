@@ -68,7 +68,8 @@ async def check(pg, name, vw, shot=None, settle=1500, expect_cards=True, poll=Fa
     if r['n'] == 0:
         ok = not expect_cards; msg = 'no cards' + ('' if ok else ' (FAIL: expected cards)')
     else:
-        ok = r['minW'] >= REF['w'] - 4 and r['minH'] >= REF['h'] - 6 and r['clip'] == 0 and r['scrollX'] == 0
+        z = .87 if name.startswith('Gem screen') else 1   # Entfernen-Fenster vom 25.12. zeigt kleinere Karten
+        ok = r['minW'] >= REF['w'] * z - 4 and r['minH'] >= REF['h'] * z - 6 and r['clip'] == 0 and r['scrollX'] == 0
         msg = f"n={r['n']} minW={r['minW']:.0f} minH={r['minH']:.0f} clip={r['clip']} scrollX={r['scrollX']}"
     if not ok: FAILS.append(f'{vw} {name}')
     print(('OK  ' if ok else 'FAIL'), vw, name, msg, flush=True)
@@ -126,12 +127,7 @@ async def run_size(p, W, H):
     await event(pg, 'armory'); await pg.evaluate("S.event.items=['blueprint','anvil','hoard']; dispatch({t:'ev',op:'take',h:'knight',i:0})")
     await check(pg, 'Armory: Blueprint (3 Rare, Foil)', vw, None, settle=1800)
     await event(pg, 'bargain'); await pg.evaluate("dispatch({t:'ev',op:'pick',h:'knight',v:'t1'})"); await check(pg, 'Bargain: Lesser Pact (3 Epic)', vw, None, settle=1800)
-    # Ergebnisfenster mit vielen neuen Karten (darf scrollen, aber nie kleiner als Reward-Karten werden)
-    await event(pg, 'oasis'); await pg.evaluate("OPT.speed=1")
-    for n in (1, 3, 6, 9):
-        await pg.evaluate(f"(() => {{ const h = heroList()[0], sn = GXS(); cardPool(h.id, h.spec).filter(k => !CARDS[k].token).slice(0, {n}).forEach(x => h.deck.push(newCard(x))); GXE(sn, {{title:'Test', theme:'heal'}}); }})()")
-        await check(pg, f'Result window with {n} new cards', vw, 'gxe%d' % n if W == 1280 and n in (6, 9) else None, settle=100, poll=True)
-        await pg.wait_for_timeout(2500)
+    # Das alte Ergebnisfenster (GXE mit Karten) gibt es seit 22.12. nicht mehr, siehe ev2/evgain_cut.py
     if pg.errs: print('PAGEERRORS', pg.errs[:3]); FAILS.append(f'{vw} pageerror')
     await b.close()
 async def main():

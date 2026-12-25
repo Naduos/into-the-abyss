@@ -8,7 +8,7 @@ PARTY = ['knight', 'mage']
 MON = r"""(()=>{ window.__log=[]; window.__bh=[]; let lastBh=0;
   const _fx = EATK_LIB.fx; EATK_LIB.fx = function(d, f){ try { if(String(f).includes('bridgeHit')) __bh.push({r:S.round, t:Math.round(performance.now())}); } catch(x){} return _fx.apply(this, arguments); };
   const _bb = CONDUCTOR_FX.bridgeBand; window.__band=new Set(); CONDUCTOR_FX.bridgeBand = function(t,en){ if(en>0.05) __band.add(S.round); return _bb.apply(this, arguments); };
-  const _bn = banner; banner = async function(t, s, ms){ const L=gxEvLayer; __log.push({ev:'banner', txt:t, t:Math.round(performance.now()), gx:!!(L&&L.isConnected), gxLeft:Math.round(gxEvUntil-performance.now())}); return _bn.apply(this, arguments); };
+  const _bn = banner; banner = async function(t, s, ms){ const L=typeof gxEvLayer!=='undefined'?gxEvLayer:null; __log.push({ev:'banner', txt:t, t:Math.round(performance.now()), gx:!!(L&&L.isConnected), gxLeft:typeof gxEvUntil!=='undefined'?Math.round(gxEvUntil-performance.now()):0}); return _bn.apply(this, arguments); };
   const _lh = loseHP; window.__dmg=[]; loseHP = function(u, x, k){ if(u && u.hero && S.phase==='hero') __dmg.push({r:S.round, h:u.id, x}); return _lh.apply(this, arguments); };
 })()"""
 async def main():
@@ -34,7 +34,7 @@ async def main():
     # Zeitachse: GX-Ergebnisfenster und Banner abfragen
     tl = []
     for i in range(240):
-      r = await pg.evaluate("(()=>{ const L=gxEvLayer, bn=document.getElementById('banner'); return [Math.round(performance.now()), !!(L&&L.isConnected), bn.classList.contains('show') ? bn.textContent.slice(0,30) : '', S.phase]; })()")
+      r = await pg.evaluate("(()=>{ const L=typeof gxEvLayer!=='undefined'?gxEvLayer:null, bn=document.getElementById('banner'); return [Math.round(performance.now()), !!(L&&L.isConnected), bn.classList.contains('show') ? bn.textContent.slice(0,30) : '', S.phase]; })()")
       tl.append(r)
       if r[3] == 'hero' and not r[1] and not r[2]: break
       await pg.wait_for_timeout(50)

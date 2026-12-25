@@ -32,7 +32,9 @@ window.R = {
     for(let k = 0; k < max; k++){ if(until.includes(S.phase)) return S.phase; const a = botStep(0); if(a) botApply(a); await sleep(50); await TT.idle(); } return S.phase; },
   /* Run echt gewinnen: Boss des Bioms besiegen, Belohnungen, dann am Tor "Go deeper?" beenden */
   async winRun(o = {}){ await R.room('boss', {biome:o.biome || S.biome || 'forest'}); S.room = Math.max(S.room, ROOMS_PER_RUN); S.fin = {st:'boss', hero:{}}; await R.killAll(); await R.advance(['deeper', 'won', 'lost']);
-    if(S.phase === 'deeper'){ for(const h of heroList()){ dispatch({t:'deeper', h:h.id, go:false}); } await TT.idle(); } return S.phase; },
+    if(S.phase === 'deeper'){ for(const h of heroList()){ dispatch({t:'deeper', h:h.id, go:false}); } await TT.idle(); }
+    for(let i = 0; i < 40 && S.phase === 'won' && ACH.ended !== S.rs; i++) await sleep(50);   // Phase 'won' steht kurz vor der Achievement-Zaehlung
+    return S.phase; },
   async loseRun(){ return TT.loseRun(); },
   /* Held faellt im Kampf wirklich (Schaden ueber loseHP + Todespruefung) */
   async fall(h){ h.hp = 1; h.block = 0; loseHP(h, 99); checkHeroDeaths(); await TT.idle(); },
