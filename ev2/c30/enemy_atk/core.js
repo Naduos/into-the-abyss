@@ -72,7 +72,7 @@ const ENATK = window.ENATK = (() => {
 
   /* ---------- Laufwerk ---------- */
   const RUN = new Set(); let raf = 0; const kick = () => { if(!raf) raf = requestAnimationFrame(tick); };
-  function tick(){ raf = 0; const now = performance.now(); for(const R of [...RUN]){ try { step(R, now); } catch(x){ console.error('enatk', x); stop(R); } } if(RUN.size) kick(); }
+  function tick(){ raf = 0; const now = performance.now(); for(const R of [...RUN]){ try { step(R, now); } catch(x){ console.error('enatk', x); stop(R); } } if(window.KFX) KFX.carry(); if(RUN.size) kick(); }
   function step(R, now){
     const c = R.cur; if(!R.svg.isConnected || !c){ stop(R); return; } const t = (now - c.t0) * spd(), tc = Math.min(t + (c.lim > 0 && t >= 0 ? 10 : 0), c.lim);   // 10 ms Vorlauf: das Bild steht erst nach dem Zeichnen, Kontakt und Schaden fallen so zusammen
    
@@ -128,5 +128,8 @@ const ENATK = window.ENATK = (() => {
   { const _bu = buildUnit; buildUnit = function(u, isHero){ const el = _bu.apply(this, arguments); try { if(!isHero && !PREVIEW && keyOf(u)) rig(u); } catch(x){ console.error('enatk rig', x); } return el; }; }
   { const _ke = killEnemy; killEnemy = function(e){ const r = _ke.apply(this, arguments); try { if(e && e.dead) relax(e, 160); } catch(x){} return r; }; }
 
-  return {RIG, CLIP, HIT, OL, T, zz, n, cl, lerp, rad, EASE, off, spd, keyOf, rig, start, ready, takes, relax, sample, get, pt, measure, box, val, RS, RUN, rng};
+  /* Lage eines Gegners, der gerade nicht an seinem Platz steht (wie HATK.at); bx, by = Anteil davon, der im gemessenen Rahmen des Bildes schon steckt; go = läuft gleich los */
+  const at = e => { const v = e && e.el && e.el.querySelector('.sprite > svg:not(.bph-old)'), R = v && RS.get(v); if(!R || !R.on || !R.css) return null; const q = R.q || {}, gx = q.gx || 0, gy = q.gy || 0, g = Math.hypot(gx, gy), go = !!(R.G && R.cur && R.cur.clip.tr.go && Math.hypot(...R.G) > 14);
+    return g > 6 || go ? {x:gx + (q.x || 0) * R.k, y:gy + (q.y || 0) * R.k - (q.hop || 0), bx:gx, by:gy, g, go, css:R.css, K:R.k / R.css, d:get(q, 'fl') < 0 ? 1 : -1, w:R.vb[2]} : null; };
+  return {at, RIG, CLIP, HIT, OL, T, zz, n, cl, lerp, rad, EASE, off, spd, keyOf, rig, start, ready, takes, relax, sample, get, pt, measure, box, val, RS, RUN, rng};
 })();
