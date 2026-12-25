@@ -109,9 +109,10 @@ const IN2 = (() => {
     aoe: {A:T("translate(20 20) scale(.9) translate(-20 -19)", aoeOld), B:[-34, 34, 0].map((a, i) => T(`rotate(${a} 20 36)`, comet(20, 26 - (i > 1 ? 2 : 0), '17.4 2', '23.4 4.6', 20, 29 - (i > 1 ? 2 : 0), i > 1 ? 5.6 : 4.6))).join('')},
     splash: {A:splashOld(1), B:T('translate(0 -3)', splashOld(.8)) + T('translate(-12.5 11) scale(.36)', PS(SPD, R, SPS, RD, 4)) + T('translate(26 11) scale(.36)', PS(SPD, R, SPS, RD, 4))}, /* unten gesetzt */
     pierce:{A:pierced(16, 20) + pierced(25, 20) + arrowL(20, 6, 34),
-            B:LL('M8 17H35', 2.4, RDD) + PS('M1.5 17L12.5 10.8L10.4 17L12.5 23.2Z', R, 'M1.5 17L12.5 23.2L10.4 17Z', RD, 2)
-              + PS('M29 17L35 11.5L38.5 11.5L33 17Z', R, 'M29 17L33 17L35 14Z', RD, 1.6) + PS('M29 17L35 22.5L38.5 22.5L33 17Z', R, 'M29 17L33 17L35 20Z', RD, 1.6)
-              + LL('M16 25H27M21 29.5H31', 1.6, RL) + LL('M12 9H22', 1.6, RL)},
+            /* 25.12.: heller Schaft, grosse Spitze und helle Federn, damit der Pfeil auf der dunkelroten Kachel lesbar ist */
+            B:LL('M10 18H33', 3.2, '#ffd9c8') + PS('M1.4 18L15.500 8.800L12.800 18L15.500 27.200Z', '#ff5a4c', 'M1.4 18L15.500 27.200L12.800 18Z', '#c41c22', 2.2) + G('M5.800 16.800L12.200 12.600', 1.2)
+              + PS('M26.500 18L33 10.600L38.800 10.600L33 18Z', '#ffb4a4', 'M26.500 18H33L35.900 14.300Z', '#f0605a', 1.8) + PS('M26.500 18L33 25.400L38.800 25.400L33 18Z', '#ffb4a4', 'M26.500 18H33L35.900 21.700Z', '#d8403e', 1.8)
+              + LL('M18 31.500H31', 1.8, '#ff9a8a') + LL('M19 5.500H28', 1.8, '#ff9a8a')},
     /* ===== Nicht-Angriffe (bisherige Farben) ===== */
     block: {A:shield('#2f7fd6', '#1c5aa6') + C(20, 18.5, 3.2, '#e6edf4', 1.8),
             B:C(20, 20, 17, '#b8c6d4', 2.4) + F('M32 9A16 16 0 0 1 9 32A17 17 0 0 0 32 9Z', '#7e90a4') + C(20, 20, 12, '#2f7fd6', 1.8) + F('M28.4 11.6A12 12 0 0 1 11.6 28.4A11.4 11.4 0 0 0 28.4 11.6Z', '#1c5aa6') + C(20, 20, 4, '#e6edf4', 1.8) + G('M9.5 13.5Q12 9 17 7.4', 1.4)},

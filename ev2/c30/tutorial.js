@@ -78,19 +78,19 @@ const STEPS = [
   {id:'victory', text:"Victory! That's every fight in a nutshell: read the moves, spend Energy, block what hurts. Now for your rewards.", btn:'Next', block:true, center:true, when:() => G.won && !busy(), onDone:() => { G.rewardOn = true; Promise.resolve(G.realVictory()).then(() => setTimeout(() => { try { if(G.on && S.phase === 'post' && !document.querySelector('#overlay.show #reward .card') && !gemScreenOn()) postFlow(); } catch(e){ console.error(e); } }, 700)); }},
   {id:'rew', w:640, slot:[{x:320, y:614}], mark:['reward', 'rarity'], text:'Pick a card for your deck. The label under each card shows its rarity: rarer cards are stronger. Skip and Reroll are locked this time.', holes:() => [document.getElementById('reward')],
     when:() => S.phase === 'post' && !!document.querySelector('#overlay.show #reward .card') && !busy(), done:() => !!(S.post && S.post.knight && S.post.knight.picked)},
-  {id:'gem', w:250, slot:[{x:28, y:318}], mark:['gem_first', 'socket'], text:'You found a gem! Drag it onto a glowing card to socket it. The gem on an Attack adds damage.',
+  {id:'gem', w:250, slot:[{x:1010, y:524}], mark:['gem_first', 'socket'], text:'You found a gem! Drag it onto a glowing card to socket it. The gem on an Attack adds damage.',
     holes:() => [document.querySelector('#gsBag .gxt'), gemTarget()].filter(Boolean), arrow:() => [document.querySelector('#gsBag .gxt'), gemTarget()],
     when:() => gemScreenOn() && !busy() && !!document.querySelector('#gsBag .gxt') && !!gemTarget(), done:() => { if(gemmed()){ if(!G.gemAt) G.gemAt = now(); return true; } return false; }},
-  {id:'slots', w:250, slot:[{x:28, y:318}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
+  {id:'slots', w:250, slot:[{x:1010, y:524}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
     when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
-  {id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'This is the Fuse tab. Click it to combine gems.', holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
+  {id:'fuse', w:250, slot:[{x:1010, y:524}], mark:['fuse'], text:'This is the Fuse tab. Click it to combine gems.', holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
     when:() => gemScreenOn() && !busy(),
     done:() => { if(gsMode !== 'fuse') return false; if(!G.fuseGiven){ G.fuseGiven = true; const h = hero(); for(let i = 0; i < 3; i++) h.gems.push({id:uid++, type:'damage', tier:1, fleeting:false}); try { renderGemScreen(); } catch(e){} } return true; }},
-  {id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Click the 3 Value gems to select them, then press Fuse. 3 gems of the same rarity become 1 gem of the next rarity. 3 of the same kind keep their kind, mixed kinds turn random.',
+  {id:'fuse2', w:250, slot:[{x:1010, y:524}], text:'Click the 3 Value gems to select them, then press Fuse. 3 gems of the same rarity become 1 gem of the next rarity. 3 of the same kind keep their kind, mixed kinds turn random.',
     /* erst die noch nicht gewaehlten Gems, bei 3/3 der Fuse-Knopf (Blase bleibt dabei fest: gleicher Text, Anker = ganze Reihe) */
     anchor:() => document.querySelector('#gsFuseView .gxf'),
     holes:() => { const row = document.querySelector('#gsFuseView .gxf'); if(!row) return []; const go = row.querySelector('.gxf-go'); if(go && !go.disabled) return [go]; return [...row.querySelectorAll('.gxt:not(.pick)')]; }, when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
-  {id:'leave', w:250, slot:[{x:28, y:318}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
+  {id:'leave', w:250, slot:[{x:1010, y:524}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
   {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
   {id:'free', free:true, allow:'*', allowEnd:true}
 ];
@@ -291,11 +291,12 @@ function clearVisuals(){
 }
 
 /* ---------- Dialoge ---------- */
-function dlg(title, text, btns, foot){
+function dlg(title, text, btns, foot, art){   /* art: Bild aus SCRA (scr_art.js), Rahmen und Aussehen in screens1.css */
   layer(); closeDlg();
   const bg = document.createElement('div'); bg.className = 'tutDlgBg'; bg.id = 'tutDlgBg';
-  bg.innerHTML = `<div class="tutDlg"><h2></h2><p></p><div class="row"></div>${foot ? '<p class="foot"></p>' : ''}</div>`;
-  bg.querySelector('h2').textContent = title; bg.querySelector('p').textContent = text; if(foot) bg.querySelector('.foot').textContent = foot;
+  let pic = ''; try { pic = SCRA[art || 'yard'](); } catch(e){}
+  bg.innerHTML = `<div class="tutDlg s1-tut"><div class="tutArt">${pic}</div><h2></h2><p></p><div class="row${btns.length > 2 ? ' col' : ''}"></div>${foot ? '<p class="foot"></p>' : ''}</div>`;
+  bg.querySelector('h2').textContent = title; bg.querySelector('p').textContent = text; if(!text) bg.querySelector('p').remove(); if(foot) bg.querySelector('.foot').textContent = foot;
   const row = bg.querySelector('.row');
   btns.forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.onclick = ev => { ev.stopPropagation(); closeDlg(); b.fn && b.fn(); }; row.appendChild(e); });
   bg.addEventListener('pointerdown', ev => ev.stopPropagation());
@@ -547,7 +548,7 @@ function askFirst(){
 const _st = showTutorial;
 showTutorial = function(){
   if(!avail() || G.on || NET.g || !document.body.classList.contains('ontitle')) return _st.apply(this, arguments);
-  dlg(T.chT, '', [{t:T.chPlay, fn:() => tutStart()}, {t:T.chRead, sec:true, fn:() => { dropLayerIfIdle(); _st(); }}, {t:T.chBack, sec:true, fn:() => setTimeout(dropLayerIfIdle, 0)}]);
+  dlg(T.chT, '', [{t:T.chPlay, fn:() => tutStart()}, {t:T.chRead, sec:true, fn:() => { dropLayerIfIdle(); _st(); }}, {t:T.chBack, sec:true, fn:() => setTimeout(dropLayerIfIdle, 0)}], '', 'lectern');
 };
 const _sti = showTitle;
 showTitle = function(){ const r = _sti.apply(this, arguments); if(avail() && !G.on) setTimeout(() => { try { askFirst(); } catch(e){ console.error(e); } }, 450); return r; };

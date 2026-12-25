@@ -1,6 +1,7 @@
 {
 "_doc": "artguard Referenz, erzeugt von tools/artguard.py --update. expected_miss: Anker-Schluessel (Teilstring) -> Begruendung, darf 0 Treffer haben.",
 "expected_miss": {
+  "Object.foe /href=": "allgemeiner id-Umbenenner (evart_1222.js), trifft nur SVGs mit href; Berserker im Szenenbild (scr_art.js) hat keine",
 "svgUid /href=": "allgemeiner id-Umbenenner, trifft nur SVGs mit href (selten)",
 "konturFix /([^/])>": "Umrisslinien-Reparatur: trifft nur Elemente ohne \"/>\", davon gibt es zurzeit keine",
 "- /href=\"#([^\"]+)\"/g": "evart_1222.js (Event-Symbole): allgemeiner id-Umbenenner, trifft nur SVGs mit href"
@@ -8,6 +9,10 @@
 "anchors": {
 "indexOf svgUid id=\"": [
 4,
+0
+],
+"match Object.foe /viewBox=\"([-\\d. ]+)\"/": [
+1,
 0
 ],
 "match cpGear /<g data-hp=\"armR\"[^>]*>([\\s\\S]*?)<\\/g>(?=<g data-hp|<g class)/": [
@@ -69,6 +74,18 @@
 "replace ATK_SVG.exec /width=\"28\" height=\"28\"/": [
 2,
 0
+],
+"replace Object.foe /\\bid=\"([^\"]+)\"/g": [
+1,
+0
+],
+"replace Object.foe /^<svg[^>]*>/": [
+1,
+0
+],
+"replace Object.foe /href=\"#([^\"]+)\"/g": [
+0,
+1
 ],
 "replace Object.ko_mighty <path": [
 1,
@@ -162,6 +179,10 @@
 2,
 0
 ],
+"replace small viewBox=\"0 0 1280 720\"": [
+1,
+0
+],
 "replace sv /<svg /": [
 8,
 0
@@ -172,6 +193,10 @@
 ],
 "replace svgUid /id=\"([^\"]+)\"/g": [
 4,
+0
+],
+"replace wrap preserveAspectRatio=\"xMidYMid slice\"": [
+1,
 0
 ],
 "split GP_BODY.bramblefist <g class=\"ewf\"": [
@@ -3538,7 +3563,7 @@
 "IN2.normal.A": "44d602d2",
 "IN2.normal.B": "5a06a3da",
 "IN2.pierce.A": "0ff9efcc",
-"IN2.pierce.B": "d9e45e22",
+"IN2.pierce.B": "391927a4",
 "IN2.rally.A": "b1b4eba3",
 "IN2.rally.B": "e53c74c0",
 "IN2.splash.A": "df19029f",
@@ -3653,7 +3678,7 @@
 "MINE_CRACKS": "d4c67a77",
 "MM2_PEN": "11d703c8",
 "MU_LOGS": "15259ccf",
-"MU_MEDAL": "bcb036b2",
+"MU_MEDAL": "a0052d42",
 "NBC_ARTS.sq_again": "a1a6b6b9",
 "NBC_ARTS.sq_blur": "a2dafecc",
 "NBC_ARTS.sq_cadence": "66096958",
@@ -3879,6 +3904,15 @@
 "RUNE_TYPES.rn_twin.icon": "b9b564df",
 "RUNE_TYPES.rn_valor.icon": "cff491f5",
 "RUNE_TYPES.rn_wide.icon": "ef9e0535",
+"S1_IC.ach": "9f35e6b0",
+"S1_IC.block": "11d703c8",
+"S1_IC.buff": "b9bef3cb",
+"S1_IC.debuff": "b9bef3cb",
+"S1_IC.dmg": "11d703c8",
+"S1_IC.fight": "3e9457d6",
+"S1_IC.heal": "b9bef3cb",
+"S1_IC.history": "b9bef3cb",
+"S1_IC.run": "3e9457d6",
 "SERVANTS6.ART.assassin.0": "e0ebf582",
 "SERVANTS6.ART.assassin.1": "00cb901c",
 "SERVANTS6.ART.exploder.0": "e0ebf582",
@@ -4221,7 +4255,7 @@
 "SVG.atkKw_exec": "d3437543",
 "SVG.atkKw_front": "531aebcd",
 "SVG.atkKw_normal": "5f97bf86",
-"SVG.atkKw_pierce": "33bcc1b3",
+"SVG.atkKw_pierce": "78314189",
 "SVG.atkKw_splash": "4a23d099",
 "SVG.avatarElIcon": "125224e9",
 "SVG.avatarRageIcon": "14f53d75",
@@ -6745,8 +6779,10 @@
 "TH_ICONS.thSoreIcon": "745ce870",
 "TH_ICONS.thStreakIcon": "acbf2c1b",
 "TPL_ICON.anvil": "11d703c8",
+"TPL_ICON.ask": "79cbabba",
 "TPL_ICON.bolt": "c6477396",
 "TPL_ICON.book": "11d703c8",
+"TPL_ICON.bug": "837a9ee3",
 "TPL_ICON.candle": "3e9457d6",
 "TPL_ICON.card": "a4b4330c",
 "TPL_ICON.cflame": "b9bef3cb",
@@ -6786,9 +6822,12 @@
 "TPL_ICON.specgem": "b60b1d03",
 "TPL_ICON.speed": "bcb036b2",
 "TPL_ICON.star": "11d703c8",
+"TPL_ICON.swap": "242893c2",
 "TPL_ICON.swords": "3e9457d6",
+"TPL_ICON.tip": "11d703c8",
 "TPL_ICON.token": "b932be2b",
 "TPL_ICON.turns": "b932be2b",
+"TPL_ICON.undo": "11d703c8",
 "TPL_ICON.vol": "b9bef3cb",
 "TPL_ICON.vote": "dc9c46f2",
 "WLF_ARTS.c3_bloodfangs": "ba20f26f",

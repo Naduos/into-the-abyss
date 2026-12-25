@@ -122,7 +122,6 @@ const mtVine = (sx) => {   // Ranke an der linken oberen Ecke (sx = -1 spiegelt 
     <path d="M18 380C40 330 16 290 30 240C42 196 18 150 30 116C38 92 58 70 90 70C140 66 170 84 220 74C260 66 290 80 330 70" fill="none" stroke="#5a7a2a" stroke-width="3" stroke-linecap="round"/>
     <path d="M30 116C44 112 52 104 54 94M220 74C226 86 236 92 248 92" fill="none" stroke="#5a7a2a" stroke-width="2"/>${leaves}
     <circle cx="54" cy="92" r="5" fill="#e85a8a" stroke="${MT_O}" stroke-width="1.6"/><circle cx="54" cy="92" r="1.8" fill="#ffe27a"/><circle cx="248" cy="92" r="4.4" fill="#f0f0ff" stroke="${MT_O}" stroke-width="1.6"/><circle cx="248" cy="92" r="1.6" fill="#ffe27a"/></g></g>`; };
-const mtFern = (x, y, rot, s) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" fill="none" stroke="#b8d890" stroke-width="2"><path d="M0 0C10 -60 6 -140 0 -200"/>${Array.from({length:12}, (_, i) => { const yy = -14 - i * 15, l = 34 - i * 2.2; return `<path d="M${(i * .3).toFixed(1)} ${yy}C${l * .5} ${yy - 8} ${l} ${yy - 6} ${l + 4} ${yy - 14}M${(i * .3).toFixed(1)} ${yy}C${-l * .5} ${yy - 8} ${-l} ${yy - 6} ${-l - 4} ${yy - 14}"/>`; }).join('')}</g>`;
 const MT_RUNES = ['M0 -9V9M0 -4L6 -9M0 1L6 -4', 'M-4 9V-9L4 -3L-4 3', 'M0 -9V9M-5 -4L5 4M5 -4L-5 4', 'M-4 -9V9M-4 -9L4 0L-4 9', 'M0 -9V9M0 -9L5 -4L0 1', 'M-5 9V-9L5 9V-9', 'M0 -9L-5 0L0 9L5 0Z', 'M-5 -9L5 9M5 -9L-5 9', 'M0 -9V9M-5 -9L0 -3L5 -9', 'M-4 -9V9M4 -9V9M-4 -3L4 3'];
 const mtGlyph = (k, x, y) => {   // einfache Hieroglyphen fuer den Wuesten-Rand
   const G = {
@@ -137,9 +136,9 @@ const mtGlyph = (k, x, y) => {   // einfache Hieroglyphen fuer den Wuesten-Rand
   };
   return `<g transform="translate(${x} ${y})">${G[k]}</g>`; };
 const MT_DECO = {
-  forest: () => `${mtFern(150, 660, -18, 1.4)}${mtFern(1150, 650, 16, 1.25)}
+  forest: () => `
     <rect x="16" y="60" width="1248" height="646" rx="6" fill="none" stroke="#d8c890" stroke-opacity="0.22" stroke-width="2"/><rect x="24" y="68" width="1232" height="630" rx="4" fill="none" stroke="#d8c890" stroke-opacity="0.12" stroke-width="1"/>
-    ${mtVine(1)}${mtVine(-1)}
+    ${SCRB.deco('forest')}${mtVine(1)}${mtVine(-1)}
     ${[[200, 560, 0], [1080, 240, 3], [140, 300, 6], [1150, 560, 2]].map(([x, y, d]) => `<circle class="mt-fly" cx="${x}" cy="${y}" r="3" fill="#e8ff9a" style="animation-delay:-${d}s"/>`).join('')}`,
   night: () => `<defs><pattern id="mtNiW" width="120" height="64" patternUnits="userSpaceOnUse"><path d="M0 .5H120M0 32.5H120M.5 0V32M60.5 32V64" stroke="#c8b4ff" stroke-opacity="0.07" stroke-width="1.4" fill="none"/></pattern>
     <radialGradient id="mtNiM" cx="1080" cy="262" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c8d4ff" stop-opacity=".22"/><stop offset=".4" stop-color="#8a8ae0" stop-opacity=".07"/><stop offset="1" stop-color="#8a8ae0" stop-opacity="0"/></radialGradient>
@@ -152,7 +151,7 @@ const MT_DECO = {
     <clipPath id="mtNiBeam"><path d="M1040 262L1122 236V334L880 720H560Z"/></clipPath></defs>
     <rect width="1280" height="720" fill="url(#mtNiW)"/><rect class="mt-moonglow" width="1280" height="720" fill="url(#mtNiM)"/>
     <ellipse class="mt-moonglow" cx="700" cy="712" rx="230" ry="28" fill="url(#mtNiF)"/>
-    <path d="M1022 340V244C1022 206 1048 182 1080 172C1112 182 1138 206 1138 244V340Z" fill="url(#mtNiSt)" stroke="${MT_O}" stroke-width="3" stroke-linejoin="round"/>
+    <g class="mt-win"><path d="M1022 340V244C1022 206 1048 182 1080 172C1112 182 1138 206 1138 244V340Z" fill="url(#mtNiSt)" stroke="${MT_O}" stroke-width="3" stroke-linejoin="round"/>
     <path d="M1022 244H1038M1122 244H1138M1027 212L1041 222M1133 212L1119 222M1050 184L1058 198M1110 184L1102 198M1080 172V190M1022 290H1038M1122 290H1138" stroke="${MT_O}" stroke-opacity=".55" stroke-width="1.6"/>
     <path d="M1027 330V246C1027 214 1046 192 1070 181" stroke="#fff" stroke-opacity=".14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     <g clip-path="url(#mtNiWin)"><rect x="1030" y="186" width="100" height="150" fill="url(#mtNiSky)"/>
@@ -169,21 +168,19 @@ const MT_DECO = {
     <path d="M1016 343.5H1060" stroke="#fff" stroke-opacity=".16" stroke-width="1.4"/><path d="M1040 340L1028 352M1122 340L1110 352" stroke="#d8e0ff" stroke-opacity=".18" stroke-width="2"/>
     <path class="mt-moonglow" d="M1040 262L1122 236V334L880 720H560Z" fill="url(#mtNiR)"/>
     <g clip-path="url(#mtNiBeam)" fill="#e8ecff">${[[960, 420, 1.6, 0], [1010, 360, 1.2, 2.5], [840, 560, 1.8, 5], [760, 640, 1.3, 1.2], [900, 500, 1.1, 3.8], [700, 690, 1.5, 6.3], [1050, 330, 1, 4.4]].map(([x, y, r, d]) => `<circle class="mt-dust" cx="${x}" cy="${y}" r="${r}" style="animation-delay:-${d}s"/>`).join('')}</g>
-    <path d="M40 706V250C40 160 300 92 640 66C980 92 1240 160 1240 250V706" fill="none" stroke="#c8b4ff" stroke-opacity="0.2" stroke-width="2"/>
+    </g><path d="M40 706V250C40 160 300 92 640 66C980 92 1240 160 1240 250V706" fill="none" stroke="#c8b4ff" stroke-opacity="0.2" stroke-width="2"/>
     <path d="M52 706V256C52 172 306 106 640 80C974 106 1228 172 1228 256V706" fill="none" stroke="#c8b4ff" stroke-opacity="0.1" stroke-width="1.4"/>
-    ${[[96, 612, 46], [128, 628, 30], [160, 618, 38]].map(([x, y, h], i) => `<g><rect x="${x - 7}" y="${y}" width="14" height="${h}" rx="2" fill="#e8e0d0" stroke="${MT_O}" stroke-width="2"/><path d="M${x - 7} ${y + 5}C${x - 4} ${y + 9} ${x - 3} ${y + 3} ${x + 1} ${y + 8}" stroke="#fff" stroke-opacity="0.34" stroke-width="1.6" fill="none"/>
-      <path d="M${x} ${y}V${y - 4}" stroke="${MT_O}" stroke-width="1.6"/><g class="mt-flick" style="transform-origin:${x}px ${y - 4}px;animation-delay:-${i * .7}s"><circle cx="${x}" cy="${y - 12}" r="16" fill="#ffb24a" opacity=".12"/><path d="M${x} ${y - 20}C${x + 5} ${y - 13} ${x + 5} ${y - 7} ${x} ${y - 4}C${x - 5} ${y - 7} ${x - 5} ${y - 13} ${x} ${y - 20}Z" fill="#ffb24a" stroke="${MT_O}" stroke-width="1.4"/><path d="M${x} ${y - 14}C${x + 2} ${y - 11} ${x + 2} ${y - 8} ${x} ${y - 6.5}C${x - 2} ${y - 8} ${x - 2} ${y - 11} ${x} ${y - 14}Z" fill="#fff2a8"/></g></g>`).join('')}
-    <path d="M70 676H190" stroke="${MT_O}" stroke-width="6" stroke-linecap="round"/><path d="M70 676H190" stroke="#4a4462" stroke-width="3" stroke-linecap="round"/>`,
+    ${SCRB.deco('night')}`,
   mountain: () => { const ring = (cx, cy, n, sx, sy, seed) => Array.from({length:n}, (_, i) => { const k = 1 + i * .55, pts = Array.from({length:14}, (_, j) => { const a = j / 14 * Math.PI * 2, w = 1 + .12 * Math.sin(j * 2.3 + seed + i); return `${(cx + Math.cos(a) * sx * k * w).toFixed(0)} ${(cy + Math.sin(a) * sy * k * w).toFixed(0)}`; });
       return `<path d="M${pts.join('L')}Z" fill="none" stroke="#a8c0d8" stroke-opacity="${(.16 - i * .015).toFixed(3)}" stroke-width="${i % 3 ? 1.2 : 2}" stroke-linejoin="round"/>`; }).join('');
     const runes = (y, x0, x1, off) => Array.from({length:Math.floor((x1 - x0) / 44)}, (_, i) => `<path class="mt-rune" style="animation-delay:${((i + off) * .45 % 9).toFixed(2)}s" transform="translate(${x0 + 22 + i * 44} ${y})" d="${MT_RUNES[(i * 7 + off) % MT_RUNES.length]}"/>`).join('');
     return `${ring(170, 520, 8, 70, 44, 0)}${ring(1110, 250, 9, 60, 40, 2)}${ring(1060, 610, 5, 90, 30, 4)}
     <path d="M60 640C200 600 260 470 420 450C540 436 600 520 760 500C900 482 960 330 1150 300" fill="none" stroke="#e8c070" stroke-opacity=".28" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round"/>
     <rect x="16" y="60" width="1248" height="646" fill="none" stroke="#a8b4c4" stroke-opacity="0.28" stroke-width="3"/><rect x="40" y="84" width="1200" height="598" fill="none" stroke="#a8b4c4" stroke-opacity="0.16" stroke-width="1.4"/>
-    <g fill="none" stroke="#9ae8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${runes(72, 40, 1240, 0)}${runes(694, 40, 820, 3)}</g>
+    <g fill="none" stroke="#9ae8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${runes(72, 40, 1240, 0)}${runes(694, 40, 600, 3)}</g>
     ${[[16, 60], [1264, 60], [16, 706], [1264, 706]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#5a6272" stroke="${MT_O}" stroke-width="2"/><circle cx="${x - 2}" cy="${y - 2}" r="2.2" fill="#e8eef8"/>`).join('')}
     <g transform="translate(118 590)" stroke="${MT_O}" stroke-width="1.6" stroke-linejoin="round"><circle r="44" fill="none" stroke="#a8b4c4" stroke-opacity="0.35" stroke-width="1.4"/><circle r="36" fill="none" stroke="#a8b4c4" stroke-opacity=".25"/>
-      <path d="M0 -50L7 -7L0 0Z" fill="#e8c070"/><path d="M0 -50L-7 -7L0 0Z" fill="#a8803a"/><path d="M0 50L7 7L0 0Z" fill="#6a7282"/><path d="M0 50L-7 7L0 0Z" fill="#8a92a2"/><path d="M-36 0L-5 5L0 0Z M36 0L5 -5L0 0Z" fill="#8a92a2"/><path d="M-36 0L-5 -5L0 0Z M36 0L5 5L0 0Z" fill="#6a7282"/><circle r="4" fill="#9ae8ff"/></g>`; },
+      <path d="M0 -50L7 -7L0 0Z" fill="#e8c070"/><path d="M0 -50L-7 -7L0 0Z" fill="#a8803a"/><path d="M0 50L7 7L0 0Z" fill="#6a7282"/><path d="M0 50L-7 7L0 0Z" fill="#8a92a2"/><path d="M-36 0L-5 5L0 0Z M36 0L5 -5L0 0Z" fill="#8a92a2"/><path d="M-36 0L-5 -5L0 0Z M36 0L5 5L0 0Z" fill="#6a7282"/><circle r="4" fill="#9ae8ff"/></g>${SCRB.deco('mountain')}`; },
   desert: () => { const col = (x) => { const ks = ['ankh', 'eye', 'bird', 'water', 'feather', 'sun', 'reed', 'scarab']; return Array.from({length:14}, (_, i) => mtGlyph(ks[(i + (x > 640 ? 3 : 0)) % ks.length], x, 104 + i * 42)).join(''); };
     return `<defs><linearGradient id="mtDeL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe8a0" stop-opacity="0"/><stop offset=".5" stop-color="#ffe8a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe8a0" stop-opacity="0"/></linearGradient>
       <radialGradient id="mtDeSun" cx="640" cy="60" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb84a" stop-opacity=".2"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
@@ -193,7 +190,7 @@ const MT_DECO = {
     ${[18, 1216].map(x => `<rect x="${x}" y="64" width="46" height="638" fill="#2a1a0a" fill-opacity=".55" stroke="#e8b440" stroke-opacity="0.34" stroke-width="2.4"/><path d="M${x + 5} 64V702M${x + 41} 64V702" stroke="#1e4a9a" stroke-opacity="0.34" stroke-width="2.4"/>`).join('')}
     <g fill="#f0c860" stroke="#f0c860" stroke-opacity=".85" fill-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${col(41)}${col(1239)}</g>
     <g clip-path="url(#mtDeC)"><rect class="mt-glint" x="0" y="-160" width="1280" height="160" fill="url(#mtDeL)"/></g>
-    <path d="M64 64H1216M64 702H1216" stroke="#e8b440" stroke-opacity="0.45" stroke-width="2"/>`; },
+    ${SCRB.deco('desert')}<path d="M64 64H1216M64 702H1216" stroke="#e8b440" stroke-opacity="0.45" stroke-width="2"/>`; },
 };
 const MT_STAMP = {
   forest: n => `<div class="mt-stamp"><b>Herbarium of the Raging Woods</b><i>Plate ${n} of 4  -  pressed and catalogued</i></div>`,
@@ -243,7 +240,7 @@ ${M}.mt-forest .door.voted{box-shadow:0 0 0 4px rgba(18,24,12,.92),0 0 0 5.5px #
 ${M}.mt-forest .door b{font-family:'IM Fell English SC',Cinzel,serif;color:#c8f08a;font-size:24px;letter-spacing:.5px}
 ${M}.mt-forest .door span{color:#e0dcc0}
 ${M}.mt-forest .door-info{border-top-color:rgba(200,184,110,.25)}
-${M}.mt-forest .mt-stamp{flex-direction:column;align-items:flex-start;gap:3px;padding:7px 14px 8px;background:linear-gradient(#e8dcb4,#cfbf8e);border:1px solid #6a5a2a;box-shadow:0 0 0 3px rgba(20,26,12,.9),0 0 0 4px rgba(200,184,110,.5),0 4px 10px rgba(0,0,0,.5);transform:rotate(-1.2deg);border-radius:2px}
+${M}.mt-forest .mt-stamp{right:320px;flex-direction:column;align-items:flex-start;gap:3px;padding:7px 14px 8px;background:linear-gradient(#e8dcb4,#cfbf8e);border:1px solid #6a5a2a;box-shadow:0 0 0 3px rgba(20,26,12,.9),0 0 0 4px rgba(200,184,110,.5),0 4px 10px rgba(0,0,0,.5);transform:rotate(-1.2deg);border-radius:2px}
 ${M}.mt-forest .mt-stamp b{font:700 12px/1 Cinzel,serif;letter-spacing:1.5px;color:#2e3a14;text-transform:uppercase}
 ${M}.mt-forest .mt-stamp i{font:italic 600 11px/1 Georgia,serif;color:#4a3a1a}
 
@@ -275,7 +272,7 @@ ${M}.mt-mountain .door.voted{box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 0 
 ${M}.mt-mountain .door b{font-family:'Germania One',Cinzel,serif;font-weight:400;font-size:25px;letter-spacing:1px;color:#e8c070}
 ${M}.mt-mountain .door span{color:#d4dae4}
 ${M}.mt-mountain .door-info{border-top-color:rgba(168,180,196,.25)}
-${M}.mt-mountain .mt-stamp{flex-direction:column;align-items:flex-start;gap:4px;padding:7px 14px 8px;background:linear-gradient(#4a505e,#2e333e);border:2px solid #1c1014;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(168,180,196,.45),0 4px 10px rgba(0,0,0,.5)}
+${M}.mt-mountain .mt-stamp{right:326px;flex-direction:column;align-items:flex-start;gap:4px;padding:7px 14px 8px;background:linear-gradient(#4a505e,#2e333e);border:2px solid #1c1014;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(168,180,196,.45),0 4px 10px rgba(0,0,0,.5)}
 ${M}.mt-mountain .mt-stamp b{font:400 14px/1 'Germania One',Cinzel,serif;letter-spacing:2px;color:#e8c070;text-transform:uppercase}
 ${M}.mt-mountain .mt-stamp i{font:600 10px/1 Inter,sans-serif;letter-spacing:2px;color:#b8c4d4;font-style:normal;text-transform:uppercase}
 
@@ -290,7 +287,7 @@ ${M}.mt-desert .door.voted{box-shadow:inset 0 0 0 4px rgba(30,74,154,.55),0 0 0 
 ${M}.mt-desert .door b{font-family:'Aladin',Cinzel,serif;font-weight:400;font-size:27px;letter-spacing:.5px;color:#ffd27a}
 ${M}.mt-desert .door span{color:#efe2c8}
 ${M}.mt-desert .door-info{border-top-color:rgba(232,180,64,.25)}
-${M}.mt-desert .mt-stamp{right:84px;flex-direction:column;align-items:center;gap:3px;padding:6px 26px 7px;background:linear-gradient(#f2dca4,#d8b468);border:2.5px solid #1c1014;border-radius:999px;box-shadow:inset 0 0 0 2px #e8b440,inset 0 0 0 4px #1e4a9a,0 4px 10px rgba(0,0,0,.5)}
+${M}.mt-desert .mt-stamp{right:236px;flex-direction:column;align-items:center;gap:3px;padding:6px 26px 7px;background:linear-gradient(#f2dca4,#d8b468);border:2.5px solid #1c1014;border-radius:999px;box-shadow:inset 0 0 0 2px #e8b440,inset 0 0 0 4px #1e4a9a,0 4px 10px rgba(0,0,0,.5)}
 ${M}.mt-desert .mt-stamp::after{content:"";position:absolute;right:-9px;top:6px;bottom:6px;width:5px;background:#1c1014;border-radius:2px}
 ${M}.mt-desert .mt-stamp b{font:400 17px/1 'Aladin',Cinzel,serif;letter-spacing:1px;color:#5a2e08}
 ${M}.mt-desert .mt-stamp i{font:700 10px/1 Inter,sans-serif;letter-spacing:2px;color:#1e4a9a;font-style:normal;text-transform:uppercase}

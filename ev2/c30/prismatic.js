@@ -23,8 +23,7 @@ function prismGemSVG(typeCol, size = 16, fleeting = false){
     <polygon points="26,6 33,15 23,15" fill="${R}" opacity=".6"/><polygon points="7,15 17,15 20,35" fill="${R}" opacity=".62"/>
     <polygon points="17,15 23,15 20,35" fill="${R}" opacity=".5"/><polygon points="23,15 33,15 20,35" fill="${R}" opacity=".7"/>
     <polygon points="23,15 33,15 20,35" fill="#000" opacity=".22"/><polygon points="7,15 14,6 17,15" fill="#fff" opacity=".35"/>
-    <path d="M7 15 H33 M14 6 L17 15 L20 35 L23 15 L26 6" stroke="rgba(255,255,255,.55)" stroke-width="1.1" fill="none"/>
-    <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="none" stroke="#14101a" stroke-width="${sw + 1.6}" stroke-linejoin="round"/>
+    <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="none" stroke="#120a1c" stroke-width="${sw + 3.4}" stroke-linejoin="round"/>
     <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="none" stroke="url(#${id}s)" stroke-width="${sw}" stroke-linejoin="round"${fleeting ? ' stroke-dasharray="4 2.5"' : ''}/>
     ${small ? '' : `<path d="M15.5 9 L18.5 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>` + PRISM_SPARK(31, 6, 4.2, 0) + PRISM_SPARK(10, 24, 3, 1.1) + PRISM_SPARK(27, 27, 2.6, 1.8)}</svg>`;
 }

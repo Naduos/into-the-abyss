@@ -234,7 +234,9 @@ _js += "\n" + open(_D + "eart/poach_rev.js").read()   # 22.12.: Wilderer (Brute,
 _js += "\n" + open(_D + "eart/boss_rev_mk.js").read()   # 22.12.: Bosse Malgrath, Khepri neu
 _js += "\n" + open(_D + "eart/boss_rev_go.js").read()   # 22.12.: Bosse Gearheart (Arme, Reactor Core), Ommathra (Memory Shard) neu
 _js += "\n" + open(_D + "kontur_fix.js").read()   # 22.12.: von Schatten uebermalte Umrisslinien nachziehen (erzeugt von tools/kontur_fix.py); bleibt hinter allen Bildmodulen
+_js += '\n' + open(_D + 'scr_art.js').read() + '\n' + open(_D + 'screens1.js').read()   # 25.12.: Statistik, Gem Found, Aufwerten, Tutorial-Fenster neu (Szenen + Einkleidung, nur Anzeige)
 _js += '\n' + open(_D + 'menurev.js').read()   # 23.12.: Hauptmenue neu (Szene, Auge im Schlund, Wesen am Rand, Knopfplatten, Licht); letztes Modul
+_js += '\n' + open(_D + 'scr_art2.js').read() + '\n' + open(_D + 'screens2.js').read()   # 25.12.: Sieg/Niederlage, Punkte-Fenster, Rangliste, Biom-Intro, Beiwerk der Wegwahl (Szenen + Einkleidung, nur Anzeige)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -274,7 +276,9 @@ if _os.path.exists(_D + 'menufont.css'):
     import base64 as _b64
     s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
 if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
+s = s.replace('</head>', '<style>' + open(_D + 'screens1.css').read() + '</style></head>', 1)   # 25.12.: screens1.js
 s = s.replace('</head>', '<style>' + open(_D + 'menurev.css').read() + '</style></head>', 1)   # 23.12.: Hauptmenue neu (menurev.js)
+s = s.replace('</head>', '<style>' + open(_D + 'screens2.css').read() + '</style></head>', 1)   # 25.12.: screens2.js
 if _os.path.exists(_D + 'ommathra_art.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_art.css').read() + '</style></head>', 1)   # 10.12.: Ommathra-Glow, Einblendung, Blackout
 if _os.path.exists(_D + 'ommathra_glitch.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_glitch.css').read() + '</style></head>', 1)   # 10.12.: erinnerte Handkarten (Glow/Glitch)
 if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover
@@ -1344,3 +1348,8 @@ _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'dbffx.js').read(
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'lightfx.js').read() + '\n</script>' + s[_i:]   # 22.12.: Lichteffekte (Quellen, Strahlen, Lichtkante, Schatten); eigenes Skript hinter allem anderen
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'takt.js').read() + '\n</script>' + s[_i:]   # 25.12.: gemeinsamer 30er-Takt fuer Dauerbewegung, die der Haupt-Thread zeichnet
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'camprest.js').read() + '\n</script>' + s[_i:]   # 24.12.: Lagerfeuer-Moment (Rasten, Entsockeln, Verbessern); umhuellt postFlow ganz aussen
+# 25.12.: Edelsteine: dunkler Aussenrand, Facetten als Flaechen statt weisser Linien ueber dem Motiv (auch klein lesbar)
+R("""stroke="${r}" stroke-width="${size>24?2.5:3.5}" stroke-linejoin="round" ${g.fleeting""", """stroke="#120a1c" stroke-width="${size>24?6:7}" stroke-linejoin="round"/><path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="${c}" ${g.fleeting ? 'fill-opacity=".75"' : ''} stroke="${r}" stroke-width="${size>24?2.6:3.4}" stroke-linejoin="round" ${g.fleeting""")
+R("""    <path d="M7 15 H33 M14 6 L17 15 L20 35 L23 15 L26 6" stroke="rgba(255,255,255,.5)" stroke-width="1.2" fill="none"/><path d="M14 6 L17 15 H7Z" fill="rgba(255,255,255,.4)"/></svg>`;""", """    <path d="M14.4 7.300L16.800 15H8.700Z" fill="rgba(255,255,255,.42)"/><path d="M14.400 7.300H25.600L23.200 15H16.800Z" fill="rgba(255,255,255,.2)"/><path d="M8.700 15H16.800L20 33Z" fill="rgba(255,255,255,.08)"/><path d="M31.300 15H23.200L20 33Z" fill="rgba(14,4,30,.34)"/><path d="M25.600 7.300L31.300 15H23.200Z" fill="rgba(14,4,30,.14)"/></svg>`;""")
+s = s.replace('</head>', '<style>' + open(_D + 'screens3.css').read() + '</style></head>', 1)   # 25.12.: screens3.js
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'screens3.js').read() + '\n</script>' + s[_i:]   # 25.12.: Heldenwahl und Koop-Lobby neu (nur Anzeige), eigene Options-Symbole

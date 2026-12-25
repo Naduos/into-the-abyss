@@ -37,7 +37,10 @@ function muSnd(k){
 
 /* ---------- Symbole (20x20, flach, dunkle Kontur, sehr dezenter Glanz) ---------- */
 const MU_O = '#1a0f22';
-const muS = (d, fill, w = 1.3) => `<path d="${d}" fill="${fill}" stroke="${MU_O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+/* 25.12.: jede Flaeche mit Licht- und Schattenseite (Verlauf je Farbe, gleiche Farbe = gleiche id), kraeftigere Kontur */
+const muMix = (h, t, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * (1 - k) + t * k).toString(16).padStart(2, '0')).join('');
+const muGrad = h => { if(!/^#[0-9a-f]{6}$/i.test(h)) return ['', h]; const id = 'mug' + h.slice(1); return [`<linearGradient id="${id}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${muMix(h, 255, .34)}"/><stop offset=".46" stop-color="${h}"/><stop offset="1" stop-color="${muMix(h, 14, .42)}"/></linearGradient>`, `url(#${id})`]; };
+const muS = (d, fill, w = 1.3) => { const [g, f] = muGrad(fill); return `${g}<path d="${d}" fill="${f}" stroke="${MU_O}" stroke-width="${(w * 1.18).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>`; };
 const muGl = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".25"/>`;
 const muLn = (d, col, w = 1.6) => `<path d="${d}" fill="none" stroke="${MU_O}" stroke-width="${w + 1.6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const MU_HEART = 'M10 16.8C4.6 13.2 2.6 10.4 2.6 7.4A3.6 3.6 0 0 1 10 5.6A3.6 3.6 0 0 1 17.4 7.4C17.4 10.4 15.4 13.2 10 16.8Z';
@@ -59,19 +62,19 @@ const MU_ICON = {
   upB: () => muS(MU_CARD, '#3f78d8') + muS(MU_UP, '#ffe9a8', 1),
   upS: () => muS(MU_CARD, '#8a4ad0') + muS(MU_UP, '#ffe9a8', 1),
   drop: () => muS('M10 2.4C12.8 6.4 15.2 9.2 15.2 12.2A5.2 5.2 0 0 1 4.8 12.2C4.8 9.2 7.2 6.4 10 2.4Z', '#c42a3a') + muGl('M7.4 11.2Q7.4 9.6 8.4 8.6'),
-  blade: () => muS('M15.8 2.6L17.4 4.2L8.4 13.2L6.8 11.6Z', '#dfe6ee') + muLn('M4.4 11.2L8.8 15.6M5.2 15.2L3 17.4', '#b07a3a', 1.5),
-  axe: () => muLn('M5 17.6L14.2 4.6', '#8a5a30', 1.6) + muS('M11.4 3.2C13.6 2 16.6 2.6 18 4.6C16.8 6.6 15.8 8.6 15.4 10.6C13.8 9 12.2 8 10.2 7.6Z', '#c8d0da') + muGl('M12.4 4.2Q14 3.4 15.6 3.8'),
+  blade: () => muS('M17.6 1.8L17.2 5.4L9 13.2L6.8 11L14.4 2.6Z', '#dfe6f2') + muLn('M15.8 3.8L8.6 11.2', '#8f9ab4', .3) + muS('M3.8 9.8L10.2 16.2L8.8 17.6L6.8 15.8L4.6 18.2L1.8 15.4L4.2 13.2L2.4 11.2Z', '#e0a03a', 1.1),
+  axe: () => muLn('M4.4 17.8L13 5.4', '#a86a34', 1.9) + muS('M9.2 4.6C11 1.8 15.6 1 18.8 3.6C17.4 6.4 17.4 9.4 18 12.4C14.8 12 12 10.8 9.6 8Z', '#c8d2e4') + muLn('M17 4.4Q15.8 7.6 16.4 10.8', '#f4f8ff', .5),
   bolt: () => muS('M10 1.8A8.2 8.2 0 1 1 9.99 1.8Z', '#3a7ae0') + muS('M11 4.2L6.4 11H9.6L8.6 15.8L13.6 8.6H10.4Z', '#ffe066', 1),
-  coin: () => muS('M10 2.6A7.4 7.4 0 1 1 9.99 2.6Z', '#e8b83a') + '<circle cx="10" cy="10" r="4.6" fill="none" stroke="#a87a1a" stroke-width="1.2"/>' + muGl('M5.6 7.6Q6.4 5.6 8.4 4.9'),
-  coin5: () => muS('M10 3.6A6.4 6.4 0 1 1 9.99 3.6Z', '#d8a83a') + '<circle cx="10" cy="10" r="3.6" fill="none" stroke="#9a6a1a" stroke-width="1.1"/>',
+  coin: () => muS('M10 1.8A8.2 8.2 0 1 1 9.99 1.8Z', '#f0b43a') + muS('M10 4.4A5.6 5.6 0 1 1 9.99 4.4Z', '#d8922a', .7) + muS('M10 5.6L11.3 8.6L14.5 8.9L12.1 11L12.8 14.2L10 12.5L7.2 14.2L7.9 11L5.5 8.9L8.7 8.6Z', '#fff0b0', .8),
+  coin5: () => muS('M10 3A7 7 0 1 1 9.99 3Z', '#e0a43a') + muS('M10 5.4A4.6 4.6 0 1 1 9.99 5.4Z', '#c4822a', .7) + muS('M10 7.2L12.8 10L10 12.8L7.2 10Z', '#fff0b0', .8),
   sack: () => muS('M7 6.2C4.2 8.4 3.4 11 3.4 13.2C3.4 16 5.8 17.4 10 17.4C14.2 17.4 16.6 16 16.6 13.2C16.6 11 15.8 8.4 13 6.2Z', '#b8874a') + muS('M7 6.2L5.8 3.2L8.6 4.2L10 2.6L11.4 4.2L14.2 3.2L13 6.2Z', '#a07040') + muS('M10 9.2A2.6 2.6 0 1 1 9.99 9.2Z', '#ffd84a', 1),
   sack2: () => muS('M7 6.2C4.2 8.4 3.4 11 3.4 13.2C3.4 16 5.8 17.4 10 17.4C14.2 17.4 16.6 16 16.6 13.2C16.6 11 15.8 8.4 13 6.2Z', '#9a6a3a') + muS('M7 6.2L5.8 3.2L8.6 4.2L10 2.6L11.4 4.2L14.2 3.2L13 6.2Z', '#8a5a30') + muS('M15.4 2.2L17 3.8L10.6 10.2L9 8.6Z', '#dfe6ee', 1),
-  gem: () => muS('M10 2.6L16.4 7.6L10 17.4L3.6 7.6Z', '#4ac8e0') + muS('M3.6 7.6H16.4M10 2.6L7.4 7.6L10 17.4L12.6 7.6Z', 'none', .8) + muGl('M6.4 6.6L8 4.8'),
-  gemup: () => muS('M8.6 4.6L14 8.8L8.6 17.4L3.2 8.8Z', '#c060e0') + muS('M3.2 8.8H14', 'none', .8) + muS('M15.2 2.2L18 5.6H16.2V9H14.2V5.6H12.4Z', '#7ae07a', 1),
+  gem: () => muS('M6 3H14L18 7.8L10 17.8L2 7.8Z', '#3ac4dc') + muS('M6 3L2 7.8H6.8Z', '#c4f6ff', .7) + muS('M13.2 7.8H18L10 17.8Z', '#1f86a8', .7) + muS('M6.8 7.8H13.2L10 17.8Z', '#5cdcf0', .7),
+  gemup: () => muS('M5 5H11L14.4 9L8 17.6L1.6 9Z', '#c060e0') + muS('M5 5L1.6 9H5.6Z', '#f0c4ff', .7) + muS('M10.4 9H14.4L8 17.6Z', '#7e34a4', .7) + muS('M15.4 1.4L19 5.6H17V9.6H13.8V5.6H11.8Z', '#7ae07a', 1),
   eye: () => muS('M1.8 10C4.4 5.6 7 4.2 10 4.2C13 4.2 15.6 5.6 18.2 10C15.6 14.4 13 15.8 10 15.8C7 15.8 4.4 14.4 1.8 10Z', '#f0eadc') + muS('M10 6.6A3.4 3.4 0 1 1 9.99 6.6Z', '#4ab0e0', 1) + `<circle cx="10" cy="10" r="1.5" fill="${MU_O}"/>`,
-  tag: () => muS('M2.8 9.6L9.4 3H16.6V10.2L10 16.8Z', '#e8c46a') + `<circle cx="13.4" cy="6.2" r="1.4" fill="${MU_O}"/>` + muS('M6.4 10.8L9 13.4M8.2 9L10.8 11.6', 'none', 1.2),
+  tag: () => muS('M2.4 10L9.4 2.6H17.4V10.6L10 17.6Z', '#f0c45a') + `<circle cx="14" cy="6" r="1.6" fill="${MU_O}"/>` + muLn('M6.6 10.4L9.6 13.4M8.8 8.4L11.8 11.4', '#a8641c', .5),
   chest: () => muS('M2.6 9H17.4V16.6H2.6Z', '#a8682e') + muS('M2.6 9C2.6 5 5.4 3.6 10 3.6C14.6 3.6 17.4 5 17.4 9Z', '#c07a36') + muS('M6.6 3.9V16.6M13.4 3.9V16.6M2.6 9H17.4', 'none', 1) + muS('M8.6 8H11.4V11.6H8.6Z', '#e8c040', 1),
-  cut: () => muS(MU_CARD, '#8a7aa8') + muLn('M6.8 10H13.2', '#ff8a7a', 1.6),
+  cut: () => muS(MU_CARD, '#9484b8') + muS('M6.2 5H13.8V8.6H6.2Z', '#5a4a7e', .7) + muLn('M5.6 14.6L14.4 7.4M5.6 7.4L14.4 14.6', '#ff7a6a', 1.7),
   thrift: () => muS('M8.6 2.6A6.6 6.6 0 1 1 8.59 2.6Z', '#e8b83a') + '<circle cx="8.6" cy="9.2" r="3.8" fill="none" stroke="#a87a1a" stroke-width="1.1"/>' + muS('M15.2 17.8L18.2 14.8H16.4V10.8H14V14.8H12.2Z', '#7ae07a', 1),
   dice: () => muS('M4.6 3.4H15.4Q16.6 3.4 16.6 4.6V15.4Q16.6 16.6 15.4 16.6H4.6Q3.4 16.6 3.4 15.4V4.6Q3.4 3.4 4.6 3.4Z', '#f2ece0') + [[7, 7], [13, 7], [10, 10], [7, 13], [13, 13]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.25" fill="${MU_O}"/>`).join(''),
   anvil: () => muS('M2.4 6H15.6C15.6 8 17 8.6 18.2 8.6V9.6H13.2L12 12.4H13.8V15.6H6.2V12.4H8L6.8 9.6C4.4 9.6 2.4 8.4 2.4 6Z', '#6a7488') + muGl('M4 7Q5.6 7.4 8 7.4'),
@@ -81,7 +84,7 @@ const MU_ICON = {
   cross: () => muS('M7.6 2.8H12.4V7.6H17.2V12.4H12.4V17.2H7.6V12.4H2.8V7.6H7.6Z', '#4fc46a') + muGl('M8.8 4.2V6.6'),
   overflow: () => muS(MU_SHIELD, '#3a6cc8') + muS('M10 5.6C11.8 8.2 13.2 9.8 13.2 11.6A3.2 3.2 0 0 1 6.8 11.6C6.8 9.8 8.2 8.2 10 5.6Z', '#5cd08a', 1),
   vanguard: () => muS(MU_SHIELD, '#4f86e0') + muS('M15.6 1.8L17.4 3.6L9.8 11.2L8.2 9.6Z', '#dfe6ee', 1) + muLn('M7 9.4L10.4 12.8', '#b07a3a', 1.3),
-  frost: () => muLn('M10 2.2V17.8M3.2 6.1L16.8 13.9M3.2 13.9L16.8 6.1', '#9ad8f4', 1.8) + `<circle cx="10" cy="10" r="2.4" fill="#e8f8ff" stroke="${MU_O}" stroke-width="1"/>`,
+  frost: () => muLn('M10 1.8V18.2M2.9 5.9L17.1 14.1M2.9 14.1L17.1 5.9M7.6 3.4L10 5.6L12.4 3.4M7.6 16.6L10 14.4L12.4 16.6M3 9L6 7.8L5.4 4.6M17 11L14 12.2L14.6 15.4M3 11L6 12.2L5.4 15.4M17 9L14 7.8L14.6 4.6', '#a8e2fa', 1.1) + muS('M10 7.6L12.1 8.8V11.2L10 12.4L7.9 11.2V8.8Z', '#e8f8ff', .9),
   wind: () => muLn('M2.6 7.4H11.6A2.4 2.4 0 1 0 9.4 4.4M2.6 11H14.6A2.6 2.6 0 1 1 12.2 14.4M2.6 14.6H8', '#bfe8e0', 1.6),
   crest: () => muS('M3 15.6L2.2 5.8L6.6 9.4L10 3.2L13.4 9.4L17.8 5.8L17 15.6Z', '#ffd24a') + muS('M3 13.4H17', 'none', 1.1) + `<circle cx="10" cy="11" r="1.3" fill="#d84a6a" stroke="${MU_O}" stroke-width=".8"/>`,
   start: () => muS('M10 2.2L11.9 8.1L17.8 10L11.9 11.9L10 17.8L8.1 11.9L2.2 10L8.1 8.1Z', '#c8b0f4') + '<circle cx="10" cy="10" r="1.8" fill="#fff" opacity=".7"/>',

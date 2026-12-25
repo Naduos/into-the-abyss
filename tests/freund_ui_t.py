@@ -45,7 +45,12 @@ async def leiste(b, vw, vh, touch):
     await shot(pg, f'hs_{tag}_oben')
     if r['bar']:
         await pg.evaluate("document.querySelector('#heroSelect .hs-grid').scrollTo({top:45,behavior:'instant'})"); await shot(pg, f'hs_{tag}_halb'); await bedienen(pg, tag, touch)
-        await pg.click('#heroSelect .hs-chip.heal'); await pg.wait_for_timeout(900); f = await pg.evaluate(BAR); ok(f['bar'] == f['over'], f'{tag} Filter: Leiste passt sich an {f}')
+        await pg.click('#heroSelect .hs-chip.heal'); await pg.wait_for_timeout(300)
+        for _ in range(30):   # warten, bis die Leiste nachgezogen hat (unter Last dauert das laenger als feste 0,9 s)
+            f = await pg.evaluate(BAR)
+            if f['bar'] == f['over']: break
+            await pg.wait_for_timeout(100)
+        f = await pg.evaluate(BAR); ok(f['bar'] == f['over'], f'{tag} Filter: Leiste passt sich an {f}')
         await pg.click('#heroSelect .hs-chip.heal')
         try: await pg.wait_for_function("!document.querySelector('.hs-sbar').hidden", timeout=4000)
         except Exception: ok(False, f"{tag} Leiste nach Filter zurueck {await pg.evaluate(BAR)} {await pg.evaluate('[HSEL.filter, [...document.querySelectorAll(\"#heroSelect .hs-row.hs-gone\")].length]')}")
