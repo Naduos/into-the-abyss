@@ -221,6 +221,8 @@ _js += '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement 
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
 _js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Optionsbilder, Armory-Schaetze und Lore neu gezeichnet; nach allen Event-Modulen
 _js += '\n' + open(_D + 'shopscene.js').read()   # 24.12.: Laden je Biom mit eigenem Haendler, Anordnung, Kauf-Animation; nach evart_1222.js, meta_fx.js
+_js += '\n' + open(_D + 'shopview.js').read()   # 25.12.: Laeden aller Helden ansehen; nach shopscene.js
+_js += '\n' + open(_D + 'hsbar.js').read()   # 25.12.: Scrollleiste in der Heldenwahl
 for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js', 'campscene.js'): _js += '\n' + open(_D + _f).read()   # 22.12.: 3-4 Kampfhintergruende je Biom (Wald/Nacht/Berge, Wueste/Citadel), dazu Tram und The Deep; Auswahl je Kampf aus Run-Seed
 s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{[^\n]*', 'const BIOME_BG = {}, BIOME_FLOOR = {};', s, count=1)   # alte Hintergruende raus
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
