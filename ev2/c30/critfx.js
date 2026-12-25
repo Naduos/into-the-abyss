@@ -2,7 +2,7 @@
    Das Spiel meldet den kritischen Treffer beim Ausrechnen, also noch waehrend der Held anlaeuft oder das Geschoss fliegt. Hier wartet er wie die Schadenszahl auf den Aufprall (t._dq) und erscheint mit ihr.
    ASSASSINATE! (Thief, Nightblade, Plaguedoctor): kurzer lila Schnitt und eine Banderole. CRIT! (alle anderen): goldene Zacken platzen seitlich und nach unten auf, dazu ein schraeger Zackenstern. Text und Zaehler sitzen ueber
    den Beinen vor allen Figuren, Gesicht, HP-Leiste und Schadenszahl bleiben frei. Mehrfachtreffer: je Treffer ein Effekt, der Text zaehlt mit. Ein Treffer zeigt nur einen Effekt, ein Fehlschlag keinen. */
-{ const LAST = new WeakMap(), HOOK = new WeakMap(), JUST = new WeakMap(); let tSnd = 0;
+{ const LAST = new WeakMap(), HOOK = new WeakMap(), JUST = new WeakMap(), OPEN = new WeakMap(); let tSnd = 0;     // OPEN: angekündigter Krit, dessen Treffer noch nicht feststeht
   const css = document.createElement('style'); css.textContent = `.kr-l{position:absolute;pointer-events:none;overflow:visible;z-index:18}.kr-b{position:fixed;inset:0;z-index:9997;pointer-events:none}.kr-t text{font-family:'KLilita','Lilita One',sans-serif;font-weight:400;text-anchor:middle;paint-order:stroke;stroke-linejoin:round}`; document.head.appendChild(css);
   const put = (host, cls, x, y, html) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'kr-l ' + cls); s.setAttribute('width', 2); s.setAttribute('height', 2); s.style.left = x + 'px'; s.style.top = y + 'px'; s.innerHTML = html; host.appendChild(s); return s; };
   const spot = u => { const p = u.el.querySelector('.sprite') || u.el; let x = p.offsetWidth / 2, y = 0; for(let e = p; e && e !== u.el; e = e.offsetParent){ x += e.offsetLeft; y += e.offsetTop; } return {x, y, w:p.offsetWidth, h:p.offsetHeight}; };
@@ -31,10 +31,11 @@
     t.firstElementChild.animate([nn > 1 ? S(1.02, {opacity:1}) : S(.4, {opacity:0}), S(nn > 1 ? 1.14 : 1.12, {opacity:1, offset:.08}), S(1, {opacity:1, offset:.17}), S(1, {opacity:1, offset:.84, easing:'ease-in'}), S(.9, {opacity:0})], {duration:820, fill:'both'}); LAST.set(u, {el:L, n:nn, t:now, K}); setTimeout(() => L.remove(), 830); }
 
   const MISS = new WeakMap(), _f = floatText; let nMiss = 0;      // Fehlschlag an der Meldung selbst erkennen: die Anzeige zaehlt mehrere zu „Miss! ×2“ zusammen
-  floatText = function(u, x, cls){ const K = x === 'ASSASSINATE!' ? ASSN : x === 'CRIT!' ? CRIT : null; if(!K){ if(x === 'Miss!' && u) MISS.set(u, ++nMiss); return _f.apply(this, arguments); } if(gxOff() || window.__SIM || !u || !u.el) return;
-    const now = performance.now(), old = new Set(u._dq || []), m0 = MISS.get(u); u._bigHit = now; u._bigA = K.a;      // Zahl gross, falls der Schaden sofort kommt
-    Promise.resolve().then(() => { u._bigHit = 0; if(MISS.get(u) !== m0) return; const D = (u._dq || []).filter(q => !q.done), e = D.find(q => !old.has(q)) || D.reverse().find(q => !HOOK.has(q) && now - q.t0 < 40);      // zweite Suche: Meldung kam erst nach dem Schaden (Drunk Master)
+  floatText = function(u, x, cls){ const K = x === 'ASSASSINATE!' ? ASSN : x === 'CRIT!' ? CRIT : null; if(!K){ if(u && (x === 'Miss!' || x === 'Dodged' || x === 'Immune')){ MISS.set(u, ++nMiss); const k = OPEN.get(u); if(k){ k.miss = true; OPEN.delete(u); u._bigHit = 0; } } return _f.apply(this, arguments); } if(gxOff() || window.__SIM || !u || !u.el) return;
+    const now = performance.now(), old = new Set(u._dq || []), tok = {}; OPEN.set(u, tok); u._bigHit = now; u._bigA = K.a;      // Zahl gross, falls der Schaden sofort kommt
+    Promise.resolve().then(() => { u._bigHit = 0; if(tok.miss) return; const D = (u._dq || []).filter(q => !q.done), e = D.find(q => !old.has(q)) || D.reverse().find(q => !HOOK.has(q) && now - q.t0 < 40);      // zweite Suche: Meldung kam erst nach dem Schaden (Drunk Master)
       if(!e){ if(!(now - JUST.get(u) < 5)){ JUST.set(u, now); show(u, K); } return; }
       const o = HOOK.get(e); if(o){ if(K.a) o.K = K; return; } const m = {K}, fn = e.fn; HOOK.set(e, m);
       e.fn = function(){ const m1 = MISS.get(u); u._bigHit = performance.now(); u._bigA = m.K.a; const r = fn.apply(this, arguments); u._bigHit = 0; if(MISS.get(u) === m1) show(u, m.K); return r; }; }); };
+  { const _ad = affixDmg; affixDmg = function(t){ const r = _ad.apply(this, arguments), k = t && OPEN.get(t); if(k){ OPEN.delete(t); if(r < 0) k.miss = true; } return r; }; }     // Treffer steht fest: ein späterer Fehlschlag gehört nicht mehr zu diesem Krit
 }

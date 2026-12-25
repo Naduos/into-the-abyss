@@ -187,8 +187,8 @@ async function dmComboFire(p){                                            // p =
       if(opts.includes('solo')) v *= 2;                                  // Focus: ein Treffer auf ein Ziel = Crit
       const pa = S.actor; S.actor = h;
       if(!PREVIEW){ try { retrigger(h.el, 'lunge'); } catch(e){} }
+      if(opts.includes('solo') && !PREVIEW) floatText(t, 'CRIT!', 'crit-f');   // vor dem Treffer, sonst käme „CRIT!“ auch nach einem Fehlschlag
       if(opts.includes('pierce')){ const b = t.block; t.block = 0; dealDamage(t, v); if(!t.dead) t.block = b; } else dealDamage(t, v);
-      if(opts.includes('solo') && !PREVIEW) floatText(t, 'CRIT!', 'crit-f');
       if(opts.includes('plunder') && !t.dead && t.hp > 0) dmPlunder(h, t);
       if(t.hp > 0 && !t.dead){
         for(const k in q.fx) applyStatus(t, k === 'vuln' ? 'vulnerable' : k, q.fx[k]);

@@ -178,13 +178,13 @@ const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'he
       for(const k of SG_HALF_TOP) if(typeof s[k] === 'number') s[k] = hf(s[k]);
       for(const g of ['ax', 'kx']) if(s[g]){ const o = {...s[g]}; for(const k in o) if(typeof o[k] === 'number' && o[k] > 1 && !/^(needT|c3|hits|cost)$/.test(k)) o[k] = hf(o[k]); s[g] = o; }
       if(s.buff && s.buff.n > 1) s.buff = {...s.buff, n:hf(s.buff.n)};
-      if(typeof s.draw === 'number') s.draw = Math.floor(s.draw * fr);
-      if(typeof s.energy === 'number') s.energy = Math.floor(s.energy * fr);
+      if(typeof s.draw === 'number' && s.draw > 0) s.draw = Math.max(1, Math.floor(s.draw * fr));     // nie auf 0 abrunden (Regel 5)
+      if(typeof s.energy === 'number' && s.energy > 0) s.energy = Math.max(1, Math.floor(s.energy * fr));
       s.cost = 0; }
     return s; }; }
 { const _pci = playCardInner; playCardInner = async function(h, i, target){
     const c = h && h.hand && h.hand[i];
-    const go = !!(c && h.spec === 'melody' && h.status.sgRefrainOn && !c.sgEcho && !c.sgTok && !c.tmp && c.key !== 'sgrefrain');
+    const go = !!(c && h.spec === 'melody' && h.status.sgRefrainOn && !c.sgEcho && (c.key === 'sgcue' || (!c.sgTok && !c.tmp)) && c.key !== 'sgrefrain');     // Cue ist eine Token-Karte, zählt aber mit (Refrain + Cue = 2 Energie)
     const n = go ? h.status.sgRefrainOn : 0; if(go){ delete h.status.sgRefrainOn; if(!PREVIEW) updateUnit(h); }
     const r = await _pci.apply(this, arguments);
     for(let k = 0; k < n && !h.dead && inCombat() && alive().length; k++){

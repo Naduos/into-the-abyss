@@ -152,6 +152,7 @@ _js += '\n' + open(_D + 'flyshadow.js').read()   # 12.12.: Bodenschatten fuer sc
 _js += '\n' + open(_D + 'standfix.js').read()   # 23.12.: Standhoehe der Gegner (einzige Korrekturstelle, Test tests/standhoehe_t.py)
 _js += '\n' + open(_D + 'lesbar.js').read()   # 13.12.: Lesbarkeit im Kampf (Randlicht dunkle Biome, Eisblock, tote Helden ohne Energie, Block-Schild)
 _js += '\n' + open(_D + 'critfx.js').read()   # 24.12.: ASSASSINATE! und CRIT! genau auf dem Treffer
+_js += '\n' + open(_D + 'selfpv.js').read()   # 25.12.: Selbstschaden-Vorschau beim Ueberfahren/Ziehen (HP-Kosten, Selbst-Bleed)
 _js += '\n' + open(_D + 'kui.js').read().replace('__KLILITA__', __import__('base64').b64encode(open(_D + 'kui_lilita.ttf', 'rb').read()).decode())   # 13.12.: Kampf-UI bemaltes Holz (Gegner-Namensschilder, Elite/Boss-Reiter, HUD-Knoepfe, End Turn), Schrift Lilita One (OFL) eingebettet
 _fjs = open(_D + 'fonts.js').read()   # 13.12.: alle Schriften eingebettet (Nutzerwahl V2: Lilita fuer Titel, Nunito fuer Text, Logo Cinzel-Teilsatz, Biom-Schriften), Kartennamen-Anpassung
 for _k, _f in (('NUNITO', 'nunito.woff2'), ('CINZEL', 'cinzel_logo.woff2'), ('IMFELL', 'imfell_sc.woff2'), ('PIRATA', 'pirata_one.ttf'), ('GERMANIA', 'germania_one.ttf'), ('ALADIN', 'aladin.ttf'), ('UNCIAL', 'uncial_antiqua.ttf')):

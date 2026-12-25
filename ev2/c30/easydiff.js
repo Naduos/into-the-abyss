@@ -16,7 +16,7 @@ var isEasyDiff = () => S.difficulty === 'easy' && !PREVIEW;
       if(S.difficulty !== 'easy' || p.fell || p.picked || p.freeRr) return r;
       let b = $('#rerollBtn');
       if(!b){ b = document.createElement('button'); b.id = 'rerollBtn'; b.className = 'mbtn'; const row = $('#ovBtn') && $('#ovBtn').parentNode; if(!row) return r; row.insertBefore(b, row.firstChild); }
-      b.innerHTML = 'Reroll (free)<small>1 per reward</small>';
+      b.innerHTML = 'Reroll (free)<small>1 free per reward</small>';
       b.onclick = () => dispatch({t:'reroll', h:h.id});
     } catch(e){ console.warn('easy reroll', e); }
     return r; }; }
