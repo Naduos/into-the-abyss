@@ -164,7 +164,8 @@ let fgBase = null;
       else { lastZ = z; lastK = k; } } catch(e){}
     return r; }; }
 { const _fes = fitEnemySide; fgBase = _fes; fitEnemySide = function(){ const r = _fes.apply(this, arguments); try { fieldGapFit(); } catch(e){} return r; }; }
-{ let q = 0; const sched = () => { if(q) return; q = requestAnimationFrame(() => { q = 0; try { fitEnemySide(); } catch(e){} }); };
+{ let q = 0; const mk = new MessageChannel(); mk.port1.onmessage = () => { q = 0; try { fitEnemySide(); } catch(e){} };
+  const sched = () => { if(q) return; q = setTimeout(() => requestAnimationFrame(() => mk.port2.postMessage(0)), 80); };   // 26.12.: hoechstens alle 80 ms und erst nach dem fertigen Bild messen (vorher in jedem Bild mit Statuswechsel, mitten im Ausspielen); neue Gegner rueckt der Beobachter der Reihe weiter sofort zurecht
   setTimeout(() => { const en = document.getElementById('enemySide');
     if(en){ let n = 0, rs = 0; new MutationObserver(() => {   /* 08.12.: Endlosschleife verhindert (Spiel hing beim Laden): fieldGapFit schreibt selbst style -> Beobachter -> fieldGapFit ... schaukelte sich in Mikrotasks auf. Hoechstens 4 Durchlaeufe, dann erst im naechsten Task wieder. */
       if(++n > 4){ if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0); return; } if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0);

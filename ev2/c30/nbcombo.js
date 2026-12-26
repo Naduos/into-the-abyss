@@ -178,14 +178,15 @@ const NB_GEMX = `<g transform="translate(20 17)" stroke="#10142a" stroke-width="
 /* ---------- Combo-Anzeige über dem Nightblade (im Held-Stapel über der HP-Leiste) ---------- */
 { const st = document.createElement('style');
   st.textContent = `.nbcombo{position:relative;width:40px;height:32px;border-radius:7px;background:rgba(14,16,34,.82);border:1.5px solid #3a4468;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
-.nbcombo svg{width:28px;height:28px;display:block}
+.nbcombo svg{width:28px;height:28px;display:block}.nbcombo .nbc-fu{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:4px;background:#10142a;box-shadow:0 0 0 1px #5ac8e8}.nbcombo .nbc-fu svg{width:12px;height:12px}.nbcombo:has(.nbc-fu)>svg{width:23px;height:23px;margin:0 12px 0 0}
 .nbcombo.k-back{border-color:#c0485a}.nbcombo.k-skill{border-color:#9a6ae0}.nbcombo.k-follow{border-color:#5ac8e8}
 .nbcombo.k-none i{position:absolute;bottom:-6px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#c4cadf,#6a7090 70%);opacity:0;animation:nbSmoke 3.4s ease-in-out infinite}
 .nbcombo.k-none i:nth-child(1){left:3px}.nbcombo.k-none i:nth-child(2){left:12px;animation-delay:1.1s}.nbcombo.k-none i:nth-child(3){left:21px;animation-delay:2.2s}
 @keyframes nbSmoke{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:.85}100%{transform:translate(4px,-26px) scale(1.5);opacity:0}}
 .nbcombo.pop{animation:nbPop .35s ease-out}@keyframes nbPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}`;
   document.head.appendChild(st); }
-function nbComboState(h){ const L = h.nbLast; return !L ? 'none' : L.f ? 'follow' : L.b ? 'back' : L.s ? 'skill' : 'none'; }
+function nbComboState(h){ const L = h.nbLast; return !L ? 'none' : L.b ? 'back' : L.s ? 'skill' : L.f ? 'follow' : 'none'; }   // 26.12. (Nutzer): die Kartenart zaehlt, ein Follow up steht zusaetzlich klein in der Ecke
+const nbComboFu = h => !!(h.nbLast && h.nbLast.f && (h.nbLast.b || h.nbLast.s));
 function nbComboTip(h){
   const L = h.nbLast, k = nbComboState(h);
   if(k === 'none') return 'Combo: no Combo card is ready. The last card was not a Back Attack, Skill or Follow up' + (L ? '.' : ' (or none was played yet this turn).');
@@ -199,10 +200,10 @@ const NB_ICON_OF = {back:'nbLastBackIcon', skill:'nbLastSkillIcon', follow:'nbLa
       if(u.spec === 'assassin' && stk && !u.dead){
         if(!el){ el = document.createElement('div'); el.className = 'nbcombo k-none'; el.dataset.state = ''; stk.appendChild(el); }
         else if(el.parentNode !== stk || stk.lastElementChild !== el) stk.appendChild(el);
-        const k = nbComboState(u);
-        if(el.dataset.state !== k){
-          const had = el.dataset.state; el.dataset.state = k; el.className = 'nbcombo k-' + k;
-          el.innerHTML = k === 'none' ? '<i></i><i></i><i></i>' : SVG[NB_ICON_OF[k]];
+        const k = nbComboState(u), fu = nbComboFu(u), kz = k + (fu ? '+fu' : '');
+        if(el.dataset.state !== kz){
+          const had = el.dataset.state; el.dataset.state = kz; el.className = 'nbcombo k-' + k;
+          el.innerHTML = k === 'none' ? '<i></i><i></i><i></i>' : SVG[NB_ICON_OF[k]] + (fu ? `<b class="nbc-fu">${SVG[NB_ICON_OF.follow]}</b>` : '');
           if(had && k !== 'none'){ void el.offsetWidth; el.classList.add('pop'); }
         }
         el.dataset.tip = nbComboTip(u);

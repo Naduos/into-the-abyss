@@ -7,10 +7,17 @@
   const lage = c => c.id + c.key + (c.upgraded ? 1 : 0) + (c.foil ? 1 : 0) + (c.rune ? 1 : 0) + (c.gems || []).map(g => g && (g.type || g.t || '') + (g.tier || g.lvl || g.n || '')).join('');
   const gleich = () => { const H = document.getElementById('hand'), h = S.phase === 'hero' && (peekHero() || activeHero()); if(!H || !h || !h.hand || H._h !== h.id) return false; const L = [...H.children].filter(e => e._card);   // am Ende haengt auch Beiwerk (Kettenlinien)
     return L.length === h.hand.length && h.hand.every((c, i) => { const e = L[i]; return e._card === c && !e._out && e._lage === lage(c); }); };
-  const nach = () => { if(!an) return; if(PREVIEW) return void setTimeout(nach, 4); an = 0; renderHand(); };
+  /* 26.12.: gemessen war dieser Nachzuegler in 99 % der Faelle umsonst (die Hand sah danach gleich aus), kostete aber jedes Mal alle Karten auf einmal, mitten im Ausspielen. Jetzt wird je Bild eine Karte
+     verglichen; nur wenn eine wirklich anders aussieht, wird sofort neu aufgebaut. Sonst laeuft der Aufbau ohne Karten durch (Zaehler, Kettenlinien): HAND_GLEICH */
+  let k = 0, neu = 0, tm = 0; window.HAND_GLEICH = 0;
+  const plan = w => { clearTimeout(tm); tm = setTimeout(() => window.requestIdleCallback ? requestIdleCallback(scheibe, {timeout:60}) : requestAnimationFrame(scheibe), w); };
+  const scheibe = () => { if(!an) return; if(PREVIEW) return plan(4); const voll = () => { an = 0; renderHand(); };
+    if(document.hidden || !S.runActive || S.selected != null || DRAG.active || !gleich()) return voll(); const h = peekHero() || activeHero(), c = h.hand[k], el = [...document.getElementById('hand').children].filter(e => e._card)[k];
+    if(c){ let g = false; try { const n = makeCard(c); n._weg = true; g = svgSig(n.outerHTML) === el._kern && handSperre(h, c) === el.classList.contains('unplayable'); } catch(e){} if(!g) return voll(); }
+    if(++k < h.hand.length) return plan(0); if(neu){ k = neu = 0; return plan(90); } an = 0; HAND_GLEICH = 1; try { renderHand(); } finally { HAND_GLEICH = 0; } };
   window.handSpaet = function(){
     if(PREVIEW) return; if(document.hidden || window.__SIM || !S.runActive || S.selected != null || DRAG.active || !gleich()) return renderHand();
-    for(const h of living()) spbSync(h); if(!an){ an = 1; requestAnimationFrame(nach); } };
+    for(const h of living()) spbSync(h); if(an) neu = 1; else { an = 1; k = neu = 0; plan(0); } };
   { const _rh = renderHand; renderHand = function(){ if(PREVIEW) return; an = 0; const r = _rh.apply(this, arguments);
     const H = document.getElementById('hand'), h = S.phase === 'hero' ? peekHero() || activeHero() : null; if(H){ H._h = h && h.id; for(const e of H.children) if(e._card) e._lage = lage(e._card); } return r; }; }
 

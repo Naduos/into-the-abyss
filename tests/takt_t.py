@@ -11,7 +11,7 @@ async def main():
           const s=L[0], a=s.getCurrentTime(), t=performance.now(); await w(4000); o.tempo=(s.getCurrentTime()-a)*1000/(performance.now()-t);
           const x=[...TAKT.an.keys()][0]; if(x){ const c=x.currentTime, q=performance.now(); await w(3000); o.css=(x.currentTime-c)/(performance.now()-q); }
           s.pauseAnimations(); const c=s.getCurrentTime(); o.zu=s.animationsPaused(); await w(1500); o.steht=s.getCurrentTime()===c; s.unpauseAnimations(); o.auf=s.animationsPaused(); await w(2500); o.weiter=s.getCurrentTime()-c; o.wieder=TAKT.svgs.has(s);
-          if(window.FIGBILD){ FIGBILD.on=false; FIGBILD.wach(); } const pos=h=>[...h.el.querySelectorAll('.sprite [data-hp]')].map(e=>e.style.transform).join(); const H=heroList().filter(h=>h.el.classList.contains('idle')), A=H.map(pos); await w(1500); o.idle=H.length; o.idleBewegt=H.filter((h,i)=>pos(h)!==A[i]).length; return o; }""")
+          if(window.FIGMAL) FIGMAL.on=false; if(window.FIGBILD){ FIGBILD.on=false; FIGBILD.wach(); } const pos=h=>[...h.el.querySelectorAll('.sprite [data-hp]')].map(e=>e.style.transform).join(); const H=heroList().filter(h=>h.el.classList.contains('idle')), A=H.map(pos); await w(1500); o.idle=H.length; o.idleBewegt=H.filter((h,i)=>pos(h)!==A[i]).length; return o; }""")
         print(json.dumps(r), errs[:3]); await b.close()
     for k, ok in {'svgs': r['svgs'] > 0, 'tempo': .9 < r['tempo'] < 1.1, 'css': 'css' not in r or .9 < r['css'] < 1.1, 'zu': r['zu'], 'steht': r['steht'], 'auf': not r['auf'], 'weiter': r['weiter'] > 1, 'wieder': r['wieder'], 'idle': r['idle'] == r['idleBewegt'], 'fehler': not errs}.items():
         if not ok: f.append(k)

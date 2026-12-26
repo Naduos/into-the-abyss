@@ -37,6 +37,22 @@ Jeweils ein Bildteil per CSS ausgeblendet, im selben Kampf (`CSS=… tools/ruckl
 
 **Kartenziehen** (`ziehfluessig`): 57 → 76 Bilder/s, während andere spielen 62 → 80.
 
+
+## Umbau 26.12.: Heldenfiguren im Nebenprozess (`ev2/c30/figmal.js`, `FIGMAL`)
+
+- Die echte SVG-Figur wird einmal gelesen und danach in einem Worker auf eine OffscreenCanvas gezeichnet. Die SVG bleibt unsichtbar stehen und wird nur bei Bedarf nachgeführt (`sync`).
+- **Zurück auf die echte Zeichnung** geht es immer, wenn der Nachbau nicht sicher gleich aussieht: Thornwarden-Leuchten (`LEUCHT`), Teil ragt aus dem Rahmen (`rand`), Zusatzteile (`zusatz`), Ruhegesten über `Element.animate`, Barbaren-Schläge (`barbar`). Gründe: `FIGMAL.grund`, `FIGMAL.wart`.
+- **Ganze Bildpunkte:** Lage und Innenmaß der Leinwand müssen in Gerätepunkten ganzzahlig sein. In der Vierergruppe (zoom .86) rundete der Browser das Innenmaß selbst und streckte die Leinwand um einen halben Punkt: sichtbar weicher. Deshalb `F.sx/F.sy`. Vergleich immer mit 1, 3 und 4 Helden und in zwei Fenstergrößen: `tests/figmal_live_t.py` (`FENSTER`, `LAGEN`).
+- **Stile nur nach dem fertigen Bild lesen** (`nachBild`: requestAnimationFrame, dann MessageChannel). `getComputedStyle`, `getAnimations`, `offsetWidth` mitten im Bild erzwingen einen Stilabgleich; in langen Bildern waren das rund sechs Stück.
+
+**Viele aktive Powers:** Ruhende Powers bauen nichts neu auf (gemessen: keine Handkarte, keine Anzeige, kein `updateUnit`). Teuer waren Dauerbewegungen innerhalb eines Elements mit `filter` (Funken der Elementar-Anzeige `.m2p`: der ganze Filter wird in jedem Bild neu gerechnet) und Figuren auf der alten Zeichnung. Regel: Nie etwas Bewegtes in ein Element mit `filter` legen, der Filter gehört an das ruhende Bild.
+
+**Handkarten:** 76 % der Neuaufbauten änderten nichts. `handtakt.js` vergleicht jetzt je Leerlauf eine Karte und baut nur bei echter Änderung neu (`tests/handtakt_gleich_t.py`).
+
+**Später Run:** Über 18 Räume sammelt sich nichts an (Elemente, Zuhörer, Speicher gleich). Es wird langsamer, weil mehr Powers und Status gleichzeitig wirken.
+
+**Messfalle:** Übrig gebliebene unsichtbare Edge-Fenster aus Messungen fressen mehrere Kerne und bremsen auch das echte Spiel. Nach jeder Messung prüfen und schließen.
+
 ---
 
 # Ältere Messung unter Linux: Leistung beim Hovern und Ausspielen (Messung 26.12., Stand 0.9.32)

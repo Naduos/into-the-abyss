@@ -1306,7 +1306,7 @@ assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-V
 # 13.12.: Anomaly/Forge-Oberflaeche (c30/anforge.js): Forge mit offener Kartenwahl laeuft wie Anomaly innen ueber showEventWork
 s = s.replace('</head>', '<style>' + open(_D + 'anforge.css').read() + '</style></head>', 1)
 # 26.12. (Nutzer): Forge: nur der Host wertet auf; Anfragen von Gaesten dazu verwirft der Host
-R("if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;", "if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;\n    if(a.t === 'ev' && (a.op === 'forge' || a.op === 'forgeview')) return;")
+R("if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;", "if(a.t === 'start' || !a.h || S.roles[a.h] !== g.slot) return;\n    if(a.t === 'ev' && (a.op === 'forge' || a.op === 'forgeview' || a.op === 'smithgo')) return;")
 R("if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "if((ev.type === 'anomaly' && ev.entered) || (typeof anfForgeOn === 'function' && anfForgeOn(ev))) return showEventWork(ev);")
 # 15.12.: Buddy-Event Koop-Desync: Wuerfel-Marke aus dem Spiel-Seed statt Uhrzeit (alte Spielstaende mit Zahl bleiben gueltig, nur Animations-Marke)
 R("ev.rolled = Date.now();", "ev.rolled = 'b' + (_seed >>> 0);")
@@ -1374,8 +1374,12 @@ R("  renderHand();\n  for(const e of S.enemies) if(e.boss && !e.dead) await chec
 R("  if(s.drawAll){ for(const x of living()) if(x !== h) drawCards(x, s.drawAll); drawCards(h, s.drawAll); }\n  renderHand(); heroList()", "  if(s.drawAll){ for(const x of living()) if(x !== h) drawCards(x, s.drawAll); drawCards(h, s.drawAll); }\n  handSpaet(); heroList()")
 R("if(u) setTimeout(() => syncRage(u), 0);", "if(u) rageSpaet(u);")
 R("function updateUnit(u){ if(PREVIEW) return;", "const RAGE_Q = new Set(); function rageSpaet(u){ if(!RAGE_Q.size) setTimeout(() => { const L = [...RAGE_Q]; RAGE_Q.clear(); L.forEach(syncRage); }, 0); RAGE_Q.add(u); }\nfunction updateUnit(u){ if(PREVIEW) return;")
-R("\n  renderHand();\n  const recipient = (target", "\n  renderHand(); if(!PREVIEW) await sleep(0);   // Browser zwischendurch zeichnen lassen\n  const recipient = (target")
+R("\n  renderHand();\n  const recipient = (target", "\n  handSpaet(); if(!PREVIEW) await sleep(0);   // Browser zwischendurch zeichnen lassen\n  const recipient = (target")
 # 25.12.: Ausspielen fluessiger: unveraenderte Handkarten bleiben stehen (nur Faecher, Tastenziffer und Zustand nachziehen) statt die ganze Hand neu zu bauen; Klick und Ziehen lesen ihren Platz aus der Hand
+# 26.12.: Hand kartenweise pruefen (handtakt.js)
+_m = __import__('re').findall(r"if\((h\.turnDone \|\|[^\n]{10,600}?)\) el\.classList\.add\('unplayable'\);", s); assert len(_m) == 1, ('handsperre', len(_m)); s = s.replace('if(' + _m[0] + ") el.classList.add('unplayable');", "if(handSperre(h, c)) el.classList.add('unplayable');")
+R("function renderHand(newIds = []){", "const handSperre = (h, c) => !!(" + _m[0] + ");\nfunction renderHand(newIds = []){")
+R("  const margin = Math.min(-7, (790 - n*140) / (2*Math.max(n,1)));", "  if(window.HAND_GLEICH && !newIds.length) return;\n  const margin = Math.min(-7, (790 - n*140) / (2*Math.max(n,1)));")
 R("    const el = makeCard(c);\n    const off = i - (n-1)/2;\n", "    const el = makeCard(c); el._kern = svgSig(el.outerHTML);\n    const off = i - (n-1)/2, platz = () => { const k = [...hand.children].filter(e => e._card).indexOf(el); return k < 0 ? i : k; };\n")
 R("onCardClick(i); });\n    el.addEventListener('pointerdown', ev => dragDown(ev, i));", "onCardClick(platz()); });\n    el.addEventListener('pointerdown', ev => dragDown(ev, platz()));")
 R("oldEls[k]._card === els[k]._card && !oldEls[k]._out)) return;", "oldEls[k]._card === els[k]._card && !oldEls[k]._out)){ els.forEach(e => { e._weg = true; }); return; }")
@@ -1402,6 +1406,11 @@ s = s.replace('</head>', '<style>' + open(_D + 'screens3.css').read() + '</style
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'screens3.js').read() + '\n</script>' + s[_i:]   # 25.12.: Heldenwahl und Koop-Lobby neu (nur Anzeige), eigene Options-Symbole
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'leicht.js').read() + '\n</script>' + s[_i:]   # 25.12.: weniger Elemente im Kampf (Titelbild und geschlossene Fenster ausgelagert, Heldenleiste als Bilder); nach allen Huellen von showTitle und renderHeroSwitch
 for _m in ('siegnetz.js',): _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + _m).read() + '\n</script>' + s[_i:]   # 26.12.: siegnetz: Sieg nach jeder Aktion pruefen
+# 26.12.: Forge: Schmied erst nach der Upgrade-Anzeige (smithgo.js)
+R("      hideEventScreens();\n      await banner('The blacksmith is back!'", "      if(!window.__SIM && !PREVIEW){ ev.smith = 1; return; }\n      hideEventScreens();\n      await banner('The blacksmith is back!'")
+# 26.12.: Funken der Elementar-Anzeige: Leuchten liegt auf Symbol und Funken einzeln, nicht auf beiden zusammen. Sonst rechnete der Browser den Filter in jedem Bild neu
+R(".m2el.on{filter:drop-shadow(0 0 4px currentColor)}", ".m2el.on>svg{filter:drop-shadow(0 0 4px currentColor)}.m2el.on .m2p{filter:drop-shadow(0 0 4px currentColor);will-change:transform,opacity}")
+for _m in ('figmal.js', 'smithgo.js'): _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + _m).read() + '\n</script>' + s[_i:]   # 26.12.: Heldenfiguren im Nebenprozess zeichnen
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'figbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: ruhende Helden aus gespeicherten Bildern
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'wandbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: Kampfhintergrund in eigenem Thread (WebGL-Worker)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'vorzeichnen.js').read() + '\n</script>' + s[_i:]   # 26.12.: Unschärfen und Verlaufslinien beim Start einmal zeichnen
