@@ -9,6 +9,7 @@ COMBOS = [{'knight':'templar','mage':'elemental','assassin':'thief','ranger':'de
   {'mage':'druid','assassin':'assassin','ranger':'stormweaver','brawler':'drunkmaster'}, {'eldritch':'dreamweaver','singer':'dissrapper','knight':'gladiator','mage':'celestial'},
   {'assassin':'deathbringer','ranger':'rift','brawler':'nightfighter','eldritch':'tidecaller'}, {'singer':'popidol','knight':'templar','mage':'druid','brawler':'knockout'},
   {'soulbinder':'chainweaver','mage':'elemental','assassin':'thief'}, {'soulbinder':'runebinder','knight':'barbarian','ranger':'deadeye'}, {'soulbinder':'soulforger','singer':'melody','eldritch':'acolyte'}]
+if os.environ.get('NUR'): COMBOS_ALLE, COMBOS = COMBOS, [c for c in COMBOS if os.environ['NUR'] in c.values()]     # NUR=dissrapper: nur Gruppen mit dieser Subklasse (Teil specs/hard)
 OK = [0]; FAIL = []
 def chk(name, ok, info=''):
     if ok: OK[0] += 1; print('OK  ', name)

@@ -124,7 +124,7 @@ pwDef('celestialfort', 'celFort', {block:['block', 10, 15], thorn:['buff', 3, 5]
 pwDef('gcolosseum', 'colChamp', {block:['block', 20, 25], dmg:['dmg', 20, 25]},
   'Whenever you kill an enemy: gain {block} Block, your next damage card deals +{dmg} damage.', {noPb:1});
 pwDef('sleepingeyes', 'sleepingeyes', {dream:['debuff', 1, 1], draw:['draw', 1, 1], energy:['energy', 0, 1]},
-  'Your attacks give enemies with Dream {dream} more Dream. Every Nightmare draws you {draw} card{S:draw}{?energy: and gives {energy} Energy}.');
+  'Your attacks give enemies with Dream {dream} more Dream. Every Nightmare draws you {draw} card{S:draw}{?energy: and gives {energy} Energy}. Each effect: max 3 times per round.');
 pwDef('plagueengine', 'plagueEng', {poison:['poison', 3, 5], bonus:['poison', 2, 4]},
   'At the end of your turn, each Poisoned enemy gains {poison} Poison (+{bonus} more if you are Poisoned).', {nSlot:'poison'});
 pwDef('heartvenom', 'heartVenom', {self:['self', 1, 1], thr:['fix', 10, 8], energy:['energy', 2, 3], draw:['draw', 2, 3]},

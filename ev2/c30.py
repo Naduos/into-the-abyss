@@ -1461,6 +1461,17 @@ function nightmare(e){
   ("Nightmare – loses 20% of its max HP (bosses 10%).", "Nightmare – takes damage equal to 16% of its max HP (bosses 8%)."),
   ("${de ? 40 : 20}% of its max HP (bosses ${de ? 20 : 10}%)", "${de ? 32 : 16}% of its max HP (bosses ${de ? 16 : 8}%)"),
 ): assert s.count(_a) == 1, ('nmblock', s.count(_a), _a); s = s.replace(_a, _b)
+# schlafaugen (26.12.): A Thousand Sleeping Eyes loest je Effekt hoechstens 3-mal pro Runde aus (Dream je Gegner gezaehlt, Karten je Nightmare), egal wie viele Kopien liegen
+for _a, _b, _n in (
+  ("function nightmare(e){\n", "const EYES_CAP = 3;\nfunction eyesOk(h, k){ if(!h.eyesN || h.eyesN.r !== S.round) h.eyesN = {r:S.round, dream:0, draw:0}; return h.eyesN[k] < EYES_CAP && !!++h.eyesN[k]; }\nfunction nightmare(e){\n", 1),
+  ("if(x.status.sleepingeyes){ drawCards(", "if(x.status.sleepingeyes && eyesOk(x, 'draw')){ drawCards(", 1),
+  ("h.status.sleepingeyes && !eyesTouched.has(t)){", "h.status.sleepingeyes && !eyesTouched.has(t) && eyesOk(h, 'dream')){", 1),
+  ("e.status.dream && h.status.sleepingeyes) addDream(", "e.status.dream && h.status.sleepingeyes && eyesOk(h, 'dream')) addDream(", 1),
+  ("e.status.dream && h && h.status.sleepingeyes) addDream(", "e.status.dream && h && h.status.sleepingeyes && eyesOk(h, 'dream')) addDream(", 1),
+  ("Every Nightmare draws you 1 card.', buffTextUp:", "Every Nightmare draws you 1 card. Each effect: max 3 times per round.', buffTextUp:", 1),
+  ("Every Nightmare draws you 1 card and gives 1 Energy.'", "Every Nightmare draws you 1 card and gives 1 Energy. Each effect: max 3 times per round.'", 1),
+  ("every Nightmare draws you 1 card (upgraded: +1 Energy too).", "every Nightmare draws you 1 card (upgraded: +1 Energy too). Each effect works at most 3 times per round.", 1),
+): assert s.count(_a) == _n, ('schlafaugen', s.count(_a), _a); s = s.replace(_a, _b)
 # kwspalten (26.12.): passen die Begriffs-Kaesten nicht untereinander ins Bild, stehen sie in zwei Spalten
 for _a, _b in (
   ("const w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - w - 20;", "let w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - w - 20;"),

@@ -118,7 +118,7 @@ Seit 19.12.: Lingering Dreams erhöht Dream nur noch durch die Angriffe des Drea
 
 | Karte | Wirkung (1×) | Mehrfach |
 |---|---|---|
-| **A Thousand Sleeping Eyes** | Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card. | Stufen-Buff: beste Stufe × Kopien (Foil-Kopie ×1,5). |
+| **A Thousand Sleeping Eyes** | Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card. Each effect: max 3 times per round. | Stufen-Buff: beste Stufe × Kopien (Foil-Kopie ×1,5). Die Grenze (3-mal je Effekt und Runde) steigt nicht mit Kopien. |
 | **Dream Eater** | Dream stacks up to 20 (Nightmare at 20). Nightmares deal double damage. Reality Distortion steps become 6+, 12+ and 18+. | Nightmare-Schaden ×(1 + Kopien): 1× doppelt, 2× dreifach, 3× vierfach. Dream-Grenze bleibt 20. Upgrade-Kopie: jeder Nightmare zieht 1 Karte pro Kopie. |
 | **Dreamcatcher** | Whenever an enemy has a Nightmare, heal ALL heroes 3 HP. | Werte addieren sich: 1× 3, 2× 6, 3× 9, Normal + Upgrade 3+5, Foil + Normal 5+3. |
 | **The Hour of Awakening** | Delayed. From next round on, at the start of each of your turns, deal 18 damage to ALL enemies (each hit triggers Lingering Dreams). | Werte addieren sich: 1× 18, 2× 36, 3× 54, Normal + Upgrade 18+24, Foil + Normal 27+18. |

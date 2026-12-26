@@ -17,6 +17,26 @@
 - `ab.py x.html variante …`: Varianten aus `varianten.js` abwechselnd im selben Kampf.
 - `spitzen.py` + `spana.py`: was in langen Bildern steckt. `shader.py` (mit `CAT='blink.user_timing,disabled-by-default-skia.shaders,toplevel'`) + `shader_liste.py`: welche Grafikprogramme beim ersten Einsatz haken. Kommt eine neue Art dazu, in `vorzeichnen.js` ergänzen.
 
+## 4er-Koop, 26.12. (Host, Windows, alle spielen gleichzeitig)
+
+Jeweils ein Bildteil per CSS ausgeblendet, im selben Kampf (`CSS=… tools/ruckler/koop4.py`):
+
+| Bildteil fehlt | Bilder/s |
+|---|---|
+| nichts | 70 |
+| Heldenfiguren | 148 bis 156 |
+| Karteneffekte | 88 |
+| Gegnerfiguren | 87 |
+| Licht | 79 |
+| Hand | 77 |
+| Anzeigen | 77 |
+
+**Die Heldenfiguren sind der Hauptbremser.** Kleine Schritte an ihnen: ohne Randlicht 88, ohne Bewegung 93, ohne Filter 80, eigene Ebene 78.
+
+**Machbarkeitsversuch** (`tools/ruckler/probe_gpufigur.js`): vier Platzhalter-Figuren mit je 110 Teilen, als Bilder von der Grafikkarte in einem Nebenprozess zusammengesetzt. Host 78 → 146, Gast 80 → 146 Bilder/s, praktisch so schnell wie ganz ohne Heldenfiguren. Der Versuch zeichnet noch keine echten Figuren: Verformungen, Masken, Filter, Randlicht und gleiche Optik sind nicht gezeigt.
+
+**Kartenziehen** (`ziehfluessig`): 57 → 76 Bilder/s, während andere spielen 62 → 80.
+
 ---
 
 # Ältere Messung unter Linux: Leistung beim Hovern und Ausspielen (Messung 26.12., Stand 0.9.32)
