@@ -759,15 +759,16 @@ function echoHud(u){
   const bars = u.el.querySelector('.bars'); if(!bars) return;
   let hs = bars.querySelector('.omE-hud');
   if(!hs){ hs = document.createElement('div'); hs.className = 'hudstack omE-hud';
-    hs.innerHTML = `${RCLS.has(u.echo.spec) ? '<div class="rhud"></div>' : ''}<div class="ghud"></div><div class="m2hud"></div><div class="sghud"></div>${u.echo.spec === 'acolyte' ? '<div class="sanity omE-san"><div class="sanfill"></div><span></span></div>' : ''}`; bars.prepend(hs); }
-  if(u.dead){ hs.innerHTML = ''; return; }
+    hs.innerHTML = `${RCLS.has(u.echo.spec) ? '<div class="rhud"></div>' : ''}<div class="ghud"></div><div class="m2hud"></div><div class="sghud"></div>`; bars.prepend(hs);
+    if(u.echo.spec === 'acolyte') bars.insertAdjacentHTML('beforeend', '<div class="sanity omE-san"><div class="sanfill"></div><span></span></div>'); }   // wie beim Helden direkt unter der Lebensleiste
+  if(u.dead){ hs.innerHTML = ''; bars.querySelector('.omE-san')?.remove(); return; }
   mxOpen(u, {ui:true}); try { const P = MX.P;
     for(const f of [() => greedHud(P), () => m2Hud(P), () => sgHud(P), () => sfPmHud(P)]) try { f(); } catch(x){}
     const rh = hs.querySelector('.rhud');
     if(rh){ const lt = P.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt === 'buff' ? 'pwr' : lt ? 'skl' : 'none';
       const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, pwr:RHUD_POWER, none:''}[kind];
       let html = `<div class="rh-type rh-${kind}">${icon}</div>`; if(P.spec === 'stormweaver') try { html += swChainHud(P); } catch(x){} rh.innerHTML = html; }
-    const sb = hs.querySelector('.omE-san'); if(sb){ const v = P.sanity ?? SANITY_MAX; sb.querySelector('.sanfill').style.width = (v / SANITY_MAX * 100) + '%'; sb.querySelector('span').textContent = `Sanity ${v}/${SANITY_MAX}`; } }
+    const sb = bars.querySelector('.omE-san'); if(sb) sanBar(sb, P.sanity ?? SANITY_MAX, Math.floor((P.corruption || 0) / 10)); }
   finally { mxClose(); } }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments);
