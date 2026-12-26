@@ -188,7 +188,7 @@ Szene: Glockenturm über einem Friedhof, die Glocke schwingt von selbst. Bei Gle
 
 ### The Guildhall Donation Drive – gemeinsamer Topf
 
-- Den Spender wählt man über die Heldenleiste (das Kassenbuch), gespendet wird über 4 Bildkarten (10/25/50/All); es fällt keine Gold-Send-Steuer an. Das Fenster passt bei allen Auflösungen und 1–4 Helden (06.12.).
+- Den Spender wählt man über die Heldenleiste (das Kassenbuch), gespendet wird über 4 Bildkarten (10/25/50/All); es fällt keine Gold-Send-Steuer an. Das Fenster passt bei allen Auflösungen und 1–4 Helden (06.12.). Das Event schließt sich erst von selbst, wenn kein eigener lebender Held mehr spenden kann (weniger als 10 Gold, 26.12.).
 - N = Anzahl der Helden.
 
 | Stufe | Schwelle | Wirkung für alle |
