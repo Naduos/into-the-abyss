@@ -15,6 +15,7 @@ async def auf(p, G, o):
     await pg.add_init_script(SEED + "localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],off:true,tutAsked:true,tutDone:true}))"); await pg.goto('file://' + G); await pg.wait_for_timeout(3500)
     if art == 'wahl':
         for q in ('#tiPlay', '#tiSolo'): await pg.evaluate("q=>{ const e=document.querySelector(q); e&&e.click(); }", q); await pg.wait_for_timeout(900)
+        await pg.locator('.c3slot').first.click(); await pg.wait_for_timeout(1500)   # erst der Speicherplatz, dann die Heldenwahl
     elif art != 'menu':
         await pg.evaluate("dispatch({t:'start', seed:7, roles:Object.fromEntries(['singer','eldritch','knight'].map(i=>[i,'host'])), party:['singer','eldritch','knight'], specs:{singer:'melody',eldritch:'dreamweaver',knight:'templar'}, mode:'solo'})"); await pg.wait_for_timeout(1500)
         if art == 'kampf': await pg.evaluate("bi=>{ (async()=>{ S.biome=bi; S.room=2; await startFight('normal'); })(); }", bi); await pg.wait_for_timeout(6500)

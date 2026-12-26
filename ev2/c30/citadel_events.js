@@ -283,7 +283,7 @@ EV2.replicator = {name:'The Replicator', biome:'citadel', ac:'#b890ff', mode:'he
       off:h => h.gold < 60 ? 'Not enough gold' : !h.deck.some(repOkC) ? 'No card to copy' : ''},
     {id:'over', icon:'rpOver', name:'Overclocked copy', fx:'Copy any card, upgrades and Foil included (no gems). 25% chance the machine jams: you lose the original instead (its gems return to your bag).',
       off:h => h.deck.length <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''},
-    {id:'recycle', icon:'rpRecycle', name:'Recycle', fx:'Remove a card from your deck and gain 25 gold.', off:h => h.deck.length <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''},
+    {id:'recycle', icon:'rpRecycle', name:'Recycle', fx:'Remove a card from your deck and gain 25 gold.', off:h => !c3Cut(h) ? `Deck needs more than ${MIN_DECK} cards` : ''},
     {id:'leave', icon:'rpLeave', name:'Leave', fx:'Switch the machine off and go.'}]};
 const repOkC = c => ['common', 'uncommon', 'rare'].includes(rarityOf(c)) && !(CARDS[c.key] || {}).token && (CARDS[c.key] || {}).type !== 'curse';
 EV3_PICK.replicator = (ev, h, o) => { const k = {careful:'citRepC', over:'citRepO', recycle:'citRepR'}[o.id]; if(k) ev.pend[h.id] = [{kind:k}]; };
@@ -294,7 +294,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
   const c = h.deck.find(x => x.id === a.card); if(!c) return;
   const sn = GXS();
   if(q.kind === 'citRepR'){
-    if(h.deck.length <= MIN_DECK) return;
+    if(!repOkAny(c) || !c3Cut(h, c)) return;
     if(fx() && mine(h.id)){ const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))}; ev.pend[h.id] = []; try { await EVOFX.play('replicator', 'do_recycle', {h:h.id, card:snap}); } catch(x){ console.error('rep anim', x); } ev.pend[h.id] = [q]; }
     const rc = evRemoveCard(h, c.id); if(!rc) return; h.gold += 25; floatText(h, '+25 Gold', 'gold-f'); try { histGold(h, 25); } catch(x){} updateCounters();
     ev.pend[h.id] = []; GXE(sn, {title:'Recycled', theme:'gold', col:'#b890ff'});
@@ -347,7 +347,7 @@ ev2Bind = function(ev){
     const bk = roomScreen.querySelector('#citBack'); if(bk) bk.onclick = () => send({t:'ev', op:'citBack'});
     if(D.gems) roomScreen.querySelectorAll('.cit-gbtn').forEach(b => b.onclick = () => send({op:'pawnGem', gem:+b.dataset.g}));
     else { const grid = roomScreen.querySelector('.cit-cgrid'); if(grid) grid.innerHTML = '';   // 10.12.: bei unverändertem HTML nicht doppelt füllen
-      if(grid) sortCards(h.deck).forEach(card => { const ok = D.ok(card) && !(c.kind === 'citPawnCard' && h.deck.length <= MIN_DECK);
+      if(grid) sortCards(h.deck).forEach(card => { const ok = D.ok(card) && !(c.kind === 'citPawnCard' && h.deck.length <= MIN_DECK) && (c.kind !== 'citRepR' || c3Cut(h, card));
         const w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(card); w.appendChild(el);
         if(ok){ el.classList.add('pickable'); el.onclick = () => send({op:D.op, card:card.id}); }
         else { el.style.opacity = .45; w.insertAdjacentHTML('beforeend', `<div class="evbtns"><span class="keys">${D.off}</span></div>`); }

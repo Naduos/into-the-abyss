@@ -53,6 +53,12 @@ SFX2 = r"""
     fire(c, g, t){                                        // Lagerfeuer: Rauschen (überlappend neu ausgelöst)
       const n = noiseSrc(c, t, t + 1.8), x = lp(c, 600), ga = gainEnv(c, t, 0.5, 0.09, 0.9, 0.5); n.connect(x); x.connect(ga); ga.connect(g.sfx);
     },
+    campfire(c, g, t){                                    // Dauerklang am Feuer (26.12., Nutzer: vorher laestig): leises, dunkles Rauschen ohne Pumpen
+      const n = noiseSrc(c, t, t + 4.4), x = lp(c, rnd(300, 420)), ga = gainEnv(c, t, 1.5, rnd(0.04, 0.055), 1.2, 1.5); n.connect(x); x.connect(ga); ga.connect(g.sfx);
+    },
+    campcrk(c, g, t){                                     // weiches, seltenes Knacken: tiefer und leiser als crackle
+      const n = noiseSrc(c, t, t + 0.06), x = bp(c, rnd(600, 1500), 1.1), y = lp(c, 2200), ng = decayEnv(c, t, 0.003, rnd(0.05, 0.13), rnd(0.014, 0.034)); n.connect(x); x.connect(y); y.connect(ng); ng.connect(g.sfx);
+    },
     rest(c, g, t){                                        // Rasten: sanfter Akkord
       [[55, 0.05], [62, 0.04], [67, 0.035], [71, 0.03], [74, 0.02]].forEach(([m, a], k) => { const og = gainEnv(c, t + k * 0.12, 0.5, a, 0.8, 1.4); const o = osc(c, 'sine', hz(m), t + k * 0.12, t + 3.2); o.connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
     },
@@ -86,7 +92,7 @@ rep("/* ---------- Kleine Animationen (28.11.) ---------- */", r"""/* ----------
 addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('button, .door, .campopt, .gxtab, .evx-opt, .ev2-obj.vote, .ar-item.can'); if(b && !b.disabled) try { AUDIO.sfx('click'); } catch(e){} }, true);
 setInterval(() => {
   if(document.hidden || !S.runActive || S.phase !== 'post' || !S.post || !Object.values(S.post).some(p => p && p.kind === 'camp')) return;
-  try { const k = (window.__campT = (window.__campT || 0) + 1); if(k % 4 === 0) AUDIO.sfx('fire'); if(Math.random() < 0.55) setTimeout(() => AUDIO.sfx('crackle'), Math.random() * 250); if(Math.random() < 0.2) setTimeout(() => AUDIO.sfx('crackle'), 120 + Math.random() * 200); } catch(e){}
+  try { const k = (window.__campT = (window.__campT || 0) + 1); if(k % 9 === 1) AUDIO.sfx('campfire'); if(Math.random() < 0.2) setTimeout(() => AUDIO.sfx('campcrk'), Math.random() * 250); if(Math.random() < 0.05) for(const d of [60, 150, 270]) setTimeout(() => AUDIO.sfx('campcrk'), d + Math.random() * 50); } catch(e){}
 }, 280);
 /* ---------- Kleine Animationen (28.11.) ---------- */""")
 # Hall der Soundeffekte über den Effekt-Regler (vorher lief er über den Musik-Bus)

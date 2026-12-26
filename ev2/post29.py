@@ -73,4 +73,5 @@ _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + '\n'.join(open('/home/claud
 exec(open('/home/claude/ev2/card_anim.py').read())      # 23.12.: Kartenanimationen (c30/card_anim/)
 exec(open('/home/claude/ev2/kampffx.py').read())      # 24.12.: allgemeine Kampfeffekte (c30/kampffx.js)
 exec(open('/home/claude/ev2/restfx.py').read())      # 25.12.: Banner, Boss-Auftritt, Phasen, Beschwoerung, Affixe, Karten- und Edelstein-Effekte (c30/restfx.js), immer als Letztes
+exec(open('/home/claude/ev2/hexcut.py').read())      # 26.12.: Hexe ueberall entfernbar (nach rift.py)
 open(P, 'w').write(s); print('post29 ok')

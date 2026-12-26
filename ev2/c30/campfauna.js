@@ -298,13 +298,13 @@ function cfaDefs(){
     <filter id="cfaRim" x="-20%" y="-30%" width="140%" height="160%"><feFlood flood-color="#9a94d0" flood-opacity=".55"/><feComposite in2="SourceAlpha" operator="in" result="c"/><feOffset dx=".6" dy="-1.1" result="o"/><feComposite in="o" in2="SourceAlpha" operator="out" result="rim"/><feGaussianBlur in="SourceGraphic" stdDeviation=".5" result="bl"/><feMerge><feMergeNode in="bl"/><feMergeNode in="rim"/></feMerge></filter>
   </defs>`;
 }
-/* Ebene in die Lagerfeuer-SVG einhängen: vor die vorderen Tannen, hinter Gras und Vignette */
+/* Ebene in die Lagerfeuer-SVG einhängen: vor die vorderen Tannen, hinter Lagerdeko, Gras und Vignette */
 function cfaLayer(){
   const svg = roomScreen.querySelector('.shx-bg[data-k="camp"] svg'); if(!svg) return null;
   let L = svg.querySelector('g.cfa-layer'); if(L) return L;
   const anchor = svg.querySelector('.cpx-gl'); if(!anchor) return null;
   L = document.createElementNS('http://www.w3.org/2000/svg', 'g'); L.setAttribute('class', 'cfa-layer'); L.innerHTML = cfaDefs();
-  anchor.after(L); return L;
+  (svg.querySelector('g.czd-layer') || anchor).before(L); return L;   // hinter der Lagerdeko (26.12., Nutzer: Reh lief ueber die Deko); die Deko haengt sich immer direkt vor .cpx-gl, also davor
 }
 function cfaKill(){ if(CFA_ST.cur && CFA_ST.cur.el) CFA_ST.cur.el.remove(); CFA_ST.cur = null; if(CFA_ST.raf) cancelAnimationFrame(CFA_ST.raf); CFA_ST.raf = 0; }
 function cfaStop(){ cfaKill(); CFA_ST.on = false; CFA_ST.layer = null; }

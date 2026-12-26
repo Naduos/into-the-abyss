@@ -14,7 +14,7 @@ const HC = {
     return {tot, n:Math.min(tot, X), max:X, off:maxed && !done,
       tip:`Team hits this round: ${Math.min(tot, X)}/${X}. Every single-target hit by any hero counts. At ${X}/${X} the Great Clock gains 1 hour (once per round, even at 0 hours, which stops the Toll). Resets each round.${maxed && !done ? ' The Hours are at the maximum, so more hits do nothing.' : ''}`}; }},
   runeshaman: {col:'#7ad8ff', icon:() => 'el_stormRunes', get:e => {
-    const ev = EV(e), Y = 2 + 2 * NH(), tot = ev.hr === S.round ? ev.hits | 0 : 0, runes = ev.runes | 0;
+    const ev = EV(e), Y = RS_Y(), tot = ev.hr === S.round ? ev.hits | 0 : 0, runes = ev.runes | 0;
     return {tot, n:wrap(tot, Y), max:Y, off:runes <= 0,
       tip:`Team hits this round: ${wrap(tot, Y)}/${Y}. Every hit by any hero counts (area and random hits too, Poison and Burn do not). Every ${Y} hits ground 1 Storm Rune (${runes} now). Resets each round.${runes <= 0 ? ' No Storm Runes to ground right now.' : ''}`}; }},
   cactuswarlord: {col:'#9adf5a', icon:() => 'el_bristling', get:e => {

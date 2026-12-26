@@ -56,8 +56,9 @@ ST('shieldWall', `<path d="M8 4 H32 V26 Q32 38 20 43 Q8 38 8 26Z" fill="#8a7a58"
   () => `Shield Wall: while his tank stands in front of the Dwarf Thane, single-target hits deal 50% less damage to him. Area, random and damage-over-time ignore it.${hardOn() ? ' A fallen tank is replaced after 1 round.' : ''} Unremovable.`, {flag:true});
 ST('lastStand', `<path d="M20 4 L26 16 L38 18 L29 27 L32 40 L20 33 L8 40 L11 27 L2 18 L14 16Z" fill="#d84a2a" stroke="#3a0a04" stroke-width="3"/>`,
   () => `Last Stand: his tank has fallen, the Dwarf Thane fights on with +2 Strength. Unremovable.`, {flag:true});
+window.RS_Y = () => Math.round((2 + 2 * NH()) * .75);   // Treffer je geerdeter Rune des Storm Rune-Shaman (26.12. Nutzer: 25 % weniger): 3/5/6/8
 ST('stormRunes', `<path d="M8 38 L12 8 H28 L32 38Z" fill="#5a7aa8" stroke="#1a2a4a" stroke-width="3"/><path d="M22 10 L14 24 H21 L17 36 L28 20 H21Z" fill="#fff06a" stroke="#6a5a0a" stroke-width="1.5"/>`,
-  (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${2 + 2 * NH()} hits the team lands on the Storm Rune-Shaman in a round ground one rune (counter under his name). Unremovable.`);
+  (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${RS_Y()} hits the team lands on the Storm Rune-Shaman in a round ground one rune (counter under his name). Unremovable.`);
 ST('tremor', `<ellipse cx="20" cy="34" rx="16" ry="6" fill="none" stroke="#d8b060" stroke-width="3.5"/><ellipse cx="20" cy="34" rx="8" ry="3" fill="none" stroke="#d8b060" stroke-width="3"/><path d="M20 4 L14 16 L22 20 L16 30" stroke="#8a5a20" stroke-width="3" fill="none"/>`,
   () => `Tremor: the Colossal Sandworm bursts out under the hero next turn. Block the whole bite to make it choke.${hardOn() ? ' The marked hero is Vulnerable.' : ''} Unremovable.`, {flag:true});
 ST('choking', `<circle cx="20" cy="22" r="16" fill="#c8a050" stroke="#4a3010" stroke-width="3"/><path d="M12 18 L18 22 L12 26 M28 18 L22 22 L28 26" stroke="#4a3010" stroke-width="3" fill="none"/><path d="M12 32 Q20 28 28 32" stroke="#4a3010" stroke-width="3" fill="none"/>`,
@@ -249,7 +250,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
           case 'granitetitan': if(single && ev.plates > 0 && amount >= Math.max(1, Math.round(12 * t.mult))){ ev.plates--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#8a8a94', '#5a5a64', '#e0a050'], 9, {dist:52, sz:6, shape:'shard', spin:5, grav:44, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible && !S._thornDmg && !C3_ACTING.has(t)) phCounter(t, A); break;   // 06.12.: nur echte Helden-Treffer, kein Rueckschlag (Thorns/Ruestung) waehrend seines eigenen Angriffs
-          case 'runeshaman': { const Y = 2 + 2 * NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
+          case 'runeshaman': { const Y = RS_Y(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
           case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ tfSetTh(t, Math.min(hardOn() ? 6 : 5, (tfTh(t) || (t.tfMat ? 0 : (hardOn() ? 3 : 2))) + 1)); if(!PREVIEW) updateUnit(t); } break;
         }
       }
@@ -493,7 +494,7 @@ const hatch = async egg => {
 const g_egg = e => { EV(e).hatch = (EV(e).hatch || 2) - 1; e.passive.scarabEgg = EV(e).hatch; updateUnit(e); };
 
 /* ---------- Tod: Zwillinge, Lich, Phylactery, Thane, Mirages ---------- */
-const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 'draw', 'hand', 'discard', 'vanished']) if(Array.isArray(h[k])) h[k] = h[k].filter(c => !(c && c.key === 'hex')); }); if(!PREVIEW) renderHand(); } catch(x){} };
+const PH_LIFT = () => { try { heroList().forEach(h => { const alt = new Set((h.deck || []).map(c => c.id)); for(const k of ['draw', 'hand', 'discard', 'vanished']) if(Array.isArray(h[k])) h[k] = h[k].filter(c => !(c && c.key === 'hex' && !alt.has(c.id))); });   /* 26.12.: nur die Hexe aus diesem Kampf; Hexe, die schon im Deck waren, bleiben (vorher verschwanden alle) */ if(!PREVIEW) renderHand(); } catch(x){} };
 { const _ke = killEnemy;
   killEnemy = function(e){
     if(!e || e.dead || !(e.elk || e.summoner)) return _ke.apply(this, arguments);
@@ -543,13 +544,13 @@ window.EL_NOTES = {
   briarblades:'Entwined: faellt ein Zwilling, waechst er immer nach 2 Zuegen mit 50 % HP aus dem Vine Seed nach; der Ueberlebende bekommt Grief +2 Str.',
   bramblegolem:'Bramble Grip: Thorn Hug packt den vordersten Helden (6 Schaden pro Gegnerzug, 3-4 Helden: 9); 28 % max HP Schaden am Golem befreien ihn (Golem dann Vulnerable). Crush nur solange er haelt.',
   vampirelord:'Blood Chalice: Lebensraub fuellt den Kelch (max 35 % max HP), Drink Deep (jeder 4. Zug) heilt den Inhalt; ein Einzeltreffer ab 5 % max HP verschuettet die Haelfte.',
-  lichking:'Phylactery (Objekt, 20 HP x Biomfaktor, Armored 2): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, alle Hex-Karten verschwinden.',
+  lichking:'Phylactery (Objekt, 20 HP x Biomfaktor, Armored 2): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, die Hexe aus diesem Kampf verschwinden (Hexe aus dem Deck bleiben).',
   necromancer:'Bone Ward: solange Raised Bones stehen, werden 40 % jedes Treffers gleichmaessig auf alle Raised Bones verteilt (Rest der Reihe nach). DoT ignoriert den Ward. Raise Dead ab < 2 Bones (3-4 Helden: < 3), hoechstens jeden 2. Zug (ungerade Zuege).',
   phantomduel:'Phantom-Runde: En Garde (2 Konterschaden pro Treffer (alle Heldenzahlen), max 1 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
   juggernaut:'Pressure 0-3 (+2 Schaden pro Punkt), Zyklus 5: Grind, Piston Punch, Steamroll, Full Steam, Venting (kein Angriff, Vulnerable 2). Jeder Ice-Stapel senkt den Druck um 1, Frozen verschiebt den Zyklus.',
   granitetitan:'Stone Plates 3: jeder Treffer -N Schaden; ein Einzelziel-Treffer ab 12 x Biomfaktor bricht eine Platte (Area/Splash/Zufall nicht); 0 Platten = Crumbling (+25 %). Titan Fist +2 pro Platte, Stone Skin +1 Platte.',
   dwarfthane:'Shield Wall: steht ein Verbuendeter vor ihm, nehmen Einzeltreffer 50 % weniger (Flaeche, Zufall, DoT ignorieren). War Horn ruft genau einen Tank (Pebble Golem oder Shieldbearer im Wechsel), nie mehr als einen vor ihm; nach dessen Tod Neubeschwoerung nach 1-2 Runden. Ohne Wand: Last Stand +2 Str.',
-  runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 2 + 2 x Heldenzahl Treffer pro Runde erden eine Rune.',
+  runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 3/5/6/8 Treffer pro Runde (1/2/3/4 Helden) erden eine Rune.',
   colossalworm:'Tremor: Burrow markiert einen Helden, Emerge & Devour trifft ihn (Taunt geht vor). Wird der Biss komplett geblockt: Choking (naechster Zug aus, Vulnerable 2).',
   scarabqueen:'Lay Eggs: 2 Eier (je 6 Basis-HP), schluepfen nach 2 Zuegen zu Scarabs (+1 Str). Stirbt die Koenigin, zerfallen die Eier.',
   cactuswarlord:'Bristling: Thorns 2, jeder dritte Treffer +1 Thorns (max 5). Whirling Scimitars: Schaden + 1 pro Thorn ueber 2, danach Thorns 2.',

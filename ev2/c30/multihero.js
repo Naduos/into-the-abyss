@@ -21,10 +21,10 @@ const optOn = k => OPT[k] === undefined || +OPT[k] !== 0;
 const save = () => { try { localStorage.setItem('dc-options', JSON.stringify(OPT)); } catch(e){} };
 const playCount = h => { let n = 0;
   try { for(const c of h.hand){ const s = stats(c), d = cardD(c);
-    if(d.unplayable || s.cost > h.energy || s.depthCost > (h.status.depth || 0) || lacksSanity(h, s) || noServant(h, s) || axBlocked(h, s)) continue; n++; } } catch(e){}
+    if(d.unplayable || ((d.xCost || (s.ax && s.ax.xCost)) && h.energy < 1) || s.cost > h.energy || s.depthCost > (h.status.depth || 0) || lacksSanity(h, s) || noServant(h, s) || axBlocked(h, s)) continue; n++; } } catch(e){}
   return n; };
 window.mhPlayCount = playCount;
-const canAct = h => !!h && !h.dead && !h.turnDone && h.energy > 0 && playCount(h) > 0;
+const canAct = h => !!h && !h.dead && !h.turnDone && playCount(h) > 0;   // 26.12. (Nutzer): auch ohne Energie, solange eine kostenlose Karte (z. B. Follow-up) spielbar ist
 window.mhCanAct = canAct;
 const ownList = () => heroList().filter(x => mine(x.id) && !x.dead);
 
@@ -48,16 +48,18 @@ function autoCheck(){
   if(!live() || S.phase !== 'hero'){ return; }
   if(prevRound !== S.round){ prevRound = S.round; for(const k in prev) delete prev[k]; }
   const a = activeHero(); if(!a || !mine(a.id)) return;
-  const was = prev[a.id], now = playCount(a) > 0 && a.energy > 0 && !a.turnDone;
+  const was = prev[a.id], now = canAct(a);
   prev[a.id] = now;
   if(was !== true || now || !optOn('autoHero')) return;
   clearTimeout(autoT); const id = a.id;
-  autoT = setTimeout(() => {
+  const hop = () => {
+    if(S.phase === 'hero' && S.active === id && (qRunning || Q.length)){ autoT = setTimeout(hop, 200); return; }   // Karte laeuft noch und kann eine kostenlose nachziehen
     try { if(S.phase !== 'hero' || S.active !== id || S.selected !== null || DRAG.active || canAct(S.heroes[id])) return;
       const l = ownList(); if(l.length < 2) return;
       const i = l.findIndex(x => x.id === id);
       for(let k = 1; k < l.length; k++){ const n = l[(i + k) % l.length]; if(canAct(n)){ switchHero(n.id); return; } }
-    } catch(e){} }, 650);
+    } catch(e){} };
+  autoT = setTimeout(hop, 650);
 }
 ['renderHeroSwitch', 'refreshUI', 'renderHand'].forEach(nm => { try { const f = window[nm] || eval(nm); if(typeof f !== 'function') return;
   const w = function(){ const r = f.apply(this, arguments); soon(); return r; };
@@ -79,7 +81,7 @@ addEventListener('keydown', ev => {
 /* End Turn: Rueckfrage, wenn ein eigener Held noch spielen kann */
 let bypass = false;
 const needAsk = () => { if(!live() || S.phase !== 'hero' || !optOn('endAsk') || bypass) return null;
-  const l = ownList().filter(canAct); return l.length ? l : null; };
+  const l = ownList().filter(h => h.energy > 0 && canAct(h)); return l.length ? l : null; };
 function ask(l, go){
   if(document.getElementById('mhDlg')) return;
   const names = l.map(x => heroLabel(x.id)); const who = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];

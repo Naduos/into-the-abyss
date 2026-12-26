@@ -1068,6 +1068,22 @@ R("""  if(EV2[ev.type]) return ev2Action(a);
   if(a.op === 'leave' && ev.type === 'buddy' && ev.stage !== 'roll' && ev.stage !== 'done') return;   // Buddy: nach dem Wuerfeln nicht mehr verlassbar
   if(a.op === 'leave'){""")
 
+# 26.12. (Nutzer): Eigenschaden durch Karten toetet nie, der Held bleibt bei 1 HP (selfDmg-Karten, Blood-Pact-Gems, Wuerfel). Gift/Burn/Bleed an sich selbst bleibt normal
+R("""  t.hp = Math.max(0, t.hp - amount); retrigger(t.el, 'hit'); floatText(t, '-' + amount, cls);""", """  if(selfHP.on === t){ amount = Math.min(amount, Math.max(0, t.hp - 1)); if(!amount) return; }
+  t.hp = Math.max(0, t.hp - amount); retrigger(t.el, 'hit'); floatText(t, '-' + amount, cls);""")
+R("""    if(r === 1) loseHP(h, 5, 'dmg');""", """    if(r === 1) selfHP(h, 5);""")
+R("""async function axDice(h, lvl){""", """function selfHP(h, n){ const p = selfHP.on; selfHP.on = h; try { loseHP(h, n, 'dmg'); } finally { selfHP.on = p; } }
+async function axDice(h, lvl){""")
+# 26.12. (Nutzer: Helden ziehen laggt): Zugbild einmal je Bild und nur per translate bewegen, Figur darin steht still, Platz nur bei Wechsel umfaerben
+R("""document.body.appendChild(D.ghost); el.classList.add('hs-dragging'); }
+    D.ghost.style.left = ev.clientX + 'px'; D.ghost.style.top = ev.clientY + 'px';
+    el.querySelectorAll('.hs-slot.over').forEach(x => x.classList.remove('over'));
+    const t = slotAt(ev.clientX, ev.clientY); if(t) t.classList.add('over');""", """D.ghost.querySelectorAll('[data-hr]').forEach(x => x.removeAttribute('data-hr')); D.ghost.style.cssText = 'left:0;top:0;will-change:translate'; document.body.appendChild(D.ghost); el.classList.add('hs-dragging'); }
+    D.px = ev.clientX; D.py = ev.clientY; try { HR6.ruhe(300); } catch(e){}
+    if(!D.q) D.q = requestAnimationFrame(() => { if(!D || !D.ghost) return; D.q = 0; D.ghost.style.translate = D.px + 'px ' + D.py + 'px';
+      const t = slotAt(D.px, D.py); if(t !== D.over){ if(D.over) D.over.classList.remove('over'); D.over = t; if(t) t.classList.add('over'); } });""")
+# 26.12. (Nutzer): Fury aus dem Guard des Rundenbeginns (Safety Net, Thick Skin, Come At Me) loest den Counter Punch nicht sofort aus, sondern erst am Zugende (Pruefung in startdelay.py)
+R("""    if(h.status.toughen) applyStatus(h, 'guard', h.status.toughen);""", """    { const f0 = h.status.fury || 0; if(h.status.toughen) applyStatus(h, 'guard', h.status.toughen); if(h.spec === 'knockout') h.koGuardF = Math.max(0, (h.status.fury || 0) - f0); }""")
 # HP-Leiste: DoT-Vorschau rechnet wie loseHP (Ironless, Intangible, Vulnerable, Aegis); Radiant bekommt den von Burn/Gift/Bleed verbrauchten Aegis mitgeteilt
 R("""  const it1 = v => st.intangible ? Math.min(v, 1) : v;              // Intangible: höchstens 1""", """  let dpAg = !u.hero ? (st.aegis || 0) : 0;                         // wie loseHP: Ironless, Intangible (max. 1), Vulnerable (+33 %), dann Aegis
   const it1 = v => { v = krDrIn(u, v); if(v <= 0) return 0; if(st.intangible) v = Math.min(v, 1); if(st.vulnerable) v = Math.round(v * VULN_MULT); const a = Math.min(dpAg, v); dpAg -= a; return v - a; };""")
@@ -1120,7 +1136,7 @@ R("""  const r = 1 + Math.floor(rng() * 6);
 R("""spec:'thief', cost:1, type:'skill', ax:{spend:25, dice:1}, selfOnly:true, up:{ax:{spend:-10, dice:1}}, upText:'Spend 15 Gold, better odds'},""", """spec:'thief', cost:1, type:'skill', ax:{spend:20, dice:1}, selfOnly:true, up:{ax:{spend:-5, dice:1}}, upText:'Spend 15 Gold, better odds'},""")
 R("""'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 20 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 10 HP; <b>3–4</b> gain 20 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.'""", """'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 30 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 8 HP; <b>3–4</b> gain 30 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.'""")
 R("""    if(r <= 2) loseHP(h, 10, 'dmg');
-    else if(r <= 4){ h.gold += 20; histGold(h, 20); floatText(h, '+20 Gold', 'gold-f'); axCnt(); }""", """    if(r <= 2) loseHP(h, 8, 'dmg');
+    else if(r <= 4){ h.gold += 20; histGold(h, 20); floatText(h, '+20 Gold', 'gold-f'); axCnt(); }""", """    if(r <= 2) selfHP(h, 8);
     else if(r <= 4){ h.gold += 30; histGold(h, 30); floatText(h, '+30 Gold', 'gold-f'); axCnt(); }""")
 R("""    else { h.gold += 20; histGold(h, 20); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +20 Gold, +2 Energy', 'gold-f'); axCnt(); }
   } else {""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, '+30 Gold, +2 Energy', 'gold-f'); axCnt(); }

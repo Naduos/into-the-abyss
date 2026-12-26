@@ -26,11 +26,11 @@ if(typeof showHeroSelect === 'function'){
     const track = bar.querySelector('.hs-sb-track'), thumb = track.firstChild, up = bar.firstChild, down = bar.lastChild;
     const max = () => g.scrollHeight - g.clientHeight;
     const go = (top, smooth) => g.scrollTo({top, behavior:smooth ? 'smooth' : 'instant'});
-    let th = 0, drag = null;
+    let th = 0, drag = null, tH = '';
     const paint = () => {
-      const m = max(), t = Math.max(0, Math.min(m, g.scrollTop)), H = track.clientHeight;
-      th = Math.min(H, Math.max(inn && H < 150 ? 26 : 48, Math.round(H * g.clientHeight / g.scrollHeight)));
-      thumb.style.height = th + 'px'; thumb.style.transform = `translateY(${m > 0 ? ((H - th) * t / m).toFixed(1) : 0}px)`;
+      const m = drag ? drag.m : max(), t = Math.max(0, Math.min(m, g.scrollTop)), H = drag ? drag.H : track.clientHeight;   // beim Ziehen gelten die Masse vom Anfang: kein Nachmessen je Bild
+      if(!drag){ th = Math.min(H, Math.max(inn && H < 150 ? 26 : 48, Math.round(H * g.clientHeight / g.scrollHeight))); if(tH !== th + 'px') thumb.style.height = tH = th + 'px'; }
+      thumb.style.transform = `translateY(${m > 0 ? ((H - th) * t / m).toFixed(1) : 0}px)`;
       up.classList.toggle('off', t < 2); down.classList.toggle('off', t > m - 2); bar.classList.toggle('below', t < m - 2);
       bar.setAttribute('aria-valuenow', m > 0 ? Math.round(t / m * 100) : 0);
     };
@@ -53,16 +53,17 @@ if(typeof showHeroSelect === 'function'){
       bar.style.top = g.offsetTop + 'px'; bar.style.height = g.offsetHeight + 'px'; bar.style.left = (g.offsetLeft + g.offsetWidth + 2) + 'px';
       paint();
     };
+    let pq = 0; const ruhe = () => { try { HR6.ruhe(220); } catch(e){} };
     let q = 0; const later = () => { if(!q) q = requestAnimationFrame(() => { q = 0; fit(); }); };
-    g.addEventListener('scroll', () => { g._hsTop = g.scrollTop; if(!bar.hidden) paint(); }, {passive:true});
+    g.addEventListener('scroll', () => { g._hsTop = g.scrollTop; if(!inn) ruhe(); if(!bar.hidden && !pq) pq = requestAnimationFrame(() => { pq = 0; paint(); }); }, {passive:true});
     g.addEventListener('transitionend', later);
     const ro = new ResizeObserver(later); ro.observe(g); if(!inn){ const rows = () => g.querySelectorAll('.hs-row').forEach(r => ro.observe(r)); rows(); new MutationObserver(() => { rows(); later(); }).observe(g, {childList:true, subtree:true}); }
     if(inn){ new MutationObserver(later).observe(g, {childList:true, subtree:true}); bar.addEventListener('click', ev => ev.stopPropagation()); }
     addEventListener('resize', later);
     thumb.addEventListener('pointerdown', ev => { if(ev.button) return; ev.preventDefault(); ev.stopPropagation(); bar.focus({preventScroll:true});
-      const r = track.getBoundingClientRect(); drag = {y:ev.clientY, top:g.scrollTop, k:r.height / track.offsetHeight || 1}; thumb.setPointerCapture(ev.pointerId); bar.classList.add('drag'); });
-    thumb.addEventListener('pointermove', ev => { if(drag) go(drag.top + (ev.clientY - drag.y) / drag.k * max() / Math.max(1, track.clientHeight - th)); });
-    const stop = () => { drag = null; bar.classList.remove('drag'); };
+      const r = track.getBoundingClientRect(); drag = {y:ev.clientY, top:g.scrollTop, k:r.height / track.offsetHeight || 1, m:max(), H:track.clientHeight}; thumb.setPointerCapture(ev.pointerId); bar.classList.add('drag'); });
+    thumb.addEventListener('pointermove', ev => { if(!drag) return; if(!inn) ruhe(); go(drag.top + (ev.clientY - drag.y) / drag.k * drag.m / Math.max(1, drag.H - th)); });
+    const stop = () => { if(!drag) return; drag = null; later(); bar.classList.remove('drag'); };
     thumb.addEventListener('pointerup', stop); thumb.addEventListener('pointercancel', stop); thumb.addEventListener('lostpointercapture', stop);
     track.addEventListener('pointerdown', ev => { if(ev.button || thumb.contains(ev.target)) return; ev.preventDefault(); bar.focus({preventScroll:true});
       go(g.scrollTop + (ev.clientY < thumb.getBoundingClientRect().top ? -1 : 1) * g.clientHeight * .85, true); });

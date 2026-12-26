@@ -301,36 +301,35 @@ furyTipHTML = function(h){                                               // 07.1
   if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
   if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
   const koGot = h.koHpG && h.koHpG.f === S.fight ? h.koHpG.n : 0, koNext = Math.max(0, Math.min(lo.strikes || 0, KO_HP_CAP - koGot));   // 09.12. (Nutzer): x / 3 Max HP in diesem Kampf
-  const Mh = [row(`Next Counter Punch <i>(+1 per punch hit on the main target)</i>`, koNext ? `+${koNext}` : '+0', koGot >= KO_HP_CAP ? 'neg' : '')];
   const T = [...lo.byT.keys()];
   const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0;
       const ta = a.hp + a.blk, tb = b.hp + b.blk, sub = [a.hits.length > 1 ? `${a.hits.length} hits` : '', a.blk ? `${a.blk} absorbed by Block` : ''].filter(Boolean).join(', ');
       return `<div class="ft2t"><span class="ft2n">${rng(ta, tb)}</span><span class="ft2tn">to ${t.name}${sub ? ` <i>(${sub})</i>` : ''}</span></div>`; }).join('') : '<div class="ft2t"><span class="ft2tn">no target</span></div>';
   const pct = Math.min(1, fury / KO_BONUS_AT2) * 100, tick = n => `<i class="ft2k${fury >= n ? ' on' : ''}" style="left:${n / KO_BONUS_AT2 * 100}%"><em>${n}</em></i>`;
-  const ready = fury >= FURY_NEED, nRows = D.length + Hh.length + E.length + Hl.length + Mh.length + T.length + 1;
-  const est = 290 + nRows * 20, z = Math.max(.7, Math.min(1.45, Math.max(1, stageScale()) * .8, (innerHeight - 16) / est));   // 07.12.: insgesamt ca. 20 % kleiner (Nutzer)   // mit der Bühne mitwachsen (große Auflösungen), nie höher als der Bildschirm
+  const ready = fury >= FURY_NEED, nRows = D.length + Hh.length + E.length + Hl.length + T.length + 1;
+  const est = 290 + nRows * 20, z = Math.max(.7, Math.min(1.1, Math.max(.9, stageScale() * .62), (innerHeight - 16) / est));   // 26.12. (Nutzer: Fenster zu gross): kleiner und mit weniger Zeilen   // 07.12.: insgesamt ca. 20 % kleiner (Nutzer)   // mit der Bühne mitwachsen (große Auflösungen), nie höher als der Bildschirm
   return `<div class="ftip2${ready ? ' rdy' : ''}" style="zoom:${z.toFixed(3)}"><div class="ft2top"><div class="ft2art r-${d.rarity}">${d.art()}</div><div class="ft2hd"><div class="ft2nm${c.upgraded ? ' upg' : ''}${isFoil(c) ? ' foil' : ''}">${cardName(c)}</div><div class="ft2fu"><span>Fury</span> <span class="ft2fv">${fury}</span><span class="ft2fm">/${FURY_NEED}</span>${ready ? '<span class="ft2go">Ready</span>' : ''}</div></div></div>`
     + `<div class="ft2bar"><div class="ft2fill" style="width:${pct}%"></div>${tick(FURY_NEED)}${tick(KO_BONUS_AT)}${tick(KO_BONUS_AT2)}</div>`
-    + `<div class="ft2d">Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn and uses up all Fury. At ${KO_BONUS_AT} Fury it deals 60% more damage, at ${KO_BONUS_AT2} Fury 120% more.</div>`
+    + `<div class="ft2d">Every hit taken gives 1 Fury. At ${FURY_NEED} Fury it fires at the start or end of your turn and uses all Fury. ${KO_BONUS_AT} Fury: +60% damage, ${KO_BONUS_AT2} Fury: +120%.</div>`
     + `<div class="ft2nx"><div class="ft2h">Next Counter Punch</div>${next}</div>`
-    + sec('Damage per hit', D) + sec('Hits', Hh) + sec('On hit', E)
-    + `<div class="ft2s ft2heal"><div class="ft2h">Healing <span class="ft2hv">${rng(lo.heal, hi.heal)} HP</span></div>${Hl.join('')}</div>`
-    + `<div class="ft2s ft2heal ft2mhp"><div class="ft2h">Max HP this fight <span class="ft2hv${koGot >= KO_HP_CAP ? ' full' : ''}">${koGot} / ${KO_HP_CAP}</span></div>${Mh.join('')}</div>`
-    + `<div class="ft2sm">${alive().some(e => e.status.mark) ? 'Marks on the target add +1% each. ' : ''}Block on the target absorbs damage and does not heal.</div></div>`;
+    + sec('Damage per hit', D) + (Hh.length > 1 || hits > 1 ? sec('Hits', Hh) : '') + sec('On hit', E)
+    + `<div class="ft2s ft2heal"><div class="ft2h"><span>Healing${Hl.length > 1 ? '' : ` <i>(${Math.round(hp * 100)}% of damage dealt to HP)</i>`}</span> <span class="ft2hv">${rng(lo.heal, hi.heal)} HP</span></div>${Hl.length > 1 ? Hl.join('') : ''}</div>`
+    + `<div class="ft2s ft2heal ft2mhp"><div class="ft2h"><span>Max HP this fight${koNext ? ` <i>(next punch +${koNext})</i>` : ''}</span> <span class="ft2hv${koGot >= KO_HP_CAP ? ' full' : ''}">${koGot} / ${KO_HP_CAP}</span></div></div>`
+    + (alive().some(e => e.status.mark) ? '<div class="ft2sm">Marks on the target add +1% each (max +30%).</div>' : '') + '</div>';
 };
 { const st = document.createElement('style'); st.textContent = `#tip:has(.ftip2){max-width:none;padding:10px 12px;background:#120d19}
-.ftip2{width:380px;max-width:calc(100vw - 40px);white-space:normal;text-align:left;font-size:13px;line-height:1.35;color:#e6def0}
+.ftip2{width:320px;max-width:calc(100vw - 40px);white-space:normal;text-align:left;font-size:13px;line-height:1.35;color:#e6def0}
 .ftip2 i{font-style:normal;color:#9a90a8;font-size:11.5px}
 .ft2top{display:flex;align-items:center;gap:10px}
-.ft2art{flex:none;width:52px;height:52px;border-radius:9px;border:2px solid #e0503a;background:radial-gradient(circle at 50% 40%,#5a2a2a,#22141a);box-shadow:0 0 0 1px #000,inset 0 0 8px #0009;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ft2art svg{width:46px;height:46px}
+.ft2art{flex:none;width:40px;height:40px;border-radius:9px;border:2px solid #e0503a;background:radial-gradient(circle at 50% 40%,#5a2a2a,#22141a);box-shadow:0 0 0 1px #000,inset 0 0 8px #0009;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ft2art svg{width:36px;height:36px}
 .ft2hd{flex:1;min-width:0}
 .ft2nm{font-family:Cinzel,serif;font-weight:800;font-size:15px;color:#ffcf6a;line-height:1.15}
 .ft2nm.foil{background:linear-gradient(90deg,#ffcf6a,#ff9ae0,#8ad8ff,#ffcf6a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ft2fu{margin-top:3px;font-size:12px;color:#cfc6dc;display:flex;align-items:baseline;gap:3px}
 .ft2fv{font-size:18px;font-weight:800;color:#ffb03a;margin-left:2px}.ft2fm{color:#9a90a8;margin-left:-2px}
 .ft2go{margin-left:8px;padding:1px 7px;border-radius:9px;background:#ff8a2a;color:#2a1400;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
-.ft2bar{position:relative;height:7px;margin:8px 0 16px;border-radius:4px;background:#ffffff14;box-shadow:inset 0 0 0 1px #0008}
+.ft2bar{position:relative;height:7px;margin:6px 0 14px;border-radius:4px;background:#ffffff14;box-shadow:inset 0 0 0 1px #0008}
 .ft2fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#ff8a2a,#ffcf6a)}
 .ft2k{position:absolute;top:-2px;width:2px;height:11px;margin-left:-1px;background:#ffffff44}.ft2k:last-child{margin-left:-2px}
 .ft2k.on{background:#fff}
@@ -341,7 +340,7 @@ furyTipHTML = function(h){                                               // 07.1
 .ft2t{display:flex;align-items:baseline;gap:7px;margin-top:2px}
 .ft2n{font-size:19px;font-weight:800;color:#ffb03a;min-width:30px}
 .ft2tn{flex:1;min-width:0;overflow-wrap:anywhere}
-.ft2s{margin-top:8px;padding-top:6px;border-top:1px solid #ffffff1c}
+.ft2s{margin-top:5px;padding-top:4px;border-top:1px solid #ffffff1c}
 .ft2h{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#a89cb8;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
 .ft2nx .ft2h{color:#ffcf6a}
 .ft2r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:1px 0}
@@ -349,7 +348,7 @@ furyTipHTML = function(h){                                               // 07.1
 .ft2v{flex:none;font-weight:800;color:#ffe08a;font-variant-numeric:tabular-nums;text-align:right}
 .ft2r.neg .ft2l,.ft2r.neg .ft2v{color:#ff8a8a}
 .ft2r.hot .ft2v{color:#ffb03a}
-.ft2heal .ft2h{color:#7fe08a}.ft2hv{font-size:14px;letter-spacing:0;text-transform:none;color:#7fe08a;font-weight:800}
+.ft2h i{letter-spacing:0;text-transform:none;font-weight:400;font-size:11px}.ft2heal .ft2h{color:#7fe08a}.ft2hv{font-size:14px;letter-spacing:0;text-transform:none;color:#7fe08a;font-weight:800}
 .ft2heal .ft2v{color:#a6f0ae}
 .ft2mhp .ft2hv.full{color:#ffb03a}
 .ft2sm{margin-top:8px;font-size:11px;color:#9a90a8}`; document.head.appendChild(st); }
@@ -446,6 +445,8 @@ Object.assign(C3H, {
   komighty:{post:async (h, c, s) => { const p = h.status.power || 0; if(p) gainFury(h, p, 'card'); if(s.ax.c3n && (h.status.fury || 0) >= 20) h.koAM = true; updateUnit(h); }},
 });
 STATUS.fury.tip = n => `Fury ${n}/${FURY_NEED}: every hit taken gives 1 Fury (DoT ticks count as one hit). With ${FURY_NEED} Fury at the start or end of your turn, the Counter Punch fires and uses up all Fury. At 15 Fury it deals 60% more damage, at 20 Fury 120% more.`;
+/* 26.12. (Nutzer): Hexe lassen sich ueberall entfernen, auch wenn das Deck schon am Minimum ist. Ohne Karte: gibt es ueberhaupt etwas zu entfernen? */
+function c3Cut(h, c){ return c3DeckLen(h) > MIN_DECK || (c ? c.key === 'hex' : (h && h.deck || []).some(x => x.key === 'hex')); }
 function c3DeckLen(h){ return (h && h.deck || []).filter(c => !(CARDS[c.key] && CARDS[c.key].punchCard)).length; }
 /* Fury-Tooltip: Text bricht um statt über den Rand zu laufen (lange Gegnernamen, mehrere Ziele) */
 { const st = document.createElement('style'); st.textContent = '.ftip{max-width:calc(100vw - 24px)}.ftip .fttxt{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ftip .fttxt span,.ftip li,.ftip .ftnext{overflow-wrap:anywhere}#tip .ftip .ftheal b,#tip .ftip .ftheal span{display:inline!important;margin:0!important}'; document.head.appendChild(st); }

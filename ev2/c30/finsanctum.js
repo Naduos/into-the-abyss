@@ -12,9 +12,9 @@ const fin3Heroes = () => (S.party || []).filter(id => S.heroes[id]);
 const fin3Mine = () => fin3Heroes().filter(id => mine(id));
 const fin3Cur = () => { const m = fin3Mine(); return m.includes(fin3Sel) ? fin3Sel : (m[0] || null); };
 const fin3St = id => ((S.fin && S.fin.hero) || {})[id] || {up:0, rm:0};
-const fin3Rm = h => h.deck.filter(c => !cardD(c).punchCard && !cardD(c).noRemove);
+const fin3Rm = h => h.deck.filter(c => !cardD(c).punchCard && !cardD(c).noRemove && c3Cut(h, c));
 const fin3CanUp = h => h.deck.some(canUpgrade);
-const fin3CanRm = h => c3DeckLen(h) > MIN_DECK && fin3Rm(h).length > 0;
+const fin3CanRm = h => fin3Rm(h).length > 0;
 function fin3Init(){                       // aus finDescend(): in der Aktion 'deeper', auf jedem Client gleich (rng im Gleichschritt)
   S.fin.hero = {}; S.post = {}; fin3View = 'main'; fin3Last = null; fin3Sel = null;
   for(const id of fin3Heroes()){
@@ -128,7 +128,7 @@ function fin3Grid(kind){
   const cur = fin3Cur(), h = S.heroes[cur], fs = fin3St(cur), up = kind === 'up';
   if(S.fin.ready[S.roles[cur]] || (up ? fs.up : fs.rm)){ fin3View = 'main'; return fin3Main(); }
   if(fin3Last !== kind){ hideAllScreens(); fin3Last = kind; }
-  const list = sortCards(h.deck).filter(c => up ? canUpgrade(c) : !cardD(c).punchCard && !cardD(c).noRemove);
+  const list = sortCards(h.deck).filter(c => up ? canUpgrade(c) : !cardD(c).punchCard && !cardD(c).noRemove && c3Cut(h, c));
   roomScreen.className = 'show event'; roomScreen.style.removeProperty('--ac');
   roomScreen.innerHTML = `<div class="rs-head"><div><div class="herohead">${h.name}</div><h1>${up ? 'Upgrade a card' : 'Remove a card'}</h1></div><button class="mbtn" id="sncBack">Back</button></div>
     <p class="ev-desc">${up ? 'Click a card to see its upgraded version. Right-click a card to see all its versions.' : 'Click a card to remove it from the deck for free. Its gems go back into the bag.'}</p><div class="cgrid" id="sncGrid"></div>`;

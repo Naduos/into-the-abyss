@@ -20,7 +20,7 @@ R("""  for(let k = 0; k < (s.gemSummonN || 0); k++){                      // Sum
   }""")
 # --- 6. Thousand Cuts / Echo / Surge: Selbstschaden und Stufenstatus wiederholen sich mit
 R("""  if(s.selfDmg){ loseHP(h, s.selfDmg, 'dmg'); await sleep(250); checkHeroDeaths(); }""",
-  """  if(s.selfDmg){ for(let _sr = 0, _sn = Math.max(1, s.repeats || 1); _sr < _sn && !h.dead; _sr++){ loseHP(h, s.selfDmg, 'dmg'); await sleep(250); checkHeroDeaths(); } }   // Twice: Selbstschaden je Wiederholung""")
+  """  if(s.selfDmg){ for(let _sr = 0, _sn = Math.max(1, s.repeats || 1); _sr < _sn && !h.dead; _sr++){ selfHP(h, s.selfDmg); await sleep(250); checkHeroDeaths(); } }   // Twice: Selbstschaden je Wiederholung""")
 R("""  if(x.neuroP && tgt){ applyStatus(tgt, 'poison', x.neuroP); if((tgt.status.poison || 0) >= 10) m2Paralyze(tgt); }""",
   """  if(x.neuroP && tgt){ for(let _nr = 0, _nn = Math.max(1, s.repeats || 1); _nr < _nn; _nr++) applyStatus(tgt, 'poison', x.neuroP); if((tgt.status.poison || 0) >= 10) m2Paralyze(tgt); }""")
 R("""  if(x.veil){ recipient.status.veil = Math.max(recipient.status.veil || 0, x.veil); floatText(recipient, `−${x.veil}% damage`, 'blk'); updateUnit(recipient); }""",

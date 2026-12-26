@@ -134,7 +134,7 @@ const mfxReforgeN = h => (metaHas(h, 'CM3') ? 1 : 0) + (metaHas(h, 'CN2') ? 2 : 
   if(!any){ const f = META_FX.after; META_FX.after = null; return f(); }
   S.mfx.rf = rf; S.phase = 'idle'; mfxRfRender(); };
 }
-const mfxRfNo = c => { const d = cardD(c); return !!(d.noRemove || d.punchCard || d.type === 'curse' || d.unplayable); };   // Fluch-Karten (z. B. Hex aus Curse of the Abyss) nie waehlbar
+const mfxRfNo = c => { const d = cardD(c); return !!(c.key === 'ko_entrance' || d.noRemove || d.punchCard || d.type === 'curse' || d.unplayable); };   // Fluch-Karten (z. B. Hex aus Curse of the Abyss) und die Stilwahl des Knockout (Ring Entrance) nie waehlbar
 function mfxRfOptions(h, c){
   const own = cardD(c).name, pool = cardPool(h.id, h.spec).filter(k => ['common', 'uncommon'].includes(CARDS[k].rarity) && CARDS[k].name !== own && !CARDS[k].noPool);
   const out = []; let guard = 0;
@@ -160,12 +160,12 @@ function mfxRfRender(){
     if(q.step === 0){
       showOverlay(`<div class="herohead">${h.name}</div><h1>Reforge</h1><p>Choose a starting card to <b>transform</b>${q.left > 1 ? ` <small>(${q.left} left)</small>` : ''}.</p><div class="mfx-rf" id="mfxRf"></div>
         <div class="mrow rewardbtns"><button class="skip" id="ovBtn">Keep my deck<small>skip the Reforge</small></button></div>`, () => dispatch({t:'mfx', k:'rfskip', h:id}), true);
-      const box = $('#mfxRf'); const seen = new Set();
-      sortCards(h.deck).forEach(c => { if(mfxRfNo(c)) return; const el = makeCard(c); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfsel', h:id, card:c.id}); box.appendChild(el); });
+      const box = $('#mfxRf'), L = sortCards(h.deck).filter(c => !mfxRfNo(c)); box.classList.toggle('many', L.length > 10);   // ueber 10 Karten: 6 je Reihe, damit der Knopf darunter im Bild bleibt
+      L.forEach(c => { const el = makeCard(c); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfsel', h:id, card:c.id}); box.appendChild(el); });
     } else {
       const old = h.deck.find(x => x.id === q.old);
       showOverlay(`<div class="herohead">${h.name}</div><h1>Reforge</h1><p>Choose the new card${old ? ` for <b>${cardName(old)}</b>` : ''}. <small>Common or Uncommon</small></p><div class="reward mfx-rf2" id="mfxRf"></div>`, null, true);
-      const box = $('#mfxRf'); q.opt.forEach((key, i) => { const el = makeCard({key, gems:[]}); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfopt', h:id, i}); box.appendChild(el); });
+      const box = $('#mfxRf'); q.opt.forEach((key, i) => { const el = makeCard({key, gems:[]}); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfopt', h:id, i}); const w = document.createElement('div'); w.className = 'mfx-new'; w.appendChild(el); box.appendChild(w); });   // eigene Huelle wie bei Belohnungen, sonst zieht die Reihe die Karte breit
     }
   } catch(e){ console.error(e); }
 }
@@ -218,7 +218,7 @@ const mfxVisit = () => `${S.biomeIdx}:${S.room}:${S.fight}`;
       h.lay = keep.length ? keep : null; }
     if(metaHas(h, 'FN2')) for(const o of [...s.cards, ...s.gems]){ if(o.lay) continue; o.price = Math.max(1, Math.round(o.price * 0.9)); if(o.full) o.full = Math.round(o.full * 0.9); } } } catch(e){ console.error(e); }
   return s; }; }
-(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:664px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.85}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
+(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:664px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.85}.mfx-rf.many{max-width:760px;gap:10px}.mfx-rf.many .card{zoom:.76}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
 const MFX_SNOW = '<svg viewBox="0 0 24 24"><g stroke="#0c2a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="mfxA" d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><g stroke="#dff4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><circle cx="12" cy="12" r="2.3" fill="#7fd0ff" stroke="#0c2a52" stroke-width="1.2"/></svg>';
 /* Texte (Nutzer 20.12.): Layaway beliebig viele, Cleansing Fire ersetzt die Lagerfeuer-Aktion */
 try { META_TXT.JFC.desc = META_TREE.JFC.desc = 'In shops, freeze any number of cards or gems. They return in the next shop.';
@@ -246,12 +246,17 @@ const mfxPurge = h => !!(h && h.hero && mfxOn() && metaHas(h, 'CK') && h.mfxPurg
 { const _cc = showCamp; showCamp = function(h, p){ const r = _cc.apply(this, arguments);
   try { if(h && mfxHero(h) && metaHas(h, 'CCF')){
     const row = roomScreen.querySelector('.camp'); if(row && !row.querySelector('#campCF')){
-      const chosen = p.restDone || p.unsocketDone || p.upgradeDone, ok = !chosen && !p.cfDone && c3DeckLen(h) > MIN_DECK;
+      const chosen = p.restDone || p.unsocketDone || p.upgradeDone, ok = !chosen && !p.cfDone && c3Cut(h);
       const b = document.createElement('button'); b.className = 'campopt mfx-cf'; b.id = 'campCF'; if(!ok) b.disabled = true;
-      b.innerHTML = `<div class="ci"><svg viewBox="0 0 56 56"><path d="M28 4C36 16 44 22 44 34A16 16 0 0 1 12 34C12 28 15 24 18 20C19 26 22 28 24 28C22 20 24 12 28 4Z" fill="#ff8a2a" stroke="#6a2808" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 24C32 30 35 33 35 38A7 7 0 0 1 21 38C21 34 24 32 25 29C26 31 27 32 28 32C27 29 27 27 28 24Z" fill="#ffd45a" stroke="#8a4a08" stroke-width="1.6" stroke-linejoin="round"/><rect x="14" y="48" width="28" height="5" rx="2" fill="#7a4a24" stroke="#3a2210" stroke-width="1.6"/></svg></div><b>Cleansing Fire</b><span>Burn one card from your deck<br><em>${p.cfDone ? 'Done' : chosen ? `You chose ${p.restDone ? 'Rest' : p.unsocketDone ? 'Unsocket' : 'Upgrade'}` : c3DeckLen(h) <= MIN_DECK ? `The deck needs more than ${MIN_DECK} cards` : 'Free'}</em></span>`;
+      b.innerHTML = `<div class="ci"><svg viewBox="0 0 56 56"><path d="M28 4C36 16 44 22 44 34A16 16 0 0 1 12 34C12 28 15 24 18 20C19 26 22 28 24 28C22 20 24 12 28 4Z" fill="#ff8a2a" stroke="#6a2808" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 24C32 30 35 33 35 38A7 7 0 0 1 21 38C21 34 24 32 25 29C26 31 27 32 28 32C27 29 27 27 28 24Z" fill="#ffd45a" stroke="#8a4a08" stroke-width="1.6" stroke-linejoin="round"/><rect x="14" y="48" width="28" height="5" rx="2" fill="#7a4a24" stroke="#3a2210" stroke-width="1.6"/></svg></div><b>Cleansing Fire</b><span>Burn one card from your deck<br><em>${p.cfDone ? 'Done' : chosen ? `You chose ${p.restDone ? 'Rest' : p.unsocketDone ? 'Unsocket' : 'Upgrade'}` : !c3Cut(h) ? `The deck needs more than ${MIN_DECK} cards` : 'Free'}</em></span>`;
       b.onclick = () => { if(ok) mfxCfPick(h, p); }; row.appendChild(b);
       if(p.cfDone) for(const id of ['campRest', 'campGem', 'campUp']){ const x = $('#' + id); if(x){ x.disabled = true; const em = x.querySelector('em'); if(em) em.textContent = 'You chose Remove'; } } } } } catch(e){ console.error(e); }
   return r; }; }
+/* 26.12. (Nutzer: Cleansing Fire verbrennt nichts): das Bestaetigungsfenster #confirm liegt im Inventar (#gemScreen) und war ausserhalb davon unsichtbar.
+   Ist das Inventar zu, haengt es fuer diese Frage direkt an der Buehne ueber dem Raum. */
+{ const _oc = openConfirm; openConfirm = function(){ const c = document.getElementById('confirm'), G = document.getElementById('gemScreen');
+    if(c && G){ const to = G.classList.contains('show') ? G : (document.getElementById('stage') || document.body); if(c.parentNode !== to) to.appendChild(c); c.style.zIndex = to === G ? '' : 60; }
+    return _oc.apply(this, arguments); }; }
 function mfxCfPick(h, p){
   hideOverlay();
   roomScreen.className = 'show event';
@@ -259,7 +264,7 @@ function mfxCfPick(h, p){
     <p class="ev-desc">Click a card to burn it for free. Its gems are lost.</p><div class="cgrid" id="cfGrid"></div>`;
   $('#cfBack').onclick = () => { roomScreen.classList.remove('show'); showCamp(h, p); };
   const grid = $('#cfGrid');
-  sortCards(h.deck).filter(c => !cardD(c).punchCard && !cardD(c).noRemove).forEach(c => { const w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(c); el.classList.add('pickable'); w.appendChild(el);
+  sortCards(h.deck).filter(c => !cardD(c).punchCard && !cardD(c).noRemove && c3Cut(h, c)).forEach(c => { const w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(c); el.classList.add('pickable'); w.appendChild(el);
     el.onclick = () => openConfirm('Burn this card?', 'The card and its gems are gone for this run. Free.', 'Burn', makeCard(c), null, () => { roomScreen.classList.remove('show'); dispatch({t:'mfx', k:'cf', h:h.id, card:c.id}); });
     el.oncontextmenu = ev => { ev.preventDefault(); ev.stopPropagation(); showCardDetail(c); }; grid.appendChild(w); });
 }
@@ -275,7 +280,7 @@ function mfxCfPick(h, p){
       if(e){ h.lay = h.lay.filter(x => x !== e); if(!h.lay.length) h.lay = null; }
       else { const n = {kind:a.kind, item:JSON.parse(JSON.stringify(it)), at:mfxVisit()}; delete n.item.lay; h.lay = (h.lay || []).filter(x => !mfxLayMatch(x, a.kind, it)).concat([n]); } return; }
     if(a.k === 'cf'){ if(!p || p.kind !== 'camp' || !metaHas(h, 'CCF') || p.cfDone || p.restDone || p.unsocketDone || p.upgradeDone || p.campDone) return;
-      const c = h.deck.find(x => x.id === a.card); if(!c || cardD(c).punchCard || cardD(c).noRemove || c3DeckLen(h) <= MIN_DECK) return;
+      const c = h.deck.find(x => x.id === a.card); if(!c || cardD(c).punchCard || cardD(c).noRemove || !c3Cut(h, c)) return;
       h.deck = h.deck.filter(x => x !== c); p.cfDone = true; return; }
     return; }
   if(p && p.kind === 'camp' && p.cfDone && (a.t === 'rest' || a.t === 'unsocket' || a.t === 'campup')) return;

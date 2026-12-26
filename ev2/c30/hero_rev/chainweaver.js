@@ -36,7 +36,7 @@ function svg(){
   const sk1 = part('sk1', form('M66 104 Q74 120 80 135 L87 142 L90 134 L98 137 Q93 118 80 100Z', 'url(#cwrS)', sd('M74 100 Q86 120 90 146 H102 V100Z', .3) + L('M75 111 Q83 124 87 135', SUd, 1.6, .85) + L('M80.4 131.6 L86.6 138 L89.6 130.4 L96.6 133.2', TE, 1.4, .5), 2.3));
   /* Rumpf mit Kreuzketten; glim = Leuchten der Ketten (Clips) */
   const X1 = bez([49, 80], [62, 90], [80, 104], 10), X2 = bez([84, 79], [72, 92], [47, 103], 10), lin = p => 'M' + p.map(q => q.map(n).join(' ')).join(' L');
-  const torso = part('torso', form('M60 70 H75 L77 80 L68.6 89 L58 80Z', 'url(#cwrF)', sd('M56 68 H80 V76 Q68 82 56 75Z', .26), 1.8) + form('M45 80 Q50 73 58 73.4 Q63 82 68.6 88 Q74 81 77 73.4 Q86 73 90 80 Q89 92 82 100 Q81 106 82 110 Q62 117 44 110 Q46 103 46 98 Q42 90 45 80Z', 'url(#cwrS)', sd('M78 70 Q84 92 74 118 H98 V70Z', .32) + sd('M42 92 Q48 98 47 112 H40Z', .2) + L('M68.6 88 L66.6 110', SUd, 1.6, .9) + L('M58 73.6 Q63 82 68.6 88 Q74 81 77 73.6', '#8fd0cf', 1.2, .6) + L('M47.6 82 Q46.6 89 49 96', '#8fd0cf', 1.4, .5), 2.3)
+  const torso = part('torso', form('M61.6 60 H75.4 Q74.6 71 78 80 L68.6 89 L57.6 80 Q62.4 71 61.6 60Z', 'url(#cwrF)', sd('M56 58 H82 V68.6 Q69 74.4 56 67.4Z', .26) + sd('M72.4 60 Q72 72 75 82 H82 V60Z', .1) + L('M64.6 79.6 Q66.8 81.4 68.4 84 M74.4 78.6 Q71.4 80.8 69.8 83.6', SKd, 1.1, .55), 1.8) + form('M45 80 Q50 73 58 73.4 Q63 82 68.6 88 Q74 81 77 73.4 Q86 73 90 80 Q89 92 82 100 Q81 106 82 110 Q62 117 44 110 Q46 103 46 98 Q42 90 45 80Z', 'url(#cwrS)', sd('M78 70 Q84 92 74 118 H98 V70Z', .32) + sd('M42 92 Q48 98 47 112 H40Z', .2) + L('M68.6 88 L66.6 110', SUd, 1.6, .9) + L('M58 73.6 Q63 82 68.6 88 Q74 81 77 73.6', '#8fd0cf', 1.2, .6) + L('M47.6 82 Q46.6 89 49 96', '#8fd0cf', 1.4, .5), 2.3)
     + links(X1, 2.9) + links(X2, 2.9) + part('glim', L(lin(X1) + ' ' + lin(X2), TE, 6.4, .3) + L(lin(X1) + ' ' + lin(X2), '#dcfffb', 1.6, .85), {op:0})
     + form('M42.6 101.6 Q62 109 83 101 L82.4 109 Q62 117 43 109.4Z', LE, sd('M42 107 Q62 114.6 84 106 V120 H42Z', .3) + L('M45 103.8 Q62 110.4 81 103.4', '#8a6a5c', .9, .7), 2) + form('M61 103.6 H73 V115 H61Z', '#a9bdc2', sd('M67.6 102 V118 H76 V102Z', .22), 1.6) + form('M67 105.4 L70.8 109.2 L67 113 L63.2 109.2Z', 'url(#cwrT)', '', 1.2));
   /* Arme: nackte Oberarme mit Armreif, Kettenwickel am Unterarm */
@@ -65,7 +65,7 @@ function svg(){
 /* ---------- Steuerung ---------- */
 
 const RND = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-function solve(c){ const g = k => c[k] || 0, T = HR6.arms(body(J, c), J, {vR:c.bfr, vL:c.bfl}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), hr = g('hair'), op = 1 - g('fade');
+function solve(c){ const g = k => c[k] || 0, T = HR6.arms(body(J, {...c, hdy:g('hdy') - 4.4}), J, {vR:c.bfr, vL:c.bfl}), H = T.torso, ph = c.ph * W2, cl = g('cloth'), hr = g('hair'), op = 1 - g('fade');
   T.fig = {op}; T.fgh = {op}; T.glim = {op:Math.max(0, Math.min(1, g('glim')))};
   for(const s of ['L', 'R']){ const h = J['ha' + s], sw = g('s' + s) + g('w' + s), b = {p:h, P:T['hand' + s].P, a:0}; chain(T, b, 'c' + s, [h, [h[0], h[1] + CL], [h[0], h[1] + CL * 2 - 2]], [sw * .7 + 2.4 * Math.sin(ph - (s === 'L' ? .6 : 0)), g('w' + s) * .7 + 2 * Math.sin(ph - 1.2), g('w' + s) * .3]);
     T['c' + s + '0'].a += g('o' + s); T['c' + s + '1'].a += g('o' + s); T['c' + s + '2'].a += g('o' + s); T['c' + s + '1'].P = on(T['c' + s + '0'], [h[0], h[1] + CL]); T['c' + s + '2'].P = on(T['c' + s + '1'], [h[0], h[1] + CL * 2 - 2]);

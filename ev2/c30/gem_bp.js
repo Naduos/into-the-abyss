@@ -91,7 +91,7 @@ gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP
     const r = await _pc.apply(this, arguments);
     try { const n = gm3Deck(h, 'bloodpactgem');
       if(n && h && !h.dead && (h.cardsTurn || 0) > before && (PREVIEW || S.phase === 'hero')){
-        loseHP(h, n, 'dmg'); if(!PREVIEW) await sleep(200); checkHeroDeaths();
+        selfHP(h, n); if(!PREVIEW) await sleep(200); checkHeroDeaths();
         if(!PREVIEW && !S.c3depth && h.dead){   // sonst wartet das Spiel ewig auf den toten Helden
           if(allHeroesDead()){ await sleep(500); await defeat(); } else { h.turnDone = true; await checkTeamDone(); } } }
     } catch(e){ console.error(e); }

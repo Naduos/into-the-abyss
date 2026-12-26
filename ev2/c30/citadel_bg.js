@@ -153,9 +153,13 @@ const CITADEL_BG = () => {
   // Partikel: fallende Funken (von zwei Schleifstellen), aufsteigende Glut, gelegentlicher Funkenregen
   const sparks = (x, y, n, seed, dur = 1.6, per = 7) => Array.from({length:n}, (_, i) => {
     const dx = ((i * 37 + seed * 11) % 60) - 30, b = (i * .13 + seed * .7) % per, len = 2.5 + (i % 3);
+    /* Bahn als Punkte mit gleichem Abstand, Schleife ueber die ganze Pause: so laeuft der Funke auf der Grafikkarte (takt.js, flink) */
+    const cy = -(14 + i % 10), ey = 60 + (i * 13) % 50, P = Array.from({length:61}, (_, k) => { const u = k / 60, w = 2 * u * (1 - u); return [x + w * dx + u * u * dx * 2, y + w * cy + u * u * ey]; }), L = [0];
+    for(let k = 1; k < 61; k++) L[k] = L[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]);
+    const q = dur / per, N = 12, V = Array.from({length:N + 1}, (_, k) => P[k ? L.findIndex(l => l >= L[60] * k / N - 1e-6) : 0].map(z => z.toFixed(1)).join(' ')), t = z => (z * q).toFixed(4), zeit = `dur="${per}s" begin="${(b - per).toFixed(2)}s" repeatCount="indefinite"`;
     return `<path d="M0 0l${(dx / 12).toFixed(1)} ${len}" stroke="${i % 3 ? '#ffd070' : '#fff4c0'}" stroke-width="1.6" stroke-linecap="round" opacity="0">
-      <animateMotion path="M${x} ${y} q${dx} -${14 + i % 10} ${dx * 2} ${60 + (i * 13) % 50}" dur="${dur}s" begin="${b.toFixed(2)}s;sp${seed}x${i}.end+${(per - dur).toFixed(1)}s" id="sp${seed}x${i}" fill="freeze"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.7;1" dur="${dur}s" begin="${b.toFixed(2)}s;sp${seed}x${i}.end+${(per - dur).toFixed(1)}s"/></path>`;
+      <animateTransform attributeName="transform" type="translate" values="${V.join(';')};${V[N]}" keyTimes="${V.map((_, k) => t(k / N)).join(';')};1" ${zeit}/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;${t(.05)};${t(.7)};${t(1)};1" ${zeit}/></path>`;
   }).join('');
   // Glut steigt nur aus Quellen auf: Feuerloch/Ventil des Kessels und die zwei Glutgitter im Vordergrund
   const embSrc = [[255, 262], [583, 384], [823, 384]];

@@ -244,7 +244,7 @@ Aufstellung: Tanks vorne, dann Berserker, dann der Rest (auch bei Zufallsgruppen
   - **Curse of Ages** – Block 9, Hex-Karten 2
   - **Soul Burst** – Splash Attack 11
   - **Frost Nova** – Area Attack 7, Weak 1
-  - *Gimmick:* Phylactery (Objekt, 20 HP x Biomfaktor, Armored 2): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, alle Hex-Karten verschwinden.
+  - *Gimmick:* Phylactery (Objekt, 20 HP x Biomfaktor, Armored 2): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, die Hexe aus diesem Kampf verschwinden (Hexe aus dem Deck bleiben).
   - *Hard:* Phylactery Armored 3
 - **Necromancer** · 64 HP · Diener fliehen bei Tod, Bone Ward
   - **Raise Dead** – Block 8, beschwört Raised Bones

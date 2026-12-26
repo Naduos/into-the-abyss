@@ -105,21 +105,19 @@ const SLIT = 'M0 -47L4 -25L8 -9L6 0L8 10L4 26L0 47L-4 26L-8 10L-6 0L-8 -9L-4 -25
 const star = (r0, r1, k, off = 0) => { let d = ''; for(let i = 0; i < k * 2; i++){ const a = i / (k * 2) * TAU + off, q = i % 2 ? r0 : r1; d += `${i ? 'L' : 'M'}${f(Math.cos(a) * q)} ${f(Math.sin(a) * q)}`; } return d + 'Z'; };
 /* Lidkante in geschlossener Lage; Unterlid nutzt dieselbe Linie, damit das Auge dicht schliesst */
 const EDT = 'M-190 -6Q-96 10 -48 15Q0 19 48 15Q96 10 190 -6';
-/* Narbe: gluehender Riss. Lage bei geschlossenem Lid; oberer Teil geht mit dem Oberlid, unterer mit dem Unterlid, der Riss im Augapfel ist eigen (gleicher Ein- und Austritt) */
-const SCL = [[-44, -29], [-41, -20], [-37, -13], [-33, -4], [-31, 4], [-26, 11], [-24, 18], [-18, 25], [-16, 31], [-10, 34], [-7, 39]], SCE = [[-33, -46], [-30, -34], [-31, -24], [-26, -14], [-27, -3], [-22, 8], [-23, 19], [-19, 30], [-20, 42], [-16, 54], [-14, 66]];
+/* Narbe: gluehender Riss. Lage bei geschlossenem Lid; oberer Teil geht mit dem Oberlid, unterer mit dem Unterlid. Der Augapfel bleibt frei (Nutzer 26.12.) */
+const SCL = [[-44, -29], [-41, -20], [-37, -13], [-33, -4], [-31, 4], [-26, 11], [-24, 18], [-18, 25], [-16, 31], [-10, 34], [-7, 39]];
 const SBR = 'M-41 -20L-53 -22L-59 -29M-31 4L-19 -1L-13 -10M-18 25L-31 30L-36 38M-10 34L3 33L10 37';
 /* Riss mit gezackten Raendern, Glut innen */
 const crackS = (q, w, sd = 1) => { const n = q.length, A = [], B = []; q.forEach((p, i) => { const z = q[Math.max(0, i - 1)], e = q[Math.min(n - 1, i + 1)], x = e[0] - z[0], y = e[1] - z[1], l = Math.hypot(x, y) || 1, h = w * Math.pow(Math.sin(Math.PI * (.03 + .94 * i / (n - 1))), .55) / 2, a = h * (i % 2 ? 1.25 : .62 + hs(i + sd) * .2), b = h * (i % 2 ? .6 + hs(i * 3 + sd) * .2 : 1.25); A.push([p[0] - y / l * a, p[1] + x / l * a]); B.push([p[0] + y / l * b, p[1] - x / l * b]); }); return poly(A.concat(B.reverse())); };
 const glowC = (q, w, br = '') => L(poly(q.slice(1, -1)).slice(0, -1), '#c03cf0', w * 1.7, op(.1)) + L(poly(q.slice(1, -1)).slice(0, -1), '#c03cf0', w * 1.35, op(.14)) + (br ? L(br, '#1c0428', 4) + L(br, '#c04af0', 1.7) : '') + P(crackS(q, w), '#7a1cb0', '#16031f', 3) + P(crackS(q, w * .62, 4), '#d450f4') + P(crackS(q, w * .24, 7), '#ffd8ff');
-/* Im Augapfel nur eine schmale, matte Narbe: Iris und Pupille bleiben gut zu sehen */
-const scarIn = q => P(crackS(q, 9), '#5a1450', '#2a0620', 1.4, op(.5)) + P(crackS(q, 5.4, 4), '#b04a9c', '', 0, op(.55)) + P(crackS(q, 1.9, 7), '#f2b4dc', '', 0, op(.5));
 function eye(){
   const ray = [[-150, 4, -112, -4, -96, 5, -62, 0], [-116, 20, -92, 14, -80, 24, -56, 18], [-108, -20, -88, -14, -76, -22, -54, -16], [150, 2, 112, -4, 94, 6, 62, 2], [112, 22, 92, 14, 80, 22, 56, 18], [108, -22, 86, -14, 74, -20, 54, -16]].map(q => `M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}L${q[6]} ${q[7]}M${q[2]} ${q[3]}l${q[0] < 0 ? 10 : -10} ${q[3] > 0 ? 8 : -8}`).join('');
   const lidE = () => [22, 14, 7].map(w => `<path d="${EDT}" fill="none" stroke="${BLK}" stroke-width="${w}" opacity=".45"/>`).join('') + `<path d="${EDT}" fill="none" stroke="url(#mrLe)" stroke-width="1.8"/>`;
   return `<g clip-path="url(#mrEc)"><rect x="-180" y="-70" width="360" height="150" fill="url(#mrScl)"/>${L(ray, '#c8202e', 2.2, op(.55))}<circle r="92" fill="url(#mrIg)"/>
     <g id="mrIris"><circle r="50" fill="url(#mrIr)"/>${P(star(27, 49, 28), '#7a1008', '', 0, op(.5))}${P(star(13, 31, 15, .1), '#fff0a0', '', 0, op(.7))}<circle r="47" fill="none" stroke="#5a0a08" stroke-width="3" opacity=".8"/><circle r="50" fill="none" stroke="#12030c" stroke-width="3.4"/>
       <g id="mrPup"><path d="${SLIT}" fill="#07020c" stroke="#8a1a08" stroke-width="1.6" stroke-linejoin="round"/></g><path d="M-27 -26L-19 -35L-13 -37L-18 -27Z" fill="#fff" opacity=".3"/></g>
-    <g class="mr-sc">${scarIn(SCE)}</g></g>
+</g>
   <g clip-path="url(#mrEo)"><g id="mrLidB"><path d="${EDT}V130H-190Z" fill="${BLK}"/>${lidE()}</g><g id="mrLidT"><path d="${EDT}V-150H-190Z" fill="${BLK}"/>${lidE()}</g></g>
   <g id="mrLidBs"><g class="mr-sc" clip-path="url(#mrLbC)">${glowC(SCL, 15, SBR)}</g></g><g id="mrLidTs"><g class="mr-sc" clip-path="url(#mrLtC)">${glowC(SCL, 15, SBR)}</g></g>`; }
 const EDEFS = `<defs><linearGradient id="mrLe" gradientUnits="userSpaceOnUse" x1="-130" x2="130"><stop offset="0" stop-color="#a03a28" stop-opacity="0"/><stop offset=".5" stop-color="#a03a28" stop-opacity=".55"/><stop offset="1" stop-color="#a03a28" stop-opacity="0"/></linearGradient>${lg('mrDp', [[0, BLK, 0], [.2, BLK, .1], [.55, BLK, .78], [.72, BLK, 1]])}${rg('mrDk', [[0, BLK, 1], [.6, BLK, .92], [1, BLK, 0]])}
@@ -257,7 +255,7 @@ function eyeStep(now, sc){ const E = V.E; if(!E || !E.iris || !E.iris.isConnecte
   /* Lidschlag; mit Narbe langsamer und seltener; ab und zu schliesst es sich ganz und oeffnet sich erst nach einer Weile */
   if(V.blink < 0 && now >= V.at){ V.blink = now; V.deep = now > V.long; if(V.deep) V.long = now + 26000 + Math.random() * 16000; } const [a, b, d] = V.deep ? [620, 2600, 1300] : sc ? [240, 160, 420] : [95, 50, 170]; if(V.blink >= 0){ const k = now - V.blink; let c = 0;
     if(k < a) c = k / a; else if(k < a + b) c = 1; else if(k < a + b + d) c = 1 - (k - a - b) / d; else { V.blink = -1; if(!sc && !V.deep && !V.dbl && Math.random() < .2){ V.dbl = 1; V.at = now + 170; } else { V.dbl = 0; V.at = now + (sc ? 4200 : 2800) + Math.random() * 5600; } } lid(c); } }
-function loop(now){ V.raf = 0; const t = document.getElementById('titleScreen'); if(!t || !t.classList.contains('show') || document.hidden) return; if(RM.matches){ scar(); if(V.lv !== (+OPT.light || 0)) lights(); setTimeout(() => live(), 1000); return; }
+function loop(now){ V.raf = 0; const t = document.getElementById('titleScreen'); if(!t || !t.classList.contains('show') || document.hidden) return; if(document.querySelector('#heroSelect.show')){ clearTimeout(V.tm); V.tm = setTimeout(live, 400); return; }   /* Heldenwahl deckt das Menue ganz zu */ if(RM.matches){ scar(); if(V.lv !== (+OPT.light || 0)) lights(); setTimeout(() => live(), 1000); return; }
   next(V.ruhig ? 60 : 0); if(now - V.last < 12) return; V.dt = Math.min(100, now - V.last); V.last = now;   /* volle Bildrate, solange sich etwas bewegt; gleiches Tempo bei jeder Bildrate */ const ps0 = V.ps; const k = 1 - Math.pow(.94, V.dt / 33.3); V.mx += (MM2L.tx - V.mx) * k; V.my += (MM2L.ty - V.my) * k;
   const m = `${V.mx.toFixed(3)} ${V.my.toFixed(3)}`; if(m !== V.pm){ V.pm = m; V.E.par.forEach(e => { const d = +e.dataset.d; e.style.translate = `${(-V.mx * d * 10).toFixed(2)}px ${(-V.my * d * 3).toFixed(2)}px`; }); }
   if(V.lv !== (+OPT.light || 0)) lights(); const pm0 = m === V.pm0; V.pm0 = m; eyeStep(now, scar()); V.ruhig = pm0 && V.ps === ps0 && V.blink < 0 && now < V.at - 100; }
