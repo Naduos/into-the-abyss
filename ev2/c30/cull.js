@@ -115,7 +115,7 @@ C3H.cull = {
         const el = e.el.querySelector('.dmgprev'); if(!el) continue;
         const b = [...el.querySelectorAll('b')].pop(); if(b) b.textContent = 'Execute';
         if(!el.querySelector('.dpk')){ const i = document.createElement('i'); i.className = 'dpk'; i.innerHTML = INC_ICON.skull; (el.querySelector('.ir') || el).appendChild(i); }
-        el.classList.add('lethal'); el.dataset.tip = 'Execute: this enemy would die outright'; } } catch(x){}
+        const viell = /\?/.test((el.querySelector('.dpk') || {}).textContent || ''); el.classList.toggle('lethal', !viell); el.dataset.tip = viell ? 'Execute: this enemy may die outright, depending on the roll' : 'Execute: this enemy would die outright'; } } catch(x){}
     return r; }; }
 /* Verlauf + Run-Statistik */
 { const _hf = histFxText; histFxText = function(f){ if(f && f.kind === 'cull') return `<b class="hdmg">Execute</b> ${f.who}`; return _hf.apply(this, arguments); }; }

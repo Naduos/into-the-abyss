@@ -1405,4 +1405,17 @@ _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'figbild.js').rea
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'wandbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: Kampfhintergrund in eigenem Thread (WebGL-Worker)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'vorzeichnen.js').read() + '\n</script>' + s[_i:]   # 26.12.: Unschärfen und Verlaufslinien beim Start einmal zeichnen
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'sanbar.js').read() + '\n</script>' + s[_i:]   # 26.12.: Sanity-Leiste des Acolyten neu
+# zufallsziel (26.12.): Schadensvorschau: zufaellig gewaehlte Gegner (Tumult u. a.) bekommen nie einen sicheren Totenkopf, nur "?"; sobald ein Zufallsziel vorkommt, 12 Verlaeufe statt einem
+for _a, _b in (
+  ("const pick = a => a[Math.floor(rng()*a.length)];", "const pick = a => { const x = a[Math.floor(rng()*a.length)]; if(PREVIEW && window.PV_RT && a.length > 1 && S.enemies && S.enemies.includes(x)) PV_RT.add(x.id); return x; };"),
+  ("const tt = tauntEnemy(); if(target && s.dmg", "window.PV_RT = new Set(); const tt = tauntEnemy(); if(target && s.dmg"),
+  ("dead:!!e.dead || e.hp <= 0, redirect:", "dead:!!e.dead || e.hp <= 0, rt:!!(window.PV_RT && PV_RT.has(e.id)), redirect:"),
+  ("  const seeds = rnd ? Array.from({length:12}, (_, k) => (_seed + 7919 * (k + 1)) | 0) : [null];", "  const S12 = () => Array.from({length:12}, (_, k) => (_seed + 7919 * (k + 1)) | 0); let seeds = rnd ? S12() : [null], zz = false;"),
+  ("x.dead += r.dead ? 1 : 0; x.n++;", "x.dead += r.dead ? 1 : 0; x.n++; if(r.rt) x.rt = zz = true;"),
+  ("  for(const sd of seeds){\n    if(targeted){", "  for(let si = 0; si < seeds.length; si++){ const sd = seeds[si];\n    if(targeted){"),
+  ("' + kind + (x.dead === x.n ? ' lethal' : '');", "' + kind + (x.dead === x.n && !x.rt ? ' lethal' : '');"),
+  ("const skull = x.dead === x.n ? `", "const skull = x.dead === x.n && !x.rt ? `"),
+): assert s.count(_a) == 1, ('zufallsziel', s.count(_a), _a); s = s.replace(_a, _b)
+_a = "    if(tok !== pvToken) return;\n  }\n  if(tok !== pvToken || !DRAG.active) return;"; assert s.count(_a) == 1, ('zufallsziel', s.count(_a))
+s = s.replace(_a, "    if(tok !== pvToken) return;\n    if(sd == null && zz){ for(const o of [res, hurt, hurtBy, healT]) for(const k in o) delete o[k]; heal0 = null; seeds = S12(); si = -1; }   /* Zufallsziel entdeckt: mit mehreren Verlaeufen neu */\n  }\n  if(tok !== pvToken || !DRAG.active) return;")
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'heldhover.js').read() + '\n</script>' + s[_i:]   # 26.12.: Hover-Fläche der Helden bleibt am Platz

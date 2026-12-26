@@ -105,10 +105,10 @@ try {
   if(typeof showBiomeIntro === 'function') showBiomeIntro = hookIn(showBiomeIntro, () => { if(!shown('biomeIntro')) scrIn('biome'); });
   if(typeof startFight === 'function') startFight = hookIn(startFight, k => scrIn(k === 'boss' ? 'boss' : 'room'));
   if(typeof bvShow === 'function') bvShow = hookIn(bvShow, () => { if(typeof roomScreen !== 'undefined' && !roomScreen.classList.contains('evx-bossvote')) scrIn('room'); });
-  if(typeof showDeeperChoice === 'function') showDeeperChoice = hookIn(showDeeperChoice, () => scrIn('room'));
+  if(typeof showDeeperChoice === 'function') showDeeperChoice = hookIn(showDeeperChoice, () => { if(!(S.phase === 'deeper' && (shown('overlay') || roomScreen.classList.contains('show') && roomScreen.classList.contains('evx-bossvote')))) scrIn('room'); });   // nicht nach jeder Stimme
   if(typeof showCamp === 'function') showCamp = hookIn(showCamp, () => { if(!roomScreen.classList.contains('cpx')) scrIn('room'); });   // schon am Feuer: kein erneutes Abdunkeln
   if(typeof showShop === 'function') showShop = hookIn(showShop, () => { if(!(typeof roomScreen !== 'undefined' && roomScreen.classList.contains('show') && roomScreen.classList.contains('sms'))) scrIn('room'); });   // 24.12.: nur beim Betreten, nicht nach jedem Kauf
-  if(typeof showEvent === 'function') showEvent = hookIn(showEvent, () => { if(!shown('evScreen') && !(typeof roomScreen !== 'undefined' && /evx/.test(roomScreen.className))) scrIn('room'); });
+  if(typeof showEvent === 'function') { let auf = ''; const key = () => S.event ? [S.runId, S.biomeIdx, S.room, S.event.type].join('|') : ''; showEvent = hookIn(showEvent, () => { const k = key(), da = k === auf && NET.lateJoin || k === auf && roomScreen.classList.contains('show') && /\bevent\b/.test(roomScreen.className); auf = k; if(!da && !shown('evScreen') && !/evx/.test(roomScreen.className)) scrIn('room'); }); }   // 26.12.: steht dieses Event schon da (Anomaly, Forge …), kein Abdunkeln bei Aktionen, auch nicht von Mitspielern
   if(typeof enterRoom === 'function') enterRoom = hookIn(enterRoom, t => { if(t === 'event' || t === 'camp' || t === 'shop') scrIn('room'); });
   if(typeof showMap === 'function'){
     const _sm = showMap;

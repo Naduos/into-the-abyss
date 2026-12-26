@@ -8,11 +8,11 @@
    Celestial Wrath: Heilung ueber Zeit wird zu Radiant Burn (Debuff), dann zaehlt ax.hot als Debuff (s.wrathConv); Prozente laufen ueber gm3Raw (vor dem Wrath-Aufschlag).
    Prismatic-Deckeffekt (je Kopie max 3, gesperrtes Statussymbol): die erste Karte je Zug, die Buffs (Bolster) / Debuffs (Malice) / beides (Equilibrium, je eine) gibt, bekommt +1 Stapel pro Kopie auf jeden Status. */
 GEM_TYPES.bolstergem = {name:'Bolster', minTier:1, prism:true, color:gmCol('bolstergem', '#c8e030'), adj:'Bolstering',
-  fx:t => `Buff stacks, next-card bonuses and Lifesteal on the card +${GM4_TIERS.bolstergem[t]}% (rounded up)`};
+  fx:t => `Buff stacks on the card +${GM4_TIERS.bolstergem[t]}% (rounded up)`};
 GEM_TYPES.malicegem = {name:'Malice', minTier:1, prism:true, color:gmCol('malicegem', '#7e1c9c'), adj:'Malicious',
   fx:t => `Debuff and DoT stacks the card applies +${GM4_TIERS.malicegem[t]}% (rounded up)`};
 GEM_TYPES.resonancegem = {name:'Equilibrium', minTier:2, prism:true, color:gmCol('resonancegem', '#3adcb0'), adj:'Balanced',
-  fx:t => `Buff, debuff and DoT stacks, next-card bonuses and Lifesteal on the card +${GM4_TIERS.resonancegem[t]}% (rounded up)`};
+  fx:t => `Buff, debuff and DoT stacks on the card +${GM4_TIERS.resonancegem[t]}% (rounded up)`};
 for(const k in GM4_TIERS){ if(!GEM_ORDER.includes(k)) GEM_ORDER.push(k);
   try { FLEET_FX[k] = t => GEM_TYPES[k].fx(t).replace(/\+\d+%/, m => '+' + Math.min(100, 2 * parseInt(m.slice(1))) + '%'); } catch(e){}
   try { PUNCH_DEAD_GEMS[k] = 'Never played: ' + GM4_NAMES[k] + ' does nothing'; } catch(e){} }
