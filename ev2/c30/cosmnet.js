@@ -44,11 +44,13 @@ function ckShow(el){
   if(ckAt === el) return; ckHide(); let d; try { d = JSON.parse(el.dataset.ck); } catch(e){ return; } const L = ckClean(d[1]); if(!L) return;   // aeltere Eintraege: nichts zu zeigen
   ckAt = el; const c = ckCard = document.createElement('div'), t = ckTitle(L); c.id = 'ckCard';
   c.innerHTML = `${ckAvatar(L, 60, true)}<div><b>${ckEsc(d[0])}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}<small>Level ${L[4]}</small></div>`;
+  if(typeof tipEl !== 'undefined' && tipEl){ hideTip(); tipEl.style.transition = 'none'; void getComputedStyle(tipEl).opacity; tipEl.style.transition = ''; }   // Hinweis des Nachbarn sofort weg statt ausblenden
   document.body.appendChild(c); const k = stageScale(), r = (el.querySelector('.ck-av') || el).getBoundingClientRect(); c.style.transform = `scale(${k})`;
   const w = c.offsetWidth * k, h = c.offsetHeight * k; let y = r.top - h - 8 * k; if(y < 6) y = r.bottom + 8 * k;
   c.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - 34 * k)) + 'px'; c.style.top = y + 'px'; requestAnimationFrame(() => c.classList.add('on'));
 }
-document.addEventListener('mouseover', e => { const el = e.target && e.target.closest ? e.target.closest('[data-ck]') : null; if(el) ckShow(el); else ckHide(); }, true);
+/* 26.12.: ueber dem Klassen-Symbol zeigt dieses seinen eigenen Hinweis, dann keine Profilkarte (sonst lagen beide aufeinander) */
+document.addEventListener('mouseover', e => { const t = e.target && e.target.closest ? e.target : null, el = t && !t.closest('.lb-ci') ? t.closest('[data-ck]') : null; if(el) ckShow(el); else ckHide(); }, true);
 document.addEventListener('pointerdown', ckHide, true); document.addEventListener('wheel', ckHide, {capture:true, passive:true}); addEventListener('blur', ckHide);
 
 /* ---------- Bestenliste ---------- */
@@ -64,7 +66,7 @@ function ckTeam(r){
 function ckTeamBig(d){
   const st = d.stats || {}, lk = Array.isArray(st.look) ? st.look : [], names = d.names || [], has = Array.isArray(st.h) && st.h.length, n = names.length;
   return `<span class="ck-big n${n}">${names.map((nm, i) => { const L = ckClean(lk[i]), t = ckTitle(L);
-    return `<span class="ck-bp" title="${ckEsc(nm)}">${ckAvatar(L, n > 2 ? 44 : 54, true)}<span class="ck-bt"><b>${ckEsc(nm)}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}${L ? `<small>Level ${L[4]}</small>` : ''}</span></span>`; }).join('')}</span>${has ? '' : `<span class="lb-cis">${(d.classes || []).map(lbClassIcon).join('')}</span>`}`;
+    return `<span class="ck-bp">${ckAvatar(L, n > 2 ? 44 : 54, true)}<span class="ck-bt"><b>${ckEsc(nm)}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}${L ? `<small>Level ${L[4]}</small>` : ''}</span></span>`; }).join('')}</span>${has ? '' : `<span class="lb-cis">${(d.classes || []).map(lbClassIcon).join('')}</span>`}`;
 }
 /* Testdaten (lbTestMock) */
 function ckMock(i){ const I = Object.keys(COSM_ICONS), F = Object.keys(COSM_FRAMES), T = cosmTitleTab(); if(i % 9 === 8) return null;

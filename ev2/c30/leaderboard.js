@@ -293,7 +293,7 @@ function lbDraw(){
   w.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('on', +b.dataset.p === LB.tab));
   w.querySelectorAll('.lb-df-b').forEach(b => b.classList.toggle('on', b.dataset.d === LB.diff));
   w.classList.toggle('detail', !!V);
-  const pn = w.querySelector('.lb-prof'); if(pn){ const nm = lbMyName(); pn.hidden = !nm; pn.innerHTML = nm ? `<i>${lbEsc(nm.slice(0, 1).toUpperCase())}</i><span>${lbEsc(nm)}</span>` : ''; }
+  const pn = w.querySelector('.lb-prof'); if(pn){ const nm = lbMyName(); pn.hidden = !nm || !!V; pn.innerHTML = nm ? `<i>${lbEsc(nm.slice(0, 1).toUpperCase())}</i><span>${lbEsc(nm)}</span>` : ''; }
   let h = '';
   if(V){
     const dk = V.deck != null && V.data && V.data.stats && V.data.stats.h && V.data.stats.h[V.deck];
