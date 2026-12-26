@@ -26,7 +26,7 @@ const SNDMIX = (() => {
     hammer: [.21, 'metal', 850, .6], 
     tentacle: [.33, 'slap', 900, .6],
     ice: [.2, 'crack', 2100, .45], light: [.04, 'crack', 1700, .5], vine: [.18, 'slap', 1500, .55], maul: [.3, 'slap', 950, .65], ram: [.26, 'metal', 900, .55], peck: [.27, 'crack', 1900, .45], venom: [.26, 'slap', 1300, .5], water: [.22, 'slap', 1000, .55], bite: [.24, 'crack', 1500, .5], 
-    zaparrow: [.19, 'crack', 1800, .5], dream: [.16, 'magic', 1500, .4],
+    blood: [.24, 'slap', 1000, .55], zaparrow: [.19, 'crack', 1800, .5], dream: [.16, 'magic', 1500, .4],
     
   };
   const rnd = (a, b) => a + Math.random() * (b - a);

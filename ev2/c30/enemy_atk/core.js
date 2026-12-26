@@ -103,12 +103,11 @@ const ENATK = window.ENATK = (() => {
     const t = (typeof atkOf === 'function' && atkOf(it)) || 'normal', k = t === 'back' && C.back ? 'back' : t === 'aoe' ? 'area' : t === 'pierce' ? 'pierce' : t === 'splash' ? 'splash' : (it.hits || 1) > 1 ? 'multi' : 'single'; return C[k] || C.single || null; }
   const seq = c => Array.isArray(c) ? c : [c];
   const takes = (e, it) => { const k = keyOf(e); if(off() || !k || !it || !(it.dmg || isCurse(it))) return false; if(!pickClip(k, it)) return false; return !!rig(e); };
-  /* 26.12. (Nutzer: Treffer wirken verzögert): Heilt oder schützt der Gegner im selben Zug erst Verbündete, wartet enemyAction so lange vor dem Schlag. Das Ausholen beginnt dann später, statt mitten im Schwung stehen zu bleiben */
-  const vorher = it => it.dmg && !it.aegis ? (it.healAllies ? 250 : 0) + (it.healLow ? 200 : 0) + (it.protect ? 200 : 0) + (it.blockAllies ? 200 : 0) + (it.rallyStr ? 250 : 0) : 0;
+  /* 26.12.: Wartet ein Zug vor dem Schlag (Citadel-Schützen 150 ms, erst heilen/schützen 200-250 ms), ist das in den Clips schon eingerechnet: Pausen nicht streichen, Ausholen nicht verschieben */
   /* Zeitpunkt des laufenden Treffers; lead() = ms bis dahin (0 = jetzt), null = gerade kein Schlag. Danach richten sich die Klänge (eliteatk.js, snd) */
   let HITAT = 0, HITN = false; const lead = () => { if(HITN) return 0; const d = HITAT - performance.now(); return HITAT && d > -60 ? Math.max(0, d) : null; };
-  function ready(e){ try { const it = e && e.intent; if(e.frozen || e.mindStun || e.intentDone || e.burrowed || !takes(e, it)) return; const R = rig(e), c = seq(pickClip(R.key, it))[0], w = T(vorher(it)); R.G = null; HITAT = 0; start(R, c, -200, 0, 40); if(w) R.cur.t0 += w;
-      const cx = ctx(R, it, c, 0, it.hits || 1), cu = R.cur; if(c.pre){ if(w) setTimeout(() => { if(R.cur === cu) c.pre(cx); }, w); else c.pre(cx); } } catch(x){ console.error('enatk ready', x); } }
+  function ready(e){ try { const it = e && e.intent; if(e.frozen || e.mindStun || e.intentDone || e.burrowed || !takes(e, it)) return; const R = rig(e), c = seq(pickClip(R.key, it))[0]; R.G = null; HITAT = 0; start(R, c, -200, 0, 40);
+      const cx = ctx(R, it, c, 0, it.hits || 1); if(c.pre) c.pre(cx); } catch(x){ console.error('enatk ready', x); } }
   function ctx(R, it, clip, k, N){ const tg = tgOf(R.e, it.atk || it.dmg ? it : {...it, atk:'aoe'}), z = zz(); const c = {R, e:R.e, it, clip, k, N, last:N > 1 && k === N - 1, z, s:z * (N > 1 && k === N - 1 ? 1.12 : 1), tg, box, B:tg[0] && box(tg[0][0]), Bs:tg.map(([h]) => box(h)).filter(Boolean)};
     c.pt = (nm, x, y, t = HIT) => { const q = sample(clip, t), go = get(q, 'go'); q.gx = go * (R.G ? R.G[0] : 0); q.gy = go * (R.G ? R.G[1] : 0); return pt(R, q, nm, x, y); }; return c; }
   function strike(e, it, k, N){
