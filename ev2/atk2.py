@@ -129,13 +129,15 @@ Object.assign(AXS, {
 
 # Klänge: ein Baukasten, je Klasse eine eigene Mischung; Serien-Ende lauter mit Nachhall
 rep("    rumble(c, g, t){", r"""    atk(c, g, t, o = {}){
+      const T0 = c.currentTime, late = o.sh || 0; t -= late;   // 26.12.: sh = um so viele Sekunden früher, damit der Schlag des Klangs auf den Treffer fällt; was davor läge, beginnt jetzt und ist kürzer
+      const cut = (t0, d) => !late || t0 >= T0 ? [t0, d] : t0 + d * .6 < T0 ? null : [T0, d - (T0 - t0)];
       const v = o.last ? 0.95 : 0.78;                                  // dezent; letzter Treffer etwas voller …
       const B = c.createGain(), BF = lp(c, o.last ? 2300 : 3400); B.connect(BF); BF.connect(g.sfx);   // … und dumpfer (tieferer Tiefpass), keine grellen Höhen
       const R = c.createGain(); R.gain.value = 0.6; R.connect(g.sfxRev);
-      const W = (t0, f0, f1, d, a, q = 1.2) => { const n = noiseSrc(c, t0, t0 + d + 0.05), x = bp(c, f0, q), e = decayEnv(c, t0, d * 0.35, a * v, d * 0.65); x.frequency.setValueAtTime(f0, t0); x.frequency.exponentialRampToValueAtTime(f1, t0 + d); n.connect(x); x.connect(e); e.connect(B); };
-      const TH = (t0, f0, f1, d, a, type = 'sine') => { const o1 = osc(c, type, f0, t0, t0 + d + 0.05), e = decayEnv(c, t0, 0.003, a * v, d); o1.frequency.exponentialRampToValueAtTime(f1, t0 + d * 0.6); if(type === 'sine' || type === 'triangle') o1.connect(e); else { const l = lp(c, 2200); o1.connect(l); l.connect(e); } e.connect(B); };
-      const RG = (t0, fs, d, a, type = 'sine', rev = true) => fs.forEach((f, i) => { const e = decayEnv(c, t0, 0.002, a * v / (i + 1) * (f > 1400 ? 0.45 : 1), d); /* hohe Klingeltöne gedämpft */ osc(c, type, f, t0, t0 + d + 0.05).connect(e); e.connect(B); if(rev) e.connect(R); });
-      const NZ = (t0, f, q, d, a, rev) => { const n = noiseSrc(c, t0, t0 + d + 0.05), x = bp(c, f, q), e = decayEnv(c, t0, 0.001, a * v, d); n.connect(x); x.connect(e); e.connect(B); if(rev) e.connect(R); };
+      const W = (t0, f0, f1, d, a, q = 1.2) => { const ct = cut(t0, d); if(!ct) return; [t0, d] = ct; const n = noiseSrc(c, t0, t0 + d + 0.05), x = bp(c, f0, q), e = decayEnv(c, t0, d * 0.35, a * v, d * 0.65); x.frequency.setValueAtTime(f0, t0); x.frequency.exponentialRampToValueAtTime(f1, t0 + d); n.connect(x); x.connect(e); e.connect(B); };
+      const TH = (t0, f0, f1, d, a, type = 'sine') => { const ct = cut(t0, d); if(!ct) return; [t0, d] = ct; const o1 = osc(c, type, f0, t0, t0 + d + 0.05), e = decayEnv(c, t0, 0.003, a * v, d); o1.frequency.exponentialRampToValueAtTime(f1, t0 + d * 0.6); if(type === 'sine' || type === 'triangle') o1.connect(e); else { const l = lp(c, 2200); o1.connect(l); l.connect(e); } e.connect(B); };
+      const RG = (t0, fs, d, a, type = 'sine', rev = true) => cut(t0, d) && ([t0, d] = cut(t0, d)) && fs.forEach((f, i) => { const e = decayEnv(c, t0, 0.002, a * v / (i + 1) * (f > 1400 ? 0.45 : 1), d); /* hohe Klingeltöne gedämpft */ osc(c, type, f, t0, t0 + d + 0.05).connect(e); e.connect(B); if(rev) e.connect(R); });
+      const NZ = (t0, f, q, d, a, rev) => { const ct = cut(t0, d); if(!ct) return; [t0, d] = ct; const n = noiseSrc(c, t0, t0 + d + 0.05), x = bp(c, f, q), e = decayEnv(c, t0, 0.001, a * v, d); n.connect(x); x.connect(e); e.connect(B); if(rev) e.connect(R); };
       const K = {
         holy:   () => { W(t, 800, 4000, 0.18, 0.16); TH(t + 0.11, 200, 90, 0.15, 0.25); RG(t + 0.11, [880, 1320, 1760], 0.6, 0.05); },
         axe:    () => { W(t, 300, 1200, 0.2, 0.14, 0.8); TH(t + 0.19, 110, 38, 0.32, 0.5); NZ(t + 0.19, 420, 0.8, 0.26, 0.24); },

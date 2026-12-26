@@ -121,7 +121,7 @@ function shake(px = 3, ms = 180){ if(off()) return; const a = document.getElemen
 
 
 /* ---------------- Klang (bestehendes SFX-System, dezent) ---------------- */
-const snd = (k, o) => { if(!k || off()) return; try { if(typeof k === 'string' && k.includes(':')){ const [a, b] = k.split(':'); AUDIO.sfx(a, Object.assign({k:b}, o || {})); } else AUDIO.sfx(k, o); } catch(x){} };
+const snd = (k, o) => { if(!k || off()) return; try { if(typeof k === 'string' && k.includes(':')){ const [a, b] = k.split(':'), ld = a === 'atk' && window.ENATK && ENATK.lead ? ENATK.lead() : null, im = ld != null && typeof SNDMIX !== 'undefined' && SNDMIX.MID[b] ? SNDMIX.MID[b][0] : 0; AUDIO.sfx(a, Object.assign({k:b}, im * 1000 > ld + 8 ? {sh:im - ld / 1000} : null, o || {})); /* 26.12.: Schlag des Klangs auf den Treffer */ } else AUDIO.sfx(k, o); } catch(x){} };
 
 /* ---------------- Bewegungs-Bausteine: c = {e, it, cfg}, mv = Bewegungsdaten aus EATK ---------------- */
 const MOVES = {

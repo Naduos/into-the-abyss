@@ -103,8 +103,12 @@ const ENATK = window.ENATK = (() => {
     const t = (typeof atkOf === 'function' && atkOf(it)) || 'normal', k = t === 'back' && C.back ? 'back' : t === 'aoe' ? 'area' : t === 'pierce' ? 'pierce' : t === 'splash' ? 'splash' : (it.hits || 1) > 1 ? 'multi' : 'single'; return C[k] || C.single || null; }
   const seq = c => Array.isArray(c) ? c : [c];
   const takes = (e, it) => { const k = keyOf(e); if(off() || !k || !it || !(it.dmg || isCurse(it))) return false; if(!pickClip(k, it)) return false; return !!rig(e); };
-  function ready(e){ try { const it = e && e.intent; if(e.frozen || e.mindStun || e.intentDone || e.burrowed || !takes(e, it)) return; const R = rig(e), c = seq(pickClip(R.key, it))[0]; R.G = null; start(R, c, -200, 0, 40);
-      const cx = ctx(R, it, c, 0, it.hits || 1); if(c.pre) c.pre(cx); } catch(x){ console.error('enatk ready', x); } }
+  /* 26.12. (Nutzer: Treffer wirken verzögert): Heilt oder schützt der Gegner im selben Zug erst Verbündete, wartet enemyAction so lange vor dem Schlag. Das Ausholen beginnt dann später, statt mitten im Schwung stehen zu bleiben */
+  const vorher = it => it.dmg && !it.aegis ? (it.healAllies ? 250 : 0) + (it.healLow ? 200 : 0) + (it.protect ? 200 : 0) + (it.blockAllies ? 200 : 0) + (it.rallyStr ? 250 : 0) : 0;
+  /* Zeitpunkt des laufenden Treffers; lead() = ms bis dahin (0 = jetzt), null = gerade kein Schlag. Danach richten sich die Klänge (eliteatk.js, snd) */
+  let HITAT = 0, HITN = false; const lead = () => { if(HITN) return 0; const d = HITAT - performance.now(); return HITAT && d > -60 ? Math.max(0, d) : null; };
+  function ready(e){ try { const it = e && e.intent; if(e.frozen || e.mindStun || e.intentDone || e.burrowed || !takes(e, it)) return; const R = rig(e), c = seq(pickClip(R.key, it))[0], w = T(vorher(it)); R.G = null; HITAT = 0; start(R, c, -200, 0, 40); if(w) R.cur.t0 += w;
+      const cx = ctx(R, it, c, 0, it.hits || 1), cu = R.cur; if(c.pre){ if(w) setTimeout(() => { if(R.cur === cu) c.pre(cx); }, w); else c.pre(cx); } } catch(x){ console.error('enatk ready', x); } }
   function ctx(R, it, clip, k, N){ const tg = tgOf(R.e, it.atk || it.dmg ? it : {...it, atk:'aoe'}), z = zz(); const c = {R, e:R.e, it, clip, k, N, last:N > 1 && k === N - 1, z, s:z * (N > 1 && k === N - 1 ? 1.12 : 1), tg, box, B:tg[0] && box(tg[0][0]), Bs:tg.map(([h]) => box(h)).filter(Boolean)};
     c.pt = (nm, x, y, t = HIT) => { const q = sample(clip, t), go = get(q, 'go'); q.gx = go * (R.G ? R.G[0] : 0); q.gy = go * (R.G ? R.G[1] : 0); return pt(R, q, nm, x, y); }; return c; }
   function strike(e, it, k, N){
@@ -112,7 +116,7 @@ const ENATK = window.ENATK = (() => {
     R.G = [0, 0]; const c = ctx(R, it, clip, k, N);
     if(clip.reach && c.B){ const q = sample(clip, HIT); q.gx = q.gy = 0; const p = pt(R, q, ...clip.reach), foot = R.oy + (R.o[1] - R.vb[1]) * R.k; const F = clip.at === 'far' ? c.Bs[c.Bs.length - 1] : c.B, X = clip.at === 'back' ? F.back : clip.at === 'mid' || clip.at === 'far' ? F.cx : F.front;
       R.G = [X - p[0] + (clip.dx || 0) * c.z, (c.B.bot - foot) * .9]; if(clip.at === 'back') R.G[0] = Math.max(R.G[0], 58 * c.z - (R.r.x + R.r.w / 2)); }
-    const cont = R.cur && R.cur.lim === 0 && k === 0; start(R, clip, 0, clip.D, cont ? 24 : k ? 60 : 46);
+    const cont = R.cur && R.cur.lim === 0 && k === 0; start(R, clip, 0, clip.D, cont ? 24 : k ? 60 : 46); HITAT = it.dmg ? R.cur.t0 + T(HIT) : 0;
     CUR.c = c; if(clip.fx) clip.fx(c); return true; }
   { const _ea = enemyAction; enemyAction = async function(e){
       const it = e && e.intent; if(!it || !takes(e, it)) { if(it) relax(e); return _ea.apply(this, arguments); }
@@ -123,7 +127,7 @@ const ENATK = window.ENATK = (() => {
   { const _rt = retrigger; retrigger = function(el, cls){
       try { if(cls === 'lunge' && CUR && el === CUR.e.el && CUR.it.dmg && !off()){ const k = CUR.k++; if(strike(CUR.e, CUR.it, k, CUR.n)){ if(k === 0){ const s = CUR.c.clip.snd || (ENEMYFX.CFG[keyOf(CUR.e)] || {}).snd; if(s) ENEMYFX.snd(s); } return; } } } catch(x){ console.error('enatk strike', x); }
       return _rt.apply(this, arguments); }; }
-  { const _sl = slashFx; slashFx = function(u){ try { if(CUR && CUR.c && u && u.hero && CUR.it.dmg && !off()){ const c = CUR.c, b = box(u); if(b && c.clip.hit){ const i = c.tg.findIndex(([h]) => h === u); c.clip.hit(c, b, Math.max(0, i), u); } return; } } catch(x){ console.error('enatk hit', x); return; } return _sl.apply(this, arguments); }; }
+  { const _sl = slashFx; slashFx = function(u){ try { if(CUR && CUR.c && u && u.hero && CUR.it.dmg && !off()){ const c = CUR.c, b = box(u); if(b && c.clip.hit){ const i = c.tg.findIndex(([h]) => h === u); HITN = true; try { c.clip.hit(c, b, Math.max(0, i), u); } finally { HITN = false; } } return; } } catch(x){ console.error('enatk hit', x); return; } return _sl.apply(this, arguments); }; }
   /* sofort beim Bau zerlegen: lightfx rechnet dann gleich mit der zerlegten Figur, später ändert sich am Aufbau nichts mehr */
   { const _bu = buildUnit; buildUnit = function(u, isHero){ const el = _bu.apply(this, arguments); try { if(!isHero && !PREVIEW && keyOf(u)) rig(u); } catch(x){ console.error('enatk rig', x); } return el; }; }
   { const _ke = killEnemy; killEnemy = function(e){ const r = _ke.apply(this, arguments); try { if(e && e.dead) relax(e, 160); } catch(x){} return r; }; }
@@ -131,5 +135,5 @@ const ENATK = window.ENATK = (() => {
   /* Lage eines Gegners, der gerade nicht an seinem Platz steht (wie HATK.at); bx, by = Anteil davon, der im gemessenen Rahmen des Bildes schon steckt; go = läuft gleich los */
   const at = e => { const v = e && e.el && e.el.querySelector('.sprite > svg:not(.bph-old)'), R = v && RS.get(v); if(!R || !R.on || !R.css) return null; const q = R.q || {}, gx = q.gx || 0, gy = q.gy || 0, g = Math.hypot(gx, gy), go = !!(R.G && R.cur && R.cur.clip.tr.go && Math.hypot(...R.G) > 14);
     return g > 6 || go ? {x:gx + (q.x || 0) * R.k, y:gy + (q.y || 0) * R.k - (q.hop || 0), bx:gx, by:gy, g, go, css:R.css, K:R.k / R.css, d:get(q, 'fl') < 0 ? 1 : -1, w:R.vb[2]} : null; };
-  return {at, RIG, CLIP, HIT, OL, T, zz, n, cl, lerp, rad, EASE, off, spd, keyOf, rig, start, ready, takes, relax, sample, get, pt, measure, box, val, RS, RUN, rng};
+  return {at, lead, RIG, CLIP, HIT, OL, T, zz, n, cl, lerp, rad, EASE, off, spd, keyOf, rig, start, ready, takes, relax, sample, get, pt, measure, box, val, RS, RUN, rng};
 })();

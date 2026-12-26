@@ -38,13 +38,21 @@
 #rcp .fxs .fxs-box{border:3px solid #4a3458;border-radius:44% 44% 16px 16px/58px 58px 16px 16px;box-shadow:0 0 0 2px #0a0614,0 0 0 6px #1a1222,0 0 0 8px #6b4d2a,0 14px 50px rgba(0,0,0,.75);padding-top:66px;background:linear-gradient(#2c1d44,#150c22)}
 #rcp .fxs.lose .fxs-box{background:linear-gradient(#321828,#150a16)}
 #rcp .fxs .fxs-box.t-b{border-color:#8a3a34}#rcp .fxs .fxs-box.t-c{border-color:#b8402a}#rcp .fxs .fxs-box.t-d{border-color:#ff5a28}#rcp .fxs .fxs-box.t-e{border-color:#3a6a9a}
+#rcp .s2-crest svg{overflow:visible}
 #rcp .s2-crest{position:absolute;left:50%;top:-46px;width:200px;height:105px;margin-left:-100px;pointer-events:none}
 #rcp .fxs .fxs-h{font:400 25px/1.1 'KLilita','Lilita One',sans-serif;letter-spacing:1px;text-transform:none;color:#f2e8f8;margin-bottom:14px;text-shadow:0 2px 0 #0a0614}
 #rcp .fxs.win .fxs-h b{color:#ffd860;font-weight:400}#rcp .fxs.lose .fxs-h b{color:#ff7a66;font-weight:400}
 #rcp .fxs .fxs-r{border:2px solid #0d0a1c;background:linear-gradient(90deg,#33254e,#231838);box-shadow:inset 0 0 0 1.5px #46356c}
 #rcp .fxs .fxs-r b,#rcp .fxs .fxs-base b,#rcp .fxs .fxs-mx,#rcp .fxs .fxs-m b,#rcp .fxs .fxs-tot b{font-family:'KLilita','Lilita One',sans-serif;font-weight:400}
 #rcp .fxs .fxs-r em,#rcp .fxs small{color:#b3a4cc}
-#rcp .fxs .fxs-skip{right:26px;bottom:12px;color:#a294bc}
+#rcp .fxs .fxs-skip{left:26px;right:auto;bottom:12px;color:#a294bc}   /* 26.12.: links, rechts unten liegt der Riss */
+/* 26.12. (Nutzer: oben abgeschnitten): viele Modifikatoren in zwei Spalten, die Tafel bleibt niedrig; der Kopf darueber braucht immer Luft */
+#rcp .fxs .fxs-box{margin-top:44px}
+#rcp .fxs .fxs-box:has(.fxs-mul.dense){width:980px}
+#rcp .fxs .fxs-box:has(.fxs-mul.dense) .fxs-cols{grid-template-columns:1fr 1px 500px}
+#rcp .fxs .fxs-mul.dense{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;align-content:start}
+#rcp .fxs .fxs-mul.dense .fxs-mh{grid-column:1/-1}
+#rcp .fxs .fxs-mul.dense .fxs-m{padding:4px 9px 4px 5px}
 /* ---------- Rangliste ---------- */
 #lbWin.s2{background:#120a26}
 #lbWin .lb-hall{position:absolute;inset:0;pointer-events:none}

@@ -171,7 +171,7 @@ const CITFX = (() => {
       if(!key || !it) return _ea.apply(this, arguments);
       const hs = (S.heroes ? Object.values(S.heroes) : []).filter(h => h && !h.dead), snap = new Map(hs.map(h => [h, [h.hp, h.block || 0]]));
         if(!off()){
-          if(it.dmg && RANGED.includes(key) && !e.frozen) await sleep(150);   // kurz zielen/aufladen
+          if(it.dmg && RANGED.includes(key) && !e.frozen && !(window.ENATK && ENATK.takes(e, it))) await sleep(150);   // kurz zielen/aufladen; die neuen Angriffe holen schon vorher aus und stünden sonst 150 ms still
           else if(!it.dmg && it.atk === 'aoe' && (it.rust || it.poison)) await sleep(it.rust ? 360 : 320);   // Wolke wandert zu den Helden (enemy_atk/citadel_cast.js)
         }
         const r = await _ea.apply(this, arguments);

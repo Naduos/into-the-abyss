@@ -61,7 +61,7 @@ const SNDMIX = (() => {
   let lastHitMid = -1, lastHitC = null;
   function midLayer(c, out, t, n, o){
     o = o && typeof o === 'object' ? o : {};
-    if(n === 'atk'){ const m = MID[o.k] || MID.holy, v = o.last ? 1.1 : 1, f = m[2] * rnd(.94, 1.06); LAYER[m[1]](c, out, t + .005 + m[0], f, m[3] * v); if(o.k === 'peck') LAYER.crack(c, out, t + .365, f * 1.05, m[3] * .8); return; }
+    if(n === 'atk'){ const m = MID[o.k] || MID.holy, v = o.last ? 1.1 : 1, f = m[2] * rnd(.94, 1.06); LAYER[m[1]](c, out, t + .005 + Math.max(0, m[0] - (o.sh || 0)), f, m[3] * v); if(o.k === 'peck') LAYER.crack(c, out, t + .365 - (o.sh || 0), f * 1.05, m[3] * .8); return; }
     if(n === 'hit' && !o.blocked){ if(c === lastHitC && t - lastHitMid < .045) return; lastHitMid = t; lastHitC = c; LAYER[o.hero ? 'slap' : 'crack'](c, out, t + .005, (o.hero ? 1050 : 1500) * rnd(.9, 1.1), .55); return; }
     if(n === 'critfx'){ LAYER.crack(c, out, t + .02, 1700, .6); LAYER.metal(c, out, t + .03, 1250, .35); return; }
     if(n === 'nfpunch'){ LAYER.slap(c, out, t + .005, 1100, .6); return; }
