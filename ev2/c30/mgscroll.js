@@ -33,6 +33,7 @@ function mgScrollBurn(svg, html){
     + `<path class="mgEc" fill="none" stroke="#e8c8ff" stroke-width="1.6" stroke-linecap="round" opacity="0"/></g>`
     + `<g class="mgFls">${FX.map(FL).join('')}</g><g class="mgAsh"></g>`;
   slot.appendChild(g);
+  const mt = g.querySelector('.mgT'); if(mt){ g.setAttribute('transform', mt.getAttribute('transform')); mt.removeAttribute('transform'); }   // Lage in der Hand gilt für Rolle, Flammen und Brandkante gemeinsam
   const Q = s => g.querySelector(s), mk = Q('.mgMk'), ch = Q('.mgCh'), eh = Q('.mgEh'), ec = Q('.mgEc'), gl = Q('.mgGlow'), ash = Q('.mgAsh'), fls = [...g.querySelectorAll('.mgFl')];
   const Y0 = 246, Y1 = 134, ph = Math.random() * 6;
   const edgeY = (x, E, t) => E + 2.4 * Math.sin(x * .42 + ph + t * 2.1) + 1.3 * Math.sin(x * .93 - ph - t * 3.3) + (x - 187) * .1;   // wellig, leicht schräg, wandert sanft
