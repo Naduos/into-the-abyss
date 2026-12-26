@@ -1418,6 +1418,49 @@ for _a, _b in (
 ): assert s.count(_a) == 1, ('zufallsziel', s.count(_a), _a); s = s.replace(_a, _b)
 _a = "    if(tok !== pvToken) return;\n  }\n  if(tok !== pvToken || !DRAG.active) return;"; assert s.count(_a) == 1, ('zufallsziel', s.count(_a))
 s = s.replace(_a, "    if(tok !== pvToken) return;\n    if(sd == null && zz){ for(const o of [res, hurt, hurtBy, healT]) for(const k in o) delete o[k]; heal0 = null; seeds = S12(); si = -1; }   /* Zufallsziel entdeckt: mit mehreren Verlaeufen neu */\n  }\n  if(tok !== pvToken || !DRAG.active) return;")
+# shopsparsam (26.12.): im Laden entsteht bei jeder Aktion (auch der Mitspieler) nur neu, was sich geaendert hat; Karten und Gem-Angebote bleiben stehen
+for _a, _b in (
+  ("  roomScreen.className = 'show shop shopx shx sms' + (carv ? ' carv' : '');", "  const vw = !mine(h.id) || !!(p.ready || p.readySent || p.shopDone), ui1 = roomScreen.querySelector('.shx-ui'), same = !!(ui1 && ui1._sk && ui1._sk[0] === h && ui1._sk[1] === p && ui1._sk[2] === vw && ui1._sk[3] === carv && roomScreen.classList.contains('show') && roomScreen.classList.contains('sms') && ui1.querySelector('#shopCards') && ui1.querySelector('.shx-sell'));\n  if(!same) roomScreen.className = 'show shop shopx shx sms' + (carv ? ' carv' : '');"),
+  ("  ui.innerHTML = `<div class=\"shx-head\"><div><div class=\"shx-kick\">${carv ?", "  const shHtml = `<div class=\"shx-head\"><div><div class=\"shx-kick\">${carv ?"),
+  ("  const cr = $('#shopCards'), gr = $('#shopGems'), sr = $('#shopSell');", "  if(same){ const t = document.createElement('template'); t.innerHTML = shHtml; ui.querySelector('.shx-sell').replaceWith(t.content.querySelector('.shx-sell')); } else ui.innerHTML = shHtml;\n  ui._sk = [h, p, vw, carv];\n  const shPut = (row, i, it, k, mk) => { const sig = [k, it.price, it.full, !!it.sold, h.gold < it.price, !!it.lay].join('|'), o = row.children[i]; if(same && o && o._sig === sig && o._it === it){ o.querySelectorAll('.mfx-lay').forEach(e => e.remove()); o.classList.remove('mfx-frozen'); return; } const w = mk(); w._sig = sig; w._it = it; if(o) o.replaceWith(w); else row.appendChild(w); };\n  const cr = $('#shopCards'), gr = $('#shopGems'), sr = $('#shopSell');"),
+  ("  sh.cards.forEach((it, i) => {\n    const w = document.createElement('div'); w.className = 'shop-item'", "  sh.cards.forEach((it, i) => shPut(cr, i, it, it.key + (it.foil ? '*' : ''), () => {\n    const w = document.createElement('div'); w.className = 'shop-item'"),
+  ("    cr.appendChild(w);\n  });\n  if(!sh.cards.length)", "    return w;\n  }));\n  while(cr.children.length > sh.cards.length) cr.lastElementChild.remove();\n  if(!sh.cards.length)"),
+  ("  sh.gems.forEach((it, i) => {\n    const w = document.createElement('div'); w.className = 'shop-item gemitem'", "  sh.gems.forEach((it, i) => shPut(gr, i, it, it.gem.id + it.gem.type + it.gem.tier, () => {\n    const w = document.createElement('div'); w.className = 'shop-item gemitem'"),
+  ("    gr.appendChild(w);\n  });\n", "    return w;\n  }));\n  while(gr.children.length > sh.gems.length) gr.lastElementChild.remove();\n"),
+  ("  ui.querySelectorAll('.card').forEach(c => { try { fitCardDesc(c); } catch(e){} });\n  ui.scrollTop = keep;", "  ui.querySelectorAll('.card').forEach(c => { if(c._shf) return; c._shf = 1; try { fitCardDesc(c); } catch(e){} });\n  if(!same) ui.scrollTop = keep;"),
+  ("if(pr && !w.classList.contains('sold')) pr.insertAdjacentHTML('afterbegin', LOCK); });", "if(pr && !w.classList.contains('sold') && !pr.querySelector('.shs-lk')) pr.insertAdjacentHTML('afterbegin', LOCK); });"),
+): assert s.count(_a) == 1, ('shopsparsam', s.count(_a), _a); s = s.replace(_a, _b)
+# ziehfluessig (26.12.): gezogene Karte als eigene Ebene verschieben (kein Layout, kein Neuzeichnen je Mausbewegung); Schadensvorschau rechnet in Haeppchen
+for _a, _b in (
+  ("  DRAG.ghost.style.left = ev.clientX + 'px'; DRAG.ghost.style.top = ev.clientY + 'px';", "  DRAG.ghost.style.translate = ev.clientX + 'px ' + ev.clientY + 'px';"),
+  ("  document.body.appendChild(g); DRAG.ghost = g;\n", "  g.style.left = g.style.top = '0'; g.style.willChange = 'translate'; g.style.translate = DRAG.x + 'px ' + DRAG.y + 'px';\n  document.body.appendChild(g); DRAG.ghost = g;\n"),
+  ("  dmgPreviewClear(); const tok = pvToken;\n", "  dmgPreviewClear(); const tok = pvToken; let pvT = performance.now(); const pvLuft = async () => { if(performance.now() - pvT > 5){ await new Promise(r => setTimeout(r, 0)); pvT = performance.now(); } return tok === pvToken; };\n"),
+  ("if(targeted){ for(const e of alive()){ const r = await simulatePlay(", "if(targeted){ for(const e of alive()){ if(!await pvLuft()) return; const r = await simulatePlay("),
+  ("else if(heroT){ for(const u of [...living(), allyGolem()].filter(Boolean)){ const r = await simulatePlay(", "else if(heroT){ for(const u of [...living(), allyGolem()].filter(Boolean)){ if(!await pvLuft()) return; const r = await simulatePlay("),
+  ("else { const r = await simulatePlay(h.id, c.id, null, sd);", "else { if(!await pvLuft()) return; const r = await simulatePlay(h.id, c.id, null, sd);"),
+): assert s.count(_a) == 1, ('ziehfluessig', s.count(_a), _a); s = s.replace(_a, _b)
+# nmblock (26.12.): Nightmare (volle Dream-Stapel) trifft wie normaler Schaden erst Aegis und Block, dann die HP; auch auf Helden
+for _a, _b in (
+  ("function nightmare(e){\n", """function nmHit(t, amount, cls){
+  const st = t.status || {}, v = st.vulnerable ? VULN_MULT : 1; let f = Math.round(amount * v); if(st.intangible) f = Math.min(f, 1);
+  const ae = !t.hero && st.aegis ? Math.min(st.aegis, f) : 0, bl = Math.min(t.block || 0, f - ae), ab = ae + bl; if(!(ab > 0)) return loseHP(t, amount, cls);
+  if(ae){ st.aegis -= ae; if(!st.aegis){ delete st.aegis; floatText(t, 'Aegis broken!', 'crit-f'); } }
+  t.block -= bl; if(PREVIEW) t._pvBlk = (t._pvBlk || 0) + bl;
+  if(S.actor && !!t.hero !== !!S.actor.hero) statAdd(S.actor, 'dmg', ab, 'shield');
+  histAdd(t, 'absorbed', ab);
+  if(f > ab) return loseHP(t, Math.max(1, Math.round((f - ab) / v)), cls);
+  retrigger(t.el, 'hit'); floatText(t, 'Blocked', 'blk'); updateUnit(t);
+}
+function nightmare(e){
+"""),
+  ("loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT)", "nmHit(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT)"),
+  ("the Dream is consumed and it loses 20% of its max HP (bosses 10%), ignoring Block.", "the Dream is consumed and it takes damage equal to 16% of its max HP (bosses 8%)."),
+  ("Nightmare – Dream consumed, loses 20% of its max HP (bosses 10%), ignoring Block.", "Nightmare – Dream consumed, takes damage equal to 16% of its max HP (bosses 8%)."),
+  ("NIGHTMARE_PCT = 0.2, NIGHTMARE_BOSS_PCT = 0.1,", "NIGHTMARE_PCT = 0.16, NIGHTMARE_BOSS_PCT = 0.08,"),
+  ("deal double damage (40% of max HP, bosses 20%)", "deal double damage (32% of max HP, bosses 16%)"),
+  ("Nightmare – loses 20% of its max HP (bosses 10%).", "Nightmare – takes damage equal to 16% of its max HP (bosses 8%)."),
+  ("${de ? 40 : 20}% of its max HP (bosses ${de ? 20 : 10}%)", "${de ? 32 : 16}% of its max HP (bosses ${de ? 16 : 8}%)"),
+): assert s.count(_a) == 1, ('nmblock', s.count(_a), _a); s = s.replace(_a, _b)
 # kwspalten (26.12.): passen die Begriffs-Kaesten nicht untereinander ins Bild, stehen sie in zwei Spalten
 for _a, _b in (
   ("const w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - w - 20;", "let w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - w - 20;"),

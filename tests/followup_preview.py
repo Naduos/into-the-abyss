@@ -19,7 +19,7 @@ JS = r"""async ([BEFORE]) => {
     if(x.spirit) out.add(M2_SPIRITS[x.spirit].card);
     for(const k in CARDS){ const n = CARDS[k].name; if(!CARDS[k].token || !n) continue;
       if(new RegExp('(Follow up[^.]*|\\b[Aa]dds?\\b[^.]*)' + n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t)) out.add(k); }
-    out.delete(c.key); if(c.key === 'sgcurtain') out.add('sgdencore');
+    out.delete(c.key); if(c.key === 'sgcurtain') ['sgrepov','sgrepsh','sgreptu'].forEach(k=>out.add(k));
     return [...out];
   };
   const keys = Object.keys(CARDS).filter(k => { try { return expect({...newCard(k), gems:[]}).length || /Tailored Gift/.test(strip(cardDesc(newCard(k)))) && /\b(gets?|Shuffle)\b/.test(strip(cardDesc(newCard(k)))); } catch(e){ return false; } });

@@ -43,6 +43,10 @@
 11,
 0
 ],
+"replace - /stroke=\"[^\"]*\" stroke-width=\"0\"/": [
+1,
+0
+],
 "replace - <path": [
 3,
 0
@@ -903,7 +907,6 @@
 "ART_V2.sgcue": "4ebea29b",
 "ART_V2.sgcurtain": "f38e952c",
 "ART_V2.sgdancestep": "acae7928",
-"ART_V2.sgdencore": "a257a7e4",
 "ART_V2.sgdisstrack": "f54062a5",
 "ART_V2.sgdivamoment": "8cd12485",
 "ART_V2.sgdoubletime": "0dbfa53d",
@@ -2259,7 +2262,6 @@
 "CARD_ART.sgcue": "9a7cf8b1",
 "CARD_ART.sgcurtain": "fd2e5d38",
 "CARD_ART.sgdancestep": "03d97c8d",
-"CARD_ART.sgdencore": "46ffb7a4",
 "CARD_ART.sgdescant": "f2be267b",
 "CARD_ART.sgdisstrack": "9b4474ad",
 "CARD_ART.sgdivamoment": "a6adfe3d",
@@ -2322,6 +2324,9 @@
 "CARD_ART.sgpunchline": "0d7f86c7",
 "CARD_ART.sgrefrain": "4c74accc",
 "CARD_ART.sgremix": "fc7475c1",
+"CARD_ART.sgrepov": "ba9b6856",
+"CARD_ART.sgrepsh": "e5789ba4",
+"CARD_ART.sgreptu": "8ebeda89",
 "CARD_ART.sgrequiem": "3f5989f2",
 "CARD_ART.sgresidency": "aaf75e58",
 "CARD_ART.sgreverb": "12b43b26",
@@ -5545,7 +5550,6 @@
 "SVG.card_sgcue": "bd67d698",
 "SVG.card_sgcurtain": "41facb03",
 "SVG.card_sgdancestep": "bab12229",
-"SVG.card_sgdencore": "38dab731",
 "SVG.card_sgdescant": "b3a5d3e5",
 "SVG.card_sgdisstrack": "c6b4f6b5",
 "SVG.card_sgdivamoment": "3a3abe82",
@@ -5608,6 +5612,9 @@
 "SVG.card_sgpunchline": "317e360a",
 "SVG.card_sgrefrain": "fca5ab9b",
 "SVG.card_sgremix": "218623c5",
+"SVG.card_sgrepov": "8449573f",
+"SVG.card_sgrepsh": "a8780e02",
+"SVG.card_sgreptu": "4cd1fb19",
 "SVG.card_sgrequiem": "e4b12e37",
 "SVG.card_sgresidency": "dedaee0d",
 "SVG.card_sgreverb": "0d69f942",

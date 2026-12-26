@@ -52,7 +52,7 @@ const FX2_MAP = [
   ['gold-bm', /^Black Market!$/, 'gold-', 'shop'],
   // ---------- Karten ----------
   ['card-made', new RegExp('^\\+(\\d+) (.+?)( \\(.+\\))?$'), 'card', null, m => isCard(m[2])],
-  ['card-encore', /^\+(\d+) Reprise$/, 'card', 'sgdencore'],
+  ['card-encore', /^\+(\d+) (?:Ovation|Shutdown|Tumult) Reprise$/, 'card', 'sgrep'],
   ['card-encret', /^(\d+) Encore cards? returns?$/, 'card'],
   ['card-returns', /^(.+) returns$/, 'card', null, m => isCard(m[1])],
   ['card-back', /^(Returns!|Refrain!)$/, 'card'],
@@ -234,7 +234,7 @@ function play(u, t, m, arg){
     case 'card': {
       let n = 1, name = null;
       if(m[0].startsWith('+') && m[2]){ n = +m[1]; name = m[2]; }
-      else if(arg === 'sgdencore'){ n = +m[1]; name = (CARDS.sgdencore || {}).name; }
+      else if(arg === 'sgrep'){ n = +m[1]; name = m[0].replace(/^\+\d+ /, ''); }
       else if(/^\d+ Encore/.test(m[0])) n = +m[1];
       else if(/ returns$/.test(m[0])) name = m[1];
       const deck = /\(deck\)/.test(m[3] || '');

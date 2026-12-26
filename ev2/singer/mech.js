@@ -103,11 +103,14 @@ const SG_NOT_BUFF = new Set(['krnext', 'krnextpct', 'krnextls', 'krturn', 'krkil
 const sgHeroBuffKeys = u => Object.keys(u.status || {}).filter(k => (u.status[k] || 0) > 0 && STATUS[k] && !SG_NOT_BUFF.has(k) && !HERO_DEBUFF_KEYS.includes(k) && !DEBUFF_SET.has(k));
 const sgEnemyDebuffKeys = u => Object.keys(u.status || {}).filter(k => (u.status[k] || 0) > 0 && (ENEMY_DEBUFFS.includes(k) || DEBUFF_SET.has(k) || k === 'taunted' || k === 'bleed' || k === 'shaken' || k === 'fear'));
 function sgSnap(){ const m = new Map(); for(const u of [...heroList(), ...(S.enemies || [])]) if(!u.dead) m.set(u, {...u.status}); return m; }
-function sgDiffCount(snap){                                              // wie viele Helden gebufft / Gegner gedebufft wurden
+/* 26.12.: Kopien von Shots Fired geben je +1 Boo. Hier gemerkt, damit sie zusaetzlich zum eigentlichen Debuff zaehlen (Vorschau getrennt) */
+const SG_CP = [{n:0, m:new Map()}, {n:0, m:new Map()}], sgCp = () => SG_CP[PREVIEW ? 1 : 0];
+function sgDiffCount(snap, cp){                                              // wie viele Helden gebufft / Gegner gedebufft wurden
   let cheer = 0, boo = 0;
   snap.forEach((b, u) => { if(u.dead && u.hero) return;
     if(u.hero){ if(sgHeroBuffKeys(u).some(k => (u.status[k] || 0) > (b[k] || 0))) cheer++; }
-    else if(sgEnemyDebuffKeys(u).some(k => (u.status[k] || 0) > (b[k] || 0))) boo++; });
+    else if(sgEnemyDebuffKeys(u).some(k => (u.status[k] || 0) - ((cp && cp.m.get(u) || {})[k] || 0) > (b[k] || 0))) boo++; });
+  if(cp) boo += cp.n;
   return {cheer, boo};
 }
 function sgGain(h, cheer, boo){                                          // Cheer/Boo gewinnen (mit Hype Train / Haters)
@@ -332,7 +335,7 @@ const _sgPre = krPre;
 krPre = function(h, c, s, d, target, recipient){
   const K = _sgPre(h, c, s, d, target, recipient);
   if(!sgOn(h) && !(s.ax && (s.ax.sgCheerAny || s.ax.sgGiftHype))) return K;
-  K.sgSnap = h.spec === 'dissrapper' && d.type !== 'buff' ? sgSnap() : null;
+  K.sgSnap = h.spec === 'dissrapper' && d.type !== 'buff' ? sgSnap() : null; if(K.sgSnap){ const q = sgCp(); q.n = 0; q.m.clear(); }
   K.sgTarget = target; K.sgOpt = S.playOpt; K.sgT2 = S.sgT2 ? (S.enemies.find(e => e.id === S.sgT2) || S.heroes[S.sgT2] || null) : null;
   if(h.spec === 'popidol' && s.ax && s.ax.sgEarworm && d.dmg){ const id = c.sgOrig || c.id; const n = (sgS(h).ear[id] || 0); s.dmg += n * s.ax.sgEarworm; }
   if(h.spec === 'popidol' && s.ax && s.ax.sgLaser && s.dmg){ s.hits = Math.max(1, Math.floor(sgS(h).cheer / 5)); }
@@ -383,7 +386,7 @@ krPost = async function(h, c, s, d, K){
   if(h.dead) return;
   const x = s.ax || {}, tgt = K.sgTarget, rec = tgt && tgt.hero && !tgt.dead ? tgt : h, eT = tgt && !tgt.hero && !tgt.dead ? tgt : null;
   /* ---- allgemein / Melody ---- */
-  if(c.key === 'sgcurtain') (h.sgCurt = h.sgCurt || []).push({foil:isFoil(c), up:!!c.upgraded});   // Curtain Call: pro gespielter Karte ein Eintrag (Foil/Upgrade merken)
+  if(c.key === 'sgcurtain') (h.sgCurt = h.sgCurt || []).push({up:!!c.upgraded});   // Curtain Call: pro gespielter Karte ein Eintrag (Upgrade: Karte kommt sofort)
   if(x.sgChange){ sgChangeMelody(h, K.sgOpt, rec); }
   if(x.sgHeal){ if(sgHeadHeal(h, d) && eT){ sgStrike(h, eT, x.sgHeal); sgFx(() => sgNoteFx(h, eT, '#ffd24a')); } else sgHealOut(h, rec, x.sgHeal); }
   if(x.sgHealAll){ if(sgHeadHeal(h, d) && eT){ for(const e of alive().slice()) sgStrike(h, e, x.sgHealAll); } else living().forEach(u => sgHealOut(h, u, x.sgHealAll, true)); await sleep(PREVIEW ? 0 : 150); }
@@ -452,11 +455,10 @@ krPost = async function(h, c, s, d, K){
     if(x.sgCrowdSurf){ const g = sgS(h), n = g.cheer; g.cheer = 0; if(!PREVIEW) updateUnit(h); if(n) living().forEach(u => gainBlock(u, n * x.sgCrowdSurf, true)); sgFx(() => sgCrowdFx(h)); }
     if(x.sgFeature && rec){ for(const k of ['might', 'power']) if(rec.status[k]) applyStatus(rec, k, rec.status[k]); sgFx(() => sgHypeFx(h, rec)); }
     if(x.sgCancel && eT){ const D = sgEnemyDebuffKeys(eT).filter(k => k !== 'taunted' && k !== 'sgShut'); for(const e of alive()) if(e !== eT) D.forEach(k => applyStatus(e, k, eT.status[k])); sgFx(() => alive().forEach(e => e !== eT && sgDissFx(h, e))); }
-    if(x.sgEncoreLast){ const L = sgS(h).last; if(!L) sgFloat(h, 'Nothing to repeat', 'status-f');
-      else { h.sgNoArm = true; try { if(L.k === 'tumult') await sgTumult(h, L.n); else if(L.k === 'ovation') await sgOvation(h); else await sgShutdown(h); } finally { h.sgNoArm = false; } } }
+    if(x.sgTrigOv || x.sgTrigSh || x.sgTrigTu){ h.sgNoArm = true; try { if(x.sgTrigTu) await sgTumult(h, c.sgN || 10); else if(x.sgTrigOv) await sgOvation(h); else await sgShutdown(h); } finally { h.sgNoArm = false; } }
     if(K.sgAdLibBoo) sgGain(h, 0, K.sgAdLibBoo);
     if(x.sgKillCheer && K.killed) sgGain(h, x.sgKillCheer, 0);
-    if(K.sgSnap){ const dc = sgDiffCount(K.sgSnap); if(dc.cheer || dc.boo) sgGain(h, dc.cheer, dc.boo); }
+    if(K.sgSnap){ const dc = sgDiffCount(K.sgSnap, sgCp()); if(dc.cheer || dc.boo) sgGain(h, dc.cheer, dc.boo); }
     await sgCheckThresholds(h);
   }
   /* ---- Pop Idol ---- */
@@ -635,40 +637,48 @@ krKeywords = function(c, s, d, add){
   if(x.sgMelCleanse || x.sgMelWeak) add('Melancholy');
   if(x.sgCallOut) add('Reposition');
   if(x.sgStun) add('Stun');
-  if(x.sgEncoreLast) { add('Ovation'); add('Shutdown'); add('Tumult'); }
+  if(x.sgTrigOv) add('Ovation'); if(x.sgTrigSh) add('Shutdown'); if(x.sgTrigTu) add('Tumult');
   if(s.buff && s.buff.key === 'sgPlatinum'){ add('Ovation'); add('Shutdown'); }
   if(s.buff && s.buff.key === 'sgRiot') add('Tumult');
   if(s.buff && s.buff.key === 'sgCurtain'){ add('Ovation'); add('Shutdown'); add('Tumult'); }
   if(s.buff && s.buff.key === 'sgStagePres') add('Star Power');
 };
 
-/* ---------- Curtain Call (Diss Rapper, Legendary Power): nach Ovation/Shutdown/Tumult kommt im nächsten Zug ein Encore! auf die Hand ---------- */
-function sgCurtArm(h){ if(h.spec === 'dissrapper' && h.sgCurt && h.sgCurt.length && h.status.sgCurtain && !h.sgNoArm) h.sgCurtPend = (h.sgCurtPend || 0) + 1; }
-function sgCurtGive(h){
-  const P = h.sgCurtPend || 0; h.sgCurtPend = 0;
-  if(!P || !h.sgCurt || !h.sgCurt.length || !h.status.sgCurtain) return;
-  let n = 0;
-  for(let k = 0; k < P; k++) for(const e of h.sgCurt){
-    h.hand.push({...newCard('sgdencore'), sgGen:1, ...(e.up ? {upgraded:true} : {sgVan:1}), ...(e.foil ? {foil:true} : {})}); n++; }
-  if(n){ sgFloat(h, `+${n} Reprise`, 'gold-f'); try { histNote(`+${n > 1 ? n + ' ' : ''}Reprise to the hand (Curtain Call)`); } catch(e){} if(!PREVIEW) updateUnit(h); }
+/* ---------- Curtain Call (Diss Rapper, Legendary Power, Umbau 26.12.): jede Ovation/Shutdown/Tumult gibt pro gespieltem Curtain Call eine 0-Kosten-Karte,
+   die genau diesen Effekt noch einmal ausloest (Tumult mit gleich vielen Treffern). Normal im naechsten Zug, mit Upgrade sofort. Was diese Karten ausloesen, zaehlt nicht (sgNoArm). ---------- */
+const SG_REP = {ovation:'sgrepov', shutdown:'sgrepsh', tumult:'sgreptu'};
+function sgCurtArm(h){
+  if(PREVIEW || h.spec !== 'dissrapper' || h.sgNoArm || !h.status.sgCurtain || !h.sgCurt || !h.sgCurt.length) return;
+  const L = sgS(h).last; if(!L || !SG_REP[L.k]) return;
+  const P = Array.isArray(h.sgCurtPend) ? h.sgCurtPend : (h.sgCurtPend = []), now = [];
+  for(const e of h.sgCurt){ const r = {k:L.k, ...(L.n ? {n:L.n} : {})}; if(e.up && !h.turnDone && h.hand.length + now.length < MAX_HAND) now.push(r); else P.push(r); }
+  sgCurtPut(h, now);
 }
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); if(c && c.sgVan) s.exhaust = true; return s; }; }   // erzeugtes Encore! ohne Upgrade: Vanish
+function sgCurtPut(h, list){
+  if(!list.length) return;
+  for(const r of list) h.hand.push({...newCard(SG_REP[r.k]), sgGen:1, ...(r.n ? {sgN:r.n} : {})});
+  for(const k in SG_REP){ const n = list.filter(r => r.k === k).length; if(!n) continue; const nm = CARDS[SG_REP[k]].name;
+    sgFloat(h, `+${n} ${nm}`, 'gold-f'); try { histNote(`+${n > 1 ? n + ' ' : ''}${nm} to the hand (Curtain Call)`); } catch(e){} }
+  updateUnit(h); try { renderHand(); } catch(e){}
+}
+function sgCurtGive(h){ const P = Array.isArray(h.sgCurtPend) ? h.sgCurtPend : []; h.sgCurtPend = []; if(!PREVIEW && h.sgCurt && h.sgCurt.length && h.status.sgCurtain) sgCurtPut(h, P); }
 { const _cd = cardDesc;
-  cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key];
-    if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = isFoil(c) ? '<b class="up">Foil</b> ' : '';
-      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?next turn\./, (m, a1) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Reprise to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}`); }
+  cardDesc = function(c){ let out = _cd.apply(this, arguments); const K = w => `<span class="kwy">${w}</span>`;
+    if(c && c.key === 'sgcurtain') out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?next turn\./, (m, a1) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add a 0-cost card that triggers it again to your hand ${c.upgraded ? '<b class="up">this turn</b>' : 'next turn'}.`);
+    if(c && c.key === 'sgreptu' && c.sgN) out = out.replace(/(Trigger (?:<[^>]+>)?Tumult(?:<\/[^>]+>)?)\./, `$1 with <b>${c.sgN}</b> hits.`);
     return out; }; }
-{ const _sk = showKeywords;                                              // Vorschau der erzeugten Encore!-Karte (Foil/Upgrade/Vanish wie sie entsteht)
+{ const _sk = showKeywords;                                              // Vorschau der drei Karten, die Curtain Call geben kann
   showKeywords = function(el, c){ _sk.apply(this, arguments);
     try { if(!c || c.key !== 'sgcurtain' || PREVIEW || document.getElementById('kwPrev')) return;
       const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale(), r = el.getBoundingClientRect(), box = document.getElementById('kwPanel');
-      const pv = document.createElement('div'); pv.id = 'kwPrev'; pv.innerHTML = `<div class="kwpt">Creates: ${CARDS.sgdencore.name}</div>`;
-      pv.appendChild(makeCard({id:'pv-sgdencore', key:'sgdencore', gems:[], ...(c.upgraded ? {upgraded:true} : {sgVan:1}), ...(isFoil(c) ? {foil:true} : {})}));
+      const pv = document.createElement('div'); pv.id = 'kwPrev'; pv.innerHTML = '<div class="kwpt">Creates one of these</div>';
+      const col = document.createElement('div'); col.style.cssText = 'zoom:.94;display:flex;flex-direction:column;gap:5px'; pv.appendChild(col);
+      for(const q in SG_REP) col.appendChild(makeCard({id:'pv-' + SG_REP[q], key:SG_REP[q], gems:[]}));
       st.appendChild(pv);
-      const bw = 150, bh = pv.offsetHeight || 240, sc = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const bw = 150, bh = pv.offsetHeight || 700, sc = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const cr = {l:(r.left - sr.left) / k, r:(r.right - sr.left) / k, t:(r.top - sr.top) / k, b:(r.bottom - sr.top) / k};
       const pr = box && box.style.display !== 'none' ? {l:parseFloat(box.style.left), t:parseFloat(box.style.top), r:parseFloat(box.style.left) + (box.offsetWidth || 250), b:parseFloat(box.style.top) + box.offsetHeight} : null;
-      const top = sc(cr.t - 30, 4, 720 - bh - 4), hit = (x, y, o) => o && x < o.r + 6 && x + bw > o.l - 6 && y < o.b + 6 && y + bh > o.t - 6;
+      const top = sc(cr.t - 30, 4, Math.max(4, 720 - bh - 4)), hit = (x, y, o) => o && x < o.r + 6 && x + bw > o.l - 6 && y < o.b + 6 && y + bh > o.t - 6;
       const cands = [cr.l - bw - 14, cr.r + 14, pr ? pr.r + 10 : null, pr ? pr.l - bw - 10 : null].filter(v => v !== null && v >= 4 && v + bw <= 1276);
       let px = cands.find(x => !hit(x, top, pr) && !hit(x, top, cr)); if(px === undefined) px = sc(cr.l - bw - 14, 4, 1126);
       pv.style.left = px + 'px'; pv.style.top = top + 'px';

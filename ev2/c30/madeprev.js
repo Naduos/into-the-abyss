@@ -1,7 +1,7 @@
 /* Vorschau erzeugter Karten (Follow up, Spark Arrow, Spirit Cards, Tailored Gifts ...) beim Drübermausen.
    Das Original (showKeywords) zeigt nur s.followUp / s.createCard / s.craft. Hier kommen alle weiteren Erzeuger dazu:
    - bedingte Follow-ups (Combo-Zeile, z.B. Cross Guard: ax.nbFuStab), zweites Follow up (Blur of Steel)
-   - "Add … <Token> to your hand" (Spark Arrow, Encore! …), Spirit Cards (ax.spirit), Tailored Gift
+   - "Add … <Token> to your hand" (Spark Arrow …), Spirit Cards (ax.spirit), Tailored Gift
    Erkennung: CARDS[key].makes (explizit) oder Kartentext (Verb + Token-Kartenname). Neue Erzeuger brauchen so meist nichts. */
 const MADE_VERBS = /\b(follow up|adds?|gets?|shuffle|generate|gain the)\b/i;
 function madeCards(c, s){
@@ -27,7 +27,7 @@ const _sk0 = showKeywords;
       if(PREVIEW || !c || !el || !el.getBoundingClientRect) return;
       let s = null; try { s = stats(c); } catch(e){}
       const orig = s && s.craft && s.craft.kind !== 'gift' ? s.craft.kind : s && s.createCard ? s.createCard.key : s && s.followUp ? s.followUp.key : null;
-      const list = madeCards(c, s).filter(m => m.key !== orig && !(c.key === 'sgcurtain' && m.key === 'sgdencore'));
+      const list = madeCards(c, s).filter(m => m.key !== orig);
       if(!list.length) return;
       const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale(), r = el.getBoundingClientRect(), box = document.getElementById('kwPanel');
       let pv = document.getElementById('kwPrev'), fresh = false;

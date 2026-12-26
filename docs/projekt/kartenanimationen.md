@@ -1268,7 +1268,9 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Cancel Culture | sgcancel | Epic | 4,9 | der große rote Stempel: „CANCELLED“ quer über den Gegner, der Abdruck springt auf alle anderen über | geteilt |  |
 | Royalties | drroyal | Epic | 4,7 | lässt es regnen: schnippt Scheine vom Bündel, sie wirbeln hoch und fallen vor und hinter ihm, unten wächst der Haufen | geteilt |  |
 | Crew Love | drcrewlove | Epic | 4,8 | schlägt mit der Crew ein: eine Goldkette spannt sich vor allen Helden, an jedem hängt ein Medaillon, das Schlechte splittert ab | vorn |  |
-| Reprise | sgdencore | Legendary | 4,8 | will noch eins: tritt die riesige Boombox auf, drei gezackte Wellen in Gold, Rot und Orange reißen nach beiden Seiten durch die Szene | geteilt | Text „Nothing to repeat“ kommt aus dem Spiel, wenn nichts zu wiederholen ist |
+| Ovation Reprise | sgrepov | Legendary | 4,8 | hebt dreimal die flache Hand, „lauter!“: vor jedem Helden klatschen große Hände, jedes Mal höher und schneller. Beim dritten Mal springt er, ein Lichterbogen geht hinter ihm an, Mützen, Münzen und Scheine fliegen | geteilt | Bogen und mittlere Flugteile hinten, Hände vorn auf Beinhöhe |
+| Shutdown Reprise | sgrepsh | Legendary | 4,8 | greift das rote Stromkabel und reißt den Stecker aus dem Kasten: sein Scheinwerfer flackert aus, der Strom schlägt am Boden zu den Gegnern durch, vor jedem stirbt eine Box ab. Der Stecker baumelt aus der Faust, dann lässt er ihn fallen, vorn Daumen runter | geteilt | nur der Lichtkegel liegt hinten |
+| Tumult Reprise | sgreptu | Legendary | 4,8 | zwei Pogosprünge mit der Pommesgabel, vor allen Helden springt der Haufen mit. Beim Aufprall löst sich eine Prügelwolke mit Fäusten und Schuhen und tobt durch die Gegner, solange die Hiebe fallen | vorn | Haltung nur 640 ms, weil danach die Schläge des Tumults beginnen |
 | Curtain Call | sgcurtain | Legendary | 4,9 | der letzte Vorhang fällt vor ihm zu. Dann schlägt seine Stimme ihn von innen auf: Fetzen fliegen, er steht im Licht und verlangt mehr | geteilt |  |
 | G.O.A.T. | sggoat | Legendary | 4,9 | G.O.A.T.: verschränkt den Arm, hinter ihm steigt ein goldener Ziegenkopf mit geringelten Hörnern auf, die Krone kommt von selbst | geteilt | Ziegenkopf steht hinten und ist zum Teil verdeckt, deshalb zusätzlich als Medaillon vorn |
 | World Tour | sgworldtour | Legendary | 4,9 | tippt die Weltkugel an: sie dreht sich hinter ihm, ein Flugzeug zieht die Route um ihn herum, in jeder Stadt steckt eine Nadel | geteilt |  |
@@ -2843,7 +2845,9 @@ Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten
 | Riot Starter | sgriot | Power | Epic | nein |
 | Royalties | drroyal | Power | Epic | nein |
 | Curtain Call | sgcurtain | Power | Legendary | nein |
-| Reprise | sgdencore | Skill | Legendary | nein |
+| Ovation Reprise | sgrepov | Skill | Legendary | nein |
+| Shutdown Reprise | sgrepsh | Skill | Legendary | nein |
+| Tumult Reprise | sgreptu | Skill | Legendary | nein |
 | Exposed | drexposed | Attack | Legendary | ja |
 | G.O.A.T. | sggoat | Power | Legendary | nein |
 | Hype Man | drhypeman | Power | Legendary | nein |

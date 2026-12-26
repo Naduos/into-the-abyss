@@ -48,7 +48,11 @@
     roomScreen.classList.add('shs'); if(view) roomScreen.classList.add('shs-view');
     const sm = h1.querySelector('small'); if(sm) sm.remove();
     if(view) head.querySelector('.shx-kick').textContent = `Viewing ${h.name}'s shop`;
-    const row = document.createElement('div'); row.className = 'shs-row'; h1.before(row); row.appendChild(h1);
+    /* 26.12.: Reiter mit den Portraets bleiben stehen, solange nur das Gold wechselt */
+    const sig = id + '|' + list.map(x => [x.id, x.name, mine(x.id), gone(x.id), owner(x.id), S.roles[x.id]].join()).join('|'), alt = h1.closest('.shs-row');
+    if(alt && alt._sig === sig) list.forEach((x, i) => { const e = alt.querySelectorAll('.shs-tab em')[i], v = `${coinIcon}${x.gold}`; if(e && e._v !== x.gold){ e._v = x.gold; e.innerHTML = v; } });
+    else {
+    const row = document.createElement('div'); row.className = 'shs-row'; if(alt){ alt.before(h1); alt.remove(); } h1.before(row); row.appendChild(h1); row._sig = sig;
     const tabs = document.createElement('div'); tabs.className = 'shs-tabs n' + list.length; row.appendChild(tabs);
     for(const x of list){
       const mate = !mine(x.id), left = gone(x.id), b = document.createElement('button');
@@ -60,10 +64,11 @@
       b.onclick = () => choose(x.id, base);
       tabs.appendChild(b);
     }
+    }
     const leave = head.querySelector('#shopLeave');
     if(!view){ const go = leave.onclick; leave.onclick = function(e){ SHV = null; return go.call(this, e); }; return; }
     /* nur ansehen: nichts klickbar, Preise mit Schloss, Verkaufen ersetzt durch den Hinweis */
-    leave.onclick = null; leave.disabled = true; leave.insertAdjacentHTML('afterbegin', LOCK); leave.setAttribute('aria-label', 'Leave Shop (locked)');
+    leave.onclick = null; leave.disabled = true; if(!leave.querySelector('.shs-lk')) leave.insertAdjacentHTML('afterbegin', LOCK); leave.setAttribute('aria-label', 'Leave Shop (locked)');
     ui.querySelectorAll('.mfx-lay').forEach(e => e.remove());
     ui.querySelectorAll('#shopCards .shop-item, #shopGems .shop-item').forEach(w => {
       const el = w.querySelector('.card, .gemtile'); if(el){ el.onclick = null; el.removeAttribute('data-price'); }

@@ -33,7 +33,7 @@ sgAdd({
     txt:(s, x, b) => { const L = [`Cleanse ${drTxtN(x.drCleanVer, b('drCleanVer'))} debuff stack${x.drCleanVer > 1 ? 's' : ''} per debuff stack you applied this round.`];
       if(sgLive()){ const n = (CND_CTX.h.status.drAppl || 0); L.push(cnd(n > 0, `Applied: <b>${n}</b>.`)); } return L; }},
   drtriple:   {name:'Triple Threat', rarity:'rare', dr:true, cost:1, type:'skill', poison:1, burn:1, ice:1, up:{poison:1, burn:1, ice:1}, upText:'2 of each'},
-  drshots:    {name:'Shots Fired', rarity:'rare', dr:true, cost:3, type:'buff', buff:{key:'drShots', n:1}, buffText:'Whenever you apply a debuff to an enemy, also apply it to 1 other random enemy.', up:{cost:-1}, upText:'Costs 2'},
+  drshots:    {name:'Shots Fired', rarity:'rare', dr:true, cost:3, type:'buff', buff:{key:'drShots', n:1}, buffText:'Whenever you apply a debuff to an enemy, also apply it to 1 other random enemy. Each copy gives 1 Boo.', up:{cost:-1}, upText:'Costs 2'},
   drroyal:    {name:'Royalties', rarity:'epic', dr:true, cost:3, type:'buff', buff:{key:'drRoyal', n:1}, ax:{drRoyalDraw:0}, buffText:'Whenever you trigger Ovation, Shutdown or Tumult, gain 1 Energy (max 2 per turn).', up:{buffN:1}, upText:'2 Energy'},
   drrapsheet: {name:'Rap Sheet', rarity:'epic', dr:true, cost:3, type:'attack', dmg:1, ax:{drRapPer:2, drRapMax:10}, up:{ax:{drRapSplash:1}}, upText:'Also copies the debuffs to its neighbors',
     txt:(s, x, b) => x.drRapSplash ? ['<b class="up">Then copy its debuffs to its neighbors.</b>'] : []},
@@ -47,8 +47,8 @@ for(const k of ['drcleanver', 'drtriple', 'drshots', 'drroyal', 'drrapsheet', 'd
 
 /* ---------------- Status (Powers) ---------------- */
 Object.assign(STATUS, {
-  drShots:   {icon:'drShotsIcon', tip:n => `Shots Fired: whenever you apply a debuff to an enemy, also apply it to ${n} other random enem${n > 1 ? 'ies' : 'y'} (stacks add up). The copy does not copy again.`},
-  drRoyal:   {icon:'drRoyalIcon', tip:(n, u) => `Royalties: whenever you trigger Ovation, Shutdown or Tumult (also through Reprise), gain ${n} Energy${u && u.drRoyalDraw ? ` and draw ${u.drRoyalDraw} card${u.drRoyalDraw > 1 ? 's' : ''}` : ''}. At most ${DR_ROYAL_CAP} Energy per turn from Royalties in total, however many you play (stacks add up).`},
+  drShots:   {icon:'drShotsIcon', tip:n => `Shots Fired: whenever you apply a debuff to an enemy, also apply it to ${n} other random enem${n > 1 ? 'ies' : 'y'} (stacks add up). Each copy gives +1 Boo and does not copy again.`},
+  drRoyal:   {icon:'drRoyalIcon', tip:(n, u) => `Royalties: whenever you trigger Ovation, Shutdown or Tumult (also through Curtain Call), gain ${n} Energy${u && u.drRoyalDraw ? ` and draw ${u.drRoyalDraw} card${u.drRoyalDraw > 1 ? 's' : ''}` : ''}. At most ${DR_ROYAL_CAP} Energy per turn from Royalties in total, however many you play (stacks add up).`},
   drHypeMan: {icon:'drHypeManIcon', tip:(n, u) => `Hype Man: at the start of your turn, each hero loses ${n} stacks of a random debuff. Gain ${(u && u.drHypeCh) || 1} Hype for each debuff that is fully removed (stacks add up).`},
   drAppl:    {icon:'drApplIcon', locked:true, tip:n => `Clean Version: you applied ${n} debuff stack${n > 1 ? 's' : ''} this round (also from Shutdown and Shots Fired). Resets at the start of your turn.`},
 });
@@ -56,8 +56,8 @@ Object.assign(STATUS_LABEL, {drShots:'Shots Fired', drRoyal:'Royalties', drHypeM
 try { LOCKED_BUFFS.add('drAppl'); ['drShots', 'drRoyal', 'drHypeMan', 'drAppl'].forEach(k => RADIUS_NO_BUFF.add(k)); SG_NOT_BUFF.add('drAppl'); } catch(e){}
 GLOSS_STATUS.push(
   ['sgHypeIcon', 'Hype', 'Diss Rapper: the cheering side of the crowd. Gaining 1 Hype gives 1 Cheer (Ovation at 10, Tumult with Boo). The Hype side of a Choose card is for heroes.'],
-  ['drShotsIcon', 'Shots Fired', 'Diss Rapper power: whenever you apply a debuff to an enemy, also apply it to other random enemies. Stacks add up. The copy does not copy again, and Shutdown and Cancel Culture are not copied.'],
-  ['drRoyalIcon', 'Royalties', 'Diss Rapper power: whenever you trigger Ovation, Shutdown or Tumult (also through Reprise), gain Energy. At most 2 Energy per turn from Royalties in total, however many you play.'],
+  ['drShotsIcon', 'Shots Fired', 'Diss Rapper power: whenever you apply a debuff to an enemy, also apply it to other random enemies. Stacks add up. Each copy gives +1 Boo and does not copy again, and Shutdown and Cancel Culture are not copied.'],
+  ['drRoyalIcon', 'Royalties', 'Diss Rapper power: whenever you trigger Ovation, Shutdown or Tumult (also through Curtain Call), gain Energy. At most 2 Energy per turn from Royalties in total, however many you play.'],
   ['drHypeManIcon', 'Hype Man', 'Diss Rapper power: at the start of your turn, each hero loses stacks of one random debuff. Every debuff that is fully removed gives Hype. A debuff that only loses some stacks gives nothing.'],
   ['drApplIcon', 'Debuffs applied', 'Counts the debuff stacks the Diss Rapper applied this round, including Shutdown and Shots Fired copies. Clean Version cleanses one stack per counted stack. Resets at the start of his turn.'],
 );
@@ -143,7 +143,8 @@ function drShotsCopy(a, u, key, gain){
   S._drShots = true;
   try {
     const picks = []; for(let i = 0; i < n && L.length; i++) picks.push(L.splice(Math.floor(rng() * L.length), 1)[0]);
-    for(const e of picks){ applyStatus(e, key, gain); sgFx(() => sgSoundWaveFx(a, e, '#ff7a3a')); drNote('Shots Fired', `${drLabel(key)} ${gain} on ${histName(e)}`, a); }
+    const cp = sgCp();
+    for(const e of picks){ const v = e.status[key] || 0; applyStatus(e, key, gain); cp.n++; { const o = cp.m.get(e) || {}; o[key] = (o[key] || 0) + Math.max(0, (e.status[key] || 0) - v); cp.m.set(e, o); } sgFx(() => sgSoundWaveFx(a, e, '#ff7a3a')); drNote('Shots Fired', `${drLabel(key)} ${gain} on ${histName(e)}`, a); }
   } finally { S._drShots = false; }
 }
 { const _as = applyStatus; applyStatus = function(u, key, n){

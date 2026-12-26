@@ -106,7 +106,7 @@
   await T('sgfeature', async () => { reset('dissrapper'); const a = ally(); a.status.strength = 2; a.status.power = 3; await play('sgfeature', {t:a}); ck(a.status.strength === 4 && a.status.power === 6, 'feature (Strength and Might)'); });
   await T('sgcareerender', async () => { reset('dissrapper'); const e = E()[0]; e.status.weak = 1; e.status.poison = 1; e.status.burn = 1; const h0 = e.hp; await play('sgcareerender', {t:e}); ck(h0 - e.hp === 28, 'career crit ' + (h0 - e.hp)); e.hp = 5; e.status = {}; await play('sgcareerender', {t:e}); ck(R().cheer >= 5, 'career kill cheer ' + R().cheer); });
   await T('sgcancel', async () => { reset('dissrapper'); if(E().length > 1){ const e = E()[0]; e.status.weak = 2; e.status.poison = 3; await play('sgcancel', {t:e}); ck(E().slice(1).every(x => x.status.weak === 2 && x.status.poison === 3), 'cancel'); } });
-  await T('sgdencore', async () => { reset('dissrapper'); R().cheer = 5; R().boo = 4; await play('sgcrowdwork', {t:E()[0]}); const h0 = hpE(); await play('sgdencore'); ck(h0 - hpE() >= 40, 'encore! tumult ' + (h0 - hpE())); });
+  await T('sgreptu', async () => { reset('dissrapper'); R().cheer = 5; R().boo = 4; await play('sgcrowdwork', {t:E()[0]}); const h0 = hpE(); await play('sgreptu'); ck(h0 - hpE() >= 40, 'reprise tumult ' + (h0 - hpE())); });
   await T('sggoat', async () => { reset('dissrapper'); await play('sggoat'); const a = ally(), e = E()[0]; await play('sgopeningbars', {t:e, t2:a}); ck(e.status.vulnerable === 2 && a.status.guard === 2, 'goat'); });
   await T('sgworldtour', async () => { reset('dissrapper'); await play('sgworldtour'); krTurnStart(h); ck(R().cheer === 2 && R().boo === 2, 'worldtour'); });
   /* ================= POP IDOL ================= */

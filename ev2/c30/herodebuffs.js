@@ -8,7 +8,7 @@
    Dream N: ab 4 25 % weniger Schaden, ab 7 25 % mehr Schaden erhalten, bei 10 Nightmare (20 % max HP, Block hilft nicht, Dream weg).
    Shutdown (hShut): alle Buffs des Helden (ohne feste/Unremovable) schweigen bis zum Ende seines naechsten Zuges; Zahl = Zuege. Cleanse beendet es sofort.
    Alle: cleansebar ueber foecleanse.js (FOE_CLEANSE), Warding wehrt ab (DEBUFF_SET), Animation DBF_FX/DBF_COL + Klang, Koop-deterministisch (nur Zustand, kein rng). */
-const HDB = {dreamMax:10, nmPct:0.2, owedHooks:[]};
+const HDB = {dreamMax:10, nmPct:0.16, owedHooks:[]};
 for(const k of ['ice', 'mark', 'owed', 'dream', 'hShut']) if(!HERO_DEBUFF_KEYS.includes(k)) HERO_DEBUFF_KEYS.push(k);
 DEBUFF_SET.add('hShut');
 // Statussymbole: vorhandene Gegnersymbole (Ice, Frozen, Mark, Deserves a Beating, Dream, CC Immunity, Shutdown) im 19x18-Rahmen, Messung mit tests/stfit_measure.py
@@ -25,7 +25,7 @@ hdbTip('frozen', () => `Frozen: you skip your turn.`);
 hdbTip('ccImmune', () => `CC Immunity: you just lost a turn and can't be frozen again until you have acted.`);
 hdbTip('mark', n => `Mark ${n}: you take +${Math.min(MARK_CAP, n)}% damage from every enemy hit (max +${MARK_CAP}%). Marks stay until they are cleansed or detonated. Cleansable.`);
 hdbTip('owed', n => `Deserves a Beating ${n}: the next enemy hit on you cashes it in – +${n} damage, and every enemy gets ${Math.floor(n / 2)} Block. Cleansable.`);
-hdbTip('dream', n => `Dream ${n}/${HDB.dreamMax}: ${n >= 7 ? 'you take 25% more damage and deal 25% less' : n >= 4 ? 'you deal 25% less damage' : 'harmless for now'}. At ${HDB.dreamMax}: Nightmare – you lose ${Math.round(HDB.nmPct * 100)}% of your max HP, ignoring Block. Cleansable.`);
+hdbTip('dream', n => `Dream ${n}/${HDB.dreamMax}: ${n >= 7 ? 'you take 25% more damage and deal 25% less' : n >= 4 ? 'you deal 25% less damage' : 'harmless for now'}. At ${HDB.dreamMax}: Nightmare – take damage equal to ${Math.round(HDB.nmPct * 100)}% of your max HP. Cleansable.`);
 
 /* ---------- Eis auf Helden ---------- */
 // Eishuelle: frostice.js (Gegner und Helden)
@@ -72,7 +72,7 @@ function hdbNightmare(h){
   if(!h || h.dead) return;
   delete h.status.dream;
   try { nightmareSkull(h); retrigger(h.el, 'hit'); } catch(e){}
-  loseHP(h, Math.max(1, Math.round(h.maxHp * HDB.nmPct)), 'crit-f');
+  nmHit(h, Math.max(1, Math.round(h.maxHp * HDB.nmPct)), 'crit-f');
   checkHeroDeaths();
 }
 // Wirkung beim Auftragen (nach Warding/Cleanse-Sperren: nur wenn der Stapel wirklich gewachsen ist)
