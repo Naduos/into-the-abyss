@@ -1402,3 +1402,4 @@ s = s.replace('</head>', '<style>' + open(_D + 'screens3.css').read() + '</style
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'screens3.js').read() + '\n</script>' + s[_i:]   # 25.12.: Heldenwahl und Koop-Lobby neu (nur Anzeige), eigene Options-Symbole
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'leicht.js').read() + '\n</script>' + s[_i:]   # 25.12.: weniger Elemente im Kampf (Titelbild und geschlossene Fenster ausgelagert, Heldenleiste als Bilder); nach allen Huellen von showTitle und renderHeroSwitch
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'figbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: ruhende Helden aus gespeicherten Bildern
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'wandbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: Kampfhintergrund in eigenem Thread (WebGL-Worker)
