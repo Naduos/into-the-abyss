@@ -1425,6 +1425,21 @@ body.ontitle #hud{visibility:hidden}
 .ev2-tiebanner small{display:block;text-align:center;color:#c9b88f;font-size:12px;margin-top:2px}
 @keyframes ev2TieBn{0%{opacity:0;transform:translateY(6px) scale(.9)}100%{opacity:1;transform:none}}
 
+/* ---------- 26.12. (Nutzer): Anzeigefehler aus der Fehlersuche ---------- */
+/* Raute der Seltenheit haengt 12 px unter der Karte: Beschriftung darunter */
+#cardDetail .cd-cell .card+.cd-lbl{margin-top:11px}
+/* gesperrte Optionskarten: abgedunkelt statt durchsichtig */
+html body .ev2-obj.off,html body .campopt.off,html body .campopt:disabled{opacity:1!important;filter:grayscale(.85) brightness(.74)!important}
+/* Hinweis unter den Optionen: eigene Unterlage */
+.evx-note.grp{align-self:center;width:fit-content;max-width:90%;margin-left:auto;margin-right:auto;padding:5px 16px;border-radius:10px;background:rgba(24,17,40,.9);border:1.5px solid #0d0a1c;box-shadow:inset 0 0 0 1px #46356c}
+/* Ketten laufen hinter dem Hinweis */
+#titleScreen .ti-note{position:relative;z-index:1;align-self:center;width:fit-content;margin:0 auto;padding:6px 14px;border-radius:9px;background:#2a1f58;border:2px solid #120a28;color:#cdbfe8}
+/* Meldungen nicht ueber dem Titel einer Kartenauswahl */
+#stage:has(#roomScreen.show .evm .ev2-cgrid) #toasts{top:auto;bottom:26px}
+/* Siegbildschirm mit 4 Helden: Platz fuer "Most played" und "Best gems" */
+.rc-heroes.n4 .rc-mcs{height:58px}.rc-heroes.n4 .rc-aws{height:54px}.rc-heroes.n4 .rc-cs{justify-content:flex-start;padding-bottom:6px;flex:none}
+.rc-heroes.n4 .rc-mcs{width:84px}.rc-heroes.n4 .rc-mcs>.card{left:4px!important}
+
 /* ---- Events: Szene + Geschichte ---- */
 #roomScreen.event.evx{padding:0;overflow:hidden;background:#05030a;backdrop-filter:none;flex-direction:column;--ac:#ffcf6a}   /* sichtbar nur mit .show (sonst bleibt ein schwarzer Schirm stehen) */
 .evx-bg{position:absolute;inset:0;overflow:hidden}
@@ -18789,7 +18804,7 @@ const objs = opts.filter(o => !o.btn).map(o => ev2Obj(o, `vote${ev.votes[mySl] =
 const btns = opts.filter(o => o.btn).map(o => `<button class="evx-btn ev2-vbtn${ev.votes[mySl] === o.id ? ' mine' : ''}" data-v="${o.id}" ${o.off ? 'disabled' : ''}>${o.name}<span class="ev2-bpips">${pips(o.id)}</span></button>`).join('');
 const n = playerSlots().filter(sl => ev.votes[sl]).length;
 return `<div class="ev2-objs n${opts.filter(o => !o.btn).length}">${objs}</div>${btns ? `<div class="evx-btns">${btns}</div>` : ''}
-    <p class="evx-note">${multi ? `Vote together – ${n}/${playerSlots().length} voted.${EV2[ev.type].hostTie ? ' On a tie, the host decides.' : ' On a tie, the more careful option wins.'}` : 'Choose for your group.'}</p>`;
+    <p class="evx-note grp">${multi ? `Vote together – ${n}/${playerSlots().length} voted.${EV2[ev.type].hostTie ? ' On a tie, the host decides.' : ' On a tie, the more careful option wins.'}` : 'Choose for your group.'}</p>`;
 }
 
 function ev2HeroHTML(ev){
@@ -19362,6 +19377,8 @@ if(AUTO_LV.key !== key){ AUTO_LV.key = key; AUTO_LV.had = false; AUTO_LV.since =
 const acts = [...roomScreen.querySelectorAll(AUTO_LV_ACT)].filter(b => b.id !== 'evLeave' && !b.classList.contains('ev2-hero') && b.offsetParent !== null);
 if(acts.length){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
 if(typeof anfOtherCan === 'function' && anfOtherCan(ev)){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
+
+if(ev.type === 'guild' && !ev.closed && evMyHeroes().some(h => !h.dead && h.gold >= 10)){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
 const slots = playerSlots(), leftN = slots.filter(sl => (ev.leaveOk || {})[sl]).length;
 ready = !!lv && !lv.disabled && !(ev.leaveOk || {})[myRole()] && (AUTO_LV.had || leftN > 0);
 go = () => lv.click();
@@ -33639,6 +33656,8 @@ if(pick.length){ if(!PREVIEW) await sleep(120); for(const u of pick){ drawCards(
 } catch(e){ console.error(e); }
 return r; }; }
 
+{ const _gf = gemFx; gemFx = function(){ const r = _gf.apply(this, arguments); return typeof r === 'string' ? r.replace(/\., card gains Vanish/, '. Card gains Vanish.') : r; }; }
+
 
 
 (function(){
@@ -41680,7 +41699,9 @@ const p = RM.pend; RM.pend = null;
 const rec = {n:S.room, t:p ? (p.tram ? 'skip' : p.type) : (kind || 'normal'), b:S.biome || null, t0:rmTaken()};
 L.push(rec); return rec;
 }
-const rmEvName = t => (typeof EVENTS !== 'undefined' && EVENTS[t] && EVENTS[t].name) || '';
+const rmEvName = t => (typeof EVENTS !== 'undefined' && EVENTS[t] && EVENTS[t].name) || (typeof EV2 !== 'undefined' && EV2[t] && EV2[t].name) || '';
+
+const rcArt = k => CARD_ART[k] || (/^buddy\d+$/.test(k) ? CARD_ART.__buddy : '') || '';
 function rmEvent(){ try { const rec = rmEnsure(); if(rec && rec.t === 'event' && !rec.nm && S.event && S.event.type){ const n = rmEvName(S.event.type); if(n) rec.nm = n; } } catch(e){} }
 
 function rmFoes(){
@@ -41956,7 +41977,7 @@ return `<div class="rc-pan rc-hero${dead ? ' dead' : ''}">
 const HL = [];
 { let bh = null, bw = null; for(const x of D){ const b = x.ex.bh; if(b && b.n > 0 && (!bh || b.n > bh.n)){ bh = b; bw = x.h; } }
 if(bh && cardD(bh)){ const c = {key:bh.key, upgraded:!!bh.up, foil:!!bh.fo, gems:[]};
-let art = ''; try { art = `<svg width="40" height="40" viewBox="0 0 54 54">${CARD_ART[bh.key] || ''}</svg>`; } catch(e){}
+let art = ''; try { art = `<svg width="40" height="40" viewBox="0 0 54 54">${rcArt(bh.key)}</svg>`; } catch(e){}
 HL.push(['Biggest hit', art, `<b>${rcEsc(cardName(c))}</b> for <b class="n">${rcFmt(bh.n)}</b> damage`, `${rcEsc(heroLabel(bw.id))}, Room ${bh.r}`]); } }
 { let lf = null; for(const r of rs.rm || []){ if(r.tn > 0 && r.en && (!lf || r.tn > lf.tn)) lf = r; }
 if(lf && lf.tn >= 2){ const b = lf.b || (S.biomesSeen || [])[Math.floor((lf.n - 1) / BIOME_ROOMS)];
@@ -41964,8 +41985,8 @@ HL.push(['Longest fight', `<div class="rc-hpl">${rcPl(b, lf.t === 'event' ? (lf.
 { const f = rs.ef;
 if(f){ let ic = '', nm = '';
 if(f.k === 'gem' && GEM_TYPES[f.ty]){ const g = {type:f.ty, tier:f.ti, fleeting:!!f.fl, id:'rcef'}; ic = `<div class="rc-hgem">${gemSVG(g, 40)}</div>`; nm = gemTitle(g); }
-else if(f.k === 'card' && cardD(f)){ ic = `<svg width="40" height="40" viewBox="0 0 54 54">${CARD_ART[f.key] || ''}</svg>`; nm = cardName({key:f.key, upgraded:!!f.up, foil:!!f.fo, gems:[]}); }
-if(nm) HL.push(['Best event find', ic, `<b>${rcEsc(nm)}</b>${f.ev ? ' from ' + rcEsc(f.ev) : ''}`, `${S.heroes[f.h] && D.length > 1 ? rcEsc(heroLabel(f.h)) + ', ' : ''}Room ${f.r}${rcBiomeName(f.b) ? ', ' + rcEsc(rcBiomeName(f.b)) : ''}`]); } }
+else if(f.k === 'card' && cardD(f)){ ic = `<svg width="40" height="40" viewBox="0 0 54 54">${rcArt(f.key)}</svg>`; nm = cardName({key:f.key, upgraded:!!f.up, foil:!!f.fo, gems:[]}); }
+if(nm) HL.push(['Best event find', ic, `<b>${rcEsc(nm)}</b>${f.ev ? ' from ' + rcEsc(rmEvName(f.ev) || f.ev) : ''}`, `${S.heroes[f.h] && D.length > 1 ? rcEsc(heroLabel(f.h)) + ', ' : ''}Room ${f.r}${rcBiomeName(f.b) ? ', ' + rcEsc(rcBiomeName(f.b)) : ''}`]); } }
 
 const guest = S.mode === 'guest';
 const el = document.createElement('div'); el.id = 'rcp'; el.className = won ? 'win' : 'lose';
@@ -55690,7 +55711,7 @@ tplConf(n); new MutationObserver(() => tplConf(n)).observe(n, {childList:true});
 } catch(e){}
 
 
-const TPL_TYPE = {attack:['Attack', '#ff6a5a'], skill:['Skill', '#c080ff'], block:['Block', '#5aa8ff'], buff:['Might', '#ffd36b']};
+const TPL_TYPE = {attack:['Attack', '#ff6a5a'], skill:['Skill', '#c080ff'], block:['Block', '#5aa8ff'], buff:[TYPE_NAME.buff, '#ffd36b']};
 function tplViewerDeco(){
 const vp = document.querySelector('#viewer .vpanel'); if(!vp || vp._tpl) return; vp._tpl = 1;
 vp.insertAdjacentHTML('afterbegin', '<i class="tpl-pil l tpl-deco"></i><i class="tpl-pil r tpl-deco"></i>');
@@ -57831,6 +57852,7 @@ set('anchorwill', d => { d.oncePerRun = true; });
 cost('thousandcuts', 4);
 buff('sq_cadence', 4, 'takes 3 damage', 'takes 4 damage');
 buff('huntersmark', 10, 'deal 8 more damage', 'deal 10 more damage', 0, '+13 damage');
+{ const g = GLOSS_STATUS.find(x => x[0] === 'huntedIcon' && x[1] === "Hunter's Mark (Buff)"); if(g) g[2] = g[2].replace('8 more damage (upgraded 11)', '10 more damage (upgraded 13)'); }
 buff('sq_endless', 5, 'deal 3 more damage', 'deal 5 more damage');
 cost('sq_perfect', 2); set('sq_perfect', d => { d.upText = 'Costs 1'; });
 cost('sq_final', 2);
@@ -62907,7 +62929,7 @@ C3_CARRY_DIRECT.push('dwDreamIn', 'thSore', 'thHotDice', 'counterhit', 'heartaby
 const vampOk = c => { const d = c && cardD(c); return !!(d && (VAMP_EXTRA[c.key] || ((d.summon || (d.buff && C3_CARRY_DIRECT.includes(d.buff.key))) && c3IsCarrier(c)))); };
 { const _cs = canSocket; canSocket = function(c, g){
 const r = _cs.apply(this, arguments);
-try { if(r && g && g.type === 'vampire' && !g.rune && vampOk(c) && /^(Attacks only|No own damage on this card)$/.test(r)) return null; } catch(e){}
+try { if(r && g && g.type === 'vampire' && !g.rune && vampOk(c) && /^(Attacks only|No own damage on this card)$/.test(r)) return ''; } catch(e){}
 return r; }; }
 { const _st = stats; stats = function(c){
 const s = _st.apply(this, arguments);
@@ -66890,7 +66912,7 @@ return bubEl;
 const visEl = el => { if(!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); if(r.width < 3 || r.height < 3) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > .05; };
 const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#leftDock .hsw,.tutSkip';
 const HAND_LIFT = 136;
-const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
+const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.evx-opt,.ar-item,.rp,.gt,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
 function hardRects(){
 const out = [{x:0, y:0, w:1280, h:56}], add = (sel, root) => (root || document).querySelectorAll(sel).forEach(el => { if(el.closest('#tutLayer,#tipLayer') && !el.classList.contains('tutSkip')) return; if(!visEl(el)) return; const r = rectOf(el); if(r.w > 3 && r.h > 3) out.push(r); });
 const gem = document.getElementById('gemScreen'), ov = document.getElementById('overlay'), rs = document.getElementById('roomScreen');
@@ -67404,14 +67426,14 @@ c.blk = 0; return sp; };
 
 function placeCard(c){
 const el = c.el; el.classList.add('tcard'); el.style.width = '320px';
-const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
+const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.hit = sp.hit; c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
 el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, null);
 }
 
 function placeAt(c, anc, strict){
 const el = c.el, g = 6, extra = [{x:anc.x - g, y:anc.y - g, w:anc.w + 2 * g, h:anc.h + 2 * g}];
 const sp = settle(c, window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra, slots:keep(c)}));
-if(strict && sp.hit > 0) return false;
+if(strict && sp.hit > 0) return false; c.hit = sp.hit;
 c.pos = {x:sp.x, y:sp.y, w:el.offsetWidth, h:el.offsetHeight};
 el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, anc);
 return true;
@@ -67446,7 +67468,10 @@ c.pos = null; let lastP = '', stableT = now();
 const settleLoop = () => { if(cur !== c || !el.isConnected) return;
 c.last = null; reposition(c);
 const p = el.style.left + '/' + el.style.top + '/' + el.style.width; if(p !== lastP){ lastP = p; stableT = now(); }
-if(now() - stableT >= 300 || now() - c.t0 > 1500){ c.frozen = true; el.style.visibility = ''; try { AUDIO.sfx('click'); } catch(e){} return; }
+if(now() - stableT >= 300 || now() - c.t0 > 1500){
+
+if(c.kind === 'tip' && S.phase === 'event' && c.hit > 0){ const o = tipsLoad(); if(o.seen.includes(c.id)){ o.seen = o.seen.filter(x => x !== c.id); tipsSet('seen', o.seen); } close(false); return; }
+c.evk = evKey(); c.frozen = true; el.style.visibility = ''; try { AUDIO.sfx('click'); } catch(e){} return; }
 requestAnimationFrame(settleLoop); };
 requestAnimationFrame(settleLoop);
 }
@@ -67462,7 +67487,10 @@ if(k !== c.last){ c.last = k; placeAt(c, r, false); }
 
 const state = {turnKey:'', shownKeys:{}};
 const turnKey = () => (S.phase === 'hero' || S.phase === 'enemy') ? ['t', S.room, S.fight || 0, S.round || 0].join(':') : ['s', S.phase, S.room, S.fight || 0].join(':');
+
+const evKey = () => S.phase === 'event' && S.event ? [S.event.type, S.event.stage, !!S.event.closed, !!document.querySelector('#roomScreen .ev2-cgrid')].join() : '';
 function stillValid(c){
+if(c.kind === 'tip' && c.evk && c.evk !== evKey()) return false;
 if(!active()) return false;
 if(c.kind === 'intro'){ return !!(c.hero && c.hero.el && c.hero.el.isConnected && !c.hero.dead) && S.runActive; }
 if(c.tip.ok() == null) return false;
@@ -92309,7 +92337,7 @@ function core(q){ if(q.bd) return q.bd; const w = q.mk.width, h = q.mk.height, D
 for(let y = a + Math.round((e - a) * .25); y < e; y++) for(let x = 0; x < w; x++) if(on(x, y)){ col[x]++; sum++; } let ax = 0, s = 0; while(ax < w - 1 && (s += col[ax]) < sum / 2) ax++;
 const L0 = [], R0 = []; for(let y = a; y < e; y++){ let x = ax, b = 1e9; if(!on(x, y)) for(let i = 0; i < w; i++) if(on(i, y) && Math.abs(i - ax) < b){ b = Math.abs(i - ax); x = i; } if(!on(x, y)){ L0.push(null); R0.push(null); continue; } let l = x, r = x; while(l > 0 && (on(l - 1, y) || (l > 1 && on(l - 2, y)))) l--; while(r < w - 1 && (on(r + 1, y) || (r < w - 2 && on(r + 2, y)))) r++; L0.push(l); R0.push(r + 1); }
 const W = L0.map((l, i) => l == null ? 0 : R0[i] - l).filter(v => v).sort((x, y) => x - y), md = W[W.length >> 1] || 10, cap = md * .78, fill = A => { for(let i = 1; i < A.length; i++) if(A[i] == null) A[i] = A[i - 1]; for(let i = A.length - 2; i >= 0; i--) if(A[i] == null) A[i] = A[i + 1]; }; fill(L0); fill(R0);
-const sf = (A, f) => A.map((v, i) => { let s = 0, c = 0; for(let j = -2; j <= 2; j++) if(A[i + j] != null){ s += f(A[i + j]); c++; } return s / c * k - M; }), l = sf(L0, v => Math.max(v, ax - cap)), r = sf(R0, v => Math.min(v, ax + cap));
+const sf = (A, f) => A.map((v, i) => { let s = 0, c = 0; for(let j = -2; j <= 2; j++) if(A[i + j] != null){ s += f(A[i + j]); c++; } return (c ? s / c : f(ax)) * k - M; }), l = sf(L0, v => Math.max(v, ax - cap)), r = sf(R0, v => Math.min(v, ax + cap));
 return q.bd = {l, r, ax:(ax + .5) * k - M, w:md * k}; }
 const spOf = u => u && u.el && u.el.querySelector('.sprite'), svgOf = sp => sp.querySelector(':scope > svg.hr-fig:not(.hr-old)') || sp.querySelector(':scope > svg');
 
