@@ -281,7 +281,7 @@ function recapShow(won, instant){
       <div class="rc-htop">
         <div class="rc-av" style="--bg:${(sp && sp.color) || '#4a3a66'}">${svgUid(art)}</div>
         <div class="rc-hinfo">
-          <div class="rc-hn">${rcEsc(sp ? sp.name : heroLabel(h.id))}</div>${ck ? ck.line : `<div class="rc-hs">${rcEsc(cls)}</div>`}
+          <div class="rc-hn${(sp ? sp.name : heroLabel(h.id)).length > 14 ? ' lang' : ''}">${rcEsc(sp ? sp.name : heroLabel(h.id))}</div>${ck ? ck.line : `<div class="rc-hs">${rcEsc(cls)}</div>`}
           <div class="rc-hp"><i style="width:${pct}%"></i><span>${fell}</span></div>
         </div>${ck ? ck.av : ''}
       </div>

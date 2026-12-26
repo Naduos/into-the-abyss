@@ -15,9 +15,10 @@ PRUEF = r"""()=>{ const V=(e)=>e.checkVisibility({checkOpacity:true,checkVisibil
   if(r.left<-1||r.right>vw+1||(!sc&&!e.closest('#hand')&&(r.top<-1||r.bottom>vh+1))) o.add('AUS DEM BILD '+nm(e)+' «'+t.slice(0,50)+'»');
   // verdeckt: Mitte der Zeichen
   const px=(L+Q)/2, py=(O+U)/2, h=document.elementsFromPoint(px,py).find(z=>z.tagName!=='HTML'); T.push([e,{l:L,r:Q,t:O,b:U},t,n]); }
- // Text auf Text
+ // Text auf Text (Stuecke desselben umgebrochenen Satzes zaehlen nicht)
+ const blk=e=>{ while(e&&/^(inline|contents)$/.test(getComputedStyle(e).display)) e=e.parentElement; return e; };
  const Z=(a,b)=>{ const x=Math.min(a.r,b.r)-Math.max(a.l,b.l), y=Math.min(a.b,b.b)-Math.max(a.t,b.t); return x>3&&y>Math.min(a.b-a.t,b.b-b.t)*.3+2; };
- for(let i=0;i<T.length;i++) for(let j=i+1;j<T.length;j++){ const [a,ra,ta]=T[i],[b,rb,tb]=T[j]; if(a===b||a.contains(b)||b.contains(a)||!Z(ra,rb)) continue; if(a.closest('#hand')&&b.closest('#hand')&&a.closest('.card')!==b.closest('.card')) continue;
+ for(let i=0;i<T.length;i++) for(let j=i+1;j<T.length;j++){ const [a,ra,ta]=T[i],[b,rb,tb]=T[j]; if(a===b||a.contains(b)||b.contains(a)||!Z(ra,rb)||blk(a)===blk(b)) continue; if(a.closest('#hand')&&b.closest('#hand')&&a.closest('.card')!==b.closest('.card')) continue;
   const x=(Math.max(ra.l,rb.l)+Math.min(ra.r,rb.r))/2,y=(Math.max(ra.t,rb.t)+Math.min(ra.b,rb.b))/2; const S=document.elementsFromPoint(x,y), ia=S.findIndex(q=>q===a||a.contains(q)), ib=S.findIndex(q=>q===b||b.contains(q)); if(ia>=0&&ib>=0){ const lo=Math.min(ia,ib), hi=Math.max(ia,ib); const deckt=S.slice(0,hi).some((q,k)=>{ if(q.contains(ia>ib?a:b)) return false; const c=getComputedStyle(q); const m=c.backgroundColor.match(/[\d.]+/g)||[]; return (m.length===3||+m[3]>.85)||c.backgroundImage!=='none'; }); if(deckt) continue; }
   o.add('TEXT AUF TEXT '+nm(a)+' «'+ta.slice(0,30)+'» / '+nm(b)+' «'+tb.slice(0,30)+'»'); }
  // Knoepfe: verdeckt oder aus dem Bild

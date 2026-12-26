@@ -274,7 +274,7 @@ function lbDetailHtml(d){
   const cols = `grid-template-columns:minmax(150px,1.35fr) repeat(${n},minmax(0,1fr))`, best = {};
   for(const [k, , , crown] of RS_ROWS){ if(!crown || n < 2) continue; const m = Math.max(...st.h.map(x => x[k] || 0)); if(m > 0) best[k] = m; }
   const names = d.names || [], own = Array.isArray(st.own) && st.own.length === n ? st.own : null;
-  h += `<div class="lb-stats"><div class="lb-sh" style="${cols}"><span></span>${st.h.map((x, i) => { const sp = lbSpec(d.classes[i]); return `<span class="lb-shc${x.dead ? ' dead' : ''}">${lbClassIcon(d.classes[i])}<b>${lbEsc(sp ? sp.name : d.classes[i])}</b><i>${own ? lbEsc(names[own[i]] || '') : ''}${x.dead ? (own ? ', ' : '') + 'fallen' : ''}</i>${Array.isArray(x.d) && x.d.length ? `<button class="lb-dk b-no" data-h="${i}">Deck</button>` : ''}</span>`; }).join('')}</div>`;
+  h += `<div class="lb-stats"><div class="lb-sh" style="${cols}"><span></span>${st.h.map((x, i) => { const sp = lbSpec(d.classes[i]); return `<span class="lb-shc${x.dead ? ' dead' : ''}">${lbClassIcon(d.classes[i])}<b>${lbEsc(sp ? sp.name : d.classes[i])}</b><i>${own ? lbEsc(names[own[i]] || '') : ''}${x.dead ? '<u>fallen</u>' : ''}</i>${Array.isArray(x.d) && x.d.length ? `<button class="lb-dk b-no" data-h="${i}">Deck</button>` : ''}</span>`; }).join('')}</div>`;
   for(const [gn, gc, gi, gr] of RS_GROUPS){
     h += `<div class="lb-sg" style="--g:${gc}"><svg viewBox="0 0 20 20" width="13" height="13">${gi}</svg>${gn}</div>`;
     for(const [k, name, sub1] of gr) h += `<div class="lb-sr${sub1 ? ' sub' : ''}" style="${cols}"><span>${name}</span>${st.h.map(x => { const v = x[k] || 0, top = best[k] && v === best[k]; return `<b class="${top ? 'top' : ''}">${lbFmt(v)}${top ? RS_CROWN : ''}</b>`; }).join('')}</div>`;

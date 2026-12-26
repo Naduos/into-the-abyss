@@ -127,6 +127,7 @@ function ckLobby(){
 #lbWin .ck-big.n2 .ck-bp{padding-right:26px}
 #lbWin .ck-bt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.15}
 #lbWin .ck-bt>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbWin .ck-big.n3 .ck-bt em,#lbWin .ck-big.n4 .ck-bt em{white-space:normal;text-wrap:balance}
 #lbWin .ck-bt b{font:600 16px Nunito,Inter,sans-serif;color:#efe6ff}
 .rc-htop .ck-rc{flex:none;align-self:center;margin-left:-4px}
 .rc-hs.ck-rn{display:flex;align-items:baseline;gap:7px;min-width:0;letter-spacing:0;text-transform:none;white-space:nowrap}

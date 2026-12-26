@@ -1446,6 +1446,8 @@ for _a, _b in (
   ("if(performance.now() - pvT > 5){ await", "const pvD = performance.now() - pvT; if(pvD > 5){ pvZ += pvD; await"),
   ("    if(sd == null && zz){ for(const o of [res", "    if(sd != null && si >= 2 && pvZ > 60) break;\n    if(sd == null && zz){ for(const o of [res"),
 ): assert s.count(_a) == 1, ('tumultvorschau', s.count(_a), _a); s = s.replace(_a, _b)
+# lobbyname (26.12.): im Koop stand der eigene lange Name in der Statuszeile ueber den Rand hinaus; "You are Player 2" genuegt, der Name steht in der Spielerliste
+s, _n = __import__('re').subn(r"SLOT_NAME\[me\]\s*\+\s*\(myName\(\)\s*\?\s*` \(\$\{myName\(\)\}\)`\s*:\s*''\)", "SLOT_NAME[me]", s); assert _n == 1, ('lobbyname', _n)
 # rerollregel (26.12., Nutzer): wer in diesem Kampf gererollt hat, bekommt fuers Skippen keinen Token; nach dem Reroll erscheint keine in dieser Belohnung schon gezeigte Karte wieder (auch nicht gleichen Namens)
 for _a, _b in (
   ("else { h.rerolls++; }", "else if(!p.rr){ h.rerolls++; }"),

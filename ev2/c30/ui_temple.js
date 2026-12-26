@@ -448,3 +448,5 @@ try { const g = document.getElementById('vGrid'), v = document.getElementById('v
       grid.classList.add('tpl-stag'); [...grid.children].forEach((c, i) => { c.style.animationDelay = Math.min(i, 16) * 25 + 'ms'; });
     } catch(e){ console.warn('tpl upgrade', e); }
     return r; }; }
+/* 26.12.: Kampfmeldungen, die beim Oeffnen des Menues noch stehen, schwebten quer ueber dem Menuetitel */
+{ const _o = openMenu; openMenu = function(){ document.querySelectorAll('#toasts>.toast').forEach(t => t.remove()); return _o.apply(this, arguments); }; }

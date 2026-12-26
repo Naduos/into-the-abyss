@@ -53,6 +53,7 @@
 .lobbyroster .hs-mb{display:inline-block;vertical-align:-3px;margin-right:5px;line-height:0}
 .lobbyroster .hs-mb .cback{box-shadow:0 0 0 1px #0b0612}
 #heroSelect .hs-slot .hs-sb{position:absolute;left:4px;bottom:4px;line-height:0;pointer-events:auto}
+#heroSelect .hs-slot:has(>.hs-sb) .hs-txt small{padding:0 3px 0 19px;box-sizing:border-box}   /* 26.12.: langer Spielername nie auf dem Kartenruecken */
 #heroSelect .hs-slot .hs-sb .cback{box-shadow:0 0 0 1px #0b0612,0 1px 3px rgba(0,0,0,.6)}
 /* Meilensteine auf der Leiste (nur Reiter All) */
 #achWin .ach-sum.cbm{margin-top:22px}
