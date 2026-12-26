@@ -387,7 +387,7 @@ Aufstellung: Tanks vorne, dann Berserker, dann der Rest (auch bei Zufallsgruppen
   - **Gather Storm (1/2)** – Angriff 6, Block 10, Stärke 1
   - **Static Charge (2/2)** – Piercing Attack 8, Brittle 1, Block für alle Verbündeten 4
   - **Lightning Storm!** – Area Attack 7
-  - *Gimmick:* Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 3, 5, 6 oder 8 Treffer (1 bis 4 Helden) pro Runde erden eine Rune.
+  - *Gimmick:* Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 2, 4, 6 oder 8 Treffer (1 bis 4 Helden) pro Runde erden eine Rune.
   - *Hard:* Storm Runes max 5 (Erden-Schwelle gleich)
 
 ### Boss

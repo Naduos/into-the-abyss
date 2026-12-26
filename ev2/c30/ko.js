@@ -153,7 +153,7 @@ knockoutPunch = async function(h){                                      // Count
   const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury);
   const over = h.koOver ? Math.max(0, (h.koOverFury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h), feint = h.koFeint;
   delete h.status.reach; delete h.status.combo;
-  retrigger(h.el, 'lunge'); await sleep(250);                         // keine Texte/Banner: der Flammenschlag zeigt es
+  retrigger(h.el, 'lunge'); await sleep(250 + (window.cpWait ? cpWait(h) : 0));                         // keine Texte/Banner: der Flammenschlag zeigt es
   const gxP = h._gxCard, gxT = h._gxAtkType; h._gxCard = CARDS[c.key]; h._gxAtkType = null; h._atkN = 0; h._gxHitsTotal = hits * times;   // Flammenschlag-Animation des Knockout Champions
   let total = 0, toHp = 0, leeched = 0, pw = h.status.power || 0;
   let pause = 240, owe = false;                                       // owe: Splash-Nachbarn eines Schlags ohne Pause dazwischen (gleiche Reihenfolge, nur gemeinsame Druckwelle)

@@ -15,10 +15,6 @@
 1,
 0
 ],
-"match cpGear /<g data-hp=\"armR\"[^>]*>([\\s\\S]*?)<\\/g>(?=<g data-hp|<g class)/": [
-1,
-0
-],
 "replace - /<\\/svg>$/": [
 3,
 0
@@ -3449,12 +3445,8 @@
 "HATK.SPEC.deathbringer.gear.2.1": "3e563cf6",
 "HATK.SPEC.deathbringer.gear.3.1": "44fb958c",
 "HATK.SPEC.drunkmaster.gear.0.1": "c450a65b",
-"HATK.SPEC.knockout.gear.0.1": "dc92bb19",
-"HATK.SPEC.knockout.gear.1.1": "3e563cf6",
-"HATK.SPEC.knockout.gear.10.1": "fc972254",
-"HATK.SPEC.knockout.gear.11.1": "fc972254",
-"HATK.SPEC.knockout.gear.12.1": "fc972254",
-"HATK.SPEC.knockout.gear.13.1": "fc972254",
+"HATK.SPEC.knockout.gear.0.1": "15259ccf",
+"HATK.SPEC.knockout.gear.1.1": "15259ccf",
 "HATK.SPEC.knockout.gear.2.1": "fc972254",
 "HATK.SPEC.knockout.gear.3.1": "fc972254",
 "HATK.SPEC.knockout.gear.4.1": "fc972254",

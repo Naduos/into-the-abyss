@@ -56,7 +56,7 @@ ST('shieldWall', `<path d="M8 4 H32 V26 Q32 38 20 43 Q8 38 8 26Z" fill="#8a7a58"
   () => `Shield Wall: while his tank stands in front of the Dwarf Thane, single-target hits deal 50% less damage to him. Area, random and damage-over-time ignore it.${hardOn() ? ' A fallen tank is replaced after 1 round.' : ''} Unremovable.`, {flag:true});
 ST('lastStand', `<path d="M20 4 L26 16 L38 18 L29 27 L32 40 L20 33 L8 40 L11 27 L2 18 L14 16Z" fill="#d84a2a" stroke="#3a0a04" stroke-width="3"/>`,
   () => `Last Stand: his tank has fallen, the Dwarf Thane fights on with +2 Strength. Unremovable.`, {flag:true});
-window.RS_Y = () => Math.round((2 + 2 * NH()) * .75);   // Treffer je geerdeter Rune des Storm Rune-Shaman (26.12. Nutzer: 25 % weniger): 3/5/6/8
+window.RS_Y = () => 2 * Math.max(1, NH());   // Treffer je geerdeter Rune des Storm Rune-Shaman (26.12. Nutzer): 2/4/6/8 bei 1/2/3/4 Helden
 ST('stormRunes', `<path d="M8 38 L12 8 H28 L32 38Z" fill="#5a7aa8" stroke="#1a2a4a" stroke-width="3"/><path d="M22 10 L14 24 H21 L17 36 L28 20 H21Z" fill="#fff06a" stroke="#6a5a0a" stroke-width="1.5"/>`,
   (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${RS_Y()} hits the team lands on the Storm Rune-Shaman in a round ground one rune (counter under his name). Unremovable.`);
 ST('tremor', `<ellipse cx="20" cy="34" rx="16" ry="6" fill="none" stroke="#d8b060" stroke-width="3.5"/><ellipse cx="20" cy="34" rx="8" ry="3" fill="none" stroke="#d8b060" stroke-width="3"/><path d="M20 4 L14 16 L22 20 L16 30" stroke="#8a5a20" stroke-width="3" fill="none"/>`,
