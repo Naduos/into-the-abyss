@@ -5,6 +5,7 @@
 {
   let an = 0;
   const lage = c => c.id + c.key + (c.upgraded ? 1 : 0) + (c.foil ? 1 : 0) + (c.rune ? 1 : 0) + (c.gems || []).map(g => g && (g.type || g.t || '') + (g.tier || g.lvl || g.n || '')).join('');
+  window.handLage = lage;
   const gleich = () => { const H = document.getElementById('hand'), h = S.phase === 'hero' && (peekHero() || activeHero()); if(!H || !h || !h.hand || H._h !== h.id) return false; const L = [...H.children].filter(e => e._card);   // am Ende haengt auch Beiwerk (Kettenlinien)
     return L.length === h.hand.length && h.hand.every((c, i) => { const e = L[i]; return e._card === c && !e._out && e._lage === lage(c); }); };
   /* 26.12.: gemessen war dieser Nachzuegler in 99 % der Faelle umsonst (die Hand sah danach gleich aus), kostete aber jedes Mal alle Karten auf einmal, mitten im Ausspielen. Jetzt wird je Bild eine Karte

@@ -29,7 +29,7 @@ function sgMelRefill(h){                                                 // Rund
 function sgMelCheer(m, n, src){                                          // Melody bekommt Cheer (Energie = Cheer)
   if(!m || m.dead || n <= 0) return 0;
   const before = m.energy; m.energy = Math.min(SG_CHEER_MAX_MEL, m.energy + n); const got = m.energy - before;
-  if(got > 0){ sgFx(() => sgCheerFx(m, got)); if(!PREVIEW) updateUnit(m); }
+  if(got > 0){ if(!PREVIEW && !(typeof FASTFWD !== 'undefined' && FASTFWD) && !document.hidden) requestAnimationFrame(() => m.el && m.el.isConnected && !m.dead && sgFx(() => sgCheerFx(m, got))); if(!PREVIEW) updateUnit(m); }
   return got;
 }
 function sgAllyPlayed(h){                                                // eine Verbündete Karte: Melody +1 Cheer, Melancholy löst Debuffs

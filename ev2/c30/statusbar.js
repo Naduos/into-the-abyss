@@ -127,7 +127,7 @@ function sbRender(u, el){
 const SR_TOP = 42, SR_LH = 23;                              // oberste erlaubte Kante (Buehnenpixel, unter der Kopfleiste), Hoehe einer Zeile
 function srLines(el){
   const N = el._srN || [0, 0], T = el._srT || 0, b = el.querySelector(':scope > .sr-buf'), d = el.querySelector(':scope > .sr-deb');
-  [[b, N[0] > 1, T >= 2 || (T === 1 && N[1] < 2)], [d, N[1] > 1, T >= 1]].forEach(([x, two, long]) => { if(!x) return;
+  [[b, N[0] > 1, T >= 2 || (T === 1 && N[1] < 2)], [d, N[1] > 1, T >= 1]].forEach(([x, two, long]) => { if(!x) return; if(x === b && el.classList.contains('sr-b2') !== (two && !long)) el.classList.toggle('sr-b2', two && !long);
     if(x.classList.contains('sr-2') !== (two && !long)) x.classList.toggle('sr-2', two && !long);
     if(x.classList.contains('sr-long') !== (two && long)) x.classList.toggle('sr-long', two && long); });
 }

@@ -364,7 +364,7 @@
 .unit.player>.statuses.sr-buf{margin-bottom:5px}
 .unit.enemy>.statuses.sr-deb:not(:has(.status)){height:0;margin:0 0 4px}
 .unit.sr-hb .hudstack{bottom:calc(100% + 27px)}
-.unit.sr-hb:has(>.sr-buf.sr-2) .hudstack{bottom:calc(100% + 50px)}
+.unit.sr-hb.sr-b2 .hudstack{bottom:calc(100% + 50px)}
 .unit.regrowing>.statuses.sr-row{visibility:hidden}
 .unit>.statuses.sr-row.sr-2{flex-wrap:wrap;row-gap:4px;height:42px}   /* 24.12. Nutzer: zwei Zeilen je Reihe; die Anzeigen darueber rutschen mit (Einheit steht unten) */
 /* breitere Reihen (Elites, Bosse) beginnen wie bei den Helden am linken Ende der HP-Leiste, sonst liegt das erste Symbol auf dem Block-Schild */
@@ -475,7 +475,7 @@
 
 /* UI-Ueberlappungen 10.12.: Raute (Seltenheit) deckt letzte Textzeile ab; 7+ Handkarten liegen unter der Heldenliste links */
 .card>.gem{bottom:-14px}
-#hand:has(.card:nth-child(7)){left:250px}
+#hand.h7{left:250px}
 .servant b .svhits{font:800 8px Inter,sans-serif;margin-left:2px;color:#ffe08a;white-space:nowrap}
 .servant b:has(.svhits){display:flex;align-items:baseline;white-space:nowrap}
 .svrow:has(.svhits){gap:6px}

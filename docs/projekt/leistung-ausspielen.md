@@ -51,6 +51,24 @@ Jeweils ein Bildteil per CSS ausgeblendet, im selben Kampf (`CSS=… tools/ruckl
 
 **Später Run:** Über 18 Räume sammelt sich nichts an (Elemente, Zuhörer, Speicher gleich). Es wird langsamer, weil mehr Powers und Status gleichzeitig wirken.
 
+## Ruckler unter 2 % (27.12.)
+
+Ziel des Nutzers: unter 2 %, möglichst unter 1 % der Bilder länger als 20 ms, ohne schlechtere Grafik und ohne langsamere Animationen. **Achtung:** `ue14/ue20/ue30` von `koop4.py` sind Bilder je Sekunde, nicht Prozent. Prozent = `ue20 / bilder`.
+
+Ruckler kommen von einzelnen großen Blöcken im Hauptthread (10 bis 85 ms), kaum von der Grafikkarte. Gefunden und behoben:
+- `stats(c)` lief je gebauter Karte 54-mal mit demselben Ergebnis: einmal je Kartenbau (`sparsam.js`). Kopien der Kartenwerte waren die Hälfte des Speichermülls: alle lesen dasselbe Objekt, der Test prüft, dass niemand hineinschreibt.
+- `updateUnit`: 411 von 562 Aufrufen in 11 s waren doppelt. Gleicher Stand = ein Nachzügler, höchstens zwei Figuren je Bild.
+- Leuchtbänder (`F.seq`, `F.creep`, Ströme): bis 1500 Browser-Animationen auf einmal, 60 bis 85 ms. Jetzt ein Takt je Gruppe.
+- `:has()` an body, `#stage`, `.unit`, `#hand`: jedes eingefügte Element prüfte alles darunter. Jetzt Klassen (`h-gxfx`, `h-gxd`, `h-vw`, `h-evg`, `h7`, `sr-b2`, `nbc-2`), `ev2/sparsam.py` bricht den Build bei neuen Fällen ab.
+- Vererbte CSS-Variable `--lth` auf `#arena` beim Treffer-Licht: 30 bis 38 ms Stilberechnung. Jetzt eine eigene Regel nur für die Lichtkante.
+- Leucht- und Echokopien der Helden malt der Nebenprozess (`FIGMAL.abbild`) statt eines Klons der ganzen Zeichnung.
+- Hand: nach dem Ausspielen wird nur die neue Karte gebaut.
+- Regel, Haltung und Effekt einer Karte liegen in aufeinanderfolgenden Bildern statt in einem.
+
+Ohne Wirkung: eigene Ebene je Gegner (`will-change`), Lichtabfrage abschalten.
+
+Werkzeuge: `tests/sparsam_t.py` (Karten, Anzeigen und Klassen gleich), `tests/abbild_t.py` (Leucht-Kopien gleich).
+
 **Messfalle:** Übrig gebliebene unsichtbare Edge-Fenster aus Messungen fressen mehrere Kerne und bremsen auch das echte Spiel. Nach jeder Messung prüfen und schließen.
 
 ---
