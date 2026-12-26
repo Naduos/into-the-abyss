@@ -1,4 +1,4 @@
-"""figbild.js: Figur wird bei Karte, Gegnerzug und Ruhe-Moment sofort live, danach wieder aus Bildern; nie unsichtbar, nie doppelt; Lager inklusive.  GAME=x.html python3 tests/figbild_wach_t.py"""
+"""figbild.js: Der handelnde Held wird bei Karte, alle Figuren werden bei Gegnerzug und Ruhe-Moment sofort live, danach wieder aus Bildern; nie unsichtbar, nie doppelt; Lager inklusive.  GAME=x.html python3 tests/figbild_wach_t.py"""
 import asyncio, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figbild_t as F, takt_alle_t as T
@@ -14,7 +14,7 @@ async def kampf(p, D):
         k = await pg.evaluate("FIGBILD.ON.size"); R.append((n, k == len(D), f'{k}/{len(D)} nach {i / 5:.1f} s'))
     await ruhe('erste Ruhe')
     for i in range(4):
-        r = await pg.evaluate("""i=>{ const h=viewHero(), L=Object.keys(CARDS).filter(k=>CARDS[k].spec===h.spec&&!CARDS[k].noPool&&!CARDS[k].token&&CARDS[k].cost<=3), k=L[i*5%L.length]; S.enemies.forEach(e=>{ if(!e.dead) e.hp=e.maxHp=900; }); h.energy=8; h.hand.length=0; h.hand.push({key:k,id:'w'+i,gems:[]}); renderHand(); const e=S.enemies.find(x=>!x.dead); dispatch({t:'play',h:h.id,c:'w'+i,card:'w'+i,target:e.id,tgt:e.id}); return [k,FIGBILD.ON.size]; }""", i); R.append((f'Karte {r[0]} schaltet live', r[1] == 0, r[1])); await pg.wait_for_timeout(500); n = await pg.evaluate("FIGBILD.ON.size"); R.append(('  in der Animation', n == 0, n)); await pg.wait_for_timeout(1800)
+        r = await pg.evaluate("""i=>{ const h=viewHero(), L=Object.keys(CARDS).filter(k=>CARDS[k].spec===h.spec&&!CARDS[k].noPool&&!CARDS[k].token&&CARDS[k].cost<=3), k=L[i*5%L.length]; S.enemies.forEach(e=>{ if(!e.dead) e.hp=e.maxHp=900; }); h.energy=8; h.hand.length=0; h.hand.push({key:k,id:'w'+i,gems:[]}); renderHand(); const e=S.enemies.find(x=>!x.dead); dispatch({t:'play',h:h.id,c:'w'+i,card:'w'+i,target:e.id,tgt:e.id}); window.__H=h.id; return [k,[...FIGBILD.ON].filter(x=>x===h.el.querySelector('.sprite>svg.hr-fig')).length]; }""", i); R.append((f'Karte {r[0]} schaltet live', r[1] == 0, r[1])); await pg.wait_for_timeout(500); n = await pg.evaluate("[...FIGBILD.ON].filter(x=>x===S.heroes[__H].el.querySelector('.sprite>svg.hr-fig')).length"); R.append(('  in der Animation', n == 0, n)); await pg.wait_for_timeout(1800)
     await ruhe('wieder Ruhe', 20); await pg.evaluate("()=>{ S.party.forEach(p=>dispatch({t:'end',h:p})); }"); await pg.wait_for_timeout(1500); R.append(('Gegnerzug live', await pg.evaluate("S.phase!=='hero'?FIGBILD.ON.size===0:true"), await pg.evaluate("S.phase"))); await pg.wait_for_timeout(6000)
     W = await pg.evaluate("[...new Set(__W)]"); R.append(('keine Ueberdeckung', not W, W[:5])); R.append(('keine Fehler', not err and not await pg.evaluate("FIGBILD.err||''"), err[:3] or await pg.evaluate("FIGBILD.err||''"))); await b.close(); return D, R
 async def lager(p, o):

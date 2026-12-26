@@ -170,13 +170,14 @@ function srStackFit(){
 }
 { const _ui = updateIncoming; updateIncoming = function(){ const r = _ui.apply(this, arguments); srStackFit(); return r; }; }
 /* Breite der Reihen = HP-Leiste; aendert sie sich (Bosse, Gleiten), neu zeichnen. Nicht im selben Frame (sonst Schleife) */
-const SR_Q = new WeakSet();   /* 19.12.: Breitenmessung je Einheit in einem rAF gebuendelt (vorher erzwungenes Layout nach jedem updateUnit) */
+const SR_Q = new Set();   /* 19.12.: Breitenmessung je Einheit in einem rAF gebuendelt (vorher erzwungenes Layout nach jedem updateUnit) */
 function sbFit(u){
   if(!u || !u.el || SR_Q.has(u)) return;
   if(!u.el.style.getPropertyValue('--srw')) u.el.style.setProperty('--srw', srRowW(u) + 'px');
-  SR_Q.add(u); requestAnimationFrame(() => { SR_Q.delete(u); try { if(!u.el) return; const bars = u.el.querySelector(':scope > .bars'), w = bars ? bars.offsetWidth : 0;
-    if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); u.el.style.setProperty('--srb', w + 'px'); updateUnit(u); }
-    srFit(u); if(u.hero) srStackFit(); } catch(e){} });
+  /* 27.12.: erst alle Breiten lesen, dann schreiben (vorher ein erzwungenes Layout je Figur) */
+  SR_Q.add(u); if(SR_Q.size === 1) requestAnimationFrame(() => { const L = [...SR_Q].map(u => { try { const b = u.el && u.el.querySelector(':scope > .bars'); return [u, b ? b.offsetWidth : 0]; } catch(e){ return [u, 0]; } }); SR_Q.clear(); let st = 0;
+    for(const [u, w] of L) try { if(!u.el) continue; if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); u.el.style.setProperty('--srb', w + 'px'); updateUnit(u); } srFit(u); if(u.hero) st = 1; } catch(e){}
+    if(st) try { srStackFit(); } catch(e){} });
 }
 
 { const _uuS = updateUnit; updateUnit = function(u){ const r = _uuS.apply(this, arguments); try { if(!PREVIEW && u && u.el) sbFit(u); } catch(e){} return r; }; }
