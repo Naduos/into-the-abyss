@@ -8,5 +8,14 @@
 #biomeIntro.show > *{animation:biFade .8s ease-out}
 #biomeIntro .bi-name{white-space:nowrap;display:flex;justify-content:center}
 #biomeIntro.show > .cit-gearw{animation:citGearIn .8s ease-out both}   /* 09.12.: nur Deckkraft auf dem Wrapper, Drehung bleibt ungestoert auf dem SVG */
+/* 26.12. (Nutzer: Buchstaben springen am Ende kurz): vorher lief letter-spacing 30px -> 2px, in Ruhe galt aber 0, dazu springt letter-spacing in ganzen
+   Pixeln. Jetzt gleitet jeder Buchstabe per transform genau in seine Ruhelage. Zwei Lagen, damit keine Kontur ueber dem Nachbarbuchstaben liegt. */
+#biomeIntro .bi-name{animation:none}
+#biomeIntro .bi-w{display:grid}#biomeIntro .bi-w>span{grid-area:1/1;white-space:pre}#biomeIntro .bi-w>.f{text-shadow:none}
+#biomeIntro .bi-w i{display:inline-block;font-style:normal;white-space:pre}
+#biomeIntro.show .bi-w i{animation:biLt 1.4s cubic-bezier(.16,.72,.24,1) backwards}
+@keyframes biLt{from{transform:translateX(var(--lx));opacity:0}60%{opacity:1}to{transform:translateX(0);opacity:1}}
 @keyframes citGearIn{from{opacity:0}to{opacity:.94}}
 `; document.head.appendChild(st); }
+{ const _bh = biomeIntroHTML; biomeIntroHTML = function(){ return _bh.apply(this, arguments).replace(/(<h1 class="bi-name"[^>]*)>([^<]+)(?=<\/h1>)/, (q, a, t) => { const m = (t.length - 1) / 2, L = [...t].map((c, i) => `<i style="--lx:${((i - m) * 28).toFixed(0)}px">${c}</i>`).join('');
+  return `${a} aria-label="${t}"><span class="bi-w" aria-hidden="true"><span>${L}</span><span class="f">${L}</span></span>`; }); }; }

@@ -31,3 +31,12 @@
     if(a && a.h === h && a.s === art(u, a.L)) return a.r; H1 = h; let r; try { r = _sr.apply(this, arguments); } finally { H1 = null; }
     const L = [...(r.buf + r.deb).matchAll(/ data-st="(\w+)"/g)].map(x => x[1]); R.set(u, {h, L, s:art(u, L), r}); return r; }; }
 }
+
+/* ---------- 26.12. (Nutzer): Ein Hover-Hinweis, der nur wiederholt, was schon lesbar dasteht, erscheint nicht ----------
+   Gilt fuer alle data-tip/title ohne eigene Tafel. Abgeschnittener Text (…) zaehlt nicht als lesbar. */
+{ const nrm = t => String(t || '').toLowerCase().replace(/[\s.:!…]+/g, ' ').trim();
+  const lesbar = (e, t) => { if(!e || !(' ' + nrm(e.innerText) + ' ').includes(' ' + t + ' ')) return false; for(const q of [e, ...e.querySelectorAll('*')]) if(q.clientWidth && q.scrollWidth > q.clientWidth + 1 && nrm(q.innerText).includes(t) && getComputedStyle(q).textOverflow === 'ellipsis') return false; return true; };
+  const perCss = (e, t) => ['::before', '::after'].some(q => { const c = getComputedStyle(e, q); return c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0 && nrm(c.content.replace(/^"|"$/g, '')) === t; });   // z. B. Namen auf den Kacheln der Heldenwahl
+  const doppelt = el => { if(el._tipHtml || el.dataset.tiph) return false; const t = nrm(el.dataset.tip); if(!t) return false; if(perCss(el, t) || lesbar(el, t)) return true;
+    const p = el.parentElement; return !!p && p.childElementCount < 5 && String(p.innerText || '').split('\n').some(z => nrm(z) === t) && lesbar(p, t); };
+  const _ts = tipSource; tipSource = function(){ const el = _ts.apply(this, arguments); try { return el && doppelt(el) ? null : el; } catch(e){ return el; } }; window.tipDoppelt = doppelt; }
