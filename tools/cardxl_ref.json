@@ -421,11 +421,19 @@
     },
     {
      "key": "gshieldup",
-     "n": 3,
+     "n": 2,
      "name": "Shield Up",
      "cost": 1,
      "type": "Block",
      "text": "Gain 9 Block."
+    },
+    {
+     "key": "gchallcrowd",
+     "n": 1,
+     "name": "Challenge the Crowd",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Taunt ALL enemies for 1 turn.\nGain 4 Block."
     },
     {
      "key": "gquickjab",

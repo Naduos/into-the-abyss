@@ -2,6 +2,12 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 26.12.2026
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
+- Startdeck Gladiator angeglichen: 2× statt 3× Shield Up, neu 1× Challenge the Crowd; Sammelbild `_starter_gladiator.jpg` auf dem Zweig `kartenbilder` neu gezeichnet.
+- Merke: Unter dem Startdeck liegt eine Bildzeile (verbundene Zellen, `=IMAGE(…;4;168;Breite)`). `get_values` zeigt Bildzellen als leer. Bei einer Karte mehr erst eine Zeile einfügen, dann schreiben.
+- Offen: Die Kartenbilder auf `kartenbilder` stammen vom 18.12. oder früher; Bilder von seither geänderten Karten zeigen alte Texte oder Figuren.
+
 ## Abgleich 25.12.2026
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
 - Export aus Stand 95bda4ba (1257 Karten, 48 Gifts, 31 Blätter) gleich der Referenz vom 24.12.; Tabelle seit dem Abgleich vom 24.12. nicht bearbeitet. Nichts angeglichen.
