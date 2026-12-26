@@ -16,3 +16,7 @@ def server(html,js,port):
             b=(open(html,encoding='utf8').read().replace('<head>','<head>'+AUTO,1)+'<script>'+js+'</script>').encode(); s.send_response(200); s.send_header('Content-Type','text/html; charset=utf-8'); s.send_header('Content-Length',str(len(b))); s.end_headers(); s.wfile.write(b)
         def do_POST(s): R.update(json.loads(s.rfile.read(int(s.headers['Content-Length'])))); s.send_response(204); s.end_headers(); ev.set()
     sv=http.server.ThreadingHTTPServer(('0.0.0.0',port),H); threading.Thread(target=sv.serve_forever,daemon=True).start(); return R,ev,sv
+# 26.12.: Abbruch von aussen (timeout, SIGTERM/SIGHUP) beendet den Messbrowser trotzdem: als SystemExit laufen die finally-Bloecke der Messskripte
+import signal as _sg, sys as _sy
+def _ab(*_): _sy.exit(143)
+for _s in (_sg.SIGTERM, _sg.SIGHUP): _sg.signal(_s, _ab)

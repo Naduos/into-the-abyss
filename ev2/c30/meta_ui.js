@@ -286,7 +286,7 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 .mu-rx{position:relative;z-index:3;flex:none;width:236px;min-height:72px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .mu-rx.on{opacity:1;transform:none}
 .mu-rx.l{justify-self:start}.mu-rx.r{justify-self:end;cursor:pointer}
-.rc-btns.has-rx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px}.rc-btns.has-rx .mu-rxm{display:flex;justify-content:center;gap:14px;align-items:center}
+.rc-btns.has-rx{display:grid;grid-template-columns:minmax(236px,1fr) minmax(0,auto) minmax(236px,1fr);gap:14px}.rc-btns.has-rx .mu-rxm{display:flex;justify-content:center;gap:14px;align-items:center;min-width:0}.rc-btns.has-rx .mu-rxm>button{flex:none}.rc-btns.has-rx .mu-rxm>.rc-wait{flex:0 1 auto;min-width:0;max-width:max-content;white-space:normal;text-wrap:balance;text-align:center;line-height:1.25}
 .mu-rx > div:not(.mu-bdg){flex:1;min-width:0}
 .mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
 .mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}

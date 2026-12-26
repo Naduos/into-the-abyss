@@ -1401,6 +1401,7 @@ R("""    <path d="M7 15 H33 M14 6 L17 15 L20 35 L23 15 L26 6" stroke="rgba(255,2
 s = s.replace('</head>', '<style>' + open(_D + 'screens3.css').read() + '</style></head>', 1)   # 25.12.: screens3.js
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'screens3.js').read() + '\n</script>' + s[_i:]   # 25.12.: Heldenwahl und Koop-Lobby neu (nur Anzeige), eigene Options-Symbole
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'leicht.js').read() + '\n</script>' + s[_i:]   # 25.12.: weniger Elemente im Kampf (Titelbild und geschlossene Fenster ausgelagert, Heldenleiste als Bilder); nach allen Huellen von showTitle und renderHeroSwitch
+for _m in ('siegnetz.js',): _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + _m).read() + '\n</script>' + s[_i:]   # 26.12.: siegnetz: Sieg nach jeder Aktion pruefen
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'figbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: ruhende Helden aus gespeicherten Bildern
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'wandbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: Kampfhintergrund in eigenem Thread (WebGL-Worker)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'vorzeichnen.js').read() + '\n</script>' + s[_i:]   # 26.12.: Unschärfen und Verlaufslinien beim Start einmal zeichnen
@@ -1439,6 +1440,22 @@ for _a, _b in (
   ("else if(heroT){ for(const u of [...living(), allyGolem()].filter(Boolean)){ const r = await simulatePlay(", "else if(heroT){ for(const u of [...living(), allyGolem()].filter(Boolean)){ if(!await pvLuft()) return; const r = await simulatePlay("),
   ("else { const r = await simulatePlay(h.id, c.id, null, sd);", "else { if(!await pvLuft()) return; const r = await simulatePlay(h.id, c.id, null, sd);"),
 ): assert s.count(_a) == 1, ('ziehfluessig', s.count(_a), _a); s = s.replace(_a, _b)
+# tumultvorschau (26.12.): je mehr Treffer, desto teurer jeder Verlauf (mal Gegner, mal 12). Nach 60 ms Rechenzeit genuegen die bisherigen Verlaeufe, mindestens 3
+for _a, _b in (
+  ("const tok = pvToken; let pvT = performance.now();", "const tok = pvToken; let pvZ = 0, pvT = performance.now();"),
+  ("if(performance.now() - pvT > 5){ await", "const pvD = performance.now() - pvT; if(pvD > 5){ pvZ += pvD; await"),
+  ("    if(sd == null && zz){ for(const o of [res", "    if(sd != null && si >= 2 && pvZ > 60) break;\n    if(sd == null && zz){ for(const o of [res"),
+): assert s.count(_a) == 1, ('tumultvorschau', s.count(_a), _a); s = s.replace(_a, _b)
+# rerollregel (26.12., Nutzer): wer in diesem Kampf gererollt hat, bekommt fuers Skippen keinen Token; nach dem Reroll erscheint keine in dieser Belohnung schon gezeigte Karte wieder (auch nicht gleichen Namens)
+for _a, _b in (
+  ("else { h.rerolls++; }", "else if(!p.rr){ h.rerolls++; }"),
+  ("h.rerolls--; p.cards = rewardChoices(h.id, 3, p.cardMin || null, p.cardKind || 'card', p.cards || []);", "h.rerolls--; p.rr = true; p.seen = (p.seen || []).concat(p.cards || []); p.cards = rewardChoices(h.id, 3, p.cardMin || null, p.cardKind || 'card', p.seen);"),
+  ("const picks = []; let guard = 0;\n", "const picks = []; let guard = 0; const exN = L => new Set(L.map(k => CARDS[k] && CARDS[k].name)), exA = exN(exclude), exL = exN(exclude.slice(-3)), neuK = k => !exA.has(CARDS[k].name), nichtEben = k => !exL.has(CARDS[k].name);   /* reicht der Vorrat nicht mehr, gilt nur noch die letzte Auswahl als gesperrt */\n"),
+  ("leg2 = leg.filter(k => !exclude.includes(k)); if(leg.length) picks.push(pick(leg2.length ? leg2 : leg)); }", "leg2 = leg.filter(neuK), leg3 = leg.filter(nichtEben); if(leg.length) picks.push(pick(leg2.length ? leg2 : leg3.length ? leg3 : leg)); }"),
+  ("late = guard > 150;", "late = guard > 150, spaet = guard > 250;"),
+  ("(late || !exclude.includes(k)));", "(late ? spaet || nichtEben(k) : neuK(k)));"),
+  ('<button class="skip" id="ovBtn">Skip<small>+1 Reroll Token</small></button>', '<button class="skip" id="ovBtn">Skip${p.rr ? \'\' : \'<small>+1 Reroll Token</small>\'}</button>'),
+): assert s.count(_a) == 1, ('rerollregel', s.count(_a), _a); s = s.replace(_a, _b)
 # nmblock (26.12.): Nightmare (volle Dream-Stapel) trifft wie normaler Schaden erst Aegis und Block, dann die HP; auch auf Helden
 for _a, _b in (
   ("function nightmare(e){\n", """function nmHit(t, amount, cls){
