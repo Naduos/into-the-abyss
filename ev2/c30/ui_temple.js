@@ -357,7 +357,7 @@ try {
 } catch(e){}
 
 /* ---------- 7. Inventar (Viewer): Tempel, Helden-Reiter, Geldbeutel, Gem-Beutel, Passiv, Deck mit Typ-Zaehlern ---------- */
-const TPL_TYPE = {attack:['Attack', '#ff6a5a'], skill:['Skill', '#c080ff'], block:['Block', '#5aa8ff'], buff:['Power', '#ffd36b']};
+const TPL_TYPE = {attack:['Attack', '#ff6a5a'], skill:['Skill', '#c080ff'], block:['Block', '#5aa8ff'], buff:[TYPE_NAME.buff, '#ffd36b']};   // nicht als Text: die Umbenennung Power -> Might in c30.py traefe ihn
 function tplViewerDeco(){
   const vp = document.querySelector('#viewer .vpanel'); if(!vp || vp._tpl) return; vp._tpl = 1;
   vp.insertAdjacentHTML('afterbegin', '<i class="tpl-pil l tpl-deco"></i><i class="tpl-pil r tpl-deco"></i>');

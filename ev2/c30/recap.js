@@ -16,7 +16,9 @@ function rmEnsure(kind){
   const rec = {n:S.room, t:p ? (p.tram ? 'skip' : p.type) : (kind || 'normal'), b:S.biome || null, t0:rmTaken()};
   L.push(rec); return rec;
 }
-const rmEvName = t => (typeof EVENTS !== 'undefined' && EVENTS[t] && EVENTS[t].name) || '';
+const rmEvName = t => (typeof EVENTS !== 'undefined' && EVENTS[t] && EVENTS[t].name)  || (typeof EV2 !== 'undefined' && EV2[t] && EV2[t].name) || '';
+/* Kartenbild; Buddy-Karten haben laufende Schluessel (buddy<n>) */
+const rcArt = k => CARD_ART[k] || (/^buddy\d+$/.test(k) ? CARD_ART.__buddy : '') || '';
 function rmEvent(){ try { const rec = rmEnsure(); if(rec && rec.t === 'event' && !rec.nm && S.event && S.event.type){ const n = rmEvName(S.event.type); if(n) rec.nm = n; } } catch(e){} }
 /* Gegnername(n) des Kampfes: Elite/Boss mit Namen, sonst Gruppe mit Anzahl */
 function rmFoes(){
@@ -294,7 +296,7 @@ function recapShow(won, instant){
   const HL = [];
   { let bh = null, bw = null; for(const x of D){ const b = x.ex.bh; if(b && b.n > 0 && (!bh || b.n > bh.n)){ bh = b; bw = x.h; } }
     if(bh && CARDS[bh.key]){ const c = {key:bh.key, upgraded:!!bh.up, foil:!!bh.fo, gems:[]};
-      let art = ''; try { art = `<svg width="40" height="40" viewBox="0 0 54 54">${CARD_ART[bh.key] || ''}</svg>`; } catch(e){}
+      let art = ''; try { art = `<svg width="40" height="40" viewBox="0 0 54 54">${rcArt(bh.key)}</svg>`; } catch(e){}
       HL.push(['Biggest hit', art, `<b>${rcEsc(cardName(c))}</b> for <b class="n">${rcFmt(bh.n)}</b> damage`, `${rcEsc(heroLabel(bw.id))}, Room ${bh.r}`]); } }
   { let lf = null; for(const r of rs.rm || []){ if(r.tn > 0 && r.en && (!lf || r.tn > lf.tn)) lf = r; }
     if(lf && lf.tn >= 2){ const b = lf.b || (S.biomesSeen || [])[Math.floor((lf.n - 1) / BIOME_ROOMS)];
@@ -302,8 +304,8 @@ function recapShow(won, instant){
   { const f = rs.ef;
     if(f){ let ic = '', nm = '';
       if(f.k === 'gem' && GEM_TYPES[f.ty]){ const g = {type:f.ty, tier:f.ti, fleeting:!!f.fl, id:'rcef'}; ic = `<div class="rc-hgem">${gemSVG(g, 40)}</div>`; nm = gemTitle(g); }
-      else if(f.k === 'card' && CARDS[f.key]){ ic = `<svg width="40" height="40" viewBox="0 0 54 54">${CARD_ART[f.key] || ''}</svg>`; nm = cardName({key:f.key, upgraded:!!f.up, foil:!!f.fo, gems:[]}); }
-      if(nm) HL.push(['Best event find', ic, `<b>${rcEsc(nm)}</b>${f.ev ? ' from ' + rcEsc(f.ev) : ''}`, `${S.heroes[f.h] && D.length > 1 ? rcEsc(heroLabel(f.h)) + ', ' : ''}Room ${f.r}${rcBiomeName(f.b) ? ', ' + rcEsc(rcBiomeName(f.b)) : ''}`]); } }
+      else if(f.k === 'card' && CARDS[f.key]){ ic = `<svg width="40" height="40" viewBox="0 0 54 54">${rcArt(f.key)}</svg>`; nm = cardName({key:f.key, upgraded:!!f.up, foil:!!f.fo, gems:[]}); }
+      if(nm) HL.push(['Best event find', ic, `<b>${rcEsc(nm)}</b>${f.ev ? ' from ' + rcEsc(rmEvName(f.ev) || f.ev) : ''}`, `${S.heroes[f.h] && D.length > 1 ? rcEsc(heroLabel(f.h)) + ', ' : ''}Room ${f.r}${rcBiomeName(f.b) ? ', ' + rcEsc(rcBiomeName(f.b)) : ''}`]); } }
   // ----- Aufbau -----
   const guest = S.mode === 'guest';
   const el = document.createElement('div'); el.id = 'rcp'; el.className = won ? 'win' : 'lose';

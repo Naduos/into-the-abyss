@@ -7,7 +7,7 @@ C3_CARRY_DIRECT.push('dwDreamIn', 'thSore', 'thHotDice', 'counterhit', 'heartaby
 const vampOk = c => { const d = c && CARDS[c.key]; return !!(d && (VAMP_EXTRA[c.key] || ((d.summon || (d.buff && C3_CARRY_DIRECT.includes(d.buff.key))) && c3IsCarrier(c)))); };   /* nur Karten mit eigenem Schaden, keine reinen Verstaerker */
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments);
-    try { if(r && g && g.type === 'vampire' && !g.rune && vampOk(c) && /^(Attacks only|No own damage on this card)$/.test(r)) return null; } catch(e){}
+    try { if(r && g && g.type === 'vampire' && !g.rune && vampOk(c) && /^(Attacks only|No own damage on this card)$/.test(r)) return ''; } catch(e){}
     return r; }; }
 { const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);

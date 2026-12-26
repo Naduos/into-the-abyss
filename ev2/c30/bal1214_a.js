@@ -25,6 +25,7 @@
   cost('thousandcuts', 4);
   buff('sq_cadence', 4, 'takes 3 damage', 'takes 4 damage');
   buff('huntersmark', 10, 'deal 8 more damage', 'deal 10 more damage', 0, '+13 damage');
+  { const g = GLOSS_STATUS.find(x => x[0] === 'huntedIcon' && x[1] === "Hunter's Mark (Buff)"); if(g) g[2] = g[2].replace('8 more damage (upgraded 11)', '10 more damage (upgraded 13)'); }
   buff('sq_endless', 5, 'deal 3 more damage', 'deal 5 more damage');
   cost('sq_perfect', 2); set('sq_perfect', d => { d.upText = 'Costs 1'; });
   cost('sq_final', 2);

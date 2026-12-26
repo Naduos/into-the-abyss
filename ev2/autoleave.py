@@ -14,6 +14,8 @@ function autoLeaveTick(){
       const acts = [...roomScreen.querySelectorAll(AUTO_LV_ACT)].filter(b => b.id !== 'evLeave' && !b.classList.contains('ev2-hero') && b.offsetParent !== null);
       if(acts.length){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
       if(typeof anfOtherCan === 'function' && anfOtherCan(ev)){ AUTO_LV.had = true; AUTO_LV.since = 0; return; } /* 17.12.: Anomaly – ein anderer eigener Held kann noch */
+      /* 26.12. (Nutzer): Guildhall bleibt offen, solange irgendein eigener Held noch spenden kann (kleinste Spende 10 Gold) */
+      if(ev.type === 'guild' && !ev.closed && evMyHeroes().some(h => !h.dead && h.gold >= 10)){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
       const slots = playerSlots(), leftN = slots.filter(sl => (ev.leaveOk || {})[sl]).length;
       ready = !!lv && !lv.disabled && !(ev.leaveOk || {})[myRole()] && (AUTO_LV.had || leftN > 0);
       go = () => lv.click();

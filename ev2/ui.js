@@ -101,7 +101,7 @@ function ev2VoteHTML(ev){
   const btns = opts.filter(o => o.btn).map(o => `<button class="evx-btn ev2-vbtn${ev.votes[mySl] === o.id ? ' mine' : ''}" data-v="${o.id}" ${o.off ? 'disabled' : ''}>${o.name}<span class="ev2-bpips">${pips(o.id)}</span></button>`).join('');
   const n = playerSlots().filter(sl => ev.votes[sl]).length;
   return `<div class="ev2-objs n${opts.filter(o => !o.btn).length}">${objs}</div>${btns ? `<div class="evx-btns">${btns}</div>` : ''}
-    <p class="evx-note">${multi ? `Vote together – ${n}/${playerSlots().length} voted.${EV2[ev.type].hostTie ? ' On a tie, the host decides.' : ' On a tie, the more careful option wins.'}` : 'Choose for your group.'}</p>`;
+    <p class="evx-note grp">${multi ? `Vote together – ${n}/${playerSlots().length} voted.${EV2[ev.type].hostTie ? ' On a tie, the host decides.' : ' On a tie, the more careful option wins.'}` : 'Choose for your group.'}</p>`;
 }
 /* Wahl pro Held: Heldenleiste + Objekte; wer gewählt hat, steht als Marke über dem Objekt */
 function ev2HeroHTML(ev){

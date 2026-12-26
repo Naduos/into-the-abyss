@@ -210,7 +210,7 @@ function buildBubble(plate, html, btns, w, resv){
 const visEl = el => { if(!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); if(r.width < 3 || r.height < 3) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > .05; };
 const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#leftDock .hsw,.tutSkip';
 const HAND_LIFT = 136;   /* #hand .card:hover/.selected: translateY(-104..-118px) scale(1.08..1.1) -> Oberkante ~133 px hoeher */
-const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
+const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.evx-opt,.ar-item,.rp,.gt,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
 function hardRects(){
   const out = [{x:0, y:0, w:1280, h:56}], add = (sel, root) => (root || document).querySelectorAll(sel).forEach(el => { if(el.closest('#tutLayer,#tipLayer') && !el.classList.contains('tutSkip')) return; if(!visEl(el)) return; const r = rectOf(el); if(r.w > 3 && r.h > 3) out.push(r); });
   const gem = document.getElementById('gemScreen'), ov = document.getElementById('overlay'), rs = document.getElementById('roomScreen');

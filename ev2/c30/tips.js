@@ -166,14 +166,14 @@ const settle = (c, sp) => { const p = keep(c)[0];
 /* Tippkarte: bevorzugt oben rechts unter der HUD, sonst naechste freie Stelle ohne harte Hindernisse (HP-Leisten, Absichten, Titel, Knoepfe) */
 function placeCard(c){
   const el = c.el; el.classList.add('tcard'); el.style.width = '320px';   // 20.12.: nicht 'card' – sonst greifen die Spielkarten-Regeln (Hoehe) und das Fenster wird riesig
-  const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
+  const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.hit = sp.hit; c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
   el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, null);
 }
 /* Blase am Anker: nie ueber dem Anker und nie ueber harten Hindernissen. strict: false zurueckgeben, wenn keine freie Stelle existiert */
 function placeAt(c, anc, strict){
   const el = c.el, g = 6, extra = [{x:anc.x - g, y:anc.y - g, w:anc.w + 2 * g, h:anc.h + 2 * g}];
   const sp = settle(c, window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra, slots:keep(c)}));
-  if(strict && sp.hit > 0) return false;
+  if(strict && sp.hit > 0) return false; c.hit = sp.hit;
   c.pos = {x:sp.x, y:sp.y, w:el.offsetWidth, h:el.offsetHeight};
   el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, anc);
   return true;
@@ -208,7 +208,10 @@ function show(c){
   const settleLoop = () => { if(cur !== c || !el.isConnected) return;
     c.last = null; reposition(c);
     const p = el.style.left + '/' + el.style.top + '/' + el.style.width; if(p !== lastP){ lastP = p; stableT = now(); }
-    if(now() - stableT >= 300 || now() - c.t0 > 1500){ c.frozen = true; el.style.visibility = ''; try { AUDIO.sfx('click'); } catch(e){} return; }
+    if(now() - stableT >= 300 || now() - c.t0 > 1500){
+      /* 26.12. (Nutzer: Tipps verdecken Dinge): im Event ohne freien Platz gar nicht zeigen, der Tipp kommt dann im naechsten Event */
+      if(c.kind === 'tip' && S.phase === 'event' && c.hit > 0){ const o = tipsLoad(); if(o.seen.includes(c.id)){ o.seen = o.seen.filter(x => x !== c.id); tipsSet('seen', o.seen); } close(false); return; }
+      c.evk = evKey(); c.frozen = true; el.style.visibility = ''; try { AUDIO.sfx('click'); } catch(e){} return; }
     requestAnimationFrame(settleLoop); };
   requestAnimationFrame(settleLoop);
 }
@@ -224,7 +227,10 @@ function reposition(c){
 /* ---------- Schleife ---------- */
 const state = {turnKey:'', shownKeys:{}};
 const turnKey = () => (S.phase === 'hero' || S.phase === 'enemy') ? ['t', S.room, S.fight || 0, S.round || 0].join(':') : ['s', S.phase, S.room, S.fight || 0].join(':');
+/* wechselt das Event die Ansicht (Kartenauswahl, geschlossen), gehoert die Blase nicht mehr dorthin */
+const evKey = () => S.phase === 'event' && S.event ? [S.event.type, S.event.stage, !!S.event.closed, !!document.querySelector('#roomScreen .ev2-cgrid')].join() : '';
 function stillValid(c){
+  if(c.kind === 'tip' && c.evk && c.evk !== evKey()) return false;
   if(!active()) return false;
   if(c.kind === 'intro'){ return !!(c.hero && c.hero.el && c.hero.el.isConnected && !c.hero.dead) && S.runActive; }
   if(c.tip.ok() == null) return false;

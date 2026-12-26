@@ -95,3 +95,5 @@ function c3RnrgCndRanges(h){                                             // Bere
         if(pick.length){ if(!PREVIEW) await sleep(120); for(const u of pick){ drawCards(u, n); if(!PREVIEW) updateUnit(u); } } }
     } catch(e){ console.error(e); }
     return r; }; }
+/* 26.12.: Text endet schon mit Punkt -> eigener Satz statt „., card gains Vanish“ */
+{ const _gf = gemFx; gemFx = function(){ const r = _gf.apply(this, arguments); return typeof r === 'string' ? r.replace(/\., card gains Vanish/, '. Card gains Vanish.') : r; }; }
