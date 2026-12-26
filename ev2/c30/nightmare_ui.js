@@ -39,31 +39,36 @@ window.nmShowUnlock = nmShowUnlock;
 
 /* ---------- Lobby: alle Spieler muessen freigeschaltet haben ---------- */
 NET.nmIn = NET.nmIn || {};
-function nmPlayers(){ const L = [{slot:'host', name:(typeof myName === 'function' ? myName() : 'Host'), ok:window.nmAllowed()}];
-  try { Object.values(NET.guests || {}).forEach(g => { if(g.slot) L.push({slot:g.slot, name:g.name || g.slot, ok:NET.nmIn[g.slot] === true}); }); } catch(e){} return L; }
+/* 26.12. (Nutzer: Nachricht nannte den falschen Spieler): der Stand haengt am Spieler (me), nicht am Sitzplatz, und "noch keine Antwort" (wait) ist nicht "nicht freigeschaltet":
+   ein Gast meldet sich erst auf die erste Lobby-Nachricht hin. Bleibt er 6 s stumm, gilt er als nicht freigeschaltet */
+const nmKey = g => g.me || g.slot, NM_WAIT = 6000;
+function nmPlayers(){ const L = [{slot:'host', name:(typeof myName === 'function' ? myName() : 'Host'), ok:window.nmAllowed()}], now = performance.now();
+  try { Object.values(NET.guests || {}).forEach(g => { if(!g.slot) return; const v = NET.nmIn[nmKey(g)]; if(v === undefined && !g.nmT){ g.nmT = now; setTimeout(() => { try { if(NET.nmIn[nmKey(g)] === undefined && Object.values(NET.guests || {}).includes(g)){ sendLobby(); drawDiff(); } } catch(e){} }, NM_WAIT + 50); }
+    L.push({slot:g.slot, name:g.name || g.slot, ok:v === true, wait:v === undefined && now - g.nmT < NM_WAIT}); }); } catch(e){} return L; }
 /* Grund, warum Nightmare nicht waehlbar ist ('' = frei). Sperrt auch die Anzeige-Stufe zurueck auf Hard (diffCur) */
 window.nmBlock = function(ctx){
   if(!window.nmVisible()) return 'Not available.';
   if(!window.nmAllowed()) return 'Win a run on Hard to unlock.';
   if(ctx && ctx.mode === 'solo') return '';
   const miss = nmPlayers().filter(p => !p.ok);
-  return miss.length ? 'Every player must unlock Nightmare first.<br>Missing: ' + miss.map(p => p.name).join(', ') : '';
+  if(miss.length && miss.every(p => p.wait)) return 'Checking with ' + miss.map(p => p.name).join(', ') + '…';
+  return miss.length ? 'Every player must unlock Nightmare first.<br>Missing: ' + miss.filter(p => !p.wait).map(p => p.name).join(', ') : '';
 };
 { const _ld = lobbyData; lobbyData = function(){
     try {                                                                          // jemand ohne Freischaltung in der Lobby: Host stellt auf Hard (Wahl in localStorage bleibt), nicht automatisch zurueck
-      if(HSEL.diff === 'nightmare' && window.nmVisible() && window.nmAllowed()){ const miss = nmPlayers().filter(p => !p.ok);
-        if(miss.length){ HSEL.diff = 'hard'; try { toast(`${miss[0].name} has not unlocked Nightmare yet. Difficulty set to Hard.`); } catch(e){} setTimeout(() => { try { drawDiff(); } catch(e){} }, 0); } }
+      if(HSEL.diff === 'nightmare' && window.nmVisible() && window.nmAllowed()){ const miss = nmPlayers().filter(p => !p.ok && !p.wait), N = miss.map(p => p.name);
+        if(miss.length){ HSEL.diff = 'hard'; try { toast(`${N.length > 1 ? N.slice(0, -1).join(', ') + ' and ' + N[N.length - 1] + ' have' : N[0] + ' has'} not unlocked Nightmare yet. Difficulty set to Hard.`); } catch(e){} setTimeout(() => { try { drawDiff(); } catch(e){} }, 0); } }
     } catch(e){}
     const d = _ld.apply(this, arguments);
-    try { const nm = {host:window.nmAllowed()}; Object.values(NET.guests || {}).forEach(g => { if(g.slot) nm[g.slot] = NET.nmIn[g.slot] === true; }); d.nmOk = nm;
-      for(const k of Object.keys(NET.nmIn)) if(!(d.players || []).includes(k)) delete NET.nmIn[k]; } catch(e){}
+    try { const nm = {host:window.nmAllowed()}, da = new Set(); Object.values(NET.guests || {}).forEach(g => { if(!g.slot) return; const k = nmKey(g); da.add(k); if(NET.nmIn[k] !== undefined) nm[g.slot] = NET.nmIn[k]; }); d.nmOk = nm;   // unbekannt fehlt: der Gast meldet sich dann
+      for(const k of Object.keys(NET.nmIn)) if(!da.has(k)) delete NET.nmIn[k]; } catch(e){}
     return d; }; }
 let nmNetG = null, nmSentAt = 0;
 { const _li = listen; listen = function(topic, fn){ const r = _li.apply(this, arguments);
-  try { if(NET.g && NET.g !== nmNetG){ nmNetG = NET.g;
+  try { if(NET.g && NET.g !== nmNetG){ nmNetG = NET.g; nmSentAt = 0;
     NET.g.on('nmu', msg => { if(msg.sameTab || !msg.data) return;                                                    // Host: Meldung eines Gastes
       const g = Object.values(NET.guests || {}).find(x => x.me && x.me === msg.data.me); if(!g || !g.slot) return;
-      const v = msg.data.nm === true; if(NET.nmIn[g.slot] !== v){ NET.nmIn[g.slot] = v; try { sendLobby(); drawDiff(); } catch(e){} } });
+      const v = msg.data.nm === true; if(NET.nmIn[nmKey(g)] !== v){ NET.nmIn[nmKey(g)] = v; try { sendLobby(); drawDiff(); } catch(e){} } });
     NET.g.on('lobby', msg => { if(msg.sameTab || !msg.data) return;                                                  // Gast: eigenen Status melden
       const sl = msg.data.tokens && msg.data.tokens[NET.me], now = performance.now(), mine = window.nmAllowed();
       if(sl && (!msg.data.nmOk || msg.data.nmOk[sl] !== mine) && now - nmSentAt > 2000){ nmSentAt = now; NET.g.emit('nmu', {me:NET.me, nm:mine}).catch(() => {}); } });

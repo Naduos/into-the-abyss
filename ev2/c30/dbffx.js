@@ -29,7 +29,7 @@ const DFX = window.DFX = (() => {
   /* Umrisse vorab messen: im Leerlauf, je Durchgang nur eine Figur, nie waehrend sie sich bewegt. Sonst kostet der erste Debuff im Kampf alle Messungen auf einmal */
   const WQ = new Map(), idle = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout:4000}) : setTimeout(f, 300); let wt = 0;
   function warm(u, neu){ if(!u || !u.el || WQ.has(u)) return; WQ.set(u, {neu, n:0}); if(!wt) wt = setTimeout(() => idle(warmStep), neu ? 200 : 900); }
-  function warmStep(){ wt = 0; const [u, o] = WQ.entries().next().value || []; if(!u) return; WQ.delete(u);
+  function warmStep(){ wt = 0; if(window.biAuftritt && biAuftritt()){ wt = setTimeout(() => idle(warmStep), 400); return; } const [u, o] = WQ.entries().next().value || []; if(!u) return; WQ.delete(u);
     try { const sp = spOf(u), svg = sp && u.el.isConnected && !u.dead && svgOf(sp); if(svg && !PREVIEW && !(typeof FASTFWD !== 'undefined' && FASTFWD)){ const q = SH.get(u), alt = q && q.svg === svg && q.g === sig(svg) && !q.kurz; if(!alt || o.neu){ if(busyOf(sp) || u.hero && typeof HATK !== 'undefined' && HATK.busy && HATK.busy(u)){ if(o.n++ < 12) WQ.set(u, o); } else { SH.delete(u); body(u); } } } } catch(e){}
     if(WQ.size && !wt) wt = setTimeout(() => idle(warmStep), 60); }
   function body(u){ const sp = spOf(u), svg = sp && svgOf(sp), q = svg && shape(u, sp, svg); if(!q || !q.mk) return null; const c = core(q), Hh = q.y1 - q.y0; let g = q.geo;

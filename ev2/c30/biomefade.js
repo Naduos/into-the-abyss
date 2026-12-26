@@ -19,3 +19,6 @@
 `; document.head.appendChild(st); }
 { const _bh = biomeIntroHTML; biomeIntroHTML = function(){ return _bh.apply(this, arguments).replace(/(<h1 class="bi-name"[^>]*)>([^<]+)(?=<\/h1>)/, (q, a, t) => { const m = (t.length - 1) / 2, L = [...t].map((c, i) => `<i style="--lx:${((i - m) * 28).toFixed(0)}px">${c}</i>`).join('');
   return `${a} aria-label="${t}"><span class="bi-w" aria-hidden="true"><span>${L}</span><span class="f">${L}</span></span>`; }); }; }
+/* 26.12. (Nutzer: Bildschirm hakt am Anfang): solange er einblendet, warten Licht (lightfx.js) und Umrisse (dbffx.js) der Figuren dahinter */
+window.biAuftritt = () => { const e = document.getElementById('biomeIntro'); return !!(e && e.classList.contains('show') && performance.now() - (e._auf || 0) < 1700); };
+{ const _sb = showBiomeIntro; showBiomeIntro = function(){ const e0 = document.getElementById('biomeIntro'), neu = !(e0 && e0.classList.contains('show')), r = _sb.apply(this, arguments); if(neu){ const e = document.getElementById('biomeIntro'); if(e) e._auf = performance.now(); } return r; }; }

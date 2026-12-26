@@ -1405,3 +1405,4 @@ _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'figbild.js').rea
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'wandbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: Kampfhintergrund in eigenem Thread (WebGL-Worker)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'vorzeichnen.js').read() + '\n</script>' + s[_i:]   # 26.12.: Unschärfen und Verlaufslinien beim Start einmal zeichnen
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'sanbar.js').read() + '\n</script>' + s[_i:]   # 26.12.: Sanity-Leiste des Acolyten neu
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'heldhover.js').read() + '\n</script>' + s[_i:]   # 26.12.: Hover-Fläche der Helden bleibt am Platz

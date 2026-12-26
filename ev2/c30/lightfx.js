@@ -252,7 +252,9 @@ const LTFX = (() => {
     const idx = so.filter(e => !e.classList.contains('lt-r')); const pos = new Map(idx.map((e, i) => [e, i])); sc.forEach((n, i) => n._p = pos.get(so[i]));
     hid.forEach(n => n.remove()); const an = new Map(); c.querySelectorAll(ANI).forEach(a => { const p = a.parentNode; if(!an.has(p)) an.set(p, []); an.get(p).push(a.getAttribute('attributeName') || a.tagName); a.remove(); });
     c.setAttribute('viewBox', `${bx.x} ${bx.y} ${bx.w} ${bx.h}`); c.removeAttribute('style'); c.removeAttribute('class'); c.setAttribute('preserveAspectRatio', 'none');
-    const img = await svgImg(c, w, h); if(!img) return null; const cc = cv(w, h, 1); cc._x.drawImage(img, 0, 0, w, h); let al; try { const d = cc._x.getImageData(0, 0, w, h).data; al = new Uint8Array(w * h); for(let i = 0; i < al.length; i++) al[i] = d[i * 4 + 3]; } catch(e){ return null; }
+    const img = await svgImg(c, w, h); if(!img) return null; const cc = cv(w, h, 1), X = cc._x, ST = inFight() ? 1 : 8;
+    /* ausserhalb des Kampfs in Streifen auf ganze Zeilen geschnitten (gleiche Punkte): am Stueck hielt das Zeichnen rund 80 ms an */
+    for(let i = 0; i < ST; i++){ const y0 = Math.round(h * i / ST), y1 = Math.round(h * (i + 1) / ST); if(ST > 1){ X.save(); X.beginPath(); X.rect(0, y0, w, y1 - y0); X.clip(); } X.drawImage(img, 0, 0, w, h); if(ST > 1){ X.restore(); X.getImageData(0, y0, 1, 1); await new Promise(z => setTimeout(z, 12)); } } let al; try { const d = cc._x.getImageData(0, 0, w, h).data; al = new Uint8Array(w * h); for(let i = 0; i < al.length; i++) al[i] = d[i * 4 + 3]; } catch(e){ return null; }
     let y1 = 0, sx = 0, n = 0; for(let j = h - 1; j > 0 && !y1; j--){ let q = 0; for(let i = 0; i < w; i++) if(al[j * w + i] > 150) q++; if(q > 3) y1 = j; } for(let j = Math.max(0, y1 - 8); j <= y1; j++) for(let i = 0; i < w; i++) if(al[j * w + i] > 150){ sx += i; n++; }
     c.querySelectorAll(SHP).forEach(e => { if(e.closest('defs,clipPath,mask,pattern,symbol')) return; for(let p = e; p && p !== c; p = p.parentNode) if(+(p.getAttribute('opacity') || 1) < .55) return; const a = an.get(e) || []; if(a.some(q => /^(d|cx|cy|r|rx|ry|x|y|points|transform|animateTransform)$/.test(q))) return; if((e.getAttribute('fill') || '') === 'none' && !(e.getAttribute('stroke'))) return; shapes.push(e); });
     g = {key, w, h, K, bx, al, c, cc, shapes, foot:y1, fx:n ? sx / n : w / 2, rims:new Map(), sh:new Map()}; figCache.set(key, g); if(figCache.size > 48) figCache.delete(figCache.keys().next().value); return g;
@@ -275,12 +277,15 @@ const LTFX = (() => {
     let k = 0; return S.length ? {len, at:v => { while(k < S.length - 1 && v > S[k][0] + S[k][5]) k++; while(k && v < S[k][0]) k--; const q = S[k], t = Math.max(0, Math.min(1, (v - q[0]) / q[5])); return {x:q[1] + (q[3] - q[1]) * t, y:q[2] + (q[4] - q[2]) * t}; }} : null; }
   /* Umrissstuecke zur Lichtseite. Der Rand wird im Bild der Figur gesucht: erst hinter der dunklen Kontur beginnt das Material; seine Farbe und seine Dicke
      (bis zur naechsten dunklen Linie) bestimmen Farbe, Breite und Staerke. Rueckgabe: [Elementnummer, d, Breite, Staerke, [r,g,b], Dicke in Bildpunkten] */
-  function rim(g, dx, dy, q){
+  /* 26.12. (Nutzer: Biom-Bildschirm hakt am Anfang): die Suche hielt das Spiel je Figur bis 200 ms an. Ausserhalb des Kampfs in Haeppchen von 4 ms (rimS), im Kampf am Stueck (rim); gleiches Ergebnis */
+  function rim(g, dx, dy, q){ const it = rimG(g, dx, dy, q); let r; do r = it.next(); while(!r.done); return r.value; }
+  async function rimS(g, dx, dy, q){ const it = rimG(g, dx, dy, q); let r, t = performance.now(); for(;;){ r = it.next(); if(r.done) return r.value; if(performance.now() - t > 4){ await new Promise(z => setTimeout(z, 12)); t = performance.now(); } } }
+  function* rimG(g, dx, dy, q){
     const dk = Math.round(Math.atan2(dy, dx) / (Math.PI / 8)) + ''; if(g.rims.has(dk)) return g.rims.get(dk);
     const A = +dk * Math.PI / 8, lx = Math.cos(A), ly = Math.sin(A), {al, w, h, K} = g, ix = (x, y) => { x = Math.round(x); y = Math.round(y); return x < 0 || y < 0 || x >= w || y >= h ? -1 : y * w + x; }, at = (x, y) => { const i = ix(x, y); return i < 0 ? 0 : al[i]; }, seen = new Uint8Array(w * h), out = [], root = lab(); root.innerHTML = ''; root.appendChild(g.c);
     const D = g.cc._x.getImageData(0, 0, w, h).data, mat = (x, y) => { const i = ix(x, y); return i >= 0 && al[i] > 150 && D[i * 4] * .3 + D[i * 4 + 1] * .59 + D[i * 4 + 2] * .11 > 34; };
     const px = K / q, BW = 1.9 * px, TH = 13 * px;   // Rasterpunkte je Bildschirmpunkt, groesste Breite, ab hier zaehlt ein Teil als dick
-    for(let n = g.shapes.length - 1; n >= 0; n--){ const e = g.shapes[n]; let len, m; const wk = walk(e); try { len = wk ? wk.len : e.getTotalLength(); m = e.getCTM(); } catch(x){ continue; } if(!m || !(len > 0)) continue; const sc = Math.hypot(m.a, m.b) || 1; if(len * sc < 9 * px) continue;
+    for(let n = g.shapes.length - 1; n >= 0; n--){ const e = g.shapes[n]; let len, m; if(n < g.shapes.length - 1){ yield; if(g.c.parentNode !== root){ root.innerHTML = ''; root.appendChild(g.c); } } const wk = walk(e); try { len = wk ? wk.len : e.getTotalLength(); m = e.getCTM(); } catch(x){ continue; } if(!m || !(len > 0)) continue; const sc = Math.hypot(m.a, m.b) || 1; if(len * sc < 9 * px) continue;
       const st = e.getAttribute('stroke'), sw = st && st !== 'none' ? (parseFloat(e.getAttribute('stroke-width') || (e.parentNode.getAttribute && e.parentNode.getAttribute('stroke-width')) || 1) * sc) : 0, N = Math.min(420, Math.max(6, Math.round(len * sc / (1.9 * px)))), P = [];
       for(let i = 0; i <= N; i++){ const p = wk ? wk.at(len * i / N) : e.getPointAtLength(len * i / N); P.push([p.x * m.a + p.y * m.c + m.e, p.x * m.b + p.y * m.d + m.f]); }
       const inv = m.inverse(); let run = [], mark = [], dup = 0; const f = v => +v.toFixed(2);
@@ -326,10 +331,12 @@ const LTFX = (() => {
       G.setAttribute('class', 'lt-r'); G.id = id; for(const [k, v] of [['gradientUnits', 'userSpaceOnUse'], ['x1', f(x1)], ['y1', f(y1)], ['x2', f(x2)], ['y2', f(y2)]]) G.setAttribute(k, v); G.innerHTML = stops(col);
       q.setAttribute('class', 'lt-r fi ' + cls); for(const a of t.attributes) if(!/^(class|id|style|fill|filter)$|^data-/.test(a.name)) q.setAttribute(a.name, a.value); if(t.style.transform) q.style.transform = t.style.transform; q.style.fill = `url(#${id})`; t.after(G, q); } }
   let busyU = false, again = 0;
+  /* Blendet gerade der Biom-Bildschirm ein? Er verdeckt das Spielfeld ganz, Licht und Figuren dahinter warten so lange */
+  const auftritt = () => !!(window.biAuftritt && biAuftritt());
   const ortOf = el => { const p = el.parentElement || el, q = p.style; return [el.offsetLeft, el.offsetTop, el.offsetWidth, p.offsetLeft, p.offsetWidth, q.scale, el.classList.contains('flyer')].join('|'); };
   async function units(force){
     if(busyU){ again = Math.max(again, force === true ? 3 : force ? 2 : 1); return; } if(!root || !scene) return; busyU = true; const my = tok;
-    try { for(const el of document.querySelectorAll('#arena .unit')){ if(my !== tok) break; const sp = el.querySelector('.sprite'), svg = sp && sp.querySelector(':scope > svg'); if(!svg) continue;
+    try { for(const el of document.querySelectorAll('#arena .unit')){ while(my === tok && auftritt()) await new Promise(r => setTimeout(r, 100)); if(my !== tok) break; const sp = el.querySelector('.sprite'), svg = sp && sp.querySelector(':scope > svg'); if(!svg) continue;
         const dead = el.classList.contains('dead') || !!el.dataset.death; const ort = ortOf(el); if((!force || (force === 'ort' && svg._lto === ort)) && svg._lt === tok && svg._ltn === svg.childElementCount && svg._ltd === dead) continue;
         const hr = svg.dataset.hr || (svg.classList.contains('hr-fig') && [...svg.classList].join('_')); const raw = hr ? 'hr' + hr + svg.querySelectorAll('*:not(.lt-r)').length : svg.innerHTML.replace(/<linearGradient class="lt-r[\s\S]*?<\/linearGradient>|<\w+ class="lt-r[^>]*>(<\/\w+>)?/g, ''), key = hash(raw.replace(/_[a-z]*\d+_?(q\d+)?/g, '')) + '_' + raw.length % 97 + (el.dataset.art || '');
         const stale = () => my !== tok || !svg.isConnected;
@@ -341,7 +348,7 @@ const LTFX = (() => {
     const old = el.querySelectorAll('.lt-sh'); if(dead){ strip(svg); old.forEach(o => { o.style.opacity = 0; setTimeout(() => o.remove(), 1300); }); return; }
     const g = await figure(svg, key); if(!g || stale()) return; const F = frame(), r = svg.getBoundingClientRect(); if(!r.width) return; const cx = F.x((r.left + r.right) / 2), cy = F.y(r.top + r.height * .45), q = r.width / F.k / svg.viewBox.baseVal.width, li = el._li || lightAt(cx, cy), sg = sgn(svg), order = [...svg.querySelectorAll('*')].filter(e => !e.classList.contains('lt-r'));
     const dir = l => { let vx = l.x - cx, vy = l.y - cy; if(!l.loc){ const m = Math.abs(vy) * .95; if(Math.abs(vx) < m) vx = (vx < 0 ? -1 : 1) * m; vy *= .75; } const d = Math.hypot(vx, vy) || 1; return [vx / d * sg, vy / d]; };
-    if(el._li && lvl() > 1) for(const l of [0, li.key, li.two]){ if(l) rim(g, ...dir(l), q); await new Promise(z => setTimeout(z, 16)); if(stale()) return; }   // Hauptmenue: in Haeppchen vorrechnen (rim merkt sich das Ergebnis)
+    if((el._li || !inFight()) && lvl() > 1) for(const l of [0, li.key, li.two]){ if(l) await rimS(g, ...dir(l), q); await new Promise(z => setTimeout(z, 16)); if(stale()) return; }   // Hauptmenue: in Haeppchen vorrechnen (rim merkt sich das Ergebnis)
     strip(svg); const put = (l, cls, a) => { let nw = 0; const [ux, uy] = dir(l); const LC = rgb(l.c), ST = [.5, .26, .55]; /* Deckung schmal / weich, Aufhellung */ for(const [i, dd, w, s, C, T, , d2] of rim(g, ux, uy, q).slice(0, l === li.key ? 11 : 5)){ const t = order[i]; if(!t || !t.parentNode) continue;
       const mk = (D, sw, o, col, wd) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'lt-r ' + cls + (wd ? ' w' : '') + (l.fl ? ' fl lt-kf' : '')); /* lt-kf: eigene Klasse, sonst rechnet jedes Flackern alle Randlichter neu */ p.setAttribute('d', D); const tf = t.getAttribute('transform'); if(tf) p.setAttribute('transform', tf); if(t.style.transform) p.style.transform = t.style.transform; p.setAttribute('stroke', col); p.setAttribute('stroke-width', sw.toFixed(2)); p.style.setProperty('--o', o.toFixed(2)); return p; };
       t.after(...(d2 && nw++ < 6 && l === li.key ? [mk(d2, w * 2.5, a * s * ST[1], litSat(C, LC, .55), 1)] : []), mk(dd, w, a * s * ST[0], litSat(C, LC, ST[2]))); } };
@@ -371,7 +378,7 @@ const LTFX = (() => {
 
   /* ---------- Steuerung: Beobachter statt Schleifen ---------- */
   let pend = 0, pu = 0, sig = '';
-  const later = (ms = 60) => { clearTimeout(pend); pend = setTimeout(() => { pend = 0; build(); }, ms); };
+  const later = (ms = 60) => { clearTimeout(pend); pend = setTimeout(() => { pend = 0; if(auftritt()) return later(120); build(); }, ms); };
   /* Kurzlebige Effektteile (Kartenanimation, Schwebetext, Licht) aendern weder Figur noch Stelle */
   const FXC = ['lt-r', 'lt-sh', 'ca-l', 'ca-in', 'ca-rim', 'ax', 'float', 'slash'], FXN = m => { const A = [...m.addedNodes, ...m.removedNodes]; return A.length > 0 && A.every(n => n.classList && FXC.some(c => n.classList.contains(c))); };
   const unitsSoon = () => { if(!pu && root) pu = setTimeout(() => { pu = 0; if(root) root.classList.toggle('rest', !inFight()); units(false); }, 90); };
