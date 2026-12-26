@@ -62,7 +62,9 @@ const LTFX = (() => {
   const frame = () => { const r = stage().getBoundingClientRect(), k = r.width / W || 1; return {k, h:r.height / k, x:v => (v - r.left) / k, y:v => (v - r.top) / k}; };
   const ANI = 'animate,animateTransform,animateMotion,set';
   /* bewegt sich das Element ueber den Bildschirm (Zug, Kran, Boot, Irrlicht)? Dann haengt der Schein in der Zeichnung selbst */
-  const moving = el => { for(let e = el; e && e.id !== 'wall'; e = e.parentNode){ for(const a of e.children || []) if(a.tagName === 'animateTransform' && a.getAttribute('type') === 'translate'){ const n = (a.getAttribute('values') || '').split(';').map(v => v.trim().split(/[ ,]+/).map(Number)); let d = 0; for(const p of n) d = Math.max(d, Math.abs(p[0] - n[0][0]), Math.abs((p[1] || 0) - (n[0][1] || 0))); if(d > 2.5) return true; } if(e.tagName === 'svg') break; } return false; };
+  /* Wolken: Gruppen, die mindestens eine Minute lang ziehen. takt.js wandelt die Bewegung um, danach steht die Dauer an der neuen Hülle (data-fl-d): ohne das galten sie bei jeder Neuberechnung (Fenstergröße) als Hindernis und warfen falsche Strahlen */
+  const wolken = s => [...s.querySelectorAll('g')].filter(g => +g.dataset.flD >= 60 && g.firstElementChild && g.firstElementChild.tagName === 'g' || [...g.children].some(a => a.tagName === 'animateTransform' && (a.getAttribute('type') || 'translate') === 'translate' && parseFloat(a.getAttribute('dur')) >= 60));
+  const moving = el => { for(let e = el; e && e.id !== 'wall'; e = e.parentNode){ if(e.dataset && +e.dataset.flW > 2.5) return true; for(const a of e.children || []) if(a.tagName === 'animateTransform' && a.getAttribute('type') === 'translate'){ const n = (a.getAttribute('values') || '').split(';').map(v => v.trim().split(/[ ,]+/).map(Number)); let d = 0; for(const p of n) d = Math.max(d, Math.abs(p[0] - n[0][0]), Math.abs((p[1] || 0) - (n[0][1] || 0))); if(d > 2.5) return true; } if(e.tagName === 'svg') break; } return false; };
 
   let on = 0, root = null, scene = null, tok = 0, dbg = null, tCloud = 0;
   const lvl = () => +OPT.light || 0, inFight = () => { try { return !!(S.enemies && S.enemies.length && $1('#enemySide .unit') && !/^(event|shop|camp|map|biome)$/.test(S.phase)); } catch(e){ return false; } };
@@ -100,7 +102,7 @@ const LTFX = (() => {
     let top = src.el; while(top.parentNode !== svg) top = top.parentNode; const at = [...svg.children].indexOf(top), c = svg.cloneNode(true), ch = [...c.children];
     ch.forEach((e, i) => { if(e.tagName !== 'defs' && i <= at && !e.querySelector('defs') && !/Gradient|clipPath/.test(e.tagName)) e.remove(); });
     c.querySelectorAll('.lt-mv,[data-lt-ray],rect[width="1280"][fill^="url"],.kbg-sky').forEach(e => e.remove());
-    c.querySelectorAll('animateTransform').forEach(a => { if(parseFloat(a.getAttribute('dur')) >= 60 && a.parentNode.tagName === 'g') a.parentNode.remove(); });   // Wolken: eigene Behandlung
+    wolken(c).forEach(g => g.remove());   // Wolken: eigene Behandlung
     c.querySelectorAll(ANI).forEach(a => a.remove());
     const img = await svgImg(c, Math.round(sw), Math.round(sh)); if(!img) return null;
     const Q = 3, w = Math.round(W / Q), h = Math.round(F.h / Q), x = src.x / Q, y = src.y / Q, a = cv(w, h), b = cv(w, h);
@@ -222,7 +224,7 @@ const LTFX = (() => {
 
   /* ---------- Wolke vor der Sonne: einmal je Sekunde die Lage der wenigen Wolken in Sonnenhoehe messen ---------- */
   function clouds(){ const m = scene && scene.main; if(!m || !/^(sun|moon)$/.test(m.t)) return []; const svg = m.el.ownerSVGElement, r = m.el.getBoundingClientRect(), L = [];
-    svg.querySelectorAll('animateTransform[type="translate"]').forEach(a => { const g = a.parentNode; if(g.tagName !== 'g' || !(parseFloat(a.getAttribute('dur')) >= 60) || !(m.el.compareDocumentPosition(g) & 4)) return;
+    wolken(svg).forEach(g => { if(!(m.el.compareDocumentPosition(g) & 4)) return;
       g.querySelectorAll('path').forEach(p => { const b = p.getBoundingClientRect(); if(b.width > r.width * .8 && b.width < r.width * 14 && b.top < r.bottom - r.height * .35 && b.bottom > r.top + r.height * .35) L.push(p); }); });
     return L; }
   function cloudInit(){ scene.clouds = clouds(); cloudTick(); }
