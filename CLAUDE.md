@@ -49,6 +49,8 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 **Buffs/Debuffs/Edelsteine**
 10. Buffs stapeln immer spürbar (Zahlen addieren; Stufen-Buffs in `BUFF_LEVEL_KEYS`, Wirkung × `bcp()`), neue Buffs in `docs/projekt/buffs-mehrfach.md` (und Projekt-Dok `into-the-abyss/buffs-mehrfach.md`).
 11. Neue Mechanik → Statussymbol statt Schwebetext. Schwebetext nur für Schaden/Heilung, Ausweichen/Immun, Fehlschlag, echte Einmal-Ereignisse.
+11c. **Kein Hinweis ohne neue Information (26.12. Nutzer):** Hover- und Schwebetexte, die nur wiederholen, was schon lesbar dasteht (z. B. der Name auf der Kachel), erscheinen nicht. `handtakt.js` unterdrückt das für `data-tip`/`title` automatisch.
+11d. **Treffer im selben Moment (26.12. Nutzer):** Bei Gegnerangriffen fallen sichtbarer Aufprall, Schaden und Schlagton zusammen (130 ms nach `lunge`). Klänge über `EATK_LIB.snd('atk:…')` richten sich selbst danach (`ENATK.lead`).
 11b. Neue Statussymbole müssen in den Rahmen der Status-Kachel passen (innen ca. 19×18 px): mit `tests/stfit_measure.py` prüfen, Korrektur über `ST_FIT` in `ev2/c30/stfit.js`.
 12. Jeder Debuff bekommt eine Animation (`DBF_FX` + `DBF_COL` + Klang). Debuffs mit Dauer: Zahl = Züge, Stärke im Tooltip.
 13. Edelsteine auf möglichst vielen Karten, wo sie wirken; Einzeltreffer-Angriffe doppelter Edelstein-Wert (nicht bei Schwellen). Nie ein Edelstein ohne Wirkung.
