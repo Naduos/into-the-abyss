@@ -51,7 +51,7 @@ const gm4Set = (s, p, n) => { const [o, f] = p.split('.'); if(o === 'top') s[f] 
 const gm4InD = (key, p) => { const [o, f] = p.split('.'); return (o === 'top' ? GM4_D.top : GM4_D[o] || []).includes(f) || !!(typeof GM4_X !== 'undefined' && GM4_X[key] && (GM4_X[key].d || []).includes(p)); };
 /* Astral Benediction: Heil-% bleibt, nur der Angriffsbonus bei vollem Leben (5, ab 10 % Heilung 8) waechst; der Aufschlag steht in ax.benedX */
 const gm4Bened = s => (s && s.ax && s.ax.bened > 0 ? (s.ax.bened > 5 ? 8 : 5) : 0);
-function gm4HasNext(c){ try { const s0 = stats({...c, gems:[]}); return gm4NextL(c).some(p => gm4Get(s0, p) > 0) || (c.key === 'astralbened' && gm4Bened(s0) > 0); } catch(e){ return false; } }
+function gm4HasNext(c){ try { const s0 = stats({...c, gems:[]}); return gm4NextL(c).some(p => { const v = gm4Get(s0, p); return v > 0 && !(v >= 100 && GM4_NEXT_MAX100.has(p.split('.')[1])); }) || (c.key === 'astralbened' && gm4Bened(s0) > 0); } catch(e){ return false; } }
 
 const gm4Now = () => (S.fight || 0) * 1000 + (S.round || 0);
 function gm4First(c, h, k){   // erste Karte dieser Art in diesem Zug (Vorschau und beim Ausspielen)

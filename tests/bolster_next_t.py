@@ -108,7 +108,10 @@ JS = r"""async (spec) => {
         const c = card(k, {upgraded:!!up, foil:!!foil, gems:gem(gt)});
         const tag = `${k} ${vn} ${gt || '-'}`;
         try {
-          if(gt){ const why = canSocket(card(k, {upgraded:!!up, foil:!!foil}), {id:'g1', type:gt, tier:3}); if(why) fail.push(tag + ' canSocket: ' + why); }
+          if(gt){ const why = canSocket(card(k, {upgraded:!!up, foil:!!foil}), {id:'g1', type:gt, tier:3}), s0 = stats(card(k, {upgraded:!!up, foil:!!foil}));
+            /* Anteil schon bei 100 %: Stein waere wirkungslos und muss gesperrt sein */
+            if(T[k].every(t => GM4_NEXT_MAX100.has(t.f.split('.')[1]) && gm4Get(s0, t.f) >= 100)){ out.push([tag, 'gesperrt']); if(!why) fail.push(tag + ' wirkungslos, aber einsetzbar'); continue; }
+            if(why) fail.push(tag + ' canSocket: ' + why); }
           const s = stats(c); txt[gt] = plain(cardDesc(c));
           for(const t of T[k]){
             const v = t.f === 'bened' ? (s.ax.bened > 5 ? 8 : 5) + (s.ax.benedX || 0) : gm4Get(s, t.f);
