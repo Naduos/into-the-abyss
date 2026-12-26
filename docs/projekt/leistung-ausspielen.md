@@ -1,4 +1,25 @@
-# Leistung beim Hovern und Ausspielen (Messung 26.12., Stand 0.9.32)
+# Ruckler beim Ausspielen (Windows-Messung 26.12., nach 0.9.32)
+
+**Wichtig:** Unter WSL ist die Grafikkarte der Engpass, auf dem echten Windows-PC der Hauptthread. Maßgeblich ist Windows-Edge (gleiche Engine wie die exe). Die ältere Linux-Messung steht unten; ihre Liste „verworfen“ gilt nur eingeschränkt.
+
+**Eingebaut**
+1. `wandbild.js`: Der Kampfhintergrund läuft in einem eigenen Thread (WebGL-Worker), gleiche Uhr, gleiche Bildpunkte. 105 → 132 Bilder/s beim Ausspielen, typischer Abstand 11 → 5,6 ms. Bildvergleich: `tests/wandbild_t.py`.
+2. `card_anim/core.js` (`schlank`): Abbilder der Figur (Lichtband, Nachbild, Saum) ohne ausgeblendete Körperteile und unbenutzte Verläufe, 1019 → 730 Elemente. Vergleich: `tests/card_anim_saum_t.py`, 42 Figuren ohne Farbabweichung.
+3. CSS: `:has()` am Dokumentanfang nur noch auf direkte Kinder (`#stage:has(>#x)`, `body:has(>.x)`). Eine Regel wie `body:has(#viewer.show) …` durchsucht bei jeder Änderung das ganze Dokument (17 ms/s). Neue `:has()`-Regeln nie an `body`/`#stage` ohne `>`.
+4. `vorzeichnen.js`: Der Grafiktreiber übersetzt Unschärfen (je Größe ein eigenes Programm), Linien mit Farbverlauf, Kegelverläufe und Farbmischungen beim ersten Einsatz, je 50 bis 200 ms Stillstand. Beim Spielstart einmal fast unsichtbar gezeichnet. Bilder über 30 ms in 15 s mit frischem Profil: 20 → 3 bis 6. Mit gefülltem Zwischenspeicher (jeder weitere Start) gab es diese Aussetzer auch vorher kaum: 3 → 3.
+
+2 und 3 zusammen: Bilder über 20 ms rund 3,4 → 2,6 je Sekunde, Bildrate unverändert.
+
+**Noch offen:** Lange Bilder (20 bis 30 ms) entstehen im Moment des Ausspielens: Kartenlogik, `renderHand` und Stilberechnung im selben Bild.
+
+**Messen** (`tools/ruckler/`, startet ein unsichtbares Windows-Edge mit Wegwerfprofil, Netz gesperrt):
+- `profil.py x.html [läufe]`: Aussetzer ab Kampfbeginn, mehrere Läufe mit demselben Profil. `HELDEN=mage:celestial,…`, `BIOM=desert`.
+- `ab.py x.html variante …`: Varianten aus `varianten.js` abwechselnd im selben Kampf.
+- `spitzen.py` + `spana.py`: was in langen Bildern steckt. `shader.py` (mit `CAT='blink.user_timing,disabled-by-default-skia.shaders,toplevel'`) + `shader_liste.py`: welche Grafikprogramme beim ersten Einsatz haken. Kommt eine neue Art dazu, in `vorzeichnen.js` ergänzen.
+
+---
+
+# Ältere Messung unter Linux: Leistung beim Hovern und Ausspielen (Messung 26.12., Stand 0.9.32)
 
 Gemessen mit Trace auf der echten Grafikkarte, Kampf im Gebirge, 3 Helden, die schnell nacheinander angreifen (Extremfall). ms Arbeit je Sekunde.
 

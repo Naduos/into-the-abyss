@@ -1,0 +1,1 @@
+{ alt:async()=>{ WANDBILD.on=false; await W(900); return ()=>{}; }, neu:async()=>{ WANDBILD.on=true; for(let i=0;i<40&&!WANDBILD.an;i++) await W(200); out.wb=(out.wb||'')+' an:'+WANDBILD.an+' '+WANDBILD.warum+' grund:'+WANDBILD.grund+' ms:'+Math.round(WANDBILD.ms)+' laengster:'+WANDBILD.laengster; return ()=>{}; } }

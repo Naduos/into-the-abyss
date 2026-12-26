@@ -156,7 +156,7 @@ html body .ev2-obj.off,html body .campopt.off,html body .campopt:disabled{opacit
 /* Ketten laufen hinter dem Hinweis */
 #titleScreen .ti-note{position:relative;z-index:1;align-self:center;width:fit-content;margin:0 auto;padding:6px 14px;border-radius:9px;background:#2a1f58;border:2px solid #120a28;color:#cdbfe8}
 /* Meldungen nicht ueber dem Titel einer Kartenauswahl */
-#stage:has(#roomScreen.show .evm .ev2-cgrid) #toasts{top:auto;bottom:26px}
+#stage:has(>#roomScreen.show .evm .ev2-cgrid) #toasts:not(:empty){top:auto;bottom:26px}
 /* Siegbildschirm mit 4 Helden: Platz fuer "Most played" und "Best gems" */
 .rc-heroes.n4 .rc-mcs{height:58px}.rc-heroes.n4 .rc-aws{height:54px}.rc-heroes.n4 .rc-cs{justify-content:flex-start;padding-bottom:6px;flex:none}
 .rc-heroes.n4 .rc-mcs{width:84px}.rc-heroes.n4 .rc-mcs>.card{left:4px!important}

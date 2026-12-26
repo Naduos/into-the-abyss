@@ -111,7 +111,7 @@ html body #stage #gemScreen.gv#gemScreen .gxf-go.gxf-go:disabled{opacity:1!impor
 .gv-gem.three .gv-res{position:absolute;left:-32px;bottom:32px;width:64px;height:88px;display:grid;place-items:center;font:400 54px/1 'KLilita','Lilita One',sans-serif;text-shadow:-2px -2px 0 #0d0a1c,2px -2px 0 #0d0a1c,-2px 2px 0 #0d0a1c,2px 2px 0 #0d0a1c,0 4px 0 #0d0a1c;opacity:.55}
 .gv-gem.three.ready .gv-res{opacity:1;animation:gvFl 1.6s ease-in-out infinite}
 .gv-gem.prop{left:53px;bottom:206px;width:180px;height:176px}
-#stage:has(#gemScreen.gx-dragging) .gv-gem .gv-fl{opacity:.35;animation:none}
+#stage:has(>#gemScreen.gx-dragging) .gv-gem .gv-fl{opacity:.35;animation:none}
 /* ---------- Bestaetigung und Aufwerten ---------- */
 #gemScreen #confirm{background:rgba(6,3,14,.72)}
 html body .cf-panel.s1-cf{padding:20px 62px 24px;border:3px solid #4a3458}

@@ -202,7 +202,7 @@ rep("    () => dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}));", "    () =
 rep("() => { gsMode = 'socket'; dispatch({t:'remove', h:h.id, card:c.id}); });", "() => { gsMode = 'socket'; dispatch({t:'remove', h:h.id, card:c.id}); gxAfter(); });")
 rep("    dispatch({t:'unsocket', h:h.id, card:c.id, gem:+t.dataset.id});", "    dispatch({t:'unsocket', h:h.id, card:c.id, gem:+t.dataset.id}); gxAfter();")
 rep("      dispatch({t:'fuse', h:h.id, gems:ids});\n    });", "      dispatch({t:'fuse', h:h.id, gems:ids}); gxAfter();\n    });")
-rep(".gx-ghost{position:fixed;", "#stage:has(#gemScreen.gx-dragging) #kwPanel,#stage:has(#gemScreen.gx-dragging) #kwPrev,#stage:has(#gemScreen.gx-dragging) #kwCor{display:none!important}\n.gx-ghost{position:fixed;")
+rep(".gx-ghost{position:fixed;", "#stage:has(>#gemScreen.gx-dragging) #kwPanel,#stage:has(>#gemScreen.gx-dragging) #kwPrev,#stage:has(>#gemScreen.gx-dragging) #kwCor{display:none!important}\n.gx-ghost{position:fixed;")
 # Leave-Knopf oben rechts (wie im Shop)
 rep("""<button id="gsContinue">Done</button>""", """<button id="gsContinue" class="shx-btn gx-leave">Leave</button>""")
 rep("""$('#gsContinue').innerHTML = camp ? 'Back<small>to the campfire</small>' : `Done<small>${left ? `${left} gem${left === 1 ? '' : 's'} stay${left === 1 ? 's' : ''} in your bag` : 'Bag is empty'}</small>`;""",
@@ -279,5 +279,5 @@ rep(".gx-ghost{position:fixed;", """.gxfx{position:fixed;inset:0;z-index:9998;po
 .gx-ghost{position:fixed;""")
 rep("<b>${gemTitle(ng)}</b></div>`;", "<b>${ng.rune ? RUNE_TYPES[ng.type].name : `${ng.fleeting ? 'Fleeting ' : ''}${GEM_TYPES[ng.type].name} Gem`}</b></div>`;")
 rep(".gxfx-dim{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--gc) 22%,transparent),rgba(0,0,0,.55) 55%);opacity:0}",
-    ".gxfx-dim{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--gc) 28%,rgba(6,4,10,.8)),rgba(6,4,10,.9) 45%);opacity:0}\nbody:has(.gxfx) #kwPanel,body:has(.gxfx) #kwPrev,body:has(.gxfx) #kwCor,body:has(.gxfx) #tip{display:none!important}")
+    ".gxfx-dim{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--gc) 28%,rgba(6,4,10,.8)),rgba(6,4,10,.9) 45%);opacity:0}\nbody:has(>.gxfx) #kwPanel,body:has(>.gxfx) #kwPrev,body:has(>.gxfx) #kwCor,body:has(>.gxfx) #tip{display:none!important}")
 rep("color-mix(in srgb,var(--gc) 28%,rgba(6,4,10,.8)),rgba(6,4,10,.9) 45%);opacity:0}", "color-mix(in srgb,var(--gc) 22%,rgba(4,2,8,.9)),rgba(4,2,8,.97) 42%);opacity:0}")
