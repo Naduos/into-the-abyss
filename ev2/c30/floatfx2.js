@@ -52,7 +52,7 @@ const FX2_MAP = [
   ['gold-bm', /^Black Market!$/, 'gold-', 'shop'],
   // ---------- Karten ----------
   ['card-made', new RegExp('^\\+(\\d+) (.+?)( \\(.+\\))?$'), 'card', null, m => isCard(m[2])],
-  ['card-encore', /^\+(\d+) Encore!$/, 'card', 'sgdencore'],
+  ['card-encore', /^\+(\d+) Reprise$/, 'card', 'sgdencore'],
   ['card-encret', /^(\d+) Encore cards? returns?$/, 'card'],
   ['card-returns', /^(.+) returns$/, 'card', null, m => isCard(m[1])],
   ['card-back', /^(Returns!|Refrain!)$/, 'card'],

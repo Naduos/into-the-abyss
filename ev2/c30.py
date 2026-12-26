@@ -1418,4 +1418,11 @@ for _a, _b in (
 ): assert s.count(_a) == 1, ('zufallsziel', s.count(_a), _a); s = s.replace(_a, _b)
 _a = "    if(tok !== pvToken) return;\n  }\n  if(tok !== pvToken || !DRAG.active) return;"; assert s.count(_a) == 1, ('zufallsziel', s.count(_a))
 s = s.replace(_a, "    if(tok !== pvToken) return;\n    if(sd == null && zz){ for(const o of [res, hurt, hurtBy, healT]) for(const k in o) delete o[k]; heal0 = null; seeds = S12(); si = -1; }   /* Zufallsziel entdeckt: mit mehreren Verlaeufen neu */\n  }\n  if(tok !== pvToken || !DRAG.active) return;")
+# kwspalten (26.12.): passen die Begriffs-Kaesten nicht untereinander ins Bild, stehen sie in zwei Spalten
+for _a, _b in (
+  ("const w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - w - 20;", "let w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - w - 20;"),
+  ("const toRight = right + w < 1270;\n  box.style.left", "let toRight = right + w < 1270;\n  box.style.left"),
+  ("const [bh0, bw0] = window.kwMass ? kwMass(box, w, list) : [box.offsetHeight, box.offsetWidth || w];", "let [bh0, bw0] = window.kwMass ? kwMass(box, w, list) : [box.offsetHeight, box.offsetWidth || w];\n  if(bh0 > 708 && list.length > 2){ box.classList.add('kw2'); w = 510; const li = (r.left - sr.left) / k - 24, re = 1276 - right; toRight = re >= w || re >= li; left = li - w + 4; box.style.left = (toRight ? right : Math.max(4, left)) + 'px'; bh0 = box.offsetHeight; bw0 = box.offsetWidth || w; }"),
+): assert s.count(_a) == 1, ('kwspalten', s.count(_a), _a); s = s.replace(_a, _b)
+s = s.replace('</head>', '<style>#kwPanel.kw2{display:block;width:510px;columns:2;column-gap:10px}#kwPanel.kw2 .kw{break-inside:avoid;margin-bottom:5px}</style></head>', 1)   # kwspalten
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'heldhover.js').read() + '\n</script>' + s[_i:]   # 26.12.: Hover-Fläche der Helden bleibt am Platz

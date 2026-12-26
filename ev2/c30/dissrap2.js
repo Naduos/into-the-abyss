@@ -48,7 +48,7 @@ for(const k of ['drcleanver', 'drtriple', 'drshots', 'drroyal', 'drrapsheet', 'd
 /* ---------------- Status (Powers) ---------------- */
 Object.assign(STATUS, {
   drShots:   {icon:'drShotsIcon', tip:n => `Shots Fired: whenever you apply a debuff to an enemy, also apply it to ${n} other random enem${n > 1 ? 'ies' : 'y'} (stacks add up). The copy does not copy again.`},
-  drRoyal:   {icon:'drRoyalIcon', tip:(n, u) => `Royalties: whenever you trigger Ovation, Shutdown or Tumult (also through Encore!), gain ${n} Energy${u && u.drRoyalDraw ? ` and draw ${u.drRoyalDraw} card${u.drRoyalDraw > 1 ? 's' : ''}` : ''}. At most ${DR_ROYAL_CAP} Energy per turn from Royalties in total, however many you play (stacks add up).`},
+  drRoyal:   {icon:'drRoyalIcon', tip:(n, u) => `Royalties: whenever you trigger Ovation, Shutdown or Tumult (also through Reprise), gain ${n} Energy${u && u.drRoyalDraw ? ` and draw ${u.drRoyalDraw} card${u.drRoyalDraw > 1 ? 's' : ''}` : ''}. At most ${DR_ROYAL_CAP} Energy per turn from Royalties in total, however many you play (stacks add up).`},
   drHypeMan: {icon:'drHypeManIcon', tip:(n, u) => `Hype Man: at the start of your turn, each hero loses ${n} stacks of a random debuff. Gain ${(u && u.drHypeCh) || 1} Hype for each debuff that is fully removed (stacks add up).`},
   drAppl:    {icon:'drApplIcon', locked:true, tip:n => `Clean Version: you applied ${n} debuff stack${n > 1 ? 's' : ''} this round (also from Shutdown and Shots Fired). Resets at the start of your turn.`},
 });
@@ -57,7 +57,7 @@ try { LOCKED_BUFFS.add('drAppl'); ['drShots', 'drRoyal', 'drHypeMan', 'drAppl'].
 GLOSS_STATUS.push(
   ['sgHypeIcon', 'Hype', 'Diss Rapper: the cheering side of the crowd. Gaining 1 Hype gives 1 Cheer (Ovation at 10, Tumult with Boo). The Hype side of a Choose card is for heroes.'],
   ['drShotsIcon', 'Shots Fired', 'Diss Rapper power: whenever you apply a debuff to an enemy, also apply it to other random enemies. Stacks add up. The copy does not copy again, and Shutdown and Cancel Culture are not copied.'],
-  ['drRoyalIcon', 'Royalties', 'Diss Rapper power: whenever you trigger Ovation, Shutdown or Tumult (also through Encore!), gain Energy. At most 2 Energy per turn from Royalties in total, however many you play.'],
+  ['drRoyalIcon', 'Royalties', 'Diss Rapper power: whenever you trigger Ovation, Shutdown or Tumult (also through Reprise), gain Energy. At most 2 Energy per turn from Royalties in total, however many you play.'],
   ['drHypeManIcon', 'Hype Man', 'Diss Rapper power: at the start of your turn, each hero loses stacks of one random debuff. Every debuff that is fully removed gives Hype. A debuff that only loses some stacks gives nothing.'],
   ['drApplIcon', 'Debuffs applied', 'Counts the debuff stacks the Diss Rapper applied this round, including Shutdown and Shots Fired copies. Clean Version cleanses one stack per counted stack. Resets at the start of his turn.'],
 );
@@ -179,7 +179,7 @@ function drStrip(h, t){                                              // Exposed:
             else drNote('Exposed', `${histName(t)}: nothing to remove`, h); }
           add = r.dmg;
         }
-        amount = h.status.sgOvation ? Math.round(amount + (add - 1) * 1.5) : amount + add - 1;     // Grund-dmg 1 entfaellt; Ovation wirkt auch auf den Stapel-Schaden
+        amount = h.status.sgOvation ? Math.round(amount + (add - 1) * sgOvMul(h)) : amount + add - 1;     // Grund-dmg 1 entfaellt; Ovation wirkt auch auf den Stapel-Schaden
         if(amount < 0) amount = 0;
       }
     } catch(e){ console.error(e); }

@@ -31,6 +31,7 @@ Diese Regeln gelten automatisch für jeden neuen Buff (Arbeitsregel 18): Zahlen 
 - Nachtrag 10.12.: Bulwark-Werte auf 40/50/60/70 % gesenkt (vorher 40/60/80/100).
 - Nachtrag 13.12.: Plaguedoctor (Wasting Sickness, Tainted, Endless Plague neu), Gladiator (Testudo, Unbreachable). Aus den Bugtests (/tmp/pdrework, /tmp/gladbuild) abgeleitet.
 - Nachtrag 17.12.: Diss Rapper (Shots Fired, Royalties, Hype Man). Aus dem Einbau-Test (/tmp/dissimpl/tests.md) abgeleitet.
+- **Ovation** (`sgOvation`): +50 % Schaden je Auslösung in derselben Runde, addiert sich (26.12.)
 - Nachtrag 19.12.: Knockout: I Knock You Out verdoppelt Might/Guard um höchstens +15; der Fury-Bonus ab 15/20 ist kein Extra-Schlag mehr, sondern +60 %/+120 % Schaden auf dem Counter Punch.
 
 ## Acolyte

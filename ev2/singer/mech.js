@@ -90,7 +90,7 @@ function sgStrike(a, e, amount, o = {}){
   const pa = S.actor; S.actor = o.credit || a;   // credit: Schaden (Stats, Lifesteal) zaehlt beim Verursacher der Mechanik, Boni kommen von a
   if(o.buffs){ amount += a.status.might || 0; if(a.status.strength) amount += a.status.strength; }
   if(o.star) amount += sgStarBonus(a);
-  if(a.status.sgOvation) amount = Math.round(amount * 1.5);
+  if(a.status.sgOvation) amount = Math.round(amount * sgOvMul(a));
   if(e.status.mark) amount = Math.round(amount * (1 + e.status.mark / 100));
   if(a.status.weak) amount = Math.round(amount * WEAK_MULT);
   const dealt = dealDamage(e, Math.max(0, amount));
@@ -151,6 +151,7 @@ async function sgTumult(h, nForced){
     await sleep(PREVIEW ? 0 : n > 8 ? 90 : 150);
   }
 }
+const sgOvMul = h => 1 + .5 * (+(h.status || {}).sgOvation || 0);   // 26.12.: mehrere Ovations in einer Runde addieren sich (+50 % je Ausloesung)
 async function sgOvation(h){
   sgS(h).last = {k:'ovation'}; sgCurtArm(h);
   sgSnd('sgovation'); sgFx(() => sgOvationFx(h));
@@ -344,7 +345,7 @@ krHit = function(h, s, t, K, amount){
   if(K && K.atk && h && h.hero){ const b = sgStarBonus(h); if(b) amount += b; }
   amount = _sgHit(h, s, t, K, amount);
   if(K && K.atk && K.sgCrit3 && !K.crit && sgEnemyDebuffKeys(t).length >= 3){ amount *= 2; sgFloat(t, 'CRIT!', 'crit-f'); K.crit = true; }
-  if(K && K.atk && h && h.status && h.status.sgOvation) amount = Math.round(amount * 1.5);
+  if(K && K.atk && h && h.status && h.status.sgOvation) amount = Math.round(amount * sgOvMul(h));
   if(h && h.spec === 'dissrapper' && s.ax && s.ax.sgPerDebuff) amount += s.ax.sgPerDebuff * sgEnemyDebuffKeys(t).length;
   return amount;
 };
@@ -649,13 +650,13 @@ function sgCurtGive(h){
   let n = 0;
   for(let k = 0; k < P; k++) for(const e of h.sgCurt){
     h.hand.push({...newCard('sgdencore'), sgGen:1, ...(e.up ? {upgraded:true} : {sgVan:1}), ...(e.foil ? {foil:true} : {})}); n++; }
-  if(n){ sgFloat(h, `+${n} Encore!`, 'gold-f'); try { histNote(`+${n > 1 ? n + ' ' : ''}Encore! to the hand (Curtain Call)`); } catch(e){} if(!PREVIEW) updateUnit(h); }
+  if(n){ sgFloat(h, `+${n} Reprise`, 'gold-f'); try { histNote(`+${n > 1 ? n + ' ' : ''}Reprise to the hand (Curtain Call)`); } catch(e){} if(!PREVIEW) updateUnit(h); }
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); if(c && c.sgVan) s.exhaust = true; return s; }; }   // erzeugtes Encore! ohne Upgrade: Vanish
 { const _cd = cardDesc;
   cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key];
     if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = isFoil(c) ? '<b class="up">Foil</b> ' : '';
-      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?next turn\./, (m, a1) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Encore! to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}`); }
+      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?next turn\./, (m, a1) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Reprise to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}`); }
     return out; }; }
 { const _sk = showKeywords;                                              // Vorschau der erzeugten Encore!-Karte (Foil/Upgrade/Vanish wie sie entsteht)
   showKeywords = function(el, c){ _sk.apply(this, arguments);
