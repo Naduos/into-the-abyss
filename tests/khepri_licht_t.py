@@ -12,7 +12,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND']); pg=await b.new_page(viewport={'width':1280,'height':720}); er=[]; pg.on('pageerror',lambda e: er.append(str(e)[:200]))
         await pg.add_init_script("try{localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],off:true,tutAsked:true,tutDone:true}))}catch(e){}")
-        await pg.goto('file://'+GAME); await pg.wait_for_timeout(2000); await pg.evaluate(START); await pg.wait_for_timeout(5000)
+        await pg.goto('file://'+GAME); await pg.wait_for_timeout(2000); await pg.evaluate("()=>{ const n=()=>[...document.querySelectorAll('button')].filter(b=>/^Got it$/i.test(b.textContent.trim())).forEach(b=>b.click()); n(); setInterval(n,150); }"); await pg.evaluate(START); await pg.wait_for_timeout(5000)
         d=await pg.evaluate(DIFF); ck('Start',d.get('d',99)<14,d)
         if OUT: await pg.screenshot(path=OUT+'sonne_vor.png')
         await pg.evaluate("()=>{ const side=document.getElementById('enemySide'), b=S.enemies.find(e=>e.boss).el; const d=document.createElement('div'); d.className='tn'; d.style.cssText='width:150px;height:150px;flex:none'; krFlip(()=>side.append(d)); }"); await pg.wait_for_timeout(3200)
