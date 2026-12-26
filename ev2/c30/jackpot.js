@@ -110,3 +110,8 @@ function jpStarFx(h, el, sp){
       if(!fast && r === 6 && d && d !== n0 && d.classList.contains('dicefx')){ d.__hold = performance.now() + 1400;
         setTimeout(() => { if(!d.isConnected) return; const sp = jpSpeed(); d.__hold = performance.now() + 700 / sp; jpStarFx(h, d, sp); try { AUDIO.sfx('thjpB'); } catch(e){} }, 560); } } catch(e){}
     return out; }; }
+/* 26.12. (Nutzer: man soll nur das Würfeln sehen, das wirklich zählt): beginnt für denselben Helden ein neuer Wurf, verschwindet der alte Würfel sofort, statt noch hinter dem neuen zu liegen */
+{ const neu = f => function(h){ const alt = [...document.querySelectorAll('body>.dicefx')].filter(d => d.__held === h), n0 = document.body.lastElementChild, out = f.apply(this, arguments);
+    try { for(const d of alt){ d.__fading = 1; d.animate([{opacity:getComputedStyle(d).opacity}, {opacity:0}], {duration:70, fill:'forwards'}); setTimeout(() => d.remove(), 70); }
+      const d = document.body.lastElementChild; if(d && d !== n0 && d.classList.contains('dicefx')) d.__held = h; } catch(e){} return out; };
+  diceAnim = neu(diceAnim); dicePairAnim = neu(dicePairAnim); const _td = thDiceAnim; thDiceAnim = neu(_td); }

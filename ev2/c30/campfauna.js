@@ -118,7 +118,8 @@ const FAUNA = window.FAUNA = (() => {
     return join([lg(0, -7, -6, p.far), lg(1, 8, -6.5, p.far, 1)], o, sw)
       + join([{w:H.tail, d:'M-9 -9Q-22 -9 -31 -4.500Q-39 0 -48 -3Q-38 3.500 -28 1Q-18 -2 -9 -2.500Z', c:p.c, in:F('M-50 0Q-28 1 -8 -5V6H-50Z', p.s, .65) + F('M-14 -10l3 5l-4 2ZM-21 -9l2.500 5l-4 1.500ZM-28 -7l2 4.500l-3.500 1Z', p.s, .8)},
         {d:'M-13 -6Q-10 -11 2 -10.500Q11 -11 14 -8Q15 -3.500 11 -2.500Q-2 -.800 -11 -2.500Z', c:p.c, in:F('M-16 -4Q0 -1.500 16 -5V2H-16Z', p.lt, .9) + F('M-8 -12l3 5.500l-4 2ZM-1 -12l3 5.500l-4 2ZM6 -12l3 5.500l-4 2Z', p.s, .8)},
-        {w:hd, d:'M8 -9.500Q14 -14.500 20 -13Q28 -11 30 -7.500Q29 -4.500 22 -4Q12 -3 8 -4Z', c:p.c, in:F('M10 -3Q20 -7.500 32 -7V0H10Z', p.lt, .9), top:L('M21 -6.200Q26 -6 29 -7', o, .9) + C(19, -10.3, 2, '#ffd45a') + C(19.5, -10.3, 1, o)}, lg(2, -8, -4.5, p.c), lg(3, 7, -5, p.c, 1)], o, sw); };
+        {w:hd, d:'M8 -9.500Q14 -14.500 20 -13Q28 -11 30 -7.500Q29 -4.500 22 -4Q12 -3 8 -4Z', c:p.c, in:F('M10 -3Q20 -7.500 32 -7V0H10Z', p.lt, .9), top:L('M21 -6.200Q26 -6 29 -7', o, .9) + C(19, -10.3, 2, '#ffd45a') + C(19.5, -10.3, 1, o)}, lg(2, -8, -4.5, p.c), lg(3, 7, -5, p.c, 1)], o, sw)
+      + F('M-16.500 -8Q-12 -8.500 -8.500 -8.600V-4.200Q-12 -3.600 -16.500 -3.600Z', p.c); };   // Schwanzansatz ohne Trennkante
 
   /* ===== Voegel im Flug: Koerper seitlich, ferner Fluegel hinten, naher vorn; Arm und Hand getrennt beweglich =====
      fl = {T, up:[[t, Stauchung], ..]} fuer SMIL oder q.H.wing(i, s) / q.H.hand(i, s) */

@@ -255,5 +255,5 @@ async function thRollPhase(h, c, s, d, K, recipient){
 /* All In: ALLES Luck ausgeben, pro Luck ein Wurf (ohne Luck-Vorteil, 1 oder 2 geben neues Luck, das bleibt) */
 C3H.thAllIn = {need:h => thLuckN(h) > 0 ? '' : 'You have no Luck', post:async (h) => {
   const n = thLuckN(h); h.thLuck = 0; if(!PREVIEW) updateUnit(h);
-  for(let i = 0; i < n; i++){ if(h.dead) break; const o = await thRoll(h, {noLuck:true}); if(o.r >= 5){ c3Energy(h, 1); drawCards(h, 1); } }
+  for(let i = 0; i < n; i++){ if(h.dead) break; if(i && !PREVIEW) await sleep(240); /* jeder zählende Wurf bleibt kurz lesbar */ const o = await thRoll(h, {noLuck:true}); if(o.r >= 5){ c3Energy(h, 1); drawCards(h, 1); } }
   if(!PREVIEW) updateUnit(h); }};
