@@ -33,6 +33,10 @@ function mgScrollBurn(svg, html){
     + `<path class="mgEc" fill="none" stroke="#e8c8ff" stroke-width="1.6" stroke-linecap="round" opacity="0"/></g>`
     + `<g class="mgFls">${FX.map(FL).join('')}</g><g class="mgAsh"></g>`;
   slot.appendChild(g);
+  /* Hand: solange die Rolle da ist, bleibt die Faust zu; erst wenn sie oben am Stab verbrannt ist, öffnet sie sich zur Kralle (26.12.) */
+  const hb = svg.querySelector('.mgHb'), hf = svg.querySelector('.mgHf'), HF = typeof EBA_ART !== 'undefined' && EBA_ART.malgrath && EBA_ART.malgrath.hand, hv = [...svg.querySelectorAll('linearGradient')].find(x => /_hv/.test(x.id));   // Element merken, nicht die Kennung: die wird später noch umbenannt
+  const hand = hb && hf && HF && hv ? v => { const h = HF(v, () => `url(#${hv.id})`); hb.innerHTML = h[0]; hf.innerHTML = h[1]; } : () => 0;
+  hand(0);
   const mt = g.querySelector('.mgT'); if(mt){ g.setAttribute('transform', mt.getAttribute('transform')); mt.removeAttribute('transform'); }   // Lage in der Hand gilt für Rolle, Flammen und Brandkante gemeinsam
   const Q = s => g.querySelector(s), mk = Q('.mgMk'), ch = Q('.mgCh'), eh = Q('.mgEh'), ec = Q('.mgEc'), gl = Q('.mgGlow'), ash = Q('.mgAsh'), fls = [...g.querySelectorAll('.mgFl')];
   const Y0 = 246, Y1 = 134, ph = Math.random() * 6;
@@ -47,13 +51,13 @@ function mgScrollBurn(svg, html){
   const sp = svg.parentNode, ar = document.getElementById('arena'), wait = [];
   if(sp && sp.classList){ sp.classList.add('mgP3', 'mgP3pre'); setTimeout(() => sp.classList.remove("mgP3pre"), 4600); setTimeout(() => sp.classList.remove("mgP3"), 6000); }
   try { for(const a of [...(sp ? sp.getAnimations() : []), ...(ar ? ar.getAnimations() : [])]){ const et = a.effect && a.effect.getComputedTiming().endTime; if(isFinite(et)) wait.push(a.finished.catch(() => 0)); } } catch(x){}
-  let go = false; const start = () => { if(go || !g.isConnected) return; go = true; mgBurnRun(g, {sp, mk, ch, eh, ec, gl, ash, fls, FX, FS, Y0, Y1, edgeY, draw, NS, OL}); };
+  let go = false; const start = () => { if(go || !g.isConnected) return; go = true; mgBurnRun(g, {sp, mk, ch, eh, ec, gl, ash, fls, FX, FS, Y0, Y1, edgeY, draw, NS, OL, hand}); };
   Promise.all(wait).then(() => setTimeout(start, 400)); setTimeout(start, 1800);   // +400 ms: Schild-Glanz aus Phase-3-Eintritt erst ausklingen lassen; Notbremse, falls eine Animation nie endet
 }
 function mgBurnRun(g, o){
-  const {sp, mk, ch, eh, ec, gl, ash, fls, FX, FS, Y0, Y1, edgeY, draw, NS, OL} = o, T = 2600, t0 = performance.now(), P = [];
+  const {sp, mk, ch, eh, ec, gl, ash, fls, FX, FS, Y0, Y1, edgeY, draw, NS, OL, hand} = o, T = 2600, t0 = performance.now(), P = [];
   const W = [7.1, 8.3, 6.4, 9.2, 7.7, 8.8], F = fls.map((_, i) => i * 1.7 + Math.random());
-  let last = 0, acc = 0, glowOn = false;
+  let last = 0, acc = 0, glowOn = false, open = 0;
   const spawn = (t, x, y, burst) => { const em = Math.random() < .58, el = document.createElementNS(NS, em ? 'circle' : 'path');
     if(em){ el.setAttribute('r', 1.1 + Math.random() * 1.1); el.setAttribute('fill', Math.random() < .35 ? '#fbf0ff' : '#c48cff'); }
     else { const s = 1.4 + Math.random() * 1.4; el.setAttribute('d', `M${-s} ${-s * .5} L${s * .8} ${-s * .7} L${s} ${s * .5} L${-s * .6} ${s * .6}Z`); el.setAttribute('fill', '#3a2a44'); el.setAttribute('stroke', OL); el.setAttribute('stroke-width', '.5'); }
@@ -76,6 +80,7 @@ function mgBurnRun(g, o){
       const e = 1 - (1 - a) * (1 - a), x = p.x + p.dx * e + p.sw * Math.sin(a * 6.28 * p.sf + p.sp), y = p.y - p.dy * e, sc = 1 - .45 * a;
       p.el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(p.r * e).toFixed(1)}) scale(${sc.toFixed(3)})`);
       p.el.setAttribute('opacity', (mgSm(0, .12, a) * (1 - mgSm(.5, 1, a)) * (p.em ? 1 : .85)).toFixed(3)); }
+    if(open < 1 && t > 1600){ open = mgSm(1600, 2060, t); hand(open); }
     if(!glowOn && t > 1450){ glowOn = true; if(sp) sp.classList.remove('mgP3pre'); setTimeout(() => sp && sp.classList.remove('mgP3'), 1400); }   // Phase-3-Leuchten weich an, waehrend die Asche steigt
     if(t < T) requestAnimationFrame(step); else g.remove(); };
   requestAnimationFrame(step);
