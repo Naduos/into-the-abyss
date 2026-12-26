@@ -810,7 +810,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Double, No Triple | ko_triple | Epic | 4,8 | vorn | ein Schlag, noch einer, und der dritte kommt als Fächer aus drei Riesenfäusten | 2. Durchgang |
 | Unleash | ko_unleash | Epic | 4,8 | vorn | Ketten halten beide Handgelenke und die Brust; er reißt die Arme auseinander, die Glieder ziehen sich lang, und dann bersten alle Ketten |  |
 | Unbreakable Will | unbreakable | Legendary | 4,8 | geteilt | ein Felsblock kracht auf seine Hände und drückt ihn in die Knie; er zittert, stemmt sich hoch, und der Fels bricht über ihm entzwei |  |
-| Counter Punch | knockout | Legendary | 4,8 | geteilt | bestehender flammender Counter Punch, unverändert (freigegeben) |  |
+| Counter Punch | knockout | Legendary | 4,8 | geteilt | 26.12. neu: Feuerkugel über dem Kopf sammeln und schlagen, rot offensiv, blau defensiv, fünf Stufen nach Schaden |  |
 | Come and Get It | ko_comeget | Legendary | 4,8 | geteilt | der ganze Ring klappt um die Gruppe auf, Scheinwerfer an, er winkt sie alle zu sich und steckt jeden Schlag weg |  |
 | I Knock You Out | ko_knockyou | Legendary | 4,8 | geteilt | hinter ihm wächst er selbst als goldener Riese und führt jeden Schlag mit; der letzte wirft Sterne |  |
 | Last Resort | ko_lastresort | Legendary | 4,8 | geteilt | letzter Ausweg: er schlägt die Scheibe des roten Notfallkastens ein, zieht die brennende Faust heraus und rammt sie in den Boden, der Riss läuft zu allen Gegnern | v3 (c55fc576): das Feuer umschließt auch große Gegner |

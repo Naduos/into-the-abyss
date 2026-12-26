@@ -174,7 +174,7 @@ const SR_Q = new Set();   /* 19.12.: Breitenmessung je Einheit in einem rAF gebu
 function sbFit(u){
   if(!u || !u.el || SR_Q.has(u)) return;
   if(!u.el.style.getPropertyValue('--srw')) u.el.style.setProperty('--srw', srRowW(u) + 'px');
-  /* 27.12.: erst alle Breiten lesen, dann schreiben (vorher ein erzwungenes Layout je Figur) */
+  /* 26.12.: erst alle Breiten lesen, dann schreiben (vorher ein erzwungenes Layout je Figur) */
   SR_Q.add(u); if(SR_Q.size === 1) requestAnimationFrame(() => { const L = [...SR_Q].map(u => { try { const b = u.el && u.el.querySelector(':scope > .bars'); return [u, b ? b.offsetWidth : 0]; } catch(e){ return [u, 0]; } }); SR_Q.clear(); let st = 0;
     for(const [u, w] of L) try { if(!u.el) continue; if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); u.el.style.setProperty('--srb', w + 'px'); updateUnit(u); } srFit(u); if(u.hero) st = 1; } catch(e){}
     if(st) try { srStackFit(); } catch(e){} });

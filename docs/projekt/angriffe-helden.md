@@ -147,7 +147,7 @@ Alt: gesehen. Neu: `ev2/c30/hero_atk/brawler.js` . Video: `bilder/pruefung/angri
 
 | Subklasse | D | Angriff | Note alt | Neu | Note neu |
 |---|---|---|---|---|---|
-| Knockout Champion | 190, Durchbohren +190 | Counter Punch | 2,6 | Flammender Schlag: tief in die Hocke, die Faust entzündet sich, langer Ausfallschritt mit Flammenschweif, Feuer hinter und vor dem Gegner (Gesicht frei), die andere Hand tief in der Deckung, Bodenring, Brandfleck, die Faust dampft aus; drei Größen ab 10, 15 und 20 Fury (oder doppelter Schaden = größte), Folgeschläge kleiner und kürzer, Riesen tiefer getroffen | 4,8 |
+| Knockout Champion | 190, Durchbohren +190 | Counter Punch | 4,8 | 26.12. neu: Er sammelt eine Feuerkugel über dem Kopf und schlägt sie dem Gegner entgegen. Rot bei offensiver, blau bei defensiver Spielweise, orange solange keine gewählt ist. Fünf Stufen nach Schaden, je Stufe 180/300/430/560/720 ms mehr Vorlauf; bei mehreren Zielen oder Treffern verbraucht jeder Treffer seine eigene Kugel. Solange die Kugel hängt, blendet seine Anzeige auf 14 % ab | 4,8 |
 | | | Kombination | 2,6 | Gerade, linker Haken, Körpertreffer aus der Hocke, linker Aufwärtshaken, Schwinger. Der Gegner kippt je nach Schlag anders | 4,8 |
 | | | K.O. (das Ziel stirbt am ersten Schlag) | 2,6 | Taucht ab, Aufwärtshaken mit dem ganzen Körper, der Gegner hebt ab | 4,9 |
 | | | Überladen (ab 15 Fury, All-In) | 2,6 | Der Arm kreist zweimal, dann der Hammer von oben, Riss im Boden | 4,7 |
@@ -362,3 +362,8 @@ Prüfen
 7. Gelöscht: `ATK_DEFS` von templar, barbarian, gladiator, `AXS.cross`, `AXS.crack`, `AXS.spear`, `AXS_OATH`, CSS `.ax-band.rough`, rotes Wut-Glühen und Überkopf-Hieb des Barbarian (`fx5.py`, `barbfx.py`). `bb5Pose` und `H5A` gab es im Spiel schon nicht mehr.
 8. Bleibt, weil sonst genutzt: `AXS.axe` (Kartenbilder der Schreie, `warcry.js`), Klänge `atk:axe`, `atk:spear`, `atk:hammer` (Gegnerangriffe, Soulforger). Das Ommathra-Echo nutzt die alten Einträge nicht.
 9. Prüfung: `GAME=neu.html GAME_OLD=alt.html python3 tests/hero_atk_t.py [zeit|sonder|bosse|mem] [Subklasse]` vergleicht Schaden und Trefferzeit mit einer älteren Fassung.
+
+## Rechenlast (26.12.)
+- `takt.js`: alle SMIL-Bewegungen und das Glimmen der Hintergründe laufen als `transform`/`opacity` auf der Grafikkarte. Ein einziges Teil im 30er-Takt ließ sonst den ganzen Hintergrund je Schritt neu rastern (766 statt 101 Kacheln je Sekunde).
+- `figbild.js`: Heldenbilder liegen als PNG in der Browser-Datenbank `ita-figbild` (höchstens 160 MB, Ältestes fällt heraus). Der Schlüssel enthält eine Prüfsumme der Zeichnung, Randlichter zählen nur grob. Beim Kartenspielen wacht nur der handelnde Held (und sein Ziel) auf.
+- Gemessen alt gegen neu, je 4 Kämpfe: Ruckler über 34 ms beim Kartenspielen 89 zu 68, Prozessorlast in Ruhe rund 9 % niedriger, beim Spielen fast gleich.

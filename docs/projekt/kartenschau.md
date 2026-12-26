@@ -12,4 +12,4 @@ Seite, auf der man jede Karte jeder Klasse und jeden Angriff jedes Gegners mit d
 **Von selbst dabei:** Klassen, Subklassen, Karten, Seltenheiten, Bilder, Animationen (gelesen aus `SPECS`, `CARDS`, `CARD_ART`); Follow-up-, Spirit- und andere Spezialkarten, Gifts; Biome, Gegner, Diener, Elites, Bosse mit Phasen und ihre Angriffe (`BIOMES`, `BT`, `BE`, `MINIONS`, `BIOME_BOSSES`, `BOSS_PHASES`, Angriffe aus `moves` bzw. über viele Züge aus `ai`); Hintergründe (`BIOME_VARS`).
 **Von Hand in `tools/anim_viewer/bridge.js`:** Event-Gegner mit eigener Vorlage (wie `SMITH`, `EV_DEMON`) in `FL`, Sonderbühnen in `BGX`, `FORMS` + `FORM` für Helden mit mehreren Formen oder Stufen (der Test meldet fehlende), `NEED` für Karten, die ohne Vorbedingung nichts tun (z. B. Schaden gleich Block).
 
-Stand: 25.12.2026, Commit 7f77d24a (= Version 0.9.27): neue Klänge, sparsamere Animationen, Wolfsrudel des Druiden repariert
+Stand: 26.12.2026, Commit 677502d8 (= Version 0.9.31): neuer Counter Punch, Malgrath mit gleich langen Armen
