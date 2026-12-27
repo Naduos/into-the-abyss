@@ -114,7 +114,7 @@ function anfFillGrid(grid, ev, cur){
       el.classList.add('pickable'); w.classList.add('can');
       w.insertAdjacentHTML('beforeend', `<button class="anf-tag b-no" tabindex="-1">${ANF_HAMMER}Upgrade</button>`);
       el.onclick = () => showUpgradePreview(c, () => { const oe = makeCard(c); dispatch({t:'ev', op:'forge', h:cur.id, card:c.id, stat:'up'});
-        gxUpgradeFx(oe, () => { const nc = cur.deck.find(x => x.id === c.id); return nc && nc.upgraded ? makeCard(nc) : null; }); });
+        gxUpgradeFx(oe, () => { const nc = ((S.heroes[cur.id] || cur).deck || []).find(x => x.id === c.id); return nc && nc.upgraded ? makeCard(nc) : null; }); });
     } else w.classList.add('vo');
     { const tg = w.querySelector('button.anf-tag'); if(tg) tg.onclick = ev => { ev.stopPropagation(); el.click(); }; }   // 20.12.: Knopf unter der Karte ist selbst klickbar
     grid.appendChild(w);
@@ -147,9 +147,9 @@ function anfRender(ev){
   put('.anf-tabs', anfTabs(ev, hs, cur));
   put('.anf-info', anfInfo(ev, cur));
   const grid = root.querySelector('.anf-grid'), sc = root.querySelector('.anf-scroll'), gk = anfGridKey(ev, cur);
-  if(grid._k !== gk){
+  if(grid._k !== gk || grid._cur !== cur){   // 27.12.: auch neu, wenn der Spielstand neu geladen wurde (neue Heldenobjekte), sonst haengen die Karten an alten Daten
     const sameHero = grid._hero === (cur && cur.id), top = sc.scrollTop;
-    anfFillGrid(grid, ev, cur); grid._k = gk; grid._hero = cur && cur.id;
+    anfFillGrid(grid, ev, cur); grid._k = gk; grid._hero = cur && cur.id; grid._cur = cur;
     grid.classList.toggle('anf-in', !sameHero);
     sc.scrollTop = sameHero ? top : 0;
   }
