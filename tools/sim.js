@@ -9,16 +9,22 @@ let [,, file, seed0S, nS, partyS, specS, out] = process.argv;
 const JOBS = seed0S === 'jobs' ? fs.readFileSync(nS, 'utf8').trim().split('\n').map(l => l.split(' ')) : null;
 let html = fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, '');
 const LITE = process.env.SIM_LITE !== '0';
-if(LITE){ const A = /function updateUnit\(u\)\{ if\(PREVIEW\) return;\s*dmSyncTaunted\(u\);\s*if\(u\) setTimeout\(\(\) => syncRage\(u\), 0\);\s*const el = u\.el; if\(!el\) return;/; if(A.test(html)) html = html.replace(A, m => m + '\n  if(window.SIM_LITE) return;'); else process.stderr.write('SIM_LITE: updateUnit-Muster fehlt, langsamer Modus\n'); }   // 15.12.: Muster ohne feste Einrückung (shrink_svg entfernt sie)
+if(LITE){ const A = /function updateUnit\(u\)\{ if\(PREVIEW\) return;\s*dmSyncTaunted\(u\);\s*if\(u\) (?:setTimeout\(\(\) => syncRage\(u\), 0\)|rageSpaet\(u\));\s*const el = u\.el; if\(!el\) return;/; if(A.test(html)) html = html.replace(A, m => m + '\n  if(window.SIM_LITE) return;'); else process.stderr.write('SIM_LITE: updateUnit-Muster fehlt, langsamer Modus\n'); }   // 15.12.: Muster ohne feste Einrückung (shrink_svg entfernt sie)
 if(LITE){ const A = 'function refreshUI(){ if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, A + '\n  if(window.SIM_LITE){ heroList().forEach(updateUnit); return; }'); }   // Kopfzeile/Hand/Knöpfe neu zeichnen entfällt, die Status-Abgleiche in updateUnit bleiben
 { const A = 'function citPlaceRider(){\n  try { if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, 'function citPlaceRider(){\n  try { if(PREVIEW || window.SIM_LITE) return;'); }   // Reiter-Platzierung (Grimhorn): nur Layout, getComputedStyle je Frame (in jsdom Minuten pro Zug)
 const BOT2 = process.env.SIM_BOT === '2';
 const errs = [];
 const vc = new VirtualConsole();
 vc.on('error', (...a) => errs.push(a.map(x => x && x.stack ? x.stack.split('\n').slice(0,3).join(' | ') : String(x)).join(' ').slice(0, 400)));
-vc.on('jsdomError', e => { if(!/Not implemented/.test(e.message)) errs.push('JSDOM ' + e.message.slice(0, 300)); });
+vc.on('jsdomError', e => { if(!/Not implemented/.test(e.message)) errs.push('JSDOM ' + e.message.slice(0, 300) + (e.detail && e.detail.stack ? ' | ' + String(e.detail.stack).split('\n').slice(1, 4).join(' | ').slice(0, 300) : '')); });
 let dom, w;
-const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse(win){ require('./jsdom_stub.js')(win);   // jsdom kennt keine Web Animations
+const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse(win){ require('./jsdom_stub.js')(win);
+  { const P = win.SVGElement.prototype, M = () => ({a:1, b:0, c:0, d:1, e:0, f:0, inverse(){ return M(); }, multiply(){ return M(); }, translate(){ return M(); }, scale(){ return M(); }, rotate(){ return M(); }});   // 27.12.: Bildmasse fuer die Angriffs-/Kartenanimationen, sonst bricht der Gegnerzug mit einem Fehler ab
+    const vb = {get(){ const [x, y, width, height] = (this.getAttribute('viewBox') || '0 0 100 100').split(/[ ,]+/).map(Number); return {baseVal:{x, y, width, height}, animVal:{x, y, width, height}}; }, configurable:true};
+    if(!('viewBox' in P)) Object.defineProperty(P, 'viewBox', vb);
+    for(const n of ['getBBox', 'getScreenCTM', 'getCTM']) if(!P[n]) P[n] = n === 'getBBox' ? () => ({x:0, y:0, width:10, height:10}) : M;
+    if(!P.getPointAtLength){ P.getPointAtLength = () => ({x:0, y:0}); P.getTotalLength = () => 10; }
+    if(!P.createSVGPoint) P.createSVGPoint = () => ({x:0, y:0, matrixTransform(){ return this; }}); }   // jsdom kennt keine Web Animations
   win.Element.prototype.animate = function(){ const a = {onfinish:null, oncancel:null, cancel(){}, finish(){}, play(){}, pause(){}, reverse(){}, playbackRate:1, currentTime:0, effect:null}; a.finished = Promise.resolve(a); setTimeout(() => { if(a.onfinish) a.onfinish(); }, 0); return a; };
   win.Element.prototype.getAnimations = function(){ return []; }; win.document.getAnimations = () => [];
 } });
@@ -48,13 +54,15 @@ w = dom.window;
     const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
     w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo', difficulty:${JSON.stringify(process.env.SIM_DIFF || 'normal')}, diffMods:${JSON.stringify((process.env.SIM_MODS || '').split(',').filter(Boolean))}, meta:${JSON.stringify(JOBS && JOBS[r][3] ? JSON.parse(JOBS[r][3]) : (process.env.SIM_META ? JSON.parse(process.env.SIM_META) : {}))}})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
     await idle();
-    let steps = 0, stuck = false, limit = null; const bio = [];
+    let steps = 0, stuck = false, limit = null, nullN = 0; const bio = [];
     const t0 = Date.now(); let tLast = t0;
     while(steps < 20000){
       if(steps % 100 === 0 && steps){ const t = Date.now(); prog(`seed${seed} step${steps} room${w.eval('S.room')} ${((t - tLast) / 1000).toFixed(1)}s/100 total ${Math.round((t - t0) / 1000)}s`); tLast = t; }
       if((Date.now() - t0) / 1000 > MAX_SEC){ limit = 'time'; break; }
       if(MAX_ROOM && w.eval('S.room || 0') >= MAX_ROOM){ limit = 'room'; break; }
       const a = await w.eval(`Promise.resolve(botStep(${specS.includes(',') ? '[' + specS + ']' : +specS})).then(x => JSON.stringify(x === undefined ? null : x))`);
+      if(a === 'null' && /^(enemy|fight|player)$/.test(w.eval('S.phase')) && nullN < 400){ nullN++; await new Promise(r => setTimeout(r, 25)); await idle(); continue; }   // das Spiel wartet kurz per Timer (Anzeige), obwohl busy() frei ist: bis zu 10 s weiter fragen
+      if(a !== 'null') nullN = 0;
       if(a === 'null'){ try { prog(`seed${seed} botStep=null in Phase ${w.eval('S.phase')} Raum ${w.eval('S.room')} Event ${w.eval('S.event ? S.event.type + "/" + S.event.stage : "-"')}`); } catch(e){} break; }
       if(process.env.SIM_TRACE) fs.writeFileSync(process.env.SIM_TRACE, 'apply ' + a + '\n' + w.eval(`(()=>{ try { const a = ${a}; const h = S.heroes[a.h]; const c = h && h.hand.find(x => x.id === a.card); return c ? c.key + ' ' + JSON.stringify(stats(c)).slice(0,300) : ''; } catch(e){ return '' } })()`) + '\n' + w.eval('JSON.stringify({room:S.room, round:S.round, ph:S.phase, E:(S.enemies||[]).map(e=>[e.name,e.elk,e.hp,e.dead,e.intent&&e.intent.name,Object.keys(e.status||{}).join(",")]), H:heroList().map(h=>[h.spec,h.hp,h.dead,h.turnDone,Object.keys(h.status||{}).join(",")])})'));
       w.eval(`botApply(${a})`); steps++;
