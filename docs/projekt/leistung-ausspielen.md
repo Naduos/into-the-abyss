@@ -1,3 +1,24 @@
+# Stand 27.12. nachts (0.9.37): Ziel unter 0,8 % erreicht
+
+4er-Koop auf Windows, Bilder über 20 ms, Browser-Ordner bleibt erhalten wie im echten Spiel (`PROFIL=name`, drei Runden im Wechsel):
+
+| | 0.9.36 | 0.9.37 |
+|---|---|---|
+| Host früh | 0,19 % | 0,11 % |
+| Gast früh | 0,25 % | 0,13 % |
+| Host spät (viele Powers) | 0,24 % | 0,33 % |
+| Gast spät | 0,22 % | 0,20 % |
+
+Über 30 ms: keines mehr. Spät ist der Unterschied Messstreuung.
+
+**Wichtigste Erkenntnis:** Die letzten langen Lücken kommen nicht aus dem Spielcode, sondern aus dem Grafikprozess (`skgpu::graphite::CommandBuffer::addRenderPass` wartet auf das Übersetzen neuer Shader), jedes Mal, wenn ein Effekt zum allerersten Mal erscheint. Das Spiel speichert sie in `user://webview` (`GPUPersistentCache/DawnGraphiteCache`). Messungen mit leerem Wegwerfprofil zeigen deshalb den allerersten Start (früh ~0,5 %, spät 0,8–1,3 %). Immer mit `PROFIL=…` messen und den ersten Lauf verwerfen.
+
+**Eingebaut:** Haltung der Figuren als Zahlen statt Text (`FIGMAL.setzeT`), Vorfahren je Bild nur einmal messen, zweite Änderung derselben Einheit im selben Bild wird zusammengefasst (`eilig` in sparsam.js), gezogene Karten werden einzeln je Bild vorbereitet (`cbDrawFx`). Speichermüll je 12 Karten 328 → 262 MB.
+
+**Event-Hintergründe (`ev2/c30/evbg/`):** alle 12 im Kampf 0 bis 0,4 %, Kampfstart wie die Biom-Hintergründe oder schneller.
+
+---
+
 # Ruckler beim Ausspielen (Windows-Messung 26.12., nach 0.9.32)
 
 **Wichtig:** Unter WSL ist die Grafikkarte der Engpass, auf dem echten Windows-PC der Hauptthread. Maßgeblich ist Windows-Edge (gleiche Engine wie die exe). Die ältere Linux-Messung steht unten; ihre Liste „verworfen“ gilt nur eingeschränkt.

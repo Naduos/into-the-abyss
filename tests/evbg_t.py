@@ -15,6 +15,9 @@ async def main():
             await asyncio.sleep(2.2)
             for k, pg in S.items():
                 x = await pg.evaluate(LES)
+                for _ in range(24):   # Nebenprozess braucht unter Last laenger
+                    if x['an']: break
+                    await pg.wait_for_timeout(250); x = await pg.evaluate(LES)
                 if x['wand'] != soll or (soll and (x['boden'] != x['soll'] or x['css'] < 400)) or (not soll and x['biom'] != 'citram') or not x['an']: bad.append((n, k, x))
             for pg in S.values(): await pg.evaluate("()=>{ S.evFight=null; S.arena=null; S.special=null; S.room++; _seed=5; startFight('normal'); }")
             await asyncio.sleep(1.2)

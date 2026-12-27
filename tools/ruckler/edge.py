@@ -3,8 +3,10 @@ import subprocess,http.server,threading,json,re,sys,os
 sys.path.insert(0,'/home/claude/dev/tests'); _a=sys.argv; sys.argv=['x']; import takt_alle_t as T; sys.argv=_a
 PS='/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe'
 def ps(c,t=40): return subprocess.run([PS,'-NoProfile','-Command',c],capture_output=True,text=True,errors="replace",timeout=t).stdout
+# PROFIL=name: fester Browser-Ordner wie im echten Spiel (user://webview), damit schon uebersetzte Zeichenprogramme (Shader) erhalten bleiben; sonst jedes Mal leer = allererster Start
 def start(port,args=''):
-    L=ps(f"$d=Join-Path $env:TEMP ('ita-mess-'+[guid]::NewGuid()); New-Item -ItemType Directory $d | Out-Null; $p=Start-Process -PassThru -FilePath 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe' -ArgumentList '--headless=new','--no-first-run','--mute-audio','--window-size=1920,1080',('--user-data-dir='+$d+'\\p'),'--host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE localhost\"',{args}'http://localhost:{port}/s.html'; Write-Output $p.Id; Write-Output $d").split('\n'); return L[0].strip(),L[1].strip()
+    PROF="(Join-Path $env:TEMP 'ita-profil-%s')"%os.environ['PROFIL'] if os.environ.get('PROFIL') else "$d+'\\p'"
+    L=ps(f"$d=Join-Path $env:TEMP ('ita-mess-'+[guid]::NewGuid()); New-Item -ItemType Directory $d | Out-Null; $p=Start-Process -PassThru -FilePath 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe' -ArgumentList '--headless=new','--no-first-run','--mute-audio','--window-size=1920,1080',('--user-data-dir='+{PROF}),'--host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE localhost\"',{args}'http://localhost:{port}/s.html'; Write-Output $p.Id; Write-Output $d").split('\n'); return L[0].strip(),L[1].strip()
 def ende(pid,d): ps(f"taskkill /PID {pid} /T /F | Out-Null; Start-Sleep 1; if('{d}' -like '*\\ita-mess-*'){{ Remove-Item -Recurse -Force '{d}' -ErrorAction SilentlyContinue }}")
 AUTO="<script>"+T.SEED+"localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],off:true,tutAsked:true,tutDone:true}));</script>"
 def server(html,js,port):

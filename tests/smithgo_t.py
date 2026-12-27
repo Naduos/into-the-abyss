@@ -12,7 +12,7 @@ async def runde(S, klick):
     if OUT:
         for k, pg in S.items(): await pg.screenshot(path=f'{OUT}/smith_{k}_waehrend.png')
     if klick: await H.mouse.click(640, 340)
-    await H.wait_for_timeout(10500 if not klick else 5000); R = {}
+    await H.wait_for_timeout(10500 if not klick else 8500); R = {}
     for k, pg in S.items():
         z = await pg.evaluate("()=>{ clearInterval(__zi); return __z; }"); k0 = next((x for x in z if x[1] != 'event'), None); weg = next((x for x in z if not x[2]), None); an = [x[0] for x in z if x[3] or x[4]]
         R[k] = dict(kampf=k0 and k0[0], weg=weg and weg[0], anzeige_ende=an[-1] if an else None, start=z[0][0], gegner=await pg.evaluate("()=>S.enemies.map(e=>e.key||e.name).join()"), hash=await pg.evaluate("stateHash()"), smith=await pg.evaluate("S.event&&S.event.smith"))
