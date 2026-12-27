@@ -29,7 +29,7 @@ JS = r"""async ([BEFORE]) => {
     let el; try { el = makeCard(c); } catch(e){ res.push({k, vl, err:'makeCard ' + e}); continue; }
     el.style.position = 'fixed'; el.style.left = '500px'; el.style.top = '200px'; document.getElementById('stage').appendChild(el);
     hideKeywords(); try { SK(el, c); } catch(e){ res.push({k, vl, err:'' + e}); el.remove(); continue; }
-    const shown = [...document.querySelectorAll('#kwPrev .kwpt')].map(e => e.textContent.replace(/^[^:]*:\s*/, ''));
+    let shown = [...document.querySelectorAll('#kwPrev .kwpt')].map(e => e.textContent.replace(/^[^:]*:\s*/, '')); if(shown.join() === 'Creates one of these') shown = [...document.querySelectorAll('#kwPrev .card .cname')].map(e => e.textContent.trim());
     const exp = expect(c).map(q => CARDS[q].name); const gift = /Tailored Gift/.test(strip(cardDesc(c)));
     const miss = exp.filter(n => !shown.includes(n)), giftOk = !gift || shown.some(n => /^Gift/.test(n) || Object.values(GIFT_BY_SPEC).some(g => CARDS[g] && CARDS[g].name === n));
     res.push({k, spec:CARDS[k].spec || '', vl, exp, shown, miss, giftOk, cards:document.querySelectorAll('#kwPrev .card').length, up:[...document.querySelectorAll('#kwPrev .card')].map(e => e.className)});

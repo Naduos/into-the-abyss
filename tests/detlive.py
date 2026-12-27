@@ -61,7 +61,7 @@ async def run(b, k, specs, errs):
     ok = bad is None and len(ssA) == len(ssB) and len(ssA) >= 10
     print(f'Konfig {k + 1} {specs}: {len(ssA)}/{len(ssB)} Aktionen ->', 'SAME' if ok else 'DIFF', flush=True)
     if bad is not None:
-        print('  erste Abweichung bei Aktion', bad, ssA[bad][0]); print('   A', ssA[bad][1][:220]); print('   B', ssB[bad][1][:220])
+        print('  erste Abweichung bei Aktion', bad, ssA[bad][0]); a, b_ = ssA[bad][1], ssB[bad][1]; n = next((i for i in range(min(len(a), len(b_))) if a[i] != b_[i]), 0); print('   A', a[max(0, n - 160):n + 160]); print('   B', b_[max(0, n - 160):n + 160])
         if bad: print('   davor', ssA[bad - 1][0])
     await A.close(); await B.close(); return ok
 async def main():

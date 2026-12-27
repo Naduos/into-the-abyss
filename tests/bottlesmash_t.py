@@ -80,7 +80,7 @@ async def main():
     print('Mirage:', detail)
     if detail:
       b0 = detail['before']; lo = min(x[1] for x in b0); first = [i for i, x in enumerate(b0) if x[1] == lo][0]
-      aft = detail['after']; changed = [i for i in range(len(b0)) if aft[i][1] != b0[i][1] or aft[i][2]]
+      aft = detail['after']; changed = [i for i in range(len(b0)) if (aft[i][1] != b0[i][1] or aft[i][2]) and not (b0[i][0] == 'M' and not aft[i][2] and aft[i][1] == next(x[1] for x in aft if x[0] == 'R'))]   # Trugbilder zeigen immer die HP des echten Djinn
       if changed != [first]: fails.append(f'Mirage: getroffen {changed}, erwartet {first} (erster mit niedrigsten HP)')
     errs = await pg.evaluate('window.__errs'); fails += ['JS: ' + e for e in errs[:3]]
     await b.close()

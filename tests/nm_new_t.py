@@ -59,13 +59,13 @@ async def main():
         ok('Zweiter Affix nie gleiche Kategorie (Frenzied+Brutal nein, Frenzied+Plated ja)', await pg.evaluate("!nmSecondOk('frenzied','brutal') && nmSecondOk('frenzied','plated') && !nmSecondOk('splitting','withering')"))
 
         # ---------- Frenzied ----------
-        r = await pg.evaluate("""() => { T.clean(); const e = alive()[0]; T.give(e, 'frenzied'); e.intent = {name:'Hit', dmg:20, atk:'normal'};
+        r = await pg.evaluate("""async () => { const bild = () => new Promise(r => setTimeout(r, 120));   /* Anzeige folgt im naechsten Bild (sparsam.js) */ T.clean(); const e = alive()[0]; T.give(e, 'frenzied'); e.intent = {name:'Hit', dmg:20, atk:'normal'};
           const v = e.nmV.frenzied, out = {v};
           e.hp = e.maxHp; out.full = attackValue(e, 20);
           e.hp = Math.ceil(e.maxHp / 2); out.half = attackValue(e, 20);
-          e.hp = Math.floor(e.maxHp / 2) - 1; out.below = attackValue(e, 20); updateUnit(e); out.hot = e.el.classList.contains('nm-hot');
+          e.hp = Math.floor(e.maxHp / 2) - 1; out.below = attackValue(e, 20); updateUnit(e); await bild(); out.hot = e.el.classList.contains('nm-hot');
           e.status.weak = 1; out.weak = attackValue(e, 20); delete e.status.weak;
-          e.hp = e.maxHp; updateUnit(e); out.cool = !e.el.classList.contains('nm-hot');
+          e.hp = e.maxHp; updateUnit(e); await bild(); out.cool = !e.el.classList.contains('nm-hot');
           out.intentShow = (() => { e.hp = 1; const h = intentHTML(e).html; e.hp = e.maxHp; return h; })();
           return out; }""")
         ok('Frenzied: volle HP und genau 50 % ohne Bonus', r['full'] == r['half'], r)

@@ -54,8 +54,8 @@ const ENATK = window.ENATK = (() => {
   const get = (q, k) => q[k] ?? DEF(k);
   const partM = (R, q, nm) => { const p = R.P[nm], g = k => get(q, nm + '.' + k); return about(p.o, g('x'), g('y'), g('r'), g('sx'), g('sy')); };
   const rootM = (R, q) => about(R.o, get(q, 'x'), get(q, 'y') - get(q, 'hop') / (R.k || 1), get(q, 'r'), get(q, 'sx') * get(q, 'fl'), get(q, 'sy'));
-  const world = (R, q, nm) => { let M = rootM(R, q); for(const c of R.P[nm].ch) M = mul(M, typeof c === 'string' ? partM(R, q, c) : c); return M; };
-  const topM = (R, q, nm) => { let M = rootM(R, q); for(const c of R.P[nm].ch) M = mul(M, partM(R, q, c)); return M; };
+  const world = (R, q, nm) => { let M = rootM(R, q); for(const c of (R.P[nm] || R.P.body).ch) M = mul(M, typeof c === 'string' ? partM(R, q, c) : c); return M; };
+  const topM = (R, q, nm) => { let M = rootM(R, q); for(const c of (R.P[nm] || R.P.body).ch) M = mul(M, partM(R, q, c)); return M; };
   /* Punkt eines Teils (Koordinaten im Teil) -> Bildschirm */
   const measure = R => { const t = R.svg.style.transform; if(t) R.svg.style.transform = 'none'; const r = R.svg.getBoundingClientRect(); if(t) R.svg.style.transform = t; R.r = {x:r.left, y:r.top, w:r.width, h:r.height}; R.k = Math.min(r.width / R.vb[2], r.height / R.vb[3]); R.ox = r.left + (r.width - R.vb[2] * R.k) / 2; R.oy = r.top + (r.height - R.vb[3] * R.k) / 2;   // viewBox wird eingepasst und mittig gesetzt
     R.css = r.width / (parseFloat(getComputedStyle(R.svg).width) || r.width); };

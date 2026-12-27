@@ -20,6 +20,7 @@ TT.eliteFight = async function(id){
   if(B) return R.room('elite', {biome:B, elite:id, n:4});
   if(id === 'blacksmith'){ await R.evRoom('forge', 'forest'); const h = heroList()[0];
     for(let i = 0; i < 40 && S.fightKind !== 'smith'; i++){ for(let q = 0; q < 60 && S.phase === 'event' && typeof EVLK !== 'undefined' && (EVLK.tryRelease(), EVLK.state() !== 'idle'); q++) await sleep(50);   /* Klicksperre des Events abwarten */
+      for(let q = 0; q < 200 && S.phase === 'event' && S.event && S.event.smith; q++) await sleep(100);   /* Schmied kommt erst nach der Upgrade-Anzeige (smithgo.js) */ if(S.fightKind === 'smith') break;
       const c = h.deck.find(x => canUpgrade(x)); if(!c) break; dispatch({t:'ev', op:'forge', h:h.id, card:c.id}); await TT.idle(); await sleep(250); await TT.idle(); }
     for(let i = 0; i < 60 && S.phase !== 'hero'; i++) await sleep(100); await TT.idle(); }   /* Kampfbeginn abwarten */
   else if(id === 'demon'){ await R.evRoom('bargain', 'night'); const h = heroList()[0]; for(let q = 0; q < 80 && typeof EVLK !== 'undefined' && (EVLK.tryRelease(), EVLK.state() !== 'idle'); q++) await sleep(50); dispatch({t:'ev', op:'pick', h:h.id, v:'no'}); await TT.idle(); await sleep(300); await TT.idle(); }

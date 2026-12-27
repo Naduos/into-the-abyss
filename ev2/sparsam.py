@@ -4,4 +4,7 @@ for _a, _b in (('body:has(>.gxfx)', 'body.h-gxfx'), ('#stage:has(>#gemScreen.gx-
 assert 'body:has(' not in s and '#stage:has(' not in s and '#hand:has(' not in s, ':has() an body/Buehne/Hand vermeiden, siehe sparsam.js'
 for _a, _b in (("const el = makeCard(c); el._kern = svgSig(el.outerHTML);", "const stu = window.handStumpf && handStumpf(c, h, newIds), el = stu || makeCard(c); if(!stu) el._kern = svgSig(el.outerHTML);"),
                ("if(el !== still) showKeywords(el, el._card);", "if(el !== still) (window.kwDanach || showKeywords)(el, el._card);")): assert s.count(_a) == 1, (s.count(_a), _a); s = s.replace(_a, _b)
+# 27.12.: Regeln in den updateUnit-Huellen laufen sofort, nur der Zeichenteil wird aufgeschoben (sparsam.js, UU_LEICHT)
+import re as _re
+_m = _re.findall(r"if\(u\) rageSpaet\(u\);\s*const el = u\.el; if\(!el\) return;", s); assert len(_m) == 1, len(_m); s = s.replace(_m[0], _m[0] + ' if(window.UU_LEICHT) return;')
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open('/home/claude/ev2/c30/nebel.js', encoding='utf-8').read() + '\n</script>\n<script>\n' + open('/home/claude/ev2/c30/sparsam.js', encoding='utf-8').read() + '\n</script>' + s[_i:]
