@@ -553,6 +553,6 @@ VARS.mountain.push({id:'summit', name:'Above the Clouds', floor:'bv-summit', bg:
   Object.assign(X.mountain, {O, SN, SS, RK, mound, fir, srock, cliff, snowEdge, eagle, smoke, flame});
 }
 { const st = document.createElement('style'); st.id = 'bgvFnmCss'; st.textContent = Object.values(FLOORS).join('\n'); document.head.appendChild(st); }
-return {VARS, X, H:{R, P, L, lg, rg, peak, pine, tline, hill, line, cloud, clouds, flags, stone, blade, leaf, tree, stars, birds, motes, snow, drift, slab, pebbles, blades, patches, rot, tr, fade}};   /* H: Zeichenhilfen fuers Hauptmenue (menurev.js) */
+return {VARS, X, FLOORS, H:{R, P, PS, L, f, TAU, op, lg, rg, rect, SP, kt, evO, evT, arcs, scal, grass, fall, shade, scene, floor, peak, pine, tline, hill, line, cloud, clouds, flags, stone, blade, leaf, tree, stars, birds, motes, snow, drift, slab, pebbles, blades, patches, rot, tr, fade}};   /* H: Zeichenhilfen fuers Hauptmenue (menurev.js) */
 })();
 for(const k in BGV.VARS) BIOME_VARS[k] = BGV.VARS[k].map(v => ({boss:true, ...v}));

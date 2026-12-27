@@ -17,14 +17,16 @@
   const GROSS = new Set(['el', 'hand', 'draw', 'discard', 'vanished', 'status', 'intent', 'deck', 'ui', 'rfT', 'dwPlayed', 'openDraw', 'finBlk', 'finEn', 'cds', 'moves', 'dbSeq', 'dotBy']), ohne = (k, v) => k === 'el' || k[0] === '_' || v && typeof v === 'object' && (v.nodeType || v.status || v instanceof Map || v instanceof Set) ? undefined : typeof v === 'function' ? undefined : v;
   const merk = u => { let t = ''; for(const k in u){ if(k[0] === '_' || GROSS.has(k)) continue; const v = u[k]; if(v == null || typeof v === 'function') continue; if(typeof v !== 'object') t += k + v + ';'; else if(!v.nodeType && !v.status && !(v instanceof Map) && !(v instanceof Set) && !(v.length > 12)) try { t += k + JSON.stringify(v, ohne) + ';'; } catch(e){} } return t; };     // was sich Karten an der Figur merken (c3sanct …), steht nicht in der Statusliste
   const lage = u => u.hp + '|' + u.maxHp + '|' + u.block + '|' + u.energy + '|' + (u.dead ? 1 : 0) + (u.turnDone ? 1 : 0) + (u.intentDone ? 1 : 0) + (u.burrowed ? 1 : 0) + '|' + u.spec + u.key + (u.form ?? '') + (u.phase ?? '') + '|' + S.phase + S.active + '|' + (u.lastType || '') + (u.turnPlays || 0) + '|' + JSON.stringify(u.status) + JSON.stringify(u.intent || 0, (k, v) => k === 'el' || k[0] === '_' ? undefined : v) + merk(u);
-  const G = new WeakMap(), offen = new Set(); let raf = 0; const _uu = updateUnit;
-  const takt = () => { raf = 0; if(PREVIEW){ raf = requestAnimationFrame(takt); return; } let n = 0; for(const u of offen){ offen.delete(u); if(u.el && u.el.isConnected) try { _uu(u); } catch(e){ console.error('updateUnit', e); } if(++n > 1) break; } if(offen.size) raf = requestAnimationFrame(takt); };
+  const G = new WeakMap(), offen = new Set(), eilig = new Set(); let raf = 0, nr = 1; const _uu = updateUnit;
+  const takt = () => { raf = 0; if(PREVIEW){ raf = requestAnimationFrame(takt); return; } nr++; for(const u of eilig){ eilig.delete(u); offen.delete(u); if(u.el && u.el.isConnected) try { _uu(u); } catch(e){ console.error('updateUnit', e); } } let n = 0; for(const u of offen){ offen.delete(u); if(u.el && u.el.isConnected) try { _uu(u); } catch(e){ console.error('updateUnit', e); } if(++n > 1) break; } if(offen.size) raf = requestAnimationFrame(takt); };
   updateUnit = function(u){
     if(PREVIEW || !api.on || !u || !u.el || window.__SIM || document.hidden || arguments.length > 1) return _uu.apply(this, arguments);
     Z.uu++; let k; try { k = lage(u); } catch(e){ return _uu.apply(this, arguments); } const g = G.get(u);
-    if(g && g.k === k && g.el === u.el){ Z.uuSpaeter++; offen.add(u); if(!raf) raf = requestAnimationFrame(takt); return; }
-    offen.delete(u); G.set(u, {k, el:u.el}); return _uu.apply(this, arguments); };
-  api.jetzt = () => { const L = [...offen]; offen.clear(); L.forEach(u => _uu(u)); };
+    if(g && g.k === k && g.el === u.el){ Z.uuSpaeter++; if(!eilig.has(u)) offen.add(u); if(!raf) raf = requestAnimationFrame(takt); return; }
+    /* 27.12.: Figur wurde in diesem Bild schon gezeichnet und aendert sich noch einmal: der Bildschirm zeigt nur den letzten Stand, also genau einmal, direkt vor dem Zeichnen */
+    if(g && g.el === u.el && g.n === nr){ Z.uuSpaeter++; g.k = k; offen.delete(u); eilig.add(u); if(!raf) raf = requestAnimationFrame(takt); return; }
+    offen.delete(u); eilig.delete(u); G.set(u, {k, el:u.el, n:nr}); if(!raf) raf = requestAnimationFrame(takt); return _uu.apply(this, arguments); };
+  api.jetzt = () => { const L = [...new Set([...eilig, ...offen])]; offen.clear(); eilig.clear(); L.forEach(u => _uu(u)); };
 
   /* 2b. Hand: kommt oder geht eine Karte, wird nur die neue gebaut. Die uebrigen behalten ihr Element (Rand, Drehung, Taste ruecken nach) und werden danach einzeln in freien Momenten nachgeprueft (handSpaet) */
   window.handStumpf = (c, h, neu) => { const H = document.getElementById('hand'); if(!api.on || !H || PREVIEW || document.hidden || window.__SIM || !S.runActive || S.selected != null || DRAG.active || H._h !== h.id) return null; const L = [...H.children].filter(e => e._card); if(!neu.length && L.length === h.hand.length || neu.includes(c.id)) return null;

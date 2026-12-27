@@ -4,4 +4,4 @@ for _a, _b in (('body:has(>.gxfx)', 'body.h-gxfx'), ('#stage:has(>#gemScreen.gx-
 assert 'body:has(' not in s and '#stage:has(' not in s and '#hand:has(' not in s, ':has() an body/Buehne/Hand vermeiden, siehe sparsam.js'
 for _a, _b in (("const el = makeCard(c); el._kern = svgSig(el.outerHTML);", "const stu = window.handStumpf && handStumpf(c, h, newIds), el = stu || makeCard(c); if(!stu) el._kern = svgSig(el.outerHTML);"),
                ("if(el !== still) showKeywords(el, el._card);", "if(el !== still) (window.kwDanach || showKeywords)(el, el._card);")): assert s.count(_a) == 1, (s.count(_a), _a); s = s.replace(_a, _b)
-_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open('/home/claude/ev2/c30/sparsam.js', encoding='utf-8').read() + '\n</script>' + s[_i:]
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open('/home/claude/ev2/c30/nebel.js', encoding='utf-8').read() + '\n</script>\n<script>\n' + open('/home/claude/ev2/c30/sparsam.js', encoding='utf-8').read() + '\n</script>' + s[_i:]

@@ -129,9 +129,9 @@ function change(c, it, at, x, y, s, o, kind){
 
 /* Halt einer veraenderten Karte (26.12. Nutzer): at = Beginn, hit = Umschlag, hold = Ende des Halts (alles Zeitleiste). Frueher weiter: Zeitleiste springt ans Ende des Halts, wartende Banner und Kartenwahlen ziehen mit */
 const flush = () => document.querySelectorAll('.gx-hold').forEach(e => e.gxGo && e.gxGo());   // eine neue Verwandlung loest die alte ab
-function halt(at, hit, hold, y){
+function halt(at, hit, hold, y, min = 0){
   const fin = X().t + at + hold, sp = X().speed();
-  gxHold((at + hit + 100) / sp, () => { const d = fin - X().t; if(d <= 0) return; X().step(d); const ms = d / sp; gxEvUntil -= ms; if(pickT) holdPick(Math.max(0, pickT - performance.now() - ms)); }, y);
+  gxHold(Math.max((at + hit + 100) / sp, min), () => { const d = fin - X().t; if(d <= 0) return; X().step(d); const ms = d / sp; gxEvUntil -= ms; if(pickT) holdPick(Math.max(0, pickT - performance.now() - ms)); }, y);
 }
 /* HP-Leisten: alle Helden nebeneinander */
 const BCOL = {crimson:'#ff4a5a', thorns:'#7dd87a', snow:'#e8f4ff', sand:'#e8c070', blades:'#e8edf4', curse:'#b06aff', smoke:'#c58aff', crystal:'#8fe8ff', steam:'#f0e6d8', boom:'#ff9a4a', gold:'#ffd35a'};
@@ -243,7 +243,7 @@ gxRockFx = function(list){ if(gxOff() || !list.length) return; show({items:[], b
     if(ev ? EV2[ev.type] : lastEv2) return;
     gxEvUntil = Math.max(gxEvUntil, performance.now() + 500);   // der Schmied kommt erst, wenn die Karte zu sehen war (Banner warten darauf)
     X().ctx({}); let n = 0; const go = () => { const ne = getNew(); if(!ne){ if(++n < 120) setTimeout(go, 25); return; }
-      flush(); const c = X().ctx({}), at = Math.max(0, until - X().t - 150), it = {k:'up', oldEl}, hold = 230 + GX_HOLD * X().speed(); const end = change(c, it, at, c.W / 2, c.H * .47, 1.5 * c.z, {hold}, 'up'); gxEvUntil = performance.now() + end / X().speed(); halt(at, 230, hold, c.H * .47 + 135 * 1.5 * c.z); ne.style.margin = '0'; it.nb.appendChild(ne); c.dim(.7, at, end - at, '10,6,18'); until = X().t + end; };
+      flush(); const c = X().ctx({}), at = Math.max(0, until - X().t - 150), it = {k:'up', oldEl}, hold = 230 + GX_HOLD * X().speed(); const end = change(c, it, at, c.W / 2, c.H * .47, 1.5 * c.z, {hold}, 'up'); gxEvUntil = performance.now() + end / X().speed(); halt(at, 230, hold, c.H * .47 + 135 * 1.5 * c.z, ev && ev.type === 'forge' ? (at + 230) / X().speed() + 1500 : 0); ne.style.margin = '0'; it.nb.appendChild(ne); c.dim(.7, at, end - at, '10,6,18'); until = X().t + end; };
     go(); }; }
 let lastEv = -1e9, lastEv2 = false;
 { const _dp = dispatch; dispatch = function(a){ try { if(a && a.t === 'ev' && S.event){ lastEv = performance.now(); lastEv2 = !!EV2[S.event.type]; } } catch(x){} return _dp.apply(this, arguments); }; }

@@ -105,14 +105,4 @@ const dmLone = (t, amount) => amount > 0 && t && t.hero && S.actor && S.actor.he
 /* 9) Fog of War: Intents zeigen "?" statt Zahlen (Symbol bleibt), Ziel-Anzeigen nur wer getroffen wird */
 const dmFogTxt = t => t.replace(/[+\-−]?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+)?%?/g, '?');
 const dmFogHtml = h => typeof h === 'string' ? ('>' + h + '<').replace(/>([^<]*)</g, (m, t) => '>' + dmFogTxt(t) + '<').slice(1, -1) : h;
-{ const _ih = intentHTML; intentHTML = function(e){ const r = _ih.apply(this, arguments);
-    try { if(r && dmOn('fogOfWar')) return {...r, html:dmFogHtml(r.html), tip:typeof r.tip === 'string' ? dmFogTxt(r.tip) : r.tip, tipHtml:dmFogHtml(r.tipHtml)}; } catch(x){}
-    return r; }; }
-{ const _ui = updateIncoming; updateIncoming = function(){ const r = _ui.apply(this, arguments);
-    try { if(!PREVIEW && dmOn('fogOfWar')) for(const h of [...heroList(), ...(allyGolem() ? [allyGolem()] : [])]){
-      const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box || !box.innerHTML) continue;
-      box.className = 'incoming hit fog'; box.innerHTML = INC_ICON.hit; box.dataset.tip = 'Targeted by an enemy attack this round.'; } } catch(x){}
-    return r; }; }
-{ const _ar = showAtkArrows; showAtkArrows = function(e){ const r = _ar.apply(this, arguments);
-    try { if(dmOn('fogOfWar')){ const a = document.getElementById('atkArrows'); if(a) a.querySelectorAll('text').forEach(t => t.remove()); } } catch(x){}
-    return r; }; }
+/* Die Umhuellungen stehen ganz am Ende des Builds (nebel.js): spaetere Anzeigen schrieben die Zahlen sonst wieder hinein */

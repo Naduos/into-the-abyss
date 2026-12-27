@@ -226,6 +226,9 @@ _js += '\n' + open(_D + 'shopscene.js').read()   # 24.12.: Laden je Biom mit eig
 _js += '\n' + open(_D + 'shopview.js').read()   # 25.12.: Laeden aller Helden ansehen; nach shopscene.js
 _js += '\n' + open(_D + 'hsbar.js').read()   # 25.12.: Scrollleiste in der Heldenwahl
 for _f in ('biome_var.js', 'bgvar_fnm.js', 'bgvar_dc.js', 'campscene.js'): _js += '\n' + open(_D + _f).read()   # 22.12.: 3-4 Kampfhintergruende je Biom (Wald/Nacht/Berge, Wueste/Citadel), dazu Tram und The Deep; Auswahl je Kampf aus Run-Seed
+import glob as _glob
+for _f in [_D + 'evbg/kern.js'] + sorted(x for x in _glob.glob(_D + 'evbg/ev*.js')): _js += '\n' + open(_f).read()   # 27.12.: je Event-Kampf ein eigener Hintergrund, eine Szene je Datei
+_js += '\nEVWALL.css();'
 s = _re.sub(r'const BIOME_BG = \{\n  night:[\s\S]*?\n\};\nconst BIOME_FLOOR = \{[^\n]*', 'const BIOME_BG = {}, BIOME_FLOOR = {};', s, count=1)   # alte Hintergruende raus
 _js += '\n' + open(_D + 'cardart_rev1.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 1 (505); nach art_fix1218/1219 und wrathart.js, ganz am Ende
 _js += '\n' + open(_D + 'cardart_rev2.js').read()   # 22.12.: Kartenbilder ueberarbeitet Teil 2 (486)

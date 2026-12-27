@@ -688,12 +688,15 @@ function cbDrawFx(newIds){
   const sp = (typeof OPT !== 'undefined' && OPT.speed > 1) ? 1 / Math.min(2, OPT.speed) : 1;
   /* erst alle Karten freigeben, dann alle vermessen, dann einhaengen: sonst rechnet der Browser fuer jede Karte neu */
   const neu = els.map(el => [el, newIds.indexOf(el._card && el._card.id)]).filter(x => x[1] >= 0); neu.forEach(([el]) => { el.classList.remove('drawn'); el.style.animationDelay = ''; });
-  neu.map(([el, i]) => [el, i, el.getBoundingClientRect()]).forEach(([el, i, r]) => {
+  /* 27.12.: je Bild eine gezogene Karte vorbereiten (Rueckseite, Bahn, Schweif), nicht alle auf einmal. Bis dahin ist sie unsichtbar, der Versatz wird abgezogen: der Zug laeuft wie vorher */
+  const t0 = performance.now(), warte = neu.map(([el, i]) => [el, i, el.getBoundingClientRect()]); warte.slice(1).forEach(([el]) => { el.style.visibility = 'hidden'; });
+  const naechste = () => { const w = warte.shift(); if(!w) return; w[0].style.visibility = ''; if(w[0].isConnected) try { zug(w); } catch(e){ console.warn('cb draw', e); } if(warte.length) requestAnimationFrame(naechste); };
+  const zug = ([el, i, r]) => {
     const dx = (pr.left + pr.width / 2 - (r.left + r.width / 2)) * k, dy = (pr.top + pr.height / 2 - (r.top + r.height / 2)) * k;
     const s0 = Math.max(.18, (pr.width * k) / 140), y = el.style.getPropertyValue('--y') || '0px', rr = el.style.getPropertyValue('--r') || '0deg';
     const T = (a, b, c, d, e) => `translate(${a}px,${b}px) translateY(${y}) rotate(${rr}) rotate(${c}deg) perspective(700px) rotateY(${d}deg) scale(${e})`;
     const cov = cardBackEl(140); cov.classList.add('cb-hcover', 'cb-still'); el.appendChild(cov); el.classList.add('cbhid');
-    const dur = 420 * sp, delay = (i * 90 + extra) * sp;
+    const dur = 420 * sp, delay = Math.max(0, (i * 90 + extra) * sp - (performance.now() - t0));
     const a = el.animate([
       {transform:T(dx, dy, -8, 0, s0), offset:0},
       {transform:T(dx * .12, dy * .12 - 30, 5, 0, .95), offset:.5, easing:'ease-in'},
@@ -703,7 +706,8 @@ function cbDrawFx(newIds){
     cov.animate([{opacity:1}, {opacity:1, offset:.74}, {opacity:0, offset:.741}, {opacity:0}], {duration:dur, delay, fill:'both'});
     RFX.trail(el, dx, dy, dur * .8, delay); if(!(i % 2)) setTimeout(() => RFX.hop(pile.querySelector('.cbpile')), delay);
     const done = () => { cov.remove(); el.classList.remove('cbhid'); }; a.finished.then(done, done); setTimeout(() => el.classList.remove('cbhid'), delay + dur * .74); setTimeout(done, dur + delay + 600);
-  });
+  };
+  if(document.hidden) while(warte.length) naechste(); else naechste();
 }
 
 /* ---------- Neumischen: Ruecken fliegen von Discard zu Draw (max ~0,6 s, blockiert nichts) ---------- */

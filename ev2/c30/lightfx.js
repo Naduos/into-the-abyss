@@ -150,9 +150,9 @@ const LTFX = (() => {
   /* Neues Licht mitten im Kampf (Sonne der Khepri, Bosswechsel) in Stuecken: sonst 100 ms am Stueck. Alles blendet ohnehin ueber 1,1 s ein */
   const luft = () => new Promise(r => setTimeout(r, 0));
   async function build0(){
-    clear(!!scene && scene.id === sceneId() && scene.lvl === lvl()); if(!lvl() || !wall() || !wall().querySelector('.abg')) return; const my = tok, F = frame(), hi = lvl() > 1, L = sources(), id = sceneId(), tone = TONE[S.biome] && !/^(citram|deep)$/.test(id) ? TONE[S.biome] : TONE[id] || TONE.night;
-    const tw = k => (TW[wall().dataset.bgvar] || {})[k] || 1; root = document.createElement('div'); root.id = 'ltFx'; const fl = $1('#floor'); fl.after(root); root.innerHTML = `<div class="lt-l lt-shade" style="background:${S.biome === 'mountain' ? 'rgb(20,48,150)' : `rgb(${tone.sh})`}"></div>`;
-    const fTop = F.y(fl.getBoundingClientRect().top), sky = SKY[id], main = L.filter(s => !s.off && /^(sun|ksun|moon|vortex|clock)$/.test(s.t))[0] || null;
+    clear(!!scene && scene.id === sceneId() && scene.lvl === lvl()); if(!lvl() || !wall() || !wall().querySelector('.abg')) return; const my = tok, F = frame(), hi = lvl() > 1, L = sources(), id = sceneId(), ev = window.EVWALL && EVWALL.LT[id] || {}, tone = ev.tone || (TONE[S.biome] && !/^(citram|deep)$/.test(id) ? TONE[S.biome] : TONE[id] || TONE.night);
+    const tw = k => (ev.tw || TW[wall().dataset.bgvar] || {})[k] || 1; root = document.createElement('div'); root.id = 'ltFx'; const fl = $1('#floor'); fl.after(root); root.innerHTML = `<div class="lt-l lt-shade" style="background:${S.biome === 'mountain' && !ev.tone ? 'rgb(20,48,150)' : `rgb(${tone.sh})`}"></div>`;
+    const fTop = F.y(fl.getBoundingClientRect().top), sky = ev.sky || SKY[id], main = L.filter(s => !s.off && /^(sun|ksun|moon|vortex|clock)$/.test(s.t))[0] || null;
     scene = {id, lvl:lvl(), L, tone, fTop, sky, main, F, dark:night()};
     if(scene.dark) requestAnimationFrame(() => { if(my === tok) root.classList.add('dark'); }); $1('#arena').classList.toggle('lt-dark', scene.dark);
     /* 1. feste Ebene: Randabdunklung vom Licht weg, kleine Lichter, Bodenschein */

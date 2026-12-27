@@ -62,7 +62,7 @@ function hold(sp){ held = sp; relock(); refreshUI(); heroList().forEach(updateUn
 
 /* Hintergruende: Biom/Fassung aus BIOME_VARS, dazu die Sonderbuehnen. '' = passend (Karten: Wald, Gegner: ihr Biom) */
 const BGX = {citram:'The Steam Tram', deep:'The Abyss'};
-const bgList = () => [...Object.entries(BIOME_VARS).map(([b, l]) => ({n:BIOMES[b].name, l:l.map(v => [b + '/' + v.id, v.name || v.id])})), {n:'Besondere Orte', l:Object.entries(BGX).filter(([k]) => BIOME_BG[k])}];
+const bgList = () => [...Object.entries(BIOME_VARS).map(([b, l]) => ({n:BIOMES[b].name, l:l.map(v => [b + '/' + v.id, v.name || v.id])})), {n:'Event-Kämpfe', l:Object.values(EVWALL.V).map(v => ['night/' + v.id, v.name])}, {n:'Besondere Orte', l:Object.entries(BGX).filter(([k]) => BIOME_BG[k])}];
 let BG = '', bgAuto = 'forest';
 { const _s = setBiomeBg; setBiomeBg = function(k){ if(!held && !BG) return _s.apply(this, arguments); const [b, v] = (BG || bgAuto).split('/'), f = S.fin; window.__bgForce = v || null; if(BG) S.fin = null; try { return _s.call(this, b); } finally { if(BG) S.fin = f; } }; }
 function applyBg(){ const b = (BG || bgAuto).split('/')[0]; if(BIOMES[b]) S.biome = b; const w = document.getElementById('wall'); if(w) w.dataset.biome = ''; setBiomeBg(b); }
@@ -109,7 +109,7 @@ const FL = (() => { const o = {}, add = (id, n, biome, kind, mk, sub) => { o[id]
   for(const k in BE) if(!seen.has(k) && !Object.values(BE).some(e => e.parts && e !== BE[k] && e.parts.includes(BE[k])) && k !== 'thebell') add(k, BE[k].name, 'ev', 'event', k === 'bellwarden' && BE.thebell ? () => [elite(BE[k]), elite(BE.thebell)] : parts(k, BE[k]));
   return o; })();
 function mini(k){ const e = makeEnemy(MINIONS[k], 1); e.minion = true; return e; }
-const EVBG = {conductor:'citram', smith:'mountain', crystalgiant:'mountain', demon:'night', masterhouse:'night', bellwarden:'night'}, bgOf = f => f.biome !== 'ev' ? f.biome : EVBG[f.id] || 'forest';
+const EVB = {conductor:'citram', smith:'mountain/evforge', crystalgiant:'mountain/evcrystal', demon:'night/evbargain', masterhouse:'night/evattic', bellwarden:'night/evbell', spiritbear:'forest/evspirit'}, bgOf = f => f.biome !== 'ev' ? f.biome : EVB[f.id] || 'forest';
 const FORMS_B = ['wolf', 'bear', 'serpent', 'hawk'];
 const phasesOf = id => id === 'morrgan' ? FORMS_B.map(f => [f, cap(f)]) : (P => P ? ['1', ...Object.keys(P)].map(n => [n, 'Phase ' + n]) : [])(BOSS_PHASES[id === 'morrgan' ? '' : (FL[id].key || '')] || (FL[id].kind === 'boss' && BOSS_PHASES[Object.keys(BOSS_PHASES).find(k => k === id || k === (BIOME_BOSSES[id] || {}).key || k === (BIOME_BOSS_T[id] || {}).key)]) || null);
 const bossU = () => S.enemies.find(e => e.boss) || S.enemies[0], bpOf = e => BOSS_PHASES[e.key === 'b_khepri' ? 'khepri' : e.key];
