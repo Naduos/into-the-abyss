@@ -50764,7 +50764,7 @@ el.onclick = () => { if(!busy()) dispatch({t:'ev', op:'transform', h:cur.id, car
 el.classList.add('pickable'); w.classList.add('can');
 w.insertAdjacentHTML('beforeend', `<button class="anf-tag b-no" tabindex="-1">${ANF_HAMMER}Upgrade</button>`);
 el.onclick = () => showUpgradePreview(c, () => { const oe = makeCard(c); dispatch({t:'ev', op:'forge', h:cur.id, card:c.id, stat:'up'});
-gxUpgradeFx(oe, () => { const nc = cur.deck.find(x => x.id === c.id); return nc && nc.upgraded ? makeCard(nc) : null; }); });
+gxUpgradeFx(oe, () => { const nc = ((S.heroes[cur.id] || cur).deck || []).find(x => x.id === c.id); return nc && nc.upgraded ? makeCard(nc) : null; }); });
 } else w.classList.add('vo');
 { const tg = w.querySelector('button.anf-tag'); if(tg) tg.onclick = ev => { ev.stopPropagation(); el.click(); }; }
 grid.appendChild(w);
@@ -50797,9 +50797,9 @@ const tabsEl = root.querySelector('.anf-tabs'); tabsEl.className = `anf-tabs n${
 put('.anf-tabs', anfTabs(ev, hs, cur));
 put('.anf-info', anfInfo(ev, cur));
 const grid = root.querySelector('.anf-grid'), sc = root.querySelector('.anf-scroll'), gk = anfGridKey(ev, cur);
-if(grid._k !== gk){
+if(grid._k !== gk || grid._cur !== cur){
 const sameHero = grid._hero === (cur && cur.id), top = sc.scrollTop;
-anfFillGrid(grid, ev, cur); grid._k = gk; grid._hero = cur && cur.id;
+anfFillGrid(grid, ev, cur); grid._k = gk; grid._hero = cur && cur.id; grid._cur = cur;
 grid.classList.toggle('anf-in', !sameHero);
 sc.scrollTop = sameHero ? top : 0;
 }
@@ -94523,9 +94523,13 @@ if(ev && ev.type === 'forge' && a && S.phase === 'event'){
 if(a.op === 'smithgo'){ if(!ev.smith) return; ev.smith = 0; if(!gxOff()){ document.querySelectorAll('.gx-hold').forEach(e => e.gxGo && e.gxGo()); for(const t0 = performance.now(); (performance.now() < gxEvUntil || document.querySelector('body > .evofx')) && performance.now() - t0 < 4000;) await new Promise(r => setTimeout(r, 40)); } hideEventScreens(); await banner('The blacksmith is back!', 'And he wants his hammer.', 1600); return startFight('smith'); }
 if(ev.smith) return;
 if(a.op === 'forge' && !decider() && !gxOff()) try { const h = S.heroes[a.h], c = h && h.deck.find(x => x.id === a.card);
-if(c && canUpgrade(c)) gxUpgradeFx(makeCard(c), () => { const n = h.deck.find(x => x.id === a.card); return n && n.upgraded ? makeCard(n) : null; }); } catch(e){ console.error('forge fx', e); } }
-return _ea.apply(this, arguments); };
-let seit = 0; setInterval(() => { const ev = S.event; if(!ev || !ev.smith || S.phase !== 'event' || !S.runActive){ seit = 0; return; } const t = performance.now(); if(!seit) seit = t;
+if(c && canUpgrade(c)) gxUpgradeFx(makeCard(c), () => { const n = ((S.heroes[a.h] || h).deck || []).find(x => x.id === a.card); return n && n.upgraded ? makeCard(n) : null; }); } catch(e){ console.error('forge fx', e); } }
+const r = await _ea.apply(this, arguments); if(a && a.op === 'forge' && ev && ev.smith) ev.smithK = [a.h, a.card]; return r; };
+
+const zeig = ev => { try { const [hid, cid] = ev.smithK || [], h = S.heroes[hid], c = h && h.deck.find(x => x.id === cid); if(c) gxUpgradeFx(makeCard({...c, upgraded:false}), () => { const n = ((S.heroes[hid] || h).deck || []).find(x => x.id === cid); return n ? makeCard(n) : null; }); } catch(e){ console.error('smith fx', e); } };
+let seit = 0, da = 0, nach = 0; setInterval(() => { const ev = S.event; if(!ev || !ev.smith || S.phase !== 'event' || !S.runActive){ seit = da = nach = 0; return; } const t = performance.now(); if(!seit) seit = t;
+if(document.querySelector('body > .evofx') && gxEvUntil - t > 800) da = 1;
+if(!da && !gxOff() && !window.__SIM){ if(t - seit < 700) return; if(!nach){ if(busy()) return; nach = t; if(decider()) zeig(ev); return; } if(t - nach < 1200) return; }
 if(busy() || !decider() || t - seit < 250 || t < gxEvUntil || document.querySelector('body > .evofx') && t - seit < 12000) return;
 const h = (S.party || []).find(mine); if(h){ seit = t + 1500; dispatch({t:'ev', op:'smithgo', h}); } }, 80); }
 
