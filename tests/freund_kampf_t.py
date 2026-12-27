@@ -99,7 +99,7 @@ async def selbst(b):
             want = (f'−{loss}' if loss else '') + (f'+{bl} Bleed' if bl > 0 else '')
             chk(f'{key}{vn}: Vorschau = echter Verlust ({want})', r['n'] == 1 and r['text'] == want and r['seg'] == (loss > 0) + (bl > 0), (r, want))
             chk(f'{key}{vn}: beim Verlassen sofort weg', left == 0, left)
-    await pg.evaluate(HOVER, ['apocalypse', 0, 0, 7]); r = await hover(pg); chk('toedlich markiert', 'lethal' in r['cls'], r)
+    await pg.evaluate(HOVER, ['apocalypse', 0, 0, 5]); r = await hover(pg); chk('eigener Schaden laesst mindestens 1 HP, deshalb nicht toedlich markiert', 'lethal' not in r['cls'] and r['text'] == '−4', r)
     await pg.evaluate(HOVER, ['cleaver', 0, 0, 0]); r = await hover(pg); chk('Karte ohne Kosten: keine Anzeige', r['n'] == 0 and r['seg'] == 0, r)
     await pg.evaluate(HOVER, ['apocalypse', 0, 0, 0]); await pg.mouse.move(640, 80); bx = await (await pg.query_selector('#hand .card')).bounding_box()
     await pg.mouse.move(bx['x'] + bx['width'] / 2, bx['y'] + 60); await pg.mouse.down(); await pg.mouse.move(640, 330, steps=6); await pg.wait_for_timeout(700); r = await pg.evaluate(READ)

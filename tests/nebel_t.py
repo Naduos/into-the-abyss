@@ -22,7 +22,10 @@ async def main():
                     if fall != 'nurdot' and not any(x['sym'] and x['w'].startswith('held') for x in L): print('  kein Angriff', k, art, fall)
                     if OUT and art == 'elite' and fall == 'dot': await pg.screenshot(path=f'{OUT}/fog_{k}.png')
         for k, pg in S.items():
-            await pg.evaluate(AUF, [0, '', '']); await pg.evaluate(LAGE, 'dot'); await pg.wait_for_timeout(250); L = await pg.evaluate(LIES)
+            await pg.evaluate(AUF, [0, '', '']); await pg.evaluate(LAGE, 'dot')
+            for _ in range(16):   # Anzeige folgt im naechsten Bild, unter Last spaeter
+                await pg.wait_for_timeout(250); L = await pg.evaluate(LIES)
+                if any(zahl(x['t']) for x in L if x['w'].startswith('held')): break
             if not any(zahl(x['t']) for x in L if x['w'].startswith('held')): bad.append(k + ': ohne Fog fehlen die Zahlen')
         await b.close()
     [print('FAIL', x) for x in sorted(set(bad))[:20]]; print('ERGEBNIS', f'{len(bad)} FAIL' if bad else 'alles ok', n, 'geprueft')
