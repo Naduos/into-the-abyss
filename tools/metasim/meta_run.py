@@ -16,7 +16,7 @@ for f in files:
     for i in range(0,len(L),3):
         o=f'{out}/{cfg}__r{int(time.time())%100000}_{i//3:02d}.json'
         jf=o[:-5]+'.jobs'; open(jf,'w').write('\n'.join(L[i:i+3])+'\n'); tasks.append((jf,o))
-env=dict(os.environ,SIM_BOT='2',FAST='1',SIM_MAX_SEC='600',SIM_MAX_ROOM=os.environ.get('MAXROOM','12'),SIM_METARAW=os.environ.get('SIM_METARAW','0'),SIM_PROGRESS=out+'/progress.log',NODE_PATH=here+'/node_modules')
+env=dict(os.environ,SIM_BOT='2',FAST='1',SIM_MAX_SEC=os.environ.get('MAXSEC','600'),SIM_MAX_ROOM=os.environ.get('MAXROOM','12'),SIM_METARAW=os.environ.get('SIM_METARAW','0'),SIM_PROGRESS=out+'/progress.log',NODE_PATH=here+'/node_modules')
 run=[]
 while tasks or run:
     run=[(p,o) for p,o in run if p.poll() is None or (os.path.exists(o+'.tmp') and os.rename(o+'.tmp',o) and False)]

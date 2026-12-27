@@ -57,7 +57,7 @@ async def main():
     rec('Owed 10: naechster Treffer +10, danach weg, Gegner Block 5', r['d3'] == 60 and r['left'] == 0 and r['d4'] == 50 and all(x == 5 for x in r['blk']), (r['d3'], r['left'], r['d4'], r['blk']))
     rec('Dream 7: Held erhaelt +25 %', r['d5'] == 125, r['d5'])
     rec('Dream 4: Held macht -25 %', r['dmgOut'] == 75, r['dmgOut'])
-    rec('Nightmare: 20 % max HP, Block unberuehrt, Dream weg', r['nm']['lost'] == round(r['maxHp'] * .2) and r['nm']['dream'] == 0 and r['nm']['blk'] == 500, r['nm'])
+    rec('Nightmare trifft erst den Block (Nutzer 26.12.), Dream weg', r['nm']['lost'] == 0 and r['nm']['dream'] == 0 and 0 < 500 - r['nm']['blk'] < r['maxHp'], r['nm'])
     rec('Tooltips englisch + Cleansable', all('Cleansable' in v for v in r['tips'].values()), r['tips'])
     # --- Shutdown
     await ev(SETUP, ['knight', 'mage'])
