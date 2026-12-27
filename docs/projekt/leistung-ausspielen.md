@@ -65,6 +65,17 @@ Ruckler kommen von einzelnen großen Blöcken im Hauptthread (10 bis 85 ms), kau
 - Hand: nach dem Ausspielen wird nur die neue Karte gebaut.
 - Regel, Haltung und Effekt einer Karte liegen in aufeinanderfolgenden Bildern statt in einem.
 
+**Ergebnis** (Koop zu viert, abwechselnd gemessen, 3 Runden, 0.9.35 gegen Commit 0aa801fd):
+
+| | Bilder/s | länger als 20 ms | länger als 30 ms je s |
+|---|---|---|---|
+| Host früh | 99 → 135 | 5,6 → 0,9 % | 2,0 → 0,2 |
+| Gast früh | 95 → 135 | 6,9 → 0,9 % | 1,7 → 0,2 |
+| Host spät | 92 → 130 | 7,1 → 1,3 % | 1,5 → 0,1 |
+| Gast spät | 94 → 128 | 6,5 → 1,6 % | 1,4 → 0,2 |
+
+Hauptthread (Host spät, eine Messung) 873 → 529 ms je Sekunde, je Bild 12,1 → 4,3 ms.
+
 Ohne Wirkung: eigene Ebene je Gegner (`will-change`), Lichtabfrage abschalten.
 
 Werkzeuge: `tests/sparsam_t.py` (Karten, Anzeigen und Klassen gleich), `tests/abbild_t.py` (Leucht-Kopien gleich).
