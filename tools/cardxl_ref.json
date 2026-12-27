@@ -1381,7 +1381,7 @@
   },
   "Cthulhu's Dreamweaver": {
    "passiveName": "Lingering Dreams",
-   "passive": "Whenever your attack hits an enemy that has Dream, it gains +1 Dream (once per card).\nDream: 4+ = deals 25% less damage; 7+ = takes 25% more damage; 10 = Nightmare: the Dream is consumed and it loses 20% of its max HP (bosses 10%), ignoring Block.",
+   "passive": "Whenever your attack hits an enemy that has Dream, it gains +1 Dream (once per card).\nDream: 4+ = deals 25% less damage; 7+ = takes 25% more damage; 10 = Nightmare: the Dream is consumed and it takes damage equal to 16% of its max HP (bosses 8%).",
    "starter": [
     {
      "key": "realitybleeds",
@@ -52322,7 +52322,7 @@
    "v": {
     "N": {
      "cost": 3,
-     "text": "Until the end of the fight: Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card.\nVanish",
+     "text": "Until the end of the fight: Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card. Each effect: max 3 times per round.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -52331,7 +52331,7 @@
     },
     "U": {
      "cost": 3,
-     "text": "Until the end of the fight: Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card and gives 1 Energy.\nVanish",
+     "text": "Until the end of the fight: Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card and gives 1 Energy. Each effect: max 3 times per round.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -52340,7 +52340,7 @@
     },
     "F": {
      "cost": 3,
-     "text": "Until the end of the fight: Your attacks give enemies with Dream 2 more Dream. Every Nightmare draws you 2 cards.\nVanish",
+     "text": "Until the end of the fight: Your attacks give enemies with Dream 2 more Dream. Every Nightmare draws you 2 cards. Each effect: max 3 times per round.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -52349,7 +52349,7 @@
     },
     "FU": {
      "cost": 3,
-     "text": "Until the end of the fight: Your attacks give enemies with Dream 2 more Dream. Every Nightmare draws you 2 cards and gives 2 Energy.\nVanish",
+     "text": "Until the end of the fight: Your attacks give enemies with Dream 2 more Dream. Every Nightmare draws you 2 cards and gives 2 Energy. Each effect: max 3 times per round.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -58171,8 +58171,8 @@
    "target": "No target",
    "v": {
     "N": {
-     "cost": 2,
-     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add a vanishing Encore! to your hand next turn.\nVanish",
+     "cost": 3,
+     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add a 0-cost card that triggers it again to your hand next turn.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -58181,7 +58181,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add an upgraded Encore! to your hand next turn. It won't vanish.\nVanish",
+     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add a 0-cost card that triggers it again to your hand this turn.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -58189,8 +58189,8 @@
      "status": ""
     },
     "F": {
-     "cost": 1,
-     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add a vanishing Foil Encore! to your hand next turn.\nVanish",
+     "cost": 2,
+     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add a 0-cost card that triggers it again to your hand next turn.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -58199,7 +58199,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add an upgraded Foil Encore! to your hand next turn. It won't vanish.\nVanish",
+     "text": "Until the end of the fight: After each Ovation, Shutdown or Tumult, add a 0-cost card that triggers it again to your hand this turn.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",

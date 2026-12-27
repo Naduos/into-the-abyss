@@ -2,6 +2,12 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 27.12.2026
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
+- Ganze Tabelle per Download gegen den Export verglichen (1257 Karten, 48 Gifts, 31 Blätter). Curtain Call, A Thousand Sleeping Eyes und das Dreamweaver-Passiv (Nightmare 16 %, Bosse 8 %) standen schon richtig in der Tabelle, nur die Referenz war alt.
+- Angeglichen: Kosten 1 bei Crowd Favorite im Startdeck des Gladiators (Zelle war leer).
+- Weiter nicht übernommen (Export-Artefakte): „(40)“ bei Belt It Out, Schaden 1 bei Rap Sheet und Exposed.
+
 ## Abgleich 26.12.2026
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
 - Startdeck Gladiator angeglichen: 2× statt 3× Shield Up, neu 1× Challenge the Crowd; Sammelbild `_starter_gladiator.jpg` auf dem Zweig `kartenbilder` neu gezeichnet.
