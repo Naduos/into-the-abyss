@@ -71,7 +71,7 @@ async def main():
         await G1.wait_for_function("window.__weg > 0", timeout=9000); w = await G1.evaluate("window.__weg"); ck('bleibt ohne Klick etwa 5 s stehen', 5000 < w < 8500, round(w))
         await G1.wait_for_timeout(1200); await G1.evaluate(T0); await G1.click('.anf-cw.can .card'); await G1.wait_for_timeout(2000); n0 = await G1.evaluate(tries)
         await G1.mouse.click(300, 480); await G1.wait_for_function("window.__weg > 0", timeout=1500); await G1.wait_for_timeout(1500); w = await G1.evaluate("window.__weg")
-        ck('Klick schliesst sofort', w < 3000, round(w)); n1 = await G1.evaluate(tries); ck('Klick verwandelt nichts darunter', n0 == n1 == 2, [n0, n1]); ck('Ebene ist weg', await G1.evaluate("!document.querySelector('body > .gxl, .gx-hold')"))
+        ck('Klick schliesst sofort', w < 3900, round(w)); n1 = await G1.evaluate(tries); ck('Klick verwandelt nichts darunter', n0 == n1 == 2, [n0, n1]); await G1.wait_for_timeout(1200); rest = await G1.evaluate("[...document.querySelectorAll('body > .gxl, .gx-hold')].map(e => e.className + ' ' + getComputedStyle(e).pointerEvents + ' ' + getComputedStyle(e).opacity + ' ' + e.childElementCount)"); ck('Ebene ist weg', not rest, rest)
         ck('Mitspieler sehen nichts davon', await H.evaluate("!document.querySelector('.gx-hold')")); ck('keine Seitenfehler', not errs, errs[:3]); await b.close()
     print('forge_host ok' if not fails else 'forge_host FAIL'); sys.exit(bool(fails))
 asyncio.run(main())

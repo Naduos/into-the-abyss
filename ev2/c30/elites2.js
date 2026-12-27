@@ -370,14 +370,17 @@ const LINES = (e, it) => {
     return r; }; }
 
 /* ---------- Anzeige synchron halten ---------- */
+/* Trugbilder zeigen immer die Werte des echten Djinn. 27.12.: das ist Spielstand (steht im Koop-Vergleich), also nur in Spielaktionen abgleichen (vor und nach jeder Aktion und bei jeder Aenderung), nie im
+   nachgeholten Zeichnen (UU_BILD, sparsam.js): sonst haengt der Zeitpunkt von der Bildrate ab. Zerplatzte Trugbilder bleiben unveraendert (Uebernahme beim Wiedereinstieg) */
+function mdMirror(){ try { const E = S.enemies; if(PREVIEW || !E || !E.some(o => o.mirage && !o.dead)) return; const real = E.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead); if(!real) return;
+    for(const u of E) if(u.mirage && !u.dead && u.hp > 0){ u.hp = real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; } } catch(x){} }
+setTimeout(() => { const _ex = execute; execute = async function(){ mdMirror(); try { return await _ex.apply(this, arguments); } finally { mdMirror(); } }; }, 0);
 { const _uu = updateUnit;
   let guard = false;
   updateUnit = function(u){
     if(PREVIEW) return _uu.apply(this, arguments);
     try { if(u && !u.hero && u.elk){ sync(u);
-        if(u.elk === 'miragedjinn' && !guard){ const real = S.enemies.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead);
-          if(u.mirage && real && !u.dead){ u.hp = real.hp;   /* zerplatzte Trugbilder bleiben unveraendert: Anzeige darf den Spielstand nicht aendern (sonst schlaegt die Uebernahme beim Wiedereinstieg fehl) */
-            u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; }
+        if(u.elk === 'miragedjinn'){ if(!window.UU_BILD) mdMirror();
           if(u.el){ u.el.classList.toggle('mj-mirage', !!u.mirage); u.el.classList.toggle('mj-real', !u.mirage); } } } } catch(x){}
     const r = _uu.apply(this, arguments);
     try { if(u && u.elk === 'miragedjinn' && !u.mirage && !guard){ guard = true; try { S.enemies.filter(o => o.mirage && !o.dead).forEach(m => updateUnit(m)); } finally { guard = false; } } } catch(x){}
