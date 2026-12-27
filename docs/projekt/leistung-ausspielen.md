@@ -126,3 +126,8 @@ Gemessen mit Trace auf der echten Grafikkarte, Kampf im Gebirge, 3 Helden, die s
 - `will-change` auf Handkarten: etwas weniger Last, aber beim Vergrößern unscharf.
 
 **Messfalle:** Varianten in die laufende Seite einspritzen und prüfen, dass sie aktiv sind. Vor das letzte `</body>` der HTML eingefügte Skripte laufen nicht (steht in einem JS-Text).
+
+## Nachtrag 27.12. (nach 0.9.37): Zwischenspeicher und Spielregeln
+- Der Zwischenspeicher fuer `stats()`/`cardDesc()` muss jeden globalen Schalter kennen, der Werte aendert (Wrath, Gamble-Anzeige, Vorschau …), sonst zeigt er alte Zahlen. Neuer Schalter = in `ktx()` (`sparsam.js`) eintragen, Test `tests/speicher_text_t.py`.
+- In den Huellen um `updateUnit` stecken Spielregeln. Sie laufen immer sofort (`UU_LEICHT` stoppt vor dem Zeichnen), nur das Zeichnen wird aufgeschoben (`UU_BILD`). Nie Spielstand im nachgeholten Zeichnen aendern (Mirage Djinn: Koop-Abweichung). Test `tests/detlive.py`, `tests/bosscoop_all.py`.
+- Messung danach (3 Runden, bleibendes Profil, Bilder ueber 20 ms, 0.9.37 -> korrigiert): Host frueh 0,13 -> 0,17 %, Gast frueh 0,11 -> 0,06 %, Host spaet 0,26 -> 0,17 %, Gast spaet 0,11 -> 0,31 %; keines ueber 30 ms.
