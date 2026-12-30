@@ -65,7 +65,3 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - Danach: Flutter der Blood Bat, Ausweichen/Verfehlen, Buffs, Heilung, Block, Schwebetexte; Runden-Banner, Boss-Intro, Phasenwechsel, Beschwoerung, Affix-Ausloesung, Vanish/Banish/erzeugte Karten; Statistik, Edelstein-Bildschirm, Aufwerten, Heldenwahl, Lobby, Tutorial-Dialog, Rangliste, Sieg/Niederlage; Edelsteine, Menue- und Talentsymbole, Achievement-Hinweis.
 - Noch nicht angesehen: Truhe, Ladebildschirm, Rangliste mit Eintraegen, Boss-Abstimmung ausser Wald, Todes- und Ruheanimationen der Helden, Treffzeit von Druid Raven/Spider.
 - Counter Punch (Knockout): Stufen unter 40, ab 40, 80 und 140 auf **4,9** mit spuerbar steigender Wucht; die Stufe ab 200 ist gut und bleibt.
-
-## Beim nächsten Release beachten (31.12.)
-- `/home/claude/abyss/tools/release.sh` prüft neu auf den Changelog-Eintrag (Block 0b). `main` hat die Prüfung noch nicht: die Datei in der Arbeitskopie beim Aktualisieren nicht mit der alten Fassung überschreiben.
-- Bereinigte `.claude/agents/entwurf.md` von `dev` nach `main` mitnehmen.
