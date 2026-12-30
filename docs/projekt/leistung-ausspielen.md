@@ -148,3 +148,5 @@ Gemessen mit Trace auf der echten Grafikkarte, Kampf im Gebirge, 3 Helden, die s
 - `MutationObserver` an einem bleibenden Rahmen hält alles aus seiner Funktion fest, auch wenn die beobachtete Figur weg ist: `disconnect()`.
 - Alle Hörer aus einer Funktion teilen sich deren Variablen. Eine Liste alter Elemente darin ergibt eine Kette ohne Ende: am Schluss leeren.
 - Zwischenspeicher mit Elementen oder Bildern brauchen eine Obergrenze oder `WeakMap`.
+
+**Endstand 31.12.:** Langlauf 21 Räume 42.110 Elemente, 1.067 MB, flach ab Raum 11. Koop 307 s: Host 57.774, Gast 26.592 Elemente, flach, Spielstände gleich. Ruckler im Vergleich (Host, `alles`, bleibendes Profil, 4 Runden, Bilder über 20 ms): 0.9.39 2,4 %, neu 2,6 % (Streuung); beide an diesem Abend höher als die Werte vom 27.12.
