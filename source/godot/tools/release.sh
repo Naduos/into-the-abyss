@@ -24,6 +24,8 @@ if [ -z "$LABEL" ]; then
 import json; l=str(json.load(open('version.json')).get('label','0.6')).split('.')
 print('.'.join(l[:2]+[str(int(l[2])+1)]) if len(l)>2 else '.'.join(l[:2]+['1']))")
 fi
+# 0b. 31.12. (Nutzer): ohne Changelog-Eintrag ("What's new", ev2/c30/changelog.js) wird nichts veroeffentlicht
+grep -q "{v:'$LABEL', date:'$(date +%F)'" "$HTML" || { echo "Abbruch: kein Changelog-Eintrag fuer $LABEL mit heutigem Datum in $HTML"; exit 1; }
 # 1. Daten aus der HTML exportieren, Engine zusammensetzen
 cp "$HTML" into-the-abyss.html
 python3 tools/build_web.py "$HTML"          # die exe zeigt genau diese HTML (web/index.html)

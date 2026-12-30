@@ -15559,11 +15559,11 @@ if(old && old.length === sig.length && kwFor === o && p0 === o.style.margin + o.
 el._weg = true; els[k] = o; });
 { const da = new Set(els); [...hand.childNodes].forEach(e => { if(!da.has(e)) e.remove(); }); let z = hand.firstChild; els.forEach(el => { if(z === el) z = z.nextSibling; else hand.insertBefore(el, z); }); } hideLinkGhost();
 els.forEach(el => { if(handHover && el._card.id === handHover && !DRAG.active){ el.classList.add('keephov'); if(el !== still) (window.kwDanach || showKeywords)(el, el._card); } });
-const kh = els.find(el => el.classList.contains('keephov'));
+let kh = els.find(el => el.classList.contains('keephov'));
 if(!kh) hideKeywords();
-else requestAnimationFrame(() => requestAnimationFrame(() => { const at = document.elementFromPoint(LASTPTR.x, LASTPTR.y); if(kh.isConnected && !(at && at.closest('.card') === kh)){ kh.classList.remove('keephov'); if(handHover === kh._card.id) handHover = null; hideKeywords(); hideLinkGhost(); } }));
+else requestAnimationFrame(() => requestAnimationFrame(() => { const at = document.elementFromPoint(LASTPTR.x, LASTPTR.y); if(kh.isConnected && !(at && at.closest('.card') === kh)){ kh.classList.remove('keephov'); if(handHover === kh._card.id) handHover = null; hideKeywords(); hideLinkGhost(); } kh = null; }));
 if(newIds.length) els.forEach(el => { if(el.classList.contains('drawn')) el.addEventListener('animationend', ev => { if(ev.animationName === 'drawIn'){ el.classList.remove('drawn'); el.style.animationDelay = ''; } }); });
-hand._sig = sig;
+hand._sig = sig; els.length = oldEls.length = 0; altK.clear(); still = null;
 }
 
 
@@ -18798,6 +18798,7 @@ const gk = ev2ClaimKey(ev), keepG = [...ui.querySelectorAll('.ev2-cgrid,.cit-cgr
 keepG.forEach(g => { g._cls = g.className; g.className = 'cgrid ev2-gridkeep'; });
 try { ev2Bind(ev); } finally { keepG.forEach(g => { g.className = g._cls; }); }
 ui.querySelectorAll('.ev2-cgrid,.cit-cgrid').forEach(g => { g._k = gk; g._hero = ev2ClaimHero(ev); });
+ui.classList.toggle('ev2-tieing', !!ev.tieWin);
 if(ev.tieWin) ev2TieMark(ev);
 }
 const ev2ClaimHero = ev => { try { return evMyHeroes().find(x => ((ev.pend || {})[x.id] || []).length) || null; } catch(e){ return null; } };
@@ -19491,7 +19492,7 @@ ui.innerHTML = `<div class="evx-main"><div class="evx-kicker">Event</div><h1>${E
 const me = () => (S.party || []).find(mine);
 const lv = $('#evLeave'); if(lv) lv.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
 ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.onclick = () => { if(ev.tieWin) return; const m = me(); if(m) dispatch({t:'ev', op:'arena', h:m, tier:b.dataset.op}); });
-if(t === 'arena' && ev.tieWin){ ui.classList.add('ev2-tieing'); ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.classList.add(b.dataset.op === ev.tieWin ? 'ev2-tiewin' : 'ev2-tielose')); }
+ui.classList.remove('ev2-tieing'); if(t === 'arena' && ev.tieWin){ ui.classList.add('ev2-tieing'); ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.classList.add(b.dataset.op === ev.tieWin ? 'ev2-tiewin' : 'ev2-tielose')); }
 const act = $('#evAct');
 if(t === 'forge' && act) act.onclick = () => { if(dec) dispatch({t:'ev', op:'forgeview', open:true}); };
 if(t === 'anomaly' && act) act.onclick = () => { const m = me(); if(m) dispatch({t:'ev', op:'enter', h:m}); };
@@ -26582,11 +26583,11 @@ ko_again: {name:'Again', rarity:'uncommon', cost:3, type:'skill', selfOnly:true,
 c3txt:() => ['Next Counter Punch repeats <b>1</b> more time (original damage).']},
 ko_prep: {name:'Preparation', rarity:'uncommon', cost:3, type:'skill', selfOnly:true, ax:{c3:'koprep', c3n:0, c3g:0}, up:{ax:{c3n:1}}, upText:'+1 Energy next turn',
 c3txt:(s, x) => ["You can't play other cards this turn.", 'Each hit you take until your next turn draws 1 more card next turn.', ...(x.c3g ? [`<b class="up">Gain ${x.c3g} Guard.</b>`] : []), ...(x.c3n ? ['<b class="up">Gain 1 Energy next turn.</b>'] : [])]},
-ko_tactics: {name:'Battle Tactics', rarity:'rare', cost:2, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'kotactics'}, up:{cost:-1}, upText:'Costs 1',
+ko_tactics: {name:'Battle Tactics', rarity:'rare', cost:3, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'kotactics'}, up:{cost:-1}, upText:'Costs 2',
 c3txt:() => ['All other cards in your hand cost 1 less until the end of the fight.']},
 ko_jab: {name:'Quick Jab', rarity:'rare', cost:2, type:'skill', selfOnly:true, guard:2, ax:{c3:'kotimes', c3n:2}, up:{power:1}, upText:'Gain 1 Might',
 c3txt:() => ['Next Counter Punch repeats <b>1</b> more time (original damage).']},
-ko_hitme: {name:'Hit Me Baby', rarity:'rare', cost:3, type:'skill', selfOnly:true, guard:4, up:{power:1}, upText:'Gain 1 Might'},
+ko_hitme: {name:'Hit Me Baby', rarity:'rare', cost:3, type:'skill', selfOnly:true, guard:4, up:{cost:-1}, upText:'Costs 2'},
 ko_hard: {name:'Hard Choice', rarity:'rare', cost:2, type:'skill', selfOnly:true, heal:5, style:'koHard', ax:{c3:'kohard', c3n:2}, up:{heal:3}, upText:'Heal 8',
 c3txt:(s, x) => [`Choose: gain ${x.c3n} Might or ${x.c3n} Guard.`]},
 ko_feint: {name:'Feint', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:1, guard:1, ax:{c3:'kofeint'}, up:{power:1, guard:1}, upText:'Gain 2 Might and Guard',
@@ -26620,7 +26621,7 @@ delete CARDS.knockout.draw;
 sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
 sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Might and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
 sp.passiveName = 'Counter Punch';
-sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (the upgrade depends on his fighting style: offensive 20 instead of 10 damage, defensive +2 damage per Guard), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it! It can only be upgraded once a fighting style is chosen.<br>Block from other heroes: −50%. Starts with 60 Max HP; every punch hit on the main target (extra hits, repeats) gives +1 Max HP permanently, max +3 per fight.'; }
+sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (the upgrade depends on his fighting style: offensive 20 instead of 10 damage, defensive +1 damage per Guard), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it! It can only be upgraded once a fighting style is chosen.<br>Block from other heroes: −50%. Starts with 60 Max HP; every punch hit on the main target (extra hits, repeats) gives +1 Max HP permanently, max +3 per fight.'; }
 
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
 A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -26669,7 +26670,7 @@ koLast:{icon:'koLastIcon', flag:true, tip:(n, u) => `Last Resort: your next Coun
 });
 Object.assign(STATUS_LABEL, {koSplash:'Your Mate Too!', koDown:'Down With All of You', koAoe:'Down With All of You', koTricked:'Tricked You', koOver:'Overcharge', koTimes:'Counter Punch ×', koFeint:'Feint', koFocused:'Focus', koMarked:'Stare Down', koCorner:'Driven into a Corner', koInvul:'Invulnerable', koPrep:'Preparation', koFFF:'FURY FURY FURY', koLock:'Standing Strong', koAM:'All Mighty', koLast:'Last Resort'});
 try { RADIUS_NO_BUFF.add('koSplash'); RADIUS_NO_BUFF.add('koDown'); RADIUS_NO_BUFF.add('koTricked'); } catch(e){}
-GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP (upgraded, offensive style: 20 instead of 10 damage; defensive style: also 2 damage per Guard), against the enemy with the most HP. It heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more. The Counter Punch card is never drawn – socket gems into it.'],
+GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP (upgraded, offensive style: 20 instead of 10 damage; defensive style: also 1 damage per Guard), against the enemy with the most HP. It heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more. The Counter Punch card is never drawn – socket gems into it.'],
 ['koInvulIcon', 'Invulnerable', 'Takes no damage while it lasts.']);
 
 function koLastBonus(h){ if(!h || !h.koLast) return 0; const B = h.koLRBase || {p:0, g:0, hp:0};
@@ -26963,7 +26964,7 @@ return r; }; }
 
 { const _st0 = stats; stats = function(c){ const s = _st0.apply(this, arguments); try { if(c && cardD(c) && cardD(c).punchCard) s.punchEhp = 0; } catch(e){} return s; }; }
 
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); try { if(c && c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost = Math.max(0, s.cost - 1); } catch(e){} return s; }; }
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); try { if(c && c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost = Math.max(0, s.cost - (c.koCheapN || 1)); } catch(e){} return s; }; }
 
 { const _br3 = c30BlockReason; c30BlockReason = function(h, s){ const r = _br3.apply(this, arguments); if(r) return r; try { if(h && h.koPrepR === S.round && h.koPrepTurn && !(s && s.ax && s.ax.c3 === 'koprep')) return "Preparation: no other cards this turn"; } catch(e){} return r; }; }
 
@@ -26977,7 +26978,8 @@ kocorner:{post:async (h, c, s) => { h.status.koCorner = 1; h.koCornerHeal = Math
 kotimes:{post:async (h, c, s) => { h.koTimes = Math.max(h.koTimes || 1, s.ax.c3n || 2); updateUnit(h); }},
 kotriple:{post:async (h) => { h.koTimes = (h.koTimes || 1) >= 2 ? 3 : 2; updateUnit(h); }},
 koprep:{post:async (h, c, s) => { if(s.ax.c3g) applyStatus(h, 'guard', s.ax.c3g); h.koPrepR = S.round; h.koPrepTurn = true; h.koPrep = true; h.koPrepE = s.ax.c3n || 0; updateUnit(h); }},
-kotactics:{post:async (h, c) => { for(const x of h.hand) if(x !== c) x.koCheapF = S.fight; if(!PREVIEW && h === viewHero()) renderHand(); }},
+kotactics:{post:async (h, c, s) => { const n = Math.max(1, (s && s.repeats) || 1); for(const x of h.hand) if(x !== c){ x.koCheapN = (x.koCheapF === S.fight ? x.koCheapN || 1 : 0) + n; x.koCheapF = S.fight; }
+if(!PREVIEW && h === viewHero()) renderHand(); }},
 kohard:{post:async (h, c, s, d, K) => { const o = K.opt || S.playOpt || 'kP'; if(o === 'kG') applyStatus(h, 'guard', s.ax.c3n); else applyStatus(h, 'power', s.ax.c3n); }},
 kofeint:{post:async (h) => { h.koFeint = true; updateUnit(h); }},
 kotransfer:{post:async (h, c, s, d, K) => { const o = K.opt || S.playOpt || 'kTG';
@@ -28083,13 +28085,13 @@ if(!h || h.spec !== 'melody' || h.dead || sgRun(h).head) return false;
 if(sgRun(h).fav && !sgRun(h).favPending) return false;
 return (h.sgMelPicks || 0) < sgMelCap(h) && (h.sgMel || []).length < SG_MELS.length;
 }
-function sgMelFire(h, m){
-const n = sgMelLv(h, m); if(!n) return;
+function sgMelFire(h, m, mehr){
+const n = sgMelLv(h, m) && (mehr || sgMelLv(h, m)); if(!n) return;
 const hi = histBegin(h, `Melody – ${SG_MEL_NAME[m]}`, true);
 try {
 if(m === 'melancholy') for(const u of living()){
 let got = 0;
-const nx = n + (typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0);
+const nx = n + (!mehr && typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0);
 for(let k = 0; k < nx; k++){ const L = HERO_DEBUFF_KEYS.filter(q => (u.status[q] || 0) > 0); if(!L.length) break;
 const key = L[Math.floor(rng() * L.length)]; u.status[key]--; if(!u.status[key]) delete u.status[key]; got++; }
 if(got){ sgFx(() => sgMelPulse(h, 'melancholy', u)); if(!PREVIEW) updateUnit(u); }
@@ -28240,7 +28242,7 @@ return r; }; }
 if(a && a.t === 'sgmel'){ const h = S.heroes[a.h]; if(S.phase === 'hero' && h && !h.turnDone && inCombat()) sgPickMel(h, a.m); if(!PREVIEW) refreshUI(); return; }
 return _ex.apply(this, arguments); }; }
 
-const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n, h), SG_MEL_FX[m].cost]; };
+const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n + (m === 'melancholy' && typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0), h), SG_MEL_FX[m].cost]; };
 const SG_RING = (() => {
 const C = 20, R = 18.8, r = 6, P = (a, d) => [(C + d * Math.cos(a)).toFixed(2), (C + d * Math.sin(a)).toFixed(2)].join(' ');
 return SG_MELS.map((m, k) => { const g = 2 * Math.PI / 180, a0 = -Math.PI / 2 - Math.PI / 3 + k * 2 * Math.PI / 3 + g, a1 = a0 + 2 * Math.PI / 3 - 2 * g, am = (a0 + a1) / 2;
@@ -29532,9 +29534,13 @@ return q.H || calm ? B : `<g>${mv('translate', T, [[0, '0 1.500'], [T / 2, '0 -1
 
 const speck = (c, T = .8, b = 0) => { const w = i => `<g transform="translate(${i ? 0 : 1} -1)"><g>${mv('scale', T, [[0, '1 1'], [T * .45, '1 -.700'], [T, '1 1']], b)}<path d="M3 1Q3-4-3-9Q-7-7-5 0Z"/></g></g>`; return `<g fill="${c}">${w(0)}<path d="M-6 0L-11-2L-10.5 1.6L-5 1.5Q0 3 5 1Q7.5.5 8-.6L10.5-1L8-1.9Q6-3.6 3.6-2.2Q-1-2.6-6 0Z"/><g opacity=".85">${w(1)}</g></g>`; };
 
-const circle = (s, T, cx, cy, rx, ry, b, z) => { const k = []; for(let i = 0; i <= 16; i++){ const a = Math.PI + i / 16 * 6.28319; k.push(`${f(cx + Math.cos(a) * rx)} ${f(cy + Math.sin(a) * ry)}`); }
-if(calm) return `<g transform="translate(${cx} ${cy - ry}) scale(${z})">${s}</g>`;
-return `<g><animateTransform attributeName="transform" type="translate" values="${k.join(';')}" dur="${T}s" begin="-${b}s" repeatCount="indefinite"/><g>${mv('scale', T, [[0, `.12 ${z}`], [T * .02, `${z} ${z}`], [T * .48, `${z} ${z}`], [T * .5, `.12 ${z}`], [T * .5001, `-.12 ${z}`], [T * .52, `${-z} ${z}`], [T * .98, `${-z} ${z}`], [T, `-.12 ${z}`]], b)}${s}</g></g>`; };
+
+
+const circle = (s, T, cx, cy, rx, ry, b, z) => { if(calm) return `<g transform="translate(${cx} ${cy - ry}) scale(${z})">${s}</g>`;
+const M = 60 + 70 * z, v = 26 + 20 * z, W = 1280 + 2 * M, t1 = W / v, PA = 8, G = 2 * (t1 + PA), N = 12, k = [], h = [];
+for(const d of [1, -1]){ const t0 = d > 0 ? 0 : t1 + PA, y0 = cy - d * ry * .5; for(let i = 0; i <= N; i++){ const u = i / N; k.push(`${f(d > 0 ? W * u - M : 1280 + M - W * u)} ${f(y0 + Math.sin(u * 7.5 + (d > 0 ? 0 : 2)) * ry * .6)}`); h.push(((t0 + t1 * u) / G).toFixed(4)); } }
+k.push(k[0]); h.push(1); const x0 = Math.max(0, cx - rx * .6), an = f(b % 2 ? t1 + PA + (1280 + M - x0) / v : (x0 + M) / v);
+return `<g><animateTransform attributeName="transform" type="translate" values="${k.join(';')}" keyTimes="${h.join(';')}" dur="${f(G)}s" begin="-${an}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" calcMode="discrete" values="${z} ${z};${-z} ${z}" keyTimes="0;${((t1 + PA / 2) / G).toFixed(4)}" dur="${f(G)}s" begin="-${an}s" repeatCount="indefinite"/>${s}</g></g>`; };
 
 
 const route = (s, pts, q) => { const n = pts.length, P = i => q.open ? pts[Math.max(0, Math.min(n - 1, i))] : pts[(i + n) % n], D = [], seg = q.open ? n - 1 : n, z = q.z || 1;
@@ -33908,7 +33914,7 @@ if(leiste !== deck.classList.contains('hs-barred')){ if(leiste) deck.style.setPr
 
 
 const GCR_REPLAY = new Set(["abyssacrifice", "ac2_litany", "aegisseraph", "alphacall", "arcanefocus", "arcaneoverload", "astralbened", "astralinfusion", "astralremedy", "battlerhythm", "blackmarket", "bloodcatalyst", "broodmother", "bwarcry", "c3_attune", "c3_decoychest", "c3_gauntlet", "c3_grandtheft", "c3_houseoftraps", "c3_primal", "c3_sealedveins", "c3_shieldmercy", "c3_single", "c3_slowsunrise", "c3_snarepurse", "c3_springblade", "c3_sudden", "c3_thickhide", "c3_tripwire", "callabyss", "callraven", "callspider", "celestialbond", "cleansespores", "constellation", "contamblood", "db2_epidemic", "db2_fleaswarm", "db2_incubate", "db2_patientzero", "db2_septic", "deeptribute", "dmafterparty", "dmafterstrike", "dmfallback", "dmtoxic", "dmx_distill", "dmx_haze", "dmx_insight", "dmx_leech", "dmx_liver", "dmx_pour", "dmx_prickly", "dmx_stale", "dw2_awakenedmind", "dw2_relive", "dw2_rememberthis", "ekindle", "endlessbrood", "eternalcycle", "fearless", "feastofblood", "fence", "gadapt", "gcombatmom", "gcrowdfav", "gduelist", "gemdealer", "goldencontract", "gtactical", "guardianoath", "highroller", "hymndawn", "infernalmark", "ko_cover", "ko_fff", "ko_gloves", "ko_knockyou", "ko_lastresort", "ko_mighty", "ko_rope", "ko_round1", "ko_turtle", "lastoffering", "magmaeruption", "massfling", "miasmashroud", "offering", "pandemic", "pdivineshield", "provision", "purgingvenom", "ra_chalkrune", "ra_relaybeacon", "reservoir", "sacredsanct", "savageroar", "sfg_grease", "sfg_hired", "sfg_kingpin", "sfg_paidref", "sfg_payroll", "sfg_price", "sfg_take", "sfg_tip", "sgafterglow", "sgbacking", "sgbeef", "sgbigreveal", "sgblinding", "sgcallout", "sgcallresp", "sgcancel", "sgcollab", "sgcounterpoint", "sgcrescendo", "sgcrowdsurf", "sgcrowdwild", "sgdisstrack", "sgdivamoment", "sgdoubletime", "sgduett", "sgencenc", "sgfanfav", "sgfavourite", "sgfeature", "sgglowup", "sggracenote", "sggrandfinale", "sgguestspot", "sgheadphones", "sgheckle", "sghook", "sghum", "sglisten", "sgloudnoise", "sgmeetgreet", "sgmeetsplit", "sgmicdrop", "sgoctave", "sgonemore", "sgopeningbars", "sgpassmic", "sgpeptalk", "sgrefrain", "sgrequiem", "sgresidency", "sgreverb", "sgrising", "sgroast", "sgshoutout", "sgshowstop", "sgsingsong", "sgsmallnote", "sgsolo", "sgsonata", "sgstadium", "sgstarmaker", "sgtempo", "sguptempo", "sgviral", "shadowinvest", "spiritawaken", "spiritbond", "spiritconduit", "spiritmomentum", "spiritshift", "starbound", "summonassassin", "summonexploder", "summonhealer", "summonspawn", "sw_arcflood", "sw_calllightning", "sw_cloudsurge", "sw_lightningrider", "sw_siphonstorm", "th2_allin", "thiefpayday", "thousandyears", "tidaloffering", "venombloom", "venomcarapace", "vowprotect", "db3_plaguepit", "db3_taintedge"]);
-const GCR_LOCK = {"cuts": {"ac2_silence": ["Nothing left to repeat", "all"], "ac2_swallow": ["Nothing left to repeat", "all"], "db2_feverbreak": ["Nothing left to repeat", "all"], "db2_plaguebell": ["Nothing left to repeat", "all"], "fadeout": ["Nothing left to repeat", "all"], "poisonextract": ["Nothing left to repeat", "all"], "toxiceruption": ["Nothing left to repeat", "all"], "reclaimblood": ["Nothing left to repeat", "all"], "c3_daydream": ["Effect doesn't stack", "all"], "c3_grove": ["Effect doesn't stack", "all"], "c3_guardsleep": ["Effect doesn't stack", "all"], "c3_overflow": ["Effect doesn't stack", "all"], "celimmortal": ["Effect doesn't stack", "all"], "deathsentence": ["Effect doesn't stack", "all"], "dmhitback": ["Effect doesn't stack", "all"], "dmrehab": ["Effect doesn't stack", "all"], "fracturedhalo": ["Effect doesn't stack", "all"], "premonition": ["Effect doesn't stack", "all"], "shatteredgrace": ["Effect doesn't stack", "all"], "wingsfirm": ["Effect doesn't stack", "all"], "anchorwill": ["Permanent effect", "all"], "pushback": ["Swapping twice undoes it", "all"], "callwolf": ["Nothing to repeat", "N"], "callbear": ["Nothing to repeat", "N"], "calldeer": ["Nothing to repeat", "N"], "spiritselect": ["Nothing to repeat", "N"], "cleansingray": ["Nothing left to repeat", "N"], "planahead": ["Effect doesn't stack", "N"], "gotyourback": ["Nothing left to repeat", "all"], "efusion": ["Nothing left to repeat", "all"], "c3_thumbs": ["Nothing left to repeat", "all"], "knockout": ["Nothing left to repeat", "all"], "ko_transfer": ["Nothing left to repeat", "all"], "c3_consumebrood": ["Nothing left to repeat", "all"], "ra_harmonic": ["Can't be repeated", "all"], "ra_wormhole": ["Can't be repeated", "all"], "nexttime": ["Effect doesn't stack", "all"], "ko_corner": ["Effect doesn't stack", "all"], "ko_prep": ["Effect doesn't stack", "all"], "ko_tactics": ["Effect doesn't stack", "all"], "deadmanstreasure": ["Effect doesn't stack", "all"]}, "radius": {"chokeslam": ["Already hits ALL", "U"]}};
+const GCR_LOCK = {"cuts": {"ac2_silence": ["Nothing left to repeat", "all"], "ac2_swallow": ["Nothing left to repeat", "all"], "db2_feverbreak": ["Nothing left to repeat", "all"], "db2_plaguebell": ["Nothing left to repeat", "all"], "fadeout": ["Nothing left to repeat", "all"], "poisonextract": ["Nothing left to repeat", "all"], "toxiceruption": ["Nothing left to repeat", "all"], "reclaimblood": ["Nothing left to repeat", "all"], "c3_daydream": ["Effect doesn't stack", "all"], "c3_grove": ["Effect doesn't stack", "all"], "c3_guardsleep": ["Effect doesn't stack", "all"], "c3_overflow": ["Effect doesn't stack", "all"], "celimmortal": ["Effect doesn't stack", "all"], "deathsentence": ["Effect doesn't stack", "all"], "dmhitback": ["Effect doesn't stack", "all"], "dmrehab": ["Effect doesn't stack", "all"], "fracturedhalo": ["Effect doesn't stack", "all"], "premonition": ["Effect doesn't stack", "all"], "shatteredgrace": ["Effect doesn't stack", "all"], "wingsfirm": ["Effect doesn't stack", "all"], "anchorwill": ["Permanent effect", "all"], "pushback": ["Swapping twice undoes it", "all"], "callwolf": ["Nothing to repeat", "N"], "callbear": ["Nothing to repeat", "N"], "calldeer": ["Nothing to repeat", "N"], "spiritselect": ["Nothing to repeat", "N"], "cleansingray": ["Nothing left to repeat", "N"], "planahead": ["Effect doesn't stack", "N"], "gotyourback": ["Nothing left to repeat", "all"], "efusion": ["Nothing left to repeat", "all"], "c3_thumbs": ["Nothing left to repeat", "all"], "knockout": ["Nothing left to repeat", "all"], "ko_transfer": ["Nothing left to repeat", "all"], "c3_consumebrood": ["Nothing left to repeat", "all"], "ra_harmonic": ["Can't be repeated", "all"], "ra_wormhole": ["Can't be repeated", "all"], "nexttime": ["Effect doesn't stack", "all"], "ko_corner": ["Effect doesn't stack", "all"], "ko_prep": ["Effect doesn't stack", "all"], "deadmanstreasure": ["Effect doesn't stack", "all"]}, "radius": {"chokeslam": ["Already hits ALL", "U"]}};
 function gcrWhy(c, g){
 const L = GCR_LOCK[g.type], e = L && L[c.key]; if(!e) return '';
 return e[1] === 'all' || (e[1] === 'U') === !!c.upgraded ? e[0] : '';
@@ -52136,7 +52142,7 @@ c3txt:(s, x) => x.c3t > 0 ? [`&nbsp;<b class="up">Lasts ${x.c3t} turns.</b>`] : 
 ko_cover: {name:'Cover Up', rarity:'common', cost:1, type:'skill', selfOnly:true, ax:{c3:'kocover', c3g:1, c3m:4}, up:{ax:{c3u:1}}, upText:'Heal max 6', c3kw:['Guard (Brawler)'],
 c3txt:(s, x, b) => [`Gain ${koN(x.c3g, b('c3g'))} Guard, then heal 1 per Guard you have (max ${koN(x.c3m, b('c3m'))}).`]},
 ko_skin: {name:'Thick Skin', rarity:'uncommon', cost:2, type:'buff', buff:{key:'toughen', n:1}, buffText:'Gain 1 Guard at the start of each of your turns.', up:{cost:-1}, upText:'Costs 1'},
-ko_turtle: {name:'Turtle Up', rarity:'rare', cost:2, type:'skill', selfOnly:true, ax:{c3:'koturtle', c3m:6}, up:{cost:-1}, upText:'Costs 1', c3kw:['Guard (Brawler)'],
+ko_turtle: {name:'Turtle Up', rarity:'rare', cost:3, type:'skill', selfOnly:true, ax:{c3:'koturtle', c3m:4}, up:{cost:-1}, upText:'Costs 2', c3kw:['Guard (Brawler)'],
 c3txt:(s, x, b) => [`Gain 1 Guard, then double your Guard (max +${koN(x.c3m, b('c3m'))}).`]},
 ko_nails: {name:'Tough as Nails', rarity:'rare', cost:2, type:'buff', buff:{key:'koNails', n:3}, buffText:'Whenever you are hit while you have Guard, heal 3 HP.', up:{buffN:1}, upText:'Heal 4', c3kw:['Guard (Brawler)']},
 ko_granite: {name:'Granite Chin', rarity:'epic', cost:3, type:'buff', buff:{key:'koGranite', n:1}, buffText:'Whenever you gain Guard: gain 1 more.', up:{cost:-1}, upText:'Costs 2', c3kw:['Guard (Brawler)']},
@@ -52170,7 +52176,7 @@ DRUNK_OPTS.koGlove = [{id:'kP', name:'Might', text:'Gain Might'}, {id:'kG', name
 
 const KOV_OLD = {
 ko_rope: {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}},
-ko_turtle: {N:{c3m:6}, U:{c3m:6}, F:{c3m:9}, FU:{c3m:9}},
+ko_turtle: {N:{c3m:4}, U:{c3m:4}, F:{c3m:6}, FU:{c3m:6}},
 };
 const KOV_KEEPCOST = new Set(['ko_turtle']);
 
@@ -52190,7 +52196,7 @@ ko_focus: {N:{}, U:{power:1}, F:{}, FU:{power:1, guard:1}},
 ko_mate: {N:{power:1}, U:{power:1}, F:{power:2}, FU:{power:2}},
 ko_feint: {N:{power:1, guard:1}, U:{power:2, guard:2}, F:{power:2, guard:2}, FU:{power:3, guard:3}},
 ko_hard: {N:{heal:5, c3n:2}, U:{heal:8, c3n:2}, F:{heal:8, c3n:2}, FU:{heal:8, c3n:3}},
-ko_hitme: {N:{guard:4}, U:{guard:4, power:1}, F:{guard:6}, FU:{guard:6, power:2}},
+ko_hitme: {N:{guard:4}, U:{guard:4}, F:{guard:6}, FU:{guard:6}},
 ko_jab: {N:{guard:2}, U:{guard:2, power:1}, F:{guard:3}, FU:{guard:3, power:2}},
 ko_crowd: {N:{power:2}, U:{power:2, guard:1}, F:{power:3}, FU:{power:3, guard:1}},
 ko_transfer: {N:{c3f:0}, U:{c3f:2}, F:{c3f:2}, FU:{c3f:2}},
@@ -52238,7 +52244,7 @@ if(isFoil(c)){
 const nf = {...c, koCheapF:null, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1};
 const dG = _st.call(this, nf).cost - _st.call(this, {...nf, gems:[]}).cost;
 s.cost = Math.max(0, tc + dG);
-if(c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost -= 1; }
+if(c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost = Math.max(0, s.cost - (c.koCheapN || 1)); }
 else s.cost = Math.max(0, s.cost - ref.cost + tc);
 const sp = KO_SPLIT[c.key];
 if(sp){ const st = koStyleOfCard(c, d); s.ax = {...s.ax, koSt:st || ''};
@@ -52253,7 +52259,7 @@ const st = koStyleOfCard(c, d), up = !!c.upgraded, fo = isFoil(c), ref = _st.cal
 const def = st === 'def';
 const dmg = up ? (def ? (fo ? 15 : 10) : (fo ? 25 : 20)) : (fo ? 15 : 10);
 s.punchDmg = s.punchDmg - ref.punchDmg + dmg;
-s.punchEhp = 0; s.punchGuard = up && def ? (fo ? 3 : 2) : 0;
+s.punchEhp = 0; s.punchGuard = up && def ? 1 : 0;
 s.punchBoth = up && !st; }
 if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + koFuryGain(kh, s) >= 15) s.ax = {...s.ax, needT:1}; else s.ax = {...s.ax, needT:0}; }
 } catch(e){ console.error(e); }
@@ -52325,7 +52331,7 @@ if(!PREVIEW && !FASTFWD && !mine(h.id)) koStyleToast(h, o); }},
 });
 
 { Object.assign(CARDS.ko_knockyou, {ax:{c3:'kodouble'}, up:{cost:-1}, upText:'Costs 2',
-c3txt:(s, x) => [(x.koSt === 'off' ? 'Double your Might' : x.koSt === 'def' ? 'Double your Guard' : 'Double your Might and Guard') + ' (max +15).']});
+c3txt:(s, x) => [(x.koSt === 'off' ? 'Double your Might' : x.koSt === 'def' ? 'Double your Guard' : 'Double your Might and Guard') + ' (max +10).']});
 Object.assign(CARDS.ko_round1, {c3txt:(s, x) => ['Knock out an enemy. Elites and bosses instead take 33% of their Max HP.',
 `Gain ${x.c3p} ${x.koSt === 'off' ? 'Might' : x.koSt === 'def' ? 'Guard' : 'Might and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
 const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-3}}; L.upText = 'Delayed, loses 3 Max HP';
@@ -52335,7 +52341,7 @@ L.c3kw = [...(L.c3kw || []), 'Fury (Knockout Champion)'];
 }
 Object.assign(C3H, {
 kodouble:{post:async (h) => { const st = h.koStyle, p = st !== 'def' ? (h.status.power || 0) : 0, g = st !== 'off' ? (h.status.guard || 0) : 0;
-if(p) applyStatus(h, 'power', Math.min(15, p)); if(g) applyStatus(h, 'guard', Math.min(15, g)); }},
+if(p) applyStatus(h, 'power', Math.min(10, p)); if(g) applyStatus(h, 'guard', Math.min(10, g)); }},
 koround:{post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero || t.dead) return;
 const big = t.boss || t.elite, amount = big ? Math.round(t.maxHp * .33) : t.hp + (t.block || 0) + 999;
 const pa = S.actor; S.actor = h; const b = t.block; if(!big){ t.block = 0; } const dealt = dealDamage(t, amount); if(!big && !t.dead && t.hp > 0) t.block = b; S.actor = pa;
@@ -53596,15 +53602,17 @@ if(!e || !e.el || e.boss || (e.el.classList && (e.el.classList.contains('boss') 
 const n = e.el.querySelector(':scope > .uname'); if(!n) return;
 const key = n.textContent + '|' + e.el.offsetWidth;
 if(!force && n._fitKey === key) return;
-n.style.fontSize = n.style.lineHeight = '';
+n.style.fontSize = n.style.lineHeight = ''; { const a = n.querySelector(':scope > .nmpre'); if(a) a.style.lineHeight = ''; }
 const uw = e.el.offsetWidth, sw = n.scrollWidth;
 if(uw > 0 && sw > uw + SLACK){
 const cs = getComputedStyle(n), px = k => parseFloat(cs[k]) || 0;
 const h0 = n.offsetHeight - px('paddingTop') - px('paddingBottom') - px('borderTopWidth') - px('borderBottomWidth');
 const ro = n.querySelector('.erole'), fix = px('paddingLeft') + px('paddingRight') + (ro ? ro.offsetWidth + 4 : 0);
 const fs = parseFloat(cs.fontSize) || 13, txt = sw - fix;
+const a0 = n.querySelector(':scope > .nmpre'), af0 = a0 ? a0.offsetHeight : 0;
 n.style.fontSize = Math.max(MIN_FS, Math.floor(fs * Math.max(.5, (uw + SLACK - fix) / Math.max(1, txt)) * 4) / 4) + 'px';
-if(h0 > 0) n.style.lineHeight = h0 + 'px';
+
+if(h0 > 0){ if(a0) a0.style.lineHeight = af0 + 'px'; n.style.lineHeight = Math.max(1, h0 - af0) + 'px'; }
 }
 n._fitKey = n.textContent + '|' + e.el.offsetWidth;
 } catch(x){}
@@ -71702,7 +71710,7 @@ document.head.appendChild(st);
 
 
 const SB_LISTS = ['#viewer .vgrid', '#viewer .tpl-deck', '#viewer .tpl-left', '.tpl-tut .tpl-tpage', '#gemScreen .gs-deck', '#gemScreen .gs-bag', '#gemScreen .gx-fuse', '#upGrid', '#achWin .ach-body', '#achWin .cz-grid',
-'#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg'].join(',');
+'#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg', '#clWin .cl-body'].join(',');
 if(typeof showHeroSelect === 'function'){
 const STEP = 69;
 const UP = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 7.5L7 2.5L12 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -71710,6 +71718,7 @@ const DOWN = UP.replace('M2 7.5L7 2.5L12 7.5', 'M2 2.5L7 7.5L12 2.5');
 const all = new Set();
 
 
+addEventListener('resize', () => all.forEach(g => { if(g.isConnected) g._hsbar(); else all.delete(g); }));
 const roots = new WeakSet(), kind = g => g.className.replace(/\s*hs-barred/, '');
 const watch = g => { const R = g.parentElement && g.parentElement.closest('[id]'); if(!R || roots.has(R)) return; roots.add(R);
 new MutationObserver(() => { const old = [...all].filter(o => !o.isConnected && o._hsRoot === R); if(!old.length) return;
@@ -71758,7 +71767,6 @@ g.addEventListener('scroll', () => { g._hsTop = g.scrollTop; if(!inn) ruhe(); if
 g.addEventListener('transitionend', later);
 const ro = new ResizeObserver(later); ro.observe(g); if(!inn){ const rows = () => g.querySelectorAll('.hs-row').forEach(r => ro.observe(r)); rows(); new MutationObserver(() => { rows(); later(); }).observe(g, {childList:true, subtree:true}); }
 if(inn){ new MutationObserver(later).observe(g, {childList:true, subtree:true}); bar.addEventListener('click', ev => ev.stopPropagation()); }
-addEventListener('resize', later);
 thumb.addEventListener('pointerdown', ev => { if(ev.button) return; ev.preventDefault(); ev.stopPropagation(); bar.focus({preventScroll:true});
 const r = track.getBoundingClientRect(); drag = {y:ev.clientY, top:g.scrollTop, k:r.height / track.offsetHeight || 1, m:max(), H:track.clientHeight}; thumb.setPointerCapture(ev.pointerId); bar.classList.add('drag'); });
 thumb.addEventListener('pointermove', ev => { if(!drag) return; if(!inn) ruhe(); go(drag.top + (ev.clientY - drag.y) / drag.k * drag.m / Math.max(1, drag.H - th)); });
@@ -91196,13 +91204,13 @@ const sub = own ? `You have chosen ${C3DS.mine.length} of 2. The Spirits decide 
 pop = document.createElement('div'); pop.id = 'dsPop';
 pop.innerHTML = `<div class="panel ds-panel"><h2>Starting Spirits</h2><p class="ds-p1">${head}</p><p class="ds-p2">${sub}</p><div class="mrow"><button class="mbtn" id="dsPopOk">OK</button></div></div>`;
 el.appendChild(pop);
-const close = () => { pop.remove();
+const close = () => { pop.remove(); document.removeEventListener('keydown', k, true);
 if(!own) return;
 HSEL.view = [clsOf(teamKeys().find(k => ctx.team[k] && ctx.team[k].spec === 'druid' && ctx.team[k].owner === ctx.me) || 'mage'), 'druid'];
 drawHeroSelect();
 const bx = el.querySelector('.ds-box'); if(bx){ try { bx.scrollIntoView({block:'nearest'}); } catch(e){} bx.classList.remove('pulse'); void bx.offsetWidth; bx.classList.add('pulse'); setTimeout(() => bx.classList.remove('pulse'), 1800); } };
 pop.querySelector('#dsPopOk').onclick = close; pop.addEventListener('click', ev => { if(ev.target === pop) close(); });
-const k = ev => { if(ev.key === 'Enter' || ev.key === 'Escape'){ ev.preventDefault(); document.removeEventListener('keydown', k, true); if(pop.isConnected) close(); } }; document.addEventListener('keydown', k, true);
+const k = ev => { if(ev.key === 'Enter' || ev.key === 'Escape'){ ev.preventDefault(); document.removeEventListener('keydown', k, true); close(); } };
 document.addEventListener('keydown', k, true);
 setTimeout(() => { const b = pop.querySelector('#dsPopOk'); b && b.focus(); }, 30);
 }
@@ -93866,7 +93874,7 @@ const lab = () => { if(!host){ const d = document.createElement('div'); d.style.
 const SHP = 'path,circle,ellipse,rect,polygon,polyline', isGround = e => { const f = (e.getAttribute('fill') || '').toLowerCase(); return e.tagName === 'ellipse' && (e.classList.contains('a3-sh') || e.dataset.flysh || ((f === '#000' || f === '#000000' || f === 'black') && +(e.getAttribute('opacity') || 1) < .7)); };
 
 async function figure(svg, key){
-let g = figCache.get(key); if(g) return g; const vb = svg.viewBox.baseVal; if(!vb || !vb.width) return null;
+let g = figCache.get(key); if(g){ figCache.delete(key); figCache.set(key, g); return g; } const vb = svg.viewBox.baseVal; if(!vb || !vb.width) return null;
 const px = vb.width * .32, py = vb.height * .22, bx = {x:vb.x - px, y:vb.y - py, w:vb.width + px * 2, h:vb.height + py * 1.5}, K = Math.min(2.4, 430 / Math.max(bx.w, bx.h)), w = Math.round(bx.w * K), h = Math.round(bx.h * K);
 const c = svg.cloneNode(true), so = [...svg.querySelectorAll('*')], sc = [...c.querySelectorAll('*')], hid = [], shapes = [];
 so.forEach((e, i) => { const n = sc[i]; n._i = i; if(e.classList.contains('lt-r')){ hid.push(n); return; } if(isGround(e)) hid.push(n); else if((e.getAttribute('class') || e.getAttribute('style')) && !e.closest('defs')){ const q = getComputedStyle(e); if(q.display === 'none' || q.visibility === 'hidden' || (+q.opacity < .05 && !e.querySelector(':scope>animate'))) hid.push(n); } });
@@ -93878,7 +93886,7 @@ const img = await svgImg(c, w, h); if(!img) return null; const cc = cv(w, h, 1),
 for(let i = 0; i < ST; i++){ const y0 = Math.round(h * i / ST), y1 = Math.round(h * (i + 1) / ST); if(ST > 1){ X.save(); X.beginPath(); X.rect(0, y0, w, y1 - y0); X.clip(); } X.drawImage(img, 0, 0, w, h); if(ST > 1){ X.restore(); X.getImageData(0, y0, 1, 1); await new Promise(z => setTimeout(z, 12)); } } let al; try { const d = cc._x.getImageData(0, 0, w, h).data; al = new Uint8Array(w * h); for(let i = 0; i < al.length; i++) al[i] = d[i * 4 + 3]; } catch(e){ return null; }
 let y1 = 0, sx = 0, n = 0; for(let j = h - 1; j > 0 && !y1; j--){ let q = 0; for(let i = 0; i < w; i++) if(al[j * w + i] > 150) q++; if(q > 3) y1 = j; } for(let j = Math.max(0, y1 - 8); j <= y1; j++) for(let i = 0; i < w; i++) if(al[j * w + i] > 150){ sx += i; n++; }
 c.querySelectorAll(SHP).forEach(e => { if(e.closest('defs,clipPath,mask,pattern,symbol')) return; for(let p = e; p && p !== c; p = p.parentNode) if(+(p.getAttribute('opacity') || 1) < .55) return; const a = an.get(e) || []; if(a.some(q => /^(d|cx|cy|r|rx|ry|x|y|points|transform|animateTransform)$/.test(q))) return; if((e.getAttribute('fill') || '') === 'none' && !(e.getAttribute('stroke'))) return; shapes.push(e); });
-g = {key, w, h, K, bx, al, c, cc, shapes, foot:y1, fx:n ? sx / n : w / 2, rims:new Map(), sh:new Map()}; figCache.set(key, g); if(figCache.size > 48) figCache.delete(figCache.keys().next().value); return g;
+g = {key, w, h, K, bx, al, c, cc, shapes, foot:y1, fx:n ? sx / n : w / 2, rims:new Map(), sh:new Map()}; figCache.set(key, g); if(figCache.size > 20) figCache.delete(figCache.keys().next().value); return g;
 }
 
 function walk(e){ const n = k => parseFloat(e.getAttribute(k)) || 0, T = e.tagName; let d;
@@ -94539,17 +94547,19 @@ const h = (S.party || []).find(mine); if(h){ seit = t + 1500; dispatch({t:'ev', 
 
 
 const FIGBILD = (() => {
-const {baked, put, time} = HR6.intern, MAX = 200e6, MAXF = 64e6, RUHE = 700, B = new Map(), ON = new Set(), UI = new WeakMap();
+const {baked, put, time} = HR6.intern, MAX = 200e6, MAXF = 64e6, RUHE = 700, B = new Map(), ON = new Set(), UI = new WeakMap(), ALT = new Set();
 const api = {on:true, B, ON, wach:() => { for(const s of [...ON]) aus(s); }}; let calm = 0, sum = 0, dran = null;
 const st = document.createElement('style'); st.textContent = '.fb-on>svg.hr-fig{visibility:hidden!important}.fb-on>svg.hr-fig *{visibility:hidden!important}.shs-face{position:relative}.fb-cv{position:absolute;pointer-events:none;display:block;max-width:none}'; document.head.append(st);
 const PR = ['opacity', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'fill-opacity', 'mix-blend-mode', 'display', 'filter'];
 const ruhig = () => !document.hidden && api.on && !(typeof FASTFWD !== 'undefined' && FASTFWD) && !PREVIEW && !qRunning && !Q.length && S.runActive && (S.phase === 'hero' || !(S.enemies || []).some(e => !e.dead));
 
-function ui(svg){ let u = UI.get(svg); if(u) return u; u = {key:null, at:performance.now()}; UI.set(svg, u);
+function ui(svg){ let u = UI.get(svg); if(u) return u; u = {key:null, at:performance.now()}; UI.set(svg, u); ALT.add(svg); u.mo = [];
 const HP = new WeakMap(), teil = e => { let r = HP.get(e); if(r === undefined) HP.set(e, r = !!(e.dataset && e.dataset.hp)); return r; };
-new MutationObserver(M => { if(!ON.has(svg)){ let i = 0; while(i < M.length && M[i].attributeName === 'style' && M[i].target !== svg && teil(M[i].target)) i++; if(i === M.length) return; M = M.filter(m => !(m.attributeName === 'style' && m.target !== svg && teil(m.target))); } if(M.some(m => m.type === 'childList' || m.target === svg || m.attributeName !== 'style')) u.key = null; u.at = performance.now(); aus(svg); }).observe(svg, {subtree:true, childList:true, attributes:true});
-if(svg.parentNode) new MutationObserver(M => { if(M.some(m => [...m.addedNodes, ...m.removedNodes].some(n => n !== u.cv && !(n.classList && n.classList.contains('lt-sh'))))){ u.at = performance.now(); aus(svg); } }).observe(svg.parentNode, {childList:true});
+const mo1 = new MutationObserver(M => { if(!ON.has(svg)){ let i = 0; while(i < M.length && M[i].attributeName === 'style' && M[i].target !== svg && teil(M[i].target)) i++; if(i === M.length) return; M = M.filter(m => !(m.attributeName === 'style' && m.target !== svg && teil(m.target))); } if(M.some(m => m.type === 'childList' || m.target === svg || m.attributeName !== 'style')) u.key = null; u.at = performance.now(); aus(svg); }); mo1.observe(svg, {subtree:true, childList:true, attributes:true}); u.mo.push(mo1);
+if(svg.parentNode){ const mo2 = new MutationObserver(M => { if(M.some(m => [...m.addedNodes, ...m.removedNodes].some(n => n !== u.cv && !(n.classList && n.classList.contains('lt-sh'))))){ u.at = performance.now(); aus(svg); } }); mo2.observe(svg.parentNode, {childList:true}); u.mo.push(mo2); }
 return u; }
+
+setInterval(() => { for(const s of [...ALT]){ const u = UI.get(s); if(!u){ ALT.delete(s); continue; } if(s.isConnected){ u.fort = 0; continue; } if(!u.fort){ u.fort = 1; continue; } aus(s); u.mo.forEach(m => m.disconnect()); UI.delete(s); ALT.delete(s); } }, 5000);
 const frei = (svg, h, u) => { if(typeof FIGMAL !== 'undefined' && FIGMAL.nimmt(svg)) return false; if(!svg.isConnected || h.mini || svg._soft || svg._frz || svg.dataset.static || performance.now() - u.at < RUHE) return false; const p = svg.parentNode; if(!p || p.querySelectorAll(':scope>svg.hr-fig').length !== 1 || svg.closest('.dead,.dying,.hatk')) return false;
 return !svg.getAnimations({subtree:true}).some(a => a.playState !== 'finished'); };
 function vorlage(svg, h){ const c = svg.cloneNode(true), a = svg.getElementsByTagName('*'), b = c.getElementsByTagName('*'), x = [];
@@ -103316,6 +103326,8 @@ return {LK, KINDS, fire, shiver, tear, taut, pulseRoot, frame, limb, items:() =>
 
 </script><script>
 
+function caHaken(z){ if(z._anW) return; z._anW = 1; const o = z.animate; z.animate = function(){ for(const f of [...this._anR]) f(); return o.apply(this, arguments); }; }
+
 
 
 
@@ -103440,7 +103452,7 @@ const parts = z => [...z.querySelectorAll('[data-hp],[data-th]')].filter(e => !e
 const turn = () => { const m = parts(s1); if(m.length === dst.length && m.every((e, i) => e.dataset.hp === dst[i].dataset.hp)) return; const o0 = q, k2 = copyOf(v, flt, flat); o0.animate([{opacity:hid ? 0 : 1}, {opacity:0}], {duration:T_(110), fill:'forwards'}).onfinish = () => o0.remove(); if(!k2){ dst = []; return; }
 q = k2.q.firstChild; const z = (k2.w / k2.W) / (w / W), X = (k2.x - x) / (w / W), Y = (k2.y - y) / (w / W); q.style.left = n(X) + 'px'; q.style.top = n(Y) + 'px'; if(Math.abs(z - 1) > .01) q.style.scale = n(z); d.appendChild(q); dst = k2.dst; ab1 = k2.ab; hid = 1; q.style.opacity = 0; }; let ab1 = ab;
 const show = () => { if(!hid || s1.parentNode && s1.parentNode.querySelector(':scope > .hr-old') || +getComputedStyle(s1).opacity < .97) return; hid = 0; q.style.opacity = ''; q.animate([{opacity:0}, {opacity:1}], {duration:T_(130)}); };
-return {q:d, dst, ab, x, y, w, h, W, H:H1, follow(host, tol = .25, gap = 0, big = 0){ if(!v.hero) return; let mo = null, last = -99, an = 1, neu = 1, th = 0; const ruft = () => { neu = 1; upd(); }, upd = () => { const z = svgOf(v); if(z && z !== s1){ s1 = z; turn(); src = parts(z); th = src.some(e => e.dataset.th); st.length = 0; neu = 1; if(mo) mo.disconnect(); mo = new MutationObserver(ruft); mo.observe(s1, {attributes:true, attributeFilter:['style'], subtree:true}); } if(!host.isConnected){ if(mo) mo.disconnect(); if(ab1) ab1.weg(); return false; } if(hid) show(); if(!neu && !an && !th) return true; const rt = an ? getComputedStyle(s1).transform : s1.style.transform || 'none'; if(ab1){ ab1.folge(s1); if(q.style.transform !== rt) q.style.transform = rt; if(q.style.transformOrigin !== s1.style.transformOrigin) q.style.transformOrigin = s1.style.transformOrigin; neu = 0; } else if(src.length === dst.length && moved(rt, s1, src, st, tol, performance.now() - last < gap ? big : 0)){ last = performance.now(); for(let i = 0; i < src.length; i++){ const a = src[i].style, b = dst[i].style; const m = tfOf(src[i]); if(b.transform !== m) b.transform = m; if(b.opacity !== a.opacity) b.opacity = a.opacity; if(b.display !== a.display) b.display = a.display; if(dst[i]._wo && !weg(dst[i])){ dst[i]._wo.replaceWith(dst[i]); dst[i]._wo = null; } } q.style.transform = rt; q.style.transformOrigin = s1.style.transformOrigin; neu = 0; } else if(!gap) neu = 0; return true; }, go = () => { if(s1 && s1 !== an1){ an1 = s1; an = s1.getAnimations().length; lauscht(s1); } else if(an && s1) nachB(() => { if(s1 === an1) an = s1.getAnimations().length; }); if(upd()) requestAnimationFrame(go); }, lauscht = z => { const da = e => { if(z === s1 && (!e || e.target === z)) an = 1; }; for(const t of ['animationstart', 'transitionrun']) z.addEventListener(t, da); (z._anR = (z._anR || []).filter(f => f.h.isConnected)).push(Object.assign(() => da(), {h:host})); if(!z._anW){ z._anW = 1; const o = z.animate; z.animate = function(){ for(const f of z._anR) f(); return o.apply(this, arguments); }; } }; let an1 = null; go(); }}; };
+return {q:d, dst, ab, x, y, w, h, W, H:H1, follow(host, tol = .25, gap = 0, big = 0){ if(!v.hero) return; let mo = null, last = -99, an = 1, neu = 1, th = 0; const ruft = () => { neu = 1; upd(); }, upd = () => { const z = svgOf(v); if(z && z !== s1){ s1 = z; turn(); src = parts(z); th = src.some(e => e.dataset.th); st.length = 0; neu = 1; if(mo) mo.disconnect(); mo = new MutationObserver(ruft); mo.observe(s1, {attributes:true, attributeFilter:['style'], subtree:true}); } if(!host.isConnected){ if(mo) mo.disconnect(); if(ab1) ab1.weg(); return false; } if(hid) show(); if(!neu && !an && !th) return true; const rt = an ? getComputedStyle(s1).transform : s1.style.transform || 'none'; if(ab1){ ab1.folge(s1); if(q.style.transform !== rt) q.style.transform = rt; if(q.style.transformOrigin !== s1.style.transformOrigin) q.style.transformOrigin = s1.style.transformOrigin; neu = 0; } else if(src.length === dst.length && moved(rt, s1, src, st, tol, performance.now() - last < gap ? big : 0)){ last = performance.now(); for(let i = 0; i < src.length; i++){ const a = src[i].style, b = dst[i].style; const m = tfOf(src[i]); if(b.transform !== m) b.transform = m; if(b.opacity !== a.opacity) b.opacity = a.opacity; if(b.display !== a.display) b.display = a.display; if(dst[i]._wo && !weg(dst[i])){ dst[i]._wo.replaceWith(dst[i]); dst[i]._wo = null; } } q.style.transform = rt; q.style.transformOrigin = s1.style.transformOrigin; neu = 0; } else if(!gap) neu = 0; return true; }, go = () => { if(s1 && s1 !== an1){ an1 = s1; an = s1.getAnimations().length; lauscht(s1); } else if(an && s1) nachB(() => { if(s1 === an1) an = s1.getAnimations().length; }); if(upd()) requestAnimationFrame(go); else taub(); }, ohr = [], taub = () => { for(const f of ohr.splice(0)) f(); }, lauscht = z => { taub(); const da = e => { if(z === s1 && (!e || e.target === z)) an = 1; }; for(const t of ['animationstart', 'transitionrun']) z.addEventListener(t, da); const ruf = () => da(); (z._anR = z._anR || []).push(ruf); caHaken(z); ohr.push(() => { for(const t of ['animationstart', 'transitionrun']) z.removeEventListener(t, da); const i = z._anR.indexOf(ruf); if(i >= 0) z._anR.splice(i, 1); }); }; let an1 = null; go(); }}; };
 
 const soon = (d, dl, f) => { const w = dl - 25; if(w < 40) f(dl); else setTimeout(() => { if(d.isConnected && !c._off && vis(u)) f(dl - w); }, w); };
 const TINT = {gold:'brightness(1.5) sepia(.75) saturate(2.4) hue-rotate(-8deg)', heal:'brightness(1.45) sepia(.6) saturate(2.4) hue-rotate(62deg)', blue:'brightness(1.55) sepia(.55) saturate(2.2) hue-rotate(165deg)', violet:'brightness(.62) sepia(1) saturate(4.2) hue-rotate(215deg)', silver:'brightness(1.35) grayscale(.9) contrast(.9)', red:'brightness(1.1) sepia(1) saturate(4) hue-rotate(-40deg)'}, FLAT = {gold:'#ffd35a', heal:'#5fe08a', blue:'#7ec8ff', violet:'#a05af0', red:'#ff6a3a', silver:'#dfe8f4'};
@@ -114173,7 +114185,7 @@ function jet(u, k){ if(off()) return; const z = fr(u); if(!z) return; const {F, 
 let HX = 0; const mid = () => { const h = document.getElementById('hand'); let x = h.offsetWidth / 2; for(let a = h; a && a.id !== 'stage'; a = a.offsetParent) x += a.offsetLeft; return x; };
 const pile = q => { const e = document.querySelector(q); if(!e || !e.offsetWidth) return null; let x = e.offsetWidth / 2, y = 24; for(let a = e; a && a.id !== 'stage'; a = a.offsetParent){ x += a.offsetLeft; y += a.offsetTop; } return [x, y]; };
 
-const HELD = new Map(); function hold(h, c){ if(off() || h !== viewHero()) return; const H = document.getElementById('hand'), L = [...H.children], i = L.findIndex(e => e._card === c); if(i < 0) return; const e = L[i], m = parseFloat(e.style.marginLeft) || -7; if(HELD.size > 6) HELD.clear(); HELD.set(c.id, {e, x:(HX = HX || mid()) + (i - (L.length - 1) / 2) * (140 + 2 * m), t:now()}); }
+const HELD = new Map(); function hold(h, c){ if(off() || h !== viewHero()) return; const H = document.getElementById('hand'), L = [...H.children], i = L.findIndex(e => e._card === c); if(i < 0) return; const e = L[i], m = parseFloat(e.style.marginLeft) || -7; if(HELD.size > 6) HELD.clear(); const o = {e, x:(HX = HX || mid()) + (i - (L.length - 1) / 2) * (140 + 2 * m), t:now()}; HELD.set(c.id, o); setTimeout(() => { if(HELD.get(c.id) === o) HELD.delete(c.id); }, 9100); }
 const mini = o => { const w = document.createElement('div'), e = o.e.cloneNode(true); w.className = 'rf-card'; e.className = String(e.className).replace(/\b(playing|drawn|selected|dragging|keephov|unplayable|spectate|cbhid)\b/g, ''); e.style.cssText = 'margin:0;position:absolute;left:0;top:0;transform:none;animation:none'; e.querySelectorAll('.ckey,.cb-hcover,.rf-i').forEach(x => x.remove()); w.appendChild(e); return w; };
 function leave(h, c, s){ const o = HELD.get(c.id); HELD.delete(c.id); if(!o || off() || h !== viewHero() || now() - o.t > 9000 || !(s.exhaust || s.banish)) return; if(o.e.isConnected && !o.e._out) return; const w = tr(() => mini(o)); if(!w) return; (s.banish ? burnHand : vanish)(w, o.x); }
 
@@ -114248,6 +114260,131 @@ rfx_make:K => { [262, 330, 392].forEach((f, i) => K.T(i * .06, f, f, .26, .024, 
 </script><script>
 if(!window.RFX) window.RFX = new Proxy({RM:matchMedia('(prefers-reduced-motion:reduce)'), fresh:() => [], pic:() => document.createElement('i'), put:() => document.createElement('i'), ringW:() => document.createElement('i')}, {get:(t, k) => t[k] || (() => 0)});
 </script><script>
+
+
+{ const _cs = canSocket; canSocket = function(c, g){
+if(c && g && !g.rune && c.key && CARDS[c.key]){ const n = slotsOf(cardD(c).rarity); if((c.gems || []).filter(x => x && !x.rune && x !== g && x.id !== g.id).length >= n) return 'No free slot'; }
+return _cs.apply(this, arguments); }; }
+
+
+{ const _ex = execute; execute = async function(a){ const r = await _ex.apply(this, arguments);
+if(a && a.t === 'sendgold' && !PREVIEW && !(typeof FASTFWD !== 'undefined' && FASTFWD)) try {
+if($('#gemScreen').classList.contains('show')){ if(gsHero === a.to || gsHero === a.h) renderGemScreen(); }
+if(S.phase === 'post' && roomScreen.classList.contains('show') && roomScreen.classList.contains('shop')){ const u = S.uiHero; if(u && S.heroes[u] && S.post[u]) showShop(S.heroes[u], S.post[u]); }
+hudGold(); if(S.phase === 'event' && roomScreen.classList.contains('show')) showEvent();
+} catch(e){ console.error('sendgold', e); }
+return r; }; }
+
+
+
+{ const _ba = buffApply; buffApply = function(u, key){
+const on = key === 'sgForte' && u && u.spec === 'melody' && !u.dead && !sgRun(u).head && (u.sgMel || []).length, vor = on ? sgMelMult(u) : 0;
+const r = _ba.apply(this, arguments);
+if(on){ const n = sgMelMult(u) - vor; if(n > 0) for(const m of [...u.sgMel]) sgMelFire(u, m, n); }
+return r; }; }
+
+
+(() => {
+const st = document.createElement('style'); st.id = 'mpkCss'; st.textContent = `
+#m2Pick .mpk-min{position:absolute;right:12px;top:12px;height:32px;padding:0 12px 0 10px;display:flex;align-items:center;gap:7px;border-radius:9px;border:1.5px solid #5ad8c8;background:#14262a;color:#dffaf5;font:700 13px Nunito,Inter,sans-serif;cursor:pointer}
+#m2Pick .mpk-min:hover{background:#1c363b;border-color:#9ff2e6}
+#m2Pick .bmbox{position:relative}#m2Pick.mpk-has .bmbox{padding-top:56px}
+#m2Pick.mpk-zu{inset:auto;left:50%;top:var(--mpy,64px);translate:-50% 0;background:none;display:block}
+#m2Pick.mpk-zu .bmbox{display:none}
+#mpkBar{display:none}
+#m2Pick.mpk-zu #mpkBar{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:13px;border:2px solid #5ad8c8;background:#1b1522;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer;font:800 15px Nunito,Inter,sans-serif;white-space:nowrap}
+#mpkBar .mpk-ic{display:flex;gap:4px}#mpkBar .mpk-ic svg{width:26px;height:26px;display:block}
+#mpkBar .mpk-op{padding:6px 12px;border-radius:9px;background:#5ad8c8;color:#0c1d1c;font-weight:800}
+#mpkBar:hover .mpk-op{background:#8ff0e2}
+#mpkBar.nein{animation:mpkNein .32s ease}
+@keyframes mpkNein{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}`; document.head.append(st);
+let zu = null;
+const offen = () => { try { return inCombat() && heroList().find(x => x.m2pick && mine(x.id) && !x.dead); } catch(e){ return null; } };
+const stand = () => { const el = document.getElementById('m2Pick'); if(!el) return; const z = zu === el.dataset.k; el.classList.toggle('mpk-zu', z);
+if(z){ const hud = document.querySelector('.hud, #hud'), b = hud && hud.getBoundingClientRect(); el.style.setProperty('--mpy', (b && b.height && b.bottom < innerHeight * .3 ? b.bottom + 8 : 64) + 'px'); } };
+const klapp = z => { const el = document.getElementById('m2Pick'), h = offen(); if(!el || !h) return; zu = z ? el.dataset.k : null;
+if(z){ S.peek = null; S.peekPin = null; S.viewOverride = null; if(S.phase === 'hero' && S.active !== h.id && !h.turnDone) switchHero(h.id); else refreshUI(); }
+stand(); };
+const _sp = m2ShowPick; m2ShowPick = function(){ const r = _sp.apply(this, arguments); try {
+const el = document.getElementById('m2Pick'), h = offen(); if(!el || !h){ zu = null; return r; }
+if(el.dataset.mpk !== el.dataset.k){ el.dataset.mpk = el.dataset.k; el.classList.add('mpk-has'); const box = el.querySelector('.bmbox'), t = box.querySelector('h2').textContent;
+const b = document.createElement('button'); b.type = 'button'; b.className = 'mpk-min b-sec'; b.textContent = 'View battlefield'; b.onclick = e => { e.stopPropagation(); klapp(true); }; box.append(b);
+let bar = el.querySelector('#mpkBar'); if(bar) bar.remove(); bar = document.createElement('div'); bar.id = 'mpkBar'; bar.setAttribute('role', 'button');
+bar.innerHTML = `<span>${t}</span><span class="mpk-ic">${[...box.querySelectorAll('.m2opt:not(.cur)>svg')].map(x => x.outerHTML).join('')}</span><span class="mpk-op">Choose</span>`; bar.onclick = e => { e.stopPropagation(); klapp(false); }; el.append(bar); }
+stand(); } catch(e){ console.error('mpk', e); } return r; };
+
+const _dp = dispatch; dispatch = function(a){
+if(a && zu && !PREVIEW && a.t !== 'm2pick' && a.h && mine(a.h) && S.phase === 'hero' && offen()){
+const b = document.getElementById('mpkBar'); if(b){ b.classList.remove('nein'); void b.offsetWidth; b.classList.add('nein'); }
+toast('Make your choice first.'); try { deselect(); } catch(e){} return; }
+return _dp.apply(this, arguments); };
+})();
+
+</script>
+<script>
+
+
+
+
+const CHANGELOG = [
+{v:'0.9.40', date:'2026-12-31',
+general:['Performance improvements.', 'Memory leaks fixed: long sessions no longer slow down over time.', 'New: this window. Every update is listed here.', 'Gems can no longer be placed in cards without a free slot.', 'Gold sent by a teammate counts right away on the gem screen and in the shop.', 'Long enemy names fit their name plate again.'],
+heroes:[
+['Knockout Champion', ['Passive: Upgraded Counter Punch with the defensive fighting style deals 1 extra damage per Guard (was 2, Foil was 3).', 'Turtle Up: Costs 3 (was 2), upgraded 2 (was 1). Doubles Guard up to +4 (was +6), Foil +6 (was +9).', 'Battle Tactics: Costs 3 (was 2), upgraded 2 (was 1). Now stacks when played several times and accepts the Thousand Cuts gem.', 'I Knock You Out: Doubles up to +10 (was +15).', 'Hit Me Baby: The upgrade reduces the cost by 1 (now 2) instead of giving 1 Might (Foil: 2 Might).']],
+['Druid', ['Passive: The Spirit choice can be minimized to look at your hand and the battlefield. You still have to choose before you can play on.']],
+['Melody', ['Fortissimo: Played after choosing a melody, it now strengthens the active melody right away.']]],
+rooms:['The Oasis at Dusk and other group votes: buttons no longer stay locked after a tie.', 'Birds in the background leave the screen before they turn around.']},
+{v:'0.9.39', date:'2026-12-27', rooms:['The Forge: the fight against the smith no longer starts before you have seen your upgrade.']},
+{v:'0.9.38', date:'2026-12-27', general:['Co-op stability improvements.', 'Gamble gem: Power cards show their damage range again.'], npcs:['Mirage Djinn: fixed illusions going out of sync in co-op.'], heroes:[['Celestial', ['Cards show the correct damage during Wrath again.']]]},
+{v:'0.9.37', date:'2026-12-27', general:['Performance improvements.', 'Fog of War now hides incoming damage everywhere.'], rooms:['Event fights have their own battle backgrounds.', 'The Forge: the smith waits until everyone has seen the upgrade.']},
+];
+(() => {
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]), KEY = 'ita-changelog', neu = CHANGELOG[0].v;
+const tag = d => { const [y, m, t] = d.split('-').map(Number); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + t + ', ' + y; };
+const li = L => `<ul>${L.map(t => { const m = t.match(/^([^:.]{2,48}): (.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(t)}</li>`; }).join('')}</ul>`;
+const teil = (n, h) => h ? `<section><h3>${n}</h3>${h}</section>` : '';
+const seite = e => `<div class="cl-kopf"><b>Version ${esc(e.v)}</b><span>${tag(e.date)}</span></div>` + teil('General', e.general && li(e.general)) + teil('NPCs', e.npcs && li(e.npcs)) + teil('Heroes', e.heroes && e.heroes.map(([n, L]) => `<h4>${esc(n)}</h4>${li(L)}`).join('')) + teil('Rooms', e.rooms && li(e.rooms));
+const css = document.createElement('style'); css.id = 'clCss'; css.textContent = `
+#titleScreen .ti-ver{display:flex;align-items:center;gap:12px;opacity:1!important;color:rgba(233,220,192,.72)}
+#titleScreen .ti-ver button.cl-btn{all:unset;box-sizing:border-box;position:relative;pointer-events:auto;cursor:pointer;padding:6px 11px;border-radius:8px;border:1.5px solid #a07a3a;background:#1c1226;color:#f0d69a;font:700 12px/1 Cinzel,serif;letter-spacing:.03em;text-shadow:0 1px 2px #000}
+#titleScreen .ti-ver button.cl-btn:hover,#titleScreen .ti-ver button.cl-btn:focus-visible{background:#2e1e3c;border-color:#e6b86a;color:#fff0c4}
+#titleScreen .ti-ver .cl-btn.neu:after{content:'';position:absolute;right:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#ffb52e;border:2px solid #120a1a}
+#clWin{position:absolute;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:rgba(6,3,12,.72);animation:clIn .16s ease-out}
+@keyframes clIn{0%{opacity:0}}
+#clWin .cl-box{position:relative;width:720px;height:540px;box-sizing:border-box;display:flex;flex-direction:column;padding:18px 20px 20px;border-radius:14px;border:3px solid #0a0614;background:#211730;box-shadow:inset 0 0 0 2px #8a6a34,0 14px 40px rgba(0,0,0,.6);color:#e9e2f0;font-family:Nunito,Inter,sans-serif}
+#clWin h2{margin:0 0 14px;text-align:center;font:800 25px/1.1 Cinzel,serif;color:#f3cd78;text-shadow:0 2px 0 #0a0614}
+#clWin button.cl-x{all:unset;position:absolute;right:14px;top:12px;width:32px;height:32px;text-align:center;font:700 24px/30px Nunito,sans-serif;color:#d9c9a4;cursor:pointer;border-radius:8px}
+#clWin button.cl-x:hover,#clWin button.cl-x:focus-visible{background:#3a2a4c;color:#fff}
+#clWin .cl-m{flex:1;min-height:0;display:flex;gap:16px}
+#clWin .cl-v{flex:none;width:146px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+#clWin .cl-v button{all:unset;box-sizing:border-box;width:100%;flex:none;padding:9px 12px;border-radius:9px;cursor:pointer;color:#cfc3dc;background:#2a1e3a}
+#clWin .cl-v button b{display:block;font-size:16px;font-weight:800}#clWin .cl-v button span{font-size:12px;color:#a698b8}
+#clWin .cl-v button:hover,#clWin .cl-v button:focus-visible{background:#38284c}
+#clWin .cl-v button.an{background:#4a3520;color:#ffe2a0;box-shadow:inset 0 0 0 1.5px #c8923a}#clWin .cl-v button.an span{color:#d9bd86}
+#clWin .cl-body{flex:1;min-width:0;overflow-y:auto;box-sizing:border-box;padding:14px 18px 18px;border-radius:10px;background:#171022;user-select:text}
+#clWin .cl-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}#clWin .cl-kopf b{font:800 20px/1.2 Cinzel,serif;color:#fff}#clWin .cl-kopf span{font-size:14px;color:#a698b8}
+#clWin section+section{margin-top:16px}
+#clWin h3{margin:0 0 6px;font:800 16px/1.2 Cinzel,serif;color:#f3cd78}
+#clWin h4{margin:10px 0 4px;font-family:inherit;font-size:16px;font-weight:800;line-height:1.2;color:#9fe0ff}#clWin h3+h4{margin-top:0}
+#clWin ul{margin:0;padding:0 0 0 18px}#clWin li{margin:0 0 5px;font-size:14.5px;line-height:1.42}#clWin li::marker{color:#8a6a34}#clWin li b{color:#fff}`;
+document.head.append(css);
+const zu = () => { const w = document.getElementById('clWin'); if(w) w.remove(); removeEventListener('keydown', taste, true); };
+const taste = e => { if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); zu(); } };
+function auf(){ zu(); const w = document.createElement('div'); w.id = 'clWin';
+w.innerHTML = `<div class="cl-box" role="dialog" aria-label="What's new"><button class="cl-x b-no" type="button" aria-label="Close">&times;</button><h2>What's new</h2><div class="cl-m"><div class="cl-v">${CHANGELOG.map((e, i) => `<button class="b-no" type="button" data-i="${i}"><b>${esc(e.v)}</b><span>${tag(e.date)}</span></button>`).join('')}</div><div class="cl-body"></div></div></div>`;
+const zeig = i => { w.querySelectorAll('.cl-v button').forEach((b, k) => b.classList.toggle('an', k === i)); const b = w.querySelector('.cl-body'); b.innerHTML = seite(CHANGELOG[i]); b.scrollTop = 0; };
+w.addEventListener('pointerdown', e => e.stopPropagation());
+w.addEventListener('click', e => { if(e.target === w || e.target.closest('.cl-x')) return zu(); const b = e.target.closest('.cl-v button'); if(b) zeig(+b.dataset.i); });
+(document.getElementById('stage') || document.body).append(w); addEventListener('keydown', taste, true); zeig(0);
+try { localStorage.setItem(KEY, neu); } catch(e){} document.querySelectorAll('.cl-btn').forEach(b => b.classList.remove('neu')); }
+const knopf = () => { const v = document.querySelector('#titleScreen .ti-ver'); if(!v || v.querySelector('.cl-btn')) return; let alt = null; try { alt = localStorage.getItem(KEY); } catch(e){}
+const b = document.createElement('button'); b.type = 'button'; b.className = 'cl-btn b-no' + (alt === neu ? '' : ' neu'); b.textContent = "What's new"; b.onclick = e => { e.stopPropagation(); auf(); }; v.prepend(b); };
+{ const _st = showTitle; showTitle = function(){ const r = _st.apply(this, arguments); try { knopf(); } catch(e){ console.error('changelog', e); } return r; }; }
+knopf(); window.CLOG = {auf, zu};
+})();
+
+</script>
+<script>
 
 
 
