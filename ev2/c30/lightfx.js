@@ -245,7 +245,7 @@ const LTFX = (() => {
   const SHP = 'path,circle,ellipse,rect,polygon,polyline', isGround = e => { const f = (e.getAttribute('fill') || '').toLowerCase(); return e.tagName === 'ellipse' && (e.classList.contains('a3-sh') || e.dataset.flysh || ((f === '#000' || f === '#000000' || f === 'black') && +(e.getAttribute('opacity') || 1) < .7)); };
   /* Bild der Figur (Ruhelage) mit Alphakarte; einmal je Zeichnung */
   async function figure(svg, key){
-    let g = figCache.get(key); if(g) return g; const vb = svg.viewBox.baseVal; if(!vb || !vb.width) return null;
+    let g = figCache.get(key); if(g){ figCache.delete(key); figCache.set(key, g); return g; }   /* zuletzt benutzte bleiben */ const vb = svg.viewBox.baseVal; if(!vb || !vb.width) return null;
     const px = vb.width * .32, py = vb.height * .22, bx = {x:vb.x - px, y:vb.y - py, w:vb.width + px * 2, h:vb.height + py * 1.5}, K = Math.min(2.4, 430 / Math.max(bx.w, bx.h)), w = Math.round(bx.w * K), h = Math.round(bx.h * K);
     const c = svg.cloneNode(true), so = [...svg.querySelectorAll('*')], sc = [...c.querySelectorAll('*')], hid = [], shapes = [];
     so.forEach((e, i) => { const n = sc[i]; n._i = i; if(e.classList.contains('lt-r')){ hid.push(n); return; } if(isGround(e)) hid.push(n); else if((e.getAttribute('class') || e.getAttribute('style')) && !e.closest('defs')){ const q = getComputedStyle(e); if(q.display === 'none' || q.visibility === 'hidden' || (+q.opacity < .05 && !e.querySelector(':scope>animate'))) hid.push(n); } });
@@ -257,7 +257,7 @@ const LTFX = (() => {
     for(let i = 0; i < ST; i++){ const y0 = Math.round(h * i / ST), y1 = Math.round(h * (i + 1) / ST); if(ST > 1){ X.save(); X.beginPath(); X.rect(0, y0, w, y1 - y0); X.clip(); } X.drawImage(img, 0, 0, w, h); if(ST > 1){ X.restore(); X.getImageData(0, y0, 1, 1); await new Promise(z => setTimeout(z, 12)); } } let al; try { const d = cc._x.getImageData(0, 0, w, h).data; al = new Uint8Array(w * h); for(let i = 0; i < al.length; i++) al[i] = d[i * 4 + 3]; } catch(e){ return null; }
     let y1 = 0, sx = 0, n = 0; for(let j = h - 1; j > 0 && !y1; j--){ let q = 0; for(let i = 0; i < w; i++) if(al[j * w + i] > 150) q++; if(q > 3) y1 = j; } for(let j = Math.max(0, y1 - 8); j <= y1; j++) for(let i = 0; i < w; i++) if(al[j * w + i] > 150){ sx += i; n++; }
     c.querySelectorAll(SHP).forEach(e => { if(e.closest('defs,clipPath,mask,pattern,symbol')) return; for(let p = e; p && p !== c; p = p.parentNode) if(+(p.getAttribute('opacity') || 1) < .55) return; const a = an.get(e) || []; if(a.some(q => /^(d|cx|cy|r|rx|ry|x|y|points|transform|animateTransform)$/.test(q))) return; if((e.getAttribute('fill') || '') === 'none' && !(e.getAttribute('stroke'))) return; shapes.push(e); });
-    g = {key, w, h, K, bx, al, c, cc, shapes, foot:y1, fx:n ? sx / n : w / 2, rims:new Map(), sh:new Map()}; figCache.set(key, g); if(figCache.size > 48) figCache.delete(figCache.keys().next().value); return g;
+    g = {key, w, h, K, bx, al, c, cc, shapes, foot:y1, fx:n ? sx / n : w / 2, rims:new Map(), sh:new Map()}; figCache.set(key, g); if(figCache.size > 20) figCache.delete(figCache.keys().next().value); return g;
   }
   /* Punkte auf einem Umriss: eigene Laengentabelle statt getPointAtLength (das misst den Pfad bei jedem Aufruf neu und hielt das Spiel je Figur bis ueber eine Sekunde an) */
   function walk(e){ const n = k => parseFloat(e.getAttribute(k)) || 0, T = e.tagName; let d;

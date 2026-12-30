@@ -81,7 +81,7 @@ c3Add({
   ko_cover:    {name:'Cover Up', rarity:'common', cost:1, type:'skill', selfOnly:true, ax:{c3:'kocover', c3g:1, c3m:4}, up:{ax:{c3u:1}}, upText:'Heal max 6', c3kw:['Guard (Brawler)'],
     c3txt:(s, x, b) => [`Gain ${koN(x.c3g, b('c3g'))} Guard, then heal 1 per Guard you have (max ${koN(x.c3m, b('c3m'))}).`]},
   ko_skin:     {name:'Thick Skin', rarity:'uncommon', cost:2, type:'buff', buff:{key:'toughen', n:1}, buffText:'Gain 1 Guard at the start of each of your turns.', up:{cost:-1}, upText:'Costs 1'},
-  ko_turtle:   {name:'Turtle Up', rarity:'rare', cost:2, type:'skill', selfOnly:true, ax:{c3:'koturtle', c3m:6}, up:{cost:-1}, upText:'Costs 1', c3kw:['Guard (Brawler)'],
+  ko_turtle:   {name:'Turtle Up', rarity:'rare', cost:3, type:'skill', selfOnly:true, ax:{c3:'koturtle', c3m:4}, up:{cost:-1}, upText:'Costs 2', c3kw:['Guard (Brawler)'],
     c3txt:(s, x, b) => [`Gain 1 Guard, then double your Guard (max +${koN(x.c3m, b('c3m'))}).`]},
   ko_nails:    {name:'Tough as Nails', rarity:'rare', cost:2, type:'buff', buff:{key:'koNails', n:3}, buffText:'Whenever you are hit while you have Guard, heal 3 HP.', up:{buffN:1}, upText:'Heal 4', c3kw:['Guard (Brawler)']},
   ko_granite:  {name:'Granite Chin', rarity:'epic', cost:3, type:'buff', buff:{key:'koGranite', n:1}, buffText:'Whenever you gain Guard: gain 1 more.', up:{cost:-1}, upText:'Costs 2', c3kw:['Guard (Brawler)']},
@@ -115,7 +115,7 @@ DRUNK_OPTS.koGlove = [{id:'kP', name:'Power', text:'Gain Power'}, {id:'kG', name
 /* Unveraenderte Karten mit Sonderwerten (alter Mechanismus): nur ax-Zahlen je Variante */
 const KOV_OLD = {
   ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Kosten Foil/FU: siehe KOV (10.12.)
-  ko_turtle:  {N:{c3m:6}, U:{c3m:6}, F:{c3m:9}, FU:{c3m:9}},
+  ko_turtle:  {N:{c3m:4}, U:{c3m:4}, F:{c3m:6}, FU:{c3m:6}},
 };
 const KOV_KEEPCOST = new Set(['ko_turtle']);   // Foil macht diese Karte nie billiger
 /* NADU-Seite: absolute Werte je Variante (N normal, U Upgrade, F Foil, FU Foil+Upgrade). Felder: Kartenwerte (power, guard, heal, draw, fury, block, selfWeak),
@@ -135,7 +135,7 @@ const KOV = {
   ko_mate:     {N:{power:1}, U:{power:1}, F:{power:2}, FU:{power:2}},
   ko_feint:    {N:{power:1, guard:1}, U:{power:2, guard:2}, F:{power:2, guard:2}, FU:{power:3, guard:3}},
   ko_hard:     {N:{heal:5, c3n:2}, U:{heal:8, c3n:2}, F:{heal:8, c3n:2}, FU:{heal:8, c3n:3}},
-  ko_hitme:    {N:{guard:4}, U:{guard:4, power:1}, F:{guard:6}, FU:{guard:6, power:2}},
+  ko_hitme:    {N:{guard:4}, U:{guard:4}, F:{guard:6}, FU:{guard:6}},
   ko_jab:      {N:{guard:2}, U:{guard:2, power:1}, F:{guard:3}, FU:{guard:3, power:2}},
   ko_crowd:    {N:{power:2}, U:{power:2, guard:1}, F:{power:3}, FU:{power:3, guard:1}},
   ko_transfer: {N:{c3f:0}, U:{c3f:2}, F:{c3f:2}, FU:{c3f:2}},
@@ -183,7 +183,7 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
           const nf = {...c, koCheapF:null, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1};
           const dG = _st.call(this, nf).cost - _st.call(this, {...nf, gems:[]}).cost;
           s.cost = Math.max(0, tc + dG);
-          if(c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost -= 1; }
+          if(c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost = Math.max(0, s.cost - (c.koCheapN || 1)); }
         else s.cost = Math.max(0, s.cost - ref.cost + tc);
         const sp = KO_SPLIT[c.key];                                  // Might/Guard je Kampfstil: offensiv nur Power (Might), defensiv nur Guard; ohne Stil beide (Last Resort: nur Power)
         if(sp){ const st = koStyleOfCard(c, d); s.ax = {...s.ax, koSt:st || ''};
@@ -198,7 +198,7 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
         const def = st === 'def';
         const dmg = up ? (def ? (fo ? 15 : 10) : (fo ? 25 : 20)) : (fo ? 15 : 10);   // 13.12. (Nutzer): offensiv-Upgrade 20 (Foil 25) statt 15/20, dafuer kein %-Max-HP-Schaden mehr
         s.punchDmg = s.punchDmg - ref.punchDmg + dmg;
-        s.punchEhp = 0; s.punchGuard = up && def ? (fo ? 3 : 2) : 0;
+        s.punchEhp = 0; s.punchGuard = up && def ? 1 : 0;
         s.punchBoth = up && !st; }
       if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + koFuryGain(kh, s) >= 15) s.ax = {...s.ax, needT:1}; else s.ax = {...s.ax, needT:0}; }   // Zielwahl nur, wenn die Bedingung greift
     } catch(e){ console.error(e); }
@@ -270,7 +270,7 @@ Object.assign(C3H, {
 });
 /* ---------- Might/Guard je Kampfstil (10.12., Nutzer): offensiv Power, defensiv Guard; ohne Stil beide ---------- */
 { Object.assign(CARDS.ko_knockyou, {ax:{c3:'kodouble'}, up:{cost:-1}, upText:'Costs 2',
-    c3txt:(s, x) => [(x.koSt === 'off' ? 'Double your Power' : x.koSt === 'def' ? 'Double your Guard' : 'Double your Power and Guard') + ' (max +15).']});   /* 19.12.: hoechstens 15 dazu */
+    c3txt:(s, x) => [(x.koSt === 'off' ? 'Double your Power' : x.koSt === 'def' ? 'Double your Guard' : 'Double your Power and Guard') + ' (max +10).']});   /* 30.12. (Nutzer): hoechstens 10 dazu, vorher 15 */
   Object.assign(CARDS.ko_round1, {c3txt:(s, x) => ['Knock out an enemy. Elites and bosses instead take 33% of their Max HP.',
     `Gain ${x.c3p} ${x.koSt === 'off' ? 'Power' : x.koSt === 'def' ? 'Guard' : 'Power and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
   const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-3}}; L.upText = 'Delayed, loses 3 Max HP';
@@ -280,7 +280,7 @@ Object.assign(C3H, {
 }
 Object.assign(C3H, {
   kodouble:{post:async (h) => { const st = h.koStyle, p = st !== 'def' ? (h.status.power || 0) : 0, g = st !== 'off' ? (h.status.guard || 0) : 0;
-    if(p) applyStatus(h, 'power', Math.min(15, p)); if(g) applyStatus(h, 'guard', Math.min(15, g)); }},
+    if(p) applyStatus(h, 'power', Math.min(10, p)); if(g) applyStatus(h, 'guard', Math.min(10, g)); }},
   koround:{post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero || t.dead) return;
     const big = t.boss || t.elite, amount = big ? Math.round(t.maxHp * .33) : t.hp + (t.block || 0) + 999;
     const pa = S.actor; S.actor = h; const b = t.block; if(!big){ t.block = 0; } const dealt = dealDamage(t, amount); if(!big && !t.dead && t.hp > 0) t.block = b; S.actor = pa;

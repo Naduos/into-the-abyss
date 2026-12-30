@@ -23,11 +23,11 @@ c3Add({
     c3txt:() => ['Next Counter Punch repeats <b>1</b> more time (original damage).']},
   ko_prep:      {name:'Preparation', rarity:'uncommon', cost:3, type:'skill', selfOnly:true, ax:{c3:'koprep', c3n:0, c3g:0}, up:{ax:{c3n:1}}, upText:'+1 Energy next turn',
     c3txt:(s, x) => ["You can't play other cards this turn.", 'Each hit you take until your next turn draws 1 more card next turn.', ...(x.c3g ? [`<b class="up">Gain ${x.c3g} Guard.</b>`] : []), ...(x.c3n ? ['<b class="up">Gain 1 Energy next turn.</b>'] : [])]},
-  ko_tactics:   {name:'Battle Tactics', rarity:'rare', cost:2, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'kotactics'}, up:{cost:-1}, upText:'Costs 1',
+  ko_tactics:   {name:'Battle Tactics', rarity:'rare', cost:3, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'kotactics'}, up:{cost:-1}, upText:'Costs 2',
     c3txt:() => ['All other cards in your hand cost 1 less until the end of the fight.']},
   ko_jab:       {name:'Quick Jab', rarity:'rare', cost:2, type:'skill', selfOnly:true, guard:2, ax:{c3:'kotimes', c3n:2}, up:{power:1}, upText:'Gain 1 Power',
     c3txt:() => ['Next Counter Punch repeats <b>1</b> more time (original damage).']},
-  ko_hitme:     {name:'Hit Me Baby', rarity:'rare', cost:3, type:'skill', selfOnly:true, guard:4, up:{power:1}, upText:'Gain 1 Power'},
+  ko_hitme:     {name:'Hit Me Baby', rarity:'rare', cost:3, type:'skill', selfOnly:true, guard:4, up:{cost:-1}, upText:'Costs 2'},
   ko_hard:      {name:'Hard Choice', rarity:'rare', cost:2, type:'skill', selfOnly:true, heal:5, style:'koHard', ax:{c3:'kohard', c3n:2}, up:{heal:3}, upText:'Heal 8',
     c3txt:(s, x) => [`Choose: gain ${x.c3n} Power or ${x.c3n} Guard.`]},
   ko_feint:     {name:'Feint', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:1, guard:1, ax:{c3:'kofeint'}, up:{power:1, guard:1}, upText:'Gain 2 Power and Guard',
@@ -61,7 +61,7 @@ delete CARDS.knockout.draw;
   sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
   sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Power and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
   sp.passiveName = 'Counter Punch';
-  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (the upgrade depends on his fighting style: offensive 20 instead of 10 damage, defensive +2 damage per Guard), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it! It can only be upgraded once a fighting style is chosen.<br>Block from other heroes: −50%. Starts with 60 Max HP; every punch hit on the main target (extra hits, repeats) gives +1 Max HP permanently, max +3 per fight.'; }
+  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (the upgrade depends on his fighting style: offensive 20 instead of 10 damage, defensive +1 damage per Guard), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it! It can only be upgraded once a fighting style is chosen.<br>Block from other heroes: −50%. Starts with 60 Max HP; every punch hit on the main target (extra hits, repeats) gives +1 Max HP permanently, max +3 per fight.'; }
 /* ---------- Kartenbilder (alte Knockout-Bilder wiederverwendet, 2 neu) ---------- */
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
   A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -110,7 +110,7 @@ Object.assign(STATUS, {
 });
 Object.assign(STATUS_LABEL, {koSplash:'Your Mate Too!', koDown:'Down With All of You', koAoe:'Down With All of You', koTricked:'Tricked You', koOver:'Overcharge', koTimes:'Counter Punch ×', koFeint:'Feint', koFocused:'Focus', koMarked:'Stare Down', koCorner:'Driven into a Corner', koInvul:'Invulnerable', koPrep:'Preparation', koFFF:'FURY FURY FURY', koLock:'Standing Strong', koAM:'All Mighty', koLast:'Last Resort'});
 try { RADIUS_NO_BUFF.add('koSplash'); RADIUS_NO_BUFF.add('koDown'); RADIUS_NO_BUFF.add('koTricked'); } catch(e){}
-GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP (upgraded, offensive style: 20 instead of 10 damage; defensive style: also 2 damage per Guard), against the enemy with the most HP. It heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more. The Counter Punch card is never drawn – socket gems into it.'],
+GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP (upgraded, offensive style: 20 instead of 10 damage; defensive style: also 1 damage per Guard), against the enemy with the most HP. It heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury it deals 60% more damage, at 20 Fury 120% more. The Counter Punch card is never drawn – socket gems into it.'],
   ['koInvulIcon', 'Invulnerable', 'Takes no damage while it lasts.']);
 /* ---------- Mechanik ---------- */
 function koLastBonus(h){ if(!h || !h.koLast) return 0; const B = h.koLRBase || {p:0, g:0, hp:0};   // 10.12. (Nutzer, Version B): nur was seit dem Ausspielen von Last Resort dazukam
@@ -404,7 +404,7 @@ checkPunchInner = async function(h){
 /* Counter Punch: kein %-Max-HP-Schaden mehr (13.12., Nutzer; Upgrade-Werte je Kampfstil in ko_new.js) */
 { const _st0 = stats; stats = function(c){ const s = _st0.apply(this, arguments); try { if(c && CARDS[c.key] && CARDS[c.key].punchCard) s.punchEhp = 0; } catch(e){} return s; }; }
 /* Battle Tactics: −1 Kosten bis Kampfende */
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); try { if(c && c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost = Math.max(0, s.cost - 1); } catch(e){} return s; }; }
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); try { if(c && c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost = Math.max(0, s.cost - (c.koCheapN || 1)); } catch(e){} return s; }; }
 /* Preparation: keine anderen Karten in diesem Zug */
 { const _br3 = c30BlockReason; c30BlockReason = function(h, s){ const r = _br3.apply(this, arguments); if(r) return r; try { if(h && h.koPrepR === S.round && h.koPrepTurn && !(s && s.ax && s.ax.c3 === 'koprep')) return "Preparation: no other cards this turn"; } catch(e){} return r; }; }
 /* FURY FURY FURY: jede Karte eines Helden in dieser Runde */
@@ -418,7 +418,8 @@ Object.assign(C3H, {
   kotimes:{post:async (h, c, s) => { h.koTimes = Math.max(h.koTimes || 1, s.ax.c3n || 2); updateUnit(h); }},
   kotriple:{post:async (h) => { h.koTimes = (h.koTimes || 1) >= 2 ? 3 : 2; updateUnit(h); }},
   koprep:{post:async (h, c, s) => { if(s.ax.c3g) applyStatus(h, 'guard', s.ax.c3g); h.koPrepR = S.round; h.koPrepTurn = true; h.koPrep = true; h.koPrepE = s.ax.c3n || 0; updateUnit(h); }},
-  kotactics:{post:async (h, c) => { for(const x of h.hand) if(x !== c) x.koCheapF = S.fight; if(!PREVIEW && h === viewHero()) renderHand(); }},
+  kotactics:{post:async (h, c, s) => { const n = Math.max(1, (s && s.repeats) || 1); for(const x of h.hand) if(x !== c){ x.koCheapN = (x.koCheapF === S.fight ? x.koCheapN || 1 : 0) + n; x.koCheapF = S.fight; }   /* 30.12. (Nutzer): stapelt, je Exemplar und je Wiederholung (Echo, Thousand Cuts) */
+     if(!PREVIEW && h === viewHero()) renderHand(); }},
   kohard:{post:async (h, c, s, d, K) => { const o = K.opt || S.playOpt || 'kP'; if(o === 'kG') applyStatus(h, 'guard', s.ax.c3n); else applyStatus(h, 'power', s.ax.c3n); }},
   kofeint:{post:async (h) => { h.koFeint = true; updateUnit(h); }},
   kotransfer:{post:async (h, c, s, d, K) => { const o = K.opt || S.playOpt || 'kTG';

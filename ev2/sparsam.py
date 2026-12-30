@@ -7,4 +7,4 @@ for _a, _b in (("const el = makeCard(c); el._kern = svgSig(el.outerHTML);", "con
 # 27.12.: Regeln in den updateUnit-Huellen laufen sofort, nur der Zeichenteil wird aufgeschoben (sparsam.js, UU_LEICHT)
 import re as _re
 _m = _re.findall(r"if\(u\) rageSpaet\(u\);\s*const el = u\.el; if\(!el\) return;", s); assert len(_m) == 1, len(_m); s = s.replace(_m[0], _m[0] + ' if(window.UU_LEICHT) return;')
-_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open('/home/claude/ev2/c30/nebel.js', encoding='utf-8').read() + '\n</script>\n<script>\n' + open('/home/claude/ev2/c30/sparsam.js', encoding='utf-8').read() + '\n</script>' + s[_i:]
+_i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open('/home/claude/ev2/c30/runde1230.js', encoding='utf-8').read() + '\n</script>\n<script>\n' + open('/home/claude/ev2/c30/changelog.js', encoding='utf-8').read() + '\n</script>\n<script>\n' + open('/home/claude/ev2/c30/nebel.js', encoding='utf-8').read() + '\n</script>\n<script>\n' + open('/home/claude/ev2/c30/sparsam.js', encoding='utf-8').read() + '\n</script>' + s[_i:]

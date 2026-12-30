@@ -49,13 +49,13 @@ function sgMelCanPick(h){
   if(sgRun(h).fav && !sgRun(h).favPending) return false;
   return (h.sgMelPicks || 0) < sgMelCap(h) && (h.sgMel || []).length < SG_MELS.length;
 }
-function sgMelFire(h, m){                                               // Wirkung beim Wählen
-  const n = sgMelLv(h, m); if(!n) return;
+function sgMelFire(h, m, mehr){                                         // Wirkung beim Wählen (mehr: nur der Nachschlag, wenn Fortissimo erst danach kommt, runde1230.js)
+  const n = sgMelLv(h, m) && (mehr || sgMelLv(h, m)); if(!n) return;
   const hi = histBegin(h, `Melody – ${SG_MEL_NAME[m]}`, true);
   try {
     if(m === 'melancholy') for(const u of living()){
       let got = 0;
-      const nx = n + (typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0);   // Talent SCR: 2 statt 1
+      const nx = n + (!mehr && typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0);   // Talent SCR: 2 statt 1
       for(let k = 0; k < nx; k++){ const L = HERO_DEBUFF_KEYS.filter(q => (u.status[q] || 0) > 0); if(!L.length) break;
         const key = L[Math.floor(rng() * L.length)]; u.status[key]--; if(!u.status[key]) delete u.status[key]; got++; }
       if(got){ sgFx(() => sgMelPulse(h, 'melancholy', u)); if(!PREVIEW) updateUnit(u); }
@@ -206,7 +206,7 @@ const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'he
     if(a && a.t === 'sgmel'){ const h = S.heroes[a.h]; if(S.phase === 'hero' && h && !h.turnDone && inCombat()) sgPickMel(h, a.m); if(!PREVIEW) refreshUI(); return; }
     return _ex.apply(this, arguments); }; }
 /* ---------- Melodie-Ring über der HP-Leiste (3 Segmente: Hover = Beschreibung, Klick = wählen) ---------- */
-const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n, h), SG_MEL_FX[m].cost]; };
+const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n + (m === 'melancholy' && typeof mcHas === 'function' && mcHas(h, 'SCR') ? 1 : 0), h), SG_MEL_FX[m].cost]; };   // Talent SCR zaehlt mit, wie in sgMelFire
 const SG_RING = (() => {                                                 // Segment-Pfade (viewBox 40), Lücke 4°, oben beginnend
   const C = 20, R = 18.8, r = 6, P = (a, d) => [(C + d * Math.cos(a)).toFixed(2), (C + d * Math.sin(a)).toFixed(2)].join(' ');
   return SG_MELS.map((m, k) => { const g = 2 * Math.PI / 180, a0 = -Math.PI / 2 - Math.PI / 3 + k * 2 * Math.PI / 3 + g, a1 = a0 + 2 * Math.PI / 3 - 2 * g, am = (a0 + a1) / 2;

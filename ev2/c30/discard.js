@@ -1,5 +1,5 @@
 /* ===== Gespielte Karte „in der Schwebe“ (01.12., Nutzerwunsch) =====
-   Wie in Slay the Spire: Die gespielte Karte ist während ihrer Effekte weder auf der Hand noch im Zug- oder Ablagestapel.
+   Die gespielte Karte ist während ihrer Effekte weder auf der Hand noch im Zug- oder Ablagestapel.
    Erst wenn alles aufgelöst ist, kommt sie in die Ablage (bzw. Vanish/Banish/zurück auf die Hand wie bisher).
    Sonst konnte „Draw 1“ bei leerem Zugstapel die Ablage samt der gespielten Karte mischen und sie selbst wieder ziehen.
    h.c3lim: Karten in der Schwebe (verschachtelt möglich: Ball Lightning, Paradox, Refrain). */

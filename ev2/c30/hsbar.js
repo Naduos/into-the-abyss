@@ -3,7 +3,7 @@
    Heldenwahl: Leiste neben der Heldenliste. Alle anderen Listen (SB_LISTS): innen am rechten Rand, die Liste rueckt um --sbp ein.
    Neue Liste mit overflow-y:auto -> Selektor in SB_LISTS eintragen (Test: tests/scrollbar_t.py meldet Listen ohne Leiste). */
 const SB_LISTS = ['#viewer .vgrid', '#viewer .tpl-deck', '#viewer .tpl-left', '.tpl-tut .tpl-tpage', '#gemScreen .gs-deck', '#gemScreen .gs-bag', '#gemScreen .gx-fuse', '#upGrid', '#achWin .ach-body', '#achWin .cz-grid',
-  '#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg'].join(',');
+  '#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg', '#clWin .cl-body'].join(',');
 if(typeof showHeroSelect === 'function'){
   const STEP = 69;   // eine Heldenzeile
   const UP = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 7.5L7 2.5L12 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -11,6 +11,7 @@ if(typeof showHeroSelect === 'function'){
   const all = new Set();   // Listen mit Leiste
   /* Fenster neu gezeichnet (z. B. Inventar, wenn ein Mitspieler etwas tut): die neue Liste bekommt noch vor dem naechsten Bild denselben Einzug,
      und eine ans Ende gescrollte Liste bleibt am Ende (ohne Einzug war sie kuerzer und die Position abgeschnitten) */
+  addEventListener('resize', () => all.forEach(g => { if(g.isConnected) g._hsbar(); else all.delete(g); }));   // 30.12. Speicherleck: ein Hoerer fuer alle, frueher blieb je Liste einer haengen und hielt den alten Bildschirm fest
   const roots = new WeakSet(), kind = g => g.className.replace(/\s*hs-barred/, '');
   const watch = g => { const R = g.parentElement && g.parentElement.closest('[id]'); if(!R || roots.has(R)) return; roots.add(R);
     new MutationObserver(() => { const old = [...all].filter(o => !o.isConnected && o._hsRoot === R); if(!old.length) return;
@@ -59,7 +60,6 @@ if(typeof showHeroSelect === 'function'){
     g.addEventListener('transitionend', later);
     const ro = new ResizeObserver(later); ro.observe(g); if(!inn){ const rows = () => g.querySelectorAll('.hs-row').forEach(r => ro.observe(r)); rows(); new MutationObserver(() => { rows(); later(); }).observe(g, {childList:true, subtree:true}); }
     if(inn){ new MutationObserver(later).observe(g, {childList:true, subtree:true}); bar.addEventListener('click', ev => ev.stopPropagation()); }
-    addEventListener('resize', later);
     thumb.addEventListener('pointerdown', ev => { if(ev.button) return; ev.preventDefault(); ev.stopPropagation(); bar.focus({preventScroll:true});
       const r = track.getBoundingClientRect(); drag = {y:ev.clientY, top:g.scrollTop, k:r.height / track.offsetHeight || 1, m:max(), H:track.clientHeight}; thumb.setPointerCapture(ev.pointerId); bar.classList.add('drag'); });
     thumb.addEventListener('pointermove', ev => { if(!drag) return; if(!inn) ruhe(); go(drag.top + (ev.clientY - drag.y) / drag.k * drag.m / Math.max(1, drag.H - th)); });

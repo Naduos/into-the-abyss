@@ -118,13 +118,13 @@ function dsPopup(ctx, m){
   pop = document.createElement('div'); pop.id = 'dsPop';
   pop.innerHTML = `<div class="panel ds-panel"><h2>Starting Spirits</h2><p class="ds-p1">${head}</p><p class="ds-p2">${sub}</p><div class="mrow"><button class="mbtn" id="dsPopOk">OK</button></div></div>`;
   el.appendChild(pop);
-  const close = () => { pop.remove();
+  const close = () => { pop.remove(); document.removeEventListener('keydown', k, true);
     if(!own) return;
     HSEL.view = [clsOf(teamKeys().find(k => ctx.team[k] && ctx.team[k].spec === 'druid' && ctx.team[k].owner === ctx.me) || 'mage'), 'druid'];
     drawHeroSelect();
     const bx = el.querySelector('.ds-box'); if(bx){ try { bx.scrollIntoView({block:'nearest'}); } catch(e){} bx.classList.remove('pulse'); void bx.offsetWidth; bx.classList.add('pulse'); setTimeout(() => bx.classList.remove('pulse'), 1800); } };
   pop.querySelector('#dsPopOk').onclick = close; pop.addEventListener('click', ev => { if(ev.target === pop) close(); });
-  const k = ev => { if(ev.key === 'Enter' || ev.key === 'Escape'){ ev.preventDefault(); document.removeEventListener('keydown', k, true); if(pop.isConnected) close(); } }; document.addEventListener('keydown', k, true);
+  const k = ev => { if(ev.key === 'Enter' || ev.key === 'Escape'){ ev.preventDefault(); document.removeEventListener('keydown', k, true); close(); } };
   document.addEventListener('keydown', k, true);
   setTimeout(() => { const b = pop.querySelector('#dsPopOk'); b && b.focus(); }, 30);
 }

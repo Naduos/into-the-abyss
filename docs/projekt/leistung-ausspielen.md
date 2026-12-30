@@ -131,3 +131,20 @@ Gemessen mit Trace auf der echten Grafikkarte, Kampf im Gebirge, 3 Helden, die s
 - Der Zwischenspeicher fuer `stats()`/`cardDesc()` muss jeden globalen Schalter kennen, der Werte aendert (Wrath, Gamble-Anzeige, Vorschau …), sonst zeigt er alte Zahlen. Neuer Schalter = in `ktx()` (`sparsam.js`) eintragen, Test `tests/speicher_text_t.py`.
 - In den Huellen um `updateUnit` stecken Spielregeln. Sie laufen immer sofort (`UU_LEICHT` stoppt vor dem Zeichnen), nur das Zeichnen wird aufgeschoben (`UU_BILD`). Nie Spielstand im nachgeholten Zeichnen aendern (Mirage Djinn: Koop-Abweichung). Test `tests/detlive.py`, `tests/bosscoop_all.py`.
 - Messung danach (3 Runden, bleibendes Profil, Bilder ueber 20 ms, 0.9.37 -> korrigiert): Host frueh 0,13 -> 0,17 %, Gast frueh 0,11 -> 0,06 %, Host spaet 0,26 -> 0,17 %, Gast spaet 0,11 -> 0,31 %; keines ueber 30 ms.
+
+## Speicherlecks (30./31.12.)
+**Messen (sendet nichts ins Netz):**
+- `tools/leck/lauf.py <html> <praefix> 999 "" 31 480 ohne`: Bot spielt echte Räume, Elemente/Hörer/Speicher je Raum.
+- `tools/leck/zaehl.py <html> <json> 31 330`: zählt je Codestelle Hörer, Zeitgeber, Beobachter, Zeichenflächen, Bilder, Klangbausteine, Map/Set und druckt nur, was weiter wächst.
+- `tools/leck/menue.py <html> 12 ["Name,Name"] [abbild]`: jedes Fenster und jede Mausaktion oft wiederholt; rot = wächst auch in der zweiten Hälfte.
+- `tools/leck/koop.py <html> 380`: Host und Gast. `tools/leck/heap.js <abbild> 16`: wer abgehängte Elemente festhält.
+
+**Ergebnis:** 0.9.39 376.000 Elemente und 1.312 MB nach 19 Räumen, stetig wachsend; danach 39.600 Elemente und 1.059 MB nach 24 Räumen, flach.
+
+**Gefundene Lecks:** Fensterhörer je Liste (`hsbar.js`), Beobachter am Figurenrahmen (`figbild.js`), Hörer der Abbilder an der Heldenfigur samt besiegten Gegnern (`card_anim/core.js`), Handkarten hielten die vorige Hand fest, jede die davor (`renderHand`, Heldenwechsel), 48 statt 20 alte Figuren im Licht (`lightfx.js`), gespielte Karten (`restfx.js`), Tastenhörer des Druiden-Hinweises (`druidstart.js`).
+
+**Fallen bei neuem Code:**
+- Hörer an `window`, `document`, `#stage`, Held oder `.sprite`: immer abmelden, wenn das kurzlebige Element geht, oder ein gemeinsamer Hörer für alle.
+- `MutationObserver` an einem bleibenden Rahmen hält alles aus seiner Funktion fest, auch wenn die beobachtete Figur weg ist: `disconnect()`.
+- Alle Hörer aus einer Funktion teilen sich deren Variablen. Eine Liste alter Elemente darin ergibt eine Kette ohne Ende: am Schluss leeren.
+- Zwischenspeicher mit Elementen oder Bildern brauchen eine Obergrenze oder `WeakMap`.

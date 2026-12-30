@@ -55,6 +55,7 @@ function ev2Show(){
   keepG.forEach(g => { g._cls = g.className; g.className = 'cgrid ev2-gridkeep'; });
   try { ev2Bind(ev); } finally { keepG.forEach(g => { g.className = g._cls; }); }
   ui.querySelectorAll('.ev2-cgrid,.cit-cgrid').forEach(g => { g._k = gk; g._hero = ev2ClaimHero(ev); });
+  ui.classList.toggle('ev2-tieing', !!ev.tieWin);                       // 30.12.: Klicksperre endet mit dem Gleichstand (blieb haengen, wenn das Event danach weiterging: Oasis, Linger/Move on)
   if(ev.tieWin) ev2TieMark(ev);
 }
 const ev2ClaimHero = ev => { try { return evMyHeroes().find(x => ((ev.pend || {})[x.id] || []).length) || null; } catch(e){ return null; } };

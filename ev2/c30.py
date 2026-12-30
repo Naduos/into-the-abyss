@@ -695,7 +695,7 @@ R("""    btns = `<div class="evx-fights">${fights.map(f => `<button class="evx-f
       : multi ? `<p class="evx-note">Vote together – ${playerSlots().filter(sl => AV[sl]).length}/${playerSlots().length} voted. On a tie, the more careful option wins.</p>` : '';""")
 R("""  ui.querySelectorAll('.evx-fight').forEach(b => b.onclick = () => { if(dec) dispatch({t:'ev', op:'arena', tier:b.dataset.op}); });""",
   """  ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.onclick = () => { if(ev.tieWin) return; const m = me(); if(m) dispatch({t:'ev', op:'arena', h:m, tier:b.dataset.op}); });
-  if(t === 'arena' && ev.tieWin){ ui.classList.add('ev2-tieing'); ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.classList.add(b.dataset.op === ev.tieWin ? 'ev2-tiewin' : 'ev2-tielose')); }""")
+  ui.classList.remove('ev2-tieing'); if(t === 'arena' && ev.tieWin){ ui.classList.add('ev2-tieing'); ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.classList.add(b.dataset.op === ev.tieWin ? 'ev2-tiewin' : 'ev2-tielose')); }""")
 R("""  if(a.op === 'arena' && ev.type === 'arena'){
     S.arena = a.tier;""",
   """  if(a.op === 'arena' && ev.type === 'arena'){
@@ -721,7 +721,7 @@ R("""      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div>
   """      ${(det && det.dot) ? `<div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn, …) <span class="stx">${det.dot}</span></b></div></div>` : ''}
       ${(det && det.thorns) ? `<div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${det.thorns}</span></b></div></div>` : ''}`;   // nur anzeigen, wenn der Held solchen Schaden gemacht hat (Nutzerwunsch 01.12.)""")
 # 30.11. abends: Vanish/Banish-Karte, die selbst Karten zieht, wurde durch das Mischen der Ablage wieder gezogen – geht jetzt nicht mehr in die Ablage
-# 01.12.: verallgemeinert – jede gespielte Karte ist „in der Schwebe“ (nicht Hand/Zug-/Ablagestapel), bis alle Effekte durch sind (wie Slay the Spire), Rest in c30/discard.js
+# 01.12.: verallgemeinert – jede gespielte Karte ist „in der Schwebe“ (nicht Hand/Zug-/Ablagestapel), bis alle Effekte durch sind, Rest in c30/discard.js
 R("""  h.hand.splice(i, 1); h.discard.push(c);""", """  h.hand.splice(i, 1); c3LimboIn(h, c);   // erst nach allen Effekten in die Ablage (sonst zieht „Draw“ bei leerem Stapel die Karte selbst wieder)""")
 R("""  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); (h.vanished = h.vanished || []).push(c);""",
   """  if(s.exhaust || s.banish) c3LimboOut(h, c);
@@ -1399,6 +1399,10 @@ R("  hand.innerHTML = ''; hideLinkGhost();\n", """  const altK = new Map(); oldE
   { const da = new Set(els); [...hand.childNodes].forEach(e => { if(!da.has(e)) e.remove(); }); let z = hand.firstChild; els.forEach(el => { if(z === el) z = z.nextSibling; else hand.insertBefore(el, z); }); } hideLinkGhost();
 """)
 R("  els.forEach(el => { hand.appendChild(el); if(handHover", "  els.forEach(el => { if(handHover")
+# 30.12. Speicherleck: die Kartenlisten eines Aufbaus haengen an den Klick-Hoerern der Karten. Jede Hand hielt so die vorige fest und diese die davor (Kette bei jedem Heldenwechsel)
+R("  const kh = els.find(el => el.classList.contains('keephov'));", "  let kh = els.find(el => el.classList.contains('keephov'));")
+R("hideKeywords(); hideLinkGhost(); } }));\n", "hideKeywords(); hideLinkGhost(); } kh = null; }));\n")
+R("  hand._sig = sig;\n", "  hand._sig = sig; els.length = oldEls.length = 0; altK.clear(); still = null;\n")
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'takt.js').read() + '\n</script>' + s[_i:]   # 25.12.: gemeinsamer 30er-Takt fuer Dauerbewegung, die der Haupt-Thread zeichnet
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'handtakt.js').read() + '\n</script>' + s[_i:]   # 25.12.: Hand und Stichwort-Tafel ohne doppelte Arbeit
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'camprest.js').read() + '\n</script>' + s[_i:]   # 24.12.: Lagerfeuer-Moment (Rasten, Entsockeln, Verbessern); umhuellt postFlow ganz aussen

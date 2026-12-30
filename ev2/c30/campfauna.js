@@ -174,10 +174,14 @@ const FAUNA = window.FAUNA = (() => {
     return q.H || calm ? B : `<g>${mv('translate', T, [[0, '0 1.500'], [T / 2, '0 -1.500'], [T, '0 1.500']], b)}${B}</g>`; };
   /* ferner Kleinvogel: reine Silhouette mit Kopf, Schnabel, Schwanz und schlagenden Fluegeln */
   const speck = (c, T = .8, b = 0) => { const w = i => `<g transform="translate(${i ? 0 : 1} -1)"><g>${mv('scale', T, [[0, '1 1'], [T * .45, '1 -.700'], [T, '1 1']], b)}<path d="M3 1Q3 -4 -3 -9Q-7 -7 -5 0Z"/></g></g>`; return `<g fill="${c}">${w(0)}<path d="M-6 0L-11 -2L-10.500 1.600L-5 1.500Q0 3 5 1Q7.500 .500 8 -.600L10.500 -1L8 -1.900Q6 -3.600 3.600 -2.200Q-1 -2.600 -6 0Z"/><g opacity=".85">${w(1)}</g></g>`; };
-  /* flacher Kreis: oben hin, unten zurueck, weiche Wende an den Enden */
-  const circle = (s, T, cx, cy, rx, ry, b, z) => { const k = []; for(let i = 0; i <= 16; i++){ const a = Math.PI + i / 16 * 6.28319; k.push(`${f(cx + Math.cos(a) * rx)} ${f(cy + Math.sin(a) * ry)}`); }
-    if(calm) return `<g transform="translate(${cx} ${cy - ry}) scale(${z})">${s}</g>`;
-    return `<g><animateTransform attributeName="transform" type="translate" values="${k.join(';')}" dur="${T}s" begin="-${b}s" repeatCount="indefinite"/><g>${mv('scale', T, [[0, `.12 ${z}`], [T * .02, `${z} ${z}`], [T * .48, `${z} ${z}`], [T * .5, `.12 ${z}`], [T * .5001, `-.12 ${z}`], [T * .52, `${-z} ${z}`], [T * .98, `${-z} ${z}`], [T, `-.12 ${z}`]], b)}${s}</g></g>`; };
+
+  /* 30.12. (Nutzer): nie im Bild wenden. Der Vogel fliegt ganz aus dem Bild, bleibt PA Sekunden weg und kommt gespiegelt auf etwas anderer Hoehe zurueck.
+     cx/rx bestimmen nur noch, wo er beim Oeffnen der Szene ist, ry den sanften Auf- und Abtrieb. Breite der Szenen: 1280 */
+  const circle = (s, T, cx, cy, rx, ry, b, z) => { if(calm) return `<g transform="translate(${cx} ${cy - ry}) scale(${z})">${s}</g>`;
+    const M = 60 + 70 * z, v = 26 + 20 * z, W = 1280 + 2 * M, t1 = W / v, PA = 8, G = 2 * (t1 + PA), N = 12, k = [], h = [];
+    for(const d of [1, -1]){ const t0 = d > 0 ? 0 : t1 + PA, y0 = cy - d * ry * .5; for(let i = 0; i <= N; i++){ const u = i / N; k.push(`${f(d > 0 ? W * u - M : 1280 + M - W * u)} ${f(y0 + Math.sin(u * 7.5 + (d > 0 ? 0 : 2)) * ry * .6)}`); h.push(((t0 + t1 * u) / G).toFixed(4)); } }
+    k.push(k[0]); h.push(1); const x0 = Math.max(0, cx - rx * .6), an = f(b % 2 ? t1 + PA + (1280 + M - x0) / v : (x0 + M) / v);   // ungerades b: startet in Gegenrichtung (zwei Voegel im Bild fliegen nicht hintereinander her)
+    return `<g><animateTransform attributeName="transform" type="translate" values="${k.join(';')}" keyTimes="${h.join(';')}" dur="${f(G)}s" begin="-${an}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" calcMode="discrete" values="${z} ${z};${-z} ${z}" keyTimes="0;${((t1 + PA / 2) / G).toFixed(4)}" dur="${f(G)}s" begin="-${an}s" repeatCount="indefinite"/>${s}</g></g>`; };
   /* Flug auf einer weichen Bahn durch pts (q.open: von Rand zu Rand, sonst geschlossen): Figur schaut immer in Flugrichtung,
      dreht im Umkehrpunkt durch und neigt sich beim Steigen und Sinken. q.top: Figur von oben (Schmetterling), neigt nur den Kopf in Flugrichtung */
   const route = (s, pts, q) => { const n = pts.length, P = i => q.open ? pts[Math.max(0, Math.min(n - 1, i))] : pts[(i + n) % n], D = [], seg = q.open ? n - 1 : n, z = q.z || 1;
