@@ -20,6 +20,8 @@ HELD = """async s => { const h = heroList().find(h => h.spec === s), v = HRH.svg
  if(FIGMAL.nein[v.dataset.hr] && !/Filter|Zusatz|Bewegung/.test(FIGMAL.nein[v.dataset.hr])) f.push('Malhilfe kann ' + v.dataset.hr + ' nicht lesen: ' + FIGMAL.nein[v.dataset.hr]);
  if(v.querySelector('clipPath .lt-r')) f.push('Randlicht sitzt in einem Beschnitt'); let n = null; const F = HR6.FIG[v.dataset.hr];
  if(S.solve){ const Z = new WeakMap(), x = S.solve, y = F.solve; S.solve = function(T){ Z.set(T, (Z.get(T) || 0) + 1); return x.apply(this, arguments); }; F.solve = function(){ const T = y.apply(this, arguments); n = Math.max(n || 0, Z.get(T) || 0); return T; }; HR6.play(v, 'hurt'); await new Promise(r => setTimeout(r, 400)); S.solve = x; F.solve = y; if(n !== null && n !== 1) f.push('Angriffshaltung wirkt ' + n + 'mal auf dieselbe Haltung'); }
+ const K = v.dataset.hr, sk = (h.el.dataset.art || '').split('~')[1], q = sk && (HR_ART[sk + K.slice(s.length)] ? sk + K.slice(s.length) : sk), z = k => (HR_ART[k].match(/ d="[^"]+"|#[0-9a-f]{6}\\b/g) || []).join('');
+ if(sk && z(K) !== z(q)) f.push('im Kampf steht nicht die Zeichnung von ' + q);   // die Figur traegt Reste eines anderen Skins
  return {l:v.innerHTML.length, n, f}; }"""
 async def kampf(b, specs):
   pg = await seite(b); g = next(f for f in pg.frames if f.url.endswith('game.html')); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000)
