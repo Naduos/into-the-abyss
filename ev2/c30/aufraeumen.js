@@ -10,3 +10,16 @@
     setInterval(() => { if(typeof S === 'undefined' || !S) return; if(S.room !== raum){ raum = S.room; wartet = true; try { shRein(); } catch(e){} } if(selbst) return; const n = performance.now(), t = n - zuletzt;
       if(wartet && t > RAUM && ruhig() || t > LANG && (document.hidden || ruhig() && n - regung > RUHE) || t > 12e4) putz(); }, 500); }
   window.AUFR = {putz, log, selbst}; }
+/* 31.12.: Die Zeitleiste des Browsers haelt jede Skript-Animation fest, auch laengst fertige, und damit ihr Element samt Karte oder Figur: nach 45 s lagen 14.000 abgehaengte Elemente herum,
+   die das laufende Aufraeumen nicht freigab (nur ein Aufraeumen im Stillstand). Darum hier alle 2 s fertige Animationen von ihrem Element loesen (effect = null):
+   - fertig und ohne bleibende Wirkung (fill none/backwards): sofort, sie zeigen nichts mehr
+   - Element seit 8 s nicht mehr im Bild und die Animation fertig, endlos oder angehalten: ebenso. Die Wirkung bleibt am Element vermerkt (WeakMap: lebt nur mit ihm) und kommt zurueck, wenn es wieder eingehaengt wird
+   Laufende mit Ende bleiben unberuehrt, ihr onfinish/finished kommt wie immer. Kosten: unter 1 ms je Durchgang. */
+if(!window.__SIM){ const a0 = Element.prototype.animate, W = new WeakMap(), Z = AUFR.zahl = {gesamt:0, fertig:0, ab:0, wieder:0, offen:0, weg:0}; let L = [], R = [];
+  Element.prototype.animate = function(k, o){ const a = a0.apply(this, arguments), g = o && typeof o === 'object'; if(a) L.push({a, e:this, bleibt:g && (o.fill === 'both' || o.fill === 'forwards'), endlos:g && o.iterations === Infinity, z:0}); Z.gesamt++; return a; };
+  const zurueck = e => { const w = W.get(e); if(!w) return; W.delete(e); for(const q of w) if(!q.a.effect){ q.a.effect = q.f; if(q.a._tkp){ q.a._tkp = 0; q.a.play(); } q.z = 0; q.f = null; q.e = e; L.push(q); Z.wieder++; } };
+  AUFR.heil = r => { zurueck(r); for(const e of r.getElementsByTagName('*')) zurueck(e); };
+  setInterval(() => { const N = []; for(const q of L){ const a = q.a; if(!a.effect) continue; const p = a.playState, aus = p === 'finished' || p === 'idle', los = !q.e.isConnected;
+      if(!(aus && !q.bleibt || los && (aus || q.endlos || p === 'paused'))) q.z = 0; else if(++q.z > (los ? 4 : 1)){ if(los){ const e = q.e, w = W.get(e); q.f = a.effect; q.e = null; if(w) w.push(q); else { W.set(e, [q]); R.push(new WeakRef(e)); } Z.ab++; } else Z.fertig++; a.effect = null; continue; }
+      N.push(q); } L = N; Z.offen = L.length;
+    R = R.filter(r => { const e = r.deref(); if(!e || !W.has(e)) return false; if(!e.isConnected) return true; zurueck(e); return false; }); Z.weg = R.length; }, 2000); }
