@@ -49,7 +49,8 @@ const TUN = {
   lade(n, d){ if(n !== H.aktiv || nachfolger()) return; const z = neuer(); if(R[z]) weg(z); H.folge = []; H.offen = null; merk('loading frame ' + z); rahmen(z, true, d.vor); const r = R[z]; setTimeout(() => { if(R[z] === r && r.neu && !r.da) absage('not loaded after 90 s'); }, 90000); },
   da(n, d, r){ if(!r.neu) return; r.da = 1; r.ms = Math.round(performance.now() - r.t); merk('frame ' + n + ' ready, ' + r.ms + ' ms'); an(H.aktiv, {wx:'da', ms:r.ms}); },
   verwirf(n, d){ if(n === H.aktiv) absage(d.grund || 'given up'); },
-  paket(n, d){ const z = nachfolger(); if(n !== H.aktiv || !z || !R[z].da) return; H.folge = []; H.offen = d.id; R[z].f.classList.remove('fort'); an(z, {wx:'nimm', id:d.id, p:d.p, ls:speicher()}); setTimeout(() => { if(H.offen === d.id) absage('takeover did not finish'); }, 20000); },
+  paket(n, d){ const z = nachfolger(); if(n !== H.aktiv || !z || !R[z].da) return; H.folge = []; H.offen = d.id; R[z].f.classList.remove('fort'); an(z, {wx:'nimm', id:d.id, p:d.p, ls:speicher()}); setTimeout(() => { if(H.offen === d.id) absage('takeover did not finish'); }, 30000); },
+  vorab(n, d){ const z = nachfolger(); if(n === H.aktiv && z) an(z, d); },
   steht(n, d, r){ if(!r.neu || H.offen !== d.id) return; if(d.ok) return an(H.aktiv, {wx:'jetzt', id:d.id, d}); absage('takeover failed: ' + d.grund); },
   nein(n, d){ const z = nachfolger(); if(n !== H.aktiv || H.offen !== d.id || !z) return; H.offen = null; H.folge = []; R[z].f.classList.add('fort'); merk('not yet: ' + d.grund); },
   ja(n, d){ const z = nachfolger(); if(n !== H.aktiv || H.offen !== d.id || !z) return; const alt = R[n], neu = R[z], F = H.folge.filter(m => m.k > d.k); H.offen = null; H.folge = []; H.aktiv = z; neu.neu = false; alt.alt = 1; H.n++;

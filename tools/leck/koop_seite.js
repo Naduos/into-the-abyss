@@ -5,7 +5,8 @@
   /* nur Sichtbares zaehlt: die wartende Seite liegt ausserhalb des Bildes. Rund um den Wechsel meldet die alte Seite ihre letzten 3 s, die neue ihre ersten 2 s an die Huelle (window.LKTW) */
   let vor = 0, erst = 0, aus = 0; const H = window.HUELLE || {}, kam = !!H.neu, letzte = [], wand = t => performance.timeOrigin + t;
   (function bild(t){ requestAnimationFrame(bild); if(aus) return;
-    if(H.tot){ aus = 1; parent.postMessage({lkt:'alt', wand:wand(vor), lang:Math.round(Math.max(0, ...letzte.filter(x => x[0] > vor - 3000).map(x => x[1])))}, '*'); return; }
+    if(H.tot){ aus = 1; parent.postMessage({lkt:'alt', wand:wand(vor), wechsel:Math.round((window.WECHSEL && WECHSEL.dauer) || 0), liste:letzte.filter(x => x[0] > vor - 6000 && x[1] > 34).map(x => [Math.round(x[0] - vor), Math.round(x[1])]), karte:T.karteT ? Math.round(T.karteT - vor) : null, lang:Math.round(Math.max(0, ...letzte.filter(x => x[0] > vor - 3000).map(x => x[1])))}, '*'); return; }
+    if(typeof S === 'object' && S.phase !== T.ph){ T.ph = S.phase; if(S.phase === 'map') T.karteT = t; }
     if(H.neu){ vor = 0; return; } if(kam && !erst){ erst = t; T.start = {lkt:'neu', wand:wand(t), lang:0}; }
     if(vor && !document.hidden){ const d = t - vor; T.fr[0] = (T.fr[0] || 0) + 1; if(d > 20) T.fr[1] = (T.fr[1] || 0) + 1; if(d > 50) T.fr[2] = (T.fr[2] || 0) + 1; if(d > T.lang) T.lang = d; letzte.push([t, d]); if(letzte.length > 700) letzte.splice(0, 200); if(T.start) T.start.lang = Math.max(T.start.lang, Math.round(d)); }
     if(T.start && t - erst > 2000){ parent.postMessage(T.start, '*'); T.start = null; } vor = t; })(0);
