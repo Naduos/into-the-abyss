@@ -40,6 +40,12 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred(FALLBACK); return
 	var bg := ColorRect.new(); bg.color = Color("#07060a"); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	_set_window_icon()
+	# 31.12.: WebView2 räumt weggeworfene Seitenteile sonst erst auf, wenn der Speicher um ein Vielfaches gewachsen ist (mehrere GB in einem langen Run).
+	# Der Schalter lässt es alle paar Sekunden nebenher laufen (5-8 ms). gc() ist für die Seite das Zeichen, dass er an ist (dev: ev2/c30/aufraeumen.js).
+	# WebView2 liest die Variable beim Start und hängt sie an.
+	if OS.get_name() == "Windows":
+		var extra := OS.get_environment("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS")
+		if not extra.contains("--js-flags"): OS.set_environment("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", (extra + " --js-flags=\"--expose-gc --incremental-marking-hard-trigger=30\"").strip_edges())
 	wv = ClassDB.instantiate("WebView")
 	get_tree().set_auto_accept_quit(false)     # nur mit Browserfenster: Schliessen ueber _notification (Seite zuerst benachrichtigen)
 	wv.set("full_window_size", true)

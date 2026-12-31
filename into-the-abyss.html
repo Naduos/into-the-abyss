@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>
+
+(() => { const D = window.__hue; if(!D) return; window.__hue = null; const P = m => parent.postMessage(m, '*'), VOLL = 10 * 1024 * 1024;
+const HU = window.HUELLE = {neu:!!D.neu, tot:false, k:D.k || 0, an:{}, send:P, vor:D.vor || null, start:D.ls, frei:null}; let los; HU.frei = new Promise(r => los = r); if(!HU.neu) los(); HU.los = () => { HU.neu = false; window.__stumm = 0; los(); }; if(HU.neu) window.__stumm = 1;
+let M = new Map(), gr = 0; HU.lsSetz = o => { M = new Map(Object.entries(o)); gr = 0; for(const [k, v] of M) gr += (k.length + v.length) * 2; }; HU.lsSetz(D.ls || {});
+const schreib = m => { if(!HU.neu && !HU.tot) P(m); };
+
+const ECHT = window.localStorage, SP = Storage.prototype, o = {g:SP.getItem, s:SP.setItem, r:SP.removeItem, k:SP.key, c:SP.clear, l:Object.getOwnPropertyDescriptor(SP, 'length')};
+SP.getItem = function(k){ if(this !== ECHT) return o.g.call(this, k); const v = M.get(String(k)); return v === undefined ? null : v; };
+SP.key = function(i){ if(this !== ECHT) return o.k.call(this, i); const a = [...M.keys()]; return i < a.length ? a[i] : null; };
+SP.setItem = function(k, v){ if(this !== ECHT) return o.s.call(this, k, v); if(HU.tot) return; k = String(k); v = String(v); const a = M.get(k); if(a === v) return; const n = gr + (v.length - (a === undefined ? -k.length : a.length)) * 2;
+if(n > VOLL) throw new DOMException('storage full', 'QuotaExceededError'); gr = n; M.set(k, v); schreib({wx:'ls', q:k, v}); };
+SP.removeItem = function(k){ if(this !== ECHT) return o.r.call(this, k); if(HU.tot) return; k = String(k); const a = M.get(k); if(a === undefined) return; gr -= (k.length + a.length) * 2; M.delete(k); schreib({wx:'ls', q:k, v:null}); };
+SP.clear = function(){ if(this !== ECHT) return o.c.call(this); if(HU.tot) return; M.clear(); gr = 0; schreib({wx:'lsleer'}); };
+Object.defineProperty(SP, 'length', {configurable:true, get(){ return this !== ECHT ? o.l.get.call(this) : M.size; }}); HU.ls = () => Object.fromEntries(M);
+window.__ipc = {postMessage:s => { if(!HU.tot) P({wx:'ipc', s}); }};
+const nimm = d => { if(d.k) HU.k = d.k; if(d.wx === 'gd') document.dispatchEvent(new CustomEvent('message', {detail:d.s})); else { const f = HU.an[d.wx]; if(f) f(d); } }; HU.nimm = nimm;
+addEventListener('message', e => { if(e.source === parent && e.data && e.data.wx && !HU.tot) nimm(e.data); });
+if(window.fetch){ const f0 = window.fetch; window.fetch = function(){ const a = arguments; return HU.neu ? HU.frei.then(() => f0.apply(window, a)) : f0.apply(window, a); }; }
+
+const holFokus = () => { if(!HU.tot && !document.hasFocus()) P({wx:'fokus'}); };
+if(!HU.neu) addEventListener('load', () => setTimeout(holFokus, 50), {once:true}); HU.frei.then(() => { setTimeout(holFokus, 60); setTimeout(holFokus, 600); });
+})();
+
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Into the Abyss</title>
@@ -2172,6 +2196,12 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 .unit>.statuses .status.sr-l{border-color:#f2c650;background:linear-gradient(180deg,rgba(40,28,4,.9),rgba(110,76,10,.9));box-shadow:0 0 0 1px rgba(30,18,0,.85),0 0 6px rgba(255,200,80,.45)}
 .unit>.statuses .status .sr-lk{position:absolute;left:-5px;top:-6px;width:9px;height:10px;pointer-events:none;z-index:2;
   background:no-repeat center/9px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 10'%3E%3Cpath d='M2 4.5V3a2.5 2.5 0 0 1 5 0v1.5' fill='none' stroke='%231a1000' stroke-width='2.6'/%3E%3Cpath d='M2 4.5V3a2.5 2.5 0 0 1 5 0v1.5' fill='none' stroke='%23ffe08a' stroke-width='1.3'/%3E%3Crect x='.6' y='4.2' width='7.8' height='5.2' rx='1.2' fill='%23f2c650' stroke='%231a1000' stroke-width='1'/%3E%3Crect x='3.9' y='5.6' width='1.2' height='2.2' fill='%231a1000'/%3E%3C/svg%3E")}
+#tip .zgt{margin-top:6px;display:grid;gap:3px;min-width:210px}
+#tip .zgt>div{display:grid;grid-template-columns:74px 1fr 34px;align-items:center;gap:8px;font-size:13px;line-height:1.3;color:var(--zf)}
+#tip .zgt i{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--zf) var(--zw),rgba(255,255,255,.08) var(--zw))}
+#tip .zgt em{font-style:normal;font-weight:800;text-align:right;font-size:14.5px}
+.unit>.statuses .status .sr-up{position:absolute;right:-5px;top:-6px;width:10px;height:10px;pointer-events:none;z-index:2;
+  background:no-repeat center/10px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8L9.2 5.2H6.7V9.2H3.3V5.2H.8Z' fill='%23ffb52e' stroke='%231a0c00' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .unit>.statuses .status .st-lock{display:none!important}
 .unit>.statuses .sb-chip{min-width:20px;height:19px;line-height:16px;font-size:10.5px;padding:0 3px}
 .unit.enemy>.statuses.sr-buf .sb-chip,.unit.player>.statuses.sr-deb .sb-chip{border-color:#ff6a3a;color:#ffc0a0}
@@ -4618,11 +4648,13 @@ css += s; let e = document.getElementById('hrCss'); if(!e){ e = document.createE
 
 let live = null; const FPS = 30, now = () => performance.now() / 1000;
 
-const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true); return {N, fr, T:tracks(fr)}; })()), {N, fr, T} = F, o = {N, k:{}};
-for(const k in T){ if(!T[k][0]) continue; const v = []; let ref = null, id = -1; for(let i = 0; i < N; i++){ const q = fr[i][k], m = [q.P ? q.P[0] : 0, q.P ? q.P[1] : 0, (q.a || 0) * .7, (q.k || 0) * 1.2, (q.sx == null ? 1 : q.sx) * 60, (q.sy == null ? 1 : q.sy) * 60, (q.op == null ? 1 : q.op) * 3];
-if(!ref || m.some((x, j) => Math.abs(x - ref[j]) * (j < 6 ? z : 1) > .06)){ ref = m; id = i; } v.push(id); } o.k[k] = {v, q:T[k]}; }
+const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), T = tracks(fr), W = {};
 
-if(M.weit == null){ M.weit = 0; for(const k in T) for(let i = 0; i + 2 <= N; i++){ const a = fr[i][k], b = fr[i + 2][k]; if(a && b && a.P && (a.op == null || a.op > .1) && (b.op == null || b.op > .1)) M.weit = Math.max(M.weit, len(a.P, b.P) + Math.abs((a.a || 0) - (b.a || 0)) * .25); } } return o; })()); }, ZS = [.13, .2, .28, .4, .6], zOf = svg => { const w = svg.getBoundingClientRect().width / 150; return w > 0 && ZS.find(z => z >= w) || 1; };
+for(const k in T){ if(!T[k][0]) continue; const w = W[k] = new Float64Array(N * 7); for(let i = 0; i < N; i++){ const q = fr[i][k], j = i * 7; w[j] = q.P ? q.P[0] : 0; w[j + 1] = q.P ? q.P[1] : 0; w[j + 2] = (q.a || 0) * .7; w[j + 3] = (q.k || 0) * 1.2; w[j + 4] = (q.sx == null ? 1 : q.sx) * 60; w[j + 5] = (q.sy == null ? 1 : q.sy) * 60; w[j + 6] = (q.op == null ? 1 : q.op) * 3; }
+for(const q of T[k]) if(q && q.transform) M.z = (M.z | 0) ^ q.transform.charCodeAt(0); }
+return {N, W, T}; })()), {N, W, T} = F, o = {N, k:{}};
+for(const k in W){ const v = [], w = W[k]; let r = -1; for(let i = 0; i < N; i++){ let an = r < 0; for(let j = 0; j < 7 && !an; j++) an = Math.abs(w[i * 7 + j] - w[r * 7 + j]) * (j < 6 ? z : 1) > .06; if(an) r = i; v.push(r); } o.k[k] = {v, q:T[k]}; }
+return o; })()); }, ZS = [.13, .2, .28, .4, .6], zOf = svg => { const w = svg.getBoundingClientRect().width / 150; return w > 0 && ZS.find(z => z >= w) || 1; };
 const put = (h, i) => { const F = h.svg && h.svg._fm; if(F && F.an) return FIGMAL.atem(F, h, i); for(const b of h.b){ const id = b.t.v[i]; if(id === b.id) continue; b.id = id; const q = b.t.q[id]; if(q.transform !== b.tr) b.e.style.transform = b.tr = q.transform; if(q.opacity !== b.op) b.e.style.opacity = b.op = q.opacity; } };
 const time = (svg, fig) => (now() + (+svg.dataset.hoff || 0)) % fig.T;
 let ruheBis = 0; const ruhe = ms => { ruheBis = performance.now() + ms; };
@@ -4632,7 +4664,7 @@ for(const svg of L.list){ const h = svg._hb; if(!h || L.n % 16) continue; if(h.m
 if(h.vis){ const z = zOf(svg), fig = FIG[svg.dataset.hr]; if(z !== h.z && fig){ h.z = z; const B = baked(fig, z); for(const b of h.b) b.t = B.k[b.e.dataset.hp]; } } }
 for(const svg of L.list){ const fig = FIG[svg.dataset.hr]; if(!fig) continue; let h = svg._hb; if(halt && h && svg.closest('.hs-grid')) continue; if(!h){ const B = baked(fig); h = svg._hb = {svg, N:B.N, z:1, vis:true, b:[...svg.querySelectorAll('[data-hp]')].filter(e => B.k[e.dataset.hp]).map(e => ({e, t:B.k[e.dataset.hp], id:-1})), at:L.n, par:L.p = (L.p || 0) + 1, mini:!!svg.closest('#heroSwitch')}; if(h.mini){ put(h, 0); h.vis = false; }
 if(!fig._hd && !fig._hq){ fig._hq = 1; job(hardG(fig)); } }
-if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished' && c.effect.getTiming().fill === 'forwards') continue;
+if(!h.vis) continue; const c = svg._hr && svg._hr.an[0]; if(c && c.playState !== 'finished' && c.effect && c.currentTime < c.effect.getTiming().duration - 160) continue; if(c && c.playState === 'finished'){ if(!c.effect && c._bl && window.AUFR && AUFR.heil) AUFR.heil(svg); if(c.effect ? c.effect.getTiming().fill === 'forwards' : c._bl) continue; }
 const i = Math.floor(time(svg, fig) / fig.T * h.N) % h.N; if(h.bild) h.bild(i); else put(h, i); }
 L.tm = setTimeout(tick, 1000 / FPS - (performance.now() % (1000 / FPS)) + 1); }
 const wach = () => { if(live){ live.n = -1; tick(); } };
@@ -4649,7 +4681,9 @@ else { stop(svg); const ph = phase(svg) % fig.T, los = z => { const T = tracks(f
 for(const e of svg.querySelectorAll('[data-hp]')){ const q = T[e.dataset.hp]; if(!q || !q[0] || ruht(svg, e, q, hold)) continue; if(!end) step(q, H, e.dataset.hp); const a = e.animate(end ? [q[q.length - 1], q[q.length - 1]] : q, {duration:end ? 1 : ms, easing:'linear', fill:hold ? 'forwards' : 'none', id:'hr'}); if(z) a.startTime = z; an.push(a); } };
 
 if(o.spaet && !end){ const z = document.timeline.currentTime; sp = setTimeout(() => { if(!svg.isConnected) return; const n = document.timeline.currentTime; los(n > z ? n : 0); }, 0); } else los(); }
-svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, Math.max(0, (t - late) * 1000))).concat(sp || [])}; return ms; }
+svg._hr = {an, tm:(!end && o.ev && cl.ev || []).map(([t, k]) => setTimeout(() => { if(svg.isConnected) o.ev(k); }, Math.max(0, (t - late) * 1000))).concat(sp || [])}; if(!hold) frei(svg, svg._hr, ms + 700); return ms; }
+
+const frei = (svg, h, ms, n = 0) => setTimeout(() => { if(svg._hr !== h) return; if(h.an.every(a => a.playState === 'finished' || a.playState === 'idle')) svg._hr = null; else if(n < 8) frei(svg, h, 1500, n + 1); }, ms);
 
 const ruht = (svg, e, q, hold) => { const b = !hold && live && svg._hb && svg._hb.b.find(b => b.e === e), v = b && b.t.v; return !!b && b.id >= 0 && v[0] === v[v.length - 1] && b.tr === q[0].transform && b.op === q[0].opacity && q.every(x => x.transform === b.tr && x.opacity === b.op) && v.every(i => i === v[0]); };
 const step = (q, H, k) => { if(H.is(k)) for(let i = 0; i < q.length - 1; i++) if(q[i].opacity != null && q[i + 1] && Math.abs(q[i].opacity - q[i + 1].opacity) > .5) q[i].easing = 'steps(1, end)'; };
@@ -6100,7 +6134,7 @@ if(gx.gemLull) L.push(`Enemies hit with 7+ Dream lose <b class="up">${gx.gemLull
 }
 if(s.poisonDouble) L.push(s.ax && s.ax.pmult ? `Multiply the target's Poison by <b class="up">${Math.round(s.ax.pmult * 100)}%</b>, then it takes damage equal to its Poison.` : s.ax && s.ax.triple ? '<b class="up">Triple</b> the target\'s Poison, then it takes damage equal to its Poison.' : 'Double the target\'s Poison, then it takes damage equal to its Poison.');
 if(d.punchCard){
-L.push(`${s.punchBoth ? 'Offensive: ' : ''}At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''}${s.punchGuard ? ` + <b class="up">${s.punchGuard}</b> per Guard you have` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${s.punchExtra ? `, and ${s.punchExtra} more enem${s.punchExtra > 1 ? 'ies' : 'y'} nearby` : ''}${s.punchRepeats > 1 ? `. Triggers ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech} per hit.` : ''}`, ...c3PunchFxLines(s), ...(s.punchBoth ? ['Defensive: <b>10</b> damage + 10% of your Max HP + <b class="up">' + (isFoil(c) ? 7 : 5) + '</b> per Guard you have.'] : []), '+1 Max HP per hit.');
+L.push(`${s.punchBoth ? 'Offensive: ' : ''}At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''}${s.punchGuard ? ` + <b class="up">${s.punchGuard}</b> per Guard you have` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${s.punchExtra ? `, and ${s.punchExtra} more enem${s.punchExtra > 1 ? 'ies' : 'y'} nearby` : ''}${s.punchRepeats > 1 ? `. Triggers ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech} per hit.` : ''}`, ...c3PunchFxLines(s), ...(s.punchBoth ? ['Defensive: <b>' + (isFoil(c) ? 15 : 10) + '</b> damage + 10% of your Max HP + <b class="up">1</b> per Guard you have.'] : []), '+1 Max HP per hit.');
 }
 if(s.taunt) L.push('Taunt.');
 if(s.guard) L.push(`Gain <b>${s.guard}</b> Guard.`);
@@ -15144,7 +15178,7 @@ const it = e.intent, parts = [], L = [];
 const tauntH0 = tauntHero();
 if(it.dmg){
 const duelH = c3DuelTaunter(e), tauntH = !TAUNT_KEEPS.has(atkOf(it)) ? (duelH || tauntH0) : null;
-const type = tauntH && !['pierce', 'splash'].includes(atkOf(it)) ? 'normal' : atkOf(it), v = intentValue(e, it.dmg), T = ATK_TYPES[type];
+const type = tauntH && !['pierce', 'splash'].includes(atkOf(it)) ? 'normal' : atkOf(it), v = Math.max(0, intentValue(e, it.dmg) - mcRed(e)), T = ATK_TYPES[type];
 const tg = atkTargets(e, it).map(([h, m]) => m === 1 ? h.name : `${h.name} (half)`).join(', ');
 parts.push(`<span class="ip atk at-${type}${e.status.weak ? ' weakened' : ''}">${ATK_SVG[type](.95)}${v}${it.hits > 1 ? `<small>×${it.hits}</small>` : ''}</span>`);
 L.push([ATK_SVG[type](.5), tauntH ? `${duelH ? 'Duel' : 'Taunted'}: <b>${T.name}</b> on <b>${tauntH.name}</b>: <b>${v}</b>${it.hits > 1 ? ` × ${it.hits}` : ''} damage` : `<b>${T.name}</b> – ${T.desc}: <b>${v}</b>${it.hits > 1 ? ` × ${it.hits}` : ''} damage`]);
@@ -15244,7 +15278,7 @@ return `<div class="ftip"><div class="ftcard">${makeCard(c).outerHTML}</div><div
     <div class="ftnext">Next Knockout Punch: <b>${total}</b> damage${hits > 1 ? ` × ${hits} hits` : ''}${reps > 1 ? `, ${reps} times` : ''} → ${who}</div>
     <ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>
     <div class="ftheal">Heals <b>${rng(hLo, hHi)} HP</b> <span>(35% of the damage dealt to HP${s.punchLeech ? ' + Vampire' : ''}, +1 Max HP)</span></div>
-    <span class="ftsm">${heroList().some(x => clsOf(x.id) === 'ranger') || alive().some(e => e.status.mark) ? 'Marks on the target add +1% each (max +30%). ' : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
+    <span class="ftsm">${heroList().some(x => clsOf(x.id) === 'ranger') || alive().some(e => e.status.mark) ? `Marks on the target add +1% each (max +${MARK_CAP}%). ` : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
 }
 
 function incHealPerHit(h){ let v = 0; if(h.status.guardAvatar) v += pwv(h, 'guardAvatar', 'heal'); if(h.status.taunt && h.status.vowHeal) v += h.status.vowHeal; return v; }
@@ -21198,9 +21232,9 @@ setTimeout(() => { if(!done){ try { peer.destroy(); } catch(x){} fail({code:'tim
 
 
 
-const GODOT = !!(window.ipc && window.ipc.postMessage);
+const GODOT = !!((window.__ipc || window.ipc) && (window.__ipc || window.ipc).postMessage);
 const GD = {handlers:{}, info:null,
-send(cmd, data = {}){ try { window.ipc.postMessage(JSON.stringify(Object.assign({cmd}, data))); } catch(e){} },
+send(cmd, data = {}){ try { (window.__ipc || window.ipc).postMessage(JSON.stringify(Object.assign({cmd}, data))); } catch(e){} },
 on(type, f){ (this.handlers[type] = this.handlers[type] || []).push(f); return () => { this.handlers[type] = this.handlers[type].filter(x => x !== f); }; }};
 if(GODOT) addEventListener('keydown', ev => { if(ev.key === 'F11'){ ev.preventDefault();
 setDisplay(displayMode() === 'windowed' ? 'fullscreen' : 'windowed'); } }, true);
@@ -21322,7 +21356,7 @@ if(A.want && A.onMusic) A.onMusic(A.want, A.wantOpt);
 }
 function resume(){ init(); if(A.ctx && A.ctx.state === 'suspended') A.ctx.resume(); }
 
-function music(name, opt){ A.want = name; A.wantOpt = opt; if(A.ctx && A.onMusic) A.onMusic(name, opt); }
+function music(name, opt){ if(window.__stumm) return; A.want = name; A.wantOpt = opt; if(A.ctx && A.onMusic) A.onMusic(name, opt); }
 function volumes(){
 if(!A.g) return; const o = typeof OPT !== 'undefined' ? OPT : {}, now = A.ctx.currentTime;
 const curve = x => Math.pow(Math.max(0, Math.min(100, x ?? 70)) / 100, 1.6);
@@ -21774,7 +21808,7 @@ tentacle:.9, ice:2.5, light:0.2, vine:1.4, maul:-2.1, ram:-0.8, peck:3.8, venom:
 dbf:{binding:-4.4, sentence:-3.5, radiance:-1.4, hunted:-.9, mark:-.4, drained:1, poison:1.4, dream:1.6, paralyze:1.6, weak:1.7, scorch:1.8, burn:5, ice:5, brittle:6, owed:6},
 dottick:{burn:9, poison:1}};
 function sfxGain(kind, o){ let db = SFX_DB[kind] || 0; const K = SFX_DB_K[kind]; if(K && o && o.k) db += K[o.k] || 0; if(kind === 'hit' && o && o.blocked) db += 8; return Math.pow(10, db / 20); }
-function sfx(kind, opt){
+function sfx(kind, opt){ if(window.__stumm) return;
 if(FASTFWD || !A.ctx || !SFX[kind]) return;
 const t = A.ctx.currentTime;
 { const pr = SFX_PRIO[kind] || 2; sfxVoices = sfxVoices.filter(v => v.end > t);
@@ -24853,7 +24887,8 @@ if(n > 0){ s.hits = (s.hits || 1) + n; s.cwHitsX = n; }
 return s; }; }
 
 
-const MARK_CAP = 30;
+Object.defineProperty(window, 'MARK_CAP', {configurable:true, get:() => { try { return mfxOn() && mcFind('deadeye', 'MCR') ? 40 : 30; } catch(e){ return 30; } }});
+
 function c30Blocked(h, s){ return !!c30BlockReason(h, s); }
 function c30BlockReason(h, s){
 if(!s || !h) return '';
@@ -25359,6 +25394,17 @@ const r = _ke.apply(this, arguments);
 try { if(e && e.dead){ if(e.c3traps && e.c3traps.length){ e.c3traps = []; if(!PREVIEW) c3TrapRender(e, null, true); } c3Unchain(e); if(!PREVIEW) c3ChainDraw(); } } catch(x){}
 return r; }; }
 
+
+function c3Reihe(u, k){ const L = (u && u[k]) || [], T = L.reduce((a, q) => Math.max(a, q.left || 0), 0); if(T < 2 || !L.some(q => q.c3step && q.left > 1)) return [];
+return Array.from({length:T}, (_, t) => L.reduce((a, q) => a + (q.left > t ? (q.n || Math.round(u.maxHp * (q.pct || 0) / 100)) + t * (q.c3step || 0) : 0), 0)); }
+
+function c3Zuege(u, k){ const L = (u && u[k]) || [], T = L.reduce((a, q) => Math.max(a, q.left || 0), 0);
+return Array.from({length:T}, (_, t) => L.reduce((a, q) => a + (q.left > t ? (q.n || Math.round(u.maxHp * (q.pct || 0) / 100)) + t * (q.c3step || 0) : 0), 0)); }
+for(const [k, f, titel, sub, w, F] of [['radiance', 'm2dot', 'Radiant Burn', 'Damage at the start of its turns (Wrath)', n => `Radiant Burn: takes ${n} damage at the start of its next turns (Wrath), one value per turn.`, ['#ffe27a', '#ffb648', '#ff8a4a', '#ff6470', '#e86ab8']],
+['hot', 'm2hot', 'Heal over Time', 'Healing at the start of each turn', n => `Heal over Time: heals about ${n} HP at the start of the next turns, one value per turn.`, ['#a6f08a', '#5fdc8c', '#3fcfb0', '#4fb8e0', '#8a9cf0']]]){
+const _t = STATUS[k].tip; STATUS[k].tip = function(n, u){ const R = c3Reihe(u, f); return R.length ? w(R.join(' / ')) : _t.apply(this, arguments); };
+STATUS[k].tipHtml = function(n, u){ const R = c3Zuege(u, f), Z = R.length ? R : [n], M = Math.max(1, ...Z);
+return `<b>${titel}</b><div class="tpas">${sub}</div><div class="zgt">${Z.map((v, i) => `<div style="--zf:${F[Math.min(i, F.length - 1)]};--zw:${Math.round(v / M * 100)}%"><span>${i ? `In ${i + 1} turns` : 'Next turn'}</span><i></i><em>${v}</em></div>`).join('')}</div>`; }; }
 { const _ts = m2TeamTurnStart; m2TeamTurnStart = function(){
 const L = []; for(const t of living()) for(const q of (t.m2hot || [])) if(q.c3step) L.push([t, q]);
 const r = _ts.apply(this, arguments);
@@ -25368,11 +25414,12 @@ return r; }; }
 const L = (e.m2dot || []).filter(q => q.c3step);
 const r = _et.apply(this, arguments);
 for(const q of L) if((e.m2dot || []).includes(q)) q.n += q.c3step;
+if(L.length && !e.dead) m2DotStatus(e);
 return r; }; }
 { const _mp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
 const nh = recipient ? (recipient.m2hot || []).length : 0, tg = target && !target.hero ? target : null, nd = tg ? (tg.m2dot || []).length : 0;
 const r = await _mp.apply(this, arguments);
-try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q) q.c3step = x.c3n; const q2 = tg && (tg.m2dot || [])[nd]; if(q2) q2.c3step = celWrathMul(h, x.c3n); } } catch(e){}
+try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q){ q.c3step = x.c3n; m2HotStatus(recipient); } const q2 = tg && (tg.m2dot || [])[nd]; if(q2){ q2.c3step = celWrathMul(h, x.c3n); m2DotStatus(tg); } } } catch(e){}
 return r; }; }
 
 async function c3Replay(h, list){
@@ -26875,7 +26922,7 @@ return `<div class="ftip2${ready ? ' rdy' : ''}" style="zoom:${z.toFixed(3)}"><d
 + sec('Damage per hit', D) + (Hh.length > 1 || hits > 1 ? sec('Hits', Hh) : '') + sec('On hit', E)
 + `<div class="ft2s ft2heal"><div class="ft2h"><span>Healing${Hl.length > 1 ? '' : ` <i>(${Math.round(hp * 100)}% of damage dealt to HP)</i>`}</span> <span class="ft2hv">${rng(lo.heal, hi.heal)} HP</span></div>${Hl.length > 1 ? Hl.join('') : ''}</div>`
 + `<div class="ft2s ft2heal ft2mhp"><div class="ft2h"><span>Max HP this fight${koNext ? ` <i>(next punch +${koNext})</i>` : ''}</span> <span class="ft2hv${koGot >= KO_HP_CAP ? ' full' : ''}">${koGot} / ${KO_HP_CAP}</span></div></div>`
-+ (alive().some(e => e.status.mark) ? '<div class="ft2sm">Marks on the target add +1% each (max +30%).</div>' : '') + '</div>';
++ (alive().some(e => e.status.mark) ? `<div class="ft2sm">Marks on the target add +1% each (max +${MARK_CAP}%).</div>` : '') + '</div>';
 };
 { const st = document.createElement('style'); st.textContent = `#tip:has(.ftip2){max-width:none;padding:10px 12px;background:#120d19}
 .ftip2{width:320px;max-width:calc(100vw - 40px);white-space:normal;text-align:left;font-size:13px;line-height:1.35;color:#e6def0}
@@ -27574,6 +27621,7 @@ if(es){ es.innerHTML = ''; const L = S.enemies || [];
 es.classList.toggle('crowd', L.length >= 4); es.classList.toggle('joined', !!(S.special && S.special.parts && !S.special.double));
 for(const e of L){ const el = buildUnit(e, false); if(e.dead) el.style.display = 'none'; es.appendChild(el); } }
 try { if(S.biome){ setBiomeBg(S.biome); updateBiomeLabel(); } } catch(e){}
+try { if(S.runActive) updateRoomLabel(); } catch(e){}
 try { heroList().forEach(u => updateUnit(u)); (S.enemies || []).forEach(u => { if(!u.dead) updateUnit(u); }); } catch(e){}
 }
 function c3SnapScreen(){
@@ -27645,7 +27693,8 @@ let ok = false, why = '', stage = 'snapshot';
 const setLog = () => { NET.log = []; if(full) full.forEach((a, i) => { NET.log[i + 1] = a; }); else NET.log[1] = sv.start; NET.seq = sv.base; NET.runStart = 1; };
 FASTFWD = true;
 try {
-const _snapOk = c3SnapApply(sv.snap); c3GemSweep();
+const _snapOk = c3SnapApply(sv.snap); if(!_snapOk) c3GemSweep();
+
 if(!_snapOk && !c3SaveOlder(sv)) why = 'room snapshot differs';
 else {
 setLog(); stage = 'rest';
@@ -29959,7 +30008,7 @@ const r = _dp.apply(this, arguments);
 try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
 let R = bar.querySelector('.hpdot.rad'); if(!R){ R = document.createElement('div'); R.className = 'hpdot rad'; bar.appendChild(R); }
 const M = u.maxHp || 1, hp = Math.max(0, u.hp);
-const used = [...bar.querySelectorAll('.hpdot.on:not(.rad)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
+const used = [...bar.querySelectorAll('.hpdot.on:not(.rad):not(.cvp)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
 const burn = u.status && u.status.burn ? m2BurnTick(u) : 0;
 let n = rbTickAmount(u, u._dpAegUsed || 0); const h0 = Math.max(0, hp - used);
 const cap = typeof c3BossCapAt === 'function' ? c3BossCapAt(u, h0) : null; if(cap != null) n = Math.min(n, Math.max(0, h0 - cap));
@@ -30393,6 +30442,7 @@ el.dataset.st = k; el.classList.remove('sb-hid', 'sb-deb');
 const c = srClassify(k, u), lk = sbLocked(u, k);
 el.classList.add(lk && !(k === 'c3summon' && c.deb) ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');
 if(lk){ srLockTip(el); if(!el.querySelector('.sr-lk')) el.insertAdjacentHTML('beforeend', '<i class="sr-lk"></i>'); }
+if((k === 'radiance' || k === 'hot') && c3Reihe(u, k === 'hot' ? 'm2hot' : 'm2dot').length) el.insertAdjacentHTML('beforeend', '<i class="sr-up"></i>');
 (c.deb ? D : B).push({el, g:lk ? -1 : c.grp, i});
 });
 const row = L => {
@@ -32102,17 +32152,17 @@ if(!PREVIEW) updateUnit(h); }};
   clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 1px #7a4a00)}
 .jpb-glint{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0}
 .jpb-glint svg{display:block;width:24px;height:24px}`; document.head.appendChild(st); })();
-const JP_Q = [];
+const JP_Q = [], jpMerk = o => { JP_Q.push(o); setTimeout(() => { while(JP_Q.length && performance.now() - JP_Q[0].t > 4000) JP_Q.shift(); }, 4500); };
 { const _ta = thDiceAnim; thDiceAnim = function(h, dice, r, conv){
 const n0 = document.body.lastElementChild, out = _ta.apply(this, arguments);
 try { const d = document.body.lastElementChild;
-if(d && d !== n0 && d.classList.contains('dicefx')) JP_Q.push({h, t:performance.now(), jp:r === 6,
+if(d && d !== n0 && d.classList.contains('dicefx')) jpMerk({h, t:performance.now(), jp:r === 6,
 get:() => d.isConnected ? (d.querySelector('.thd.keep') || d) : null}); } catch(e){}
 return out; }; }
 { const _dp = dicePairAnim; dicePairAnim = function(h, slots){
 const n0 = document.body.lastElementChild, out = _dp.apply(this, arguments);
 try { const d = document.body.lastElementChild;
-if(d && d !== n0 && d.classList.contains('dpair')) slots.forEach((sl, i) => JP_Q.push({h, t:performance.now(), jp:!!sl.conv || sl.r === 6,
+if(d && d !== n0 && d.classList.contains('dpair')) slots.forEach((sl, i) => jpMerk({h, t:performance.now(), jp:!!sl.conv || sl.r === 6,
 get:() => { if(!d.isConnected) return null; const k = [...d.querySelectorAll('.dpd')].filter(e => e.style.zIndex === '3'); return k[i] || null; }})); } catch(e){}
 return out; }; }
 function jpTake(h){
@@ -34417,7 +34467,7 @@ return r; }; }
 
 
 function mdMirror(){ try { const E = S.enemies; if(PREVIEW || !E || !E.some(o => o.mirage && !o.dead)) return; const real = E.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead); if(!real) return;
-for(const u of E) if(u.mirage && !u.dead && u.hp > 0){ u.hp = real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; } } catch(x){} }
+for(const u of E) if(u.mirage && !u.dead && u.hp > 0){ u.hp = real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; if(real.nmSt) u.nmSt = {...real.nmSt}; if(real.m2dot || u.m2dot) u.m2dot = (real.m2dot || []).map(q => ({...q})); if(real.m2bb || u.m2bb) u.m2bb = real.m2bb ? {...real.m2bb} : undefined; } } catch(x){} }
 setTimeout(() => { const _ex = execute; execute = async function(){ mdMirror(); try { return await _ex.apply(this, arguments); } finally { mdMirror(); } }; }, 0);
 { const _uu = updateUnit;
 let guard = false;
@@ -46140,7 +46190,7 @@ try { KW_SCAN = null; } catch(e){}
 
 const gmBwkPct = t => ({3:40, 4:50, 5:60, 6:70})[t] || 40;
 GEM_TYPES.bulwarkgem = {name:'Bulwark', minTier:3, noFleet:true, prism:true, color:gmCol('bulwarkgem', '#7a8cb8'), adj:'Bastioned',
-fx:t => `Block cards only. After playing the card, keep ${gmBwkPct(t)}% of your Block at the start of your next turn (every hero who gains Block from the card)`};
+fx:t => `Block cards only. Every hero who gains Block from this card keeps ${gmBwkPct(t)}% Block at the start of the next turn`};
 if(!GEM_ORDER.includes('bulwarkgem')) GEM_ORDER.push('bulwarkgem');
 try { PUNCH_DEAD_GEMS.bulwarkgem = 'Never played: Bulwark does nothing'; } catch(e){}
 gm3Pd('bulwarkgem', 'Bulwark', n => `Keep ${10 * n}% of your Block at the start of your turn`);
@@ -46155,19 +46205,20 @@ STATUS_LABEL.gmBwk = 'Bulwark';
 try { RADIUS_NO_BUFF.add('gmBwk'); } catch(e){}
 
 
-const GM_BWK_PARTY = ['sgcrowdsurf'];
+const GM_BWK_PARTY = ['sgcrowdsurf'], GM_BWK_SELF = ['sb_kindredshield', 'ra_mirrorshard'];
 const gmBwkParty = c => { try { const d = cardD(c); return !!(d && (d.blockAll || GM_BWK_PARTY.includes(c.key))); } catch(e){ return false; } };
 
 { const _pc = playCardInner; playCardInner = async function(h, i, target){
 const c = h && h.hand ? h.hand[i] : null, bg = c ? gm3Gems(c, 'bulwarkgem') : [], before = h ? (h.cardsTurn || 0) : 0;
 const bl0 = {}; try { if(bg.length) for(const id in S.heroes) bl0[id] = S.heroes[id].block || 0; } catch(e){}
-const dd0 = c ? cardD(c) : null, selfAlso = !(dd0 && (dd0.allyTarget || dd0.blockAll || gmBwkParty(c)));
+const dd0 = c ? cardD(c) : null, party = gmBwkParty(c), ziel = bg.length && dd0 && !party && target && target.hero && heroTargetable(dd0, c) ? target : null,
+selfAlso = !ziel && !(dd0 && (dd0.allyTarget || dd0.blockAll || party)), nurZiel = !!(ziel && ziel !== h && !GM_BWK_SELF.includes(c.key));
 const r = await _pc.apply(this, arguments);
 try { if(!PREVIEW && h && !h.dead && bg.length && (h.cardsTurn || 0) > before){
 const p = Math.max(...bg.map(g => gmBwkPct(g.tier)));
 const rec = [];
-if(selfAlso) rec.push(h);
-for(const id in S.heroes){ const o = S.heroes[id]; if(o && !o.dead && o.hero !== false && (o.block || 0) > (bl0[id] || 0) && !rec.includes(o)) rec.push(o); }
+if(selfAlso) rec.push(h); if(ziel && !ziel.dead) rec.push(ziel);
+for(const id in S.heroes){ const o = S.heroes[id]; if(o && !(nurZiel && o === h) && !o.dead && o.hero !== false && (o.block || 0) > (bl0[id] || 0) && !rec.includes(o)) rec.push(o); }
 for(const o of rec) if(p > (o.status.gmBwk || 0)){ o.status.gmBwk = p; updateUnit(o); } }
 } catch(e){ console.error(e); }
 return r; }; }
@@ -46192,9 +46243,9 @@ return r; }; }
 _dp.apply(this, arguments);
 const bg = gm3Gems(c, 'bulwarkgem'); if(!bg.length) return;
 const dq = cardD(c), pc = Math.max(...bg.map(g => gmBwkPct(g.tier)));
-L.push(gmBwkParty(c) ? `Bulwark: ALL heroes keep ${pc}% of their Block next turn.` : dq && dq.allyTarget ? `Bulwark: the target keeps ${pc}% of their Block next turn.` : `Bulwark: keep ${pc}% of your Block next turn.`);
+L.push(gmBwkParty(c) ? `Bulwark: ALL heroes keep ${pc}% of their Block next turn.` : dq && (dq.allyTarget || heroTargetable(dq, c)) ? (GM_BWK_SELF.includes(c.key) ? `Bulwark: you and the hero keep ${pc}% Block next turn.` : `Bulwark: the hero keeps ${pc}% Block next turn.`) : `Bulwark: keep ${pc}% of your Block next turn.`);
 }; }
-GLOSS_STATUS.push(['pdBulwarkIcon', 'Bulwark (gem)', 'Block cards only. After you play the card, you (and every other hero who gains Block from it) keep a percentage of your Block at the start of your next turn instead of losing all of it. The highest value counts. The status shows the percentage that is waiting.']);
+GLOSS_STATUS.push(['pdBulwarkIcon', 'Bulwark (gem)', 'Block cards only. After you play the card, the hero who gains the Block keeps a percentage of it at the start of the next turn instead of losing all of it. If you play it on a teammate, only the teammate gets Bulwark. The highest value counts. The status shows the percentage that is waiting.']);
 try { KW_TERMS['Bulwark (gem)'] = ['Bulwark']; KW_SCAN = null; } catch(e){}
 
 
@@ -49324,7 +49375,7 @@ Object.defineProperty(d, 'tip', {configurable:true, enumerable:true, get(){ retu
 hdbTip('ice', n => `Ice ${n}: at ${ICE_NORMAL} stacks you are Frozen and skip your next turn. You can't be frozen two turns in a row. Cleansable.`);
 hdbTip('frozen', () => `Frozen: you skip your turn.`);
 hdbTip('ccImmune', () => `CC Immunity: you just lost a turn and can't be frozen again until you have acted.`);
-hdbTip('mark', n => `Mark ${n}: you take +${Math.min(MARK_CAP, n)}% damage from every enemy hit (max +${MARK_CAP}%). Marks stay until they are cleansed or detonated. Cleansable.`);
+hdbTip('mark', n => `Mark ${n}: you take +${Math.min(30, n)}% damage from every enemy hit (max +${30}%). Marks stay until they are cleansed or detonated. Cleansable.`);
 hdbTip('owed', n => `Deserves a Beating ${n}: the next enemy hit on you cashes it in – +${n} damage, and every enemy gets ${Math.floor(n / 2)} Block. Cleansable.`);
 hdbTip('dream', n => `Dream ${n}/${HDB.dreamMax}: ${n >= 7 ? 'you take 25% more damage and deal 25% less' : n >= 4 ? 'you deal 25% less damage' : 'harmless for now'}. At ${HDB.dreamMax}: Nightmare – take damage equal to ${Math.round(HDB.nmPct * 100)}% of your max HP. Cleansable.`);
 
@@ -49387,12 +49438,12 @@ else if(key === 'dream' && u.status.dream >= HDB.dreamMax) hdbNightmare(u);
 return r; }; }
 
 
-const hdbInMult = h => { const st = h.status || {}; return (st.mark ? 1 + Math.min(MARK_CAP, st.mark) / 100 : 1) * ((st.dream || 0) >= 7 ? 1.25 : 1); };
+const hdbInMult = h => { const st = h.status || {}; return (st.mark ? 1 + Math.min(30, st.mark) / 100 : 1) * ((st.dream || 0) >= 7 ? 1.25 : 1); };
 { const _dd = dealDamage; dealDamage = function(t, amount){
 try {
 if(t && t.hero && t.status && amount > 0 && !S.dotTick){
 const foe = !!(S.actor && !S.actor.hero), st = t.status;
-let m = 1; if(foe && st.mark) m *= 1 + Math.min(MARK_CAP, st.mark) / 100; if((st.dream || 0) >= 7) m *= 1.25;
+let m = 1; if(foe && st.mark) m *= 1 + Math.min(30, st.mark) / 100; if((st.dream || 0) >= 7) m *= 1.25;
 if(m !== 1) amount = Math.max(1, Math.round(amount * m));
 if(foe && st.owed > 0){ const n = st.owed; amount += n;
 
@@ -49552,6 +49603,7 @@ GD.on('bye', () => crMarkClean());
 }
 
 async function crRecover(){
+if(window.HUELLE && HUELLE.neu) return;
 try {
 let a = null; try { a = JSON.parse(localStorage.getItem(CR.ALIVE_KEY) || 'null'); } catch(e){}
 if(!a || a.sid === CR.sid || a.clean) { await crFlush(); return; }
@@ -58074,8 +58126,9 @@ svg.querySelectorAll('ellipse').forEach(el => { const f = (el.getAttribute('fill
 const dark = f === '#000' || f === '#000000' || f === 'black', flat = ry <= 8 && cy >= vh * .85;
 if(!(dark || flat) || el.dataset.flysh) return; if(cy > by){ by = cy; best = el; } });
 if(best){ best.dataset.flysh = '1'; best.style.display = 'none'; }
-const w = svg.getBoundingClientRect().width || +(svg.getAttribute('width') || 120); const gr = sp.parentNode.querySelector('.fly-gr');
-if(gr) gr.style.setProperty('--fsw', Math.round(Math.max(36, Math.min(110, w * .5))) + 'px'); } catch(x){} };
+const gr = sp.parentNode.querySelector('.fly-gr'), cw = svg.clientWidth; if(gr && cw && gr._cw === cw) return;
+const w = svg.getBoundingClientRect().width || +(svg.getAttribute('width') || 120);
+if(gr) gr._cw = cw; if(gr) gr.style.setProperty('--fsw', Math.round(Math.max(36, Math.min(110, w * .5))) + 'px'); } catch(x){} };
 const _bu = buildUnit;
 buildUnit = function(u, isHero){ const el = _bu.apply(this, arguments);
 try { if(!PREVIEW && el && !isHero && el.classList && el.classList.contains('flyer')){ const sp = el.querySelector('.sprite');
@@ -59409,7 +59462,7 @@ GF('sf_gift_dm_def', 'Morning Draught', 'drunkmaster', 'def', {type:'attack', f:
 
 
 GF('sf_gift_sn_off', 'Unpaid Tab', 'nightfighter', 'off', {type:'skill', tgt:'enemy', f:{owed:[4, 5, 6, 8, 6]}, ax:{sfPb:[2, 2, 2, 2, 3]}, kw:['Payback'],
-hook:{post:async (h, c, s) => { const n = s.ax.sfPb; if(n > 0){ h.status.payback = (h.status.payback || 0) + n; if(!PREVIEW){ floatText(h, `+${n} Payback`, 'status-f'); updateUnit(h); } } }},
+hook:{post:async (h, c, s) => { const n = s.ax.sfPb; if(n > 0){ h.status.payback = (h.status.payback || 0) + n; if(window.mcPayback) mcPayback(h, n); if(!PREVIEW){ floatText(h, `+${n} Payback`, 'status-f'); updateUnit(h); } } }},
 txt:(s, x, b) => [`Gain ${V(x, b, 'sfPb')} Payback.`]});
 GF('sf_gift_sn_def', 'On the House', 'nightfighter', 'def', {type:'block', tgt:'enemy', f:{block:[6, 8, 9, 12, 9]}, ax:{sfBr:1}, kw:['Bribed'],
 hook:{post:async (h, c, s, d, K) => { const t = GT(K); if(t) applyStatus(t, 'sfBribed', s.ax.sfBr); }},
@@ -60629,7 +60682,7 @@ function rbConverge(x, c, t, m){
 try { const R = rbS(); if(R.conv.r !== S.round) R.conv = {r:S.round, n:0}; let cap = 0; for(const u of heroList()) if(!u.dead) cap += u.status.rbConv || 0;
 if(R.conv.n >= cap || !cap) return; const ow = rbOwner(c); if(!ow) return;
 const L = rbAutoCards(t, x.h, {n:1, heroes:[ow], hand:true, exclude:[c.id], noRenew:true}); if(!L.length) return;
-R.conv.n++; rbGive(L[0], t, {v:m.v, ch:m.ch, by:x.h.id, auto:true}); } catch(e){ console.error(e); }
+R.conv.n++; rbGive(L[0], t, {v:rbRaw(m), ch:m.ch, by:x.h.id, auto:true}); } catch(e){ console.error(e); }
 }
 
 const RB_PW = (key, stat, vals) => ({post:x => { buffApply(x.h, stat, vals[x.vi]); if(key === 'livingscript') x.h.rbLivV = Math.max(x.h.rbLivV || 0, rbF(x.vi) ? 1 : 0); }});
@@ -60654,13 +60707,13 @@ rb_flurrysigil:{im:(v, vi) => ({draw:1}), sel:x => rbPickRandom('flurry', x.h, {
 rb_rewrite:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), fit:x => rbWeakestAmp(x.h, {exclude:rbEx(x)}), post:x => {
 const c = rbWeakestAmp(x.h, {exclude:rbEx(x)})[0]; if(!c) return; const m = rbImpOf(c), old = m && m.amp; if(!old) return; const t = rbRewriteType(c); if(!t) return;
 const g = rbGemB(x.c, t) || {ch:0, v:0}; m.amp = null;
-const r = rbGive(c, t, {v:Math.max(RBI[t].v, t === old.t ? old.v : 0), ch:Math.min(RB_MAXCH, RBI[t].ch + (rbU(x.vi) ? 1 : 0)), by:x.h.id, manual:true}); if(!r){ m.amp = old; return; }
+const r = rbGive(c, t, {v:Math.max(RBI[t].v, t === old.t ? rbRaw(old) : 0), ch:Math.min(RB_MAXCH, RBI[t].ch + (rbU(x.vi) ? 1 : 0)), by:x.h.id, manual:true}); if(!r){ m.amp = old; return; }
 rbAnnounce(x.h, [c], 'Rewrite', RBI[t].col); }},
 
 rb_shiftsigil:{pk:vi => [{f:'shiftsrc'}, {f:'shiftdst'}], im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), need:(h, s) => rbCands({f:'shiftsrc'}, null).length ? '' : 'No fitting card', post:x => {
 const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return; let moved = false;
 for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || !rbOk(dst, i.t, {manual:true})) continue;
-const r = rbGive(dst, i.t, {v:i.v, ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, manual:true}); if(r){ m[sl] = null; moved = true; } }
+const r = rbGive(dst, i.t, {v:rbRaw(i), ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, manual:true}); if(r){ m[sl] = null; moved = true; } }
 if(!m.amp && !m.mod) delete S.rbImp[src.id];
 if(moved){ try { const ow = rbOwner(dst); if(!PREVIEW && ow) rbBeam(x.h, [dst]); } catch(e){} rbAnnounce(x.h, [dst], 'Shift Sigil', '#b47cff'); } }},
 rb_honingstrike:{im:v => ({dmg:v[0]}), post:x => { rbGiveBy(x, x.c, 'edge', {auto:true}); }},
@@ -60672,7 +60725,7 @@ const L = rbTopDamage('edge', x.h, {n:living().length, perHero:true}); for(const
 rb_mirrorglyph:{pk:vi => [{f:'imp'}, {f:'dst'}], post:x => {
 const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return;
 for(const sl of ['mod', 'amp']){ const i = m[sl]; if(!i) continue; if(sl === 'mod' && i.t !== 'echo' && m.amp && rbOk(dst, m.amp.t, {manual:true})) continue; if(!rbOk(dst, i.t, {manual:true})) continue;
-if(rbGive(dst, i.t, {v:i.v, ch:rbF(x.vi) ? i.cap : i.ch, by:x.h.id, manual:true})) break; } }},
+if(rbGive(dst, i.t, {v:rbRaw(i), ch:rbF(x.vi) ? i.cap : i.ch, by:x.h.id, manual:true})) break; } }},
 rb_surgeglyph:{fit:x => rbMostCharges(x.h, {exclude:rbEx(x)}), post:x => { const L = rbMostCharges(x.h, {exclude:rbEx(x)}); for(const c of L){ const a = (rbImpOf(c) || {}).amp; if(!a || !RB_NUM.has(a.t)) continue; a.v = Math.min(RBI[a.t].max, a.v + x.v[0]); } rbAnnounce(x.h, L, 'Surge Glyph', '#ffd24a'); }},
 rb_runicrenewal:{fit:x => [1], post:x => { const u = rbHeroMostDrained(x.h) || x.h; for(const c of [...(u.hand || []), ...(u.discard || [])]){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } } drawCards(u, rbU(x.vi) ? 2 : 1); try { rbFx(null, 'refill', {hero:u}); } catch(e){} }},
 rb_greaterinscription:RB_PW('greaterinscription', 'rbGreater', [2, 2, 3, 3]),
@@ -60693,7 +60746,7 @@ rb_shatteringverdict:{im:v => ({dmg:v[0], vuln:1}), post:x => { rbGiveBy(x, x.c,
 rb_gatheredglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const all = [];
 for(const u of (rbF(x.vi) ? living() : [x.h])){ const src = (u.discard || []).filter(rbHas).sort((a, b) => a.id - b.id);
 for(const c of src){ const m = rbImpOf(c); for(const sl of ['amp', 'mod']){ const i = m && m[sl]; if(!i) continue;
-const L = rbAutoCards(i.t, x.h, {n:1, heroes:[u], hand:true, noRenew:true}); if(!L.length) continue; if(rbGive(L[0], i.t, {v:i.v, ch:i.ch, by:x.h.id, auto:true})){ m[sl] = null; all.push(L[0]); } }
+const L = rbAutoCards(i.t, x.h, {n:1, heroes:[u], hand:true, noRenew:true}); if(!L.length) continue; if(rbGive(L[0], i.t, {v:rbRaw(i), ch:i.ch, by:x.h.id, auto:true})){ m[sl] = null; all.push(L[0]); } }
 if(m && !m.amp && !m.mod) delete S.rbImp[c.id]; } } rbAnnounce(x.h, all, 'Gathered Glyphs', '#b47cff'); }},
 rb_echoinscription:{pk:vi => [{f:'echo', n:rbF(vi) ? 2 : 1}], give:vi => [{t:'echo'}]},
 rb_eternalinscription:{pk:vi => [{f:'eternal'}], post:x => {
@@ -61566,7 +61619,7 @@ for(const id of ctx.completing){ const e = R.edges[id]; if(e && e.state === 'pri
 for(const e of sbEdgeList()) if(e.state === 'open' && (e.a === ctx.card || e.b === ctx.card) && !fin.includes(e)){
 e.state = 'primed'; e.res = [e.a === ctx.card ? e.b : e.a];
 if(!PREVIEW) try { cwFxPrime(e, h, ctx.card); } catch(x){} }
-for(const e of fin){ R.done++; cwOnComplete(e, h, c); try { if(typeof cwAchCount === 'function') cwAchCount('round', R.done); } catch(x){} }
+for(const e of fin){ R.done++; window.cwOnComplete(e, h, c); try { if(typeof cwAchCount === 'function') cwAchCount('round', R.done); } catch(x){} }
 sbValidate();
 S.sbCtx = null;
 cwSyncStatus();
@@ -61788,6 +61841,8 @@ try { if(ok && window.shOn()){ const hl = t.hp - hp0, bl = (t.block || 0) - bl0;
 S.history.push({round:S.round || 1, hero:true, who:histName(h), what:'Soul Mend', fx:[{kind:'note', n:1, text:`<span class="hsum">Soul Mend</span> on ${histName(t)}: ${hl > 0 ? '+' + hl + ' HP' : 'no healing'}${bl > 0 ? ', +' + bl + ' Block' : ''}`}]}); } } catch(x){}
 return r; }; }
 
+
+window.cwOnComplete = window.sbOnComplete = cwOnComplete;
 }
 
 
@@ -65171,7 +65226,9 @@ if(!c) return '?';
 const k = ++SH.seq; SH.map.set(k, {...c}); SH.map.delete(k - 500);
 return `<span class="hcard" data-shc="${k}">${cardName(c)}</span>` + (h ? ` (${histName(h)})` : '');
 }
-const shCardAt = id => { const l = typeof cwSbLoc === 'function' ? cwSbLoc(id) : null; const c = l && (l.h[l.p] || []).find(x => x.id === id); if(c){ SH.ids.set(id, {c, h:l.h}); return shCard(c, l.h); }
+
+const shRein = () => { const o = SH.ids.values().next().value; if(!o) return; const L = heroList(); if(L.includes(o.h)) return; for(const [k, v] of SH.ids) if(!L.includes(v.h)){ const n = L.find(x => x.id === v.h.id); if(n) v.h = n; else SH.ids.delete(k); } };
+const shCardAt = id => { const l = typeof cwSbLoc === 'function' ? cwSbLoc(id) : null; const c = l && (l.h[l.p] || []).find(x => x.id === id); if(c){ shRein(); SH.ids.set(id, {c, h:l.h}); return shCard(c, l.h); }
 const o = SH.ids.get(id); return o ? shCard(o.c, o.h) : '?'; };
 
 function shNote(o){
@@ -67954,7 +68011,7 @@ if(!r && g && g.type === 'damage' && !g.rune && c && VC_CAP.has(c.key)) return '
 if(!r && g && g.type === 'protection' && !g.rune && c && VC_NOPROT.has(c.key)) return 'No Block on this card';
 return r; }; }
 
-{ const _a = c3SnapApply; c3SnapApply = function(){ const r = _a.apply(this, arguments); try { if(r !== false) c3GemSweep(); } catch(e){} return r; }; }
+{ const _a = c3SnapApply; c3SnapApply = function(){ const r = _a.apply(this, arguments); try { if(r !== false && !C3SV.ohneSweep) c3GemSweep(); } catch(e){} return r; }; }
 
 
 { const _cs = canSocket; canSocket = function(c, g){
@@ -68003,7 +68060,7 @@ try { C3_RADIUS_NONE.add('sfg_price'); } catch(e){}
 
 const META_NODES = [["start","start",0,"","Start","",800,820,"#b08ae8",-1],["V1","s",1,"Vitality","+1 Max HP","+1 max HP.",800,708,"#4fc46a",-1],["VH1","s",1,"Vitality","+1 Max HP","+1 max HP.",742,618,"#4fc46a",-1],["VB1","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",858,618,"#4fc46a",-1],["VC","c",2,"Vitality","Class Talent","",800,501,"#4fc46a",0],["VHN","n",2,"Vitality","Toughness","+4 max HP.",670,528,"#4fc46a",-1],["VH2","s",1,"Vitality","+1 Max HP","+1 max HP.",660,436,"#4fc46a",-1],["VHN2","n",2,"Vitality","Vigor","Resting at a campfire heals 10% more.",631,357,"#4fc46a",-1],["VH3","s",1,"Vitality","+1 Max HP","+1 max HP.",603,278,"#4fc46a",-1],["VHK","k",3,"Vitality","Hardy","At the start of each biome: +3 max HP for the rest of the run.",570,189,"#4fc46a",-1],["VBN","n",2,"Vitality","Drilled","At run start, 1 random Block card in your starting deck is upgraded.",930,528,"#4fc46a",-1],["VB2","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",940,436,"#4fc46a",-1],["VBN2","n",2,"Vitality","Bulwark","Block cards give +1 Block per target. Block on a single hero: +2 (like gems).",969,357,"#4fc46a",-1],["VB3","s",1,"Vitality","Brace","Round 1 of each fight: +1 Block.",997,278,"#4fc46a",-1],["VBK","k",3,"Vitality","Steadfast","At the end of your turn, up to 5 Block is kept.",1030,189,"#4fc46a",-1],["M1","s",1,"Strength","Bloodletting","When the hero kills an enemy, heal 1 HP.",907,785,"#e0503a",-1],["M2L","s",1,"Strength","+1 Max HP","+1 max HP.",978,709,"#e0503a",-1],["M2R","s",1,"Strength","+1 Max HP","+1 max HP.",1009,805,"#e0503a",-1],["MNL","n",2,"Strength","Sharpen","Damage cards deal +1 damage per hit. Single-hit damage: +2 (like gems).",1045,615,"#e0503a",-1],["MM3","n",2,"Strength","Battle-Tested","At run start, 1 random Attack in your starting deck is upgraded.",1104,721,"#e0503a",-1],["MCR","c",2,"Strength","Class Talent","",1118,842,"#e0503a",1],["M4","s",1,"Strength","+1 Max HP","+1 max HP.",1189,694,"#e0503a",-1],["MN2","n",2,"Strength","Executioner","Enemies below 25% HP take +1 damage per hit from damage cards, +2 from single-hit damage.",1269,668,"#e0503a",-1],["M5","s",1,"Strength","+1 Max HP","+1 max HP.",1349,642,"#e0503a",-1],["MK","k",3,"Strength","Ambush","Round 1 of each fight: +2 Energy and draw 1 card.",1439,612,"#e0503a",-1],["F1","s",1,"Fortune","+10 Gold","+10 starting gold.",866,911,"#e8b83a",-1],["F2L","s",1,"Fortune","+10 Gold","+10 starting gold.",961,955,"#e8b83a",-1],["F2R","s",1,"Fortune","Bounty","+5 gold after each Elite fight.",879,1015,"#e8b83a",-1],["FNL","n",2,"Fortune","Prospector","Once per biome: the next gem you find is one tier higher.",1071,989,"#e8b83a",-1],["FM3","n",2,"Fortune","Keen Eye","Card rewards have slightly better rarity (+3% chance for Rare or higher).",988,1078,"#e8b83a",-1],["FCR","n",2,"Fortune","Gem Sense","Found gems have slightly better tiers (+5% chance for a higher tier).",877,1130,"#e8b83a",-1],["F4","s",1,"Fortune","+10 Gold","+10 starting gold.",1040,1151,"#e8b83a",-1],["FN2","n",2,"Fortune","Haggler","All shop prices -10%.",1090,1219,"#e8b83a",-1],["F5","s",1,"Fortune","+10 Gold","+10 starting gold.",1139,1287,"#e8b83a",-1],["FK","k",3,"Fortune","Spoils of War","The first Elite of each biome drops one additional gem.",1195,1364,"#e8b83a",-1],["C1","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",734,911,"#5a8ae8",-1],["C2L","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",721,1015,"#5a8ae8",-1],["C2R","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",639,955,"#5a8ae8",-1],["CNL","n",2,"Artifice","Thrift","Each further Card Remove costs only 15 gold more instead of 25.",723,1130,"#5a8ae8",-1],["CM3","n",2,"Artifice","Reforge","At run start: transform 1 starting card (choose 1 of 3, Uncommon at most).",612,1078,"#5a8ae8",-1],["CCR","c",2,"Artifice","Class Talent","",529,989,"#5a8ae8",2],["C4","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",560,1151,"#5a8ae8",-1],["CN2","n",2,"Artifice","Greater Reforge","At run start: transform 2 more starting cards, same rules as Reforge.",510,1219,"#5a8ae8",-1],["C5","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",461,1287,"#5a8ae8",-1],["CK","k",3,"Artifice","Purge","1 free Card Remove per biome.",405,1364,"#5a8ae8",-1],["CCF","n",2,"Artifice","Cleansing Fire","Campfires offer an extra button, Remove a card (instead of Rest or Upgrade).",406,1117,"#5a8ae8",-1],["S1","s",1,"Support","+1 Max HP","+1 max HP.",693,785,"#3fc9c0",-1],["S2L","s",1,"Support","+1 Max HP","+1 max HP.",591,805,"#3fc9c0",-1],["S2R","s",1,"Support","+1 Max HP","+1 max HP.",622,709,"#3fc9c0",-1],["SNL","n",2,"Support","Campfire Tales","When the hero rests at a campfire, all other heroes heal 10%.",482,842,"#3fc9c0",-1],["SM3","n",2,"Support","Practiced","At run start, 1 random Skill in your starting deck is upgraded.",496,721,"#3fc9c0",-1],["SCR","c",2,"Support","Class Talent","",555,615,"#3fc9c0",3],["S4","s",1,"Support","+1 Max HP","+1 max HP.",411,694,"#3fc9c0",-1],["SN2","n",2,"Support","Soothe","Healing gives +1 HP per target. Healing a single hero: +2 (like gems).",331,668,"#3fc9c0",-1],["S5","s",1,"Support","+1 Max HP","+1 max HP.",251,642,"#3fc9c0",-1],["SK","k",3,"Support","Overflow","Overheal on a hero becomes Block (up to 5 per turn).",161,612,"#3fc9c0",-1],["JVMa","s",1,"","+1 Max HP","+1 max HP.",1004,453,"#b08ae8",-1],["JVM","j",2,"","Vanguard","When the hero kills an enemy, gain 5 Block.",1086,426,"#b08ae8",-1],["JVMb","s",1,"","+1 Max HP","+1 max HP.",1086,513,"#b08ae8",-1],["JMFa","s",1,"","+1 Max HP","+1 max HP.",1212,900,"#b08ae8",-1],["JMF","j",2,"","Plunder","+15 gold after each Elite fight.",1263,971,"#b08ae8",-1],["JMFb","s",1,"","+5 Gold","+5 starting gold.",1181,997,"#b08ae8",-1],["JFCa","s",1,"","+5 Gold","+5 starting gold.",851,1237,"#b08ae8",-1],["JFC","j",2,"","Layaway","Freeze 1 card or gem in a shop: it returns in the next shop.",800,1307,"#b08ae8",-1],["JFCb","s",1,"","+1 Max HP","+1 max HP.",749,1237,"#b08ae8",-1],["JCSa","s",1,"","+1 Max HP","+1 max HP.",419,997,"#b08ae8",-1],["JCS","j",2,"","Second Wind","When the hero upgrades a card at a campfire, heal 8 HP.",337,971,"#b08ae8",-1],["JCSb","s",1,"","+1 Max HP","+1 max HP.",388,900,"#b08ae8",-1],["JSVa","s",1,"","+1 Max HP","+1 max HP.",514,513,"#b08ae8",-1],["JSV","j",2,"","Lifebond","+2 max HP. Healing the hero receives is increased by 2. Overheal on the hero heals the hero with the lowest HP (up to 3 per turn).",514,426,"#b08ae8",-1],["JSVb","s",1,"","+1 Max HP","+1 max HP.",596,453,"#b08ae8",-1]];
 const META_EDGES = [["start","V1"],["V1","VH1"],["VH1","VHN"],["VHN","VH2"],["VH2","VHN2"],["VHN2","VH3"],["VH3","VHK"],["V1","VB1"],["VB1","VBN"],["VBN","VB2"],["VB2","VBN2"],["VBN2","VB3"],["VB3","VBK"],["VH1","VC"],["VB1","VC"],["start","M1"],["M1","M2L"],["M2L","MNL"],["M1","M2R"],["M2R","MCR"],["M2L","MM3"],["MM3","M4"],["M4","MN2"],["MN2","M5"],["M5","MK"],["M2R","MM3"],["start","F1"],["F1","F2L"],["F2L","FNL"],["F1","F2R"],["F2R","FCR"],["F2L","FM3"],["FM3","F4"],["F4","FN2"],["FN2","F5"],["F5","FK"],["F2R","FM3"],["start","C1"],["C1","C2L"],["C2L","CNL"],["C1","C2R"],["C2R","CCR"],["C2L","CM3"],["CM3","C4"],["C4","CN2"],["CN2","C5"],["C5","CK"],["C2R","CM3"],["C4","CCF"],["start","S1"],["S1","S2L"],["S2L","SNL"],["S1","S2R"],["S2R","SCR"],["S2L","SM3"],["SM3","S4"],["S4","SN2"],["SN2","S5"],["S5","SK"],["S2R","SM3"],["VBN","JVMa"],["JVMa","JVM"],["JVM","JVMb"],["JVMb","MNL"],["MCR","JMFa"],["JMFa","JMF"],["JMF","JMFb"],["JMFb","FNL"],["FCR","JFCa"],["JFCa","JFC"],["JFC","JFCb"],["JFCb","CNL"],["CCR","JCSa"],["JCSa","JCS"],["JCS","JCSb"],["JCSb","SNL"],["SCR","JSVa"],["JSVa","JSV"],["JSV","JSVb"],["JSVb","VHN"]];
-const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: damage cards deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Counterstrike uses 40% instead of 33% of the Gladiator's Block.","At run start, 1 starting card gets a fitting Uncommon gem.","The Gladiator's Block cards on other heroes give +1 Block."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2. In Wrath: the same bonus as damage on enemies below 50% / 25% HP."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Damage cards played while Invisible: +3 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Damage cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Damage cards deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that deal damage deal +2 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
+const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: damage cards deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Counterstrike uses 40% instead of 33% of the Gladiator's Block.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counterstrike triggers, all other heroes gain 1 Block per 10 Counterstrike."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2. In Wrath: the same bonus as damage on enemies below 50% / 25% HP."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Damage cards played while Invisible: +3 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Damage cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Damage cards deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that deal damage deal +2 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
 const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Strength",1439,560,"#e0503a"],["Fortune",1248,1444,"#e8b83a"],["Artifice",352,1444,"#5a8ae8"],["Support",161,560,"#3fc9c0"]];
 
 
@@ -68502,14 +68559,17 @@ function mcStats(h, c, s){
 const sp = h.spec, d = cardD(c), k = c.key, has = id => metaHas(h, id);
 if(sp === 'barbarian' && has('SCR') && d.type === 'skill' && s.heal > 0) s.heal += krLo(h, 25) ? 3 : krLo(h, 50) ? 2 : 1;
 if(sp === 'deadeye' && has('VC') && s.ax && (s.ax.cov || s.ax.covSelf || s.ax.covAll)){ const a = {...s.ax}; for(const q of ['cov', 'covSelf', 'covAll']) if(a[q]) a[q] += 1; s.ax = a; }
+if(sp === 'deadeye' && has('VC')){ if(s.ax && s.ax.glCov) s.ax = {...s.ax, glCov:s.ax.glCov + 1}; if(s.ax && s.ax.fdCov) s.ax = {...s.ax, fdFlat:(s.ax.fdFlat || 0) + 1}; if(k === 'de_firingline' && s.buff) s.buff = {...s.buff, n:s.buff.n + 1}; }
 if(sp === 'rift' && c.rune){ if(has('VC') && d.type === 'block'){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 1; }
 if(has('MCR') && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } } }
 if(sp === 'stormweaver' && has('MCR') && k === 'sparkarrow' && s.dmg > 0) s.dmg += 1;
 if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
-if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
+if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1};
+if(s.ax){ const x = s.ax, a = {}; for(const q of ['pPoison', 'spread']) if(x[q] > 0) a[q] = x[q] + 1; if(x.sfV > 0 && (k === 'sf_g_feveredtithe' || k === 'sf_g_miasmamantle')) a.sfV = x.sfV + 1; if(x.dbLancet || x.dbSeptic) a.mcVir = 1; if(Object.keys(a).length) s.ax = {...x, ...a}; } }
 if(sp === 'nightfighter' && has('MCR') && s.consumePayback > 0 && s.dmg > 0) s.dmg += 4;
-if(sp === 'elemental' && d.el === 'fire' && has('MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; }
-if(sp === 'elemental' && d.el === 'ice' && has('SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; }
+if(sp === 'elemental' && d.el === 'fire' && has('MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; if(s.ax && s.ax.armBurn) s.ax = {...s.ax, armBurn:s.ax.armBurn + 1}; }
+if(sp === 'elemental' && d.el === 'light' && has('MCR') && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } }
+if(sp === 'elemental' && d.el === 'ice' && has('SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; if(s.ax && s.ax.armIce) s.ax = {...s.ax, armIce:s.ax.armIce + 1}; }
 if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
@@ -68527,12 +68587,13 @@ try { if(K && (K.atk || K.dmgc) && mcOn(h) && mcAnyCls()){ const sp = h.spec;
 if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
 if(sp === 'assassin' && metaHas(h, 'MCR') && (h.status.invis || h._mcInv)) amount += 3;
 if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
-if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
 if(sp === 'drunkmaster' && t && !t.hero){
-if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round) amount += 1; t.mcHit[h.id] = S.round; }
+if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round || t.mcHitR === S.round) amount += 1; t.mcHit[h.id] = S.round; }
 if(!PREVIEW && (metaHas(h, 'VC') || metaHas(h, 'SCR'))){ if(h.mcHn && h.mcHn.r === S.round && h.mcHn.f === S.fight) h.mcHn.n++; else h.mcHn = {f:S.fight, r:S.round, n:1};
 if(h.mcHn.n % 5 === 0){ if(metaHas(h, 'VC')) gainBlock(h, 2, true); if(metaHas(h, 'SCR')){ const l = mcLowest(); if(l) gainBlock(l, 2, true); } } } } } } catch(e){ console.error(e); }
+const gc = !PREVIEW && h && h.spec === 'gladiator' && K && !K.gcUsed ? h.status.gcounter || 0 : 0;
 let out = _kh.apply(this, [h, s, t, K, amount]);
+try { if(gc >= 10 && K.gcUsed && mcHas(h, 'SCR')) for(const u of living()) if(u !== h) gainBlock(u, Math.floor(gc / 10)); } catch(e){ console.error(e); }
 try { if(K && (K.atk || K.dmgc) && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}
 return out; }; }
 
@@ -68553,6 +68614,7 @@ try { const a = S.actor; if(t && t.hero && a && !a.hero && !S.dotTick && !S._tho
 try { const a = S.actor; if(t && t.hero && !PREVIEW && a && !a.hero && !S.dotTick && !S._thornHit && amount > 0 && mfxOn() && mcAnyCls() && metaNodes(t).length){
 ctx = {b0:t.block, hp0:t.hp, ch0:t.spec === 'popidol' && t.sg ? t.sg.cheer : 0}; } } catch(e){}
 const r = _dd.call(this, t, amount);
+try { if(!PREVIEW && t && !t.hero && S.actor && S.actor.hero && amount > 0 && !S.dotTick) t.mcHitR = S.round; } catch(e){}
 try { if(ctx && !t.dead){
 if(t.spec === 'templar' && metaHas(t, 'VC') && r === 0 && t.block < ctx.b0) heal(t, 1);
 if(t.spec === 'barbarian' && metaHas(t, 'VC') && t.hp > 0 && ctx.hp0 * 4 >= t.maxHp && t.hp * 4 < t.maxHp && t.mcVc !== mcFight()){ t.mcVc = mcFight(); floatText(t, 'Bloodied!', 'blk'); gainBlock(t, 5); }
@@ -68561,16 +68623,26 @@ return r; }; }
 
 
 { const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
-try { const a = S.actor; if(!PREVIEW && e && e.dead && !was && !e.minionFlee && a && a.hero && !a.dead && a.spec === 'assassin' && mcOn(a)){
+try { const a = S.actor || (e && e.mcBlKill && S.heroes[e.mcBlKill]); if(e) delete e.mcBlKill; if(!PREVIEW && e && e.dead && !was && !e.minionFlee && a && a.hero && !a.dead && a.spec === 'assassin' && mcOn(a)){
 if(metaHas(a, 'VC')) heal(a, 5);
 if(metaHas(a, 'SCR')){ const L = living().filter(u => !u.dead), mn = Math.min(...L.map(u => u.hand.length)), T = L.filter(u => u.hand.length === mn); const w = T.length > 1 ? pick(T) : T[0]; if(w) drawCards(w, 1); } } } catch(x){ console.error(x); }
 return r; }; }
 
 
+{ const _as = applyStatus; applyStatus = function(u, key, n){ const r = _as.apply(this, arguments);
+try { if(key === 'bleed' && n > 0 && u && !u.hero && S.actor && S.actor.hero && mfxOn()){ u.mcBl = u.mcBl || {}; u.mcBl[S.actor.id] = (u.mcBl[S.actor.id] || 0) + n; } } catch(e){} return r; }; }
+{ const _bt = krBleedTick; krBleedTick = function(u){ const r = _bt.apply(this, arguments);
+try { if(u && !u.hero && u.mcBl){ if(r && u.hp <= 0){ const L = Object.entries(u.mcBl).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); if(L[0]) u.mcBlKill = L[0][0]; } if(!(u.status && u.status.bleed)) delete u.mcBl; } } catch(e){} return r; }; }
+
+
 { const _rs = evRoundStart; evRoundStart = function(h){ const r = _rs.apply(this, arguments);
 try { if(S.round === 1 && !PREVIEW && mcOn(h) && !h.dead){
 if(h.spec === 'thief' && metaHas(h, 'VC')){ const b = Math.min(5, Math.floor((h.gold || 0) / 50)); if(b > 0) gainBlock(h, b); }
-if(h.spec === 'popidol' && metaHas(h, 'SCR')){ const L = sgSpotAll().filter(u => u !== h && !u.dead); for(const u of L) gainBlock(u, 3); } } } catch(e){ console.error(e); }
+} } catch(e){ console.error(e); }
+return r; }; }
+
+{ const _ks = krTurnStart; krTurnStart = function(h){ const r = _ks.apply(this, arguments);
+try { if(S.round === 1 && !PREVIEW && h && h.spec === 'popidol' && !h.dead && mcHas(h, 'SCR') && h.mcSpot !== mcFight()){ h.mcSpot = mcFight(); for(const u of sgSpotAll()) if(u !== h && !u.dead) gainBlock(u, 3); } } catch(e){ console.error(e); }
 return r; }; }
 { const _pt = plTurnStart; plTurnStart = function(h){ const r = _pt.apply(this, arguments);
 try { if(!PREVIEW && h && h.spec === 'templar' && !h.dead && mcHas(h, 'MCR')) applyStatus(h, 'thorns', 1); } catch(e){} return r; }; }
@@ -68585,11 +68657,10 @@ try { if(h && h.spec === 'popidol' && mcHas(h, 'MCR') && !PREVIEW) sgIdolCheer(h
 
 
 { const _gb = gainBlock; gainBlock = function(u, amount, fromCard){
-let args = arguments, heal1 = false;
-try { const a = S.actor; if(fromCard && amount > 0 && u && u.hero && a && a.hero && a !== u && mfxOn() && mcAnyCls()){
-if(a.spec === 'gladiator' && mcHas(a, 'SCR')){ args = Array.from(arguments); args[1] = amount + 1; }
+let heal1 = false;
+try { const a = S.actor; if(fromCard && amount > 0 && u && u.hero && a && a.hero && mfxOn() && mcAnyCls()){
 if(a.spec === 'templar' && mcHas(a, 'SCR') && !PREVIEW) heal1 = true; } } catch(e){}
-const r = _gb.apply(this, args);
+const r = _gb.apply(this, arguments);
 try { if(heal1 && !u.dead) heal(u, 1); } catch(e){}
 return r; }; }
 
@@ -68630,11 +68701,6 @@ try { if(h && h.hero && h.spec === 'celestial' && v > 0 && mcHas(h, 'MCR') && r 
 return bon > 0 && v > bon ? Math.round((v - bon) * M) + Math.round(bon * M) : Math.round(v * M); } } catch(e){}
 return r; }; }
 
-{ const _p = m2Pre; m2Pre = function(h, c, s, d, target, recipient){ const MX = _p.apply(this, arguments);
-try { if(h && h.spec === 'elemental' && mfxOn() && d && d.el){
-if(d.el === 'light' && mcHas(h, 'MCR') && MX && (s.dmg > 0 || s.dmgMax > 0 || MX.lnMax > 0)){ MX.lnMin += 1; MX.lnMax += 1; } } } catch(e){ console.error(e); }
-return MX; }; }
-
 
 { const _av = evAfterVictory; evAfterVictory = function(){ const r = _av.apply(this, arguments);
 try { if(!PREVIEW && mfxOn() && S.phase === 'post') for(const h of heroList()){ const p = S.post[h.id];
@@ -68648,16 +68714,18 @@ return r; }; }
 { const _lh = loseHP; loseHP = function(t, amount, cls){ if(cls === 'poison-f') amount = mcPoisonTick(t, amount); return _lh.call(this, t, amount, cls); }; }
 
 
+window.mcSwPlayed = (h, c) => { if(PREVIEW || !h || h.dead || !mcOn(h)) return;
+if(c.key === 'sparkarrow'){ if(metaHas(h, 'VC')) gainBlock(h, 1); if(metaHas(h, 'MCR')) swCloudAdd(h, 1); }
+if(metaHas(h, 'SCR')){ if(h.mcCt && h.mcCt.r === S.round) h.mcCt.n++; else h.mcCt = {r:S.round, n:1};
+if(h.mcCt.n % 3 === 0){ const l = mcLowest(); if(l) gainBlock(l, 1); } } };
+
 { const _pc = playCard; playCard = async function(h, i, target){
 let c = null, pre = null;
 try { if(!PREVIEW && mcOn(h) && mcAnyCls()){ c = h.hand[i]; pre = {dbl:h.m2 ? h.m2.dbl : 0}; } } catch(e){}
 const r = await _pc.apply(this, arguments);
 try { if(pre && c && !h.dead && !h.hand.includes(c)){
 if(h.spec === 'elemental' && metaHas(h, 'VC') && !pre.dbl && h.m2 && h.m2.dbl) gainBlock(h, 3);
-if(h.spec === 'stormweaver'){
-if(c.key === 'sparkarrow'){ if(metaHas(h, 'VC')) gainBlock(h, 1); if(metaHas(h, 'MCR')) swCloudAdd(h, 1); }
-if(metaHas(h, 'SCR') && c.key !== 'sparkarrow'){ if(h.mcCt && h.mcCt.r === S.round) h.mcCt.n++; else h.mcCt = {r:S.round, n:1};
-if(h.mcCt.n % 3 === 0){ const l = mcLowest(); if(l) gainBlock(l, 1); } } }
+if(h.spec === 'stormweaver') mcSwPlayed(h, c);
 if(h.spec === 'rift' && c.key === 'ra_runeforge' && metaHas(h, 'SCR')) for(const u of living()) heal(u, 1); } } catch(e){ console.error(e); }
 return r; }; }
 
@@ -68670,6 +68738,8 @@ try { if(!PREVIEW && h && h.spec === 'knockout' && !h.dead && mcHas(h, 'SCR')) f
 try { return _pp.apply(this, arguments); } finally { PUNCH_HEAL = p0; } }; }
 
 
+window.mcPayback = (h, n) => { try { if(n > 0 && !PREVIEW && h && h.spec === 'nightfighter' && !h.dead && mcHas(h, 'VC')) gainBlock(h, Math.min(5, n)); } catch(e){} };
+{ const _as = applyStatus; applyStatus = function(u, key, n){ const r = _as.apply(this, arguments); if(key === 'payback' && u && u.hero) mcPayback(u, n); return r; }; }
 { const _co = cashOwed; cashOwed = function(h, t){ const n = _co.apply(this, arguments);
 try { if(n > 0 && !PREVIEW && mfxOn()){
 const vc = heroList().filter(x => x.spec === 'nightfighter' && !x.dead && mcHas(x, 'VC'));
@@ -68682,9 +68752,13 @@ return n; }; }
 try { const by = e && S.heroes[e.by]; if(!PREVIEW && by && !by.dead && by.spec === 'chainweaver' && mcOn(by)){ if(metaHas(by, 'VC')) gainBlock(by, 2); if(metaHas(by, 'MCR')) applyStatus(by, 'strength', 1); } } catch(x){ console.error(x); }
 return r; }; }
 { const _mh = window.cwMendHeal; if(typeof _mh === 'function') window.cwMendHeal = function(h){ let v = _mh.apply(this, arguments); try { if(h && h.spec === 'chainweaver' && mcHas(h, 'SCR')) v += 1; } catch(e){} return v; }; }
-{ const _rg = rbGive; rbGive = function(c, t, o){ const r = _rg.apply(this, arguments);
+
+window.rbRaw = i => i ? i.v - ((i.mcb && i.mcb[i.t]) || 0) : 0;
+{ const _rg = rbGive; rbGive = function(c, t, o){ let cur = null, b0 = 0;
+try { const m = c && S.rbImp && S.rbImp[c.id], x = m && RBI[t] && m[RBI[t].slot]; if(x && x.t === t && x.mcb && x.mcb[t]){ cur = x; b0 = x.mcb[t]; x.v -= b0; delete x.mcb; } } catch(e){}
+const r = _rg.apply(this, arguments); if(!r && cur){ cur.v += b0; cur.mcb = {[t]:b0}; }
 try { if(r && mfxOn()){ const by = o && o.by != null && S.heroes[o.by] ? S.heroes[o.by] : heroList().find(x => x.spec === 'runebinder'), id = {fortify:'VC', edge:'MCR', mending:'SCR'}[t];
-if(id && by && by.spec === 'runebinder' && mcHas(by, id)){ r.mcb = r.mcb || {}; if(!r.mcb[t]){ r.mcb[t] = 1; r.v = Math.min(RBI[t].max || 99, r.v + 1); } } } } catch(e){ console.error(e); }
+if(id && by && by.spec === 'runebinder' && mcHas(by, id) && !(r.mcb && r.mcb[t])){ const v = Math.min(RBI[t].max || 99, r.v + 1); if(v > r.v) r.mcb = {[t]:v - r.v}; r.v = v; } } } catch(e){ console.error(e); }
 return r; }; }
 { const _pp = window.sfPassivePost; window.sfPassivePost = function(s, t, m){ if(typeof _pp === 'function') _pp.apply(this, arguments);
 try { if(!PREVIEW && s && mcOn(s) && s.spec === 'soulforger'){ if(t === s && metaHas(s, 'VC')) gainBlock(s, 2);
@@ -68704,6 +68778,8 @@ return r; }; }
 { const _sv = summonServant; summonServant = function(h, key, o){ const n = _sv.apply(this, arguments);
 try { if(n && h && h.spec === 'tidecaller' && mcOn(h)){ if(key === 'guardian' && metaHas(h, 'VC') && n.blk) n.blk += 2; if(key === 'healer' && metaHas(h, 'SCR')) n.atk += 1; } } catch(e){}
 return n; }; }
+{ const _tx = svTextPv; svTextPv = function(key){ const t = _tx.apply(this, arguments), n = key === 'guardian' ? 2 : key === 'healer' ? 1 : 0;
+try { if(n && mfxOn() && mcFind('tidecaller', key === 'guardian' ? 'VC' : 'SCR')) return t.replace(/<b[^>]*>(\d+)<\/b>/, (m, v) => `<b class="up">${+v + n}</b>`); } catch(e){} return t; }; }
 { const _ff = m2FightStart; m2FightStart = function(h){ const r = _ff.apply(this, arguments);
 try { if(h && h.spec === 'tidecaller' && !PREVIEW && mcHas(h, 'MCR')){ h.status.depth = Math.max(h.status.depth || 0, 4); updateUnit(h); } } catch(e){} return r; }; }
 
@@ -68744,6 +68820,13 @@ return r; }; }
 if(typeof muTipHtml === 'function'){ const _mt = muTipHtml; muTipHtml = function(spec, id){ let h = _mt.apply(this, arguments);
 try { const n = META_TREE[id]; if(n && n.kind === 'c'){ const t = metaText(spec, id); if(t && t.desc){ const e = muEsc(t.desc); h = h.replace('<div>' + e + '</div>', '<div>' + hsPassiveColor(e) + '</div>'); } } } catch(e){}
 return h; }; }
+
+
+{ const _rg = restoreGaze; restoreGaze = function(h){ const on = h && h.spec === 'acolyte' && h.corrRestore != null && !h.dead && !PREVIEW && mcHas(h, 'SCR'), v = on ? corruptStage(h) : 0, r = _rg.apply(this, arguments);
+try { if(on && corruptStage(h) !== v) heal(h, 5); } catch(e){} return r; }; }
+
+try { const live = (g, fn) => { if(!g) return; let t = g[2]; Object.defineProperty(g, 2, {configurable:true, enumerable:true, get:() => { try { return fn(t); } catch(e){ return t; } }, set:v => { t = v; }}); };
+for(const g of GLOSS_STATUS){ if(g[1] === 'Detonate' || g[1] === 'Mark (Archer)') live(g, t => MARK_CAP === 30 ? t : t.replace(/\b30\b/g, MARK_CAP)); if(g[1] === 'Counterstrike (Gladiator)') live(g, t => mfxOn() && mcFind('gladiator', 'MCR') ? t.replace('33%', '40%') : t); } } catch(e){ console.warn('mc gloss', e); }
 
 
 
@@ -83875,8 +83958,8 @@ if(x.dbAll) alive().slice().forEach(e => dbApply(e, x.dbInf, h));
 else if(x.dbRand){ const A = alive().slice(); if(A.length) dbApply(pick(A), x.dbInf, h); }
 else if(t && !t.dead) dbApply(t, x.dbInf, h);
 }
-if(x.dbLancet && K.dbDealt) for(const [e, v] of K.dbDealt) if(!e.dead && v > 0) dbApply(e, v, h);
-if(x.dbSeptic && t && !t.dead){ const p = t.status.poison || 0; if(p > 0) dbApply(t, p, h); }
+if(x.dbLancet && K.dbDealt) for(const [e, v] of K.dbDealt) if(!e.dead && v > 0) dbApply(e, v + (x.mcVir || 0), h);
+if(x.dbSeptic && t && !t.dead){ const p = t.status.poison || 0; if(p > 0) dbApply(t, p + (x.mcVir || 0), h); }
 if(x.dbZero && t && !t.dead && t.status.dbInfect && !t.status.dbZero) applyStatus(t, 'dbZero', 1);
 if(x.dbSooner){ for(const e of (x.dbAll ? alive().slice() : t ? [t] : [])) if(!e.dead && e.status.dbInfect) await dbSooner(e, x.dbSooner); }
 if(x.dbPct != null && t && !t.dead && t.status.dbInfect) await dbOutbreak(t, {pct:x.dbPct, by:h});
@@ -83897,13 +83980,13 @@ txtPre:() => ["The target's Infection breaks out 1 turn sooner."]},
 db2_fleaswarm:{name:'Flea Swarm', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'db', dbInf:3, dbAll:1}, up:{ax:{dbInf:1}}, upText:'4 Virulence', c3kw:VIR,
 c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`]},
 db2_lancet:{name:'Infected Lancet', rarity:'uncommon', cost:2, type:'attack', dmg:7, ax:{c3:'db', dbLancet:1}, up:{dmg:2}, upText:'9 damage', c3kw:VIR,
-c3txt:() => ['Apply Virulence equal to the unblocked damage.']},
+c3txt:(s, x) => [`Apply Virulence equal to the unblocked damage${x && x.mcVir ? ' <b class="up">plus 1</b>' : ''}.`]},
 db2_patientzero:{name:'Patient Zero', rarity:'rare', cost:2, type:'skill', ax:{c3:'db', dbInf:10, dbZero:1, needT:1}, up:{ax:{dbInf:3}}, upText:'13 Virulence', c3kw:[...VIR, 'Patient Zero'],
 c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`, 'Its Outbreak also hits ALL other enemies.']},
 db2_feverbreak:{name:'Fever Break', rarity:'rare', cost:1, type:'skill', ax:{c3:'db', dbPct:50, needT:1}, up:{ax:{dbPct:25}}, upText:'75%', c3kw:['Infection', 'Outbreak'],
 c3txt:(s, x, b) => [`The target's Infection breaks out now with ${V(x, b, 'dbPct')}% more damage.`]},
 db2_septic:{name:'Septic Bloom', rarity:'rare', cost:2, type:'skill', ax:{c3:'db', dbSeptic:1, needT:1}, up:{cost:-1}, upText:'Costs 1', c3kw:[...VIR, 'Poison'],
-c3txt:() => ["Apply Virulence equal to the target's Poison."]},
+c3txt:(s, x) => [`Apply Virulence equal to the target's Poison${x && x.mcVir ? ' <b class="up">plus 1</b>' : ''}.`]},
 db2_feverpitch:{name:'Fever Pitch', rarity:'epic', cost:2, type:'buff', buff:{key:'dbFever', n:2}, buffText:'At the start of your turn, each Infected enemy gains 2 Virulence.', buffTextUp:'At the start of your turn, each Infected enemy gains <b class="up">3</b> Virulence.', up:{buffN:1}, upText:'3 Virulence', c3kw:VIR},
 db2_epidemic:{name:'Epidemic', rarity:'epic', cost:3, type:'skill', ax:{c3:'db', dbInf:7, dbAll:1, dbSooner:1}, up:{ax:{dbInf:3}}, upText:'10 Virulence', c3kw:VIR,
 c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`, 'Every Infection breaks out 1 turn sooner.']},
@@ -89459,7 +89542,7 @@ bellwire:t => `${t.m} Mark`, springsnare:t => `${t.m} Momentum`, snarefield:t =>
 const CVS = {sig:'', map:new Map(), raw:new Map()};
 function cvSig(){
 const J = JSON.stringify, P = [S.round, heroList().map(h => h.id).join()];
-for(const e of alive()){ const i = e.intent || {}; P.push([e.id, e.hp, e.block || 0, e.frozen ? 1 : 0, e.mindStun ? 1 : 0, e.intentDone ? 1 : 0, i.dmg, i.atk, i.tgt, i.hits, i.name, i.needsAegis ? 1 : 0, J(e.status), J(e.c3traps), J(e.m2dot), e.c3atkMul, J(e.passive), e.mult].join('~')); }
+for(const e of alive()){ const i = e.intent || {}; P.push([e.id, e.hp, e.block || 0, e.frozen ? 1 : 0, e.mindStun ? 1 : 0, e.intentDone && !e.mirage ? 1 : 0, i.dmg, i.atk, i.tgt, i.hits, i.name, i.needsAegis ? 1 : 0, J(e.status), J(e.c3traps), J(e.m2dot), e.c3atkMul, J(e.passive), e.mult].join('~')); }
 for(const h of heroList()) P.push([h.id, h.hp, h.dead ? 1 : 0, h.block || 0, J(h.status), J(h.deCovBy), h.deRoof ? 1 : 0, h.deLock ? 1 : 0].join('~'));
 return P.join('|');
 }
@@ -89478,16 +89561,18 @@ if(it.armorUp){ e.passive = e.passive || {}; e.passive.armor = (e.passive.armor 
 if(it.burrow || it.vanish) e.status.intangible = 1;
 } catch(x){}
 }
-function cvRunAll(){
+
+function cvRunAll(trug){
 const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, out = new Map();
 const snap = pvClone({...real, history:[]}, new Map());
 PREVIEW = true; AUDIO.sfx = () => {};
 try {
 for(const k of Object.keys(S)) delete S[k];
 Object.assign(S, snap);
+if(trug){ const m = S.enemies.find(o => o.id === trug), q = S.enemies.find(o => o.elk === m.elk && !o.mirage && !o.dead); if(q){ q.mirage = true; m.mirage = false; m.intentDone = q.intentDone; m.intent = q.intent; } }
 const acting = alive(); for(const e of acting) e.block = 0;
 for(const h of heroList()) if(h.status.weak > 0) h.status.weak--;
-for(const e of acting){
+for(const e of acting){ if(e.mirage) continue;
 const it = e.intent; if(e.dead || e.hp <= 0 || !it || e.frozen || e.mindStun || e.intentDone) continue;
 if(it.needsAegis && !e.status.aegis) continue;
 try {
@@ -89552,6 +89637,7 @@ const sig = cvSig();
 if(sig !== CVS.sig){
 const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
 CVS.raw = anyCover || anyTrap ? cvRunAll() : new Map(); CVS.sig = sig;
+if(anyCover || anyTrap) for(const m of alive()) if(m.mirage){ const q = cvRunAll(m.id).get(m.id); if(q) CVS.raw.set(m.id, {...q, gain:{}, trug:true}); else CVS.raw.delete(m.id); }
 }
 const out = new Map(), R = CVS.raw || new Map();
 for(const e of alive()) if(R.has(e.id)) out.set(e, R.get(e.id));
@@ -90046,8 +90132,7 @@ de_ghillie:{name:'Ghillie Suit', rarity:'rare', cost:2, type:'block', block:10, 
 de_firedisc:{name:'Fire Discipline', rarity:'rare', cost:1, type:'skill', ax:{c3:'firedisc', fdCov:2, fdSg:0}, up:{ax:{fdSg:1}}, upText:'+1 Safeguard per Momentum', c3kw:['Cover', 'Safeguard', 'Momentum (Archer)'], deMore:false,
 deFoil:s => {},
 c3txt:(s, x, b) => { const V = k => C3V(x, b, k), h = c3Live(), M = h ? (h.status.momentum || 0) : 0, fl = x.fdFlat || 0, cv = x.fdCov * M + fl;
-const L = [`<b class="crit">Spend all Momentum:</b> ALL heroes gain ${V('fdCov')} Cover${x.fdSg > 0 ? ` and ${V('fdSg')} Safeguard` : ''} per Momentum.${h && (M || fl) ? ` <b class="up">Now: ${cv} Cover${x.fdSg > 0 && M ? ` and ${x.fdSg * M} Safeguard` : ''}</b>` : ''}`];
-if(fl) L.push(`ALL heroes gain <b class="up">${fl}</b> Cover.`);
+const L = [`<b class="crit">Spend all Momentum:</b> ALL heroes gain ${V('fdCov')} Cover${x.fdSg > 0 ? ` and ${V('fdSg')} Safeguard` : ''} per Momentum${fl ? `, plus <b class="up">${fl}</b> Cover` : ''}.${h && (M || fl) ? ` <b class="up">Now: ${cv} Cover${x.fdSg > 0 && M ? ` and ${x.fdSg * M} Safeguard` : ''}.</b>` : ''}`];
 return L; }},
 
 de_deathvolley:{name:'Volley of Death', rarity:'epic', cost:3, type:'attack', dmg:3, hits:5, random:true, mark:5, crit:true, up:{dmg:1}, upText:'4 damage per hit'},
@@ -90635,7 +90720,7 @@ return _atc.apply(this, arguments); }; }
 
 
 Object.assign(CARDS.sparkarrow, {dmg:3, random:true, token:true, exhaust:true, c3kw:['Fading'], art:() => SVG.card_sparkarrow,
-c3txt:(s, x, b, c) => { const h = swLive(), a = h ? swSparkBonus(h, null) : 0; return [`Gain 1 Thundercloud. Fading.${a > 0 ? ` <b class="up">Now: +${a} damage</b>` : ''}`]; }});
+c3txt:(s, x, b, c) => { const h = swLive(), a = h ? swSparkBonus(h, null) : 0; return [`Gain ${h && typeof mcHas === 'function' && mcHas(h, 'MCR', 'stormweaver') ? '<b class="up">2</b>' : 1} Thundercloud. Fading.${a > 0 ? ` <b class="up">Now: +${a} damage</b>` : ''}`]; }});
 delete CARDS.sparkarrow.mark;
 function swSparkBonus(h, t){
 let a = (h.status.swIon || 0) + (h.status.swSuper || 0) + (h.swAF || 0);
@@ -90786,7 +90871,7 @@ h.swAF = bonus; h.swNoChain = true; let n = 0; S.c3depth = (S.c3depth || 0) + 1;
 try {
 for(let g = 0; g < 20 && !h.dead && alive().length; g++){
 const i = h.hand.findIndex(c => c.key === 'sparkarrow'); if(i < 0) break;
-await playCardInner(h, i, pick(alive())); n++;
+const sc = h.hand[i]; await playCardInner(h, i, pick(alive())); n++; if(window.mcSwPlayed) mcSwPlayed(h, sc);
 if(S.phase !== 'hero') break;
 }
 } finally { S.c3depth--; delete h.swAF; delete h.swNoChain; h.lastType = snap.lt; h.status.momentum = snap.mo; if(!snap.mo) delete h.status.momentum; if(!PREVIEW) updateUnit(h); }
@@ -94109,7 +94194,7 @@ const halt = s => s._fl && s._fl.forEach(a => { if(a.playState !== 'idle'){ a._t
 const sehen = () => { for(const s of svgs){ if(s._wb) continue; const w = !sicht(s); if(w !== !!s._weg) w ? halt(s) : los(s); s._weg = w; } for(const [a, r] of an) r.weg = !!(a.effect && a.effect.target) && !sicht(a.effect.target); };
 function scan(){ if(!api.on) return; raum(); sehen();
 for(const e of document.querySelectorAll('#stage ' + SEL.replace(/,/g, ',#stage '))){ const s = e.ownerSVGElement; if(!s || s._tk || s._pfKeep || s._c3still || ap0.call(s)) continue; s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); if(!s._bg && s.matches(BG)) flink(s); }
-for(const s of document.querySelectorAll(BG)) if(s._fl && !s._tk && !s._pfKeep && !s._c3still && !ap0.call(s)){ s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); s._weg = false; los(s); }
+for(const s of document.querySelectorAll(BG)) if(s._fl && !s._tk && !s._pfKeep && !s._c3still && !ap0.call(s)){ s._tk = 1; s._tt = s.getCurrentTime(); pa0.call(s); svgs.add(s); s._weg = false; if(window.AUFR && AUFR.heil) AUFR.heil(s); los(s); }
 for(const a of document.getAnimations()) if(a.playState === 'running' && !an.has(a) && schwer(a)) nimm(a); }
 
 function eilig(a){ try { const e = a.effect, t = e.target; if(!t.ownerSVGElement) return null; const D = e.getComputedTiming().duration / 1000, K = e.getKeyframes(), b = t.getBBox(), g = Math.max(b.width, b.height), z = (k, p, d) => { const v = k[p]; return v == null || v === 'none' ? [d, d] : (x => [x[0], x.length > 1 ? x[1] : p === 'scale' ? x[0] : 0])(String(v).split(/\s+/).map(parseFloat)); }, F = [];
@@ -94125,7 +94210,7 @@ mittel += (dt - mittel) * .05; if(mittel > 45){ lahm = 1; bis = now + 20000; } e
 if(lahm){ rest += dt; if(Math.round(now / G) % 2) return; dt = Math.min(400, rest); rest = 0; }
 for(const s of svgs){ if(!s.isConnected || !s._tk){ svgs.delete(s); if(!s.isConnected){ if(s._tk) un0.call(s); halt(s); } s._tk = 0; continue; }
 if(s._spOwn || s._weg || s._wb) continue; if(!ap0.call(s)) pa0.call(s); s._tt += dt / 1000; { if(s._voll == null || api.n % 15 === 0) s._voll = !s._bg || !!s.querySelector(SEL); if(s._voll) s.setCurrentTime(s._tt); if(s._op && s._op.length) blinke(s); } }
-for(const [a, r] of an){ if(r.F && !r.ende){ const w = !r.weg && (r.frei ? a.playState === 'running' : a.playState === 'paused') && rennt(a, r); if(r.frei && a.playState === 'running'){ if(w) continue; r.t = +a.currentTime; r.frei = 0; a.pause(); a.currentTime = r.t; } else if(w && !r.frei){ r.frei = 1; a.play(); continue; } }
+for(const [a, r] of an){ if(!a.effect){ a._tkp = 1; an.delete(a); continue; } if(r.F && !r.ende){ const w = !r.weg && (r.frei ? a.playState === 'running' : a.playState === 'paused') && rennt(a, r); if(r.frei && a.playState === 'running'){ if(w) continue; r.t = +a.currentTime; r.frei = 0; a.pause(); a.currentTime = r.t; } else if(w && !r.frei){ r.frei = 1; a.play(); continue; } }
 if(a.playState !== 'paused'){ an.delete(a); continue; } if(r.weg && !r.ende) continue; r.t += dt; if(r.ende && r.t >= r.ende){ an.delete(a); a.finish(); continue; } a.currentTime = r.t; } }
 { const st = document.createElement('style'); st.textContent = '#stage.hw-zu>#titleScreen{visibility:hidden!important}#stage.rm-zu>:is(#arena,#wall,#floor,#spLink,#drawPile,#discardPile,#leftDock,#handOwner,#hand,#endTurn){visibility:hidden!important}#stage.rm-zu #ltFx{display:none!important}#stage.rm-zu>#roomScreen{backdrop-filter:none!important}'; document.head.appendChild(st);
 for(const r of [document.getElementById('roomScreen'), document.getElementById('titleScreen')]) if(r) new MutationObserver(() => raum(true)).observe(r, {attributes:true, attributeFilter:['class', 'style']}); }
@@ -98340,7 +98425,7 @@ K[k].push([-40, up[k] * .6, 'o'], [T0 - 60, up[k], 'io']);
 for(let i = 0; i < N; i++){ const t = T0 + i * STP, last = i === N - 1, to = last ? bow[k] : dn[k] * (i % 2 && k === 'am.r' ? 1.7 : 1); K[k].push([t, up[k]], [t + 84, to, 'q']); last ? K[k].push([t + 176, to * .96], [t + 300, 0, 'io']) : K[k].push([t + 150, to * .8, 'o'], [t + 268, up[k], 'io']); } }
 const L = N ? [[-200, 0], [-40, 8, 'o'], [T0, 8], [D - 125, 12], [D - 5, 0, 'io']] : [[-200, 0], [150, 12, 'io'], [215, 12], [345, 0, 'io']]; K['lF.r'] = L; K['lB.r'] = L.map(([t, v, e]) => [t, -v, e]); return [K, D]; };
 
-const STAGE = []; { const _ke = killEnemy; killEnemy = function(e){ const q = _ke.apply(this, arguments); try { if(e && e.dead) for(const [o, a, u] of STAGE.splice(0)) if((o.id ?? o) === (e.id ?? e) && a.playState !== 'finished'){ const d = a.effect.getComputedTiming().duration; if(+a.currentTime < d * u) a.currentTime = d * u; } } catch(x){} return q; }; }
+const STAGE = []; { const _ke = killEnemy; killEnemy = function(e){ const q = _ke.apply(this, arguments); try { if(e && e.dead) for(const [o, a, u] of STAGE.splice(0)) if((o.id ?? o) === (e.id ?? e) && a.effect && a.playState !== 'finished'){ const d = a.effect.getComputedTiming().duration; if(+a.currentTime < d * u) a.currentTime = d * u; } } catch(x){} return q; }; }
 const DRAPE = (c, D, open) => { if(c.e.dead) return; const z = c.z, q = ENATK.box(c.e); if(!q) return; const y = q.bot - 91 * z, x = q.cx - 12 * z, a = D * .22, b = open; STAGE.length = 0; for(const [h, g, w] of [[CURT, -1, 172], [CURTR, 1, 132]]) STAGE.push([c.e, shape(h, x, y, z, [[0, g * (w + 50), 0, 0, [.12, 1], 1], [Math.min(.3, a / D), g * (w - 4), 0, g * 2, [1.06, 1], 1], [Math.min(.4, a / D + .06), g * (w + 1), 0, 0, [.95, 1], 1], [1 - b / D, g * w, 0, 0, 1, 1], [.995, g * (w + 50), 0, 0, [.12, 1], 1], [1, g * (w + 50), 0, 0, [.12, 1], 0]], D, 0), 1 - b / D]); };
 C('marionettist').curtaincall = {D:655, tr:ccTr(1)[0], fx(c){ const N = CC ? CC.N : 0, D = ccEnd(N); DRAPE(c, D, N ? 150 : 110); if(!N) return; X.EL.suck(c, ...c.pt('cs', 60, 8, 120), 'spark', ['#ffe48a', '#ff8a8a'], {n:8, s:1.7, r:44, ms:200}); }};
 DEF.marionettist.start = (e, it) => { if(!/curtain/i.test(it.name || '')) return; const L = (it.cc || []).map(([a, b]) => [HERO(a), HERO(b)]).filter(([a, b]) => a && b && !a.dead && a.status && a.status.strings > 0), [tr, D] = ccTr(L.length), k = C('marionettist').curtaincall; k.tr = tr; k.D = D; if(!ENATK.off()) CC = {e, L, N:L.length, k:0, end:performance.now() + ENATK.T(D)}; };
@@ -102984,6 +103069,8 @@ const spOf = u => u && u.el && u.el.querySelector('.sprite'), svgOf = u => { con
 
 const MEM = new Map(), C = 3; let cv = null;
 const soft = (svg, v) => { const m = /url\("?#([^")]+)"?\)/.exec(v || ''); if(!m) return false; let g = svg.querySelector('[id="' + m[1] + '"]') || document.getElementById(m[1]); for(let i = 0; g && i < 3 && !g.querySelector('stop'); i++){ const h = g.getAttribute('href') || g.getAttribute('xlink:href'); g = h && document.getElementById(h.slice(1)); } if(!g) return true; return [...g.querySelectorAll('stop')].some(s => +getComputedStyle(s).stopOpacity < .4); };
+
+const kanten = q => { q.at = y => { const i = cl(Math.round((y - q.y0) / C), 0, q.L.length - 1); return [q.L[i], q.R[i]]; }; q.span = (a, b) => { let lo = 1e9, hi = -1e9; for(let y = a; y <= b; y += C){ const [m, o] = q.at(y); lo = Math.min(lo, m); hi = Math.max(hi, o); } return [lo, hi]; }; };
 function sil(u, now){
 const svg = svgOf(u), sp = spOf(u); if(!svg) return null; const W = svg.clientWidth || +svg.getAttribute('width') || 120, H = svg.clientHeight || +svg.getAttribute('height') || 160;
 const key = (u.hero ? 'h' + (svg.dataset.hr || u.spec) : u.key + (svg.dataset.eaSig || svg.dataset.omSig || '')) + W + 'x' + H; let q = now ? null : MEM.get(key); if(q) return q;
@@ -103003,7 +103090,7 @@ const big = Math.max(...A) * .1, l = new Array(h).fill(null), r = new Array(h).f
 let y0 = l.findIndex(v => v != null), y1 = h - 1; while(y1 > 0 && l[y1] == null) y1--; if(y0 < 0){ y0 = Math.round(M / C); y1 = h - y0; for(let y = y0; y <= y1; y++){ l[y] = y0; r[y] = w - y0; } } for(let y = y0; y <= y1; y++) if(l[y] == null){ l[y] = l[y - 1]; r[y] = r[y - 1]; }
 const mk = document.createElement('canvas'); mk.width = w; mk.height = h; { const mx = mk.getContext('2d'), im = mx.createImageData(w, h); for(let i = 0; i < w * h; i++) if(A[id[i]] >= big && id[i]) im.data[i * 4 + 3] = 255; mx.putImageData(im, 0, 0); }
 q = {W, H, y0:y0 * C - M, y1:(y1 + 1) * C - M, L:[], R:[], mk, C, M}; for(let y = y0; y <= y1; y++){ q.L.push(l[y] * C - M); q.R.push(r[y] * C - M); }
-q.at = y => { const i = cl(Math.round((y - q.y0) / C), 0, q.L.length - 1); return [q.L[i], q.R[i]]; }; q.span = (a, b) => { let lo = 1e9, hi = -1e9; for(let y = a; y <= b; y += C){ const [m, o] = q.at(y); lo = Math.min(lo, m); hi = Math.max(hi, o); } return [lo, hi]; };
+kanten(q);
 if(now) return q; if(MEM.size > 60) MEM.delete(MEM.keys().next().value); MEM.set(key, q); return q; }
 
 
@@ -103541,7 +103628,7 @@ mute(h, u, st); const t0 = performance.now(); danach(() => { if(h.dead || !h.el 
 const again = (c, i, t) => { (c.wide ? c.team : [c.u]).forEach(v => { const F = c.fr(v); F.ring(62, 100, 2.1, '#ffe7a4', {t}); F.debris(62, 104, {n:5, dir:270, spread:220, v:54, g:-10, sh:['spark'], col:['#ffe39a', '#fff6dc'], t}); }); };
 
 
-const MUTE = new Map(); function mute(h, u, st){ const t = performance.now() + T_(1000 + 260 * ((st.repeats || 1) - 1)); heroList().forEach(x => { if(x.el) MUTE.set(x, t); }); }
+const MUTE = new Map(); function mute(h, u, st){ const t = performance.now() + T_(1000 + 260 * ((st.repeats || 1) - 1)); MUTE.clear(); heroList().forEach(x => { if(x.el) MUTE.set(x, t); }); }
 const quiet = u => { const t = MUTE.get(u); if(t == null) return false; if(performance.now() < t) return true; MUTE.delete(u); return false; };
 
 const COV = {}, HIDE = new Map(), covers = (k, ...d) => { COV[k] = d; };
@@ -113823,7 +113910,7 @@ const GD = [], dodged = e => GD.filter(d => now() - d.t < 700 && !d.u.dead && !d
 function dodge(u, wait = 0){ if(off() || !live(u)) return; const m = mem(u), t = now(); if(t + wait - (m.dodge || -1e9) < T(300)) return; m.dodge = t + wait; const run = () => { if(off() || !live(u) || u.frozen) return; m.dn = (m.dn || 0) + 1; const odd = m.dn % 2; snd('dodge'); const z = frame(u);
 if(u.hero){ const tr = odd ? HOP : DUCK; if(!pose(u, tr, odd ? 560 : 470, 1)) body(u, odd ? [[0], [.1, -8, -7, -3, .98, 1.03, OUT], [.22, -26, 0, -5, 1.05, .94], [.5, -26, 0, -4, 1, 1], [.75, -10, -5, 0, .99, 1.02], [1]] : [[0, 0, 0, 0, 1, 1, OUT], [.2, -12, 0, -6, 1.06, .84], [.5, -12, 0, -5, 1.05, .86], [1]], 500); }
 else { const s = odd ? 1 : -1, R = window.ENATK && ENATK.start && !u.boss && ENATK.rig(u), f = fly(u); if(R && !R.on){ const K = v => [[0, 0], [90, v, 'o'], [240, v * .92], [470, 0]], tr = f ? {x:K(15 * s), hop:[[0, 0], [90, 15, 'o'], [240, 13], [470, 0]], r:K(11 * s)} : {x:[[0, 0], [95, 17, 'o'], [250, 16], [470, 0]], r:K(5), sx:[[0, 1], [95, 1.05, 'o'], [250, 1.03], [470, 1]], sy:[[0, 1], [45, 1.02], [95, odd ? .9 : .84, 'o'], [250, odd ? .93 : .87], [470, 1]], hop:[[0, 0], [45, 6, 'o'], [95, 0, 'q'], [270, 0], [370, 5, 'o'], [470, 0, 'q']]}; if(R.P.tor) tr['tor.r'] = K(7); if(R.P.head) tr['head.r'] = K(-6); ENATK.start(R, {D:470, tr}, 0, 470, 30); } else { const g = u.boss ? .5 : 1; body(u, f ? [[0, 0, 0, 0, 1, 1, OUT], [.2, 14 * g * s, -12 * g, 7 * g * s], [.5, 13 * g * s, -11 * g, 6 * g * s], [1]] : [[0, 0, 0, 0, 1, 1, OUT], [.2, 15 * g, 0, 5 * g, 1 + .05 * g, 1 - .09 * g], [.5, 14 * g, 0, 4 * g, 1 + .03 * g, 1 - .07 * g], [1]], 470); } }
-if(z && !z.aw && !z.fly) z.F.dust(62 - z.dir * z.W * .5, 156, {n:3, dir:z.dir, col:'#d8ccb8', t:40}); }; if(u.hero) GD.push({u, t, n:0}), GD.splice(0, GD.length - 6); wait > 20 ? setTimeout(run, wait) : run(); }
+if(z && !z.aw && !z.fly) z.F.dust(62 - z.dir * z.W * .5, 156, {n:3, dir:z.dir, col:'#d8ccb8', t:40}); }; if(u.hero) GD.push({u, t, n:0}), GD.length > 6 && GD.shift(), setTimeout(() => { while(GD.length && now() - GD[0].t > 900) GD.shift(); }, 2000); wait > 20 ? setTimeout(run, wait) : run(); }
 
 
 
@@ -114320,6 +114407,10 @@ toast('Make your choice first.'); try { deselect(); } catch(e){} return; }
 return _dp.apply(this, arguments); };
 })();
 
+
+{ const _if = incomingFor; incomingFor = function(h){ const L = S.enemies && S.enemies.some(o => o.mirage && !o.dead) ? S.enemies.filter(o => o.mirage && !o.dead && !o.intentDone) : null; if(!L || !L.length) return _if.apply(this, arguments);
+L.forEach(e => { e.intentDone = true; }); try { return _if.apply(this, arguments); } finally { L.forEach(e => { e.intentDone = false; }); } }; }
+
 </script>
 <script>
 
@@ -114327,6 +114418,28 @@ return _dp.apply(this, arguments); };
 
 
 const CHANGELOG = [
+{v:'0.9.41', date:'2026-12-31',
+general:['Bulwark gem: Block cards played on a teammate now give Bulwark only to that teammate, no longer to you as well.', 'The tooltips of Radiant Burn and Heal over Time list the damage or healing of every coming turn.', 'Memory usage no longer climbs during long runs, and the frame rate stays stable.', 'Incoming damage no longer counts the attacks of illusions.', 'The run progress bar now shows right away for players who join a run in progress.', 'All talents were tested, and every class talent now works as its text says.'],
+heroes:[
+['Thornwarden', ['Class talent: The 1 HP heal for giving a hero Block now also works when he gives Block to himself.']],
+['Gladiator', ['Class talent: New effect. When Counterstrike triggers, all other heroes gain 1 Block per 10 Counterstrike (was +1 Block from his Block cards on other heroes).']],
+['Knockout Champion', ['Counter Punch: The text of the upgraded card shows the correct damage per Guard of the defensive style.']],
+['Street Fighter', ['Class talent: The Block for gaining Payback now also counts Payback from cards and gems.']],
+['Drunk Kung Fu Master', ['Class talent: The bonus damage against enemies already hit this turn now also counts hits by teammates.']],
+['Elemental Mage', ['Class talents: +1 Burn and +1 Ice now also apply to Fire Armor and Frost Armor. Lightning cards show the +1 damage in their text.']],
+['Celestial', ['Slow Sunrise: The status icon now shows that the value rises.']],
+['Acolyte', ['Class talent: Changing back at the end of Gaze into the Abyss now also heals 5 HP.']],
+['Dreamweaver', ['Class talent: The damage shown above enemies includes the reduction of 1.']],
+['Nightblade', ['Class talents: Kills with Bleed applied by the Nightblade now count.']],
+['Plaguedoctor', ['Class talent: +1 Poison and Virulence now also applies to Toxic Cut, Spreading Infection, Infected Lancet, Septic Bloom and the Tailored Gifts.']],
+['Deadeye', ['Class talent: The Mark limit of 40% (was 30%) now applies to the hits of every hero, and all texts show 40%.', 'Class talent: +1 Cover now also applies to Fire Discipline, Glancing Round and Firing Line.', 'Class talent: The damage shown above enemies includes the reduction of 1.']],
+['Stormweaver', ['Class talents: Spark Arrows played by Arc Flood now give their 1 Block and 1 extra Thundercloud, and Spark Arrows count toward every 3rd card.']],
+['Pop Idol', ['Class talent: The Spotlight hero now gets the 3 Block at the start of the fight.']],
+['Tidecaller', ['Class talents: Abyssal Guardian and Abyssal Healer show their improved values in the card text.']],
+['Chainweaver', ['Class talents: The talents that grant 2 Block and 1 Strength for completing a Soulbind now work.']],
+['Runebinder', ['Class talents: The +1 on Imprints is no longer added twice when an Imprint is copied or moved, and no longer lost when it is improved.']],
+['Soulforger', ['Class talent: The text now says that the +2 damage applies per hit.']]],
+npcs:['Mirage Djinn: Cover, traps, Warded and Radiant Burn no longer reveal which Djinn is real.']},
 {v:'0.9.40', date:'2026-12-31',
 general:['Performance improvements.', 'Memory leaks fixed: long sessions no longer slow down over time.', 'New: this window. Every update is listed here.', 'Gems can no longer be placed in cards without a free slot.', 'Gold sent by a teammate counts right away on the gem screen and in the shop.', 'Long enemy names fit their name plate again.'],
 heroes:[
@@ -114454,5 +114567,141 @@ if(st){ new MutationObserver(koerper).observe(document.body, {childList:true}); 
 { const H = id('hand'), sieben = () => H && kl(H, 'h7', hat(H.children[6], 'card')); if(H) new MutationObserver(sieben).observe(H, {childList:true}); const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); sieben(); return r; }; }
 }
 
-</script></body>
+</script>
+<script>
+
+
+
+
+
+
+
+{ const LANG = 45e3, RUHE = 2500, RAUM = 2e4, log = [], selbst = typeof gc === 'function'; let raum = null, phase = null, seit = 0, wartet = false, zuletzt = performance.now(), regung = 0;
+const putz = async () => { const t = zuletzt = performance.now(); wartet = false; try { if(selbst) await gc({type:'major', execution:'async'}); else { const b = new ArrayBuffer(2 ** 33); if(b.transfer) b.transfer(0); } } catch(e){} log.push((phase || '') + ' ' + Math.round(performance.now() - t)); if(log.length > 40) log.shift(); };
+const ruhig = () => { try { return !busy() && !qRunning && !Q.length && !DRAG.active; } catch(e){ return true; } };
+if(!window.__SIM){ for(const e of ['pointermove', 'pointerdown', 'keydown', 'wheel']) addEventListener(e, () => { regung = performance.now(); }, {passive:true, capture:true});
+if(selbst && typeof enterMap === 'function'){ const _em = enterMap; enterMap = function(){ const r = _em.apply(this, arguments); if(performance.now() - zuletzt > LANG){ phase = S.phase; putz(); } return r; }; }
+setInterval(() => { if(typeof S === 'undefined' || !S) return; const n = performance.now(), t = n - zuletzt; if(S.phase !== phase){ phase = S.phase; seit = n; } if(S.room !== raum){ raum = S.room; wartet = true; try { shRein(); } catch(e){} }
+if(selbst){ const da = n - seit; if(t > LANG && (document.hidden || n - regung > 300 && ruhig() && (phase === 'map' && da > 500 || phase === 'post' && da > 1500 && t > 15e4))) putz(); return; }
+if(wartet && t > RAUM && ruhig() || t > LANG && (document.hidden || ruhig() && n - regung > RUHE) || t > 12e4) putz(); }, 250); }
+window.AUFR = {putz, log, selbst}; }
+
+
+
+
+
+if(!window.__SIM){ const a0 = Element.prototype.animate, W = new WeakMap(), Z = AUFR.zahl = {gesamt:0, fertig:0, ab:0, wieder:0, offen:0, weg:0}; let L = [], R = [];
+Element.prototype.animate = function(k, o){ const a = a0.apply(this, arguments), g = o && typeof o === 'object'; if(a) L.push({a, e:this, bleibt:g && (o.fill === 'both' || o.fill === 'forwards'), endlos:g && o.iterations === Infinity, z:0}); Z.gesamt++; return a; };
+const zurueck = e => { const w = W.get(e); if(!w) return; W.delete(e); for(const q of w) if(!q.a.effect){ q.a.effect = q.f; if(q.a._tkp){ q.a._tkp = 0; q.a.play(); } q.z = 0; q.f = null; q.e = e; L.push(q); Z.wieder++; } };
+AUFR.heil = r => { zurueck(r); for(const e of r.getElementsByTagName('*')) zurueck(e); };
+setInterval(() => { const N = []; for(const q of L){ const a = q.a; if(!a.effect) continue; const p = a.playState, aus = p === 'finished' || p === 'idle', los = !q.e.isConnected;
+if(!(aus && !q.bleibt || los && (aus || q.endlos || p === 'paused'))) q.z = 0; else if(++q.z > (los ? 4 : 1)){ if(los){ if(q.bleibt) a._bl = 1; const e = q.e, w = W.get(e); q.f = a.effect; q.e = null; if(w) w.push(q); else { W.set(e, [q]); R.push(new WeakRef(e)); } Z.ab++; } else Z.fertig++; a.effect = null; continue; }
+N.push(q); } L = N; Z.offen = L.length;
+R = R.filter(r => { const e = r.deref(); if(!e || !W.has(e)) return false; if(!e.isConnected) return true; zurueck(e); return false; }); Z.weg = R.length; }, 2000); }
+
+</script>
+<script>
+
+
+
+
+
+
+{ const HU = window.HUELLE, W = ms => new Promise(r => setTimeout(r, ms)), WX = window.WECHSEL = {an:!!HU, ab:4.8e5, stand:'', log:[], n:0, ms:null, ...(window.WX_TEST || {})}, merk = t => { WX.log.push(t); try { alog('page swap: ' + t); } catch(e){} };
+if(HU){
+const P = HU.send, wand = () => performance.timeOrigin + performance.now();
+
+const PN = {}; let pn = Date.now() % 1e9; HU.an.peer = d => { const f = PN[d.n]; if(f) f(d); };
+const gemeinsam = (art, n, senden) => { const H = {}, V = [], ab = []; return {teile:[{art, n}], emit:async (topic, data) => senden.emit(topic, data), on:(t, f) => { (H[t] = H[t] || []).push(f); return () => { H[t] = H[t].filter(x => x !== f); }; }, onPeers:f => { V.push(f); return () => {}; }, kick:senden.kick, peers:() => [], connected:() => true,
+leave:async () => { ab.forEach(u => u()); senden.leave(); }, _ab:ab, _da:m => (H[m.topic] || []).forEach(f => { try { f({topic:m.topic, data:m.data, peer:m.peer, isMe:false, sameTab:false}); } catch(e){ console.error(e); } }), _weg:p => V.forEach(f => f({left:[{peer:p}], joined:[], updated:[], peers:[]}))}; };
+const peerTeil = n => { const a = gemeinsam('peer', n, {emit:(topic, data) => P({wx:'peer', op:'emit', n, topic, data}), kick:p => P({wx:'peer', op:'kick', n, peer:p}), leave:() => { delete PN[n]; P({wx:'peer', op:'leave', n}); }}); PN[n] = d => d.op === 'da' ? a._da(d) : d.op === 'weg' ? a._weg(d.peer) : 0; return a; };
+const gdTeil = () => { const a = gemeinsam('gd', 0, {emit:(topic, data) => GD.send('net_send', {topic, data}), leave:() => GD.send('net_leave')}); a._ab.push(GD.on('net', a._da), GD.on('peer_left', m => a._weg(m.peer))); return a; };
+peerAdapter = () => ({join:name => new Promise((ja, nein) => { const n = ++pn; PN[n] = d => { if(d.op === 'ok') ja(peerTeil(n)); else if(d.op === 'err'){ delete PN[n]; nein({code:d.code}); } }; P({wx:'peer', op:'join', n, name, host:!!NET.isHost}); })});
+const misch = T => T.length === 1 ? T[0] : {teile:T.flatMap(p => p.teile), emit:async (t, d) => { for(const p of T) await p.emit(t, d).catch(() => {}); }, on:(t, f) => { const u = T.map(p => p.on(t, f)); return () => u.forEach(x => x()); }, onPeers:f => { T.forEach(p => p.onPeers(f)); return () => {}; },
+kick:p => T.forEach(x => x.kick && x.kick(p)), peers:() => [], connected:() => true, leave:async () => { for(const p of T) await p.leave().catch(() => {}); }};
+godotRoom = () => { const gd = godotAdapter(), pa = peerAdapter(), mit = a => { a.teile = [{art:'gd'}]; return a; };
+return {join:async name => { if(!NET.isHost) return pa.join(name); const T = [], a = await gd.host().catch(e => { NET.ipErr = e.code || 'error'; return null; }); if(a) T.push(mit(a));
+const b = await pa.join(name).catch(e => { if(e.code === 'code_taken'){ if(a) a.leave(); throw e; } return null; }); if(b) T.push(b); NET.codeOk = !!b; if(!T.length) throw {code:NET.ipErr || 'error'}; return misch(T); }, joinIp:async ip => mit(await gd.joinIp(ip))}; };
+if(GODOT) NET.room = godotRoom();
+const erbe = L => misch(L.map(t => t.art === 'gd' ? gdTeil() : peerTeil(t.n)));
+
+const NAUS = new Set(['g', 'room', 'unsubs', 'hb', 'hello', 'ghbT', 'gtoT', 'gtoG', 'c3jw', 'dslogOn', 'c3hostOn', 'c3guestOn', 'c3jwOn']), LOKAL = ['mode', 'active', 'uiHero', 'postPick'], SV = ['slot', 'over', 'snap', 'snapRoom', 'curKey', 'cpKey', 'cp', 'lastRoom', 'note'];
+
+const STARR = ['dc-options', 'abyssCardBack', 'abyssDiff', 'abyssDiffMods', 'abyssFxTiers', 'abyssFin', 'abyssEvColors', 'abyssMe'];
+const aus = (o, L) => { const r = {}; for(const k of L) if(o[k] !== undefined && typeof o[k] !== 'function') r[k] = o[k]; return r; };
+const netz = () => JSON.stringify(aus(NET, Object.keys(NET).filter(k => !NAUS.has(k)))), schnapp = () => { const t = c3SnapTake(); return JSON.stringify({v:t.v, S:t.S, x:t.x, hash:t.hash, room:t.room, phase:t.phase}); };
+const vollst = () => { const src = {}; for(const k of Object.keys(S)) if(!C3_SNAP_SKIP.has(k)) src[k] = S[k]; WX.miss = c3SnapEnc(src).miss.filter(m => !/\._svPrev$/.test(m)); return !WX.miss.length; };
+const meldungen = () => { try { const da = [...document.querySelectorAll('#achToasts .ach-tst:not(.out) b')].map(e => e.textContent); return [...ACH_DEFS.filter(d => da.includes(d.name)), ...ACH.q].map(d => d.id); } catch(e){ return []; } };
+const netzSetz = o => { const L = o.log || []; Object.assign(NET, o); NET.log = L.map(x => x || undefined); for(const g of Object.values(NET.guests || {})) if(g.seen) g.seen = performance.now(); };
+const einlesen = () => { ACH.d = null; META.d = null; try { storedSeen().forEach(k => SEEN.add(k)); } catch(e){} try { (JSON.parse(localStorage.getItem('abyssPrismSeen') || '[]') || []).forEach(k => GGSEEN.add(k)); } catch(e){} };
+
+let zeiger = 0, tippte = 0, ruhe = 0, sperre = 0, id = 0, offen = null, verpasst = 0, karte = null, vorher = ''; addEventListener('pointerdown', () => { zeiger = 1; tippte = performance.now(); }, true); for(const t of ['pointerup', 'pointercancel', 'dragend', 'drop']) addEventListener(t, () => { zeiger = 0; tippte = performance.now(); }, true); addEventListener('keydown', () => { tippte = performance.now(); }, true);
+const deckel = () => [...document.querySelectorAll('#overlay.show, #menu.show, #heroSelect.show, #titleScreen.show, #viewer.show, #tipLayer .tipBub, .modal.show, dialog[open]')].find(e => e.getClientRects().length) || (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) ? document.activeElement : null);
+
+const verdeckt = () => { const R = document.getElementById('roomScreen'); if(!R || !R.classList.contains('show')) return 'no map'; if(verpasst < 6) for(const e of document.querySelectorAll('.evofx, .gxl, .gxfx, .gx-hold, #upPreview, .c3load')) if(e.childElementCount && e.getClientRects().length && getComputedStyle(e).opacity > .05) return 'effect ' + (e.id || e.getAttribute('class') || '').slice(0, 30);
+for(const x of [.12, .3, .5, .7, .88]) for(const y of [.2, .5, .8]){ const e = document.elementFromPoint(innerWidth * x, innerHeight * y); if(e && !R.contains(e) && e !== document.body && e !== document.documentElement && !e.contains(R)) return 'covered by ' + (e.id || String(e.className.baseVal === undefined ? e.className : e.className.baseVal) || e.tagName).slice(0, 40); } return ''; };
+const stoert = () => !S.runActive ? 'no run' : S.phase !== 'map' ? 'not on the map' : !c3SnapIdle() || C3SV.resuming || S.waiting ? 'busy' : S.paused ? 'paused' : window.TUTG && TUTG.on ? 'tutorial' : NET.lateJoin || NET.snapIn || NET.sync || Object.keys(NET.buf || {}).length ? 'syncing' : zeiger || performance.now() - tippte < 120 ? 'input' : '';
+
+const unruhig = () => deckel() ? 'window open' : !tonRuhig() ? 'music changing' : verdeckt();
+
+const tonRuhig = () => { const d = m3.dir; return !d || !d.cur || d.ctx.state !== 'running' || !d.want || d.want === d.cur.name; };
+const lied = () => { try { const d = m3.dir; return d && d.cur ? d.cur.name : null; } catch(e){ return null; } };
+const sichern = () => { for(const f of [() => achFlush(), () => metaFlush(), () => c3SaveNow(), () => alogSave()]) try { f(); } catch(e){} };
+WX.jetzt = () => { WX.ab = 0; };
+const lade = () => { WX.stand = 'laedt'; vorher = ''; WX.t0 = performance.now(); merk('loading a fresh page, this one is ' + Math.round(performance.now() / 6e4) + ' min old'); sichern(); WX.starr = JSON.stringify(aus(HU.ls(), STARR)); P({wx:'lade', vor:{biom:S.biome || null, lied:lied()}}); };
+HU.an.da = d => { if(WX.stand === 'laedt'){ WX.stand = 'bereit'; merk('fresh page ready after ' + d.ms + ' ms'); } };
+HU.an.aus = d => { if(HU.neu) return; merk('put off: ' + d.grund); WX.stand = ''; offen = null; sperre = performance.now() + (WX.warte == null ? 6e4 : WX.warte); };
+HU.an.lsvoll = d => merk('storage full: ' + d.q);
+const takt = () => { if(HU.neu || HU.tot || !WX.an) return; const jetzt = performance.now();
+if(!WX.stand){ karte = null; if(S.runActive && jetzt > WX.ab && jetzt > sperre && (S.phase === 'post' || S.phase === 'map') && !FASTFWD && !PREVIEW && !C3SV.resuming && !NET.lateJoin && !(window.TUTG && TUTG.on)) lade(); return; }
+
+if(S.phase === 'map'){ if(!karte || karte.r !== S.room) karte = {r:S.room, t:jetzt, g:''}; } else if(karte){ verpasst++; merk(`missed the map before room ${karte.r + 1} (${Math.round(jetzt - karte.t)} ms): ${karte.g || 'too short'}`); karte = null; }
+if(WX.stand === 'bereit') vorab();
+if(WX.stand === 'bereit'){ let g = stoert(); if(!g && karte && (karte.los || jetzt - karte.t > 3000)) g = unruhig(); WX.grund = g; if(g && karte && S.phase === 'map') karte.g = g; if(g){ ruhe = 0; return; } if(!ruhe){ ruhe = jetzt; return; } if(jetzt - ruhe < 60) return; ruhe = 0; if(karte) karte.los = 1; packen(); } };
+setInterval(takt, 60);
+function packen(){ try {
+if(JSON.stringify(aus(HU.ls(), STARR)) !== WX.starr){ merk('settings changed, loading again'); WX.stand = ''; P({wx:'verwirf', grund:'settings changed'}); return; }
+if(!vollst()){ merk('room ' + S.room + ' cannot be handed over: ' + WX.miss.slice(0, 3).join(', ')); WX.stand = 'gesperrt'; const r = S.room, w = setInterval(() => { if(S.room !== r || S.phase !== 'map'){ clearInterval(w); if(WX.stand === 'gesperrt') WX.stand = 'bereit'; } }, 500); return; }
+sichern(); offen = {id:++id, snap:schnapp(), t:performance.now()}; WX.stand = 'gibt';
+P({wx:'paket', id, p:{snap:offen.snap, net:netz(), teile:NET.g ? NET.g.teile : null, lokal:aus(S, LOKAL), sv:JSON.stringify(aus(C3SV, SV)), meta:META.run || null, nachRun:RS.afterResume, sid:CR.sid, lied:lied(), biom:S.biome || null}});
+} catch(e){ console.error('wechsel', e); merk('error ' + e); WX.stand = 'bereit'; sperre = performance.now() + 5000; } }
+
+function vorab(){ const l = (() => { try { const d = m3.dir; return d && d.want || lied(); } catch(e){ return null; } })(), k = (S.biome || '') + '|' + (l || ''); if(k === vorher) return; vorher = k; P({wx:'vorab', biom:S.biome || null, lied:l}); }
+HU.an.jetzt = d => { if(!offen || offen.id !== d.id) return; const j0 = performance.now(); let g = stoert(); if(!g && schnapp() !== offen.snap) g = 'state moved on';
+if(!offen.da){ offen.da = performance.now(); merk(`prepared in ${Math.round(offen.da - offen.t)} ms: ${d.d && d.d.zt || ''}`); }
+if(!g){ const u = unruhig(); if(u){ if(karte) karte.g = u; if(performance.now() - offen.da < 5000){ setTimeout(() => HU.an.jetzt(d), 60); return; } g = u; } }
+if(g){ offen = null; WX.stand = 'bereit'; merk('not yet: ' + g); P({wx:'nein', id:d.id, grund:g}); return; }
+const j1 = performance.now(), rest = {net:netz(), ach:meldungen(), crumbs:CR.crumbs.slice(-20), n:WX.n + 1, alt:Math.round(performance.now()), ms:Math.round(performance.now() - offen.t)}; let nach = 6000;
+try { const m = m3.dir, I = m && m.cur, A = AUDIO.state; if(I && m.ctx.state === 'running'){ const z = m.ctx.getOutputTimestamp ? m.ctx.getOutputTimestamp() : null, w = z && z.contextTime > 0 ? performance.timeOrigin + z.performanceTime + (I.t - z.contextTime) * 1000 : wand() + (I.t - m.ctx.currentTime) * 1000;
+rest.ton = {name:I.name, fi:I.fi, bar:I.bar, wand:w, want:A.want, opt:A.wantOpt || null}; nach = Math.max(nach, w - wand() + 4500); m.cur = null; m.want = null; m.music = async () => {}; A.onMusic = null; } } catch(e){ console.error('wechsel ton', e); }
+try { sichern(); if(CR.worker){ CR.worker.terminate(); CR.worker = null; } } catch(e){}
+rest.weg = `check ${Math.round(j1 - j0)}, save ${Math.round(performance.now() - j1)}`; P({wx:'ja', id:d.id, k:HU.k, rest, nachklang:nach}); HU.tot = true; WX.stand = 'abgeloest'; WX.dauer = rest.ms; dispatch = () => {}; };
+
+const zwei = () => Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))), W(600)]);
+
+const glatt = () => new Promise(r => { const t0 = performance.now(); let vor = 0, gut = 0; setTimeout(r, 1300); (function b(t){ gut = vor && t - vor < 26 ? gut + 1 : 0; vor = t; if(gut >= 6 || performance.now() - t0 > 1200) return r(); requestAnimationFrame(b); })(0); });
+HU.an.vorab = async d => { try { m3Biome(d.biom); if(d.lied) await m3Prep([d.lied]); } catch(e){ console.error('wechsel', e); } };
+HU.an.nimm = async d => { const p = d.p, t0 = performance.now(), Z = []; let ok = false, grund = '', tz = t0; const zeit = n => { const t = performance.now(); Z.push(n + ' ' + Math.round(t - tz)); tz = t; }; try {
+HU.lsSetz(d.ls); einlesen(); const N = JSON.parse(p.net); if(NET.g) await leaveNet(); NET.me = N.me;
+
+const raum = async () => { if(!p.teile) return; const g = erbe(p.teile), alt = NET.room; NET.room = {join:async () => g, joinIp:async () => g}; if(N.isHost) await hostGame(true); else await joinGame(N.code); clearInterval(NET.hello); NET.room = alt; };
+zeit('settings'); if(!N.isHost) await raum(); zeit('room'); Object.assign(S, p.lokal); const sn = JSON.parse(p.snap); FASTFWD = false; C3SV.ohneSweep = true; try { ok = c3SnapApply(sn); } finally { C3SV.ohneSweep = false; } zeit('state'); if(N.isHost) await raum(); zeit('room');
+Object.assign(S, p.lokal); netzSetz(N); STATE_HASH[NET.done] = sn.hash; Object.assign(C3SV, JSON.parse(p.sv)); C3SV.resuming = false; META.run = p.meta; RS.afterResume = p.nachRun;
+if(!ok) grund = 'state differs after restoring'; else { const x = schnapp(); WX.gleich = x === p.snap; if(!WX.gleich){ const a = JSON.parse(x), b = sn; WX.anders = Object.keys({...a.S.$o, ...b.S.$o}).filter(k => JSON.stringify(a.S.$o[k]) !== JSON.stringify(b.S.$o[k])); } }
+zeit('check'); try { hideOverlay(); } catch(e){} refreshUI(); zeit('screen'); document.querySelectorAll('#roomScreen, #roomScreen *').forEach(e => e.getAnimations().forEach(a => { try { if(a.effect.getComputedTiming().endTime !== Infinity) a.finish(); } catch(x){} }));
+if(ok && p.lied){ try { AUDIO.resume(); m3Biome(p.biom); await Promise.race([m3Prep([p.lied]), W(1500)]); } catch(e){} } zeit('music');
+await Promise.race([Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => 0))), W(400)]); zeit('pictures');
+await zwei(); zeit('paint'); await glatt(); zeit('settle');
+} catch(e){ console.error('wechsel', e); ok = false; grund = String(e && e.message || e).slice(0, 120); } P({wx:'steht', id:d.id, ok, grund, ms:Math.round(performance.now() - t0), gleich:WX.gleich, zt:Z.join(', ')}); };
+function ton(m){ if(!m) return; const A = AUDIO.state, d = m3Dir(); if(!d) return; A.want = m.want; A.wantOpt = m.opt; d.want = m.want; d.wantOpt = m.opt || {}; m3.asked = Date.now(); const z = d.ctx.getOutputTimestamp ? d.ctx.getOutputTimestamp() : null;
+const t = z && z.contextTime > 0 ? z.contextTime + (m.wand - performance.timeOrigin - z.performanceTime) / 1000 : d.ctx.currentTime + (m.wand - wand()) / 1000, I = d.eng.start(m.name, t, {fi:m.fi, bar:m.bar}); for(let n = 0; I.t < d.ctx.currentTime + .03 && n < 400; n++){ const c = I.C.form[I.fi]; I.t += c.meter * 60 / c.bpm; if(++I.bar >= c.bars){ I.bar = 0; if(++I.fi >= I.C.form.length) I.fi = I.C.loop; } }
+I.out.gain.value = 1; d.cur = I; WX.ton = {vor:Math.round((I.t - d.ctx.currentTime) * 1000), fi:I.fi, bar:I.bar}; d.tick(d.ctx.currentTime); }
+HU.an.los = d => { const l0 = performance.now(), r = d.rest; HU.lsSetz(d.ls); einlesen(); try { ALOG.all = alogLoad(); ALOG.sess = ALOG.all[ALOG.all.length - 1] || ALOG.sess; } catch(e){} netzSetz(JSON.parse(r.net)); if(d.info) try { GD.info = JSON.parse(d.info); } catch(e){}
+HU.los(); HU.k = d.k; CR.sid = d.sid || CR.sid; CR.crumbs = r.crumbs; try { AUDIO.volumes(); WX.los = `read ${Math.round(performance.now() - l0)}`; const spaet = (r.ton && r.ton.wand - wand() > 900) ? 320 : 0, los = () => { const l1 = performance.now(); try { ton(r.ton); } catch(e){ console.error('wechsel ton', e); } WX.tonMs = Math.round(performance.now() - l1); }; if(spaet) setTimeout(los, spaet); else los(); } catch(e){ console.error('wechsel ton', e); }
+for(const m of d.folge) HU.nimm(m); WX.n = r.n; WX.ms = r.ms; WX.stand = ''; WX.start = performance.now(); merk(`took over in room ${S.room}, ${S.mode}, handover ${r.ms} ms, ${d.folge.length} messages passed on, old page: ${r.weg}, new page: ${WX.los}` + (WX.gleich ? '' : ', differs in ' + (WX.anders || []).slice(0, 5).join(','))); try { refreshUI(); } catch(e){}
+for(const i of r.ach || []) try { const a = ACH_DEFS.find(x => x.id === i); if(a) achToast(a); } catch(e){} setTimeout(() => { try { gc({type:'major', execution:'async'}); } catch(e){} }, 9000); };
+if(HU.neu) (async () => { if(document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, {once:true})); await W(150); try { if(HU.vor && HU.vor.biom){ m3Biome(HU.vor.biom); if(HU.vor.lied) await m3Prep([HU.vor.lied]); } c3SnapReg(); } catch(e){ console.error('wechsel', e); } P({wx:'da'}); })();
+} }
+
+</script><script>window.HUELLE_HTML={"huelle":"PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjx0aXRsZT5JbnRvIHRoZSBBYnlzczwvdGl0bGU+CjxzdHlsZT5odG1sLGJvZHl7bWFyZ2luOjA7aGVpZ2h0OjEwMCU7YmFja2dyb3VuZDojMDcwNjBhO292ZXJmbG93OmhpZGRlbn1pZnJhbWV7cG9zaXRpb246Zml4ZWQ7dG9wOjA7bGVmdDowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7Ym9yZGVyOjA7ei1pbmRleDoxfWlmcmFtZS52b3Jue3otaW5kZXg6Mn1pZnJhbWUuZm9ydHtsZWZ0Oi0zMDAwMHB4fWlmcmFtZS53ZWd7b3BhY2l0eTowO3RyYW5zaXRpb246b3BhY2l0eSAuMThzIGxpbmVhcjtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6M308L3N0eWxlPgo8c2NyaXB0IHNyYz0icGVlcmpzLm1pbi5qcyI+PC9zY3JpcHQ+PC9oZWFkPjxib2R5PjxzY3JpcHQ+Ci8qIDMxLjEyLjogSHVlbGxlIHVtIGRhcyBTcGllbCAoTnV0emVyOiBrZWluIFNwZWljaGVyd2FjaHN0dW0gbWVociwgYXVjaCBpbSBLb29wKS4gRGFzIFNwaWVsIGxhZXVmdCBpbiBlaW5lbSBSYWhtZW4gbWl0IGVpZ2VuZXIgQWRyZXNzZSAocmVzLmcxLCByZXMuZzIpIHVuZCBkYW1pdCBpbiBlaW5lbSBlaWdlbmVuIFByb3plc3MuIFdhZWNoc3QgZGVzc2VuIFNwZWljaGVyLAogICBsYWVkdCBpbSBIaW50ZXJncnVuZCBlaW4gendlaXRlciBSYWhtZW4sIHVlYmVybmltbXQgZGVuIFNwaWVsc3RhbmQgdW5kIGxvZXN0IGRlbiBlcnN0ZW4gYWI7IG1pdCBkZW0gYWx0ZW4gUHJvemVzcyB2ZXJzY2h3aW5kZXQgc2VpbiBnYW56ZXIgU3BlaWNoZXIuIFdhcyBkYWJlaSBiZXN0ZWhlbiBibGVpYmVuIG11c3MsIGxpZWd0IGhpZXIgdW5kIG5pY2h0IGltIFNwaWVsOgogICBWZXJiaW5kdW5nIHp1bSBQcm9ncmFtbSAoSVAtS29vcCBsYWV1ZnQgZG9ydCksIEtvb3AgcGVyIENvZGUgKFBlZXJKUykgdW5kIGRlciBsb2thbGUgU3BlaWNoZXIgKGFsdGUgQWRyZXNzZSwgYWxzbyBkZXJzZWxiZSBTcGllbHN0YW5kIHdpZSBiaXNoZXIpLiBHZWdlbnN0dWVjayBpbSBTcGllbDogZXYyL2h1ZWxsZS9rb3BmLmpzIHVuZCBldjIvYzMwL3dlY2hzZWwuanMuCiAgIEVzIHNlbmRldCB1bmQgc2NocmVpYnQgaW1tZXIgbnVyIGRlciBSYWhtZW4sIGRlciBnZXJhZGUgZHJhbiBpc3QuIFdhcyB3YWVocmVuZCBkZXIgVWViZXJnYWJlIGFua29tbXQsIGJla29tbXQgZGVyIG5ldWUgbmFjaGdlcmVpY2h0LiAqLwooKCkgPT4gewpjb25zdCBSID0ge30sIEggPSB3aW5kb3cuSFUgPSB7UiwgYWt0aXY6MSwgazowLCBsb2c6W10sIG46MCwgaW5mbzpudWxsLCBmb2xnZTpbXX0sIFAgPSB7fTsgbGV0IGh0bWwgPSBudWxsOwpjb25zdCBtZXJrID0gdCA9PiB7IEgubG9nLnB1c2goW01hdGgucm91bmQocGVyZm9ybWFuY2Uubm93KCkpLCB0XSk7IGlmKEgubG9nLmxlbmd0aCA+IDIwMCkgSC5sb2cuc2hpZnQoKTsgfTsKY29uc3QgYW4gPSAobiwgbSkgPT4geyBjb25zdCByID0gUltuXTsgaWYociAmJiByLmYuY29udGVudFdpbmRvdykgci5mLmNvbnRlbnRXaW5kb3cucG9zdE1lc3NhZ2UobSwgJyonKTsgfTsKY29uc3Qgc3BlaWNoZXIgPSAoKSA9PiB7IGNvbnN0IG8gPSB7fTsgZm9yKGxldCBpID0gMDsgaSA8IGxvY2FsU3RvcmFnZS5sZW5ndGg7IGkrKyl7IGNvbnN0IGsgPSBsb2NhbFN0b3JhZ2Uua2V5KGkpOyBvW2tdID0gbG9jYWxTdG9yYWdlLmdldEl0ZW0oayk7IH0gcmV0dXJuIG87IH07CmNvbnN0IGFkcmVzc2UgPSBuID0+IGxvY2F0aW9uLnByb3RvY29sICsgJy8vJyArIGxvY2F0aW9uLmhvc3QucmVwbGFjZSgvXnJlc1wud2ViLywgJ3Jlcy5nJyArIG4pICsgJy9pbmRleC5odG1sJzsKY29uc3QgbmV1ZXIgPSAoKSA9PiBILmFrdGl2ID09PSAxID8gMiA6IDE7CmZ1bmN0aW9uIHJhaG1lbihuLCBuZXUsIHZvcil7IGNvbnN0IGYgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdpZnJhbWUnKTsgZi5hbGxvdyA9ICdhdXRvcGxheTsgZnVsbHNjcmVlbjsgZ2FtZXBhZDsgY2xpcGJvYXJkLXJlYWQ7IGNsaXBib2FyZC13cml0ZSc7IGYuY2xhc3NOYW1lID0gbmV1ID8gJ2ZvcnQnIDogJ3Zvcm4nOyBSW25dID0ge2YsIG5ldTohIW5ldSwgdm9yLCB0OnBlcmZvcm1hbmNlLm5vdygpfTsgZi5zcmMgPSBhZHJlc3NlKG4pOyBkb2N1bWVudC5ib2R5LmFwcGVuZENoaWxkKGYpOyBpZighbmV1KSBmLmZvY3VzKCk7IH0KLyogVGFzdGF0dXIgaW4gZGVuIFJhaG1lbjogdGF1c2NodCBlciBzZWluIERva3VtZW50LCBnaWx0IGVyIHp3YXIgbm9jaCBhbHMgZ2V3YWVobHQsIGJla29tbXQgYWJlciBrZWluZSBUYXN0ZW4gbWVocjsgZGFubiBlcnN0IGFid2FlaGxlbiwgZGFubiBuZXUgd2FlaGxlbiAqLwpjb25zdCBmb2t1cyA9IGYgPT4geyBpZihkb2N1bWVudC5hY3RpdmVFbGVtZW50ID09PSBmKSBmLmJsdXIoKTsgZi5mb2N1cygpOyB9OwpmdW5jdGlvbiB3ZWcobiwgd2FydW0peyBjb25zdCByID0gUltuXTsgaWYoIXIpIHJldHVybjsgZGVsZXRlIFJbbl07IHIuZi5yZW1vdmUoKTsgbWVyaygnZnJhbWUgJyArIG4gKyAnIHJlbW92ZWQnICsgKHdhcnVtID8gJywgJyArIHdhcnVtIDogJycpKTsgfQpjb25zdCBuYWNoZm9sZ2VyID0gKCkgPT4geyBjb25zdCBuID0gbmV1ZXIoKTsgcmV0dXJuIFJbbl0gJiYgUltuXS5uZXUgPyBuIDogMDsgfTsKY29uc3QgYWJzYWdlID0gZ3J1bmQgPT4geyBjb25zdCBuID0gbmFjaGZvbGdlcigpOyBpZihuKSB3ZWcobiwgZ3J1bmQpOyBILmZvbGdlID0gW107IEgub2ZmZW4gPSBudWxsOyBhbihILmFrdGl2LCB7d3g6J2F1cycsIGdydW5kfSk7IH07Ci8qIGFsbGVzIEVpbmdlaGVuZGU6IGZvcnRsYXVmZW5kIG51bW1lcmllcnQgYW4gZGVuIFJhaG1lbiwgZGVyIGRyYW4gaXN0OyB3YWVocmVuZCBlaW5lciBVZWJlcmdhYmUgenVzYWV0emxpY2ggZ2VtZXJrdCAqLwpjb25zdCBlaW4gPSBtID0+IHsgbS5rID0gKytILms7IGFuKEguYWt0aXYsIG0pOyBpZihuYWNoZm9sZ2VyKCkpeyBILmZvbGdlLnB1c2gobSk7IGlmKEguZm9sZ2UubGVuZ3RoID4gNDAwMCkgYWJzYWdlKCd0b28gbWFueSBtZXNzYWdlcycpOyB9IH07CmRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLCBldiA9PiB7IGNvbnN0IHMgPSBldi5kZXRhaWw7IHRyeSB7IGlmKEpTT04ucGFyc2UocykudHlwZSA9PT0gJ2luZm8nKSBILmluZm8gPSBzOyB9IGNhdGNoKGUpe30gZWluKHt3eDonZ2QnLCBzfSk7IH0pOwpjb25zdCBob2xlbiA9IGFzeW5jICgpID0+IHsgaWYoaHRtbCkgcmV0dXJuIGh0bWw7IGNvbnN0IHQgPSBhd2FpdCAoYXdhaXQgZmV0Y2goJ3NwaWVsLmh0bWwnKSkudGV4dCgpOyByZXR1cm4gdC5yZXBsYWNlKC88c2NyaXB0IHNyYz0icGVlcmpzXC5taW5cLmpzIj48XC9zY3JpcHQ+LywgJycpOyB9OwovKiBLb29wIHBlciBDb2RlOiB3aWUgcGVlckFkYXB0ZXIgaW0gU3BpZWwsIG51ciBkYXNzIGRlciBSYWhtZW4gdWViZXIgbiBkYXJhdWYgenVncmVpZnQgKi8KZnVuY3Rpb24gcGVlcihkKXsKICBjb25zdCBuID0gZC5uLCBzYWcgPSBtID0+IGVpbih7d3g6J3BlZXInLCBuLCAuLi5tfSk7CiAgaWYoZC5vcCA9PT0gJ2pvaW4nKXsKICAgIGNvbnN0IGlkID0gJ2R1bmdlb24tY3Jhd2xlci1jb29wLScgKyBkLm5hbWUucmVwbGFjZSgvXmRjLS8sICcnKSwgY29ubnMgPSBuZXcgTWFwKCk7IGxldCBmZXJ0aWcgPSBmYWxzZSwgcCA9IG51bGw7CiAgICBjb25zdCBvayA9ICgpID0+IHsgaWYoIWZlcnRpZyl7IGZlcnRpZyA9IHRydWU7IHNhZyh7b3A6J29rJ30pOyB9IH0sIGZlaGwgPSBjb2RlID0+IHsgaWYoIWZlcnRpZyl7IGZlcnRpZyA9IHRydWU7IGRlbGV0ZSBQW25dOyB0cnkgeyBwICYmIHAuZGVzdHJveSgpOyB9IGNhdGNoKGUpe30gc2FnKHtvcDonZXJyJywgY29kZX0pOyB9IH07CiAgICBjb25zdCBkcmFodCA9IGMgPT4geyBjb25ucy5zZXQoYy5wZWVyLCBjKTsgYy5vbignZGF0YScsIHggPT4geyBpZih4ICYmIHgudG9waWMpIHNhZyh7b3A6J2RhJywgdG9waWM6eC50b3BpYywgZGF0YTp4LmRhdGEsIHBlZXI6Yy5wZWVyfSk7IH0pOyBjLm9uKCdjbG9zZScsICgpID0+IHsgaWYoY29ubnMuZ2V0KGMucGVlcikgIT09IGMpIHJldHVybjsgY29ubnMuZGVsZXRlKGMucGVlcik7IHNhZyh7b3A6J3dlZycsIHBlZXI6Yy5wZWVyfSk7IH0pOyBjLm9uKCdlcnJvcicsICgpID0+IHt9KTsgfTsKICAgIGlmKCF3aW5kb3cuUGVlcikgcmV0dXJuIGZlaGwoJ25vX2ludGVybmV0Jyk7CiAgICBpZihkLmhvc3QpeyBwID0gbmV3IFBlZXIoaWQpOyBwLm9uKCdvcGVuJywgb2spOyBwLm9uKCdjb25uZWN0aW9uJywgYyA9PiBjLm9uKCdvcGVuJywgKCkgPT4gZHJhaHQoYykpKTsgfQogICAgZWxzZSB7IHAgPSBuZXcgUGVlcigpOyBwLm9uKCdvcGVuJywgKCkgPT4geyBjb25zdCBjID0gcC5jb25uZWN0KGlkLCB7cmVsaWFibGU6dHJ1ZX0pOyBjLm9uKCdvcGVuJywgKCkgPT4geyBkcmFodChjKTsgb2soKTsgfSk7IH0pOyB9CiAgICBwLm9uKCdlcnJvcicsIGUgPT4gZmVobCh7J3VuYXZhaWxhYmxlLWlkJzonY29kZV90YWtlbicsICdwZWVyLXVuYXZhaWxhYmxlJzonbm9fZ2FtZScsICduZXR3b3JrJzonbm9faW50ZXJuZXQnLCAnc2VydmVyLWVycm9yJzonc2VydmVyJywgJ3NvY2tldC1lcnJvcic6J25vX2ludGVybmV0J31bZS50eXBlXSB8fCBlLnR5cGUgfHwgJ2Vycm9yJykpOwogICAgc2V0VGltZW91dCgoKSA9PiBmZWhsKCd0aW1lb3V0JyksIDEyMDAwKTsgUFtuXSA9IHtwLCBjb25uc307IHJldHVybjsKICB9CiAgY29uc3QgcSA9IFBbbl07IGlmKCFxKSByZXR1cm47CiAgaWYoZC5vcCA9PT0gJ2VtaXQnKXsgZm9yKGNvbnN0IGMgb2YgcS5jb25ucy52YWx1ZXMoKSkgaWYoYy5vcGVuKSBjLnNlbmQoe3RvcGljOmQudG9waWMsIGRhdGE6ZC5kYXRhfSk7IH0KICBlbHNlIGlmKGQub3AgPT09ICdraWNrJyl7IGNvbnN0IGMgPSBxLmNvbm5zLmdldChkLnBlZXIpOyBpZihjKXsgcS5jb25ucy5kZWxldGUoZC5wZWVyKTsgdHJ5IHsgYy5jbG9zZSgpOyB9IGNhdGNoKGUpe30gfSB9CiAgZWxzZSBpZihkLm9wID09PSAnbGVhdmUnKXsgZGVsZXRlIFBbbl07IHRyeSB7IHEucC5kZXN0cm95KCk7IH0gY2F0Y2goZSl7fSB9Cn0KY29uc3QgVFVOID0gewogIGFzeW5jIGxhZGVuKG4sIGQsIHIpeyByLmRhID0gMDsgY29uc3QgdCA9IGF3YWl0IGhvbGVuKCk7IGlmKFJbbl0gIT09IHIpIHJldHVybjsKICAgIGlmKCFyLm5ldSl7IGlmKG5hY2hmb2xnZXIoKSkgYWJzYWdlKCdwYWdlIHJlc3RhcnRlZCcpOyBmb3IoY29uc3QgaSBpbiBQKSBwZWVyKHtvcDonbGVhdmUnLCBuOml9KTsgci5mLmZvY3VzKCk7IH0gICAgICAvLyBTcGllbHNlaXRlIHN0YXJ0ZXQgbmV1OiBhbHRlIFJhZXVtZSB6dSwgd2llIGJlaW0gTmV1bGFkZW4gYmlzaGVyCiAgICByLmdlbGFkZW4gPSAxOyBhbihuLCB7d3g6J3NlaXRlJywgaHRtbDp0LCBsczpzcGVpY2hlcigpLCBuZXU6ci5uZXUsIGs6SC5rLCB2b3I6ci52b3IgfHwgbnVsbH0pOyB9LAogIGlwYyhuLCBkLCByKXsgaWYobiA9PT0gSC5ha3RpdikgcmV0dXJuIHZvaWQgd2luZG93LmlwYy5wb3N0TWVzc2FnZShkLnMpOyBpZighci5uZXUpIHJldHVybjsgdHJ5IHsgaWYoSlNPTi5wYXJzZShkLnMpLmNtZCA9PT0gJ3JlYWR5JyAmJiBILmluZm8pIGFuKG4sIHt3eDonZ2QnLCBzOkguaW5mb30pOyB9IGNhdGNoKGUpe30gfSwKICBscyhuLCBkKXsgaWYobiAhPT0gSC5ha3RpdikgcmV0dXJuOyB0cnkgeyBpZihkLnYgPT0gbnVsbCkgbG9jYWxTdG9yYWdlLnJlbW92ZUl0ZW0oZC5xKTsgZWxzZSBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShkLnEsIGQudik7IH0gY2F0Y2goZSl7IG1lcmsoJ3N0b3JhZ2U6ICcgKyBlLm5hbWUgKyAnICcgKyBkLnEpOyBhbihuLCB7d3g6J2xzdm9sbCcsIHE6ZC5xfSk7IH0gfSwKICBmb2t1cyhuLCBkLCByKXsgaWYobiA9PT0gSC5ha3RpdiAmJiBkb2N1bWVudC5oYXNGb2N1cygpKSBmb2t1cyhyLmYpOyB9LAogIGxzbGVlcihuKXsgaWYobiA9PT0gSC5ha3RpdikgbG9jYWxTdG9yYWdlLmNsZWFyKCk7IH0sCiAgcGVlcihuLCBkKXsgaWYobiA9PT0gSC5ha3RpdikgcGVlcihkKTsgfSwKICBsYWRlKG4sIGQpeyBpZihuICE9PSBILmFrdGl2IHx8IG5hY2hmb2xnZXIoKSkgcmV0dXJuOyBjb25zdCB6ID0gbmV1ZXIoKTsgaWYoUlt6XSkgd2VnKHopOyBILmZvbGdlID0gW107IEgub2ZmZW4gPSBudWxsOyBtZXJrKCdsb2FkaW5nIGZyYW1lICcgKyB6KTsgcmFobWVuKHosIHRydWUsIGQudm9yKTsgY29uc3QgciA9IFJbel07IHNldFRpbWVvdXQoKCkgPT4geyBpZihSW3pdID09PSByICYmIHIubmV1ICYmICFyLmRhKSBhYnNhZ2UoJ25vdCBsb2FkZWQgYWZ0ZXIgOTAgcycpOyB9LCA5MDAwMCk7IH0sCiAgZGEobiwgZCwgcil7IGlmKCFyLm5ldSkgcmV0dXJuOyByLmRhID0gMTsgci5tcyA9IE1hdGgucm91bmQocGVyZm9ybWFuY2Uubm93KCkgLSByLnQpOyBtZXJrKCdmcmFtZSAnICsgbiArICcgcmVhZHksICcgKyByLm1zICsgJyBtcycpOyBhbihILmFrdGl2LCB7d3g6J2RhJywgbXM6ci5tc30pOyB9LAogIHZlcndpcmYobiwgZCl7IGlmKG4gPT09IEguYWt0aXYpIGFic2FnZShkLmdydW5kIHx8ICdnaXZlbiB1cCcpOyB9LAogIHBha2V0KG4sIGQpeyBjb25zdCB6ID0gbmFjaGZvbGdlcigpOyBpZihuICE9PSBILmFrdGl2IHx8ICF6IHx8ICFSW3pdLmRhKSByZXR1cm47IEguZm9sZ2UgPSBbXTsgSC5vZmZlbiA9IGQuaWQ7IFJbel0uZi5jbGFzc0xpc3QucmVtb3ZlKCdmb3J0Jyk7IGFuKHosIHt3eDonbmltbScsIGlkOmQuaWQsIHA6ZC5wLCBsczpzcGVpY2hlcigpfSk7IHNldFRpbWVvdXQoKCkgPT4geyBpZihILm9mZmVuID09PSBkLmlkKSBhYnNhZ2UoJ3Rha2VvdmVyIGRpZCBub3QgZmluaXNoJyk7IH0sIDMwMDAwKTsgfSwKICB2b3JhYihuLCBkKXsgY29uc3QgeiA9IG5hY2hmb2xnZXIoKTsgaWYobiA9PT0gSC5ha3RpdiAmJiB6KSBhbih6LCBkKTsgfSwKICBzdGVodChuLCBkLCByKXsgaWYoIXIubmV1IHx8IEgub2ZmZW4gIT09IGQuaWQpIHJldHVybjsgaWYoZC5vaykgcmV0dXJuIGFuKEguYWt0aXYsIHt3eDonamV0enQnLCBpZDpkLmlkLCBkfSk7IGFic2FnZSgndGFrZW92ZXIgZmFpbGVkOiAnICsgZC5ncnVuZCk7IH0sCiAgbmVpbihuLCBkKXsgY29uc3QgeiA9IG5hY2hmb2xnZXIoKTsgaWYobiAhPT0gSC5ha3RpdiB8fCBILm9mZmVuICE9PSBkLmlkIHx8ICF6KSByZXR1cm47IEgub2ZmZW4gPSBudWxsOyBILmZvbGdlID0gW107IFJbel0uZi5jbGFzc0xpc3QuYWRkKCdmb3J0Jyk7IG1lcmsoJ25vdCB5ZXQ6ICcgKyBkLmdydW5kKTsgfSwKICBqYShuLCBkKXsgY29uc3QgeiA9IG5hY2hmb2xnZXIoKTsgaWYobiAhPT0gSC5ha3RpdiB8fCBILm9mZmVuICE9PSBkLmlkIHx8ICF6KSByZXR1cm47IGNvbnN0IGFsdCA9IFJbbl0sIG5ldSA9IFJbel0sIEYgPSBILmZvbGdlLmZpbHRlcihtID0+IG0uayA+IGQuayk7IEgub2ZmZW4gPSBudWxsOyBILmZvbGdlID0gW107IEguYWt0aXYgPSB6OyBuZXUubmV1ID0gZmFsc2U7IGFsdC5hbHQgPSAxOyBILm4rKzsKICAgIGFuKHosIHt3eDonbG9zJywgcmVzdDpkLnJlc3QsIGxzOnNwZWljaGVyKCksIGs6ZC5rLCBmb2xnZTpGLCBpbmZvOkguaW5mb30pOyBuZXUuZi5jbGFzc05hbWUgPSAndm9ybic7IGFsdC5mLmNsYXNzTmFtZSA9ICd3ZWcnOyBmb2t1cyhuZXUuZik7IG1lcmsoJ2ZyYW1lICcgKyB6ICsgJyB0b29rIG92ZXIsICcgKyBGLmxlbmd0aCArICcgbWVzc2FnZXMgcGFzc2VkIG9uJyk7CiAgICBzZXRUaW1lb3V0KCgpID0+IHsgaWYoUltuXSA9PT0gYWx0KSBhbHQuZi5jbGFzc05hbWUgPSAnZm9ydCc7IH0sIDI2MCk7IHNldFRpbWVvdXQoKCkgPT4geyBpZihSW25dID09PSBhbHQpIHdlZyhuKTsgfSwgTWF0aC5tYXgoNjAwMCwgTWF0aC5taW4oMTUwMDAsIGQubmFjaGtsYW5nIHx8IDApKSk7IH0KfTsKYWRkRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIGUgPT4geyBjb25zdCBkID0gZS5kYXRhOyBpZighZCB8fCAhZC53eCB8fCAhVFVOW2Qud3hdKSByZXR1cm47IGNvbnN0IG4gPSBbMSwgMl0uZmluZChpID0+IFJbaV0gJiYgUltpXS5mLmNvbnRlbnRXaW5kb3cgPT09IGUuc291cmNlKTsgaWYobikgVFVOW2Qud3hdKG4sIGQsIFJbbl0pOyB9KTsKYWRkRXZlbnRMaXN0ZW5lcignZm9jdXMnLCAoKSA9PiB7IGNvbnN0IHIgPSBSW0guYWt0aXZdOyBpZihyICYmIGRvY3VtZW50LmFjdGl2ZUVsZW1lbnQgIT09IHIuZikgci5mLmZvY3VzKCk7IH0pOwpyYWhtZW4oMSk7Ci8qIFJ1ZWNrZmFsbDogbGFlc3N0IHNpY2ggZGVyIFJhaG1lbiBuaWNodCBsYWRlbiwgc3RhcnRldCBkYXMgU3BpZWwgd2llIGZydWVoZXIgZGlyZWt0IGluIGRpZXNlciBTZWl0ZSAoZGFubiBvaG5lIFdlY2hzZWwpICovCnNldFRpbWVvdXQoKCkgPT4geyBpZihSWzFdICYmICFSWzFdLmdlbGFkZW4pIGxvY2F0aW9uLnJlcGxhY2UoJ3NwaWVsLmh0bWwnKTsgfSwgMTAwMDApOwp9KSgpOwo8L3NjcmlwdD48L2JvZHk+PC9odG1sPgo=","lader":"PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjxzdHlsZT5odG1se2JhY2tncm91bmQ6IzA3MDYwYX08L3N0eWxlPjwvaGVhZD48Ym9keT48c2NyaXB0PgovKiBMZWVyZSBTdGFydHNlaXRlIGVpbmVzIFNwaWVscmFobWVuczogaG9sdCBzaWNoIGRhcyBTcGllbCBzYW10IFNwZWljaGVyZGF0ZW4gdm9uIGRlciBIdWVsbGUgdW5kIHdpcmQgc2VsYnN0IHp1ciBTcGllbHNlaXRlICovCmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLCBmdW5jdGlvbiBmKGUpeyBjb25zdCBkID0gZS5kYXRhOyBpZihlLnNvdXJjZSAhPT0gcGFyZW50IHx8ICFkIHx8IGQud3ggIT09ICdzZWl0ZScpIHJldHVybjsgcmVtb3ZlRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIGYpOyB3aW5kb3cuX19odWUgPSBkOyBjb25zdCBoID0gZC5odG1sOyBkLmh0bWwgPSBudWxsOyBkb2N1bWVudC5vcGVuKCk7IGRvY3VtZW50LndyaXRlKGgpOyBkb2N1bWVudC5jbG9zZSgpOyB9KTsKcGFyZW50LnBvc3RNZXNzYWdlKHt3eDonbGFkZW4nfSwgJyonKTsKPC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4K"}</script></body>
 </html>

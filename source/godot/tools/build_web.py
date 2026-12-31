@@ -39,4 +39,13 @@ html, b = re.subn(r'<script src="https://unpkg\.com/peerjs@[^"]*"></script>', '<
 if a > 1 or b != 1 or (a == 0 and 'fonts.googleapis.com' in html):   # ab 0.8.5 sind die Schriften in der HTML eingebettet (kein Link mehr)
     sys.exit(f'build_web: Schrift-Link ({a}) oder PeerJS ({b}) nicht gefunden')
 open(os.path.join(web, 'index.html'), 'w', encoding='utf-8').write(html)
+# Seitenwechsel gegen Speicherwachstum (ab 0.9.41): web/index.html ist dann die Huelle, das Spiel liegt in web/spiel.html, g1/ und g2/ sind die leeren Startseiten der Spielrahmen
+import base64
+m = re.search(r'window\.HUELLE_HTML\s*=\s*(\{.*?\})', html, re.S)
+if m:
+    d = dict(re.findall(r'"?(huelle|lader)"?:"([^"]+)"', m.group(1))); lies = lambda k: base64.b64decode(d[k]).decode('utf-8')
+    open(os.path.join(web, 'spiel.html'), 'w', encoding='utf-8').write(html); open(os.path.join(web, 'index.html'), 'w', encoding='utf-8').write(lies('huelle'))
+    for g in ('g1', 'g2'):
+        os.makedirs(os.path.join(root, g), exist_ok=True); open(os.path.join(root, g, 'index.html'), 'w', encoding='utf-8').write(lies('lader'))
+    if 'g1/*' not in open(os.path.join(root, 'export_presets.cfg'), encoding='utf-8').read(): sys.exit('build_web: g1/* und g2/* fehlen in export_presets.cfg (include_filter)')
 print(f'web/ gebaut: index.html {len(html)//1024} KB, {len(os.listdir(fonts)) - 1} Schriftdateien')

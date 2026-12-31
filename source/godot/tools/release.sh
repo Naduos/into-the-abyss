@@ -30,8 +30,9 @@ grep -q "{v:'$LABEL', date:'$(date +%F)'" "$HTML" || { echo "Abbruch: kein Chang
 cp "$HTML" into-the-abyss.html
 python3 tools/build_web.py "$HTML"          # die exe zeigt genau diese HTML (web/index.html)
 python3 - "$V" "$LABEL" <<'PY'               # Versionsanzeige im Hauptmenü (window.GAME_VER)
-import sys, json
-p='web/index.html'; s=open(p,encoding='utf-8').read()
+import sys, json, os
+p='web/spiel.html' if os.path.exists('web/spiel.html') else 'web/index.html'   # ab 0.9.41 ist web/index.html nur die Huelle (Seitenwechsel), das Spiel liegt in web/spiel.html
+s=open(p,encoding='utf-8').read()
 tag='<script>window.GAME_VER='+json.dumps({'build':int(sys.argv[1]),'label':sys.argv[2]})+';</script>'
 s=s.replace('<head>','<head>'+tag,1) if '<head>' in s else tag+s
 open(p,'w',encoding='utf-8').write(s)
