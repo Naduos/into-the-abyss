@@ -13,6 +13,8 @@ const speicher = () => { const o = {}; for(let i = 0; i < localStorage.length; i
 const adresse = n => location.protocol + '//' + location.host.replace(/^res\.web/, 'res.g' + n) + '/index.html';
 const neuer = () => H.aktiv === 1 ? 2 : 1;
 function rahmen(n, neu, vor){ const f = document.createElement('iframe'); f.allow = 'autoplay; fullscreen; gamepad; clipboard-read; clipboard-write'; f.className = neu ? 'fort' : 'vorn'; R[n] = {f, neu:!!neu, vor, t:performance.now()}; f.src = adresse(n); document.body.appendChild(f); if(!neu) f.focus(); }
+/* Tastatur in den Rahmen: tauscht er sein Dokument, gilt er zwar noch als gewaehlt, bekommt aber keine Tasten mehr; dann erst abwaehlen, dann neu waehlen */
+const fokus = f => { if(document.activeElement === f) f.blur(); f.focus(); };
 function weg(n, warum){ const r = R[n]; if(!r) return; delete R[n]; r.f.remove(); merk('frame ' + n + ' removed' + (warum ? ', ' + warum : '')); }
 const nachfolger = () => { const n = neuer(); return R[n] && R[n].neu ? n : 0; };
 const absage = grund => { const n = nachfolger(); if(n) weg(n, grund); H.folge = []; H.offen = null; an(H.aktiv, {wx:'aus', grund}); };
@@ -44,6 +46,7 @@ const TUN = {
     r.geladen = 1; an(n, {wx:'seite', html:t, ls:speicher(), neu:r.neu, k:H.k, vor:r.vor || null}); },
   ipc(n, d, r){ if(n === H.aktiv) return void window.ipc.postMessage(d.s); if(!r.neu) return; try { if(JSON.parse(d.s).cmd === 'ready' && H.info) an(n, {wx:'gd', s:H.info}); } catch(e){} },
   ls(n, d){ if(n !== H.aktiv) return; try { if(d.v == null) localStorage.removeItem(d.q); else localStorage.setItem(d.q, d.v); } catch(e){ merk('storage: ' + e.name + ' ' + d.q); an(n, {wx:'lsvoll', q:d.q}); } },
+  fokus(n, d, r){ if(n === H.aktiv && document.hasFocus()) fokus(r.f); },
   lsleer(n){ if(n === H.aktiv) localStorage.clear(); },
   peer(n, d){ if(n === H.aktiv) peer(d); },
   lade(n, d){ if(n !== H.aktiv || nachfolger()) return; const z = neuer(); if(R[z]) weg(z); H.folge = []; H.offen = null; merk('loading frame ' + z); rahmen(z, true, d.vor); const r = R[z]; setTimeout(() => { if(R[z] === r && r.neu && !r.da) absage('not loaded after 90 s'); }, 90000); },
@@ -54,7 +57,7 @@ const TUN = {
   steht(n, d, r){ if(!r.neu || H.offen !== d.id) return; if(d.ok) return an(H.aktiv, {wx:'jetzt', id:d.id, d}); absage('takeover failed: ' + d.grund); },
   nein(n, d){ const z = nachfolger(); if(n !== H.aktiv || H.offen !== d.id || !z) return; H.offen = null; H.folge = []; R[z].f.classList.add('fort'); merk('not yet: ' + d.grund); },
   ja(n, d){ const z = nachfolger(); if(n !== H.aktiv || H.offen !== d.id || !z) return; const alt = R[n], neu = R[z], F = H.folge.filter(m => m.k > d.k); H.offen = null; H.folge = []; H.aktiv = z; neu.neu = false; alt.alt = 1; H.n++;
-    an(z, {wx:'los', rest:d.rest, ls:speicher(), k:d.k, folge:F, info:H.info}); neu.f.className = 'vorn'; alt.f.className = 'weg'; neu.f.focus(); merk('frame ' + z + ' took over, ' + F.length + ' messages passed on');
+    an(z, {wx:'los', rest:d.rest, ls:speicher(), k:d.k, folge:F, info:H.info}); neu.f.className = 'vorn'; alt.f.className = 'weg'; fokus(neu.f); merk('frame ' + z + ' took over, ' + F.length + ' messages passed on');
     setTimeout(() => { if(R[n] === alt) alt.f.className = 'fort'; }, 260); setTimeout(() => { if(R[n] === alt) weg(n); }, Math.max(6000, Math.min(15000, d.nachklang || 0))); }
 };
 addEventListener('message', e => { const d = e.data; if(!d || !d.wx || !TUN[d.wx]) return; const n = [1, 2].find(i => R[i] && R[i].f.contentWindow === e.source); if(n) TUN[d.wx](n, d, R[n]); });

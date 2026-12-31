@@ -16,4 +16,7 @@
   const nimm = d => { if(d.k) HU.k = d.k; if(d.wx === 'gd') document.dispatchEvent(new CustomEvent('message', {detail:d.s})); else { const f = HU.an[d.wx]; if(f) f(d); } }; HU.nimm = nimm;
   addEventListener('message', e => { if(e.source === parent && e.data && e.data.wx && !HU.tot) nimm(e.data); });
   if(window.fetch){ const f0 = window.fetch; window.fetch = function(){ const a = arguments; return HU.neu ? HU.frei.then(() => f0.apply(window, a)) : f0.apply(window, a); }; }   // eine wartende Seite meldet nichts nach draussen
+  /* Tasten: das Dokument hat beim Laden den Fokus der Huelle verloren, nach einem Wechsel ebenso */
+  const holFokus = () => { if(!HU.tot && !document.hasFocus()) P({wx:'fokus'}); };
+  if(!HU.neu) addEventListener('load', () => setTimeout(holFokus, 50), {once:true}); HU.frei.then(() => { setTimeout(holFokus, 60); setTimeout(holFokus, 600); });
 })();

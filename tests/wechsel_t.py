@@ -101,6 +101,17 @@ async def main():
         if any(q in str(e) for q in ('destroyed', 'detached', 'navigat', 'closed', 'before init')): await asyncio.sleep(.1); continue
         raise
     await asyncio.sleep(1.5); F = {n: await dran(n) for n in S}
+    if ART == 'solo':   # nach dem Wechsel: Tasten kommen in der neuen Seite an, Neuladen (z. B. aus dem Rueckblick) und "Continue" gehen, danach klappt auch der naechste Wechsel
+      f = F['host']; await f.evaluate("window.__tasten = []; addEventListener('keydown', e => __tasten.push(e.key), true)"); await S['host'].keyboard.press('F9'); t = await f.evaluate("[__tasten.join(), document.hasFocus()]")
+      if not t[0] or not t[1]: probl.append(('Taste kam nicht an', t))
+      v = await f.evaluate("(() => { achFlush(); metaFlush(); c3SaveNow(); return [S.room, JSON.stringify(localStorage.getItem('abyssAch') || '').length, Object.keys(localStorage).length]; })()"); await f.evaluate("window.__alt = 1; void setTimeout(() => location.reload(), 30)"); await asyncio.sleep(2)
+      f = await dran('host'); alt = await f.evaluate("window.__alt || 0"); await asyncio.sleep(1.5); await f.evaluate("void c3ResumeRun()")
+      for _ in range(120):
+        if await f.evaluate("S.runActive && !C3SV.resuming && !FASTFWD && !qRunning"): break
+        await asyncio.sleep(.1)
+      await asyncio.sleep(.8); w = await f.evaluate("[S.room, JSON.stringify(localStorage.getItem('abyssAch') || '').length, Object.keys(localStorage).length, S.phase]"); print('  Taste', t, 'vor Neuladen', v, 'nach Continue', w, 'alte Seite noch da' if alt else '')
+      if alt or w[0] != v[0] or w[1] < v[1]: probl.append(('Neuladen/Continue', v, w, alt))
+      F = {n: await dran(n) for n in S}; s = await f.evaluate("[S.room, S.phase]")
     print(f'{ART} Gruppe {K}: Raum {s[0]} {s[1]}, gewechselt {tausch}, gleich {gleich}, ungleich {len(ungleich)}, Uebergabe ms {ms}, Stimmen angekommen {sum(stimmen)}/{len(stimmen)}'); [print('  UNGLEICH', str(u)[:600]) for u in ungleich[:6]]; [print('  PROBLEM', str(q)[:900]) for q in probl[:6]]
     [print('  SICHTBAR ANDERS', u[0], u[1], len(u[2]), ' | '.join(u[2])[:900]) for u in sichtbar[:6]]
     if ART != 'solo':
