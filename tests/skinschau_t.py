@@ -3,7 +3,7 @@
 # NUR=barbarian,elemental prueft nur diese Subklassen ausfuehrlich, die uebrigen kurz (Figur da, bewegt sich). JOBS = Seiten gleichzeitig (4)
 import asyncio, functools, http.server, os, sys, threading
 from playwright.async_api import async_playwright
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools/skin_schau')); import bogen; sperre = bogen.allein()   # /tmp/skin_ruhig: ein Browser, eine Seite zur Zeit
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools/skin_schau')); import bogen; sperre = bogen.allein()   # hoechstens 3 Browser zusammen mit den Zeichnern
 Z = os.path.abspath(sys.argv[1]); B = sys.argv[2] if len(sys.argv) > 2 else ''; NUR = [x for x in os.environ.get('NUR', '').split(',') if x]
 class Q(http.server.SimpleHTTPRequestHandler):
   def log_message(self, *a): pass

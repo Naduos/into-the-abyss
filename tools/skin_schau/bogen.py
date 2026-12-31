@@ -76,11 +76,17 @@ async def alles(spec, d):
                     if await strip(pg, k, c, f, n, '', 270, 7): fs.append(f)
                 if fs: stapel(fs, f'{d}/s{i}_{nm}.png')
         await b.close(); print(d, sorted(os.listdir(d)))
+PLATZ = ['/tmp/skin_browser.lock', '/tmp/skin_browser.2.lock', '/tmp/skin_browser.3.lock']
 def allein():
-    """Laufen gerade Messungen (Datei /tmp/skin_ruhig vorhanden), arbeitet nur ein Browser zur Zeit: Laeufe stellen sich an, JOBS=1"""
-    import fcntl
-    if not os.path.exists('/tmp/skin_ruhig'): return None
-    os.environ['JOBS'] = '1'; f = open('/tmp/skin_browser.lock', 'a'); fcntl.flock(f, fcntl.LOCK_EX); return f
+    """Einen von drei Browser-Plaetzen nehmen (alle Zeichner und Pruefungen zusammen hoechstens 3 Browser, damit der PC bedienbar bleibt); ist keiner frei, anstellen.
+    Laufen Messungen (Datei /tmp/skin_ruhig vorhanden), gibt es nur einen Platz. Der Platz ist frei, sobald die zurueckgegebene Datei geschlossen wird."""
+    import fcntl, time
+    while True:
+        for q in PLATZ[:1 if os.path.exists('/tmp/skin_ruhig') else 3]:
+            f = open(q, 'a')
+            try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); return f
+            except OSError: f.close()
+        time.sleep(.2)
 def pruef(ziel, rest):
     """hero_rev_clip.py mit Skins: ein Ordner, in dem jeder Schluessel eine Datei ist"""
     spec = spec_of(ziel); d = tempfile.mkdtemp() + '/'; js = bundle(spec); core = rd(R + 'hero_rev/core.js'); assert js.startswith(core); open(d + 'core.js', 'w').write(core); body = js[len(core):]
@@ -92,13 +98,14 @@ def pruef(ziel, rest):
     for k, v in opt.items():
         if v and k not in rest: arg += [k, v]
     if not opt['--w'] and '--w' not in rest and not opt['--in']: arg += ['--in', 'torso=torso']
-    # Clips auf mehrere Prozesse verteilt (JOBS, Standard 4): gleiche Pruefung, nur gleichzeitig. Das Original wird je Quellstand gemerkt.
+    # Clips auf mehrere Prozesse verteilt (JOBS, Standard 3): gleiche Pruefung, nur gleichzeitig. Das Original wird je Quellstand gemerkt.
     from concurrent.futures import ThreadPoolExecutor
     import hashlib, json
     async def clipnamen():
         async with async_playwright() as p:
             b, pg = await seite(p, spec); r = await pg.evaluate("s=>Object.fromEntries(Object.keys(HR6.FIG).filter(k=>k===s||k.startsWith(s+'_')).map(k=>[k,Object.entries(HR6.FIG[k].clips).filter(c=>c[1]&&c[1].D).map(c=>[c[0],c[1].D])]))", spec); await b.close(); return r
-    N = asyncio.run(clipnamen()); teile = 2 if len(ks) > 3 else 4 if len(ks) == 1 else 3
+    with allein(): N = asyncio.run(clipnamen())
+    teile = 2 if len(ks) > 3 else 4 if len(ks) == 1 else 3
     def gruppen(k):
         L = sorted([['base', 8]] + N[k], key=lambda c: -c[1]); G = [[0, []] for _ in range(teile)]
         for c, D in L: g = min(G, key=lambda g: g[0]); g[0] += D; g[1].append(c)
@@ -106,14 +113,14 @@ def pruef(ziel, rest):
     cd = os.path.join(tempfile.gettempdir(), 'skin_pruef'); os.makedirs(cd, exist_ok=True); kern = ''.join(rd(f) for f in sorted(glob.glob(R + 'hero_rev/*.js') + glob.glob(R + 'hero_atk/*.js')))
     merk = lambda k: os.path.join(cd, k + '_' + hashlib.md5((kern + src + ' '.join(arg + rest)).encode()).hexdigest()[:12] + '.json')
     def lauf(k, clips):
-        r = subprocess.run([sys.executable, d + 'clip.py', k, clips, *arg, *rest], capture_output=True, text=True, env=dict(os.environ, HR_DIR=d)); z = [z for z in r.stdout.split('\n') if z.strip()]
+        with allein(): r = subprocess.run([sys.executable, d + 'clip.py', k, clips, *arg, *rest], capture_output=True, text=True, env=dict(os.environ, HR_DIR=d)); z = [z for z in r.stdout.split('\n') if z.strip()]
         return z if any('Meldungen' in x for x in z) else z + ['ABBRUCH ' + r.stderr[-500:]]
     grob = lambda z: re.sub(r'ph[\d.]+|[\d.]+', '#', z); erg = {}; fehlt = [k for k in ks if k not in N]; ks = [k for k in ks if k in N]
     if fehlt: print('nicht vorhanden:', *fehlt)
     alle = list(dict.fromkeys([base_key(k) for k in ks if not os.path.exists(merk(base_key(k)))] + ks))
     if '--hits' in rest: jobs = [(k, 'all') for k in alle if k in ks]
     else: jobs = [(k, g) for k in alle for g in gruppen(k)]
-    with ThreadPoolExecutor(int(os.environ.get('JOBS', '4'))) as ex:
+    with ThreadPoolExecutor(int(os.environ.get('JOBS', '3'))) as ex:
         for (k, g), z in zip(jobs, ex.map(lambda j: lauf(*j), jobs)): erg.setdefault(k, []).extend(z)
     for k in ks:
         o = base_key(k)
@@ -132,6 +139,6 @@ async def main():
         elif a[0] == 'last': print('\n'.join(await pg.evaluate("s=>Object.keys(HR6.FIG).filter(k=>k===s||k.startsWith(s+'_')).map(k=>{ const h=HR_ART[k]; return `${k}: ${(h.match(/data-hp=/g)||[]).length} Teile, ${(h.match(/<(path|circle|ellipse|rect|line)/g)||[]).length} Formen, ${Math.round(h.length/1024)} KB, Filter ${(h.match(/<filter/g)||[]).length}`; })", a[1])))
         await b.close()
 if __name__ == '__main__':
-    sperre = allein()
-    if sys.argv[1:2] == ['pruef']: pruef(sys.argv[2], sys.argv[3:])
-    else: asyncio.run(main())
+    if sys.argv[1:2] == ['pruef']: pruef(sys.argv[2], sys.argv[3:])   # nimmt je Teilprozess einen Platz
+    else:
+        with allein(): asyncio.run(main())

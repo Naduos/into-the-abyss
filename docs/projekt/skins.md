@@ -8,7 +8,7 @@ Auftrag des Nutzers (31.12.2026): je Subklasse drei Skins auf Grundlage des Mode
 - `tools/skin_schau/bogen.py`: Bildbögen, Waffen-, Hüllen- und Bodenprüfung, Teilezahl je Skin (auch Formen und die Angriffe aus `hero_atk`).
 - `tools/skin_schau.py` + `tools/skin_schau/`: Quelle des Artefakts „Helden-Skins“ (https://claude.ai/artifact/SC5rXd9cWvCaYJQzi96a9R, slug `cc00a3a9-e0a5-46b7-93e8-1504cf25ee34`, privat beim Nutzer). Neue Dateien in `hero_skins/` erscheinen von selbst.
 
-**Messungen im Gang:** Solange `/tmp/skin_ruhig` existiert, arbeitet nur ein Browser zur Zeit (`bogen.py`, `skinschau_t.py` stellen sich an, JOBS=1). Eigene Skripte über `flock /tmp/skin_browser.lock`. Nach dem Ende der Messungen die Datei löschen.
+**Browser:** Alle Zeichner und Prüfungen zusammen nutzen höchstens 3 Browser (Wunsch 31.12., der PC bleibt bedienbar). `bogen.py` und `skinschau_t.py` stellen sich selbst an, eigene Skripte über `flock /tmp/skin_browser.lock`. Solange `/tmp/skin_ruhig` existiert (Messungen im Gang), gibt es nur einen Platz; danach die Datei löschen.
 
 ## Schau auffrischen (nach jeder fertigen Subklasse)
 1. `GAME=<geprüfte Kopie der Spieldatei> python3 tools/skin_schau.py /home/claude/dev/bilder/skinschau` (halbfertige Dateien draußen lassen: `NUR=templar,…`; `SKINS=<ordner>` liest gesicherte Kopien, während jemand zeichnet; `AUS=elemental_s1,…` lässt Abgelehntes weg, dafür erscheint ein Feld „Wird neu gezeichnet“)
