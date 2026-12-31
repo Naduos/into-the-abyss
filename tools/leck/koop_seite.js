@@ -1,0 +1,9 @@
+/* Testskript fuer tools/leck/koop.js: steckt in der Spielseite des Testpakets und laeuft darum nach jedem Seitenwechsel von selbst weiter. Bot spielt auf dem Host; Helden heilen und Gegner schrumpfen in jeder Aktion auf beiden Rechnern gleich */
+{ const T = window.LKT = {an:0, tempo:3, wart:2500, err:0, last:'', schritt:0, fr:[], lang:0, lz:0, ...(JSON.parse(localStorage.getItem('lkt') || '{}'))}; if(window.WECHSEL && T.wx) Object.assign(WECHSEL, T.wx);
+  const _ex = execute; execute = async function(a){ try { if(!PREVIEW && S.runActive && S.phase === 'hero' && S.mode !== 'solo'){ for(const h of heroList()) if(!h.dead) h.hp = h.maxHp; if(S.round >= 3) for(const e of S.enemies) if(!e.dead && e.hp > 6) e.hp = Math.max(1, Math.round(e.hp * .85)); } } catch(e){} return _ex.apply(this, arguments); };
+  setInterval(() => { if(T.an) OPT.speed = T.tempo; document.querySelectorAll('#tipLayer .tipBub').forEach(e => e.remove()); }, 60);
+  let vor = 0; (function bild(t){ if(vor && !document.hidden){ const d = t - vor; T.fr[0] = (T.fr[0] || 0) + 1; if(d > 20) T.fr[1] = (T.fr[1] || 0) + 1; if(d > 50) T.fr[2] = (T.fr[2] || 0) + 1; if(d > T.lang) T.lang = d; } vor = t; requestAnimationFrame(bild); })(0);
+  (async () => { let gew = ''; for(;;){ await new Promise(r => setTimeout(r, 60)); if(!T.an || window.HUELLE && (HUELLE.neu || HUELLE.tot) || S.mode === 'guest' || !S.runActive || busy() || qRunning || Q.length) continue;
+    try { const x = S.party[1], soll = S.mode === 'host' && S.phase === 'hero' ? 'g1' : 'host'; if(S.mode === 'host' && Object.keys(NET.guests).length && x && S.roles[x] !== soll){ hostCommit({t:'assign', roles:{[x]:soll}}); continue; }
+      if(/^(map|post)$/.test(S.phase) && gew !== S.phase + S.room){ gew = S.phase + S.room; await new Promise(r => setTimeout(r, T.wart)); continue; }
+      botDigest(); const a = botStep(0); if(a) botApply(a); T.schritt++; } catch(e){ T.err++; T.last = String(e).slice(0, 200); } } })(); }

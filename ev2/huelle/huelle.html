@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Into the Abyss</title>
+<style>html,body{margin:0;height:100%;background:#07060a;overflow:hidden}iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1}iframe.vorn{z-index:2}iframe.fort{left:-30000px}iframe.weg{opacity:0;transition:opacity .18s linear;pointer-events:none;z-index:3}</style>
+<script src="peerjs.min.js"></script></head><body><script>
+/* 31.12.: Huelle um das Spiel (Nutzer: kein Speicherwachstum mehr, auch im Koop). Das Spiel laeuft in einem Rahmen mit eigener Adresse (res.g1, res.g2) und damit in einem eigenen Prozess. Waechst dessen Speicher,
+   laedt im Hintergrund ein zweiter Rahmen, uebernimmt den Spielstand und loest den ersten ab; mit dem alten Prozess verschwindet sein ganzer Speicher. Was dabei bestehen bleiben muss, liegt hier und nicht im Spiel:
+   Verbindung zum Programm (IP-Koop laeuft dort), Koop per Code (PeerJS) und der lokale Speicher (alte Adresse, also derselbe Spielstand wie bisher). Gegenstueck im Spiel: ev2/huelle/kopf.js und ev2/c30/wechsel.js.
+   Es sendet und schreibt immer nur der Rahmen, der gerade dran ist. Was waehrend der Uebergabe ankommt, bekommt der neue nachgereicht. */
+(() => {
+const R = {}, H = window.HU = {R, aktiv:1, k:0, log:[], n:0, info:null, folge:[]}, P = {}; let html = null;
+const merk = t => { H.log.push([Math.round(performance.now()), t]); if(H.log.length > 200) H.log.shift(); };
+const an = (n, m) => { const r = R[n]; if(r && r.f.contentWindow) r.f.contentWindow.postMessage(m, '*'); };
+const speicher = () => { const o = {}; for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; };
+const adresse = n => location.protocol + '//' + location.host.replace(/^res\.web/, 'res.g' + n) + '/index.html';
+const neuer = () => H.aktiv === 1 ? 2 : 1;
+function rahmen(n, neu, vor){ const f = document.createElement('iframe'); f.allow = 'autoplay; fullscreen; gamepad; clipboard-read; clipboard-write'; f.className = neu ? 'fort' : 'vorn'; R[n] = {f, neu:!!neu, vor, t:performance.now()}; f.src = adresse(n); document.body.appendChild(f); if(!neu) f.focus(); }
+function weg(n, warum){ const r = R[n]; if(!r) return; delete R[n]; r.f.remove(); merk('frame ' + n + ' removed' + (warum ? ', ' + warum : '')); }
+const nachfolger = () => { const n = neuer(); return R[n] && R[n].neu ? n : 0; };
+const absage = grund => { const n = nachfolger(); if(n) weg(n, grund); H.folge = []; H.offen = null; an(H.aktiv, {wx:'aus', grund}); };
+/* alles Eingehende: fortlaufend nummeriert an den Rahmen, der dran ist; waehrend einer Uebergabe zusaetzlich gemerkt */
+const ein = m => { m.k = ++H.k; an(H.aktiv, m); if(nachfolger()){ H.folge.push(m); if(H.folge.length > 4000) absage('too many messages'); } };
+document.addEventListener('message', ev => { const s = ev.detail; try { if(JSON.parse(s).type === 'info') H.info = s; } catch(e){} ein({wx:'gd', s}); });
+const holen = async () => { if(html) return html; const t = await (await fetch('spiel.html')).text(); return t.replace(/<script src="peerjs\.min\.js"><\/script>/, ''); };
+/* Koop per Code: wie peerAdapter im Spiel, nur dass der Rahmen ueber n darauf zugreift */
+function peer(d){
+  const n = d.n, sag = m => ein({wx:'peer', n, ...m});
+  if(d.op === 'join'){
+    const id = 'dungeon-crawler-coop-' + d.name.replace(/^dc-/, ''), conns = new Map(); let fertig = false, p = null;
+    const ok = () => { if(!fertig){ fertig = true; sag({op:'ok'}); } }, fehl = code => { if(!fertig){ fertig = true; delete P[n]; try { p && p.destroy(); } catch(e){} sag({op:'err', code}); } };
+    const draht = c => { conns.set(c.peer, c); c.on('data', x => { if(x && x.topic) sag({op:'da', topic:x.topic, data:x.data, peer:c.peer}); }); c.on('close', () => { if(conns.get(c.peer) !== c) return; conns.delete(c.peer); sag({op:'weg', peer:c.peer}); }); c.on('error', () => {}); };
+    if(!window.Peer) return fehl('no_internet');
+    if(d.host){ p = new Peer(id); p.on('open', ok); p.on('connection', c => c.on('open', () => draht(c))); }
+    else { p = new Peer(); p.on('open', () => { const c = p.connect(id, {reliable:true}); c.on('open', () => { draht(c); ok(); }); }); }
+    p.on('error', e => fehl({'unavailable-id':'code_taken', 'peer-unavailable':'no_game', 'network':'no_internet', 'server-error':'server', 'socket-error':'no_internet'}[e.type] || e.type || 'error'));
+    setTimeout(() => fehl('timeout'), 12000); P[n] = {p, conns}; return;
+  }
+  const q = P[n]; if(!q) return;
+  if(d.op === 'emit'){ for(const c of q.conns.values()) if(c.open) c.send({topic:d.topic, data:d.data}); }
+  else if(d.op === 'kick'){ const c = q.conns.get(d.peer); if(c){ q.conns.delete(d.peer); try { c.close(); } catch(e){} } }
+  else if(d.op === 'leave'){ delete P[n]; try { q.p.destroy(); } catch(e){} }
+}
+const TUN = {
+  async laden(n, d, r){ r.da = 0; const t = await holen(); if(R[n] !== r) return;
+    if(!r.neu){ if(nachfolger()) absage('page restarted'); for(const i in P) peer({op:'leave', n:i}); r.f.focus(); }      // Spielseite startet neu: alte Raeume zu, wie beim Neuladen bisher
+    r.geladen = 1; an(n, {wx:'seite', html:t, ls:speicher(), neu:r.neu, k:H.k, vor:r.vor || null}); },
+  ipc(n, d, r){ if(n === H.aktiv) return void window.ipc.postMessage(d.s); if(!r.neu) return; try { if(JSON.parse(d.s).cmd === 'ready' && H.info) an(n, {wx:'gd', s:H.info}); } catch(e){} },
+  ls(n, d){ if(n !== H.aktiv) return; try { if(d.v == null) localStorage.removeItem(d.q); else localStorage.setItem(d.q, d.v); } catch(e){ merk('storage: ' + e.name + ' ' + d.q); an(n, {wx:'lsvoll', q:d.q}); } },
+  lsleer(n){ if(n === H.aktiv) localStorage.clear(); },
+  peer(n, d){ if(n === H.aktiv) peer(d); },
+  lade(n, d){ if(n !== H.aktiv || nachfolger()) return; const z = neuer(); if(R[z]) weg(z); H.folge = []; H.offen = null; merk('loading frame ' + z); rahmen(z, true, d.vor); const r = R[z]; setTimeout(() => { if(R[z] === r && r.neu && !r.da) absage('not loaded after 90 s'); }, 90000); },
+  da(n, d, r){ if(!r.neu) return; r.da = 1; r.ms = Math.round(performance.now() - r.t); merk('frame ' + n + ' ready, ' + r.ms + ' ms'); an(H.aktiv, {wx:'da', ms:r.ms}); },
+  verwirf(n, d){ if(n === H.aktiv) absage(d.grund || 'given up'); },
+  paket(n, d){ const z = nachfolger(); if(n !== H.aktiv || !z || !R[z].da) return; H.folge = []; H.offen = d.id; R[z].f.classList.remove('fort'); an(z, {wx:'nimm', id:d.id, p:d.p, ls:speicher()}); setTimeout(() => { if(H.offen === d.id) absage('takeover did not finish'); }, 20000); },
+  steht(n, d, r){ if(!r.neu || H.offen !== d.id) return; if(d.ok) return an(H.aktiv, {wx:'jetzt', id:d.id, d}); absage('takeover failed: ' + d.grund); },
+  nein(n, d){ const z = nachfolger(); if(n !== H.aktiv || H.offen !== d.id || !z) return; H.offen = null; H.folge = []; R[z].f.classList.add('fort'); merk('not yet: ' + d.grund); },
+  ja(n, d){ const z = nachfolger(); if(n !== H.aktiv || H.offen !== d.id || !z) return; const alt = R[n], neu = R[z], F = H.folge.filter(m => m.k > d.k); H.offen = null; H.folge = []; H.aktiv = z; neu.neu = false; alt.alt = 1; H.n++;
+    an(z, {wx:'los', rest:d.rest, ls:speicher(), k:d.k, folge:F, info:H.info}); neu.f.className = 'vorn'; alt.f.className = 'weg'; neu.f.focus(); merk('frame ' + z + ' took over, ' + F.length + ' messages passed on');
+    setTimeout(() => { if(R[n] === alt) alt.f.className = 'fort'; }, 260); setTimeout(() => { if(R[n] === alt) weg(n); }, Math.max(6000, Math.min(15000, d.nachklang || 0))); }
+};
+addEventListener('message', e => { const d = e.data; if(!d || !d.wx || !TUN[d.wx]) return; const n = [1, 2].find(i => R[i] && R[i].f.contentWindow === e.source); if(n) TUN[d.wx](n, d, R[n]); });
+addEventListener('focus', () => { const r = R[H.aktiv]; if(r && document.activeElement !== r.f) r.f.focus(); });
+rahmen(1);
+/* Rueckfall: laesst sich der Rahmen nicht laden, startet das Spiel wie frueher direkt in dieser Seite (dann ohne Wechsel) */
+setTimeout(() => { if(R[1] && !R[1].geladen) location.replace('spiel.html'); }, 10000);
+})();
+</script></body></html>

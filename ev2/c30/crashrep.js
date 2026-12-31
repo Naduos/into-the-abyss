@@ -130,6 +130,7 @@ if(typeof GODOT !== 'undefined' && GODOT){
 }
 /* ---- Nachreichen beim naechsten Start ---- */
 async function crRecover(){
+  if(window.HUELLE && HUELLE.neu) return;   // wartende Seite (wechsel.js): die laufende lebt noch
   try {
     let a = null; try { a = JSON.parse(localStorage.getItem(CR.ALIVE_KEY) || 'null'); } catch(e){}
     if(!a || a.sid === CR.sid || a.clean) { await crFlush(); return; }

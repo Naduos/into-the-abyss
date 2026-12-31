@@ -1,0 +1,41 @@
+--- a/tools/build_web.py
++++ b/tools/build_web.py
+@@ -39,4 +39,13 @@
+ if a > 1 or b != 1 or (a == 0 and 'fonts.googleapis.com' in html):   # ab 0.8.5 sind die Schriften in der HTML eingebettet (kein Link mehr)
+     sys.exit(f'build_web: Schrift-Link ({a}) oder PeerJS ({b}) nicht gefunden')
+ open(os.path.join(web, 'index.html'), 'w', encoding='utf-8').write(html)
++# Seitenwechsel gegen Speicherwachstum (ab 0.9.41): web/index.html ist dann die Huelle, das Spiel liegt in web/spiel.html, g1/ und g2/ sind die leeren Startseiten der Spielrahmen
++import base64
++m = re.search(r'window\.HUELLE_HTML\s*=\s*(\{.*?\})', html, re.S)
++if m:
++    d = dict(re.findall(r'"?(huelle|lader)"?:"([^"]+)"', m.group(1))); lies = lambda k: base64.b64decode(d[k]).decode('utf-8')
++    open(os.path.join(web, 'spiel.html'), 'w', encoding='utf-8').write(html); open(os.path.join(web, 'index.html'), 'w', encoding='utf-8').write(lies('huelle'))
++    for g in ('g1', 'g2'):
++        os.makedirs(os.path.join(root, g), exist_ok=True); open(os.path.join(root, g, 'index.html'), 'w', encoding='utf-8').write(lies('lader'))
++    if 'g1/*' not in open(os.path.join(root, 'export_presets.cfg'), encoding='utf-8').read(): sys.exit('build_web: g1/* und g2/* fehlen in export_presets.cfg (include_filter)')
+ print(f'web/ gebaut: index.html {len(html)//1024} KB, {len(os.listdir(fonts)) - 1} Schriftdateien')
+--- a/tools/release.sh
++++ b/tools/release.sh
+@@ -30,8 +30,9 @@
+ cp "$HTML" into-the-abyss.html
+ python3 tools/build_web.py "$HTML"          # die exe zeigt genau diese HTML (web/index.html)
+ python3 - "$V" "$LABEL" <<'PY'               # Versionsanzeige im Hauptmenü (window.GAME_VER)
+-import sys, json
+-p='web/index.html'; s=open(p,encoding='utf-8').read()
++import sys, json, os
++p='web/spiel.html' if os.path.exists('web/spiel.html') else 'web/index.html'   # ab 0.9.41 ist web/index.html nur die Huelle (Seitenwechsel), das Spiel liegt in web/spiel.html
++s=open(p,encoding='utf-8').read()
+ tag='<script>window.GAME_VER='+json.dumps({'build':int(sys.argv[1]),'label':sys.argv[2]})+';</script>'
+ s=s.replace('<head>','<head>'+tag,1) if '<head>' in s else tag+s
+ open(p,'w',encoding='utf-8').write(s)
+--- a/export_presets.cfg
++++ b/export_presets.cfg
+@@ -6,7 +6,7 @@
+ dedicated_server=false
+ custom_features=""
+ export_filter="all_resources"
+-include_filter="data/*.json,version.json,web/*,icon.ico,icons/*.ico"
++include_filter="data/*.json,version.json,web/*,g1/*,g2/*,icon.ico,icons/*.ico"
+ exclude_filter="tests/*,tools/*,into-the-abyss.html"
+ export_path="../release/IntoTheAbyss.exe"
+ patches=PackedStringArray()

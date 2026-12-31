@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html{background:#07060a}</style></head><body><script>
+/* Leere Startseite eines Spielrahmens: holt sich das Spiel samt Speicherdaten von der Huelle und wird selbst zur Spielseite */
+addEventListener('message', function f(e){ const d = e.data; if(e.source !== parent || !d || d.wx !== 'seite') return; removeEventListener('message', f); window.__hue = d; const h = d.html; d.html = null; document.open(); document.write(h); document.close(); });
+parent.postMessage({wx:'laden'}, '*');
+</script></body></html>
