@@ -123,8 +123,8 @@ function stufe(v){ if(v === form) return; clearTimeout(zu); const S = STAGE[spec
   else { let D = 0; W.forEach((f, i) => { [...f.children].slice(0, -1).forEach(e => e.remove()); const alt = f.lastElementChild; HR6.stop(alt); f.insertAdjacentHTML('beforeend', bild(f.dataset.f)); const neu = f.lastElementChild; neu.dataset.hoff = alt.dataset.hoff; D = Math.max(D, (spec === 'celestial' ? HR6.celestialSwap(alt, neu, !!v) : HR6.swap(alt, neu, auf)) || 0); }); zu = setTimeout(() => W.forEach((f, i) => { while(f.children.length > 1) f.firstElementChild.remove(); if(spec === 'celestial') setze(f, f.dataset.f, i); }), D + 60); knoepfe(); }
   if(da) send({kvc:'form', form}); }
 let zu = 0;
-function clip(k){ clearTimeout(zu); const T = figs().filter(s => !nur || s.closest('button').ariaPressed === 'true'); let D = 0; T.forEach(s => { const f = s.closest('.fig'); while(f.children.length > 1) f.firstElementChild.remove(); HR6.stop(s); D = Math.max(D, HR6.play(s, k, {hold:k === 'death'})); });
-  if(k === 'death') zu = setTimeout(() => { hall(); mark(); }, D + 1600); }
+function clip(k){ if(zu){ clearTimeout(zu); zu = 0; if(nur){ hall(); mark(); } } const T = figs().filter(s => !nur || s.closest('button').ariaPressed === 'true'); let D = 0; T.forEach(s => { const f = s.closest('.fig'); while(f.children.length > 1) f.firstElementChild.remove(); HR6.stop(s); D = Math.max(D, HR6.play(s, k, {hold:k === 'death'})); });
+  if(k === 'death') zu = setTimeout(() => { zu = 0; hall(); mark(); }, D + 1600); }
 const mark = () => press($('hall'), e => e.dataset.k === skin);
 function wear(k){ skin = k; mark(); if(da) send({kvs:'wear', spec, skin}); const n = k ? SK[spec].find(s => s.key === k).name : 'Original'; $('jetzt').replaceChildren('Gewählt: ', el('b', {textContent:n}), '. Karte antippen, um sie auszuspielen.'); }
 function choose(s){ clearTimeout(zu); spec = s; form = ''; store('hs-spec', s); $('wer').value = s; cur = null; $('again').disabled = true; hall(); wear(SK[s][0].key); if(da) kampf(); }
