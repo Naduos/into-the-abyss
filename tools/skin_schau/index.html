@@ -95,7 +95,7 @@ const figs = () => [...$('hall').querySelectorAll('svg.hr-fig')], press = (b, f)
 
 function hall(){
   const L = [{key:spec, name:'Original', kind:'', text:'So sieht der Held heute im Spiel aus.'}, ...SK[spec]];
-  $('hall').replaceChildren(...L.map((s, i) => { const f = el('span', {className:'fig'}), b = el('button', {ariaPressed:'false', onclick:() => wear(i ? s.key : '')}, f, el('span', {className:'cap'}, el('b', {textContent:s.name}), el('span', {textContent:i ? KIND[s.kind] + (s.note ? ', Eigennote ' + s.note : '') : NAMES[spec]}), el('i', {textContent:s.text || ''})));
+  $('hall').replaceChildren(...L.map((s, i) => { const f = el('span', {className:'fig'}), b = el('button', {ariaPressed:'false', onclick:() => wear(i ? s.key : '')}, f, el('span', {className:'cap'}, el('b', {textContent:s.name}), el('span', {textContent:i ? KIND[s.kind] + (s.note ? ', Eigennote ' + String(s.note).replace('.', ',') : '') : NAMES[spec]}), el('i', {textContent:s.text || ''})));
     f.innerHTML = uniq(HR_ART[s.key]).replace('width="150" height="176" viewBox="-13 -8 150 176"', 'viewBox="-33 -24 190 200"'); f.firstElementChild.dataset.hoff = (i * 1.3).toFixed(1); b.dataset.k = i ? s.key : ''; return b; }));
   const C = Object.keys(FIG[spec].clips).filter(k => !/^(morph|act$|out$|atk$|cast$)/.test(k)), ord = k => ({hurt:5, hurtBig:6, death:9})[k] || 1; C.sort((a, b) => ord(a) - ord(b));
   $('clips').replaceChildren(el('em', {textContent:'Alle vier:'}), ...C.map(k => el('button', {textContent:CLIP[k] || 'Ruhe-Moment' + (C.filter(x => !CLIP[x]).length > 1 ? ' ' + (C.filter(x => !CLIP[x]).indexOf(k) + 1) : ''), onclick:() => clip(k)})));
