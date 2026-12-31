@@ -34,7 +34,7 @@ const TRP_FX = {
 const CVS = {sig:'', map:new Map(), raw:new Map()};
 function cvSig(){
   const J = JSON.stringify, P = [S.round, heroList().map(h => h.id).join()];
-  for(const e of alive()){ const i = e.intent || {}; P.push([e.id, e.hp, e.block || 0, e.frozen ? 1 : 0, e.mindStun ? 1 : 0, e.intentDone ? 1 : 0, i.dmg, i.atk, i.tgt, i.hits, i.name, i.needsAegis ? 1 : 0, J(e.status), J(e.c3traps), J(e.m2dot), e.c3atkMul, J(e.passive), e.mult].join('~')); }
+  for(const e of alive()){ const i = e.intent || {}; P.push([e.id, e.hp, e.block || 0, e.frozen ? 1 : 0, e.mindStun ? 1 : 0, e.intentDone && !e.mirage ? 1 : 0, i.dmg, i.atk, i.tgt, i.hits, i.name, i.needsAegis ? 1 : 0, J(e.status), J(e.c3traps), J(e.m2dot), e.c3atkMul, J(e.passive), e.mult].join('~')); }
   for(const h of heroList()) P.push([h.id, h.hp, h.dead ? 1 : 0, h.block || 0, J(h.status), J(h.deCovBy), h.deRoof ? 1 : 0, h.deLock ? 1 : 0].join('~'));
   return P.join('|');
 }
@@ -53,16 +53,18 @@ function cvPreAct(e, it){
     if(it.burrow || it.vanish) e.status.intangible = 1;
   } catch(x){}
 }
-function cvRunAll(){
+/* trug (31.12., Mirage Djinn): Trugbilder greifen nicht an und loesen weder Cover noch Fallen aus. Fuer die Anzeige rechnet ein eigener Lauf so, als waere dieses Trugbild der echte (Rollen im Klon getauscht), damit beide genau gleich aussehen */
+function cvRunAll(trug){
   const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, out = new Map();
   const snap = pvClone({...real, history:[]}, new Map());
   PREVIEW = true; AUDIO.sfx = () => {};
   try {
     for(const k of Object.keys(S)) delete S[k];
     Object.assign(S, snap);
+    if(trug){ const m = S.enemies.find(o => o.id === trug), q = S.enemies.find(o => o.elk === m.elk && !o.mirage && !o.dead); if(q){ q.mirage = true; m.mirage = false; m.intentDone = q.intentDone; m.intent = q.intent; } }
     const acting = alive(); for(const e of acting) e.block = 0;       // wie der echte Gegnerzug
     for(const h of heroList()) if(h.status.weak > 0) h.status.weak--;   // Weak der Helden haelt nur den eigenen Zug: ist weg, wenn die Gegner handeln
-    for(const e of acting){
+    for(const e of acting){ if(e.mirage) continue;
       const it = e.intent; if(e.dead || e.hp <= 0 || !it || e.frozen || e.mindStun || e.intentDone) continue;
       if(it.needsAegis && !e.status.aegis) continue;
       try {                                                              // Zugbeginn des Gegners: Burn und weitere Ticks kommen vor Falle und Cover
@@ -127,6 +129,7 @@ function cvSim(){
   if(sig !== CVS.sig){
     const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
     CVS.raw = anyCover || anyTrap ? cvRunAll() : new Map(); CVS.sig = sig;
+    if(anyCover || anyTrap) for(const m of alive()) if(m.mirage){ const q = cvRunAll(m.id).get(m.id); if(q) CVS.raw.set(m.id, {...q, gain:{}, trug:true}); else CVS.raw.delete(m.id); }
   }
   const out = new Map(), R = CVS.raw || new Map();
   for(const e of alive()) if(R.has(e.id)) out.set(e, R.get(e.id));

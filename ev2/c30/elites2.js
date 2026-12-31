@@ -373,7 +373,7 @@ const LINES = (e, it) => {
 /* Trugbilder zeigen immer die Werte des echten Djinn. 27.12.: das ist Spielstand (steht im Koop-Vergleich), also nur in Spielaktionen abgleichen (vor und nach jeder Aktion und bei jeder Aenderung), nie im
    nachgeholten Zeichnen (UU_BILD, sparsam.js): sonst haengt der Zeitpunkt von der Bildrate ab. Zerplatzte Trugbilder bleiben unveraendert (Uebernahme beim Wiedereinstieg) */
 function mdMirror(){ try { const E = S.enemies; if(PREVIEW || !E || !E.some(o => o.mirage && !o.dead)) return; const real = E.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead); if(!real) return;
-    for(const u of E) if(u.mirage && !u.dead && u.hp > 0){ u.hp = real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; } } catch(x){} }
+    for(const u of E) if(u.mirage && !u.dead && u.hp > 0){ u.hp = real.hp; u.maxHp = real.maxHp; u.block = real.block; u.status = {...real.status}; u.passive = {...real.passive}; if(real.nmSt) u.nmSt = {...real.nmSt}; if(real.m2dot || u.m2dot) u.m2dot = (real.m2dot || []).map(q => ({...q})); if(real.m2bb || u.m2bb) u.m2bb = real.m2bb ? {...real.m2bb} : undefined; } } catch(x){} }
 setTimeout(() => { const _ex = execute; execute = async function(){ mdMirror(); try { return await _ex.apply(this, arguments); } finally { mdMirror(); } }; }, 0);
 { const _uu = updateUnit;
   let guard = false;

@@ -57,3 +57,7 @@
       toast('Make your choice first.'); try { deselect(); } catch(e){} return; }
     return _dp.apply(this, arguments); };
 })();
+
+/* 7. Mirage Djinn (31.12.): nur der echte greift an, Trugbilder zaehlen beim eingehenden Schaden nicht mit (Anzeige war je Trugbild einmal zu hoch) */
+{ const _if = incomingFor; incomingFor = function(h){ const L = S.enemies && S.enemies.some(o => o.mirage && !o.dead) ? S.enemies.filter(o => o.mirage && !o.dead && !o.intentDone) : null; if(!L || !L.length) return _if.apply(this, arguments);
+    L.forEach(e => { e.intentDone = true; }); try { return _if.apply(this, arguments); } finally { L.forEach(e => { e.intentDone = false; }); } }; }

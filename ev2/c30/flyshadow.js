@@ -12,8 +12,9 @@
         const dark = f === '#000' || f === '#000000' || f === 'black', flat = ry <= 8 && cy >= vh * .85;   // schwarzer Schatten oder flache farbige Bodenellipse (Wisp)
         if(!(dark || flat) || el.dataset.flysh) return; if(cy > by){ by = cy; best = el; } });
       if(best){ best.dataset.flysh = '1'; best.style.display = 'none'; }
-      const w = svg.getBoundingClientRect().width || +(svg.getAttribute('width') || 120); const gr = sp.parentNode.querySelector('.fly-gr');
-      if(gr) gr.style.setProperty('--fsw', Math.round(Math.max(36, Math.min(110, w * .5))) + 'px'); } catch(x){} };
+      const gr = sp.parentNode.querySelector('.fly-gr'), cw = svg.clientWidth; if(gr && cw && gr._cw === cw) return;   // gleiche Figurgroesse: nicht mitten in einer Treffer-Bewegung neu messen (Schatten blieb sonst breiter oder schmaler)
+      const w = svg.getBoundingClientRect().width || +(svg.getAttribute('width') || 120);
+      if(gr) gr._cw = cw; if(gr) gr.style.setProperty('--fsw', Math.round(Math.max(36, Math.min(110, w * .5))) + 'px'); } catch(x){} };
   const _bu = buildUnit;
   buildUnit = function(u, isHero){ const el = _bu.apply(this, arguments);
     try { if(!PREVIEW && el && !isHero && el.classList && el.classList.contains('flyer')){ const sp = el.querySelector('.sprite');

@@ -21,7 +21,7 @@ function rbTickAmount(u, aegisUsed = 0){
     try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
       let R = bar.querySelector('.hpdot.rad'); if(!R){ R = document.createElement('div'); R.className = 'hpdot rad'; bar.appendChild(R); }
       const M = u.maxHp || 1, hp = Math.max(0, u.hp);
-      const used = [...bar.querySelectorAll('.hpdot.on:not(.rad)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
+      const used = [...bar.querySelectorAll('.hpdot.on:not(.rad):not(.cvp)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
       const burn = u.status && u.status.burn ? m2BurnTick(u) : 0;
       let n = rbTickAmount(u, burn); const h0 = Math.max(0, hp - used);
       const cap = typeof c3BossCapAt === 'function' ? c3BossCapAt(u, h0) : null; if(cap != null) n = Math.min(n, Math.max(0, h0 - cap));
