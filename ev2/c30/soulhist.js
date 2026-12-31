@@ -10,7 +10,9 @@ function shCard(c, h){
   const k = ++SH.seq; SH.map.set(k, {...c}); SH.map.delete(k - 500);
   return `<span class="hcard" data-shc="${k}">${cardName(c)}</span>` + (h ? ` (${histName(h)})` : '');
 }
-const shCardAt = id => { const l = typeof cwSbLoc === 'function' ? cwSbLoc(id) : null; const c = l && (l.h[l.p] || []).find(x => x.id === id); if(c){ SH.ids.set(id, {c, h:l.h}); return shCard(c, l.h); }
+/* 31.12.: Karten frueherer Runs hielten ihre Helden samt Figur fest. Gibt es den Helden neu (neuer Run, Koop-Abgleich), zeigt der Eintrag auf ihn, sonst faellt er weg */
+const shRein = () => { const o = SH.ids.values().next().value; if(!o) return; const L = heroList(); if(L.includes(o.h)) return; for(const [k, v] of SH.ids) if(!L.includes(v.h)){ const n = L.find(x => x.id === v.h.id); if(n) v.h = n; else SH.ids.delete(k); } };
+const shCardAt = id => { const l = typeof cwSbLoc === 'function' ? cwSbLoc(id) : null; const c = l && (l.h[l.p] || []).find(x => x.id === id); if(c){ shRein(); SH.ids.set(id, {c, h:l.h}); return shCard(c, l.h); }
   const o = SH.ids.get(id); return o ? shCard(o.c, o.h) : '?'; };
 /* tag+head gruppiert; item wird angehaengt; mid steht zwischen Kopf und Liste; sep trennt die Eintraege */
 function shNote(o){

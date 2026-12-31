@@ -16,6 +16,8 @@ const FROSTICE = window.FROSTICE = (() => {
   /* ---------- Umriss ---------- */
   const MEM = new Map(), C = 3; let cv = null;
   const soft = (svg, v) => { const m = /url\("?#([^")]+)"?\)/.exec(v || ''); if(!m) return false; let g = svg.querySelector('[id="' + m[1] + '"]') || document.getElementById(m[1]); for(let i = 0; g && i < 3 && !g.querySelector('stop'); i++){ const h = g.getAttribute('href') || g.getAttribute('xlink:href'); g = h && document.getElementById(h.slice(1)); } if(!g) return true; return [...g.querySelectorAll('stop')].some(s => +getComputedStyle(s).stopOpacity < .4); };
+  /* 31.12.: eigene Funktion, damit der gemerkte Umriss nicht die ganze alte Figur samt Kampf im Speicher haelt (bis zu 60 Stueck) */
+  const kanten = q => { q.at = y => { const i = cl(Math.round((y - q.y0) / C), 0, q.L.length - 1); return [q.L[i], q.R[i]]; }; q.span = (a, b) => { let lo = 1e9, hi = -1e9; for(let y = a; y <= b; y += C){ const [m, o] = q.at(y); lo = Math.min(lo, m); hi = Math.max(hi, o); } return [lo, hi]; }; };
   function sil(u, now){     // now: frisch messen, ohne Merkliste (Haltung in diesem Moment, fuer dbffx.js)
     const svg = svgOf(u), sp = spOf(u); if(!svg) return null; const W = svg.clientWidth || +svg.getAttribute('width') || 120, H = svg.clientHeight || +svg.getAttribute('height') || 160;
     const key = (u.hero ? 'h' + (svg.dataset.hr || u.spec) : u.key + (svg.dataset.eaSig || svg.dataset.omSig || '')) + W + 'x' + H; let q = now ? null : MEM.get(key); if(q) return q;
@@ -35,7 +37,7 @@ const FROSTICE = window.FROSTICE = (() => {
     let y0 = l.findIndex(v => v != null), y1 = h - 1; while(y1 > 0 && l[y1] == null) y1--; if(y0 < 0){ y0 = Math.round(M / C); y1 = h - y0; for(let y = y0; y <= y1; y++){ l[y] = y0; r[y] = w - y0; } } for(let y = y0; y <= y1; y++) if(l[y] == null){ l[y] = l[y - 1]; r[y] = r[y - 1]; }
     const mk = document.createElement('canvas'); mk.width = w; mk.height = h; { const mx = mk.getContext('2d'), im = mx.createImageData(w, h); for(let i = 0; i < w * h; i++) if(A[id[i]] >= big && id[i]) im.data[i * 4 + 3] = 255; mx.putImageData(im, 0, 0); }     // Maske der Figur (Pixel = C px, Rand M) fuer die Debuffs (dbffx.js)
     q = {W, H, y0:y0 * C - M, y1:(y1 + 1) * C - M, L:[], R:[], mk, C, M}; for(let y = y0; y <= y1; y++){ q.L.push(l[y] * C - M); q.R.push(r[y] * C - M); }
-    q.at = y => { const i = cl(Math.round((y - q.y0) / C), 0, q.L.length - 1); return [q.L[i], q.R[i]]; }; q.span = (a, b) => { let lo = 1e9, hi = -1e9; for(let y = a; y <= b; y += C){ const [m, o] = q.at(y); lo = Math.min(lo, m); hi = Math.max(hi, o); } return [lo, hi]; };
+    kanten(q);
     if(now) return q; if(MEM.size > 60) MEM.delete(MEM.keys().next().value); MEM.set(key, q); return q; }
 
   /* ---------- Zeichnung ---------- */
