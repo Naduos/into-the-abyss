@@ -108,6 +108,7 @@ Nicht gebrauchte Prestige-Entwürfe (Banker to the Dead, The House Always Wins, 
 | Subklasse | Skins | Stand |
 |---|---|---|
 | Nightfighter s3 | White Tiger 4,8 | „Chairman of a Hundred Eyes“ (Pfauenfedern) vom Nutzer abgelehnt, White Tiger von ihm aus drei Standbildern gewählt. Augenpunkte `[64.4, 41] [80.6, 41]`, 75 KB, eigene Clips `neck`, `ring`, `death` (Tiger läuft als Goldfaden um ihn). Beim Einhängen je Skin umfärben: `loosentie` (rote Krawatte), `briefcaseswing` (brauner Koffer) |
+| Acolyte s1, s3 | Ashen Penitent 4,8 / Emerald Apostate 4,8 | Saffron Prophet und Hierophant of the Coral Throne vom Nutzer abgelehnt, die neuen von ihm aus Standbildern gewählt. **Kapuze von s1 nie weiß und spitz** (erinnert an den Ku-Klux-Klan): rund und aschgrau. Augenpunkte wie Vorlage. s3 `_0`/`_4` 83 / 151 KB, der Goldarm im Tod besteht aus 42 Gliedern mit getrenntem Umriss (`zo`, `zk`). Tod 5,0 / 5,2 s. Eine gewollte `BODEN`-Meldung (Arm versinkt hinter dem Schnitt). Nach dem Einhängen `tests/figmal_t.py` (Schnittmaske `ae0`) |
 <!-- neue Standzeilen hier -->
 
 ## Auftrag an jeden Zeichner
