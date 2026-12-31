@@ -107,6 +107,7 @@ Nicht gebrauchte Prestige-Entwürfe (Banker to the Dead, The House Always Wins, 
 ### Stand der Skins 4 und 5 und der Nacharbeiten ab 31.12. abends
 | Subklasse | Skins | Stand |
 |---|---|---|
+| Nightfighter s3 | White Tiger 4,8 | „Chairman of a Hundred Eyes“ (Pfauenfedern) vom Nutzer abgelehnt, White Tiger von ihm aus drei Standbildern gewählt. Augenpunkte `[64.4, 41] [80.6, 41]`, 75 KB, eigene Clips `neck`, `ring`, `death` (Tiger läuft als Goldfaden um ihn). Beim Einhängen je Skin umfärben: `loosentie` (rote Krawatte), `briefcaseswing` (brauner Koffer) |
 <!-- neue Standzeilen hier -->
 
 ## Auftrag an jeden Zeichner
