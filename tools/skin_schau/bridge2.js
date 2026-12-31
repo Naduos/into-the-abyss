@@ -1,10 +1,11 @@
 /* Skin-Schau: der gewaehlte Skin vertritt im Spiel die Figur seiner Subklasse (gleicher Name, andere Zeichnung). So laufen alle Karten, Treffer und Tode ohne Sonderfall.
    Formen: <spec>_s2 ersetzt <spec>, <spec>_s2_wrath ersetzt <spec>_wrath usw. */
 {
-const FIG = HR6.FIG, ALT = {}, tell = m => parent.postMessage({kv:1, ...m}, '*'), ruh = ms => new Promise(r => setTimeout(r, ms)); let an = {};
+const FIG = HR6.FIG, ALT = {}, SATZ = {}, tell = m => parent.postMessage({kv:1, ...m}, '*'), ruh = ms => new Promise(r => setTimeout(r, ms)); let an = {};
 const neu = (k, f) => { const g = {...f, key:k}; for(const q of ['_hd', '_fc', '_bk', '_hq', 'html']) delete g[q]; HR_ART[k] = HR6.reg(g);
   const S = typeof HATK === 'object' && HATK.SPEC[Object.keys(HATK.SPEC).find(s => k === s || k.startsWith(s + '_'))], n = HR6.FIG[k]; if(S && S.solve && !n._hs){ n._hs = n.solve; n.solve = c => { const T = n._hs(c); S.solve(T, c); return T; }; } };   // eigene Haltung der Angriffe (HATK.reg) gilt auch fuer den Skin
 function wear(spec, skin){ if((an[spec] || '') === skin) return false; an[spec] = skin; const base = Object.keys(FIG).filter(k => (k === spec || k.startsWith(spec + '_')) && !/_s\d/.test(k));
+  if(typeof HATK === 'object' && HATK.SPEC[spec]){ const a = (FIG[skin] || {}).atk, o = SATZ[spec] ??= HATK.SPEC[spec]; HATK.SPEC[spec] = a ? a(o) : o; }   // Skin mit eigener Waffe (Gewehr statt Bogen) bringt seinen Angriffssatz mit
   for(const k of base){ ALT[k] ??= FIG[k]; const s = skin ? FIG[skin + k.slice(spec.length)] || (k === spec ? FIG[skin] : null) : null; neu(k, s || ALT[k]); }
   try { HRH.install(); } catch(e){}
   for(const h of heroList()) if(h.spec === spec && h.el){ const v = h.el.querySelector('.sprite'); v && v.querySelectorAll(':scope > svg.hr-fig, :scope > canvas').forEach(e => { try { FIGMAL.aus(e); HR6.stop(e); } catch(x){} e.remove(); }); v && v.classList.remove('fm-on');   // erst die Malhilfe (figmal.js) abmelden, sonst bleibt die neue Zeichnung ausgeblendet
