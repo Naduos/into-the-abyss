@@ -1,4 +1,4 @@
-/* ===== Skins Nightblade (intern assassin): assassin_s1 Variante, assassin_s2 Thema, assassin_s3 Prestige. ENTWURF 31.12., nicht eingehaengt =====
+/* ===== Skins Nightblade (intern assassin): assassin_s1 Variante, assassin_s2 Thema, assassin_s3 Prestige, assassin_s4 und assassin_s5 weitere Themen. ENTWURF 31.12., nicht eingehaengt =====
    Braucht hero_rev/core.js und hero_rev/assassin.js. Bewegung, Gelenke und Clips kommen aus HR6.FIG.assassin, hier stehen nur Zeichnung und zusaetzliche lose Teile.
    Teilenamen (data-hp), Drehpunkte, Handpunkte, Griffmitte und Klingenlaenge (Spitze 53) wie in der Vorlage, damit Angriffe und Kartenanimationen passen. Doku: docs/projekt/skins.md
    Die Figur bleibt gesichtslos: dunkle Leere mit denselben zwei schmalen Augen an denselben Punkten [70.4, 50.6] [87.6, 50].
@@ -33,7 +33,7 @@ const bau = (id, o) => { const z = k => o[k] || '', gl = o.glow, G = q => grad(q
   const m = `<defs>${o.defs}${G('ID_G')}${G('nbrG')}${Bl('ID_B')}${Bl('nbrB')}</defs><g class="a3-sh">${part('shw', EL(58, 157.4, 60, 6.2, '#000', 0, ' opacity=".4"'))}</g>` + part('dsh', EL(38, 158, 34, 3.4, '#000', 0, ' opacity=".34"') + EL(121, 157.6, 12, 2.8, '#000', 0, ' opacity=".34"'), hid)
     + [0, 1, 2].map(i => part('mi' + i, o.dunst(i), hid)).join('')
     + part('fig', part('cape0', o.cape0) + part('cape2', o.cape2) + z('xCape') + part('cape1', o.cape1) + bein('R', o.bein) + bein('L', o.bein) + z('xBein') + part('sk1', z('sk1')) + part('torso', o.torso) + part('bag', o.bag) + part('sk0', z('sk0')) + arm('L') + arm('R') + part('mant', o.mant) + part('head', o.head))
-    + part('hopL', at(J.haL[0], J.haL[1], -56, 1, offen(o.g, o.gl)), hid) + z('xHaufen') + dag('L', RL) + dag('R', RR) + part('scrap', o.fetzen, hid)
+    + part('hopL', at(J.haL[0], J.haL[1], -56, 1, offen(o.g, o.gl)), hid) + z('xHaufen') + dag('L', RL) + dag('R', RR) + part('scrap', o.fetzen, hid) + z('xVor')
     + part('mnd', form('M111 158.6 Q114 154.6 117.6 155.6 Q120 152.6 123 155 Q127.4 154.6 130 158.6 Q121 160.6 111 158.6Z', '#3b3a48', sd('M121 150 V164 H134 V150Z', .3) + L('M114 157 Q116 156 118 156.6', '#6a6a80', 1, .7), 1.6), hid)
     + [...Array(20)].map((_, i) => part('sm' + i, o.rauch(i), hid)).join('') + part('deye', o.deye || augen(o.auge, 12), hid) + part('spark', F('M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z', '#fff') + L('M-7 -8 L-11 -13 M7 -7 L12 -11 M2 9 L4 15 M-8 6 L-13 9', o.auge, 1.6), hid);
   return m.replace(/ID_/g, id); };
@@ -264,8 +264,168 @@ skin('assassin_s3', () => bau('nb3', {...opt, xHaufen:part('haufen', haufen, hid
       if(s){ const [q, st] = STERN[[0, 18, 1, 20, 4, 3, 16, 2, 19, 15][j] % STERN.length], a0 = on(T['cape' + q], st), t = (z - 1.35 - j * .15) / (1.05 + .5 * r(1)), k = t > 0 && t < 1 ? Math.sin(Math.PI * Math.pow(t, .6)) * (1 - .25 * Math.max(0, Math.sin(t * 26))) : 0; T['sm' + i] = {p:[0, 0], P:[a0[0] + (r(2) - .5) * 26 * e01(t), Math.min(150, a0[1]) - 58 * (1 - (1 - e01(t)) ** 2)], a:70 * e01(t) * (r(3) > .5 ? 1 : -1), sx:Math.max(.05, k * .75), sy:Math.max(.05, k * .75), op:k > .02 ? 1 : 0}; }
       else { const t = e01((z - TK - .12 - j * .03) / (.8 + .3 * r(1))), k = 1 - (1 - t) ** 2, x = j % 2 ? 18 + 26 * r(6) : 92 + 24 * r(6); T['sm' + i] = {p:[0, 0], P:[x + (x - 66) * .34 * k, 148 - 22 * r(2) - 26 * k * (.4 + r(4))], a:(r(5) - .5) * 60 * k, sx:.3 + .5 * k, sy:.28 + .44 * k, op:t > 0 && t < 1 ? .6 * Math.sin(Math.PI * Math.pow(t, .7)) : 0}; } } }}); }
 
+/* =====================================================================================================================
+   4 Thema: Zero-Day. Cyber-Ninja aus schwarzem Kunststoff: Helm mit Leuchtvisier (die Augen sind eine Anzeige), auf dem Ruecken ein riesiger Wurfstern als Generator, leuchtender Schal, der am Ende in Bildpunkte zerfaellt, Klingen aus Licht.
+   Lose Teile: stern Wurfstern (dreht sich), sna seine Aufnahme mit Kabeln, tail Schalende, lk* alles, was leuchtet (geht im Tod aus), lkL/lkR Licht der Klingen, lad Ladebalken, lb sein Fuellstand, lf Fehlerbild.
+   Tod: Stoerbild, er kniet und startet neu, der Balken bleibt kurz vor dem Ende stehen, alles erlischt, abgeschaltet sinkt er in sich zusammen, der Stern faellt vom Ruecken
+   ===================================================================================================================== */
+{ const K0 = '#0f1017', K1 = '#1e212d', K2 = '#343a4d', K3 = '#59637f', K4 = '#93a2c4', NE = '#28e8ff', NEl = '#e2feff', NEd = '#0a7ea6', S1 = '#ffd21e', S2 = '#e09a0a', S3 = '#9a5406', S0 = '#fff3a0';
+const ne = (d, w = 2.4) => L(d, NE, w + 6.4, .1) + L(d, NE, w + 3.2, .2) + L(d, NE, w) + L(d, NEl, n(w * .36));
+const lk = (k, s) => part('lk' + k, s);
+const VI = 'M56.6 38.4 Q80 30.6 105.6 36.6 L105.4 52.4 Q103.6 60.6 95 62.4 L85 60.8 L79.4 64.4 L73 61.4 L64.6 61.4 Q56.4 57 55.4 47.6Z';
+const led = (c, r) => EY.map(([x, y], i) => { const m = i ? 1 : -1, X = d => n(x + d * m); return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#ID_G)"/>` + F(`M${X(-6.6)} ${n(y + 2)} L${X(-3)} ${n(y - 2.6)} L${X(8.4)} ${n(y - 5.6)} L${X(7.6)} ${n(y + 1)} L${X(3)} ${n(y + 4.4)} L${X(-4.4)} ${n(y + 4.4)}Z`, c) + F(`M${X(-3)} ${n(y + 1.4)} L${X(5.4)} ${n(y - 2)} L${X(4.4)} ${n(y + 1.4)} L${X(1.4)} ${n(y + 2.6)} L${X(-2.6)} ${n(y + 2.8)}Z`, '#fff'); }).join('');
+/* Wurfstern: vier breite Klingen mit je einer leuchtenden Schneide */
+const ST = [13, 62], bl4 = f => [0, 90, 180, 270].map(a => at(0, 0, a, 1, f)).join('');
+const stern = C(0, 0, 9, K1) + bl4(form('M-13 -3 Q-12 -22 6 -42 Q6.4 -24 17 -10 L4 4Z', g('t'), F('M6 -46 Q-1 -22 1 5 H22 V-46Z', '#39415a', .8) + L('M-9.6 -9 Q-8 -22 1.4 -33', '#eef3ff', 1.8, .7), 2.4)) + lk('S', bl4(F('M5.4 -38 Q6.4 -23.4 15.4 -10.6 L11 -7.4 Q3.4 -19 3.8 -33Z', NE) + L('M6 -30 Q7.4 -20 12.4 -11.4', NEl, 1.3)));
+const kabel = (d, c) => L(d, LN, 7.4) + L(d, c, 4) + L(d, '#fff', 1, .4);
+const sna = kabel('M12 58 Q18 32 46 40', K3) + kabel('M16 64 Q24 48 46 54', S2) + C(...ST, 10.4, K2, 2.3) + L('M5.4 59 Q7 54.6 12 53.8', K4, 1.5, .8) + lk('N', ne(`M${ST[0] - 5} ${ST[1]} a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0`, 2.6));
+/* Schalende: laeuft in Bildpunkte aus */
+const tail = form('M50 84 Q34 88 20 98 Q8 105 -4 104 V109 H-9 V115 H-14 V122 H-8 V128 H-2 V133 H6 Q24 130 38 116 Q46 106 60 102Z', g('s'), F('M56 97 Q38 102 26 112 Q12 122 -16 121 V136 H62Z', S2) + F('M58 101 Q42 107 32 117 Q20 128 -2 130 V138 H62Z', S3, .7) + L('M46 89 Q34 93 22 102 Q12 109 1 110', S0, 2, .75), 2.3)
+  + P('M-19.4 105 h5.6 v5.6 h-5.6Z M-20.4 125.4 h5 v5 h-5Z', S1, 1.8) + P('M-26 115.6 h4 v4 h-4Z', S2, 1.6);
+const platte = (d, licht, o = '') => form(d, g('p'), o + L(licht, K4, 1.5, .7), 2.3);
+const pix = (i, a, b) => F([[-9, -5, 7], [1, -9, 5], [5, 0, 8], [-6, 5, 5], [-13, 3, 3], [9, -8, 3]].map(([x, y, s], j) => (j + i) % 3 ? `M${x} ${y} h${s} v${s} h${-s}Z` : '').join(''), a) + F([[-3, -2, 5], [9, 8, 4], [-12, -9, 4]].map(([x, y, s], j) => (j + i) % 2 ? `M${x} ${y} h${s} v${s} h${-s}Z` : '').join(''), b);
+const opt = {glow:['#9af6ff', '#12b8e8'], auge:'#8ff8ff', klinge:[[0, '#ffffff'], [.4, '#7df4ff'], [1, '#0fb4e6']], g:'#262a38', gl:'#474f66',
+  defs:grad('ID_t', [[0, '#c3cde4'], [1, '#6d7894']]) + grad('ID_p', [[0, K3], [.42, K2], [1, K1]]) + grad('ID_h', [[0, '#4d566f'], [.4, '#262a38'], [1, '#12141d']]) + grad('ID_s', [[0, '#ffe452'], [1, '#f5b410']]) + grad('ID_V', [[0, '#0b3a4c'], [.55, '#04161f'], [1, '#02080d']]) + grad('ID_l', [[0, '#465069'], [1, '#232837']]),
+  dunst:i => F([[-9, -4, 4], [2, -3, 3], [9, -5, 3]].map(([x, y, s]) => `M${x} ${y} h${s} v${s} h${-s}Z`).join(''), i % 2 ? NEd : K3),
+  rauch:i => pix(i, i % 3 ? '#1b2130' : K3, i % 2 ? NE : '#2a3a52'),
+  cape0:'', cape2:'', cape1:'', xCape:part('stern', at(...ST, 0, 1, stern)) + part('sna', sna) + part('tail', tail),
+  bein:{tr:g('l'), sk:g('l'), r:[9.4, 7.8, 7.6, 6.4], thIn:q => L(`M${q(.06, .56)} L${q(.6, .56)}`, K4, 1.4, .6),
+    sh:(k, a, s) => at((k[0] * 2 + a[0]) / 3, (k[1] * 2 + a[1] - 1) / 3, Math.atan2(a[1] - k[1], a[0] - k[0]) / HR.R - 90, 1, form('M-7.6 -13 Q0 -18 7.6 -13 L8.4 -5 L5.6 10 L0 14 L-5.6 10 L-8.4 -5Z', g('p'), F('M1 -20 V16 H10 V-20Z', K0, .4) + L('M-8.6 -5 L0 -1.6 L8.6 -5', LN, 1.5) + L('M-4.8 -12 Q-1 -14 3 -13', K4, 1.5, .8), 2)),
+    foot:(x, y, s) => form(`M${x - 6.8} ${y - 6.4} L${x + 6} ${y - 6.8} Q${x + 8} ${y - 2} ${x + 13} ${y - .4} Q${x + 20} ${y + 1} ${x + 22} 157 H${x - 8.6} Q${x - 9} ${y} ${x - 6.8} ${y - 6.4}Z`, g('p'), F(`M${x - 12} ${y + 3.2} H${x + 24} V160 H${x - 12}Z`, K0) + L(`M${x + 11} ${y - 2} L${x + 9.6} ${y + 3.4}`, LN, 1.6) + L(`M${x - 4} ${y - 3.6} H${x + 4}`, K4, 1.4, .7), 2.2) + lk('f' + s, ne(`M${x - 5} ${y + 4.6} H${x + 17}`, 1.9))},
+  torso:form('M44 80 Q51 71 68 71 Q84 71 89 80 Q88 97 78 112 Q60 119 44 111 Q39 95 44 80Z', g('l'), F('M42 96 Q62 104 86 95 L83 101 Q62 109 42 102Z', K3) + F('M74 68 Q82 92 70 118 H98 V68Z', K0, .5) + L('M42 95.4 Q62 103.6 86 94.6 M42 102 Q62 109.4 84 101', LN, 1.4), 2.3)
+    + form('M42.4 103.6 Q61 112 82 103.2 L80.8 111.4 Q61 119.6 43 111.8Z', K2, F('M66 102 V122 H84 V102Z', K0, .5) + L('M45 106.4 Q53 109.6 58 110', K4, 1.4, .7), 2) + P('M57 106.4 L69 106 L71.6 112 L68.6 118 L57.6 118.4 L54.6 112.6Z', K1, 1.9) + lk('B', ne('M59.6 112.4 H66.6', 2.8)),
+  bag:form('M74 107 L85 104 L87.4 116 L83 121 L76 121.6Z', g('p'), F('M81 102 V124 H90 V102Z', K0, .45) + L('M73 112.6 L87 109.6', LN, 1.5), 1.9),
+  sk0:platte('M44.6 101 Q31 113 21 130 L27 139.6 L45 136 Q54 121 58 107.4Z', 'M43.4 107 Q33 117 26 129', F('M52 100 Q48 124 40 142 H64 V100Z', K0, .5)) + lk('0', ne('M25.4 130.4 L29.4 136 L42.6 133.2', 2.4)),
+  sk1:platte('M66 108.4 Q76 102 84 106 Q93 116 97.6 131 L87 138 L79.6 131Z', 'M82.6 109 Q89 117 93 128', F('M64 104 L84 140 H74Z', K0, .4)) + lk('1', ne('M94 130 L87.4 134.4 L83 130.4', 2.4)),
+  arm:(a, b, s) => seg(a, b, 8.2, 7, K2, {sh:s === 'L' ? 1 : 0, so:.3, in:q => L(`M${q(.05, .5)} L${q(.8, .5)}`, K4, 1.4, .5)}),
+  fore:(a, b, s) => seg(a, b, 7.4, 6.6, K1, {join:1, sh:s === 'R' ? -1 : 1, so:.2, in:q => F(`M${q(.14, 1.5)} L${q(.3, 0)} L${q(.14, -1.5)} L${q(1.5, -1.5)} L${q(1.5, 1.5)}Z`, K3) + F(`M${q(.3, 0)} L${q(.14, -1.5)} L${q(1.5, -1.5)} L${q(1.5, 0)}Z`, K2) + L(`M${q(.14, 1.4)} L${q(.3, 0)} L${q(.14, -1.4)}`, LN, 1.7)}),
+  /* Schulterplatte: zwei harte Flaechen, unten eine leuchtende Kante */
+  lob:(q, s) => form(`M${q(-10, -6)} L${q(-3, -13)} L${q(12, -12.6)} L${q(20, -5)} L${q(17.6, 10)} L${q(4, 13)} L${q(-9, 9.6)} Q${q(-13, 1)} ${q(-10, -6)}Z`, g('p'), F(`M${q(-14, 2)} L${q(6, -1)} L${q(22, 2)} L${q(20, 18)} L${q(-14, 18)}Z`, K1, .75) + F(`M${q(-1, -16)} L${q(4.6, -16)} L${q(4.6, 16)} L${q(-1, 16)}Z`, S1) + F(`M${q(-1, 0)} L${q(4.6, 0)} L${q(4.6, 16)} L${q(-1, 16)}Z`, S2) + L(`M${q(8, -9)} L${q(12, -9)}`, K4, 1.6, .8), 2.3),
+  mant:form('M33 85 Q31 73 45 67.6 Q67 62 89 67 Q104 72 102.6 84 Q100 94 84 97 Q64 102 47 96.6 Q35 93 33 85Z', g('s'), F('M32 84 Q46 93 68 93 Q90 92 104 80 V104 H30Z', S2) + F('M40 92 Q58 98.6 78 96 Q92 93 100 87 V104 H36Z', S3, .75) + F('M44 78 Q60 87 78 86 Q92 84 98 76 Q96 88 78 90.6 Q56 91 44 78Z', S3, .8) + L('M39 80 Q41 74 49 71.4 M42 86 Q54 91.6 68 91.4', S0, 2, .75) + L('M96 82 Q90 88 80 90', S0, 1.5, .5), 2.4),
+  /* Heckflosse, Nackenschutz aus drei Lamellen, Helmschale, Stirnplatte mit Sternzeichen */
+  head:form('M74 11 Q52 1 30 4 Q39 13 41 27 L52 30Z', g('p'), F('M30 4 Q46 12 50 30 L38 28Z', K0, .5) + L('M38 6.6 Q50 6 62 10.4', K4, 1.6, .8), 2.3)
+    + form('M46 86 Q32 88 21 80 L24.4 72 Q22 70 23.4 61.6 L30 61 Q28 56 31 48 L56 44 L66 84Z', g('p'), F('M20 82 Q36 88 60 80 V94 H20Z', K0, .4) + L('M23 71.4 Q34 77.4 52 73 M28.6 60.6 Q38 65 52 60', LN, 1.9) + L('M26 77 Q34 81 44 80 M28 66.6 Q34 70 42 69.6', K4, 1.5, .7), 2.3)
+    + form('M46 80 Q34 66 35.6 46 Q39 22 60 12.4 Q78 4.6 94 12 Q106.6 21 108 42 Q108.6 66 97 81 Q70 91 46 80Z', g('h'), F('M35 58 Q40 72 58 74 L54 90 H34Z', K0, .5) + F('M92 6 Q104 24 104 40 H114 V6Z', K0, .5) + F('M42 41 Q46 24 62 16.4 Q74 11.4 84 12.6 Q66 18 57 29 Q51 36 49 45Z', '#7a87a8', .55), 2.5)
+    + form('M56 37 Q55 27 61 21.6 Q80 15 98.6 20.6 Q104 27 105 35.4 Q80 28.6 56 37Z', g('p'), F('M84 14 Q88 24 88 36 H110 V14Z', K0, .4) + L('M60.4 30.6 Q61.6 26.4 64.4 24.4', K4, 1.6, .8), 2.1) + F('M81 17.6 L83.2 23 L88.8 25.4 L83.2 27.6 L81 33 L78.8 27.6 L73.2 25.4 L78.8 23Z', S1)
+    /* Kinnmaske mit Mundanzeige */
+    + form('M52 58 Q66 60 72.6 62.4 L79.4 66 L86 62 Q96 62.6 106.6 56 Q106 72 96 82.6 Q88 87.6 79 87.4 Q62 87 54 78 Q50 68 52 58Z', g('p'), F('M88 58 Q92 72 84 92 H112 V54Z', K0, .42) + L('M56 66 Q57 75 64 81', K4, 1.6, .7), 2.2)
+    + form('M66 69.4 L92.6 68.6 L89.4 78.4 Q79.4 82.6 70 79Z', '#05080e', L('M72.6 67 V84 M79.4 67 V84 M86.2 67 V84', K2, 1.3) + part('grin', F('M66 69 H93 V82 H66Z', '#04222e') + F('M67.6 70 h5 v2.6 h3.4 v2.6 h7 v-2.6 h3.4 v-2.6 h5 v3.4 h-3 v3 h-4.4 v2.6 h-9 v-2.6 h-4.4 v-3 h-3Z', NE), hid), 1.8)
+    + form(VI, 'url(#ID_V)', F('M54 30 H78 L66 66 H54Z', '#3fd6f0', .1) + part('eyes', led(NE, 12)) + part('lid', F('M54 30 H108 V66 H54Z', '#04161f') + L('M64.6 53 L77 51.4 M81.6 51.4 L94 52.6', NE, 2.6), hid)
+      + part('lad', F('M54 30 H108 V66 H54Z', '#04161f') + L('M64 48.6 H96 V56 H64Z', NE, 1.7), hid) + part('lb', F('M66.4 50.6 H93.6 V54 H66.4Z', NEl), hid) + part('lf', F('M54 30 H108 V66 H54Z', '#2a0410') + L('M66 45.6 L74.6 54.4 M74.6 45.6 L66 54.4 M83.4 45.2 L92 54 M92 45.2 L83.4 54', '#ff3b5c', 3.4), hid), 2.3)
+    + lk('V', ne('M58.4 40.6 Q80 33.6 103.4 38.8', 2.2))
+    + C(46.4, 52, 8.6, K2, 2.2) + L('M41.4 49 Q43 46 46 45.6', K4, 1.4, .8) + lk('O', ne('M42.8 52 a3.7 3.7 0 1 0 7.4 0 a3.7 3.7 0 1 0 -7.4 0', 2.2)),
+  deye:led(NE, 13),
+  /* Lichtklinge: der Griff liegt in der Faust, das Licht tritt aus dem Kragen aus */
+  dolch:id => part('kl' + id, EL(.4, 31, 17, 33, 'url(#ID_G)') + form('M-3.8 9 L-4.2 43 L2.4 53.4 L4.6 47 V9Z', g('B'), F('M-1.8 6 L-2 42 L1.6 48 L2 6Z', '#ffffff', .9) + part('sh' + id, L('M-3 14 V38', '#fff', 1.4, .9), {op:.35}), 1.8))
+    + form('M-3 -13 L3 -13 L3.6 7 H-3.6Z', K1, L('M-4 -7 H4 M-4 -3 H4', K3, 1.4), 1.8) + form('M-7.4 4.4 L7.4 4.4 L5.8 11 L2.4 13.4 L-2.6 13.4 L-5.8 11Z', g('p'), F('M0 2 V16 H10 V2Z', K0, .5), 1.8) + P('M-4.2 -15.2 H4.2 L3.4 -10.8 H-3.4Z', K3, 1.7),
+  fetzen:''};
+/* ---------- Tod: Neustart scheitert ---------- */
+const TD = B.clips.death, vor = (k, t, ...z) => [...TD.tr[k].filter(q => q[0] < t), ...z], AUS = 2.86, RN = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1, e01 = x => Math.max(0, Math.min(1, x));
+const tod = {...TD, D:4.7, ev:[[.98, 'stab'], [1.02, 'thud'], [1.7, 'clank'], [2.42, 'smoke'], [AUS, 'lightoff'], [3.2, 'thunk']], tr:{...TD.tr,
+  hx:vor('hx', 1.5, [1.3, 4], [2.3, 2, 's'], [2.8, 2], [3.24, 3, 'i'], [4.7, 3]), hy:vor('hy', 1.25, [1.3, 23.6], [2.3, 15, 's'], [2.8, 15], [3.2, 32, 'i'], [3.32, 30.4, 'o'], [3.46, 32], [4.7, 32]), tw:vor('tw', 1.5, [1.3, 13], [2.3, 2, 's'], [2.8, 2], [3.24, 21, 'i'], [3.4, 19, 'o'], [3.6, 21], [4.7, 21]),
+  hd:vor('hd', 1.4, [1.25, 11], [1.5, 13], [2.3, -7, 's'], [2.8, -7], [3.2, 13, 'i'], [3.34, 22, 'o'], [3.6, 19], [4.7, 19]), hdy:[[0, 0], [2.8, 0], [3.3, 3], [4.7, 3]],
+  lx:vor('lx', 1.5, [2.8, 12], [3.16, 16, 'i'], [4.7, 16]), ly:vor('ly', 1.2, [2.8, 29.6], [3.16, 72, 'i'], [4.7, 72]), la:vor('la', 1.4, [2.8, 166], [3.2, 78, 'i'], [4.7, 78]),
+  rx:vor('rx', 1.5, [2.3, 4, 's'], [2.8, 4], [3.22, 12, 'i'], [4.7, 12]), ry:vor('ry', 1.5, [2.3, 2, 's'], [2.8, 2], [3.22, 7, 'i'], [4.7, 7]),
+  nar:0, eoff:[[0, 0], [1.1, 0], [1.12, 1, 'h'], [4.7, 1]], fade:0, deye:0, smk:0, scr:0, spread:0, moff:[[0, 0], [1.1, 0], [2, 1], [4.7, 1]], dth:1, zt:[[0, 0], [4.7, 4.7, 'l']], dreh:[[0, 0], [1.2, 0], [2.4, 720, 'i'], [4.7, 720]]}};
+const LK = ['S', 'N', 'B', '0', '1', 'fR', 'fL', 'V', 'O'];
+skin('assassin_s4', () => bau('nb4', opt), {clips:{death:tod, whet:{...B.clips.whet, tr:{...B.clips.whet.tr, dreh:[[0, 0], [1, 0], [2.6, 540, 's'], [4.6, 720, 'o']]}}, twirl:{...B.clips.twirl, tr:{...B.clips.twirl.tr, dreh:[[0, 0], [.4, -40], [1.7, 360, 's'], [3.6, 360]]}}}, lag:{wehe:{src:c => (c.hx || 0) * 1.2 + (c.tw || 0) * .7, w:5.6, z:.3, g:1.3}},
+  extra(T, c, v){ const p = c.ph * W2, H = T.torso, z = v('zt'), dth = v('dth'); haengt(T, [77, 107], [80, 122]);
+    T.stern = {p:ST, P:on(H, ST), a:H.a + 90 * c.ph + v('dreh')}; T.sna = {p:[50, 80], P:on(H, [50, 80]), a:H.a};
+    /* der Schal legt sich auf den Boden, statt hindurchzuhaengen */
+    const q = on(H, [50, 88]); T.tail = {p:[50, 88], P:q, a:H.a * .3 + kl(v('wehe') * .9, 14) + 2.4 * Math.sin(p - 1.4), k:3 * Math.sin(p - 2.2), sy:Math.max(.42, Math.min(1, (152 - q[1]) / 48))};
+    for(const k of LK) T['lk' + k] = {op:1}; for(const k of ['klL', 'klR']) T[k] = {op:1}; for(const k of ['lad', 'lb', 'lf']) T[k] = {op:0};
+    if(!dth) return;
+    const st = Math.floor(z * 15), rn = k => RN(st, k), feh = z >= 2.36 && z < AUS, an = z < 1.1 ? 1 : z < 1.26 ? .1 : z < 2.36 ? .35 + .4 * e01((z - 1.4) / .8) - .2 * (rn(1) > .7) : feh ? (rn(2) > .4 ? 1 : .15) : 0;
+    for(const k of LK) T['lk' + k].op = an; for(const k of ['klL', 'klR']) T[k].op = z < 2.36 ? 1 : feh ? (rn(4) > .45 ? 1 : .4) : 0;
+    /* Anzeige: Augen aus, Ladebalken laeuft, stockt, Fehler, dunkel; am Ende blinkt noch zweimal ein Strich */
+    T.lad.op = z >= 1.3 && z < 2.36 ? 1 : 0; T.lf.op = feh ? 1 : 0; const f = Math.floor(e01((z - 1.36) / .72) ** 1.4 * 12) / 14, bl = z > 3.5 && z < 3.74 || z > 3.98 && z < 4.22; T.lb = {p:[66.4, 54], P:[66.4, 54], a:0, sx:bl ? .3 : Math.max(.01, f), sy:bl ? .7 : 1, op:T.lad.op || bl ? 1 : 0};
+    /* Stoerbild: ruckt seitlich */
+    const dx = feh ? [5, -4, 3, -6, 2, 0][st % 6] : z > 1.08 && z < 1.24 ? [2, -2][st % 2] : 0; T.fig = {p:[66, 157], P:[66 + dx, 157], a:0, k:feh ? [-3, 2, 4, -2][st % 4] : 0, op:1};
+    /* der Stern loest sich vom Ruecken, kippt und liegt flach */
+    if(z > AUS){ const u = e01((z - AUS - .06) / .42), e = u * u, S0 = T.stern, n1 = z - AUS - .48, w = n1 > 0 ? Math.exp(-7 * n1) * Math.sin(20 * n1) : 0; T.stern = {p:ST, P:[S0.P[0] - (S0.P[0] + 1) * u, S0.P[1] + (145 - S0.P[1]) * e - Math.abs(w) * 4], a:((S0.a + 45) % 90 - 45) * (1 - u), sx:1, sy:1 - .7 * e + w * .06}; T.tail.a -= 6 * u; }
+    for(let i = 0; i < 20; i++){ const t0 = i < 7 ? 1.02 + i * .03 : 2.36 + (i % 13) * .036, t = (z - t0) / (.3 + .3 * RN(i, 1)), g2 = Math.floor(t * 6) / 6; T['sm' + i] = {p:[0, 0], P:[(i % 2 ? 4 + RN(i, 2) * 38 : 92 + RN(i, 2) * 30) + (RN(i, 3) - .5) * 30 * g2, 34 + RN(i, 4) * 104 - 14 * g2], a:0, sx:.4 + .7 * RN(i, 5), sy:.4 + .7 * RN(i, 5), op:t > 0 && t < 1 ? (t < .6 ? 1 : .5) : 0}; }
+  }}); }
+
+/* =====================================================================================================================
+   5 Thema: Still Life with Blades. Gottesanbeterin: dreieckige Maske mit grossen Mandelaugen (darin glimmen die schmalen Augen), lange Fuehler, Blattkragen, Fluegeldecken als Mantel, darunter Schaufluegel mit Augenfleck, Sicheln mit Fangzaehnen.
+   Lose Teile: fu0/fu1 Fuehler, sf0/sf1 Schaufluegel (Drohgebaerde), ko* Blattkokon (nur Tod).
+   Tod: er faltet die Klingen wie zum Gebet, die Fluegel schliessen sich um ihn zu einem Blatt, die Augen verloeschen im Spalt, das Blatt welkt
+   ===================================================================================================================== */
+{ const G0 = '#12301f', G1 = '#1f5a2c', G2 = '#3f9436', G3 = '#74c243', G4 = '#c3ec7a', GO = '#f2b632', GOl = '#ffe696', GOd = '#97600f', RO = '#e8487e', ROl = '#ffa9c0', ROd = '#8c1c4c', DK = '#2c1c33', DKl = '#5c3f66', CR = '#f5f0cf';
+/* Blatt von A nach Z: Rand rechts/links gebaucht, Mittelrippe, wenige Seitenadern; quadratische Kurven */
+const blatt = (d, f, rippe, adern, schatten, sw = 2.3) => form(d, f, (schatten ? F(schatten, G0, .42) : '') + L(adern, G1, 1.6, .75) + L(rippe, G1, 4) + L(rippe, G4, 2), sw);
+const AL = 'M73 53 Q71.4 33 57 26.6 Q42 23.4 39.4 38 Q39.4 55 53.6 61.6 Q67.6 65.4 73 53Z', AR = 'M84.6 52.4 Q86.4 32.4 98.6 26 Q110.6 23 111.4 36.6 Q110 53.4 98 60.6 Q87.4 64.4 84.6 52.4Z';
+/* schmale Glutaugen in den Mandeln */
+const glut5 = r => [[60, 48, -1], [96.4, 47, 1]].map(([x, y, m]) => { const X = d => n(x + d * m); return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#ID_G)"/>` + F(`M${X(-9)} ${n(y + 4.4)} Q${X(-2)} ${n(y - 3)} ${X(8.6)} ${n(y - 6.4)} Q${X(6)} ${n(y + 3)} ${X(-1)} ${n(y + 5)} Q${X(-5)} ${n(y + 5.8)} ${X(-9)} ${n(y + 4.4)}Z`, '#ffe98a') + F(`M${X(-4)} ${n(y + 2.6)} Q${X(0)} ${n(y - .6)} ${X(5)} ${n(y - 2.8)} Q${X(3)} ${n(y + 2)} ${X(-4)} ${n(y + 2.6)}Z`, '#fff'); }).join('');
+const fuehler = d => form(d, G2, '', 1.9);
+/* Schaufluegel mit Augenfleck: Drehpunkt oben innen */
+const fleck = (x, y, r, a) => at(x, y, a, r / 10, EL(0, 0, 11, 11, '#fff6c8') + EL(0, 0, 9, 9, GO) + EL(.6, .4, 6.4, 6.6, ROd) + EL(.8, .8, 4, 4.2, '#1a0a1c') + F('M-3 -1.6 Q-2.4 -5 1.6 -5 Q-1 -3.8 -1.2 -.8Z', '#fff'));
+const opt = {glow:['#fff0a0', '#ffb21e'], auge:'#ffe98a', klinge:[[0, '#fff6cf'], [.45, '#f5c74a'], [1, '#c07a14']], g:'#33213b', gl:'#5c3f66',
+  defs:grad('ID_c', [[0, '#a4dc58'], [.4, '#5fb23e'], [1, '#2a7434']]) + grad('ID_k', [[0, '#4b9a3a'], [1, '#1b4f2b']]) + grad('ID_m', [[0, '#c9ef82'], [.5, '#86cc4a'], [1, '#479d3c']]) + grad('ID_r', [[0, '#ffc2cf'], [.5, '#f0688f'], [1, '#c42c66']]) + grad('ID_V', [[0, '#3a1430'], [.6, '#180a1c'], [1, '#0a040e']]) + grad('ID_o', [[0, GOl], [.5, GO], [1, '#b97a16']]) + grad('ID_d', [[0, '#4c3357'], [1, '#22142a']]),
+  dunst:i => at(0, 0, i * 40, .5, F('M-10 0 Q-3 -7 10 0 Q-3 7 -10 0Z', i % 2 ? G2 : G3)),
+  rauch:i => form(['M-14 2 Q-6 -10 14 -5 Q8 8 -14 2Z', 'M-13 -3 Q0 -11 13 3 Q-1 10 -13 -3Z', 'M-12 5 Q-10 -8 12 -7 Q8 7 -12 5Z'][i % 3], [G3, G2, '#a4dc58', i % 2 ? RO : G3][i % 4], L(['M-12 1.6 Q0 -2 12 -4.4', 'M-11 -2.4 Q0 -2 11 2.4', 'M-10 4 Q0 -1 10 -6'][i % 3], G1, 1.6), 1.6),
+  cape0:blatt('M50 78 Q24 80 4 104 Q-12 124 -15 146 Q4 146 22 137 Q46 122 62 88Z', g('c'), 'M54 83 Q28 98 8 124 Q-4 138 -13 145', 'M34 97 Q22 97 11 102 M22 109 Q10 111 0 116 M12 120 Q2 123 -8 129 M31 100 Q31 114 26 130 M19 113 Q18 124 13 137', 'M62 84 Q36 104 14 134 L-15 148 L30 150 L66 96Z'),
+  cape2:blatt('M70 80 Q98 80 112 104 Q121 124 118 147 Q104 144 94 134 Q78 116 66 88Z', g('k'), 'M74 86 Q96 104 107 126 L116 143', 'M92 102 Q101 101 109 104 M102 117 Q110 116 117 119 M93 105 Q92 116 93 128', 'M70 80 Q96 108 116 146 L90 140 L60 90Z'),
+  cape1:form('M50 84 Q42 116 36 141 Q50 150 62 152 Q76 150 88 141 Q84 112 80 84Z', '#4a1630', F('M60 90 L58 156 H68 L68 90Z', '#2a0a1c', .7), 2.2),
+  xCape:part('sf0', form('M58 94 Q44 58 22 34 Q8 26 -4 36 Q-6 46 -16 52 Q-14 64 -21 74 Q-14 84 -16 96 Q-4 100 2 110 Q32 116 58 94Z', g('r'), L('M54 90 Q36 62 6 44 M54 91 Q28 70 -10 62 M54 93 Q26 84 -12 84 M54 95 Q30 98 4 102', ROd, 1.8, .55) + L('M22 34 Q8 26 -4 36 Q-6 46 -16 52 Q-14 64 -21 74 Q-14 84 -16 96 Q-4 100 2 110', '#ffe0e6', 5, .6) + fleck(5, 64, 13.5, -10), 2.3), hid) + part('sf1', form('M76 92 Q86 58 106 36 Q118 26 130 36 Q132 46 141 52 Q138 64 144 74 Q137 84 138 96 Q126 100 120 110 Q96 114 76 92Z', g('r'), L('M80 88 Q96 62 120 44 M80 90 Q104 72 132 62 M80 92 Q106 86 134 84 M80 94 Q104 98 120 102', ROd, 1.8, .55) + L('M106 36 Q118 26 130 36 Q132 46 141 52 Q138 64 144 74 Q137 84 138 96 Q126 100 120 110', '#ffe0e6', 5, .6) + fleck(122, 65, 13, 10), 2.3), hid),
+  bein:{tr:g('d'), sk:g('d'), r:[9, 7.2, 7, 5.4], thIn:q => L(`M${q(.1, .6)} L${q(.7, .58)}`, DKl, 1.6, .9),
+    sh:(k, a, s) => at((k[0] * 5 + a[0] * 4) / 9, (k[1] * 5 + a[1] * 4 - 4) / 9, Math.atan2(a[1] - k[1], a[0] - k[0]) / HR.R - 90, 1, form('M-6 -10 Q0 -20 6.4 -10 Q8 0 5.6 11 L0 15 L-5.6 11 Q-8 0 -6 -10Z', g('c'), F('M1 -22 V18 H10 V-22Z', G0, .34) + L('M0 -14 V13', G1, 1.6), 2)),
+    foot:(x, y) => form(`M${x - 6} ${y - 7} L${x + 5.6} ${y - 7.4} Q${x + 8} ${y - 1} ${x + 14} ${y + .8} Q${x + 21} ${y + 1.6} ${x + 25} ${y - 2.4} Q${x + 26} ${y + 4} ${x + 20} 157 H${x - 6.6} Q${x - 9.4} 157 ${x - 8.4} ${y + 1}Z`, g('d'), F(`M${x - 12} ${y + 4.6} H${x + 28} V160 H${x - 12}Z`, '#150b1b') + F(`M${x - 12} ${y - 9} H${x + 10} V${y - 3.4} L${x} ${y - .6} L${x - 12} ${y - 3}Z`, GO) + L(`M${x - 12} ${y - 3} L${x} ${y - .6} L${x + 10} ${y - 3.6}`, LN, 1.4) + L(`M${x + 9} ${y + 1.4} Q${x + 14} ${y + 3} ${x + 19} ${y + 2.4}`, DKl, 1.5), 2.2)},
+  torso:form('M44 80 Q51 71 68 71 Q84 71 89 80 Q88 96 79 112 Q60 119 45 111 Q39 95 44 80Z', g('c'), F('M74 68 Q80 92 70 118 H98 V68Z', G0, .4) + L('M43 93 Q62 101 87 92 M43 101 Q62 109 84 100', G1, 2), 2.3)
+    + form('M42.4 103 Q61 111.4 82 102.6 L80.8 110.4 Q61 118.6 43 110.8Z', g('o'), L('M46 105.6 Q58 110 66 109.6', '#fff', 1.3, .6), 2) + form('M54 112 Q55 103 63 102.4 Q71 103 72 112 Q69 119.6 63 121 Q57 119.6 54 112Z', g('r'), F('M63 100 V124 H74 V100Z', ROd, .4) + L('M57.6 109 Q59 105.6 62 105', '#fff', 1.4, .7), 2),
+  bag:'',
+  sk0:blatt('M46 102 Q26 114 14 143 Q34 148 47 138 Q58 126 60 107Z', g('c'), 'M51 107 Q36 122 17 141', 'M41 115 Q33 117 26 122 M39 119 Q40 129 37 140', 'M58 104 Q44 126 17 143 L40 152 L64 130Z'),
+  sk1:blatt('M66 108 Q76 101 85 105 Q100 118 103 142 Q88 142 79 133 Q71 122 66 108Z', g('c'), 'M75 108 Q88 122 100 139', 'M86 119 Q92 119 97 122 M85 119 Q84 127 85 135', 'M68 104 Q84 124 102 142 L84 146 L62 112Z'),
+  arm:(a, b, s) => seg(a, b, 7.8, 6.6, G2, {sh:s === 'L' ? 1 : 0, so:.3, in:q => L(`M${q(.05, .5)} L${q(.8, .5)}`, G4, 1.6, .7)}),
+  /* Unterarm wie ein Fangbein: Dornen an der Unterseite */
+  fore:(a, b, s) => { const m = s === 'R' ? 1 : -1, l = Math.hypot(b[0] - a[0], b[1] - a[1]); return at(a[0], a[1], Math.atan2(b[1] - a[1], b[0] - a[0]) / HR.R, [1, m], [.12, .4].map(t => P(`M${n(l * t)} 4 L${n(l * t + 6.6)} 13.6 L${n(l * t + 8)} 4Z`, GO, 1.7)).join('')) + seg(a, b, 7.6, 5.8, G3, {join:1, sh:s === 'R' ? -1 : 1, so:.24, in:q => L(`M${q(0, -.5 * m)} L${q(.6, -.5 * m)}`, G4, 1.6, .8) + F(`M${q(.56, 1.5)} L${q(.56, -1.5)} L${q(1.5, -1.5)} L${q(1.5, 1.5)}Z`, GO) + L(`M${q(.56, 1.4)} L${q(.56, -1.4)}`, LN, 1.6)}); },
+  lob:q => form(`M${q(-10, -6)} Q${q(-4, -14)} ${q(8, -13)} Q${q(20, -10)} ${q(27, 2)} Q${q(17, 12)} ${q(4, 12.4)} Q${q(-13, 12)} ${q(-10, -6)}Z`, g('m'), F(`M${q(-12, 2)} L${q(27, 2)} L${q(20, 16)} L${q(-12, 16)}Z`, G1, .5) + L(`M${q(-6, 0)} L${q(25, 2)}`, G1, 3.6) + L(`M${q(-6, 0)} L${q(25, 2)}`, G4, 1.6) + L(`M${q(5, 0)} L${q(10, -9)} M${q(13, 1)} L${q(17, -6)}`, G1, 1.5, .7), 2.3),
+  /* Kragen aus Blaettern: hinten hoch, vorn drei Blaetter mit rosa Unterseite */
+  mant:form('M28 84 Q18 72 14 54 Q32 57 43 65 L94 64 Q106 60 121 57 Q116 76 104 87 Q90 95 68 95 Q44 95 28 84Z', g('r'), F('M30 56 Q38 80 67 94 Q98 82 108 54Z', ROd, .6) + L('M20 60 Q30 72 42 82 M114 63 Q106 74 96 82', ROd, 1.7, .6), 2.3)
+    + blatt('M24 78 Q36 74 50 80 Q62 88 67 104 Q50 107 38 99 Q27 91 24 78Z', g('m'), 'M27 80 Q48 86 64 101', 'M40 84 Q43 78.6 48 79.4 M50 90 Q56 86 59 88 M41 85 Q38 90 39 97 M51 91 Q48 97 49 104', 'M24 78 Q46 88 67 104 L40 106 L22 88Z')
+    + blatt('M108 76 Q96 74 84 80 Q71 88 67 104 Q82 106 94 98 Q105 90 108 76Z', g('m'), 'M105 78.6 Q85 86 70 101', 'M93 83 Q90 79 86 79.6 M84 89 Q78 86.6 76 89 M92 84 Q95 89 94 96 M83 90 Q86 96 84 103', 'M108 76 Q88 86 67 104 L94 104 L110 88Z') + EL(67, 95.6, 5, 5.4, 'url(#ID_o)', 1.9) + L('M64.4 94 Q65 92 67.4 91.8', '#fff', 1.2, .8),
+  head:part('fu0', fuehler('M61 24 Q56 6 40 1 Q20 -4 0 13 Q-1.6 11 1 8.6 Q20 -9 42 -4 Q61 1 68 22Z')) + part('fu1', fuehler('M85 22 Q87 5 99 -1.6 Q111 -6.6 123 2 Q124 4.4 121 4.4 Q110 -1.6 101 3 Q92.6 8 92 22Z'))
+    + form('M79 87 Q70.6 85 62.6 74 Q43 69 36 50 Q32 30 46 21 Q58 15 70 19.4 Q79 12 87.6 18.6 Q98 14.6 107 20.6 Q117.6 28 114 47 Q110 65 95.4 72.6 Q88 85 79 87Z', g('m'), F('M94 14 Q102 34 95 60 L84 92 H122 V10Z', G1, .36) + F('M34 54 Q46 70 64 73 L78 90 H36Z', G1, .3) + L('M58 21.6 Q64 20.4 68.6 22.6', '#fff', 2, .6), 2.5)
+    + form('M79 20.6 Q71.4 26 73.4 37 Q75.6 50 79.2 62 Q82.8 50 84.6 37 Q86 26 79 20.6Z', '#a4dc58', F('M79.2 18 V64 H92 V18Z', G2, .7), 1.8) + EL(79, 29.6, 2.9, 3.4, g('o'), 1.6)
+    /* Kiefer: zwei Haken, dazwischen glimmt das Grinsen */
+    + P('M72 80 Q72.4 88.6 78.6 91.6 Q79 87 77.6 82Z', GO, 1.7) + P('M86.4 79.6 Q86.4 88 80.4 91.6 Q79.6 87 81 82Z', GO, 1.7) + form('M69.4 75.4 Q74 73.6 79.2 69 Q84.4 73 89.4 74.6 Q88.4 81.4 83 84.6 Q79 86.2 75 84.8 Q70.2 81.8 69.4 75.4Z', '#6fb840', F('M79.2 66 V90 H94 V66Z', G1, .4) + part('grin', F('M69.6 74.4 Q79 80 89.4 74 Q86.6 82 79 82.6 Q72 82 69.6 74.4Z', '#1a0a1c') + L('M72 76.6 L75 79.6 L77 78 L79.6 81 L82.4 78 L84.4 79.4 L87 76.2', '#ffe98a', 1.7), hid), 1.9)
+    + P(AL, 'url(#ID_V)', 1) + P(AR, 'url(#ID_V)', 1) + `<clipPath id="ID_F"><path d="${AL} ${AR}"/></clipPath><g clip-path="url(#ID_F)">${F('M36 24 H66 L48 66 H36Z M84 22 H106 L92 64 H84Z', '#ff7fae', .13)}${part('eyes', glut5(14))}${part('lid', F('M34 20 H116 V68 H34Z', '#5fb23e') + L('M40 46 Q56 55 72 52 M86 51.6 Q100 54 111 44', G1, 2.6), hid)}${L('M43.4 41 Q44.6 32 52 30.6 M89.4 40 Q92 32.6 97.4 30.4', '#fff', 2.2, .5)}</g>` + L(AL, LN, 2.4) + L(AR, LN, 2.4),
+  deye:glut5(14),
+  dolch:id => at(0, 0, 0, id === 'L' ? [-1, 1] : 1, form('M-4 8 Q-11.6 17 -10.6 32 Q-9 46 1.6 54 Q0 48 -.6 42.6 L4 39.4 L-.8 35.6 L3.6 31.4 L-.4 27.6 L4.2 23.6 L1.6 19 Q2.6 13 4 8Z', g('B'), F('M-4 6 Q-13 16 -12 32 Q-9 48 1.6 55 Q-5.4 45 -6.6 32 Q-7 18 0 8Z', '#7cc344') + L('M-2.6 10 Q-8 20 -7 33 Q-5.6 42 -1.4 48', LN, 1.2, .7) + part('sh' + id, L('M-8.8 20 Q-10 28 -8.8 36', '#fff', 1.4, .9), {op:.35}), 2))
+    + form('M-2.8 -11 H2.8 V7 H-2.8Z', DK, L('M-3 -7 l6 2.4 M-3 -3.4 l6 2.4 M-3 .2 l6 2.4', DKl, 1.3), 1.7) + form('M-8 4 Q0 8 8 4 Q7.4 10.6 0 11.4 Q-7.4 10.6 -8 4Z', g('o'), F('M0 2 V14 H10 V2Z', GOd, .5), 1.8) + C(0, -12, 2.9, GO, 1.6),
+  fetzen:''};
+/* ---------- Tod: das Blatt ---------- */
+const koD = ['M70 158 Q40 157 25 128 Q14 96 33 62 Q47 38 64 18 Q78 58 76 100 Q76 138 70 158Z', 'M60 158 Q93 157 107 127 Q117 96 101 63 Q88 40 64 18 Q56 58 57 100 Q56 138 60 158Z'], koR = ['M66 156 Q44 118 63 24', 'M66 156 Q90 118 65 24'], koA = ['M52 128 Q38 124 28 112 M50 102 Q38 96 28 82 M54 74 Q46 68 40 56 M53 114 Q60 104 62 92', 'M79 128 Q92 124 104 112 M80 102 Q92 96 104 82 M75 74 Q86 68 92 56 M78 114 Q70 104 66 94 M79 86 Q72 78 68 68'];
+const ko = (i, f, d, l, s) => form(koD[i], f, F(i ? 'M100 40 Q104 110 62 158 H120 V40Z' : 'M20 96 Q36 140 72 158 H10Z', s, .4) + L(koA[i], d, 1.9, .8) + L(koR[i], d, 5) + L(koR[i], l, 2.4), 2.4);
+const spalt = 'M59 52 Q70 66 66 92 Q55 78 59 52Z';
+opt.xVor = part('ko0', ko(0, g('c'), G1, G4, G0) + part('kb0', ko(0, g('w'), '#5b3417', '#d9a85c', '#2c1509'), hid), hid) + part('ko1', ko(1, g('m'), G1, G4, G0) + part('kb1', ko(1, g('W'), '#5b3417', '#e6bb72', '#2c1509'), hid), hid) + part('koe', F(spalt, '#140812') + `<circle cx="62.6" cy="71" r="12" fill="url(#ID_G)"/>` + F('M58.6 69 Q62 68 66.6 71 Q63 74.6 60 73.4Z', '#ffe98a') + L(spalt, LN, 1.8), hid);
+opt.defs += grad('ID_w', [[0, '#c98a45'], [.5, '#9a5f2c'], [1, '#5e3519']]) + grad('ID_W', [[0, '#dba55a'], [.5, '#b0713a'], [1, '#6d3f1e']]);
+const TD = B.clips.death, vor = (k, t, ...z) => [...TD.tr[k].filter(q => q[0] < t), ...z], e01 = x => Math.max(0, Math.min(1, x)), so = x => { x = e01(x); return x * x * (3 - 2 * x); }, RN = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+const tod = {...TD, D:4.9, ev:[[1, 'thud'], [1.16, 'cross'], [1.7, 'whoosh'], [2.5, 'thunk'], [3.5, 'smoke']], tr:{...TD.tr,
+  hx:vor('hx', .9, [1, 2, 'i'], [2.4, 0], [4.9, 0]), hy:vor('hy', .9, [1, 24, 'i'], [1.12, 21.6, 'o'], [1.3, 23.4], [1.7, 24], [2.5, 34, 's'], [4.9, 34]), tw:vor('tw', .9, [1, 8, 'i'], [1.16, 5, 'o'], [1.7, 5], [2.5, 7], [4.9, 7]), hd:vor('hd', .9, [1, 10, 'i'], [1.2, 4], [1.55, -11, 's'], [1.9, -11], [2.5, 6, 's'], [4.9, 6]), hdy:[[0, 0], [1.7, 0], [2.5, 6], [4.9, 6]],
+  plL:0, rx:[[0, 0], [.16, -4, 'o'], [.5, -10], [1.16, 36, 's'], [4.9, 36]], ry:[[0, 0], [.16, -12, 'o'], [.5, -14], [1.16, -4, 's'], [4.9, -4]], ra:[[0, 0], [.16, 24], [.5, 40], [1.16, 184, 's'], [4.9, 184]], lx:[[0, 0], [.16, 6, 'o'], [.5, 6], [1.16, -13, 's'], [4.9, -13]], ly:[[0, 0], [.16, -14, 'o'], [.5, -12], [1.16, 26, 's'], [4.9, 26]], la:[[0, 0], [.16, -20, 'o'], [.5, -14], [1.16, -56, 's'], [4.9, -56]],
+  dRf:0, dRx:0, dRy:0, dRa:0, nar:[[0, 0], [.1, -.6], [.6, 0], [1.7, 0], [2.3, 1.4], [4.9, 1.4]], eoff:0, fade:0, deye:0, smk:0, scr:0, mnd:0, sp:0, spread:0, moff:[[0, 0], [1.6, 0], [2.6, 1], [4.9, 1]], fl:[[0, 0], [.16, .5, 'o'], [.8, 0], [4.9, 0]], falt:[[0, 0], [1.2, 0], [2.3, 1, 's'], [4.9, 1]], dth:1, zt:[[0, 0], [4.9, 4.9, 'l']]}};
+const FALL = [[30, 84, 1], [104, 72, -1], [92, 48, 1], [26, 118, -1]];
+skin('assassin_s5', () => bau('nb5', opt), {clips:{death:tod, whet:{...B.clips.whet, tr:{...B.clips.whet.tr, fl:[[0, 0], [1, 0], [1.5, 1, 'b'], [3.1, 1], [3.8, 0, 's'], [4.6, 0]]}}}, lag:{wehe:{src:c => (c.hx || 0) * 1.1 + (c.tw || 0) * .7 + (c.hd || 0) * .5, w:6, z:.26, g:1.3}},
+  extra(T, c, v){ const p = c.ph * W2, w = kl(v('wehe'), 14), H = T.torso, f = v('fl'), q = v('falt'), z = v('zt'), zit = f > .9 ? 1.2 * Math.sin(c.ph * W2 * 24) : 0;
+    T.fu0 = {p:[64, 24], P:[64, 24], a:w * .5 + 2.6 * Math.sin(p - .6) - 26 * q + 10 * f, k:2.4 * Math.sin(p - 1.6), sy:1 - .5 * q}; T.fu1 = {p:[88, 22], P:[88, 22], a:w * .4 + 2.4 * Math.sin(p - 1.2) + 20 * q - 6 * f, k:2 * Math.sin(p - 2.2), sy:1 - .5 * q};
+    /* Drohgebaerde: Schaufluegel fahren hinter dem Mantel auf, die Fluegeldecken weichen zur Seite */
+    const g1 = Math.max(0, f); T.sf0 = {p:[56, 92], P:on(H, [56, 88]), a:-62 + 66 * g1 + zit, sx:.35 + .65 * g1, sy:.35 + .65 * g1, op:g1 > .02 ? 1 : 0}; T.sf1 = {p:[78, 92], P:on(H, [78, 88]), a:62 - 66 * g1 - zit, sx:.35 + .65 * g1, sy:.35 + .65 * g1, op:g1 > .02 ? 1 : 0};
+    T.cape0.a += 8 * f - 34 * q; T.cape2.a -= 6 * f - 20 * q; T.cape0.sx = (T.cape0.sx || 1) * (1 - .4 * q); T.cape2.sx = (T.cape2.sx || 1) * (1 - .4 * q);
+    for(const [k, e] of [['cape0', [[-15, 146], [22, 137], [4, 142]]], ['cape2', [[118, 147], [94, 134]]], ['sk1', [[103, 142], [79, 133], [90, 141]]]]){ const t = T[k]; for(let i = 0; i < 2; i++){ const y = Math.max(...e.map(m => on(t, m)[1])); if(y > 155.6) t.sy = Math.max(.2, (t.sy == null ? 1 : t.sy) * (155.6 - t.P[1]) / (y - t.P[1])); } }
+    for(const k of ['ko0', 'ko1', 'kb0', 'kb1', 'koe']) T[k] = {op:0}; if(!v('dth')) return;
+    /* zwei Blaetter wachsen vor ihm aus dem Boden und schliessen sich, dann welken sie */
+    const wel = so((z - 3.25) / 1.1), nb = z - 2.5, ruck = nb > 0 ? Math.exp(-6 * nb) * Math.sin(17 * nb) : 0;
+    for(const [i, m, t0] of [[0, -1, 1.62], [1, 1, 1.7]]){ const u = so((z - t0) / .8), s = Math.min(1, .02 + 1.1 * so((z - t0) / .62)) - .0 * u; T['ko' + i] = {p:[65, 158], P:[69, 158], a:m * (78 * (1 - u) + 2.4 * ruck + 3 * wel) + 3 * wel, sx:(.3 + .84 * u) * (1 - .12 * wel) * Math.min(1, s * 1.2), sy:s * (1 - .13 * wel) + .02 * ruck, k:-3.4 * wel, op:z > t0 ? 1 : 0}; T['kb' + i] = {op:wel}; }
+    const K1 = T.ko1, au = so((z - 2.46) / .2) * (1 - so((z - 3.05) / .3)), bz = z > 2.8 && z < 2.88 ? .1 : 1; T.koe = {p:[62.6, 72], P:on(K1, [62.6, 72]), a:K1.a, sx:Math.max(.02, au), sy:.6 + .4 * au * bz, op:au > .02 ? 1 : 0};
+    { const u = so((z - 1.85) / .55), G = {p:[62, 157], P:[62 + 8 * u, 157 - 7 * u], a:0, sx:1 - .52 * u, sy:1 - .3 * u}, o = z > 2.6 ? 0 : 1; T.fig = {...G, op:o}; for(const k of ['handL', 'handR', 'dagL', 'dagR']) Object.assign(T[k], {P:on(G, T[k].P), sx:G.sx, sy:G.sy, op:o}); } T.shw.sx = 1 - .3 * so((z - 2) / .8);
+    for(let i = 0; i < 20; i++){ const F0 = FALL[i]; if(!F0){ T['sm' + i] = {op:0}; continue; } const t = e01((z - 3.3 - i * .16) / (.9 + .1 * i)), y = F0[1] + ([153.6, 154.4, 157, 156][i] - F0[1]) * t; T['sm' + i] = {p:[0, 0], P:[F0[0] + F0[2] * -14 * t * (i % 2 ? 1 : 1) + 7 * Math.sin(t * 9 + i) * (1 - t), y], a:F0[2] * 180 * t + (1 - t) * 40 + 6 * i, sx:.62, sy:.62 * (.55 + .45 * Math.abs(Math.cos(t * 9.4))), op:t > 0 ? 1 : 0}; }
+  }}); }
+
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).assassin = [
   {key:'assassin_s1', name:'Cinderstalker', kind:'variant', text:'He walked out of the fire that took the whole guild. The fire came along.', note:4.7},
   {key:'assassin_s2', name:'Oni of the Quiet Blade', kind:'theme', text:'Nobody has ever heard him draw. A few have seen the mask.', note:4.8},
-  {key:'assassin_s3', name:'Veil of a Thousand Nights', kind:'prestige', text:'Every star in the lining was once a name. The moon remembers all of them.', note:4.8}];
+  {key:'assassin_s3', name:'Veil of a Thousand Nights', kind:'prestige', text:'Every star in the lining was once a name. The moon remembers all of them.', note:4.8},
+  {key:'assassin_s4', name:'Zero-Day', kind:'theme', text:'Nobody noticed the breach. He left a smiley in the logs.', note:4.8},
+  {key:'assassin_s5', name:'Still Life with Blades', kind:'theme', text:'You took it for a leaf. It took you for lunch.', note:4.8}];
 })();
