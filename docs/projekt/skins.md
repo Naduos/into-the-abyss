@@ -5,6 +5,7 @@ Auftrag des Nutzers (31.12.2026): je Subklasse drei Skins auf Grundlage des Mode
 ## Ablage
 - `ev2/c30/hero_skins/<spec>.js`: Figuren `<spec>_s1`, `<spec>_s2`, `<spec>_s3` (Formen: `<spec>_s2_wrath` usw.), registriert wie die Vorlagen in `ev2/c30/hero_rev/`. Teilenamen (`data-hp`), Gelenkpunkte und Proportionen der Vorlage bleiben, damit Angriffe und Kartenanimationen später auch mit Skin laufen.
 - `window.HERO_SKINS[spec] = [{key, name, kind:'variant'|'theme'|'prestige', text, note}]` in derselben Datei, daraus baut sich die Schau.
+- `tools/skin_schau/bogen.py`: Bildbögen, Waffen-, Hüllen- und Bodenprüfung, Teilezahl je Skin (auch Formen und die Angriffe aus `hero_atk`).
 - `tools/skin_schau.py` + `tools/skin_schau/`: Quelle des Artefakts „Helden-Skins“ (https://claude.ai/artifact/SC5rXd9cWvCaYJQzi96a9R, slug `cc00a3a9-e0a5-46b7-93e8-1504cf25ee34`, privat beim Nutzer). Neue Dateien in `hero_skins/` erscheinen von selbst.
 
 ## Schau auffrischen (nach jeder fertigen Subklasse)
@@ -20,3 +21,45 @@ Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `we
 | Gladiator (gladiator) | Harbor Champion 4,7 / Colosseum Chef 4,8 / Jade Ancestor 4,8 | fertig, in der Schau, Rückmeldung offen. Beim Einhängen ansehen: goldene Sternscheibe über dem Schild beim Fangen und bei Aegis Cataclysm |
 
 Einbau ins Spiel erst nach Freigabe. Dafür nötig: `HRH.keyOf` (hook.js) und `HATK.reg` (hero_atk) kennen nur die Grundfigur, Leistung im 4er-Koop messen.
+
+## Themenplan (Vorschlag, der Zeichner darf begründet abweichen; nichts doppelt)
+Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladiator).
+| Subklasse | 1 Variante | 2 Thema | 3 Prestige (Material) |
+|---|---|---|---|
+| Barbarian | Fjordräuber: weißes Fell, Eisblau, Zinn | Metal-Gitarrist der 80er, Axt = E-Gitarre mit Klingen | Bernsteinkönig aus dem Moor: Bernstein, Mooreiche, alter Goldreif |
+| Elemental Mage | Monsungelehrter: Türkis, Kupfer, Leinen | Eisdielen-Zauberer: Feuer = heiße Karamellsoße, Eis = Eiskugeln, Blitz = Brausestange | schwarzer Opal und Platin |
+| Druid | Herbstältester: Ahornlaub, Hirschrot | Riff-Schamane: Korallengeweih, Fischschädel, Seetang | blau-weißes Porzellan mit Goldnähten |
+| Celestial Mage | Morgenröte: Roségold, Pfirsich, geflochtenes Haar | Fliegerass: Doppeldecker-Flügel, Brille, Propeller als Heiligenschein (Wrath = brennende Maschine) | Sonnenfinsternis: Elfenbein, Schwarz, Gold (Wrath = Korona) |
+| Thief | Hafendieb: Schiefer und Senf | falscher Weihnachtsmann mit Geschenkesack | Elster auf dem Maskenball: Samt, Silber, Diamanten, venezianische Maske |
+| Nightblade | Blutrote Klinge: Leder, Rost | Neon-Phantom: Cyberpunk, Leuchtvisier | Mondmotte: Elfenbeinseide, Flügelumhang mit Goldaugen |
+| Plaguedoctor | Rote Quarantäne: Burgund, Leinen, rotes Glas | Tukan an der Tiki-Bar: Tukanschnabel, Hawaiihemd, Cocktail | schwarzer Lack, Perlmutt-Einlage, Amethyst |
+| Deadeye | Winterspäherin: weiße Wolle, Graublau | Sheriff im Wilden Westen: Hut, Poncho, Stern | Uhrwerk-Erbin: nachtblaues Email, Roségold, Zahnräder |
+| Stormweaver | Polarlicht: Silber, Türkis | Sturmjägerin: gelber Regenmantel, Gummistiefel, Antennenbogen | Blitzglas (Fulgurit): Rauchglas, Weißgold, schwarze Perle |
+| Rift Architect | Smaragdriss: Grün, Bronze | verschollener Kosmonaut: Raumanzug, Portal = Luftschleuse mit Sternen | schwarzer Marmor mit Goldadern, Portal als Bodenrosette |
+| Knockout Champion | Alte Schule: braune Lederhandschuhe, Schnurrbart | Boxer im Hummerkostüm, Handschuhe = Scheren | lebende Bronzestatue mit Patina und Kupfer, Goldgürtel |
+| Drunk Kung Fu Master | Pflaumenwein: Violett, Grün | Bubble-Tea-Meisterin: Pastell, Becher mit Perlen | Kranich im neunten Mond: weiße Seide, Silberfiligran |
+| Street Fighter at Night | Rauch und Seide: grauer Zweireiher, Bordeaux | Eishockey-Schläger: Trikot, Polster, Werkzeugkoffer | Vorsitzender um Mitternacht: schwarzer Samt, Goldbrokat, halbe Porzellanmaske |
+| Chainweaver | Kupferrost und Pflaume | Disco: Afro, Schlaghose, Kugeln = Discokugeln | Perlenschnüre statt Ketten, Mondstein, Austernseide |
+| Runebinder | Winterarchivar: Tannengrün, Fuchspelz | Sonntagmorgen: Bademantel, Schlafmütze, Kreuzworträtsel, Bleistift | illuminierte Handschrift: Pergament, Lapislazuli, Blattgold |
+| Soulforger | Grünspan-Schmiedin: blaues Leder, Kupfer | Boxencrew im Motorsport: Rennoverall, Amboss = Motorblock | Tauschierarbeit: schwarzer Stahl, Goldfäden, Rubine |
+| Acolyte | Flaschengrün und Messing | Pfadfinder des Abgrunds: Uniform, Abzeichen, Halstuch, Taschenmesser | Hierophant: bleiche Koralle und Gold, schwarze Seide |
+| Dreamweaver | Smaragdtraum: Grün, Kupfermond | Zirkusdirektorin: gestreiftes Zelt, Zylinder, Trapez | Spiegel der Nacht: Obsidianspiegel als Mond, schwarze Spitze, angelaufenes Silber |
+| Tidecaller | Korallentyrann: Rot, Orange | Schrecken im Freibad: Schwimmring, Sonnenbrille, aufblasbarer Dreizack | ertrunkener Pharao: Aquamarin, altes Gold |
+| Melody | Kirschblüte: Rosa, Weiß | Spieluhr-Ballerina: Tutu, Aufziehschlüssel, lange Bänder | goldene Libelle: Fensteremail-Flügel, Jugendstil |
+| Diss Rapper | Blockparty: Farbblock, Weinrot | der Barde: Halskrause, Federhut, Samtwams | Schwarzer Diamant: weißer Pelz, Platin |
+| Pop Idol | Mitternachtszugabe: blaues Haar | Vampir-Idol: Fledermausflügel, Rüschen, Sargkoffer | Schwanengesang: weiße Federn, Perlen, Kristall |
+
+## Auftrag an jeden Zeichner
+**Vorher lesen:** dieses Dokument, `CLAUDE.md` 1b bis 1i, `ev2/c30/hero_rev/README.md` (allgemeiner Teil und Abschnitt der Subklasse), die Vorlage `ev2/c30/hero_rev/<spec>.js`, `ev2/c30/hero_skins/gladiator.js` als Muster (Aufbau, Kopf, `HERO_SKINS`). Ansehen: `bilder/skins/templar/ruhe.png`, `bilder/skins/gladiator/ruhe.png` = Maßstab für Unterschied und Dichte.
+**Regeln**
+- Nur `ev2/c30/hero_skins/<spec>.js` anlegen, sonst keine Datei ändern, nichts committen. Zwischenstände im eigenen Scratchpad.
+- Bewegung, Gelenke, `J`, Clips, `lag`, `solve` kommen aus `HR6.FIG[...]`; neu sind Zeichnung und zusätzliche lose Teile. Alle Teilenamen der Vorlage müssen vorkommen (Teile ohne Zeichnung als leeres `part`), denn Angriffe, Karten und Zustände greifen darauf zu. Proportion, Drehpunkte, Handpunkte und Griff der Waffe wie in der Vorlage.
+- Formen: jede Form der Vorlage auch je Skin (`druid_s1_b_wolf`, `acolyte_s1_0`, `barbarian_s1_2`, `celestial_s1_wrath`), auch der Formwechsel muss stimmen.
+- Variante: mehr als umgefärbt (Schnitt, Muster, Stoff, Zubehör). Thema: auf einen Blick erkennbar, Frisur, Kleidung, Waffe und Beiwerk folgen dem Thema, die Figur bleibt an Gesicht und Statur erkennbar. Prestige: Wert durch Material, Ornament und Form, Glanz dezent, geheimnisvoll.
+- Motive groß und klar: Bei 150 px Breite muss das Thema lesbar sein. Kein Ornament unter 1 Einheit. Gesicht frei, Nase mittig zwischen den Augen.
+- Neues langes Haar, Stoff, Schwebendes: eigene gedämpfte Bewegung, nichts stößt durch, nichts höher als die Vorlage plus 8 Einheiten (darüber liegen die Energiekugeln), nichts breiter als rund 12 Einheiten über der Vorlage.
+- Keine Filter, Teile höchstens 15 % mehr als die Vorlage, eigene IDs je Skin (`scope`).
+- Keine Marken, keine fremden Figuren, keine religiösen Zeichen als Witz.
+**Prüfen:** `tools/skin_schau/bogen.py` (Aufruf steht im Kopf). Erst `still`, dann `alles <spec>`, dann `pruef <spec>`. Befehle über 60 s vermeiden: je Skin einzeln und gleichzeitig starten, `JOBS=3`. Jeden Bogen wirklich ansehen, Gesicht und Hände vergrößert, dazu Zwischenbilder schneller Schläge (`strip … t0:t1`). Tod Ende: nichts schwebt, nichts unter dem Boden.
+**Benoten:** je Skin ehrlich gegen das Original daneben, Schwächen nennen, neu zeichnen bis mindestens 4,7. Erst dann `note` eintragen.
+**Bericht (höchstens 15 Zeilen):** Namen mit Note und größter verbliebener Schwäche, neue Meldungen aus `pruef`, Teilezahl, Augenpunkte je Skin (für `HRH.EYES`), was beim Einhängen zu beachten ist. Bilder liegen in `bilder/skins/<spec>/`.
