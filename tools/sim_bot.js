@@ -156,7 +156,7 @@ function botStep(specIdx){
           const dc = CARDS[c.key], md = dc && dc.cwPick, E = sbEdgesOf(c.id), resn = sbResonanceRaw(c.id) > 0;
           if(md){ const info = cwPickInfo(md, h, c).filter(o => o.ok);
             const val = o => { const q = stats(o.c); return (q.dmg || 0) * (q.hits || 1) + (q.block || 0) + (q.heal || 0) * 1.5 + q.cost * 2; };
-            if(md === 'union'){ const a0 = info.filter(o => o.h !== h || true).sort((p, q) => val(q) - val(p)); const A = a0[0], B = a0.find(o => o !== A && o.h !== A.h) || a0[1]; if(!A || !B || sbReg().manual[h.id] || sbEdgeList().some(e => e.state !== 'broken' && ((e.a === A.c.id && e.b === B.c.id) || (e.a === B.c.id && e.b === A.c.id)))) continue; pickArr = [A.c.id, B.c.id]; sc = 55; }
+            if(md === 'union'){ const a0 = info.filter(o => o.h !== h || true).sort((p, q) => val(q) - val(p)); const A = a0[0], B = a0.find(o => o !== A && o.h !== A.h) || a0[1]; if(!A || !B || sbReg().manual[h.id] || (S.sb ? Object.values(S.sb.edges) : []).some(e => e.state !== 'broken' && ((e.a === A.c.id && e.b === B.c.id) || (e.a === B.c.id && e.b === A.c.id)))) continue; pickArr = [A.c.id, B.c.id]; sc = 55; }
             else if(md === 'pluck'){ const best = info.sort((p, q) => val(q) - val(p))[0]; if(!best) continue; pickArr = [best.c.id]; sc = 70; }
             else if(md === 'tighten'){ const best = info.sort((p, q) => val(q) - val(p))[0]; if(!best) continue; pickArr = [best.c.id]; sc = 50; }
             else { const best = info.filter(o => stats(o.c).cost > 0).sort((p, q) => stats(q.c).cost - stats(p.c).cost)[0]; if(!best) continue; pickArr = [best.c.id]; sc = 65; } }
