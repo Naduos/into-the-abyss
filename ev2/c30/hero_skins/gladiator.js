@@ -29,7 +29,7 @@ const staub = (a, b) => [part('dust', [[-15, 0, 5], [-7, -3, 4], [14, -1, 5], [7
 const arcs = (x0, x1, y0, rows, w, h, c, sw = .9, op = .6) => { let d = ''; for(let r = 0; r < rows; r++) for(let x = x0 - (r % 2 ? w / 2 : 0); x < x1; x += w) d += `M${n(x)} ${n(y0 + r * h)}q${n(w / 2)} ${n(h * 1.15)} ${n(w)} 0`; return L(d, c, sw, op); };
 /* Figur anmelden: Bewegung der Vorlage, dazu eigene Teile (extra), eigene Federn (lag) und Spuren (clips) */
 function skin(key, svg, o = {}){ const clips = {...B.clips}; for(const k in o.clips || {}) clips[k] = {...B.clips[k], ...o.clips[k], tr:{...B.clips[k].tr, ...(o.clips[k].tr || {})}};
-  const f = {...B, key, svg, clips, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? c => { const T = B.solve(c); o.extra(T, c, k => c[k] || 0); return T; } : B.solve};
+  const f = {...B, key, svg, clips, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? c => { const T = (o.solve || B.solve)(c); o.extra(T, c, k => c[k] || 0); return T; } : B.solve};
   for(const k of ['_hd', '_fc', '_bk', '_hq', 'html']) delete f[k]; const art = reg(f); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {})[key] = art; }
 
 /* =====================================================================================================================
@@ -146,7 +146,7 @@ const svg = () => {
   const torso = part('torso', form('M41 69 Q51 61.6 65 62.6 Q81 61.6 89 68.4 Q90.6 84 82 101 L86.4 113.6 Q62 121.6 38.4 113.6 L44.6 101 Q39 86 41 69Z', g('W'), sd('M76 58 Q86 82 77 122 H98 V58Z', .24) + F('M52 66 Q49.4 88 50.4 120 H76 V66Z', '#ffffff', .75) + L('M52.4 64 Q49.4 88 50.6 101', '#7e8190', 1.6) + L('M44.6 76 Q46 88 47.6 98 M73 80 Q74.6 90 72.6 100', '#8d90a0', 1.2, .6) + L('M43 112 L46.6 103 M52 116 L52.6 105 M74 116 L73 105', '#8d90a0', 1.3, .7))
     + [[55.6, 82], [55.4, 89.6], [55.8, 97], [68.6, 82.6], [68.8, 90], [68.4, 97.4]].map(([x, y]) => C(x, y, 1.8, '#2b2f3a', .8)).join(''));
   const gurt = part('gurt', form('M44 100.6 Q62 106.4 82.4 100.4 L81.8 108.4 Q62 114 44.6 108.4Z', '#5a3a28', sd('M42 106 Q62 111.6 84 106 V116 H42Z', .3) + L('M45.6 102.8 Q62 108 81 102.4', '#a5744c', 1, .8), 2) + C(63.4, 107.4, 6.4, g('B'), 1.9) + C(63.4, 107.4, 3.9, '#5b2414', 1) + P('M63.4 104.4 l.9 1.9 l2 .2 l-1.5 1.4 l.4 2 l-1.8 -1 l-1.8 1 l.4 -2 l-1.5 -1.4 l2 -.2Z', BRl, .4));
-  const armL = part('armL', seg(J.shL, J.elL, 9, 7.6, g('W'), {bulge:1.2, so:.2})) + part('foreL', seg(J.elL, J.haL, 7.4, 6.4, g('K'), {join:1}) + form('M98.4 95 Q104 92.6 108 95.6 Q110.4 100 107.4 104.6 Q102.6 107 98.6 104 Q96.6 99 98.4 95Z', SK, L('M103 95.6 L108 97 M103 99 H109 M102.6 102.4 L107.6 103', SKd, 1.2), 1.9));
+  const armL = part('armL', seg(J.shL, J.elL, 9, 7.6, g('W'), {bulge:1.2, so:.2})) + part('foreL', seg(J.elL, J.haL, 7.4, 6, g('K'), {join:1}));
   /* linke Schulter: Topfdeckel */
   const pauL = part('pauL', form('M77.6 74 Q79 62 88.6 61.4 Q99.6 62 101.6 75 Q100 81 95.4 82.6 Q85 81.6 77.6 79Z', g('B'), sd('M92 58 V86 H106 V58Z', .24) + L('M76 73.6 Q88 80.4 103 75.6', '#6e2d19', 1.6) + L('M80 68 Q89 72 99.4 69.4', '#6e2d19', 1.1, .8) + hl('M84 66 Q87 63.8 90 64', 1.2, .35)) + EL(94, 61, 3.2, 2.5, g('H'), 1.6));
   /* Zopf aus Knoblauch und Chilis, haengt hinten an der Muetze */
@@ -179,7 +179,7 @@ const svg = () => {
   const low = [1, 2, 3, 4].map(k => gwg(k, F(circ(21.6), k > 3 ? g('X') : g('V'), [0, .8, .8, 1, 1][k]) + part('gp' + k, L(circ([0, 20.4, 20, 20, 20][k]), ['', '#ff7a30', '#ff8a3a', '#ffc05a', '#fff2c0'][k], [0, 2, 2, 2.6, 3][k], .8)) + (k > 1 ? L(blub + (k > 2 ? blub2 : ''), '#ffd98a', 3.4, .9) + L(blub + (k > 2 ? blub2 : ''), '#fff7dc', 1.3) : ''))).join('');
   const heiss = [1, 2, 3, 4].map(k => gwg(k, (k > 1 ? L(egg(.94), ['', '', '#d9913a', '#b8641e', '#8a3c12'][k], [0, 0, 2, 2.8, 3.4][k], .9) : '') + C(SX, SY, 6.9, ['', '#ff9a1e', '#ff8e1a', '#ff8414', '#ff9a24'][k], 1.8) + part('gp' + k, C(SX - .3, SY - .3, [0, 4, 4.8, 5.4, 6][k], ['', '#ffc64a', '#ffd35a', '#ffe07a', '#fff0b4'][k])) + C(SX - 2, SY - 2.2, 1.6, '#fffbe8'))).join('');
   const feuer = [[2, F2, '#e2481a', '#ffb83a'], [3, F3, '#e2481a', '#ffc244'], [4, F4, '#ea5a1c', '#ffd868']].map(([k, l, a, b]) => gwg(k, part('fl0', P(flam(l, 1), a, 1.8)) + part('fl1', part('gp' + k, F(flam(l, .56), b))))).join('');
-  const shield = part('shield', part('gwe', feuer) + at(SX, SY, 47, 1, form('M-4.2 -23 L-3.2 -33 Q-5 -42 -4 -48.6 Q0 -52.6 4 -48.6 Q5 -42 3.2 -33 L4.2 -23Z', g('I'), sd('M.6 -54 V-20 H8 V-54Z', .3) + hl('M-1.8 -45 L-1.2 -34', 1.2, .22), 2.1) + EL(0, -46, 1.6, 2.3, '#0d0e12', 1))
+  const shield = part('shield', part('gwe', feuer) + at(SX, SY, STW, 1, form('M-4.2 -23 L-3.2 -33 Q-4.6 -44 -4 -51.6 Q0 -55.6 4 -51.6 Q4.6 -44 3.2 -33 L4.2 -23Z', g('I'), sd('M.6 -57 V-20 H8 V-54Z', .3) + hl('M-1.8 -46 L-1.6 -42', 1.2, .22), 2.1) + EL(0, -50, 1.4, 1.9, '#0d0e12', 1))
     + C(SX - 3.4, SY + .6, SR, '#15171c', 2.4) + form(circ(SR), g('I'), sd(`M${SX + 6} ${SY - 30} Q${SX + 14} ${SY + 4} ${SX - 14} ${SY + 28} H${SX + 32} V${SY - 30}Z`, .22) + hl(`M${SX - 22} ${SY - 12.6} Q${SX - 16} ${SY - 21.6} ${SX - 6} ${SY - 24.6}`, 1.6, .24), 2.4)
     + form(circ(22), g('P'), L(circ(19.4), '#4a505b', 1, .7) + F(`M${SX - 22} ${SY - 4} Q${SX - 12} ${SY - 20} ${SX + 6} ${SY - 22} L${SX + 14} ${SY - 18} Q${SX - 8} ${SY - 16} ${SX - 19} ${SY + 6}Z`, '#fff', .07), 1.8)
     + part('gwa', low) + form(egg(1), EG, sd(`M${SX + 24} ${SY - 8} Q${SX + 6} ${SY + 12} ${SX - 20} ${SY + 12} V${SY + 26} H${SX + 26}Z`, .12) + L(egg(.84), '#fff', 1.4, .9) + L('M91 89.6 h.1 M110.6 86.8 h.1 M112.6 103.4 h.1 M94 108.4 h.1 M104.6 84 h.1 M88.6 99.6 h.1', '#3a322c', 1.4, .8) + L('M107 107 l3.4 1.6 M91.4 94.6 l-1.6 -3 M108.6 91 l2.4 -2', '#5f9440', 1.8), 1.8)
@@ -196,13 +196,18 @@ const svg = () => {
     + form(`M${x - 4.8} 13 Q${x - 4.4} 8.4 ${x} 8.2 Q${x + 4.6} 8.4 ${x + 4.8} 13 Q${x + 4.4} 17.8 ${x} 17.8 Q${x - 4.6} 17.6 ${x - 4.8} 13Z`, '#8a4526', sd(`M${x - 6} 14.4 Q${x} 17.4 ${x + 6} 13.4 V20 H${x - 6}Z`, .3) + F(`M${x - 6} 7 H${x + 6} V11.4 Q${x + 3.4} 13.4 ${x + 1.4} 11.6 Q${x - .6} 14.8 ${x - 2.4} 11.8 Q${x - 4} 12.6 ${x - 6} 11Z`, '#d63d2a'), 1.6)
     + form(`M${x - 2.4} 26 H${x + 2.4} L${x + 3} 36 H${x - 3}Z`, g('S'), sd(`M${x + .5} 22 V40 H${x + 6} V22Z`, .24), 1.7) + form(`M${x - 4.2} 35 H${x + 4.2} V41.4 H${x - 4.2}Z`, g('B'), sd(`M${x + .8} 32 V44 H${x + 6} V32Z`, .24) + L(`M${x - 5} 38.2 h10`, '#6e2d19', 1), 1.6));
   const [dust, dus2] = staub('#d9d4ca', '#ffffff');
-  return defs + boden() + cape + armL + leg('L') + leg('R') + pt + plB + torso + loin + gurt + pauL + plume + head + armR + foreR + pauR + tri + part('handR', fist(SK, lt(SK, .1), SKd)) + dus2 + shield + steam + dust; };
+  return defs + boden() + cape + armL + leg('L') + leg('R') + pt + plB + torso + loin + gurt + pauL + plume + head + armR + foreR + pauR + tri + part('handR', fist(SK, lt(SK, .1), SKd)) + dus2 + shield + part('fstL', at(GP[0], GP[1], STW - 180, .96, `<g transform="translate(${-J.haR[0]} ${-J.haR[1]})">${fist(SK, lt(SK, .1), SKd)}</g>`)) + steam + dust; };
+/* Der Koch haelt die Pfanne am Stiel: Faust fstL am Griffpunkt GP (vor dem Stiel), der Arm wird dorthin gerechnet, die Pfanne sitzt um HD neben der Schildmitte. Im Tod loest sich die Pfanne (sdr) und dreht den Stiel im Rollen nach vorn weg */
+const STW = 238, GP = [SX + Math.sin(STW * HR.R) * 39.4, SY - Math.cos(STW * HR.R) * 39.4], HD = [12.6, -13];
+const rot = (v, a) => { const c = Math.cos(a * HR.R), q = Math.sin(a * HR.R); return [v[0] * c - v[1] * q, v[0] * q + v[1] * c]; };
+function griff(c){ const g = k => c[k] || 0, S = B.solve(c).shield, w = c.sdr ? 1 - Math.max(0, Math.min(1, (g('shy') - 4) / 27)) : 1, a = c.sdr ? 0 : S.a, d = rot([GP[0] - J.haL[0], GP[1] - J.haL[1]], a), T = B.solve({...c, lx:g('lx') + (HD[0] + d[0]) * w, ly:g('ly') + (HD[1] + d[1]) * w}), H = on(T.foreL, J.haL);
+  if(c.sdr){ T.shield.P = [T.shield.P[0] + HD[0] * w, T.shield.P[1] + HD[1] * w]; T.shield.a += 177 * (1 - w); T.fstL = {p:GP, P:H, a:(1 - w) * HR.elle(T, 'L')}; } else { T.shield = {p:GP, P:H, a}; T.fstL = {p:GP, P:H, a}; } return T; }
 /* Flammen zuengeln (zwei gegenlaeufige Lagen), Dampf steigt von der Pfanne auf und bleibt senkrecht */
-skin('gladiator_s2', svg, {extra(T, c, v){ const p = c.ph * W, S = T.shield, sn = Math.sin; T.gurt = T.torso; T.gwe = {op:T.gwa.op}; T.fl0 = {p:[SX, SY], P:[SX, SY], a:1.8 * sn(p * 3), sx:1, sy:1 + .035 * sn(p * 5)}; T.fl1 = {p:[SX, SY], P:[SX, SY], a:-2.2 * sn(p * 3 + .7), sx:1, sy:1 + .05 * sn(p * 4 + 2)};
+skin('gladiator_s2', svg, {solve:griff, extra(T, c, v){ const p = c.ph * W, S = T.shield, sn = Math.sin; T.gurt = T.torso; T.gwe = {op:T.gwa.op}; T.fl0 = {p:[SX, SY], P:[SX, SY], a:1.8 * sn(p * 3), sx:1, sy:1 + .035 * sn(p * 5)}; T.fl1 = {p:[SX, SY], P:[SX, SY], a:-2.2 * sn(p * 3 + .7), sx:1, sy:1 + .05 * sn(p * 4 + 2)};
   const Q = on(S, [SX, SY]); for(let i = 0; i < 2; i++){ const u = ((c.ph * 1 + i * .5 + .2) % 1 + 1) % 1, q = i ? [112, 59] : [104, 58]; T['sm' + i] = {p:q, P:[Q[0] + (i ? 9 : 1) + 1.6 * sn(u * 7 + i), Q[1] - 26 - 15 * u], a:4 * sn(u * 6), sx:.7 + .5 * u, sy:.7 + .5 * u, op:Math.min(1, u * 5) * (1 - u) * T.gwa.op * (1 - v('shf'))}; } }}); }
 
 /* =====================================================================================================================
-   3 Prestige: Jade Ancestor. Totenkleid aus Jadeplatten, mit Goldfaden vernaeht, Fasanenfedern, Tiermaske als Schulter, Zinnoberseide, Jadescheibe mit Loch als Schild. Vergeltung: Licht im Stein, ein Drache wird sichtbar. Eine leuchtende Perle schwebt neben ihm
+   3 Prestige: Jade Ancestor. Totenkleid aus Jadeplatten, mit Goldfaden vernaeht, Fasanenfedern, Tiermaske als Schulter, Zinnoberseide, Jadescheibe mit Loch als Schild. Vergeltung: Licht im Stein, ein Drache wird sichtbar
    ===================================================================================================================== */
 { const g = k => `url(#gl3${k})`, GO = '#d9a541', GOl = '#f9e2a2', GOd = '#77511a', JD = '#2c6552', JL = '#eaf5e2', CI = '#b9332b', IV = '#f4ecd6', NA = '#2f6a56';
 const dot = (l, c, w, op) => L(l.map(([x, y]) => `M${n(x)} ${n(y)} h.1`).join(''), c, w, op), trim = (d, w = 1.7) => L(d, LN, w + 1.7) + L(d, GO, w) + L(d, GOl, w * .34, .8);
@@ -289,18 +294,10 @@ const svg = () => {
     + form(`M${x - 3} 35 Q${x - 7.6} 42 ${x - 7} 51.6 L${x - 4.4} 49.6 L${x - 2.6} 54 L${x} 50.6 L${x + 2.6} 54 L${x + 4.4} 49.6 L${x + 7} 51.6 Q${x + 7.6} 42 ${x + 3} 35Z`, g('R'), L(`M${x - 2} 38 Q${x - 4.6} 44 ${x - 4.4} 49 M${x} 38 V50 M${x + 2} 38 Q${x + 4.6} 44 ${x + 4.4} 49`, '#5e1216', 1.2, .8) + hl(`M${x - 4.4} 42 L${x - 5} 46`, 1, .22), 1.7)
     + form(`M${x - 14.6} 14 Q${x - 15.4} 27 ${x} 27.6 Q${x + 15.4} 27 ${x + 14.6} 14 L${x + 10} 15 Q${x + 9.4} 21.6 ${x} 22 Q${x - 9.4} 21.6 ${x - 10} 15Z`, g('Z'), sd(`M${x - 16} 23.6 Q${x} 29 ${x + 16} 23.6 V30 H${x - 16}Z`, .3), 1.8) + tine(x - 12.3, -2, 2) + tine(x + 12.3, -2, 2) + tine(x, -8, 2.3)
     + form(`M${x - 3.6} 24 H${x + 3.6} L${x + 4.6} 36 H${x - 4.6}Z`, g('Z'), sd(`M${x + .6} 20 H${x + 7} V38 H${x + .6}Z`, .26), 1.7) + C(x, 30, 1.9, '#8fc9a4', 1.1));
-  /* Perle mit zwei Lichtzungen */
-  const [px, py] = PE, perle = part('prl', part('prf', P(`M${px - 5} ${py + 1.6} Q${px - 8.4} ${py - 4} ${px - 4.4} ${py - 8.4} Q${px - 4.6} ${py - 5} ${px - 1.6} ${py - 5} Q${px - 1.4} ${py - 9.6} ${px + 2.6} ${py - 12} Q${px + 2} ${py - 7.6} ${px + 5} ${py - 5} Q${px + 7.6} ${py - 1.4} ${px + 5} ${py + 1.6}Z`, '#e4a83a', 1.4)) + C(px, py, 5, g('Q'), 1.7) + F(`M${px - 4} ${py + 1.4} Q${px} ${py + 4.4} ${px + 4} ${py} Q${px + 3.4} ${py + 4} ${px} ${py + 4.2} Q${px - 3.2} ${py + 4} ${px - 4} ${py + 1.4}Z`, '#8fb8a4', .7) + C(px - 1.5, py - 1.7, 1.3, '#ffffff'));
   const [dust, dus2] = staub('#a88a5e', '#cdb282');
-  return defs + boden() + cape + armL + leg('L') + leg('R') + pt + loin + plB + torso + pauL + plume + helm + armR + foreR + pauR + tri + part('handR', fist('#cfe6cd', '#e6f3e0', NA)) + dus2 + shield + perle + dust; };
-const PE = [114, 44];
-/* Perle: schwebt in ruhigen Achten und kommt mit etwas Verzoegerung nach, haelt aber immer Abstand zu Kopf und Schild. Tod: sie sinkt in das Loch der liegenden Scheibe und verglimmt (pf 0..1) */
-const weg = (a, m, r) => { const x = a[0] - m[0], y = a[1] - m[1], l = Math.hypot(x, y) || 1, q = Math.max(0, 1 - l / (r + 8)); return q ? [m[0] + x / l * (l + (r + 8 - l) * Math.min(1, q * (r + 8) / 8)), m[1] + y / l * (l + (r + 8 - l) * Math.min(1, q * (r + 8) / 8))] : a; };
-skin('gladiator_s3', svg, {lag:{prx:{src:c => (c.hx || 0) + (c.tw || 0) * .6, w:5, z:.7, g:.7}},
-  clips:{death:{tr:{pf:[[0, 0], [2.3, 0], [3.4, 1, 'i'], [3.8, 1]]}}},
-  extra(T, c, v){ const p = c.ph * W, sn = Math.sin, H = on(T.head, [72, 44]), B = on(T.torso, [65, 60]), f = v('pf'), S = on(T.shield, [SX, SY]);
-    let a = [PE[0] + (H[0] - 72) * .5 + (B[0] - 65) * .5 + v('prx') + 3 * sn(p + .6), PE[1] + (B[1] - 60) * .7 + 3 * sn(2 * p)]; a = weg(weg(a, H, 34), S, 36); const u = 1 - (1 - f) * (1 - f) * (1 - f);
-    T.prl = {p:PE, P:[a[0] + (S[0] - a[0]) * u, a[1] + (S[1] - 3 - a[1]) * f], a:0, sx:1 - .12 * f, sy:1 - .12 * f}; T.prf = {p:[PE[0], PE[1] + 2], P:[PE[0], PE[1] + 2], a:7 * sn(p * 2 + 1), sx:1, sy:(1 + .1 * sn(p * 4)) * (1 - f * .98), op:1 - Math.max(0, f - .7) / .3}; }}); }
+  return defs + boden() + cape + armL + leg('L') + leg('R') + pt + loin + plB + torso + pauL + plume + helm + armR + foreR + pauR + tri + part('handR', fist('#cfe6cd', '#e6f3e0', NA)) + dus2 + shield + dust; };
+skin('gladiator_s3', svg);
+}
 /* Tod: die Glut verlischt im Clip (Spur wd), der Zustand steht danach auf 0 (wie in der Vorlage) */
 { const play0 = HR.play; HR.play = (svg, name, o = {}) => { const ms = play0(svg, name, o); if(name === 'death' && svg && /^gladiator_s\d$/.test(svg.dataset.hr || '')){ svg._wdead = 1; svg.dataset.wrath = 0; } return ms; }; }
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).gladiator = [

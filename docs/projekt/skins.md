@@ -10,7 +10,7 @@ Auftrag des Nutzers (31.12.2026): je Subklasse drei Skins auf Grundlage des Mode
 
 ## Schau auffrischen (nach jeder fertigen Subklasse)
 1. `GAME=<geprüfte Kopie der Spieldatei> python3 tools/skin_schau.py /home/claude/dev/bilder/skinschau` (halbfertige Dateien draußen lassen: `NUR=templar,…`)
-2. `python3 tests/skinschau_t.py bilder/skinschau bilder/skins/schau` muss „skinschau ok“ melden, die Bilder ansehen.
+2. `python3 tests/skinschau_t.py bilder/skinschau bilder/skins/schau` (`NUR=<spec>` prüft diese Subklasse ausführlich, `JOBS` Standard 4) muss „skinschau ok“ melden, die Bilder ansehen.
 3. Alle Dateien mit `publish_files` in denselben slug (vorher `get_artifact` für `base_version`), nie ein neues Artefakt. Hat sich am Spiel nichts geändert, genügen `index.html`, `figs.js`, `skins.js`, `bridge2.js`.
 Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `wear`), alle Karten laufen damit ohne Anpassung. Stufen wie die Dornen stehen in `STAGE` (index.html).
 
@@ -18,7 +18,7 @@ Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `we
 | Subklasse | Skins | Stand |
 |---|---|---|
 | Thornwarden (templar) | Briarwood Warden 4,7 / Hivekeeper 4,8 / Vesper Saint 4,8 | fertig, in der Schau, Rückmeldung offen |
-| Gladiator (gladiator) | Harbor Champion 4,7 / Colosseum Chef 4,8 / Jade Ancestor 4,8 | fertig, in der Schau, Rückmeldung offen. Beim Einhängen ansehen: goldene Sternscheibe über dem Schild beim Fangen und bei Aegis Cataclysm |
+| Gladiator (gladiator) | Harbor Champion 4,7 / Colosseum Chef 4,8 / Jade Ancestor 4,8 | fertig, in der Schau. Rückmeldung 31.12. eingearbeitet: Koch hält die Pfanne am Griff, Kugel beim Jade Ancestor entfernt. Beim Einhängen ansehen: goldene Sternscheibe über dem Schild beim Fangen und bei Aegis Cataclysm |
 
 Einbau ins Spiel erst nach Freigabe. Dafür nötig: `HRH.keyOf` (hook.js) und `HATK.reg` (hero_atk) kennen nur die Grundfigur, Leistung im 4er-Koop messen.
 
@@ -58,6 +58,8 @@ Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladia
 - Variante: mehr als umgefärbt (Schnitt, Muster, Stoff, Zubehör). Thema: auf einen Blick erkennbar, Frisur, Kleidung, Waffe und Beiwerk folgen dem Thema, die Figur bleibt an Gesicht und Statur erkennbar. Prestige: Wert durch Material, Ornament und Form, Glanz dezent, geheimnisvoll.
 - Motive groß und klar: Bei 150 px Breite muss das Thema lesbar sein. Kein Ornament unter 1 Einheit. Gesicht frei, Nase mittig zwischen den Augen.
 - Neues langes Haar, Stoff, Schwebendes: eigene gedämpfte Bewegung, nichts stößt durch, nichts höher als die Vorlage plus 8 Einheiten (darüber liegen die Energiekugeln), nichts breiter als rund 12 Einheiten über der Vorlage.
+- **Gegenstände natürlich halten (31.12. Nutzer):** Waffe, Schild, Pfanne usw. am Griff oder Stiel, Faust sichtbar darum, auch wenn die Vorlage anders fasst (eigener `solve`, Muster `gladiator_s2`). In Angriff, Block, Tod prüfen.
+- **Nichts Fremdes schwebt (31.12. Nutzer):** keine Kugeln, Perlen oder Beiwerk, die ohne Grund neben der Figur hängen. Schwebendes nur, wenn die Vorlage es hat und es klar zum Thema gehört.
 - Keine Filter, Teile höchstens 15 % mehr als die Vorlage, eigene IDs je Skin (`scope`).
 - Keine Marken, keine fremden Figuren, keine religiösen Zeichen als Witz.
 **Prüfen:** `tools/skin_schau/bogen.py` (Aufruf steht im Kopf). Erst `still`, dann `alles <spec>`, dann `pruef <spec>`. Befehle über 60 s vermeiden: je Skin einzeln und gleichzeitig starten, `JOBS=3`. Jeden Bogen wirklich ansehen, Gesicht und Hände vergrößert, dazu Zwischenbilder schneller Schläge (`strip … t0:t1`). Tod Ende: nichts schwebt, nichts unter dem Boden.

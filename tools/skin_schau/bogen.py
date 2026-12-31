@@ -17,20 +17,24 @@ FORMS = {'druid': ['_b', '_b_wolf', '_b_bear', '_b_deer', '_b_raven', '_b_spider
 spec_of = lambda k: next(s for s in SPECS if k == s or k.startswith(s + '_'))
 forms = lambda s: FORMS.get(s, [''])
 base_key = lambda k: re.sub(r'_s\d', '', k)
-STUB = "window.HATK={SPEC:{},reg:(k,o)=>{HATK.SPEC[k]=o},SND:new Proxy({},{get:()=>()=>0}),react(){},shake(){},trail(){},rush(){},crack(){},T:x=>x,zz:()=>1,sample:()=>({}),lerp:(a,b,t)=>a+(b-a)*t,n:v=>+(+v).toFixed(2),cl:(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),OL:'#140b12'};window.ENFX=new Proxy({},{get:()=>()=>0});window.ATK_FX={};window.SPEC_PASSIVE_ICON={};"
-def bundle(spec):
-    f = lambda p: rd(R + p); hook = f('hero_rev/hook.js'); POSE = re.search(r'const POSE = (\{.*?\n\s+hurtBig:.*?\});\n', hook, re.S)[1]
-    CA = re.search(r"(clip = \(k = 1\) => .*?);\nconst take = (.*?);\nfor", f('camprest.js'), re.S)
-    js = [f('hero_rev/core.js')] + [f('hero_rev/' + d + '.js') for d in DEPS.get(spec, [])] + [f('hero_rev/' + spec + '.js')] + ([f('hero_rev/druid_b.js')] if spec == 'druid' else [])
-    sk = os.environ.get('SKIN') or R + 'hero_skins/' + spec + '.js'
-    if os.path.exists(sk): js.append(rd(sk))
-    js.append(STUB); atk = next((a for a in sorted(glob.glob(R + 'hero_atk/*.js')) if "reg('%s'" % spec in rd(a)), None)
-    if atk: js.append('try{' + rd(atk) + '}catch(e){console.error("hero_atk "+e.stack)}')
-    js.append("{const POSE=" + POSE + ";const " + CA[1] + ";const take=" + CA[2] + """;
+STUB = "window.HATK={SPEC:{},reg:(k,o)=>{HATK.SPEC[k]=o; if(o.solve) for(const [n,f] of Object.entries(HR6.FIG)) if((n===k||n.startsWith(k+'_'))&&!f._hs){ f._hs=f.solve; f.solve=c=>{ const T=f._hs(c); o.solve(T,c); return T; }; }},SND:new Proxy({},{get:()=>()=>0}),react(){},shake(){},trail(){},rush(){},crack(){},T:x=>x,zz:()=>1,sample:()=>({}),lerp:(a,b,t)=>a+(b-a)*t,n:v=>+(+v).toFixed(2),cl:(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),OL:'#140b12'};window.ENFX=new Proxy({},{get:()=>()=>0});window.ATK_FX={};window.SPEC_PASSIVE_ICON={};"
+def atk_js(specs):
+    """Allgemeine Haltungen (hook.js), Lagerfeuer-Zauber und die Angriffe aus hero_atk als Clips a_<name>, ohne Kampf"""
+    f = lambda p: rd(R + p); POSE = re.search(r'const POSE = (\{.*?\n\s+hurtBig:.*?\});\n', f('hero_rev/hook.js'), re.S)[1]
+    CA = re.search(r"(clip = \(k = 1\) => .*?);\nconst take = (.*?);\nfor", f('camprest.js'), re.S); js = [STUB]
+    for atk in sorted(glob.glob(R + 'hero_atk/*.js')):
+        if any("reg('%s'" % s in rd(atk) for s in specs): js.append('try{' + rd(atk) + '}catch(e){console.error("hero_atk "+e.stack)}')
+    for spec in specs: js.append("{const POSE=" + POSE + ";const " + CA[1] + ";const take=" + CA[2] + """;
  const conv=c=>{ const w=c.w/1000,D=w+c.D/1000,tr={}; for(const k in c.tr){ if(/^(go|hop|rr|rsx|rsy|gox|g2)$/.test(k)) continue; tr[k]=typeof c.tr[k]==="number"?[[0,c.tr[k]]]:typeof c.tr[k]==="function"?[[0,0]]:c.tr[k].map(([t,v,e])=>e?[t/1000+w,v,e]:[t/1000+w,v]); } const o={D,calm:[[0,0],[.2,1],[D-.15,1],[D,0]],tr,swing:1}; if(c.fn) o.fn=(q,t)=>{ try{ c.fn(q,(t==null?0:t)*1000-c.w); }catch(e){} }; return o; };
  const S=(HATK.SPEC['%s']||{}).clips, A={}, seen=new Set(), walk=(v,p,d)=>{ if(!v||typeof v!=='object'||seen.has(v)||d>3) return; seen.add(v); if(v.tr&&v.w!=null&&v.D!=null){ A['a_'+p]=v; return; } for(const k in v){ let q; try{ q=v[k]; }catch(e){ continue; } walk(q,p?p+'_'+k:k,d+1); } }; walk(S,'',0); window.ATKN=Object.keys(A);
  for(const k in HR6.FIG) if(k==='%s'||k.startsWith('%s_')){ const c=HR6.FIG[k].clips; for(const p in POSE) if(!c[p]) c[p]=POSE[p]; if(!c.castCamp){ c.castCamp=clip(1); c.castCampTake=take; } for(const p in A) try{ c[p]=conv(A[p]); }catch(e){ console.error(k+" "+p+" "+e.message+" "+Object.keys(A[p].tr).filter(q=>!Array.isArray(A[p].tr[q]))); } } }""" % (spec, spec, spec))
-    return '\n'.join(js)
+    return js
+def bundle(spec):
+    f = lambda p: rd(R + p)
+    js = [f('hero_rev/core.js')] + [f('hero_rev/' + d + '.js') for d in DEPS.get(spec, [])] + [f('hero_rev/' + spec + '.js')] + ([f('hero_rev/druid_b.js')] if spec == 'druid' else [])
+    sk = os.environ.get('SKIN') or R + 'hero_skins/' + spec + '.js'
+    if os.path.exists(sk): js.append(rd(sk))
+    return '\n'.join(js + atk_js([spec]))
 UID = "let _u=0; window.UID=s=>{const x='_v'+(++_u); return s.replace(/id=\"([^\"]+)\"/g,(m,i)=>`id=\"${i}${x}\"`).replace(/url\\(#([^)]+)\\)/g,(m,i)=>`url(#${i}${x})`)};window.FIGS=(k,w,h,vb)=>UID(HR_ART[k]).replace('width=\"150\" height=\"176\" viewBox=\"-13 -8 150 176\"',`width=\"${w}\" height=\"${h}\" viewBox=\"${vb||'-33 -28 190 200'}\"`);"
 def html(js): return f"<!doctype html><meta charset=utf-8><style>body{{margin:0;background:{os.environ.get('BGC','#1f2632')};font:600 14px sans-serif;color:#dfe6ee}}.c{{float:left;position:relative;overflow:hidden;box-sizing:border-box;border-right:1px solid #39424e;border-bottom:1px solid #39424e}}.c span{{position:absolute;left:8px;top:6px;z-index:2}}</style><body><script>{UID}</script><script>" + js.replace('</script', '<\\/script') + '</script>'
 STRIP = """([k,cl,N,rng,cw,ch,set])=>{ document.querySelectorAll('.c').forEach(e=>e.remove()); const f=HR6.FIG[k]; if(!f||cl!=='base'&&!f.clips[cl]) return 'fehlt: '+k+' '+cl; const C=cl==='base'?{D:f.T,tr:{}}:f.clips[cl], D=C.D, [a,b]=rng?rng.split(':').map(Number):[0,D], fr=HR6.frames(f,C,0,60,cl==='base'), Tk=HR6.tracks(fr);
@@ -122,5 +126,6 @@ async def main():
         elif a[0] == 'clips': print('\n'.join(await pg.evaluate("s=>Object.keys(HR6.FIG).filter(k=>k===s||k.startsWith(s+'_')).map(k=>k+': '+Object.entries(HR6.FIG[k].clips).filter(c=>c[1]&&c[1].D).map(c=>c[0]+' '+(+c[1].D).toFixed(2)).join(', '))", a[1])))
         elif a[0] == 'last': print('\n'.join(await pg.evaluate("s=>Object.keys(HR6.FIG).filter(k=>k===s||k.startsWith(s+'_')).map(k=>{ const h=HR_ART[k]; return `${k}: ${(h.match(/data-hp=/g)||[]).length} Teile, ${(h.match(/<(path|circle|ellipse|rect|line)/g)||[]).length} Formen, ${Math.round(h.length/1024)} KB, Filter ${(h.match(/<filter/g)||[]).length}`; })", a[1])))
         await b.close()
-if sys.argv[1:2] == ['pruef']: pruef(sys.argv[2], sys.argv[3:])
-else: asyncio.run(main())
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['pruef']: pruef(sys.argv[2], sys.argv[3:])
+    else: asyncio.run(main())

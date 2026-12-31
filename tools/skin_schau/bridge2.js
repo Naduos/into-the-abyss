@@ -2,7 +2,8 @@
    Formen: <spec>_s2 ersetzt <spec>, <spec>_s2_wrath ersetzt <spec>_wrath usw. */
 {
 const FIG = HR6.FIG, ALT = {}, tell = m => parent.postMessage({kv:1, ...m}, '*'), ruh = ms => new Promise(r => setTimeout(r, ms)); let an = {};
-const neu = (k, f) => { const g = {...f, key:k}; for(const q of ['_hd', '_fc', '_bk', '_hq', 'html']) delete g[q]; HR_ART[k] = HR6.reg(g); };
+const neu = (k, f) => { const g = {...f, key:k}; for(const q of ['_hd', '_fc', '_bk', '_hq', 'html']) delete g[q]; HR_ART[k] = HR6.reg(g);
+  const S = typeof HATK === 'object' && HATK.SPEC[Object.keys(HATK.SPEC).find(s => k === s || k.startsWith(s + '_'))], n = HR6.FIG[k]; if(S && S.solve && !n._hs){ n._hs = n.solve; n.solve = c => { const T = n._hs(c); S.solve(T, c); return T; }; } };   // eigene Haltung der Angriffe (HATK.reg) gilt auch fuer den Skin
 function wear(spec, skin){ if((an[spec] || '') === skin) return false; an[spec] = skin; const base = Object.keys(FIG).filter(k => (k === spec || k.startsWith(spec + '_')) && !/_s\d/.test(k));
   for(const k of base){ ALT[k] ??= FIG[k]; const s = skin ? FIG[skin + k.slice(spec.length)] || (k === spec ? FIG[skin] : null) : null; neu(k, s || ALT[k]); }
   try { HRH.install(); } catch(e){}

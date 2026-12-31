@@ -1,38 +1,73 @@
 #!/usr/bin/env python3
-# Skin-Schau pruefen: Kacheln, Bewegungen, jeder Skin im Kampf. Aufruf: python3 tests/skinschau_t.py <ordner> [bilderordner]
+# Skin-Schau pruefen: Kacheln, Bewegungen, Formen, jeder Skin im Kampf. Aufruf: python3 tests/skinschau_t.py <ordner> [bilderordner]
+# NUR=barbarian,elemental prueft nur diese Subklassen ausfuehrlich, die uebrigen kurz (Figur da, bewegt sich). JOBS = Seiten gleichzeitig (4)
 import asyncio, functools, http.server, os, sys, threading
 from playwright.async_api import async_playwright
-Z = os.path.abspath(sys.argv[1]); B = sys.argv[2] if len(sys.argv) > 2 else ''
+Z = os.path.abspath(sys.argv[1]); B = sys.argv[2] if len(sys.argv) > 2 else ''; NUR = [x for x in os.environ.get('NUR', '').split(',') if x]
 class Q(http.server.SimpleHTTPRequestHandler):
   def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=Z)); threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f'http://127.0.0.1:{srv.server_port}/index.html'
+schlecht = []
+async def seite(b):
+  pg = await b.new_page(viewport={'width':1280, 'height':900}); pg.on('pageerror', lambda e: schlecht.append('FEHLER ' + str(e)[:200])); pg.on('console', lambda m: ('Skin-Schau' in m.text or 'hero_atk' in m.text) and schlecht.append(m.text[:200]))
+  await pg.goto(U); await pg.wait_for_selector('#hall svg.hr-fig'); return pg
+AN = "[...document.querySelectorAll('#hall svg.hr-fig')].filter(s => s._hr && s._hr.an.length).length"
+async def kampf(b, specs):
+  pg = await seite(b); g = next(f for f in pg.frames if f.url.endswith('game.html')); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000)
+  for s in specs:
+    await pg.select_option('#wer', s); await pg.wait_for_function("document.querySelectorAll('#cards button').length > 5"); await pg.wait_for_timeout(1200); st = await pg.evaluate("[...document.querySelectorAll('#stufen button')].map(e => e.dataset.v)") if s in ('druid', 'celestial', 'acolyte', 'barbarian') else []
+    for i in range(4):
+      await pg.evaluate("i => document.querySelectorAll('#hall > button')[i].click()", i); await pg.wait_for_timeout(700)
+      if st: await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", st[i % len(st)] if i else st[-1]); await pg.wait_for_timeout(700)
+      for k in range(2):
+        await pg.evaluate("k => document.querySelectorAll('#cards button')[k * 7].click()", k); await pg.wait_for_timeout(700)
+        if B and k == 0: await pg.locator('.stage').screenshot(path=f'{B}/{s}_{i}.png')
+        await pg.wait_for_timeout(2300)
+      d = await g.evaluate("s => { const h = heroList().find(h => h.spec === s), v = HRH.svg(h); return v ? v.innerHTML.length : 0; }", s); print(s, i, d)
+      if not d: schlecht.append(f'{s} {i}: keine Figur im Kampf')
+  await pg.close()
+async def kacheln(b, specs):
+  pg = await seite(b)
+  for s in specs:
+    await pg.select_option('#wer', s); await pg.wait_for_timeout(300)
+    if NUR and s not in NUR:
+      if await pg.evaluate("document.querySelectorAll('#hall svg.hr-fig').length") != 4: schlecht.append(f'{s}: nicht vier Figuren')
+      continue
+    if B: await pg.locator('#hall').screenshot(path=f'{B}/{s}_hall.png')
+    for n in await pg.evaluate("[...document.querySelectorAll('#clips button')].map(e => e.textContent)"):
+      await pg.evaluate("n => [...document.querySelectorAll('#clips button')].find(e => e.textContent === n).click()", n); await pg.wait_for_timeout(200); t = await pg.evaluate(AN)
+      if t != 4: schlecht.append(f'{s} {n}: nur {t} von 4 bewegen sich')
+      if n == 'Tod': await pg.wait_for_timeout(7000)
+    for v in await pg.evaluate("[...document.querySelectorAll('#stufen button')].map(e => e.dataset.v).reverse()") if not await pg.evaluate("document.getElementById('stufen').hidden") else []:
+      await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", v); await pg.wait_for_timeout(3500 if s in ('druid', 'celestial', 'acolyte', 'barbarian') else 900); t = await pg.evaluate("[document.querySelectorAll('#hall svg.hr-fig').length, [...document.querySelectorAll('#hall svg.hr-fig')].filter(e => +getComputedStyle(e).opacity > .9).length]")
+      if t != [4, 4]: schlecht.append(f'{s} Form {v}: Figuren {t}')
+      if B: await pg.locator('#hall').screenshot(path=f'{B}/{s}_form_{v}.png')
+    await pg.evaluate("document.querySelectorAll('#hall > button')[2].click(); document.querySelector('#wen [data-n=\"1\"]').click(); document.querySelector('#clips button').click()"); await pg.wait_for_timeout(200); t = await pg.evaluate(AN)
+    if t != 1: schlecht.append(f'{s} nur gewaehlter Skin: {t} bewegen sich')
+    await pg.evaluate("document.querySelector('#wen [data-n=\"4\"]').click()")
+  await pg.close()
+async def rahmen(b):
+  pg = await seite(b); await pg.wait_for_timeout(500)
+  if B: await pg.screenshot(path=B + '/oben.png')
+  g = next(f for f in pg.frames if f.url.endswith('game.html')); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000)
+  names = await g.evaluate("Object.values(SPECS).flat().map(s => [s.id, s.name])"); soll = dict(await pg.evaluate("[...document.querySelectorAll('#wer option')].map(o => [o.value, o.textContent])"))
+  for k, n in names:
+    if soll.get(k) != n: schlecht.append(f'Name {k}: Schau {soll.get(k)}, Spiel {n}')
+  for w, h in ((390, 844), (700, 900)):
+    await pg.set_viewport_size({'width':w, 'height':h}); await pg.evaluate('scrollTo(0, 0)'); await pg.wait_for_timeout(500); q = await pg.evaluate('document.documentElement.scrollWidth')
+    if q > w: schlecht.append(f'{w}px: Seite {q}px breit')
+    if B: await pg.screenshot(path=f'{B}/breite_{w}.png')
+  await pg.evaluate("document.querySelector('#gr [data-g=klein]').click()"); await pg.wait_for_timeout(300)
+  if B: await pg.screenshot(path=B + '/klein_700.png')
+  await pg.close()
 async def main():
   async with async_playwright() as p:
-    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--mute-audio', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']); schlecht = []
-    pg = await b.new_page(viewport={'width':1280, 'height':900}); pg.on('pageerror', lambda e: schlecht.append('FEHLER ' + str(e)[:200])); pg.on('console', lambda m: 'Skin-Schau' in m.text and schlecht.append(m.text[:200]))
-    await pg.goto(U); await pg.wait_for_selector('#hall svg.hr-fig'); await pg.wait_for_timeout(700)
-    if B: await pg.screenshot(path=B + '/oben.png')
-    g = next(f for f in pg.frames if f.url.endswith('game.html')); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000); await pg.wait_for_function("document.querySelectorAll('#cards button').length > 5")
-    names = await g.evaluate("Object.values(SPECS).flat().map(s => [s.id, s.name])"); soll = dict(await pg.evaluate("[...document.querySelectorAll('#wer option')].map(o => [o.value, o.textContent])"))
-    for k, n in names:
-      if soll.get(k) != n: schlecht.append(f'Name {k}: Schau {soll.get(k)}, Spiel {n}')
-    for s in await pg.evaluate("[...document.querySelectorAll('#wer option:not([disabled])')].map(o => o.value)"):
-      await pg.select_option('#wer', s); await pg.wait_for_timeout(1500)
-      for c in await pg.query_selector_all('#clips button'):
-        n = await c.inner_text(); await c.click(); await pg.wait_for_timeout(350); t = await pg.evaluate("[...document.querySelectorAll('#hall svg.hr-fig')].filter(s => s._hr && s._hr.an.length).length")
-        if t != 4: schlecht.append(f'{s} {n}: nur {t} von 4 bewegen sich')
-        if n == 'Tod': await pg.wait_for_timeout(6500)
-      for i in range(4):
-        await pg.evaluate("i => document.querySelectorAll('#hall button')[i].click()", i); await pg.wait_for_timeout(900)
-        for k in range(2):
-          await pg.evaluate("k => document.querySelectorAll('#cards button')[k * 7].click()", k); await pg.wait_for_timeout(700)
-          if B and k == 0: await pg.locator('.stage').screenshot(path=f'{B}/{s}_{i}.png')
-          await pg.wait_for_timeout(3000)
-        d = await g.evaluate("s => { const h = heroList().find(h => h.spec === s), v = HRH.svg(h); return v ? v.innerHTML.length : 0; }", s); print(s, i, d)
-        if not d: schlecht.append(f'{s} {i}: keine Figur im Kampf')
-    for w, h in ((390, 844), (700, 900)):
-      await pg.set_viewport_size({'width':w, 'height':h}); await pg.evaluate('scrollTo(0, 0)'); await pg.wait_for_timeout(600); q = await pg.evaluate('document.documentElement.scrollWidth')
-      if q > w: schlecht.append(f'{w}px: Seite {q}px breit')
-      if B: await pg.screenshot(path=f'{B}/breite_{w}.png')
-    print('ERGEBNIS', 'skinschau ok' if not schlecht else 'FEHLER', *schlecht[:12], sep='\n  '); await b.close()
+    if B: os.makedirs(B, exist_ok=True)
+    b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--mute-audio', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']); pg = await seite(b); alle = await pg.evaluate("[...document.querySelectorAll('#wer option:not([disabled])')].map(o => o.value)"); await pg.close(); L = [s for s in alle if not NUR or s in NUR]
+    J = [rahmen(b), *[kampf(b, [s]) for s in L], *[kacheln(b, [s]) for s in L]] + ([kacheln(b, [s for s in alle if s not in NUR])] if NUR else []); sem = asyncio.Semaphore(int(os.environ.get('JOBS', '4')))
+    async def lauf(j):
+      async with sem:
+        try: await j
+        except Exception as e: schlecht.append('ABBRUCH ' + str(e)[:300])
+    await asyncio.gather(*map(lauf, J)); print('ERGEBNIS', 'skinschau ok' if not schlecht else 'FEHLER', *schlecht[:12], sep='\n  '); await b.close()
 asyncio.run(main())
