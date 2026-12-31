@@ -177,6 +177,12 @@ T['chainweaver'] = """
  const ed = () => ({id:99, by:CLS, a:-1, b:-2, burst:0, state:'done', res:[], add:0});
  const cm = () => { h.block = 0; h.status.strength = 0; try { cwOnComplete(ed(), h, null); } catch(e){ return ['ERR ' + e.message]; } return [h.block, h.status.strength || 0]; };
  m0(); const a = cm(); m1(); const b = cm(); R.push(['VC Soulbind +2 Block', b[0] - a[0], 2]); R.push(['MCR Soulbind +1 Strength', b[1] - a[1], 1]);
+ // echt ausgespielt (31.12.: der direkte Aufruf oben merkte nicht, dass sbAfterPlay die Talente umging)
+ for(let i = 0; i < 100 && (busy() || qRunning || Q.length); i++) await sleep(100);   // Rundenstart erst fertig aufbauen lassen
+ let gb = 0; const _gb = gainBlock; gainBlock = function(u){ const v = u.block, r = _gb.apply(this, arguments); if(u === h) gb += u.block - v; return r; };   // gegebener Block (Dornen und Hitze im Kampf zehren am Bestand)
+ const real = async n => { gb = 0; h.block = 0; h.status.strength = 0; o.status.strength = 0; const d0 = S.sb.done; let mid = 0; for(let i = 0; i < n; i++){ const p = [0, 1].map(() => { const c = {id:uid++, key:'cw_resonantstrike', gems:[]}; h.hand.push(c); return c; }); sbAdd(p[0].id, p[1].id, CLS, 'auto', 50);
+   for(const c of p){ h.energy = 10; await execute({t:'play', h:CLS, card:c.id, target:E().id}); if(!i && c === p[0]) mid = h.status.strength || 0; } } return [S.sb.done - d0, gb, h.status.strength || 0, o.status.strength || 0, mid]; };
+ m0(); R.push(['Echt gespielt ohne Talent: [Soulbinds, Block, Strength, anderer Held, nach 1. Karte]', await real(1), [1, 0, 0, 0, 0]]); m1(); R.push(['Echt gespielt mit Talent', await real(1), [1, 2, 1, 0, 0]]); R.push(['Echt gespielt, zwei Soulbinds stapeln', await real(2), [2, 4, 2, 0, 0]]); gainBlock = _gb; h.status = {};
  m0(); const m0v = cwMendHeal(h); m1(); R.push(['SCR Soul Mend +1', cwMendHeal(h) - m0v, 1]);
 """
 T['runebinder'] = """
@@ -325,6 +331,18 @@ async def main():
         await A.wait_for_timeout(1500)
         hs = [await pg.evaluate("[stateHash(), S.heroes.knight.hp, S.enemies.map(e => e.hp).join(',')]") for pg in pages]
         check(hs[0] == hs[1], f'Koop: nach gespielter Karte gleicher Hash {hs}')
+        # Koop: Soulbind-Talente (Chainweaver) echt ausgespielt, die zweite Karte spielt der Mitspieler
+        act = {**act, 'seed':4243, 'roles':{'soulbinder':'host', 'mage':'g1'}, 'party':['soulbinder', 'mage'], 'specs':{'soulbinder':'chainweaver', 'mage':'celestial'}, 'formation':['soulbinder', 'mage'], 'meta':{'soulbinder':nodes1, 'mage':nodes1}}
+        for pg in pages: await pg.evaluate("a => { window.cwUnlock && cwUnlock(); dispatch(a); }", act)
+        await A.wait_for_timeout(1200)
+        for pg in pages: await pg.evaluate("dispatch({t:'biomego', h:'soulbinder'}); dispatch({t:'biomego', h:'mage'})")
+        for i in range(60):
+            await A.wait_for_timeout(300)
+            if all([await pg.evaluate("S.phase") == 'hero' for pg in pages]): break
+        for pg in pages: await pg.evaluate("(async () => { for(let i = 0; i < 150 && (busy() || qRunning || Q.length); i++) await new Promise(r => setTimeout(r, 100)); const w = S.heroes.soulbinder, m = S.heroes.mage, mk = (h, key) => { const c = {id:uid++, key, gems:[]}; h.hand.push(c); return c; }, a = mk(w, 'cw_resonantstrike'), b = mk(m, 'cw_resonantstrike'); sbAdd(a.id, b.id, 'soulbinder', 'auto', 50); w.energy = m.energy = 10; const e = S.enemies.find(x => !x.dead); e.maxHp = e.hp = 200; await execute({t:'play', h:'soulbinder', card:a.id, target:e.id}); await execute({t:'play', h:'mage', card:b.id, target:e.id}); })()")
+        await A.wait_for_timeout(1000)
+        hs = [await pg.evaluate("[stateHash(), S.sb.done, S.heroes.soulbinder.status.strength || 0, S.heroes.mage.status.strength || 0]") for pg in pages]
+        check(hs[0] == hs[1] and hs[0][1:] == [1, 1, 0], f'Koop: Mitspieler vollendet den Soulbind, Chainweaver bekommt 1 Strength, gleicher Hash {hs}')
         check(not errs, 'keine Seitenfehler ' + str(errs[:3]))
         await b.close()
     print('FAILED %d' % len(FAIL) if FAIL else 'ALL OK'); sys.exit(1 if FAIL else 0)

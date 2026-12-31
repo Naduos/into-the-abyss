@@ -119,7 +119,7 @@ async function sbAfterPlay(ctx, h, c){
   for(const e of sbEdgeList()) if(e.state === 'open' && (e.a === ctx.card || e.b === ctx.card) && !fin.includes(e)){
     e.state = 'primed'; e.res = [e.a === ctx.card ? e.b : e.a];
     if(!PREVIEW) try { cwFxPrime(e, h, ctx.card); } catch(x){} }
-  for(const e of fin){ R.done++; cwOnComplete(e, h, c); try { if(typeof cwAchCount === 'function') cwAchCount('round', R.done); } catch(x){} }
+  for(const e of fin){ R.done++; window.cwOnComplete(e, h, c); try { if(typeof cwAchCount === 'function') cwAchCount('round', R.done); } catch(x){} }
   sbValidate();
   S.sbCtx = null;
   cwSyncStatus();
@@ -341,4 +341,6 @@ window.cwEdgesFor = id => sbEdgeList().filter(e => e.state === 'open' || e.state
       S.history.push({round:S.round || 1, hero:true, who:histName(h), what:'Soul Mend', fx:[{kind:'note', n:1, text:`<span class="hsum">Soul Mend</span> on ${histName(t)}: ${hl > 0 ? '+' + hl + ' HP' : 'no healing'}${bl > 0 ? ', +' + bl + ' Block' : ''}`}]}); } } catch(x){}
     return r; }; }
 
+/* 31.12.: nach aussen die fertige Fassung; sbAfterPlay ruft window.cwOnComplete, damit spaetere Umhuellungen (Talente VC/MCR in meta_cls.js) beim echten Ausspielen greifen */
+window.cwOnComplete = window.sbOnComplete = cwOnComplete;
 }
