@@ -9,7 +9,7 @@ Auftrag des Nutzers (31.12.2026): je Subklasse drei Skins auf Grundlage des Mode
 - `tools/skin_schau.py` + `tools/skin_schau/`: Quelle des Artefakts „Helden-Skins“ (https://claude.ai/artifact/SC5rXd9cWvCaYJQzi96a9R, slug `cc00a3a9-e0a5-46b7-93e8-1504cf25ee34`, privat beim Nutzer). Neue Dateien in `hero_skins/` erscheinen von selbst.
 
 ## Schau auffrischen (nach jeder fertigen Subklasse)
-1. `GAME=<geprüfte Kopie der Spieldatei> python3 tools/skin_schau.py /home/claude/dev/bilder/skinschau` (halbfertige Dateien draußen lassen: `NUR=templar,…`)
+1. `GAME=<geprüfte Kopie der Spieldatei> python3 tools/skin_schau.py /home/claude/dev/bilder/skinschau` (halbfertige Dateien draußen lassen: `NUR=templar,…`; `SKINS=<ordner>` liest gesicherte Kopien, während jemand zeichnet; `AUS=elemental_s1,…` lässt Abgelehntes weg, dafür erscheint ein Feld „Wird neu gezeichnet“)
 2. `python3 tests/skinschau_t.py bilder/skinschau bilder/skins/schau` (`NUR=<spec>` prüft diese Subklasse ausführlich, `JOBS` Standard 4) muss „skinschau ok“ melden, die Bilder ansehen.
 3. Alle Dateien mit `publish_files` in denselben slug (vorher `get_artifact` für `base_version`), nie ein neues Artefakt. Hat sich am Spiel nichts geändert, genügen `index.html`, `figs.js`, `skins.js`, `bridge2.js`.
 Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `wear`), alle Karten laufen damit ohne Anpassung. Stufen wie die Dornen stehen in `STAGE` (index.html).
@@ -19,7 +19,8 @@ Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `we
 |---|---|---|
 | Thornwarden (templar) | Briarwood Warden 4,7 / Hivekeeper 4,8 / Vesper Saint 4,8 | fertig, in der Schau, Rückmeldung offen |
 | Gladiator (gladiator) | Harbor Champion 4,7 / Colosseum Chef 4,8 / Jade Ancestor 4,8 | fertig, in der Schau. Rückmeldung 31.12. eingearbeitet: Koch hält die Pfanne am Griff, Kugel beim Jade Ancestor entfernt. Beim Einhängen ansehen: goldene Sternscheibe über dem Schild beim Fangen und bei Aegis Cataclysm |
-| Elemental Mage (elemental) | Monsoon Scholar 4,7 / Gelato Archmage 4,8 / Black Opal Sovereign 4,8 | fertig, in der Schau, Rückmeldung offen. Augenpunkte wie das Original; Feuerball, Eislanze und Blitz aus `hero_atk/mage.js` behalten die Originalfarben |
+| Elemental Mage (elemental) | Black Opal Sovereign 4,8 (vom Nutzer gut befunden) | Variante und Thema 31.12. abgelehnt (zu nah am Original), werden neu gezeichnet: Thema jetzt verrückter Wissenschaftler. Augenpunkte wie das Original; Feuerball, Eislanze und Blitz aus `hero_atk/mage.js` behalten die Originalfarben |
+| Barbarian (barbarian) | Fjord Reaver 4,7 / Headliner 4,8 | Variante und Thema fertig, Rückmeldung offen. Prestige „Amber King“ 31.12. vom Nutzer abgelehnt, neu: Wolfskönig, normale Haut. Augenpunkte `[57, 41.7] [75.1, 41.7]` |
 
 Einbau ins Spiel erst nach Freigabe. Dafür nötig: `HRH.keyOf` (hook.js) und `HATK.reg` (hero_atk) kennen nur die Grundfigur, Leistung im 4er-Koop messen.
 
@@ -27,8 +28,8 @@ Einbau ins Spiel erst nach Freigabe. Dafür nötig: `HRH.keyOf` (hook.js) und `H
 Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladiator).
 | Subklasse | 1 Variante | 2 Thema | 3 Prestige (Material) |
 |---|---|---|---|
-| Barbarian | Fjordräuber: weißes Fell, Eisblau, Zinn | Metal-Gitarrist der 80er, Axt = E-Gitarre mit Klingen | Bernsteinkönig aus dem Moor: Bernstein, Mooreiche, alter Goldreif |
-| Elemental Mage | Monsungelehrter: Türkis, Kupfer, Leinen | Eisdielen-Zauberer: Feuer = heiße Karamellsoße, Eis = Eiskugeln, Blitz = Brausestange | schwarzer Opal und Platin |
+| Barbarian | Fjordräuber: weißes Fell, Eisblau, Zinn | Metal-Gitarrist der 80er, Axt = E-Gitarre mit Klingen | Wolfskönig: weiße Wolfskopf-Kapuze, gehämmertes Gold, tiefroter Umhang |
+| Elemental Mage | Monsungelehrter: Türkis, Kupfer, Leinen | verrückter Wissenschaftler: Laborkittel, Tesla-Spule, Blitz in der Glasröhre, Kältetank | schwarzer Opal und Platin |
 | Druid | Herbstältester: Ahornlaub, Hirschrot | Riff-Schamane: Korallengeweih, Fischschädel, Seetang | blau-weißes Porzellan mit Goldnähten |
 | Celestial Mage | Morgenröte: Roségold, Pfirsich, geflochtenes Haar | Fliegerass: Doppeldecker-Flügel, Brille, Propeller als Heiligenschein (Wrath = brennende Maschine) | Sonnenfinsternis: Elfenbein, Schwarz, Gold (Wrath = Korona) |
 | Thief | Hafendieb: Schiefer und Senf | falscher Weihnachtsmann mit Geschenkesack | Elster auf dem Maskenball: Samt, Silber, Diamanten, venezianische Maske |
@@ -57,11 +58,12 @@ Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladia
 - Bewegung, Gelenke, `J`, Clips, `lag`, `solve` kommen aus `HR6.FIG[...]`; neu sind Zeichnung und zusätzliche lose Teile. Alle Teilenamen der Vorlage müssen vorkommen (Teile ohne Zeichnung als leeres `part`), denn Angriffe, Karten und Zustände greifen darauf zu. Proportion, Drehpunkte, Handpunkte und Griff der Waffe wie in der Vorlage.
 - Formen: jede Form der Vorlage auch je Skin (`druid_s1_b_wolf`, `acolyte_s1_0`, `barbarian_s1_2`, `celestial_s1_wrath`), auch der Formwechsel muss stimmen.
 - Variante: mehr als umgefärbt (Schnitt, Muster, Stoff, Zubehör). Thema: auf einen Blick erkennbar, Frisur, Kleidung, Waffe und Beiwerk folgen dem Thema, die Figur bleibt an Gesicht und Statur erkennbar. Prestige: Wert durch Material, Ornament und Form, Glanz dezent, geheimnisvoll.
+- **Auf den ersten Blick anders (31.12. Nutzer, Elemental):** Variante = andere Hauptfarbe über die ganze Figur und mindestens zwei Änderungen am Umriss (Kopf/Haar, Schultern, Saum, Waffe). Thema = grundlegend anderer Umriss und andere Hauptfarbe; Haar, Kopfbedeckung, Bart, Kleidung, Waffe, Beiwerk wirklich neu, Teile der Vorlage umdeuten statt beibehalten. Prüfung vor der Note: Original und Skin (1) als schwarze Silhouette, (2) bei 75 px Höhe leicht unscharf nebeneinander (`vergleich.png`). Nicht sofort zu unterscheiden = höchstens 4,0.
 - Motive groß und klar: Bei 150 px Breite muss das Thema lesbar sein. Kein Ornament unter 1 Einheit. Gesicht frei, Nase mittig zwischen den Augen.
 - Neues langes Haar, Stoff, Schwebendes: eigene gedämpfte Bewegung, nichts stößt durch, nichts höher als die Vorlage plus 8 Einheiten (darüber liegen die Energiekugeln), nichts breiter als rund 12 Einheiten über der Vorlage.
 - **Gegenstände natürlich halten (31.12. Nutzer):** Waffe, Schild, Pfanne usw. am Griff oder Stiel, Faust sichtbar darum, auch wenn die Vorlage anders fasst (eigener `solve`, Muster `gladiator_s2`). In Angriff, Block, Tod prüfen.
 - **Nichts Fremdes schwebt (31.12. Nutzer):** keine Kugeln, Perlen oder Beiwerk, die ohne Grund neben der Figur hängen. Schwebendes nur, wenn die Vorlage es hat und es klar zum Thema gehört.
-- **Derselbe Charakter:** Hautton, Gesicht und Statur wie im Original (Ausnahme: Material eines Prestige-Skins). Keine geraden Schattenstreifen quer über Stoff.
+- **Derselbe Charakter:** Hautton, Gesicht und Statur wie im Original, **auch beim Prestige-Skin** (31.12. Nutzer: „Hautfarbe normal lassen“). Keine geraden Schattenstreifen quer über Stoff.
 - Keine Filter, Teile höchstens 15 % mehr als die Vorlage, eigene IDs je Skin (`scope`).
 - Keine Marken, keine fremden Figuren, keine religiösen Zeichen als Witz.
 **Prüfen:** `tools/skin_schau/bogen.py` (Aufruf steht im Kopf). Erst `still`, dann `alles <spec>`, dann `pruef <spec>`. Befehle über 60 s vermeiden: je Skin einzeln und gleichzeitig starten, `JOBS=3`. Jeden Bogen wirklich ansehen, Gesicht und Hände vergrößert, dazu Zwischenbilder schneller Schläge (`strip … t0:t1`). Tod Ende: nichts schwebt, nichts unter dem Boden.

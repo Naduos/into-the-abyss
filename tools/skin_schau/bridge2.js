@@ -7,8 +7,11 @@ const neu = (k, f) => { const g = {...f, key:k}; for(const q of ['_hd', '_fc', '
 function wear(spec, skin){ if((an[spec] || '') === skin) return false; an[spec] = skin; const base = Object.keys(FIG).filter(k => (k === spec || k.startsWith(spec + '_')) && !/_s\d/.test(k));
   for(const k of base){ ALT[k] ??= FIG[k]; const s = skin ? FIG[skin + k.slice(spec.length)] || (k === spec ? FIG[skin] : null) : null; neu(k, s || ALT[k]); }
   try { HRH.install(); } catch(e){}
-  for(const h of heroList()) if(h.spec === spec && h.el){ const v = h.el.querySelector('.sprite'); v && v.querySelectorAll(':scope > svg.hr-fig, :scope > canvas').forEach(e => { try { HR6.stop(e); } catch(x){} e.remove(); }); h.el._hrK = ''; updateUnit(h); }
+  for(const h of heroList()) if(h.spec === spec && h.el){ const v = h.el.querySelector('.sprite'); v && v.querySelectorAll(':scope > svg.hr-fig, :scope > canvas').forEach(e => { try { FIGMAL.aus(e); HR6.stop(e); } catch(x){} e.remove(); }); v && v.classList.remove('fm-on');   // erst die Malhilfe (figmal.js) abmelden, sonst bleibt die neue Zeichnung ausgeblendet
+    h.el._hrK = ''; updateUnit(h); }
   return true; }
+/* Das Randlicht (lightfx.js) merkt sich die Formen je data-art: der Skin gehoert mit hinein, sonst leuchten die Kanten des vorigen Skins */
+new MutationObserver(M => { for(const {target:e} of M){ const h = heroList().find(x => x.el === e), a = e.dataset.art, s = h && '~' + (an[h.spec] || ''); if(h && a && !a.endsWith(s)) e.dataset.art = a.split('~')[0] + s; } }).observe(document.body, {subtree:true, childList:false, attributes:true, attributeFilter:['data-art']});
 addEventListener('message', async ev => { const m = ev.data; if(!m || !m.kvs) return;
   if(m.kvs === 'wear'){ wear(m.spec, m.skin || ''); tell({t:'wear', skin:m.skin || ''}); }
   if(m.kvs === 'clip'){ const h = heroList().find(x => x.spec === m.spec); if(!h) return; KV_AC.forEach(c => { if(c.state === 'suspended') c.resume().catch(() => 0); });

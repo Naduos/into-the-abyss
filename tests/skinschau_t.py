@@ -11,38 +11,46 @@ schlecht = []
 async def seite(b):
   pg = await b.new_page(viewport={'width':1280, 'height':900}); pg.on('pageerror', lambda e: schlecht.append('FEHLER ' + str(e)[:200])); pg.on('console', lambda m: ('Skin-Schau' in m.text or 'hero_atk' in m.text) and schlecht.append(m.text[:200]))
   await pg.goto(U); await pg.wait_for_selector('#hall svg.hr-fig'); return pg
+ANZ = "document.querySelectorAll('#hall > button').length"
 AN = "[...document.querySelectorAll('#hall svg.hr-fig')].filter(s => s._hr && s._hr.an.length).length"
+# Steht der Held wirklich sichtbar da (nicht nur im DOM), kann die Malhilfe (figmal.js) ihn lesen, sitzt das Randlicht nur an Formen, laeuft die Angriffshaltung (HATK.reg solve) genau einmal je Bild?
+HELD = """async s => { const h = heroList().find(h => h.spec === s), v = HRH.svg(h), f = [], S = HATK.SPEC[s] || {}; if(!v) return {l:0, n:null, f:['keine Figur im Kampf']};
+ const da = e => e && getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > .5; for(let q = 0; q < 20 && !da(v) && !da(v.parentNode.querySelector('.fm-cv')); q++) await new Promise(r => setTimeout(r, 100)); if(!da(v) && !da(v.parentNode.querySelector('.fm-cv'))) f.push('Figur ist unsichtbar');
+ if(FIGMAL.nein[v.dataset.hr] && !/Filter|Zusatz|Bewegung/.test(FIGMAL.nein[v.dataset.hr])) f.push('Malhilfe kann ' + v.dataset.hr + ' nicht lesen: ' + FIGMAL.nein[v.dataset.hr]);
+ if(v.querySelector('clipPath .lt-r')) f.push('Randlicht sitzt in einem Beschnitt'); let n = null; const F = HR6.FIG[v.dataset.hr];
+ if(S.solve){ const Z = new WeakMap(), x = S.solve, y = F.solve; S.solve = function(T){ Z.set(T, (Z.get(T) || 0) + 1); return x.apply(this, arguments); }; F.solve = function(){ const T = y.apply(this, arguments); n = Math.max(n || 0, Z.get(T) || 0); return T; }; HR6.play(v, 'hurt'); await new Promise(r => setTimeout(r, 400)); S.solve = x; F.solve = y; if(n !== null && n !== 1) f.push('Angriffshaltung wirkt ' + n + 'mal auf dieselbe Haltung'); }
+ return {l:v.innerHTML.length, n, f}; }"""
 async def kampf(b, specs):
   pg = await seite(b); g = next(f for f in pg.frames if f.url.endswith('game.html')); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000)
   for s in specs:
     await pg.select_option('#wer', s); await pg.wait_for_function("document.querySelectorAll('#cards button').length > 5"); await pg.wait_for_timeout(1200); st = await pg.evaluate("[...document.querySelectorAll('#stufen button')].map(e => e.dataset.v)") if s in ('druid', 'celestial', 'acolyte', 'barbarian') else []
-    for i in range(4):
+    for i in range(await pg.evaluate(ANZ)):
       await pg.evaluate("i => document.querySelectorAll('#hall > button')[i].click()", i); await pg.wait_for_timeout(700)
       if st: await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", st[i % len(st)] if i else st[-1]); await pg.wait_for_timeout(700)
       for k in range(2):
         await pg.evaluate("k => document.querySelectorAll('#cards button')[k * 7].click()", k); await pg.wait_for_timeout(700)
         if B and k == 0: await pg.locator('.stage').screenshot(path=f'{B}/{s}_{i}.png')
         await pg.wait_for_timeout(2300)
-      d = await g.evaluate("s => { const h = heroList().find(h => h.spec === s), v = HRH.svg(h); return v ? v.innerHTML.length : 0; }", s); print(s, i, d)
-      if not d: schlecht.append(f'{s} {i}: keine Figur im Kampf')
+      d = await g.evaluate(HELD, s); print(s, i, d['l'], 'Haltung', d['n'])
+      for f in d['f']: schlecht.append(f'{s} {i}: {f}')
   await pg.close()
 async def kacheln(b, specs):
   pg = await seite(b)
   for s in specs:
-    await pg.select_option('#wer', s); await pg.wait_for_timeout(300)
+    await pg.select_option('#wer', s); await pg.wait_for_timeout(300); N = await pg.evaluate(ANZ)
     if NUR and s not in NUR:
-      if await pg.evaluate("document.querySelectorAll('#hall svg.hr-fig').length") != 4: schlecht.append(f'{s}: nicht vier Figuren')
+      if await pg.evaluate("document.querySelectorAll('#hall .fig svg.hr-fig').length + document.querySelectorAll('#hall .leer').length") != 4: schlecht.append(f'{s}: nicht vier Felder')
       continue
     if B: await pg.locator('#hall').screenshot(path=f'{B}/{s}_hall.png')
     for n in await pg.evaluate("[...document.querySelectorAll('#clips button')].map(e => e.textContent)"):
       await pg.evaluate("n => [...document.querySelectorAll('#clips button')].find(e => e.textContent === n).click()", n); await pg.wait_for_timeout(200); t = await pg.evaluate(AN)
-      if t != 4: schlecht.append(f'{s} {n}: nur {t} von 4 bewegen sich')
+      if t != N: schlecht.append(f'{s} {n}: nur {t} von {N} bewegen sich')
       if n == 'Tod': await pg.wait_for_timeout(7000)
     for v in await pg.evaluate("[...document.querySelectorAll('#stufen button')].map(e => e.dataset.v).reverse()") if not await pg.evaluate("document.getElementById('stufen').hidden") else []:
       await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", v); await pg.wait_for_timeout(3500 if s in ('druid', 'celestial', 'acolyte', 'barbarian') else 900); t = await pg.evaluate("[document.querySelectorAll('#hall svg.hr-fig').length, [...document.querySelectorAll('#hall svg.hr-fig')].filter(e => +getComputedStyle(e).opacity > .9).length]")
-      if t != [4, 4]: schlecht.append(f'{s} Form {v}: Figuren {t}')
+      if t != [N, N]: schlecht.append(f'{s} Form {v}: Figuren {t}')
       if B: await pg.locator('#hall').screenshot(path=f'{B}/{s}_form_{v}.png')
-    await pg.evaluate("document.querySelectorAll('#hall > button')[2].click(); document.querySelector('#wen [data-n=\"1\"]').click(); document.querySelector('#clips button').click()"); await pg.wait_for_timeout(200); t = await pg.evaluate(AN)
+    await pg.evaluate("document.querySelectorAll('#hall > button')[1].click(); document.querySelector('#wen [data-n=\"1\"]').click(); document.querySelector('#clips button').click()"); await pg.wait_for_timeout(200); t = await pg.evaluate(AN)
     if t != 1: schlecht.append(f'{s} nur gewaehlter Skin: {t} bewegen sich')
     await pg.evaluate("document.querySelector('#wen [data-n=\"4\"]').click()")
   await pg.close()
