@@ -19,6 +19,7 @@ Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `we
 |---|---|---|
 | Thornwarden (templar) | Briarwood Warden 4,7 / Hivekeeper 4,8 / Vesper Saint 4,8 | fertig, in der Schau, Rückmeldung offen |
 | Gladiator (gladiator) | Harbor Champion 4,7 / Colosseum Chef 4,8 / Jade Ancestor 4,8 | fertig, in der Schau. Rückmeldung 31.12. eingearbeitet: Koch hält die Pfanne am Griff, Kugel beim Jade Ancestor entfernt. Beim Einhängen ansehen: goldene Sternscheibe über dem Schild beim Fangen und bei Aegis Cataclysm |
+| Elemental Mage (elemental) | Monsoon Scholar 4,7 / Gelato Archmage 4,8 / Black Opal Sovereign 4,8 | fertig, in der Schau, Rückmeldung offen. Augenpunkte wie das Original; Feuerball, Eislanze und Blitz aus `hero_atk/mage.js` behalten die Originalfarben |
 
 Einbau ins Spiel erst nach Freigabe. Dafür nötig: `HRH.keyOf` (hook.js) und `HATK.reg` (hero_atk) kennen nur die Grundfigur, Leistung im 4er-Koop messen.
 
@@ -60,6 +61,7 @@ Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladia
 - Neues langes Haar, Stoff, Schwebendes: eigene gedämpfte Bewegung, nichts stößt durch, nichts höher als die Vorlage plus 8 Einheiten (darüber liegen die Energiekugeln), nichts breiter als rund 12 Einheiten über der Vorlage.
 - **Gegenstände natürlich halten (31.12. Nutzer):** Waffe, Schild, Pfanne usw. am Griff oder Stiel, Faust sichtbar darum, auch wenn die Vorlage anders fasst (eigener `solve`, Muster `gladiator_s2`). In Angriff, Block, Tod prüfen.
 - **Nichts Fremdes schwebt (31.12. Nutzer):** keine Kugeln, Perlen oder Beiwerk, die ohne Grund neben der Figur hängen. Schwebendes nur, wenn die Vorlage es hat und es klar zum Thema gehört.
+- **Derselbe Charakter:** Hautton, Gesicht und Statur wie im Original (Ausnahme: Material eines Prestige-Skins). Keine geraden Schattenstreifen quer über Stoff.
 - Keine Filter, Teile höchstens 15 % mehr als die Vorlage, eigene IDs je Skin (`scope`).
 - Keine Marken, keine fremden Figuren, keine religiösen Zeichen als Witz.
 **Prüfen:** `tools/skin_schau/bogen.py` (Aufruf steht im Kopf). Erst `still`, dann `alles <spec>`, dann `pruef <spec>`. Befehle über 60 s vermeiden: je Skin einzeln und gleichzeitig starten, `JOBS=3`. Jeden Bogen wirklich ansehen, Gesicht und Hände vergrößert, dazu Zwischenbilder schneller Schläge (`strip … t0:t1`). Tod Ende: nichts schwebt, nichts unter dem Boden.
