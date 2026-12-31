@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Helden-Skins</title>
-<meta name="claude:search" content="Into the Abyss: Garderobe der Helden-Skins. Man wählt eine Subklasse, sieht das Original und bis zu sieben Skins nebeneinander, spielt ihre Bewegungen per Knopf ab und probiert jeden Skin mit allen Karten im echten Kampf aus. Dunkelrote Seite mit großen Figuren und einer Kampfbühne.">
+<meta name="claude:search" content="Into the Abyss: Garderobe der Helden-Skins. Man wählt eine Subklasse, sieht das Original und bis zu acht Skins nebeneinander, spielt ihre Bewegungen per Knopf ab und probiert jeden Skin mit allen Karten im echten Kampf aus. Dunkelrote Seite mit großen Figuren und einer Kampfbühne.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya+SC:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#2b0d14;--deep:#1b070c;--wall:#7a2a35;--wall2:#4c141f;--floor:#c9a27a;--floor2:#7d5a41;--ink:#fbf1e6;--dim:#d9b9b0;--line:#74323c;--hot:#f2c14e}
@@ -22,7 +22,7 @@ header p{margin:0;color:var(--dim)}
 select,input{min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px}
 label{display:flex;gap:10px;align-items:center}
 #hall{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--deep)}
-#hall.viel{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:1150px){#hall.viel{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(min-width:900px){#hall.voll{grid-template-columns:repeat(4,minmax(0,1fr))}#hall.voll .fig svg{width:min(100%,max(170px,calc(50vh - 216px)))}#hall.voll .cap{padding:7px 8px 9px}#hall.voll .cap i{display:none}}@media(min-width:1750px){#hall.voll{grid-template-columns:repeat(8,minmax(0,1fr))}}#hall button{position:relative;display:flex;flex-direction:column;align-items:center;padding:0;text-align:center;border-radius:0}
+#hall.viel{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:1150px){#hall.viel{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(min-width:900px){#hall.voll{grid-template-columns:repeat(4,minmax(0,1fr))}#hall.voll.neun{grid-template-columns:repeat(5,minmax(0,1fr))}#hall.voll .fig svg{width:min(100%,max(170px,calc(50vh - 216px)))}#hall.voll .cap{padding:7px 8px 9px}#hall.voll .cap i{display:none}}@media(min-width:1750px){#hall.voll{grid-template-columns:repeat(8,minmax(0,1fr))}}#hall button{position:relative;display:flex;flex-direction:column;align-items:center;padding:0;text-align:center;border-radius:0}
 .fig{position:relative;width:100%;padding-top:16px;display:grid;justify-items:center;background:linear-gradient(var(--wall2),var(--wall) calc(100% - var(--fl)),var(--floor) calc(100% - var(--fl) + 1px),var(--floor2))}
 #hall button[aria-pressed=true] .fig{background:radial-gradient(50% 52% at 50% 46%,#ffffff42,#fff0),linear-gradient(var(--wall2),var(--wall) calc(100% - var(--fl)),var(--floor) calc(100% - var(--fl) + 1px),var(--floor2))}.fig svg{grid-area:1/1;position:relative;width:min(100%,300px);height:auto;aspect-ratio:190/200;overflow:visible}
 body[data-g=klein] .fig{padding-top:44px}body[data-g=klein] .fig svg{width:min(100%,190px)}
@@ -106,7 +106,7 @@ const figs = () => [...$('hall').querySelectorAll('svg.hr-fig')], press = (b, f)
 const bild = (k, i) => uniq(HR_ART[fk(k, form)]).replace('width="150" height="176" viewBox="-13 -8 150 176"', 'viewBox="-33 -24 190 200"');
 const setze = (f, k, i) => { f.innerHTML = bild(k); f.firstElementChild.dataset.hoff = (i * 1.3).toFixed(1); };
 function hall(){
-  const L = [{key:spec, name:'Original', kind:'', text:'So sieht der Held heute im Spiel aus.'}, ...SK[spec]], S = STAGE[spec] || FORM[spec]; $('hall').className = L.length > 6 ? 'viel voll' : L.length > 4 ? 'viel' : ''; if(!S) form = ''; else if(!S.l.some(x => x[0] === form)) form = S.l[0][0];
+  const L = [{key:spec, name:'Original', kind:'', text:'So sieht der Held heute im Spiel aus.'}, ...SK[spec]], S = STAGE[spec] || FORM[spec]; $('hall').className = L.length > 8 ? 'viel voll neun' : L.length > 6 ? 'viel voll' : L.length > 4 ? 'viel' : ''; if(!S) form = ''; else if(!S.l.some(x => x[0] === form)) form = S.l[0][0];
   $('hall').replaceChildren(...L.map((s, i) => { const f = el('span', {className:'fig'}), b = el('button', {ariaPressed:'false', onclick:() => wear(i ? s.key : '')}, f, el('span', {className:'cap'}, el('b', {textContent:s.name}), el('span', {textContent:i ? KIND[s.kind] + (s.note ? ', Eigennote ' + String(s.note).replace('.', ',') : '') : NAMES[spec]}), el('i', {textContent:s.text || ''})));
     setze(f, s.key, i); f.dataset.f = s.key; b.dataset.k = i ? s.key : ''; return b; }), ...Object.keys(KIND).filter(k => !SK[spec].some(s => s.kind === k)).map(k => el('div', {className:'leer'}, el('b', {textContent:KIND[k]}), 'Wird neu gezeichnet')));
   knoepfe(); $('stufen').hidden = !S;

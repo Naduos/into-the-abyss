@@ -134,6 +134,8 @@ Nach s4 und s5 noch einmal je zwei Thema-Skins, also sieben pro Held. „Qualit�
 | Dissrapper | Nachrichtensprecher: Anzug, Pult, Zettel fliegen | Jodler: Lederhose, Gamsbart, Alphorn-Mikrofon |
 | Popidol | Roboter-Idol: weißes Gehäuse, Leuchtaugen, Hologramm | Glückskatze: Winkepfote, Glöckchen, Goldmünze |
 
+**Extra-Skin (Nutzer 31.12.):** `knockout_s8` Reifenmann, vom Nutzer als „Michelin-Männchen“ gewünscht. Eigene Figur aus gestapelten weißen Reifen mit dem Gesicht des Knockout Champion, ohne Markennamen, Logo oder genaue Nachbildung (geschützt). Im Artefakt als letzter Skin.
+
 ### Stand der Skins 4 und 5 und der Nacharbeiten ab 31.12. abends
 | Subklasse | Skins | Stand |
 |---|---|---|
