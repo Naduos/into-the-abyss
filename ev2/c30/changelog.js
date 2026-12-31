@@ -4,8 +4,8 @@
    Kartenzeile: 'Kartenname: Aenderung' (Name wird hervorgehoben), Passive: 'Passive: ..'. Werte immer neu und alt nennen. Englisch, so wie die Begriffe im Spiel stehen. */
 const CHANGELOG = [
   {v:'0.9.41', date:'2026-12-31',
-    general:['Bulwark gem: Block cards played on a teammate now give Bulwark only to that teammate, no longer to you as well.', 'Incoming damage no longer counts the attacks of illusions.'],
-    heroes:[['Celestial', ['Slow Sunrise: The status icon now shows that the value rises, with the healing or damage of every coming turn.']]],
+    general:['Bulwark gem: Block cards played on a teammate now give Bulwark only to that teammate, no longer to you as well.', 'The tooltips of Radiant Burn and Heal over Time list the damage or healing of every coming turn.', 'Memory usage no longer climbs during long runs, and the frame rate stays stable.', 'Incoming damage no longer counts the attacks of illusions.'],
+    heroes:[['Celestial', ['Slow Sunrise: The status icon now shows that the value rises.']]],
     npcs:['Mirage Djinn: Cover, traps, Warded and Radiant Burn no longer reveal which Djinn is real.']},
   {v:'0.9.40', date:'2026-12-31',
     general:['Performance improvements.', 'Memory leaks fixed: long sessions no longer slow down over time.', 'New: this window. Every update is listed here.', 'Gems can no longer be placed in cards without a free slot.', 'Gold sent by a teammate counts right away on the gem screen and in the shop.', 'Long enemy names fit their name plate again.'],

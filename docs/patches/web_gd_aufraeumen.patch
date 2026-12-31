@@ -1,0 +1,14 @@
+--- /home/claude/main/source/godot/ui/web.gd	2026-12-20 16:33:36.000000000 +0100
++++ /home/claude/abyss/ui/web.gd	2026-12-31 02:46:56.128393007 +0100
+@@ -40,6 +40,11 @@
+ 		get_tree().change_scene_to_file.call_deferred(FALLBACK); return
+ 	var bg := ColorRect.new(); bg.color = Color("#07060a"); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
+ 	_set_window_icon()
++	# 31.12.: gc() für die Seite freischalten. Sie räumt damit beim Raumwechsel und in Ruhe gründlich auf (dev: ev2/c30/aufraeumen.js),
++	# sonst wächst WebView2 über einen langen Run auf mehrere GB. WebView2 liest die Variable beim Start und hängt sie an.
++	if OS.get_name() == "Windows":
++		var extra := OS.get_environment("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS")
++		if not extra.contains("--expose-gc"): OS.set_environment("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", (extra + " --js-flags=--expose-gc").strip_edges())
+ 	wv = ClassDB.instantiate("WebView")
+ 	get_tree().set_auto_accept_quit(false)     # nur mit Browserfenster: Schliessen ueber _notification (Seite zuerst benachrichtigen)
+ 	wv.set("full_window_size", true)

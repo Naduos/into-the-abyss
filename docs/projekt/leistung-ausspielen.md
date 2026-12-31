@@ -150,3 +150,10 @@ Gemessen mit Trace auf der echten Grafikkarte, Kampf im Gebirge, 3 Helden, die s
 - Zwischenspeicher mit Elementen oder Bildern brauchen eine Obergrenze oder `WeakMap`.
 
 **Endstand 31.12.:** Langlauf 21 Räume 42.110 Elemente, 1.067 MB, flach ab Raum 11. Koop 307 s: Host 57.774, Gast 26.592 Elemente, flach, Spielstände gleich. Ruckler im Vergleich (Host, `alles`, bleibendes Profil, 4 Runden, Bilder über 20 ms): 0.9.39 2,4 %, neu 2,6 % (Streuung); beide an diesem Abend höher als die Werte vom 27.12.
+
+## Speicher im echten Programm (31.12., nach 0.9.40)
+Nutzer: 3,3 bis 4,3 GB im Spielprozess nach 45 bis 65 Minuten, obwohl `lauf.py` flach war. Grund: `lauf.py` erzwingt nach jedem Raum eine gruendliche Muellabfuhr, im echten Spiel kommt sie kaum. Es ist kein Leck in den Daten (wirklich benutzt: rund 50 MB Seitenelemente, 110 MB JS, Heap-Abbilder Raum 6 und 16 gleich gross), sondern liegengebliebener Abfall. Nebenwirkung: die Bildrate faellt mit der Zahl der liegengebliebenen Elemente (Testlauf 130 auf 26 bis 48).
+- **Loesung:** `ev2/c30/aufraeumen.js`. Leichte Stufe beim Raumwechsel und in Ruhe (60-90 ms, hoechstens alle 20 s bzw. 45 s), gruendliche Stufe hoechstens alle 4 Minuten beim Raumwechsel (0,2-0,4 s, gibt Platz an Windows zurueck). `AUFR.log` zeigt die Dauer.
+- **Programm:** `ui/web.gd` (Arbeitskopie `/home/claude/abyss`) setzt `--js-flags=--expose-gc` vor dem Start von WebView2. Vor einem Release pruefen, dass das drin ist, sonst `docs/patches/web_gd_aufraeumen.patch` anwenden. Ohne `gc()` greift ein Ersatzweg (8-GB-Speicherwunsch), der bei etwa 1,85 GB haelt.
+- **Messen immer im echten Programm:** `python3 tools/leck/win.py <html> <sek> 1 - kurz app` startet eine Kopie des Programms mit leerem Datenordner und ohne Netz (Spielstand bleibt unberuehrt); `PCK=/pfad/test.pck WSLENV=PCK/p` prueft ein neues Paket, `app-html` zeigt die uebergebene HTML, ohne `app` laeuft Edge. `tools/leck/muell.js` als Vorspann zaehlt, wer die meisten Elemente erzeugt (makeCard rund ein Viertel).
+- Spalten: `priv` = Speicher laut Windows, `seite` = Seitenspeicher in Gebrauch samt Abfall, `knoten` = Elemente samt Abfall, `bps` = Bilder pro Sekunde.

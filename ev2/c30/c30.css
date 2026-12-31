@@ -383,6 +383,10 @@
 .unit>.statuses .status.sr-l{border-color:#f2c650;background:linear-gradient(180deg,rgba(40,28,4,.9),rgba(110,76,10,.9));box-shadow:0 0 0 1px rgba(30,18,0,.85),0 0 6px rgba(255,200,80,.45)}
 .unit>.statuses .status .sr-lk{position:absolute;left:-5px;top:-6px;width:9px;height:10px;pointer-events:none;z-index:2;
   background:no-repeat center/9px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 10'%3E%3Cpath d='M2 4.5V3a2.5 2.5 0 0 1 5 0v1.5' fill='none' stroke='%231a1000' stroke-width='2.6'/%3E%3Cpath d='M2 4.5V3a2.5 2.5 0 0 1 5 0v1.5' fill='none' stroke='%23ffe08a' stroke-width='1.3'/%3E%3Crect x='.6' y='4.2' width='7.8' height='5.2' rx='1.2' fill='%23f2c650' stroke='%231a1000' stroke-width='1'/%3E%3Crect x='3.9' y='5.6' width='1.2' height='2.2' fill='%231a1000'/%3E%3C/svg%3E")}
+#tip .zgt{margin-top:6px;display:grid;gap:3px;min-width:210px}
+#tip .zgt>div{display:grid;grid-template-columns:74px 1fr 34px;align-items:center;gap:8px;font-size:13px;line-height:1.3;color:var(--zf)}
+#tip .zgt i{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--zf) var(--zw),rgba(255,255,255,.08) var(--zw))}
+#tip .zgt em{font-style:normal;font-weight:800;text-align:right;font-size:14.5px}
 .unit>.statuses .status .sr-up{position:absolute;right:-5px;top:-6px;width:10px;height:10px;pointer-events:none;z-index:2;
   background:no-repeat center/10px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8L9.2 5.2H6.7V9.2H3.3V5.2H.8Z' fill='%23ffb52e' stroke='%231a0c00' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .unit>.statuses .status .st-lock{display:none!important}

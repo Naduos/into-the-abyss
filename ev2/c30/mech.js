@@ -326,8 +326,14 @@ function c3AfterHit(e, h){
 /* 31.12. (Nutzer): Symbol und Hover zeigen, dass der Wert steigt, und immer den naechsten Wert. c3Reihe = Werte der kommenden Zuege, leer wenn nichts steigt */
 function c3Reihe(u, k){ const L = (u && u[k]) || [], T = L.reduce((a, q) => Math.max(a, q.left || 0), 0); if(T < 2 || !L.some(q => q.c3step && q.left > 1)) return [];
   return Array.from({length:T}, (_, t) => L.reduce((a, q) => a + (q.left > t ? (q.n || Math.round(u.maxHp * (q.pct || 0) / 100)) + t * (q.c3step || 0) : 0), 0)); }
-for(const [k, f, w] of [['radiance', 'm2dot', n => `Radiant Burn: takes ${n} damage at the start of its next turns (Wrath), one value per turn.`], ['hot', 'm2hot', n => `Heal over Time: heals about ${n} HP at the start of the next turns, one value per turn.`]]){
-  const _t = STATUS[k].tip; STATUS[k].tip = function(n, u){ const R = c3Reihe(u, f); return R.length ? w(R.join(' / ')) : _t.apply(this, arguments); }; }
+/* Hover: je kommendem Zug eine farbige Zeile mit der Summe aller laufenden Effekte (Nutzer 31.12.) */
+function c3Zuege(u, k){ const L = (u && u[k]) || [], T = L.reduce((a, q) => Math.max(a, q.left || 0), 0);
+  return Array.from({length:T}, (_, t) => L.reduce((a, q) => a + (q.left > t ? (q.n || Math.round(u.maxHp * (q.pct || 0) / 100)) + t * (q.c3step || 0) : 0), 0)); }
+for(const [k, f, titel, sub, w, F] of [['radiance', 'm2dot', 'Radiant Burn', 'Damage at the start of its turns (Wrath)', n => `Radiant Burn: takes ${n} damage at the start of its next turns (Wrath), one value per turn.`, ['#ffe27a', '#ffb648', '#ff8a4a', '#ff6470', '#e86ab8']],
+  ['hot', 'm2hot', 'Heal over Time', 'Healing at the start of each turn', n => `Heal over Time: heals about ${n} HP at the start of the next turns, one value per turn.`, ['#a6f08a', '#5fdc8c', '#3fcfb0', '#4fb8e0', '#8a9cf0']]]){
+  const _t = STATUS[k].tip; STATUS[k].tip = function(n, u){ const R = c3Reihe(u, f); return R.length ? w(R.join(' / ')) : _t.apply(this, arguments); };
+  STATUS[k].tipHtml = function(n, u){ const R = c3Zuege(u, f), Z = R.length ? R : [n], M = Math.max(1, ...Z);
+    return `<b>${titel}</b><div class="tpas">${sub}</div><div class="zgt">${Z.map((v, i) => `<div style="--zf:${F[Math.min(i, F.length - 1)]};--zw:${Math.round(v / M * 100)}%"><span>${i ? `In ${i + 1} turns` : 'Next turn'}</span><i></i><em>${v}</em></div>`).join('')}</div>`; }; }
 { const _ts = m2TeamTurnStart; m2TeamTurnStart = function(){
     const L = []; for(const t of living()) for(const q of (t.m2hot || [])) if(q.c3step) L.push([t, q]);
     const r = _ts.apply(this, arguments);
