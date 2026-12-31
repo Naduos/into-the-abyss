@@ -93,6 +93,7 @@ function srRows(u){                                          // -> {buf, deb}: H
     const c = srClassify(k, u), lk = sbLocked(u, k);
     el.classList.add(lk && !(k === 'c3summon' && c.deb) ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');   // 20.12. Nutzer: Summoned-Status in Debuff-Farbe (Schloss bleibt)
     if(lk){ srLockTip(el); if(!el.querySelector('.sr-lk')) el.insertAdjacentHTML('beforeend', '<i class="sr-lk"></i>'); }
+    if((k === 'radiance' || k === 'hot') && c3Reihe(u, k === 'hot' ? 'm2hot' : 'm2dot').length) el.insertAdjacentHTML('beforeend', '<i class="sr-up"></i>');   // Wert steigt jeden Zug (Slow Sunrise)
     (c.deb ? D : B).push({el, g:lk ? -1 : c.grp, i});
   });
   const row = L => {

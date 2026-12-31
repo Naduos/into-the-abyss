@@ -323,6 +323,11 @@ function c3AfterHit(e, h){
     try { if(e && e.dead){ if(e.c3traps && e.c3traps.length){ e.c3traps = []; if(!PREVIEW) c3TrapRender(e, null, true); } c3Unchain(e); if(!PREVIEW) c3ChainDraw(); } } catch(x){}
     return r; }; }
 /* ---------- Slow Sunrise: steigende Heilung pro Tick ---------- */
+/* 31.12. (Nutzer): Symbol und Hover zeigen, dass der Wert steigt, und immer den naechsten Wert. c3Reihe = Werte der kommenden Zuege, leer wenn nichts steigt */
+function c3Reihe(u, k){ const L = (u && u[k]) || [], T = L.reduce((a, q) => Math.max(a, q.left || 0), 0); if(T < 2 || !L.some(q => q.c3step && q.left > 1)) return [];
+  return Array.from({length:T}, (_, t) => L.reduce((a, q) => a + (q.left > t ? (q.n || Math.round(u.maxHp * (q.pct || 0) / 100)) + t * (q.c3step || 0) : 0), 0)); }
+for(const [k, f, w] of [['radiance', 'm2dot', n => `Radiant Burn: takes ${n} damage at the start of its next turns (Wrath), one value per turn.`], ['hot', 'm2hot', n => `Heal over Time: heals about ${n} HP at the start of the next turns, one value per turn.`]]){
+  const _t = STATUS[k].tip; STATUS[k].tip = function(n, u){ const R = c3Reihe(u, f); return R.length ? w(R.join(' / ')) : _t.apply(this, arguments); }; }
 { const _ts = m2TeamTurnStart; m2TeamTurnStart = function(){
     const L = []; for(const t of living()) for(const q of (t.m2hot || [])) if(q.c3step) L.push([t, q]);
     const r = _ts.apply(this, arguments);
@@ -332,11 +337,12 @@ function c3AfterHit(e, h){
     const L = (e.m2dot || []).filter(q => q.c3step);
     const r = _et.apply(this, arguments);
     for(const q of L) if((e.m2dot || []).includes(q)) q.n += q.c3step;
+    if(L.length && !e.dead) m2DotStatus(e);   // Symbol zeigte sonst weiter den alten Wert
     return r; }; }
 { const _mp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
     const nh = recipient ? (recipient.m2hot || []).length : 0, tg = target && !target.hero ? target : null, nd = tg ? (tg.m2dot || []).length : 0;
     const r = await _mp.apply(this, arguments);
-    try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q) q.c3step = x.c3n; const q2 = tg && (tg.m2dot || [])[nd]; if(q2) q2.c3step = celWrathMul(h, x.c3n); } } catch(e){}
+    try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q){ q.c3step = x.c3n; m2HotStatus(recipient); } const q2 = tg && (tg.m2dot || [])[nd]; if(q2){ q2.c3step = celWrathMul(h, x.c3n); m2DotStatus(tg); } } } catch(e){}
     return r; }; }
 /* ---------- Paradox: alle Angriffe dieses Zuges im nächsten Zug noch einmal (gratis, zufällige Ziele) ---------- */
 async function c3Replay(h, list){
