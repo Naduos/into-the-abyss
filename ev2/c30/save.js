@@ -549,7 +549,8 @@ async function c3ResumeSnap(sv){
   const setLog = () => { NET.log = []; if(full) full.forEach((a, i) => { NET.log[i + 1] = a; }); else NET.log[1] = sv.start; NET.seq = sv.base; NET.runStart = 1; };
   FASTFWD = true;
   try {
-    const _snapOk = c3SnapApply(sv.snap); c3GemSweep();
+    const _snapOk = c3SnapApply(sv.snap); if(!_snapOk) c3GemSweep();   // sonst schon in c3SnapApply geschehen (valcards.js); spaet im Run kostet jeder Durchgang mehrere Sekunden
+   
     if(!_snapOk && !c3SaveOlder(sv)) why = 'room snapshot differs';   // nach einem Update kann der Prüfwert selbst anders gerechnet sein
     else {
       setLog(); stage = 'rest';
