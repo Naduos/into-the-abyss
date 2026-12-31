@@ -214,7 +214,7 @@ const CANIM = window.CANIM = (() => {
   const again = (c, i, t) => { (c.wide ? c.team : [c.u]).forEach(v => { const F = c.fr(v); F.ring(62, 100, 2.1, '#ffe7a4', {t}); F.debris(62, 104, {n:5, dir:270, spread:220, v:54, g:-10, sh:['spark'], col:['#ffe39a', '#fff6dc'], t}); }); };
 
   /* ---------- Die alten Einheitsbilder (Schild, Plus) schweigen, solange die Karte ihr eigenes zeigt ---------- */
-  const MUTE = new Map(); function mute(h, u, st){ const t = performance.now() + T_(1000 + 260 * ((st.repeats || 1) - 1)); heroList().forEach(x => { if(x.el) MUTE.set(x, t); }); }
+  const MUTE = new Map(); function mute(h, u, st){ const t = performance.now() + T_(1000 + 260 * ((st.repeats || 1) - 1)); MUTE.clear(); heroList().forEach(x => { if(x.el) MUTE.set(x, t); }); }   // 31.12.: vorher blieben die Helden frueherer Runs samt Figur fuer immer in der Liste
   const quiet = u => { const t = MUTE.get(u); if(t == null) return false; if(performance.now() < t) return true; MUTE.delete(u); return false; };
   /* CANIM.covers(karte, debuff): das Kartenbild zeigt den Debuff schon, dessen eigenes Bild (DBF_FX) bleibt dann weg. Statussymbol und Klang kommen wie immer */
   const COV = {}, HIDE = new Map(), covers = (k, ...d) => { COV[k] = d; };
