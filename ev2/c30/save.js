@@ -533,14 +533,14 @@ function c3GemSweep(){
 async function c3ResumeSnap(sv){
   const K = c3SlotKey(), raw = localStorage.getItem(K);
   alog(`continue start (slot ${C3SV.slot}): room ${sv.room}, room snapshot (room ${sv.snap.room}) + ${sv.acts.length} actions, save version ${sv.label || '?'}`);
-  c3LoadShow(sv); try { AUDIO.music('title'); } catch(e){}
-  await new Promise(r => setTimeout(r, 350));
+  const still = !!C3SV.still;   /* 31.12.: nach dem Neuladen im Run (frisch.js) steht schon eine dunkle Decke davor: ohne Ladebild und Wartezeit */
+  if(!still){ c3LoadShow(sv); try { AUDIO.music('title'); } catch(e){} await new Promise(r => setTimeout(r, 350)); }
   if(NET.g || S.mode !== 'solo'){ try { await leaveNet(); } catch(e){} }
   S.mode = 'solo'; S.waiting = false; NET.isHost = !!sv.coop;
   NET.seq = 0; NET.log = []; NET.runStart = 1;
   let full = null;                                                      // volles Protokoll bis zum Schnappschuss (Rückfall, Fehlersuche)
   try { const L = JSON.parse(localStorage.getItem(K + '.log') || 'null'); if(L && L.start === JSON.stringify(sv.start) && L.acts && L.acts.length >= sv.base) full = L.acts.slice(0, sv.base); } catch(e){}
-  const t0 = performance.now(), MIN = 1600; C3SV.timeCap = 0;
+  const t0 = performance.now(), MIN = still ? 0 : 1600; C3SV.timeCap = 0;
   const capTick = setInterval(() => { C3SV.timeCap = Math.min(1, (performance.now() - t0) / MIN); c3LoadProgress(true); }, 50);
   C3SV.resuming = true; C3SV.done = 0; C3SV.total = Math.max(1, sv.acts.length); C3SV.over = false; C3SV.chk = null; C3SV.lastYield = performance.now();
   const stg = document.getElementById('stage'); if(stg) stg.style.display = 'none';

@@ -3,7 +3,7 @@ import sys, os, re, base64, http.server, threading, subprocess, socket
 sys.path.insert(0, '/home/claude/dev/tests'); a = sys.argv; sys.argv = ['x']; import takt_alle_t as T; sys.argv = a
 HTML = a[1]; SEK = a[2] if len(a) > 2 else '240'; TEMPO = a[3] if len(a) > 3 else '1'; VOR = open(a[4]).read() if len(a) > 4 and a[4] != '-' else ''; GC = a[5] if len(a) > 5 else ''
 LK = re.search(r'JS = r"""(.*?)"""', open('/home/claude/dev/tools/leck/lauf.py').read(), re.S).group(1).replace('OPT.speed = 8;', '').replace('SPECS[i][0].id', '(LK.specs && LK.specs[i] || SPECS[i][0].id)')
-AUTO = "<script>" + T.SEED + "localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],off:true,tutAsked:true,tutDone:true}));</script>"
+FRT = __import__("json").loads(os.environ.get("LECK") or "{}").get("fr"); AUTO = "<script>" + T.SEED + (f"window.FR_TEST = {__import__('json').dumps(FRT)};" if FRT else "") + "localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],off:true,tutAsked:true,tutDone:true}));</script>"
 S = open(HTML, encoding='utf8').read().replace('<head>', '<head>' + AUTO, 1) + '<script>' + open('/home/claude/dev/tools/sim_bot.js').read() + '</script><script>' + LK + '</script>'; S = S.encode(); BOT = ('(0, eval)(' + __import__('json').dumps(open('/home/claude/dev/tools/sim_bot.js').read() + '\n' + LK) + ')').encode(); SEED = AUTO[8:-9].encode()
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(s, *x): pass

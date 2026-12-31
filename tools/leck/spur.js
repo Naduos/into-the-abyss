@@ -1,0 +1,9 @@
+/* Was arbeitet der Browser? Ereignisse je Sekunde (Stil, Layout, Zeichnen ...) mit Dauer: node.exe spur.js <debug-port> <sekunden> */
+const P = process.argv[2], S = +process.argv[3] || 8;
+(async () => { const v = await (await fetch(`http://127.0.0.1:${P}/json/version`)).json(); const w = new WebSocket(v.webSocketDebuggerUrl); await new Promise(r => w.onopen = r); let id = 0; const H = {}, D = []; let fin; const q = new Promise(r => fin = r);
+  w.onmessage = m => { const d = JSON.parse(m.data); if(d.id && H[d.id]) H[d.id](d); if(d.method === 'Tracing.dataCollected') for(const e of d.params.value) D.push(e); if(d.method === 'Tracing.tracingComplete') fin(); };
+  const s = (method, params = {}) => new Promise(r => { H[++id] = r; w.send(JSON.stringify({id, method, params})); });
+  await s('Tracing.start', {transferMode:'ReportEvents', traceConfig:{includedCategories:['blink', 'devtools.timeline', 'blink.animations', 'disabled-by-default-devtools.timeline.invalidationTracking'].slice(0, 3), excludedCategories:['*']}}); await new Promise(r => setTimeout(r, S * 1000)); await s('Tracing.end'); await q;
+  const N = {}; for(const e of D) if(e.name === 'UpdateLayoutTree' || e.name === 'ScheduleStyleRecalculation') N[e.pid] = (N[e.pid] || 0) + 1; const pid = +Object.entries(N).sort((a, b) => b[1] - a[1])[0][0];
+  const Z = {}, F = {}; let el = 0, ob = 0; for(const e of D) if(e.pid === pid){ const z = Z[e.name] ??= [0, 0]; z[0]++; z[1] += (e.dur || 0) / 1000; if(e.name === 'UpdateLayoutTree') el += e.args.elementCount || 0; if(e.name === 'Layout') ob += (e.args.beginData || {}).dirtyObjects || 0; }
+  console.log('Elemente neu gestylt', Math.round(el / S), '/s, Layout-Objekte', Math.round(ob / S), '/s'); console.log(Object.entries(Z).sort((a, b) => b[1][1] - a[1][1]).slice(0, 34).map(([k, [n, d]]) => `${(n / S).toFixed(0)}/s ${(d / S).toFixed(1)} ms/s ${k}`).join('\n')); process.exit(0); })();

@@ -1,0 +1,4 @@
+/* JS-Heap-Abbild eines laufenden Programms: node.exe abbild.js <debug-port> <datei.heapsnapshot>   danach auswerten mit heap.js / halter.js */
+const [P, Z] = process.argv.slice(2), fs = require('fs');
+(async () => { const L = await (await fetch(`http://127.0.0.1:${P}/json`)).json(), w = new WebSocket(L.find(x => x.type === 'page').webSocketDebuggerUrl); await new Promise(r => w.onopen = r); const f = fs.openSync(Z, 'w'); let id = 0; const H = {}; w.onmessage = m => { const d = JSON.parse(m.data); if(H[d.id]) H[d.id](d); if(d.method === 'HeapProfiler.addHeapSnapshotChunk') fs.writeSync(f, d.params.chunk); };
+  const s = (method, params = {}) => new Promise(r => { H[++id] = r; w.send(JSON.stringify({id, method, params})); }); await s('HeapProfiler.enable'); await s('HeapProfiler.takeHeapSnapshot', {reportProgress:false}); await new Promise(r => setTimeout(r, 500)); fs.closeSync(f); console.log('ok', fs.statSync(Z).size / 1e6, 'MB'); process.exit(0); })();

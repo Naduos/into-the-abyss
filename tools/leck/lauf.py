@@ -12,7 +12,7 @@ window.LK = { stop:0, err:0,
   async run(party, seed){
     party = party || Object.keys(HEROES).slice(0, 4);
     const specs = Object.fromEntries(party.map(i => [i, SPECS[i][0].id]));
-    dispatch({t:'start', seed, roles:Object.fromEntries(party.map(i => [i, 'host'])), party, specs, mode:'solo', difficulty:'normal', diffMods:[], dm:1});
+    if(!this.weiter) dispatch({t:'start', seed, roles:Object.fromEntries(party.map(i => [i, 'host'])), party, specs, mode:'solo', difficulty:'normal', diffMods:[], dm:1});
     OPT.speed = 8; let key = '', same = 0;
     while(!this.stop){
       await new Promise(r => setTimeout(r, 45)); if(this.pause) continue;
@@ -22,7 +22,7 @@ window.LK = { stop:0, err:0,
       const k = S.phase + S.room + ':' + S.round + ':' + (S.enemies || []).reduce((a, e) => a + e.hp, 0) + heroList().reduce((a, h) => a + h.hand.length, 0);
       same = k === key ? same + 1 : 0; key = k;
       if(same > 500){ this.fest = (this.fest || []).concat(k + (S.event ? S.event.type : '')); same = 0; try { S.phase = 'map'; S.event = null; endRoom && endRoom(); } catch(e){} }
-      if(busy() || qRunning || Q.length) continue;
+      if(window.FRISCH && FRISCH.laeuft || busy() || qRunning || Q.length) continue;
       if(this.wart && /^(map|post)$/.test(S.phase) && this.gew !== S.phase + S.room){ this.gew = S.phase + S.room; await new Promise(r => setTimeout(r, this.wart)); continue; }   /* Denkpause auf Wegwahl und Belohnung wie ein Spieler */
       try { botDigest(); const a = botStep(0); if(a) botApply(a); } catch(e){ this.err++; this.last = String(e); }
     } } };
