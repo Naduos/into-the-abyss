@@ -11,17 +11,17 @@
   clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 1px #7a4a00)}
 .jpb-glint{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0}
 .jpb-glint svg{display:block;width:24px;height:24px}`; document.head.appendChild(st); })();
-const JP_Q = [];
+const JP_Q = [], jpMerk = o => { JP_Q.push(o); setTimeout(() => { while(JP_Q.length && performance.now() - JP_Q[0].t > 4000) JP_Q.shift(); }, 4500); };   // 31.12.: ohne Jackpot blieben alle Wuerfe samt Held liegen
 { const _ta = thDiceAnim; thDiceAnim = function(h, dice, r, conv){
     const n0 = document.body.lastElementChild, out = _ta.apply(this, arguments);
     try { const d = document.body.lastElementChild;
-      if(d && d !== n0 && d.classList.contains('dicefx')) JP_Q.push({h, t:performance.now(), jp:r === 6,
+      if(d && d !== n0 && d.classList.contains('dicefx')) jpMerk({h, t:performance.now(), jp:r === 6,
         get:() => d.isConnected ? (d.querySelector('.thd.keep') || d) : null}); } catch(e){}
     return out; }; }
 { const _dp = dicePairAnim; dicePairAnim = function(h, slots){
     const n0 = document.body.lastElementChild, out = _dp.apply(this, arguments);
     try { const d = document.body.lastElementChild;
-      if(d && d !== n0 && d.classList.contains('dpair')) slots.forEach((sl, i) => JP_Q.push({h, t:performance.now(), jp:!!sl.conv || sl.r === 6,
+      if(d && d !== n0 && d.classList.contains('dpair')) slots.forEach((sl, i) => jpMerk({h, t:performance.now(), jp:!!sl.conv || sl.r === 6,
         get:() => { if(!d.isConnected) return null; const k = [...d.querySelectorAll('.dpd')].filter(e => e.style.zIndex === '3'); return k[i] || null; }})); } catch(e){}
     return out; }; }
 function jpTake(h){

@@ -137,7 +137,7 @@ const HR6 = (() => {   // der Name HR ist im Spiel schon vergeben
   const baked = (fig, z = 1) => { const M = fig._bk || (fig._bk = {}); return M[z] || (M[z] = (() => { const F = M.f || (M.f = (() => { const N = Math.round(fig.T * FPS), fr = frames(fig, {D:fig.T, tr:{}}, 0, N / fig.T, true), T = tracks(fr), W = {};
     // 31.12.: Vorrat kompakt statt 3 Mio. Einzelobjekte fuer alle Figuren: Vergleichswerte als Zahlenfeld, Texte am Stueck (charCodeAt loest die Verkettung auf)
     for(const k in T){ if(!T[k][0]) continue; const w = W[k] = new Float64Array(N * 7); for(let i = 0; i < N; i++){ const q = fr[i][k], j = i * 7; w[j] = q.P ? q.P[0] : 0; w[j + 1] = q.P ? q.P[1] : 0; w[j + 2] = (q.a || 0) * .7; w[j + 3] = (q.k || 0) * 1.2; w[j + 4] = (q.sx == null ? 1 : q.sx) * 60; w[j + 5] = (q.sy == null ? 1 : q.sy) * 60; w[j + 6] = (q.op == null ? 1 : q.op) * 3; }
-      for(const q of T[k]) if(q){ if(q.transform) q.transform.charCodeAt(0); } }
+      for(const q of T[k]) if(q && q.transform) M.z = (M.z | 0) ^ q.transform.charCodeAt(0); }
     return {N, W, T}; })()), {N, W, T} = F, o = {N, k:{}};
     for(const k in W){ const v = [], w = W[k]; let r = -1; for(let i = 0; i < N; i++){ let an = r < 0; for(let j = 0; j < 7 && !an; j++) an = Math.abs(w[i * 7 + j] - w[r * 7 + j]) * (j < 6 ? z : 1) > .06; if(an) r = i; v.push(r); } o.k[k] = {v, q:T[k]}; }
     return o; })()); }, ZS = [.13, .2, .28, .4, .6], zOf = svg => { const w = svg.getBoundingClientRect().width / 150; return w > 0 && ZS.find(z => z >= w) || 1; };
