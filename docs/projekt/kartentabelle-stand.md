@@ -2,6 +2,11 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 31.12.2026
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12. Tabelle seit 27.12. nicht bearbeitet (Änderungsdatum in Drive), übrige Seiten daher gleich.
+- 24 Zellen beim Knockout Champion an 0.9.40 angeglichen: Battle Tactics, Hit Me Baby, Turtle Up, I Knock You Out, Passiv.
+- Textfehler im Spiel gefunden und auf dev behoben: Counter Punch (aufgewertet, noch ohne Kampfstil) zeigte 5 bzw. 7 Schaden pro Guard statt 1 und bei Foil 10 statt 15 Grundschaden. Tabelle angeglichen.
+
 ## Abgleich 27.12.2026
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
 - Ganze Tabelle per Download gegen den Export verglichen (1257 Karten, 48 Gifts, 31 Blätter). Curtain Call, A Thousand Sleeping Eyes und das Dreamweaver-Passiv (Nightmare 16 %, Bosse 8 %) standen schon richtig in der Tabelle, nur die Referenz war alt.

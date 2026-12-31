@@ -64,7 +64,7 @@ async def main():
           if ART != 'solo': await F['host'].evaluate("hostCommit({t:'assign', roles:{[S.party[1]]:'g1'}})"); await asyncio.sleep(.5)
           for n in S:
             for _ in range(150):
-              if not await F[n].evaluate("document.querySelector('.evofx, .gxl, .gx-hold') ? 1 : 0"): break
+              if not await F[n].evaluate("[...document.querySelectorAll('.evofx, .gxl, .gx-hold')].some(e => e.childElementCount) ? 1 : 0"): break
               await F[n].evaluate("document.querySelectorAll('.evofx, .gxl').forEach(e => e.click())"); await asyncio.sleep(.1)
           vor = {n: await F[n].evaluate("() => { const t = c3SnapTake(); return {hash:t.hash, seq:NET.seq, exp:NET.expect, mode:S.mode, g:!!NET.g, gaeste:Object.keys(NET.guests || {}).length, me:NET.me, slot:NET.mySlot, S:JSON.stringify(t.S).length, titel:[...document.querySelectorAll('#roomScreen .door b')].map(e => e.textContent).join()}; }") for n in S}
           sv = {n: await F[n].evaluate(SICHT) for n in S}

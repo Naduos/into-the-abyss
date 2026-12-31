@@ -32,13 +32,14 @@ if(HU){
   const netzSetz = o => { const L = o.log || []; Object.assign(NET, o); NET.log = L.map(x => x || undefined); for(const g of Object.values(NET.guests || {})) if(g.seen) g.seen = performance.now(); };
   const einlesen = () => { ACH.d = null; META.d = null; try { storedSeen().forEach(k => SEEN.add(k)); } catch(e){} try { (JSON.parse(localStorage.getItem('abyssPrismSeen') || '[]') || []).forEach(k => GGSEEN.add(k)); } catch(e){} };
   /* ---------- Seite, die gerade dran ist ---------- */
-  let zeiger = 0, tippte = 0, ruhe = 0, sperre = 0, id = 0, offen = null, gesehen = 0; addEventListener('pointerdown', () => { zeiger = 1; tippte = performance.now(); }, true); for(const t of ['pointerup', 'pointercancel', 'dragend', 'drop']) addEventListener(t, () => { zeiger = 0; tippte = performance.now(); }, true); addEventListener('keydown', () => { tippte = performance.now(); }, true);
+  let zeiger = 0, tippte = 0, ruhe = 0, sperre = 0, id = 0, offen = null, verpasst = 0, karte = null; addEventListener('pointerdown', () => { zeiger = 1; tippte = performance.now(); }, true); for(const t of ['pointerup', 'pointercancel', 'dragend', 'drop']) addEventListener(t, () => { zeiger = 0; tippte = performance.now(); }, true); addEventListener('keydown', () => { tippte = performance.now(); }, true);
   const deckel = () => [...document.querySelectorAll('#overlay.show, #menu.show, #heroSelect.show, #titleScreen.show, #viewer.show, #tipLayer .tipBub, .modal.show, dialog[open]')].find(e => e.getClientRects().length) || (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) ? document.activeElement : null);
   /* liegt irgendetwas ueber der Wegwahl (Event-Ergebnis, Kartenvorschau, Belohnungsflug, Fenster), wird gewartet: an 15 Stellen nachsehen, was oben liegt; durchlaessige Effekt-Ebenen stehen namentlich da */
-  const verdeckt = () => { const R = document.getElementById('roomScreen'); if(!R || !R.classList.contains('show')) return 'no map'; for(const e of document.querySelectorAll('.evofx, .gxl, .gxfx, .gx-hold, #upPreview, .c3load')) if(e.getClientRects().length) return 'effect ' + String(e.className).slice(0, 30);
+  const verdeckt = () => { const R = document.getElementById('roomScreen'); if(!R || !R.classList.contains('show')) return 'no map'; if(verpasst < 6) for(const e of document.querySelectorAll('.evofx, .gxl, .gxfx, .gx-hold, #upPreview, .c3load')) if(e.childElementCount && e.getClientRects().length && getComputedStyle(e).opacity > .05) return 'effect ' + (e.id || e.getAttribute('class') || '').slice(0, 30);
     for(const x of [.12, .3, .5, .7, .88]) for(const y of [.2, .5, .8]){ const e = document.elementFromPoint(innerWidth * x, innerHeight * y); if(e && !R.contains(e) && e !== document.body && e !== document.documentElement && !e.contains(R)) return 'covered by ' + (e.id || String(e.className.baseVal === undefined ? e.className : e.className.baseVal) || e.tagName).slice(0, 40); } return ''; };
   const stoert = () => !S.runActive ? 'no run' : S.phase !== 'map' ? 'not on the map' : !c3SnapIdle() || C3SV.resuming || S.waiting ? 'busy' : S.paused ? 'paused' : window.TUTG && TUTG.on ? 'tutorial' : NET.lateJoin || NET.snapIn || NET.sync || Object.keys(NET.buf || {}).length ? 'syncing' : zeiger || performance.now() - tippte < 120 ? 'input' : deckel() ? 'window open' : !tonRuhig() ? 'music changing' : verdeckt();
-  const tonRuhig = () => { const d = m3.dir; if(!d || !d.cur || d.ctx.state !== 'running') return true; const n = d.ctx.currentTime; return (!d.want || d.want === d.cur.name) && d.old.every(o => n > o.end); };
+/* mitten in einer Ueberblendung ist erlaubt: die alte Seite blendet das alte Lied selbst zu Ende aus, die neue spielt das neue ab dem naechsten Takt. Nur wenn das gewuenschte Lied noch gar nicht laeuft, wird gewartet */
+  const tonRuhig = () => { const d = m3.dir; return !d || !d.cur || d.ctx.state !== 'running' || !d.want || d.want === d.cur.name; };
   const lied = () => { try { const d = m3.dir; return d && d.cur ? d.cur.name : null; } catch(e){ return null; } };
   const sichern = () => { for(const f of [() => achFlush(), () => metaFlush(), () => c3SaveNow(), () => alogSave()]) try { f(); } catch(e){} };
   WX.jetzt = () => { WX.ab = 0; };
@@ -47,8 +48,10 @@ if(HU){
   HU.an.aus = d => { if(HU.neu) return; merk('put off: ' + d.grund); WX.stand = ''; offen = null; sperre = performance.now() + (WX.warte == null ? 6e4 : WX.warte); };
   HU.an.lsvoll = d => merk('storage full: ' + d.q);
   const takt = () => { if(HU.neu || HU.tot || !WX.an) return; const jetzt = performance.now();
-    if(!WX.stand){ if(S.runActive && jetzt > WX.ab && jetzt > sperre && (S.phase === 'post' || S.phase === 'map') && !FASTFWD && !PREVIEW && !C3SV.resuming && !NET.lateJoin && !(window.TUTG && TUTG.on)) lade(); return; }
-    if(WX.stand === 'bereit'){ const g = stoert(); WX.grund = g; if(g){ ruhe = 0; return; } if(!ruhe){ ruhe = jetzt; return; } if(jetzt - ruhe < 200) return; ruhe = 0; packen(); } };
+    if(!WX.stand){ karte = null; if(S.runActive && jetzt > WX.ab && jetzt > sperre && (S.phase === 'post' || S.phase === 'map') && !FASTFWD && !PREVIEW && !C3SV.resuming && !NET.lateJoin && !(window.TUTG && TUTG.on)) lade(); return; }
+    /* Wegwahl verlassen, ohne dass es geklappt hat: Grund ins Protokoll, nach sechs verpassten wird die Effektregel gelockert (eine vergessene Ebene darf den Wechsel nie auf Dauer sperren) */
+    if(S.phase === 'map'){ if(!karte || karte.r !== S.room) karte = {r:S.room, t:jetzt, g:''}; } else if(karte){ verpasst++; merk(`missed the map before room ${karte.r + 1} (${Math.round(jetzt - karte.t)} ms): ${karte.g || 'too short'}`); karte = null; }
+    if(WX.stand === 'bereit'){ const g = stoert(); WX.grund = g; if(g && karte && S.phase === 'map') karte.g = g; if(g){ ruhe = 0; return; } if(!ruhe){ ruhe = jetzt; return; } if(jetzt - ruhe < 100) return; ruhe = 0; packen(); } };
   setInterval(takt, 100);
   function packen(){ try {
       if(JSON.stringify(aus(HU.ls(), STARR)) !== WX.starr){ merk('settings changed, loading again'); WX.stand = ''; P({wx:'verwirf', grund:'settings changed'}); return; }
@@ -60,7 +63,7 @@ if(HU){
     if(g){ offen = null; WX.stand = 'bereit'; merk('not yet: ' + g); P({wx:'nein', id:d.id, grund:g}); return; }
     const rest = {net:netz(), ach:meldungen(), crumbs:CR.crumbs.slice(-20), n:WX.n + 1, alt:Math.round(performance.now()), ms:Math.round(performance.now() - offen.t)}; let nach = 6000;
     try { const m = m3.dir, I = m && m.cur, A = AUDIO.state; if(I && m.ctx.state === 'running'){ const z = m.ctx.getOutputTimestamp ? m.ctx.getOutputTimestamp() : null, w = z && z.contextTime > 0 ? performance.timeOrigin + z.performanceTime + (I.t - z.contextTime) * 1000 : wand() + (I.t - m.ctx.currentTime) * 1000;
-        rest.ton = {name:I.name, fi:I.fi, bar:I.bar, wand:w, want:A.want, opt:A.wantOpt || null}; nach = Math.max(nach, w - wand() + 4500); m.tick = () => {}; m.music = async () => {}; A.onMusic = null; } } catch(e){ console.error('wechsel ton', e); }
+        rest.ton = {name:I.name, fi:I.fi, bar:I.bar, wand:w, want:A.want, opt:A.wantOpt || null}; nach = Math.max(nach, w - wand() + 4500); m.cur = null; m.want = null; m.music = async () => {}; A.onMusic = null; } } catch(e){ console.error('wechsel ton', e); }
     try { sichern(); if(CR.worker){ CR.worker.terminate(); CR.worker = null; } } catch(e){}
     P({wx:'ja', id:d.id, k:HU.k, rest, nachklang:nach}); HU.tot = true; WX.stand = 'abgeloest'; dispatch = () => {}; };
   /* ---------- wartende Seite ---------- */

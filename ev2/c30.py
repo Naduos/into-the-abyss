@@ -840,7 +840,7 @@ R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.p
 R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
 # 04.12.: Counter Punch zeigt Gift-/Debuff-Edelsteine (Poison, Burn, Ice) im Kartentext
 R("""'+1 Max HP per hit.');""", """...c3PunchFxLines(s), '+1 Max HP per hit.');""")
-R("""...c3PunchFxLines(s), '+1 Max HP per hit.');""", """...c3PunchFxLines(s), ...(s.punchBoth ? ['Defensive: <b>10</b> damage + 10% of your Max HP + <b class="up">' + (isFoil(c) ? 7 : 5) + '</b> per Guard you have.'] : []), '+1 Max HP per hit.');""")
+R("""...c3PunchFxLines(s), '+1 Max HP per hit.');""", """...c3PunchFxLines(s), ...(s.punchBoth ? ['Defensive: <b>' + (isFoil(c) ? 15 : 10) + '</b> damage + 10% of your Max HP + <b class="up">1</b> per Guard you have.'] : []), '+1 Max HP per hit.');""")
 # 10.12.: Counter Punch laesst sich nur mit gewaehltem Kampfstil upgraden (canUpgrade in c30/ko_new.js umgehuellt)
 R("""const canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""", """let canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""")
 # 04.12.: Upgrade-Buffkarte mit Edelstein: Zahl im Upgrade-Text ersetzen (vorher blieb der feste Upgrade-Text stehen)
