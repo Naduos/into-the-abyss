@@ -85,7 +85,7 @@ function swSpendMom(h, n){ const m = (h.status.momentum || 0) - n; if(m > 0) h.s
 
 /* ---------- Spark Arrow (Token) ---------- */
 Object.assign(CARDS.sparkarrow, {dmg:3, random:true, token:true, exhaust:true, c3kw:['Fading'], art:() => SVG.card_sparkarrow,
-  c3txt:(s, x, b, c) => { const h = swLive(), a = h ? swSparkBonus(h, null) : 0; return [`Gain 1 Thundercloud. Fading.${a > 0 ? ` <b class="up">Now: +${a} damage</b>` : ''}`]; }});
+  c3txt:(s, x, b, c) => { const h = swLive(), a = h ? swSparkBonus(h, null) : 0; return [`Gain ${h && typeof mcHas === 'function' && mcHas(h, 'MCR', 'stormweaver') ? '<b class="up">2</b>' : 1} Thundercloud. Fading.${a > 0 ? ` <b class="up">Now: +${a} damage</b>` : ''}`]; }});
 delete CARDS.sparkarrow.mark;
 function swSparkBonus(h, t){
   let a = (h.status.swIon || 0) + (h.status.swSuper || 0) + (h.swAF || 0);
@@ -236,7 +236,7 @@ async function swPlaySparks(h, bonus){                                          
   try {
     for(let g = 0; g < 20 && !h.dead && alive().length; g++){
       const i = h.hand.findIndex(c => c.key === 'sparkarrow'); if(i < 0) break;
-      await playCardInner(h, i, pick(alive())); n++;
+      const sc = h.hand[i]; await playCardInner(h, i, pick(alive())); n++; if(window.mcSwPlayed) mcSwPlayed(h, sc);
       if(S.phase !== 'hero') break;
     }
   } finally { S.c3depth--; delete h.swAF; delete h.swNoChain; h.lastType = snap.lt; h.status.momentum = snap.mo; if(!snap.mo) delete h.status.momentum; if(!PREVIEW) updateUnit(h); }

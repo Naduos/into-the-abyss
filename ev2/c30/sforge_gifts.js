@@ -62,7 +62,7 @@ GF('sf_gift_dm_def', 'Morning Draught', 'drunkmaster', 'def', {type:'attack', f:
 
 /* ---------- Brawler: Street Fighter at Night ---------- */
 GF('sf_gift_sn_off', 'Unpaid Tab', 'nightfighter', 'off', {type:'skill', tgt:'enemy', f:{owed:[4, 5, 6, 8, 6]}, ax:{sfPb:[2, 2, 2, 2, 3]}, kw:['Payback'],
-  hook:{post:async (h, c, s) => { const n = s.ax.sfPb; if(n > 0){ h.status.payback = (h.status.payback || 0) + n; if(!PREVIEW){ floatText(h, `+${n} Payback`, 'status-f'); updateUnit(h); } } }},
+  hook:{post:async (h, c, s) => { const n = s.ax.sfPb; if(n > 0){ h.status.payback = (h.status.payback || 0) + n; if(window.mcPayback) mcPayback(h, n); if(!PREVIEW){ floatText(h, `+${n} Payback`, 'status-f'); updateUnit(h); } } }},
   txt:(s, x, b) => [`Gain ${V(x, b, 'sfPb')} Payback.`]});
 GF('sf_gift_sn_def', 'On the House', 'nightfighter', 'def', {type:'block', tgt:'enemy', f:{block:[6, 8, 9, 12, 9]}, ax:{sfBr:1}, kw:['Bribed'],
   hook:{post:async (h, c, s, d, K) => { const t = GT(K); if(t) applyStatus(t, 'sfBribed', s.ax.sfBr); }},

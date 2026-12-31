@@ -80,8 +80,7 @@ const DE_C = {
   de_firedisc:{name:'Fire Discipline', rarity:'rare', cost:1, type:'skill', ax:{c3:'firedisc', fdCov:2, fdSg:0}, up:{ax:{fdSg:1}}, upText:'+1 Safeguard per Momentum', c3kw:['Cover', 'Safeguard', 'Momentum (Archer)'], deMore:false,
     deFoil:s => {},
     c3txt:(s, x, b) => { const V = k => C3V(x, b, k), h = c3Live(), M = h ? (h.status.momentum || 0) : 0, fl = x.fdFlat || 0, cv = x.fdCov * M + fl;
-      const L = [`<b class="crit">Spend all Momentum:</b> ALL heroes gain ${V('fdCov')} Cover${x.fdSg > 0 ? ` and ${V('fdSg')} Safeguard` : ''} per Momentum.${h && (M || fl) ? ` <b class="up">Now: ${cv} Cover${x.fdSg > 0 && M ? ` and ${x.fdSg * M} Safeguard` : ''}</b>` : ''}`];
-      if(fl) L.push(`ALL heroes gain <b class="up">${fl}</b> Cover.`);
+      const L = [`<b class="crit">Spend all Momentum:</b> ALL heroes gain ${V('fdCov')} Cover${x.fdSg > 0 ? ` and ${V('fdSg')} Safeguard` : ''} per Momentum${fl ? `, plus <b class="up">${fl}</b> Cover` : ''}.${h && (M || fl) ? ` <b class="up">Now: ${cv} Cover${x.fdSg > 0 && M ? ` and ${x.fdSg * M} Safeguard` : ''}.</b>` : ''}`];
       return L; }},
   /* ===== Epic ===== */
   de_deathvolley:{name:'Volley of Death', rarity:'epic', cost:3, type:'attack', dmg:3, hits:5, random:true, mark:5, crit:true, up:{dmg:1}, upText:'4 damage per hit'},

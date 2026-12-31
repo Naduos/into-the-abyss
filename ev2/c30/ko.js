@@ -315,7 +315,7 @@ furyTipHTML = function(h){                                               // 07.1
     + sec('Damage per hit', D) + (Hh.length > 1 || hits > 1 ? sec('Hits', Hh) : '') + sec('On hit', E)
     + `<div class="ft2s ft2heal"><div class="ft2h"><span>Healing${Hl.length > 1 ? '' : ` <i>(${Math.round(hp * 100)}% of damage dealt to HP)</i>`}</span> <span class="ft2hv">${rng(lo.heal, hi.heal)} HP</span></div>${Hl.length > 1 ? Hl.join('') : ''}</div>`
     + `<div class="ft2s ft2heal ft2mhp"><div class="ft2h"><span>Max HP this fight${koNext ? ` <i>(next punch +${koNext})</i>` : ''}</span> <span class="ft2hv${koGot >= KO_HP_CAP ? ' full' : ''}">${koGot} / ${KO_HP_CAP}</span></div></div>`
-    + (alive().some(e => e.status.mark) ? '<div class="ft2sm">Marks on the target add +1% each (max +30%).</div>' : '') + '</div>';
+    + (alive().some(e => e.status.mark) ? `<div class="ft2sm">Marks on the target add +1% each (max +${MARK_CAP}%).</div>` : '') + '</div>';
 };
 { const st = document.createElement('style'); st.textContent = `#tip:has(.ftip2){max-width:none;padding:10px 12px;background:#120d19}
 .ftip2{width:320px;max-width:calc(100vw - 40px);white-space:normal;text-align:left;font-size:13px;line-height:1.35;color:#e6def0}

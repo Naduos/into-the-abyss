@@ -874,6 +874,7 @@ R("""    if(type === 'pierce'){ const j = L.indexOf(taunter); return [[taunter, 
     return [[taunter, 1]];""")
 R("""    const type = tauntH && atkOf(it) !== 'pierce' ? 'normal' : atkOf(it), v = intentValue(e, it.dmg), T = ATK_TYPES[type];""",
 """    const type = tauntH && !['pierce', 'splash'].includes(atkOf(it)) ? 'normal' : atkOf(it), v = intentValue(e, it.dmg), T = ATK_TYPES[type];""")
+R("v = intentValue(e, it.dmg), T = ATK_TYPES[type];", "v = Math.max(0, intentValue(e, it.dmg) - mcRed(e)), T = ATK_TYPES[type];")   # 31.12.: Absicht zeigt die Talent-Minderung (Deadeye/Dreamweaver SCR)
 # Heilung über Zeit stapelt: Astral Benediction addiert sich (vorher nur der höhere Wert)
 R("""  if(x.bened){ recipient.status.bened = Math.max(recipient.status.bened || 0, x.bened); updateUnit(recipient); }""",
 """  if(x.bened){ if(!recipient.status.bened) recipient.m2bt = 0; recipient.status.bened = (recipient.status.bened || 0) + x.bened; updateUnit(recipient); }""")

@@ -210,8 +210,8 @@ C3H.db = {
       else if(x.dbRand){ const A = alive().slice(); if(A.length) dbApply(pick(A), x.dbInf, h); }
       else if(t && !t.dead) dbApply(t, x.dbInf, h);
     }
-    if(x.dbLancet && K.dbDealt) for(const [e, v] of K.dbDealt) if(!e.dead && v > 0) dbApply(e, v, h);   // Infected Lancet: Virulence = ungeblockter Schaden
-    if(x.dbSeptic && t && !t.dead){ const p = t.status.poison || 0; if(p > 0) dbApply(t, p, h); }
+    if(x.dbLancet && K.dbDealt) for(const [e, v] of K.dbDealt) if(!e.dead && v > 0) dbApply(e, v + (x.mcVir || 0), h);   // Infected Lancet: Virulence = ungeblockter Schaden
+    if(x.dbSeptic && t && !t.dead){ const p = t.status.poison || 0; if(p > 0) dbApply(t, p + (x.mcVir || 0), h); }
     if(x.dbZero && t && !t.dead && t.status.dbInfect && !t.status.dbZero) applyStatus(t, 'dbZero', 1);
     if(x.dbSooner){ for(const e of (x.dbAll ? alive().slice() : t ? [t] : [])) if(!e.dead && e.status.dbInfect) await dbSooner(e, x.dbSooner); }
     if(x.dbPct != null && t && !t.dead && t.status.dbInfect) await dbOutbreak(t, {pct:x.dbPct, by:h});
@@ -232,13 +232,13 @@ c3Add({
   db2_fleaswarm:{name:'Flea Swarm', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'db', dbInf:3, dbAll:1}, up:{ax:{dbInf:1}}, upText:'4 Virulence', c3kw:VIR,
     c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`]},
   db2_lancet:{name:'Infected Lancet', rarity:'uncommon', cost:2, type:'attack', dmg:7, ax:{c3:'db', dbLancet:1}, up:{dmg:2}, upText:'9 damage', c3kw:VIR,
-    c3txt:() => ['Apply Virulence equal to the unblocked damage.']},
+    c3txt:(s, x) => [`Apply Virulence equal to the unblocked damage${x && x.mcVir ? ' <b class="up">plus 1</b>' : ''}.`]},
   db2_patientzero:{name:'Patient Zero', rarity:'rare', cost:2, type:'skill', ax:{c3:'db', dbInf:10, dbZero:1, needT:1}, up:{ax:{dbInf:3}}, upText:'13 Virulence', c3kw:[...VIR, 'Patient Zero'],
     c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`, 'Its Outbreak also hits ALL other enemies.']},
   db2_feverbreak:{name:'Fever Break', rarity:'rare', cost:1, type:'skill', ax:{c3:'db', dbPct:50, needT:1}, up:{ax:{dbPct:25}}, upText:'75%', c3kw:['Infection', 'Outbreak'],
     c3txt:(s, x, b) => [`The target's Infection breaks out now with ${V(x, b, 'dbPct')}% more damage.`]},
   db2_septic:{name:'Septic Bloom', rarity:'rare', cost:2, type:'skill', ax:{c3:'db', dbSeptic:1, needT:1}, up:{cost:-1}, upText:'Costs 1', c3kw:[...VIR, 'Poison'],
-    c3txt:() => ["Apply Virulence equal to the target's Poison."]},
+    c3txt:(s, x) => [`Apply Virulence equal to the target's Poison${x && x.mcVir ? ' <b class="up">plus 1</b>' : ''}.`]},
   db2_feverpitch:{name:'Fever Pitch', rarity:'epic', cost:2, type:'buff', buff:{key:'dbFever', n:2}, buffText:'At the start of your turn, each Infected enemy gains 2 Virulence.', buffTextUp:'At the start of your turn, each Infected enemy gains <b class="up">3</b> Virulence.', up:{buffN:1}, upText:'3 Virulence', c3kw:VIR},
   db2_epidemic:{name:'Epidemic', rarity:'epic', cost:3, type:'skill', ax:{c3:'db', dbInf:7, dbAll:1, dbSooner:1}, up:{ax:{dbInf:3}}, upText:'10 Virulence', c3kw:VIR,
     c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`, 'Every Infection breaks out 1 turn sooner.']},

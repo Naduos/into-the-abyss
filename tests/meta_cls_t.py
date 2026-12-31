@@ -34,7 +34,7 @@ T['gladiator'] = """
  const h = H(), o = O();
  const keep = () => { h.block = 10; h.gmBwkKeep = 0; h.status = {}; plCounter(h); plCounterEnd(h); return [h.gmBwkKeep, h.status.gcounter || 0]; };
  h.gmBwkKeep = 0; m0(); const a = keep(); m1(); const b = keep(); R.push(['VC 2 Block bleiben', b[0] - a[0], 2]); h.block = 100; m0(); h.status = {}; plCounterEnd(h); const c33 = h.status.gcounter; m1(); h.status = {}; plCounterEnd(h); R.push(['Passiv 33% / MCR 40% von 100 Block', [c33, h.status.gcounter], [33, 40]]);
- const sc = () => { o.block = 0; S.actor = h; gainBlock(o, 5, true); S.actor = null; return o.block; }; m0(); const s0 = sc(); m1(); const s1 = sc(); R.push(['SCR Block auf andere +1', s1 - s0, 1]);
+ const sc = () => { o.block = 0; S.actor = h; gainBlock(o, 5, true); S.actor = null; return o.block; }; m0(); const s0 = sc(); m1(); const s1 = sc(); R.push(['SCR: kein Zusatz-Block mehr auf Block-Karten (Counterstrike prueft t_reparatur.py)', s1 - s0, 0]);
  const self = () => { h.block = 0; S.actor = h; gainBlock(h, 5, true); S.actor = null; return h.block; }; m1(); R.push(['SCR nicht auf sich selbst', self(), 5]);
  const ad = ns => { S.meta = {[CLS]:ns}; h.block = 20; h.gmBwkKeep = 0; h.status = {}; plCounter(h); return h.gmBwkKeep; }; R.push(['VC addiert sich mit Steadfast (5 + 2)', [ad(['VBK']), ad(['VC']), ad(['VBK', 'VC'])], [5, 2, 7]]);
  const an = ns => { S.meta = {[CLS]:ns}; h.status = {}; evRoundStart(h); return h.status.mfxSteady || 0; }; R.push(['Steadfast-Anzeige = behaltener Block', [an([]), an(['VBK']), an(['VC']), an(['VBK', 'VC'])], [0, 5, 2, 7]]);
@@ -45,7 +45,7 @@ T['elemental'] = """
  const h = H(), e = E();
  const cs = k => ({id:uid++, key:k, gems:[]}); const pool = cardPool(h.id, h.spec);
  const byEl = el => pool.find(k => cardD(cs(k)).el === el && (el !== 'fire' || stats(cs(k)).burn || stats(cs(k)).burnAll) && (el !== 'ice' || stats(cs(k)).ice || stats(cs(k)).iceAll) && (el !== 'light' || stats(cs(k)).dmg > 0));
- const mk = el => { const c = cs(byEl(el)); h.deck.push(c); const s = stats(c), MX = m2Pre(h, c, s, cardD(c), e, null); return [s.burn || 0, s.burnAll || 0, s.ice || 0, s.iceAll || 0, MX ? MX.lnMax : 0]; };
+ const mk = el => { const c = cs(byEl(el)); h.deck.push(c); const s = stats(c), MX = m2Pre(h, c, s, cardD(c), e, null); return [s.burn || 0, s.burnAll || 0, s.ice || 0, s.iceAll || 0, s.dmg || 0]; };
  m0(); const f0 = mk('fire'), i0 = mk('ice'), l0 = mk('light'); m1(); const f1 = mk('fire'), i1 = mk('ice'), l1 = mk('light');
  R.push(['MCR Fire +1 Burn', (f1[0] + f1[1]) - (f0[0] + f0[1]), 1]); R.push(['MCR Lightning +1 Schaden', l1[4] - l0[4], 1]); R.push(['SCR Ice +1 Ice', (i1[2] + i1[3]) - (i0[2] + i0[3]), 1]);
  R.push(['MCR Ice unveraendert', (i1[0] + i1[1]), (i0[0] + i0[1])]);
@@ -120,8 +120,8 @@ T['deathbringer'] = """
 T['deadeye'] = """
  const h = H(), e = E();
  const cv = () => { const s = stats(C('de_signal')); return s.ax.cov; }; m0(); const a = cv(); m1(); const b = cv(); R.push(['VC Cover +1', b - a, 1]);
- const mk = m => { e.status = {mark:m}; return krHit(h, stats(h.deck[0]), e, K(), 100); };
- m0(); const k0 = [mk(40), mk(20), mk(30), mk(60)]; m1(); const k1 = [mk(40), mk(20), mk(30), mk(60)]; R.push(['MCR 40 Marks: +40% statt +30% (Basis 100), gedeckelt bei 40', [k1[0] - k0[0], k1[1] - k0[1], k1[2] - k0[2], k1[3] - k0[3]], [8, 0, 0, 8]]);
+ const mk = m => { e.status = {mark:m}; return [MARK_CAP, e.status.mark]; };
+ m0(); const k0 = [mk(40), mk(20), mk(30), mk(60)]; m1(); const k1 = [mk(40), mk(20), mk(30), mk(60)]; R.push(['MCR Mark-Grenze 40 statt 30 (Schaden prueft t_reparatur.py)', [k0[0][0], k1[0][0]], [30, 40]]);
  const hit = mk2 => { const x = E(); x.status = {mark:mk2}; S.actor = x; h.hp = h.maxHp; h.block = 0; dealDamage(h, 6); S.actor = null; return h.maxHp - h.hp; };
  m0(); const d0 = [hit(10), hit(9)]; m1(); const d1 = [hit(10), hit(9)]; R.push(['SCR 10+ Marks: Gegner -1 pro Treffer', [d0[0] - d1[0], d0[1] - d1[1]], [1, 0]]);
  const pvr = key => { const E0s = S.enemies.filter(x => !x.dead); for(const x of E0s){ x.status = {mark:10}; x.block = 0; } for(const u of heroList()){ u.block = 0; u.hp = u.maxHp; }
@@ -254,7 +254,7 @@ T['popidol'] = """
  const hit = () => { h.sg = h.sg || {cheer:0, boo:0}; h.sg.cheer = 10; const x = E(); S.actor = x; h.hp = h.maxHp; h.block = 0; S.sgSpot = []; dealDamage(h, 6); S.actor = null; return h.sg.cheer; };
  m0(); const a = hit(); m1(); const b = hit(); R.push(['VC unblockter Treffer kostet 3 statt 4 Cheer', [a, b], [6, 7]]);
  const fs = () => { h.sg = {cheer:0, boo:0}; krFightStart(h); return h.sg.cheer; }; m0(); const f0 = fs(); m1(); const f1 = fs(); R.push(['MCR Kampfstart +2 Cheer', f1 - f0, 2]);
- const rs = () => { o.block = 0; S.round = 1; S.sgSpot = [o.id]; evRoundStart(h); return o.block; }; m0(); const r0 = rs(); m1(); const r1 = rs(); R.push(['SCR Runde 1: Spotlight-Verbuendeter +3 Block', r1 - r0, 3]);
+ const rs = () => { o.block = 0; S.round = 1; S.sgSpot = [o.id]; delete h.mcSpot; krTurnStart(h); return o.block; }; m0(); const r0 = rs(); m1(); const r1 = rs(); R.push(['SCR Runde 1: Spotlight-Verbuendeter +3 Block', r1 - r0, 3]);
 """
 
 NAMES = None

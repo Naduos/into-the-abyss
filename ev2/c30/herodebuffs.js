@@ -3,7 +3,7 @@
    Ice/Frozen: echte Regel (checkFreeze, bei 10 Ice Frozen). Der naechste Heldenzug faellt aus (startTeamTurn -> hdbTurnSkip), danach
      CC-Immunitaet (nie zwei Zuege hintereinander); sie endet am Ende des naechsten gespielten Zuges (wie bei Gegnern), dann kann wieder eingefroren werden.
      Cleansable ist Ice (Stapel). Frozen selbst nicht (wie Corrupted Mind), der Zug faellt aus.
-   Mark N: +N % Schaden von jedem Gegnertreffer (Obergrenze MARK_CAP wie bei Gegnern). Detonate kommt mit den Echoes.
+   Mark N: +N % Schaden von jedem Gegnertreffer (Obergrenze 30 wie bei Gegnern). Detonate kommt mit den Echoes.
    Deserves a Beating N: der naechste Gegnertreffer loest ein (+N Schaden, alle Gegner Block N/2); Hook HDB.owedHooks fuer Payback der Echoes.
    Dream N: ab 4 25 % weniger Schaden, ab 7 25 % mehr Schaden erhalten, bei 10 Nightmare (20 % max HP, Block hilft nicht, Dream weg).
    Shutdown (hShut): alle Buffs des Helden (ohne feste/Unremovable) schweigen bis zum Ende seines naechsten Zuges; Zahl = Zuege. Cleanse beendet es sofort.
@@ -23,7 +23,7 @@ const hdbTip = (k, f) => { const d = STATUS[k]; if(!d || d._hdb) return; let _t 
 hdbTip('ice', n => `Ice ${n}: at ${ICE_NORMAL} stacks you are Frozen and skip your next turn. You can't be frozen two turns in a row. Cleansable.`);
 hdbTip('frozen', () => `Frozen: you skip your turn.`);
 hdbTip('ccImmune', () => `CC Immunity: you just lost a turn and can't be frozen again until you have acted.`);
-hdbTip('mark', n => `Mark ${n}: you take +${Math.min(MARK_CAP, n)}% damage from every enemy hit (max +${MARK_CAP}%). Marks stay until they are cleansed or detonated. Cleansable.`);
+hdbTip('mark', n => `Mark ${n}: you take +${Math.min(30, n)}% damage from every enemy hit (max +${30}%). Marks stay until they are cleansed or detonated. Cleansable.`);
 hdbTip('owed', n => `Deserves a Beating ${n}: the next enemy hit on you cashes it in – +${n} damage, and every enemy gets ${Math.floor(n / 2)} Block. Cleansable.`);
 hdbTip('dream', n => `Dream ${n}/${HDB.dreamMax}: ${n >= 7 ? 'you take 25% more damage and deal 25% less' : n >= 4 ? 'you deal 25% less damage' : 'harmless for now'}. At ${HDB.dreamMax}: Nightmare – take damage equal to ${Math.round(HDB.nmPct * 100)}% of your max HP. Cleansable.`);
 
@@ -86,12 +86,12 @@ function hdbNightmare(h){
   return r; }; }
 
 /* ---------- Schaden: Mark, Dream 7, Deserves a Beating (Treffer von Gegnern); Dream 4 (eigene Angriffe) ---------- */
-const hdbInMult = h => { const st = h.status || {}; return (st.mark ? 1 + Math.min(MARK_CAP, st.mark) / 100 : 1) * ((st.dream || 0) >= 7 ? 1.25 : 1); };
+const hdbInMult = h => { const st = h.status || {}; return (st.mark ? 1 + Math.min(30, st.mark) / 100 : 1) * ((st.dream || 0) >= 7 ? 1.25 : 1); };
 { const _dd = dealDamage; dealDamage = function(t, amount){
   try {
     if(t && t.hero && t.status && amount > 0 && !S.dotTick){
       const foe = !!(S.actor && !S.actor.hero), st = t.status;
-      let m = 1; if(foe && st.mark) m *= 1 + Math.min(MARK_CAP, st.mark) / 100; if((st.dream || 0) >= 7) m *= 1.25;
+      let m = 1; if(foe && st.mark) m *= 1 + Math.min(30, st.mark) / 100; if((st.dream || 0) >= 7) m *= 1.25;
       if(m !== 1) amount = Math.max(1, Math.round(amount * m));
       if(foe && st.owed > 0){ const n = st.owed; amount += n;
         // Zustand auch in Vorschau-Laeufen (geklontes S) aendern, damit die Echo-Sandbox genau wie der echte Zug rechnet; nur Anzeige bleibt !PREVIEW

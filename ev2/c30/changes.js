@@ -1,5 +1,6 @@
 /* === Kartenänderungen 30.11. (Fable-Auftrag) – Teil 1: Werte und kleine Regeln === */
-const MARK_CAP = 30;                                                     // Mark: höchstens +30 % Schaden
+Object.defineProperty(window, 'MARK_CAP', {configurable:true, get:() => { try { return mfxOn() && mcFind('deadeye', 'MCR') ? 40 : 30; } catch(e){ return 30; } }});   // 31.12.: Deadeye-Talent MCR hebt die Grenze fuer alle auf 40
+/* */                                                     // Mark: höchstens +30 % Schaden
 function c30Blocked(h, s){ return !!c30BlockReason(h, s); }
 function c30BlockReason(h, s){
   if(!s || !h) return '';
