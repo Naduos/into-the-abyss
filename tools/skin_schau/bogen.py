@@ -76,6 +76,11 @@ async def alles(spec, d):
                     if await strip(pg, k, c, f, n, '', 270, 7): fs.append(f)
                 if fs: stapel(fs, f'{d}/s{i}_{nm}.png')
         await b.close(); print(d, sorted(os.listdir(d)))
+def allein():
+    """Laufen gerade Messungen (Datei /tmp/skin_ruhig vorhanden), arbeitet nur ein Browser zur Zeit: Laeufe stellen sich an, JOBS=1"""
+    import fcntl
+    if not os.path.exists('/tmp/skin_ruhig'): return None
+    os.environ['JOBS'] = '1'; f = open('/tmp/skin_browser.lock', 'a'); fcntl.flock(f, fcntl.LOCK_EX); return f
 def pruef(ziel, rest):
     """hero_rev_clip.py mit Skins: ein Ordner, in dem jeder Schluessel eine Datei ist"""
     spec = spec_of(ziel); d = tempfile.mkdtemp() + '/'; js = bundle(spec); core = rd(R + 'hero_rev/core.js'); assert js.startswith(core); open(d + 'core.js', 'w').write(core); body = js[len(core):]
@@ -127,5 +132,6 @@ async def main():
         elif a[0] == 'last': print('\n'.join(await pg.evaluate("s=>Object.keys(HR6.FIG).filter(k=>k===s||k.startsWith(s+'_')).map(k=>{ const h=HR_ART[k]; return `${k}: ${(h.match(/data-hp=/g)||[]).length} Teile, ${(h.match(/<(path|circle|ellipse|rect|line)/g)||[]).length} Formen, ${Math.round(h.length/1024)} KB, Filter ${(h.match(/<filter/g)||[]).length}`; })", a[1])))
         await b.close()
 if __name__ == '__main__':
+    sperre = allein()
     if sys.argv[1:2] == ['pruef']: pruef(sys.argv[2], sys.argv[3:])
     else: asyncio.run(main())
