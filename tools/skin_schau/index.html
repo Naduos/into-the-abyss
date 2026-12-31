@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helden-Skins</title>
+<meta name="claude:search" content="Into the Abyss: Garderobe der Helden-Skins. Man wählt eine Subklasse, sieht das Original und drei Skins nebeneinander, spielt ihre Bewegungen per Knopf ab und probiert jeden Skin mit allen Karten im echten Kampf aus. Dunkelrote Seite mit vier großen Figuren und einer Kampfbühne.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b0d14;--deep:#1b070c;--wall:#7a2a35;--wall2:#4c141f;--floor:#c9a27a;--floor2:#7d5a41;--ink:#fbf1e6;--dim:#d9b9b0;--line:#74323c;--hot:#f2c14e}
+body[data-w=hell]{--wall:#d9cfc2;--wall2:#b3a595;--floor:#efe3d0;--floor2:#a8937a}
+body[data-w=nacht]{--wall:#262b3d;--wall2:#141826;--floor:#4a5068;--floor2:#262a3a}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2{font-family:"Alegreya SC",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:27px}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:16px max(16px,3vw);background:var(--deep)}
+header p{margin:0;color:var(--dim)}
+select,input{min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px}
+label{display:flex;gap:10px;align-items:center}
+#hall{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--deep)}
+#hall button{position:relative;display:flex;flex-direction:column;align-items:center;padding:0;text-align:center;border-radius:0}
+.fig{position:relative;width:100%;padding-top:16px;display:grid;justify-items:center;background:linear-gradient(var(--wall2),var(--wall) calc(100% - 62px),var(--floor) calc(100% - 61px),var(--floor2))}
+#hall button[aria-pressed=true] .fig{background:radial-gradient(50% 52% at 50% 46%,#ffffff42,#fff0),linear-gradient(var(--wall2),var(--wall) calc(100% - 62px),var(--floor) calc(100% - 61px),var(--floor2))}.fig svg{position:relative;width:min(100%,300px);height:auto;aspect-ratio:190/200;overflow:visible}
+.cap{position:relative;z-index:2;width:100%;border-right:1px solid var(--line);padding:12px 10px 16px;background:var(--deep);flex:1}
+.cap b{display:block;font:700 21px/1.1 "Alegreya SC",Georgia,serif}
+.cap span{display:block;color:var(--dim);font-size:15px}
+.cap i{display:block;font-style:normal;font-size:16px;line-height:1.35;margin-top:6px;text-wrap:balance}
+#hall button[aria-pressed=true] .cap{background:var(--ink);color:#2b0d14}#hall button[aria-pressed=true] .cap span{color:#7a2a35}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.band{padding:18px max(16px,3vw)}
+.row button{padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.row button[aria-pressed=true]{background:var(--ink);color:#2b0d14;font-weight:700}
+.row .go{background:var(--hot);border-color:var(--hot);color:#2b0d14;font-weight:700}
+.row em{font-style:normal;color:var(--dim);margin-right:4px}
+.move{background:var(--deep);position:sticky;bottom:0;z-index:4;border-top:1px solid var(--line);display:grid;gap:10px}
+.kampf{max-width:1300px;margin:auto;display:grid;gap:14px;padding-top:34px}
+.stage{position:relative;width:100%;aspect-ratio:1280/545;background:var(--deep);overflow:hidden}
+.stage.voll{aspect-ratio:16/9}
+iframe{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;border:0;display:block}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--deep);padding:16px}#wait[hidden]{display:none}
+#bar{width:min(300px,60vw);height:6px;background:var(--line);margin:auto}#bar i{display:block;height:100%;width:0;background:var(--hot)}
+#jetzt{min-height:1.5em;margin:0;color:var(--dim)}#jetzt b{color:var(--ink)}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+#cards button{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;text-align:left;padding:6px;border-radius:8px;background:var(--deep);border:1px solid transparent;line-height:1.15;font-size:16px}
+#cards button[aria-current=true]{border-color:var(--hot)}
+#cards img,#cards .no{width:48px;height:48px;border-radius:6px;background:var(--bg)}
+#cards small{display:block;color:var(--dim);font-size:14px}
+#stand{color:var(--dim);font-size:15px}
+@media(max-width:760px){#hall{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{background:linear-gradient(var(--wall2),var(--wall) calc(100% - 40px),var(--floor) calc(100% - 39px),var(--floor2))}.cap i{font-size:15px}.move{gap:6px;padding-block:10px}.move .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.move .row>*{flex:none}.row button{padding:0 12px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards button{grid-template-columns:40px 1fr;font-size:15px}#cards img,#cards .no{width:40px;height:40px}h1{font-size:30px}}
+</style>
+</head>
+<body data-w="rot">
+<header>
+  <h1>Helden-Skins</h1>
+  <label>Subklasse <select id="wer"></select></label>
+  <div class="row" id="wand" role="group" aria-label="Wandfarbe"><button data-w="rot" aria-pressed="true">Rot</button><button data-w="hell" aria-pressed="false">Hell</button><button data-w="nacht" aria-pressed="false">Nacht</button></div>
+  <p id="fertig"></p>
+</header>
+<div id="hall" role="group" aria-label="Skin wählen"></div>
+<div class="band move">
+  <div class="row" id="clips" role="group" aria-label="Bewegungen"></div>
+  <div class="row" id="stufen" role="group" aria-label="Stufe" hidden></div>
+</div>
+<main class="band kampf">
+  <h2>Im Kampf</h2>
+  <div class="stage"><iframe id="game" title="Kampfbühne" allow="autoplay"></iframe><div id="wait" role="status"><span id="waitT">Der Kampf wird geladen</span><div id="bar"><i></i></div></div></div>
+  <p id="jetzt" aria-live="polite">Karte antippen, der gewählte Skin spielt sie aus.</p>
+  <div class="row"><button id="again" class="go" disabled>Nochmal</button><button id="next">Nächste Karte</button><button id="tod">Tod</button><button id="ruhe">Ruhe-Moment</button><button id="sound" aria-pressed="true">Ton an</button><label>Hintergrund <select id="bg"><option value="">Passend</option></select></label></div>
+  <input id="find" type="search" placeholder="Karte suchen" aria-label="Karte suchen">
+  <div id="cards"></div>
+  <p id="stand">Stand vom /*STAND*/</p>
+</main>
+<script src="figs.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), G = $('game'), SK = window.HERO_SKINS || {}, FIG = HR6.FIG;
+const NAMES = {templar:'Thornwarden', barbarian:'Barbarian', gladiator:'Gladiator', elemental:'Elemental Mage', druid:'Druid', celestial:'Celestial Mage', thief:'Thief', assassin:'Nightblade', deathbringer:'Plaguedoctor', deadeye:'Deadeye', stormweaver:'Stormweaver', rift:'Rift Architect', knockout:'Knockout Champion', drunkmaster:'Drunk Kung Fu Master', nightfighter:'Street Fighter at Night', acolyte:'Cthulhu\'s Acolyte', dreamweaver:'Cthulhu\'s Dreamweaver', tidecaller:'Cthulhu\'s Tidecaller', melody:'Melody', popidol:'Pop Idol', dissrapper:'Diss Rapper', chainweaver:'Chainweaver', runebinder:'Runebinder', soulforger:'Soulforger'};
+const KIND = {variant:'Variante', theme:'Thema', prestige:'Prestige'}, TYPE = {attack:'Attack', skill:'Skill', block:'Block', power:'Power'};
+const CLIP = {slam:'Hammerschlag', hurt:'Getroffen', hurtBig:'Schwer getroffen', death:'Tod', atk:'Ausfall', cast:'Zauber'};
+/* Haltungen, die im Spiel fuer alle Helden gelten (hero_rev/hook.js) */
+const POSE = {hurt:{D:.46, tr:{hx:[[0,0],[.06,-5,'o'],[.17,-3.4],[.46,0]], hy:[[0,0],[.06,1.4,'o'],[.46,0]], tw:[[0,0],[.06,-6.5,'o'],[.17,-4],[.46,0]], hd:[[0,0],[.05,-8,'o'],[.16,5],[.3,-1.5],[.46,0]]}},
+  hurtBig:{D:.62, tr:{hx:[[0,0],[.07,-8,'o'],[.24,-5.6],[.62,0]], hy:[[0,0],[.07,3.4,'o'],[.24,2.4],[.62,0]], tw:[[0,0],[.07,-11,'o'],[.24,-7],[.62,0]], hd:[[0,0],[.06,-12,'o'],[.2,8],[.38,-2.4],[.62,0]]}}};
+for(const k in FIG) if(FIG[k].clips) for(const p in POSE) FIG[k].clips[p] ??= POSE[p];
+/* Stufen, die man an der Figur sieht: [Wert, Knopf]; set = Kachel, der Wert geht auch an den Kampf */
+const STAGE = {templar:{n:'Dornen', l:[['0','Keine'],['5','5'],['15','15'],['30','30'],['60','60']], set:(s, v) => HR6.templarThorns(s, HR6.templarThornStage(+v))}};
+const el = (t, p = {}, ...k) => { const e = document.createElement(t); for(const q in p) q in e ? e[q] = p[q] : e.setAttribute(q, p[q]); e.append(...k); return e; };
+const send = m => G.contentWindow.postMessage(m, '*'), store = (k, v) => { try { if(v != null) localStorage.setItem(k, v); else return localStorage.getItem(k); } catch(e){} };
+let spec = '', skin = '', form = '', da = false, LIST = {}, cur = null, uid = 0;
+const uniq = s => { const x = '_k' + (++uid); return s.replace(/id="([^"]+)"/g, (m, i) => `id="${i}${x}"`).replace(/url\(#([^)]+)\)/g, (m, i) => `url(#${i}${x})`); };
+const figs = () => [...$('hall').querySelectorAll('svg.hr-fig')], press = (b, f) => [...b.children].forEach(e => { if(e.tagName === 'BUTTON') e.ariaPressed = String(f(e)); });
+
+function hall(){
+  const L = [{key:spec, name:'Original', kind:'', text:'So sieht der Held heute im Spiel aus.'}, ...SK[spec]];
+  $('hall').replaceChildren(...L.map((s, i) => { const f = el('span', {className:'fig'}), b = el('button', {ariaPressed:'false', onclick:() => wear(i ? s.key : '')}, f, el('span', {className:'cap'}, el('b', {textContent:s.name}), el('span', {textContent:i ? KIND[s.kind] + (s.note ? ', Eigennote ' + s.note : '') : NAMES[spec]}), el('i', {textContent:s.text || ''})));
+    f.innerHTML = uniq(HR_ART[s.key]).replace('width="150" height="176" viewBox="-13 -8 150 176"', 'viewBox="-33 -24 190 200"'); f.firstElementChild.dataset.hoff = (i * 1.3).toFixed(1); b.dataset.k = i ? s.key : ''; return b; }));
+  const C = Object.keys(FIG[spec].clips).filter(k => !/^(morph|act$|out$|atk$|cast$)/.test(k)), ord = k => ({hurt:5, hurtBig:6, death:9})[k] || 1; C.sort((a, b) => ord(a) - ord(b));
+  $('clips').replaceChildren(el('em', {textContent:'Alle vier:'}), ...C.map(k => el('button', {textContent:CLIP[k] || 'Ruhe-Moment' + (C.filter(x => !CLIP[x]).length > 1 ? ' ' + (C.filter(x => !CLIP[x]).indexOf(k) + 1) : ''), onclick:() => clip(k)})));
+  const S = STAGE[spec]; $('stufen').hidden = !S; form = S ? S.l[0][0] : '';
+  if(S) $('stufen').replaceChildren(el('em', {textContent:S.n + ':'}), ...S.l.map(([v, n]) => { const b = el('button', {textContent:n, ariaPressed:String(v === form), onclick:() => { form = v; press($('stufen'), e => e.dataset.v === v); figs().forEach(s => S.set(s, v)); if(da) send({kvc:'form', form}); }}); b.dataset.v = v; return b; }));
+}
+let zu = 0;
+function clip(k){ clearTimeout(zu); let D = 0; figs().forEach(s => { HR6.stop(s); D = Math.max(D, HR6.play(s, k, {hold:k === 'death'})); });
+  if(k === 'death') zu = setTimeout(() => { const f = form; hall(); mark(); if(STAGE[spec] && f !== form){ form = f; press($('stufen'), e => e.dataset.v === f); figs().forEach(s => STAGE[spec].set(s, f)); } }, D + 1600); }
+const mark = () => press($('hall'), e => e.dataset.k === skin);
+function wear(k){ skin = k; mark(); if(da) send({kvs:'wear', spec, skin}); const n = k ? SK[spec].find(s => s.key === k).name : 'Original'; $('jetzt').replaceChildren('Gewählt: ', el('b', {textContent:n}), '. Karte antippen, um sie auszuspielen.'); }
+function choose(s){ spec = s; store('hs-spec', s); $('wer').value = s; cur = null; $('again').disabled = true; hall(); wear(SK[s][0].key); if(da) kampf(); }
+function kampf(){ send({kvs:'wear', spec, skin}); send({kvc:'show', spec, form}); if(LIST[spec]) draw(); else send({kvc:'cards', spec}); }
+const L = () => { const q = $('find').value.trim().toLowerCase(), R = ['common', 'uncommon', 'rare', 'epic', 'legendary']; return (LIST[spec] || []).filter(c => !q || c.n.toLowerCase().includes(q)).sort((a, b) => !!a.sp - !!b.sp || R.indexOf(a.r) - R.indexOf(b.r) || a.n.localeCompare(b.n)); };
+function draw(){ const l = L(); $('cards').replaceChildren(...l.map(c => { c.src ??= c.art.includes('<svg') ? 'data:image/svg+xml,' + encodeURIComponent(c.art.replace(/<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"')) : '';
+  const b = el('button', {onclick:() => play(c)}, c.src ? el('img', {src:c.src, alt:'', loading:'lazy'}) : el('span', {className:'no'}), el('span', {}, c.n, el('small', {textContent:(TYPE[c.t] || c.t) + ', ' + c.r[0].toUpperCase() + c.r.slice(1)}))); b.dataset.k = c.k; if(cur && cur.k === c.k) b.ariaCurrent = 'true'; return b; })); if(!l.length) $('cards').textContent = LIST[spec] ? 'Keine Karte mit diesem Namen' : 'Karten werden geladen'; }
+function play(c){ cur = c; $('again').disabled = false; [...$('cards').children].forEach(b => { b.ariaCurrent = String(b.dataset.k === c.k); }); $('jetzt').replaceChildren(el('b', {textContent:c.n}), ', ' + (skin ? SK[spec].find(s => s.key === skin).name : 'Original')); send({kvc:'play', spec, k:c.k, form}); }
+
+addEventListener('message', ev => { const m = ev.data; if(!m || !m.kv || ev.source !== G.contentWindow) return;
+  if(m.t === 'load') $('bar').firstChild.style.width = Math.min(100, m.p) + '%';
+  if(m.t === 'ready'){ da = true; for(const c of m.classes) for(const s of c.specs) NAMES[s.id] = s.n; $('bg').append(...m.bgs.map(g => { const o = el('optgroup', {label:g.n}); o.append(...g.l.map(([v, n]) => el('option', {value:v, textContent:n}))); return o; })); kampf(); }
+  if(m.t === 'cards'){ LIST[m.spec] = m.list; if(m.spec === spec) draw(); }
+  if(m.t === 'state'){ if(m.s === 'bereit' && !kampf.an){ kampf.an = 1; send({kvs:'wear', spec, skin}); setTimeout(() => { $('wait').hidden = true; }, 250); } document.querySelector('.stage').classList.toggle('voll', m.s === 'wahl'); }
+  if(m.t === 'err') console.warn('Skin-Schau', m.k || '', m.e); });
+$('wer').onchange = () => choose($('wer').value); $('find').oninput = draw; $('bg').onchange = () => send({kvc:'bg', bg:$('bg').value});
+$('again').onclick = () => cur && play(cur); $('next').onclick = () => { const l = L(); if(l.length) play(l[(l.findIndex(c => cur && c.k === cur.k) + 1) % l.length]); };
+$('tod').onclick = () => send({kvs:'clip', spec, clip:'death'}); $('ruhe').onclick = () => { const c = Object.keys(FIG[spec].clips).filter(k => !/^(death|morph|atk|cast|hurt|act$|out$)/.test(k)); c.length && send({kvs:'clip', spec, clip:c[Math.floor(Math.random() * c.length)]}); };
+$('sound').onclick = () => { const on = $('sound').ariaPressed !== 'true'; $('sound').ariaPressed = String(on); $('sound').textContent = on ? 'Ton an' : 'Ton aus'; send({kvc:'sound', on}); };
+$('wand').onclick = e => { const w = e.target.dataset.w; if(w){ document.body.dataset.w = w; press($('wand'), b => b.dataset.w === w); } };
+const F = Object.keys(NAMES).filter(k => SK[k] && FIG[k]), offen = Object.keys(NAMES).filter(k => !F.includes(k));
+$('wer').append(...F.map(k => el('option', {value:k, textContent:NAMES[k]})), ...(offen.length ? [Object.assign(el('optgroup', {label:'Noch in Arbeit'}))] : [])); if(offen.length) $('wer').lastChild.append(...offen.map(k => el('option', {value:k, textContent:NAMES[k], disabled:true})));
+$('fertig').textContent = F.length + ' von ' + Object.keys(NAMES).length + ' Subklassen fertig';
+HR6.run(); const s0 = store('hs-spec'); choose(F.includes(s0) ? s0 : F[0]);
+G.src = 'game.html';
+}
+</script>
+</body>
+</html>
