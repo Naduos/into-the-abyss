@@ -73,33 +73,36 @@ Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladia
 | Diss Rapper | Blockparty: Farbblock, Weinrot | der Barde: Halskrause, Federhut, Samtwams | Schwarzer Diamant: weißer Pelz, Platin |
 | Pop Idol | Mitternachtszugabe: blaues Haar | Vampir-Idol: Fledermausflügel, Rüschen, Sargkoffer | Schwanengesang: weiße Federn, Perlen, Kristall |
 
-## Prestige-Skins 4 und 5 (Auftrag Nutzer 31.12.)
-„Für alle Klassen nochmal 2 Skins wie den 3., also zusätzlich, mit je einem neuen Thema. Achte auf sehr hochwertig. Beim Deadeye einen mit Sniper.“ Schlüssel `<spec>_s4` und `<spec>_s5`, `kind:'prestige'`, angehängt an dieselbe Datei. **Mindestnote für alles ist jetzt 4,8.** Jeder Skin hat ein eigenes, sofort erkennbares Thema UND kostbares Material.
+## Thema-Skins 4 und 5 (Auftrag Nutzer 31.12.)
+Je Subklasse zwei zusätzliche Skins „wie den Beekeeper-Thornwarden, also mit einem anderen Thema, als die Klasse normal hat“, sehr hochwertig, beim Deadeye einer mit Sniper. Schlüssel `<spec>_s4` und `<spec>_s5`, `kind:'theme'`, angehängt an dieselbe Datei. **Mindestnote für alles ist jetzt 4,8.** Der Nutzer zählt im Artefakt das Original mit („der 3.“ = Thema-Skin s2). Zeichner dürfen begründet abweichen, nichts doppelt zu vorhandenen Skins.
 | Subklasse | s4 | s5 |
 |---|---|---|
-| Thornwarden | Drachentöter: Rüstung aus dunkelroten Drachenschuppen, Hörnerhelm, Schild = Drachenschädel, Hammer mit Klaue, Glut in den Fugen | Hüter des ewigen Winters: Silberplatten, tiefblauer Samt, Schild wie eine gefrorene Rose, Dornen = Eiszapfen |
-| Gladiator | Nemeischer Löwe: Löwenhelm mit voller Mähne, Goldbronze, cremeweißer Stoff, Schild mit Löwenkopf | Skorpion der Pharaonen: Lapislazuli, Gold, schwarzer Skorpion; Dreizack mit Stachel, Schild = Skarabäus |
-| Elemental Mage | Dschinn der tausend Sande: tiefblaue Seide, Goldlampe am Stab, Turban, Robe geht unten in Sandwirbel über | Zar des langen Winters: Zobel, eisblauer Brokat, Kokoschnik-Krone aus Eis, Stab mit Eiskristall |
-| Druid | Kirin der Kirschblüte: Geweih als blühender Kirschzweig, Perlmutt, Rosé, Gold | König unter dem Hügel: leuchtende Pilze, dunkelblauer Samt, Kupfer, Geisterlicht (jede Gestalt leuchtet) |
-| Celestial Mage | Phönix: Glutrot, Orange, Gold, Flammenfedern (Wrath = blaue Flamme) | Mondkönigin: Silber, Perlweiß, Nachtblau, Mondsichel (Wrath = Blutmond) |
-| Thief | Phantom der Oper: Frack, Zylinder, Umhang mit rotem Seidenfutter, Weißgold, Beute = Kronleuchterkristall | Prinz der vierzig Räuber: Wüstenprinz, Türkis, Safran, Goldbrokat, Krummdolch, Schatzsack aus Teppich |
-| Nightblade | Neunschwänziger Fuchs: weiße Porzellanmaske, zinnoberrote Seide, Fuchsschwänze als Umhang | Goldene Kobra: dunkelgrünes Schuppenleder, goldener Kobraschild als Kapuze, Giftklingen |
-| Plaguedoctor | Uhrwerkkrähe: Messing, Kupfer, Rubinlager, sichtbare Zahnräder, Mantel aus Metallfedern | Schleiereule des Apothekers: Elfenbeinmaske, Goldbraun, Glasphiolen, Mondlicht |
-| Deadeye | **Sniper:** Falkin der Dünen: langes Gewehr aus Elfenbein und Türkis mit goldenem Falkenkopf, sandgoldener Mantel, langes Tuch (klar anders als „Her Last Courtesy“) | Jägerin des Silberhirsches: Mondbogen, Geweihdiadem, weißes Fell, Tannengrün, Silber |
-| Stormweaver | Donnervogel: indigoblaue Federn, Kupfer, Türkisperlen, Flügelumhang, Bogen aus Federn und Blitz | Regendrachin: Ostasien, Seide in Meergrün und Perlgrau, Drachenbogen, Wolkenmuster |
-| Rift Architect | Herr der Stundengläser: Messing, Sand, Mitternachtsblau, Portal = Zifferblatt | Kaleidoskop: Prismenglas, Regenbogenlicht in dunklem Samt, Portal = Rosettenfenster |
-| Knockout Champion | Minotaurus: Hörnerhelm mit Goldring, dunkles Karmin, Goldhandschuhe mit Hufeisen | Eiserner Samurai: Lackrüstung, Halbmondhelm, Handschuhe als Panzerfäuste |
-| Drunken Master | Löwentanz: Löwenkopf als Haube, Rot, Gold, Fransen, Kürbis als Trommel | Lotos-Unsterbliche: Jade-Rosé, Seide, Lotosblüte, Kürbisflasche aus Bergkristall |
-| Nightfighter | Banker to the Dead (Entwurf A vom 31.12. liegt vor) | The House Always Wins (Entwurf C vom 31.12. liegt vor) |
-| Chainweaver | Schwarze Witwe: schwarze Spitze, Rubine, Ketten = Silberfäden, Kugeln = Spinnen aus Edelstein | Laternenkaiserin: Zinnober und Gold, Kugeln = kostbare Laternen |
-| Runebinder | Hofastronom: Mitternachtsblau, Messing-Armillarsphäre als Hut, Buch = Sternatlas | Siegelbewahrer: rotschwarzer Lack, Drachenseide, Buch = Faltbuch mit Goldsiegeln, Pinsel |
-| Soulforger | Sternenschmiedin: Meteoreisen, violettblaue Sternglut, Amboss = Meteorit | Glasbläserin von der Laguneninsel: Kleid und Amboss mit geschmolzenem Buntglas, Rosé, Bernstein |
-| Acolyte | Voice of the Sunken Idol (Entwurf liegt vor) | Keeper of the Black Pearl (Entwurf liegt vor) |
-| Dreamweaver | Mondspinner: mintgrüne Mondfalterflügel, Gold, Elfenbein | Herrin des Schlafsands: Roségold, Koralle, Sanduhr als Mond, Schleier |
-| Tidecaller | Admiral des Geisterschiffs: verwitterter Prunkrock, Dreispitz, grünes Geisterlicht, Anker-Dreizack | Kaiser ohne Licht: Tiefseeangler, Schwarzblau, leuchtende Punkte, Laternen-Dreizack |
-| Melody | Schwanensee: weiße und schwarze Federn, Kristall, Silber, Harfenflügel | Nachtigall der Kaiserin: Saphirblau, Goldkäfig-Rock, emaillierte Flügel |
-| Dissrapper | Drachenseide: schwarzer Seidenblouson mit goldgesticktem Drachen, Rot, Gold | Flüssiges Chrom: verspiegelter Mantel, Irisfarben, Neonkante, zurückhaltend |
-| Popidol | Herzkönigin: Rot, Weiß, Gold, Rosen, Herz-Zepter-Mikrofon | Eiskristall: gläserner Rock, Aurora-Haar, Platin |
+| Thornwarden | Dampflok: Kesselrüstung, Schornstein am Helm, Schild = Lokfront mit Laterne, Hammer = Schienenhammer, Dornen = Nieten und Kuhfänger | Kaktus-Mariachi: Sombrero, bestickte Jacke, Kaktusarme, Schild = bemalte Sonne, Hammer = riesige Rumbakugel, Dornen = Kakteenstacheln |
+| Barbarian | Piratenkapitän mit rauchenden Lunten im Bart, Axt aus Anker, Wut = Lunten brennen | Urzeitjäger: T-Rex-Schädel als Haube, Steinaxt, Fell, Knochen, Wut = Vulkanglut |
+| Gladiator | Tiefseetaucher: Messinghelm, Harpunen-Dreizack, Schild = Bullauge, Bleischuhe | Vogelscheuche: Strohhut, Flicken, Heugabel, Schild = Wagenrad mit Sonnenblume, Krähe auf der Schulter |
+| Elemental Mage | Eisverkäufer: Waffeltütenhut, gestreifte Jacke, Stab = riesiges Softeis, Blitz = Zitroneneis, Sahnebart | Feuerwerksmeister: Raketengürtel, Stab = Goldfontäne, Funkenbart, Nachtblau, Pink, Gold |
+| Druid | Kürbiskönig: geschnitzter Kürbiskopf, Ranken, jede Gestalt ein Halloween-Tier mit Glut innen | Blechspielzeug: Aufziehroboter aus bunt lackiertem Blech mit Schlüssel, jede Gestalt ein Blechtier |
+| Celestial Mage | Skilehrerin: Flügel aus Skiern, Heiligenschein = Seilbahnrad oder Skibrille, Stab = Skistock (Wrath = Lawine, schwarze Piste) | Origami-Engel: Flügel und Kleid aus gefaltetem Papier (Wrath = brennende Ränder, schwarze Tinte) |
+| Thief | Waschbär: Waschbärmütze und Ringelschwanz, Müllsack, Mülltonnendeckel, Fischgräte | Zahnfee: Tutu, kleine Flügel, Zauberstab, Beutel voller Zähne, Bart bleibt |
+| Nightblade | Cyber-Ninja: schwarzer Kunststoff, Neonvisier, Lichtklingen, Kabel | Gottesanbeterin: Insektenmaske, Fangarmklingen, Blattumhang in Grün |
+| Plaguedoctor | Barista: Schnabel = Kaffeekannentülle, Schürze, Glaskanne, Duftwolken | Reaktorunfall: gelber Strahlenschutzanzug, Atemfilter-Schnabel, leuchtendes Uranglas |
+| Deadeye | **Sniper:** Kopfgeldjägerin aus dem Weltall mit Energiegewehr | Amor im Dienst: Herzpfeile, kleine Flügel, Liebesbriefe |
+| Stormweaver | Surferin: Neoprenanzug, Sonnenbleiche, Bogen = Surfbrett, Wellen | Arcade-Meisterin: 80er-Neon, Kapuzenjacke, Pixelpfeile, Bogen mit Joystick und Knöpfen |
+| Rift Architect | Weißes Kaninchen: Ohren, Weste, Taschenuhr, Portal = Kaninchenbau mit Zifferblatt | Hotelpage: rote Uniform, Goldknöpfe, Portal = Aufzug mit Stockwerkanzeige |
+| Knockout Champion | Boxendes Känguru: Beutel, Schwanz, Handtuch | Luchador: Maske, Umhang, Türkis, Gold, Magenta |
+| Drunken Master | Oktoberfest: Dirndl, Zöpfe, Maßkrug, Brezel | Panda-Mönchin: Pandahaube, Bambus, Teekrug |
+| Nightfighter | Pizzabote der Familie: Lieferkoffer mit Pizza, Kappe, Schlagring = Pizzaschneider | Vegas-Entertainer: weißer Overall mit Strass, Tolle, Koteletten, Mikrofonkoffer (keine echte Person) |
+| Chainweaver | Jo-Jo-Meisterin der 90er: Trainingsjacke, Schirmmütze, Leuchtjojos | Zuckerbäckerei: Haar aus Zuckerwatte, Ketten aus Zuckerperlen, Kugeln = Lutscher |
+| Runebinder | Meisterdetektiv: Jagdmütze, Karomantel, Lupe statt Feder oder Pfeife, Fallakte als Buch | Tätowierer: Undercut, tätowierte Arme, Tätowiermaschine als Feder, Vorlagenmappe |
+| Soulforger | Tortenkünstlerin: Teigrolle als Hammer, Amboss = Torte auf Ständer, schwebende Spachtel | Hexe: Amboss = Kessel, Hammer = Kochlöffel, schwebende Besen, Spitzhut |
+| Acolyte | Sushimeister: Stirnband, Messer, die Tentakel sind der Fang des Tages | Büroangestellter des Abgrunds: Anzug, Krawatte, Ausweis, Brieföffner, Kaffeebecher |
+| Dreamweaver | Außerirdische: Retro-Science-Fiction, Mond = Ufo mit Lichtkegel, Nadel = Strahlenstab | Tag der Toten: Ringelblumen, bemaltes Gesicht, Kerzen, Mond = Papierschnitt (respektvoll) |
+| Tidecaller | Bademeister: Schwimmring, Sonnenbrille, Trillerpfeife, Dreizack mit Rettungsboje | Klempner: Latzhose, Dreizack = Pümpel und Rohr, tropfende Leitungen |
+| Melody | Tambourmajorin: Uniform, Federbusch, Flügel aus Blechblasinstrumenten | Meerjungfrau: Schuppen, Muschelmikrofon, Flossenflügel |
+| Dissrapper | Doktor der Disses: Talar, Doktorhut, Brille, Mikrofon mit Quaste | Basketballstar: Trikot, Stirnband, hohe Schuhe, Ball |
+| Popidol | Magical Girl: Schleifen, Sternenstab-Mikrofon, Mondbrosche | Rodeo-Prinzessin: rosa Strass, Cowgirlhut, Fransen, Lasso als Mikrofonkabel |
+
+Nicht gebrauchte Prestige-Entwürfe (Banker to the Dead, The House Always Wins, Voice of the Sunken Idol, Keeper of the Black Pearl) liegen als Zeichnung in `bilder/skins/entwurf_quellen/` (nicht in git).
 
 ### Stand der Skins 4 und 5 und der Nacharbeiten ab 31.12. abends
 | Subklasse | Skins | Stand |
