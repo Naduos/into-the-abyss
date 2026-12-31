@@ -23,11 +23,11 @@ HELD = """async s => { const h = heroList().find(h => h.spec === s), v = HRH.svg
  const K = v.dataset.hr, sk = (h.el.dataset.art || '').split('~')[1], q = sk && (HR_ART[sk + K.slice(s.length)] ? sk + K.slice(s.length) : sk), z = k => (HR_ART[k].match(/ d="[^"]+"|#[0-9a-f]{6}\\b/g) || []).join('');
  if(sk && z(K) !== z(q)) f.push('im Kampf steht nicht die Zeichnung von ' + q);   // die Figur traegt Reste eines anderen Skins
  return {l:v.innerHTML.length, n, f}; }"""
-async def kampf(b, specs):
+async def kampf(b, specs, teil=0, von=1):   # teil/von: jede von-te Figur, laeuft nebeneinander auf zwei Seiten
   pg = await seite(b); g = next(f for f in pg.frames if f.url.endswith('game.html')); await pg.wait_for_function("document.getElementById('wait').hidden", timeout=60000)
   for s in specs:
     await pg.select_option('#wer', s); await pg.wait_for_function("document.querySelectorAll('#cards button').length > 5"); await pg.wait_for_timeout(1200); st = await pg.evaluate("[...document.querySelectorAll('#stufen button')].map(e => e.dataset.v)") if s in ('druid', 'celestial', 'acolyte', 'barbarian') else []
-    for i in range(await pg.evaluate(ANZ)):
+    for i in range(teil, await pg.evaluate(ANZ), von):
       await pg.evaluate("i => document.querySelectorAll('#hall > button')[i].click()", i); await pg.wait_for_timeout(700)
       if st: await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", st[i % len(st)] if i else st[-1]); await pg.wait_for_timeout(700)
       for k in range(2):
@@ -75,7 +75,7 @@ async def main():
   async with async_playwright() as p:
     if B: os.makedirs(B, exist_ok=True)
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--mute-audio', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']); pg = await seite(b); alle = await pg.evaluate("[...document.querySelectorAll('#wer option:not([disabled])')].map(o => o.value)"); await pg.close(); L = [s for s in alle if not NUR or s in NUR]
-    J = [rahmen(b), *[kampf(b, [s]) for s in L], *[kacheln(b, [s]) for s in L]] + ([kacheln(b, [s for s in alle if s not in NUR])] if NUR else []); sem = asyncio.Semaphore(int(os.environ.get('JOBS', '4')))
+    J = [rahmen(b), *[kampf(b, [s], h, 2) for s in L for h in (0, 1)], *[kacheln(b, [s]) for s in L]] + ([kacheln(b, [s for s in alle if s not in NUR])] if NUR else []); sem = asyncio.Semaphore(int(os.environ.get('JOBS', '4')))
     async def lauf(j):
       async with sem:
         try: await j
