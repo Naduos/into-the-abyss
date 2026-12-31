@@ -19,7 +19,7 @@ async def main():
     pg = await seite('window.FR_TEST = {ab:0, abRun:1e12};')
     o['startbild bleibt'] = await pg.evaluate("window.__alt === 1 && !!document.querySelector('#titleScreen.show')")
     await pg.evaluate(START, 5); await pg.evaluate(ENDE + "showTitle()"); r = await fertig(pg, 'titel'); print('Titel', r); o['titel'] = r['titel'] and not r['wahl'] and not r['decke'] and r['sichtbar'] == 'visible' and not r['run']
-    await pg.evaluate('window.__alt = 1'); await pg.evaluate(START, 6); await pg.evaluate(ENDE + "showTitle('Test message.')"); r = await fertig(pg, 'hinweis'); print('Hinweis', r); o['hinweis'] = r['titel'] and r['text'] == 'Test message.'
+    await pg.evaluate('window.__alt = 1'); await pg.evaluate(START, 6); await pg.evaluate(ENDE + "achToast(ACH_DEFS[3]); showTitle('Test message.')"); r = await fertig(pg, 'hinweis'); await pg.wait_for_timeout(900); o['achievement kommt mit'] = await pg.evaluate("document.querySelector('#achToasts .ach-tst b')?.textContent === ACH_DEFS[3].name"); print('Hinweis', r); o['hinweis'] = r['titel'] and r['text'] == 'Test message.'
     await pg.evaluate('window.__alt = 1'); await pg.evaluate(START, 7); await pg.evaluate("HSEL.team = {knight:'gladiator', singer:'melody'}; HSEL.order = ['singer', 'knight']; restartRun()"); r = await fertig(pg, 'wahl'); print('Wahl', r); o['heldenwahl'] = r['wahl'] and 'gladiator' in r['team'] and not r['decke']
     await pg.evaluate('window.__alt = 1'); await pg.evaluate("showTitle()"); await pg.wait_for_timeout(1500); o['ohne run kein neuladen'] = await pg.evaluate("window.__alt === 1")
     print('Fehler', pg.fehler); o['keine fehler'] = not pg.fehler
