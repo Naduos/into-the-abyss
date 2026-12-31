@@ -3,7 +3,7 @@
   bogen.py clips <spec>                                   alle Clips der Figuren mit Dauer (Ruhe, Reaktionen, Tod und die Angriffe aus hero_atk als a_<name>)
   bogen.py still <key,key..> <out.png> [breite] [viewBox]  Ruhebilder nebeneinander, z. B. viewBox "40 0 60 60" fuer das Gesicht
   bogen.py strip <key> <clip|base> <out.png> [n] [t0:t1] [breite]   Einzelbildfolge
-  bogen.py alles <spec> [ordner]                          Standardboegen nach bilder/skins/<spec>/: ruhe, s1..s5 (vorhandene, NUM=4,5 nur diese) je _ruhe, _reaktionen, _tod, _atk, dazu formen
+  bogen.py alles <spec> [ordner]                          Standardboegen nach bilder/skins/<spec>/: ruhe, s1..s7 (vorhandene, NUM=4,5 nur diese) je _ruhe, _reaktionen, _tod, _atk, dazu formen
   bogen.py pruef <spec|key> [weitere Angaben fuer hero_rev_clip.py: --w --arm --in --over --hits ...]   Waffe, Huelle, Schicht, Boden je Skin, nur Meldungen, die das Original nicht auch hat; Teile mit SKIP=bee0,smk auslassen
   bogen.py last <spec>                                    Teilezahl und Groesse gegen das Original
 Umgebung: SKIN=/pfad/datei.js (andere Fassung der Skindatei), COLS, BGC (Hintergrundfarbe), SET="HR6.templarThorns(s,3,{now:1})" (Zustand je Figur s)."""
@@ -15,7 +15,7 @@ SPECS = 'templar barbarian gladiator elemental druid celestial thief assassin de
 DEPS = {'drunkmaster': ['knockout'], 'nightfighter': ['knockout'], 'stormweaver': ['deadeye'], 'rift': ['deadeye'], 'melody': ['dissrapper'], 'popidol': ['dissrapper'], 'dreamweaver': ['dissrapper'], 'druid': ['spirits']}
 FORMS = {'druid': ['_b', '_b_wolf', '_b_bear', '_b_deer', '_b_raven', '_b_spider'], 'acolyte': ['_0', '_1', '_2', '_3', '_4'], 'barbarian': ['', '_1', '_2', '_3'], 'celestial': ['', '_wrath']}
 spec_of = lambda k: next(s for s in SPECS if k == s or k.startswith(s + '_'))
-NUM = [int(x) for x in os.environ.get('NUM', '1,2,3,4,5').split(',')]
+NUM = [int(x) for x in os.environ.get('NUM', '1,2,3,4,5,6,7').split(',')]
 forms = lambda s: FORMS.get(s, [''])
 base_key = lambda k: re.sub(r'_s\d', '', k)
 STUB = "window.HATK={SPEC:{},reg:(k,o)=>{HATK.SPEC[k]=o; if(o.solve) for(const [n,f] of Object.entries(HR6.FIG)) if((n===k||n.startsWith(k+'_'))&&!f._hs){ f._hs=f.solve; f.solve=c=>{ const T=f._hs(c); o.solve(T,c); return T; }; }},SND:new Proxy({},{get:()=>()=>0}),react(){},shake(){},trail(){},rush(){},crack(){},T:x=>x,zz:()=>1,sample:()=>({}),lerp:(a,b,t)=>a+(b-a)*t,n:v=>+(+v).toFixed(2),cl:(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),OL:'#140b12'};window.ENFX=new Proxy({},{get:()=>()=>0});window.ATK_FX={};window.SPEC_PASSIVE_ICON={};"

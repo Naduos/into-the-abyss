@@ -1,4 +1,6 @@
 # Auftrag: Thema-Skins 4 und 5 einer Subklasse
+
+**Gilt genauso für s6 und s7** (`<spec>_s6`, `<spec>_s7`): überall „s4 und s5“ durch die beauftragten Nummern ersetzen, alle vorhandenen Skins bleiben unverändert, die neuen müssen sich auch von s4 und s5 deutlich unterscheiden. `NUM=6,7` für die Bögen. Arbeitsdateien nur in einen eigenen Ordner `<spec>_arbeit` im Scratchpad, nie in `bau_*` oder `fertig_schau_*`.
 Gilt für jeden Zeichner; welche Subklasse und welche Themen, steht in der Nachricht und in `docs/projekt/skins.md` („Thema-Skins 4 und 5“).
 
 **Lesen:** `docs/projekt/skins.md` (Zeile der Subklasse im Stand, Plan 4 und 5, ganzer Abschnitt „Auftrag an jeden Zeichner“), `CLAUDE.md` 1b bis 1i, `ev2/c30/hero_rev/README.md` (allgemein und Subklasse), die Vorlage `ev2/c30/hero_rev/<spec>.js`, die vorhandene Datei `ev2/c30/hero_skins/<spec>.js` (Aufbau, gemeinsame Helfer, wie s3 gemacht ist).

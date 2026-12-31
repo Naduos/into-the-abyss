@@ -104,6 +104,36 @@ Je Subklasse zwei zusätzliche Skins „wie den Beekeeper-Thornwarden, also mit 
 
 Nicht gebrauchte Prestige-Entwürfe (Banker to the Dead, The House Always Wins, Voice of the Sunken Idol, Keeper of the Black Pearl) liegen als Zeichnung in `bilder/skins/entwurf_quellen/` (nicht in git).
 
+## Thema-Skins 6 und 7 (Auftrag Nutzer 31.12. abends)
+Nach s4 und s5 noch einmal je zwei Thema-Skins, also sieben pro Held. „Qualität gleich gut, lass dir Zeit, nicht schlechter werden.“ Gleicher Auftrag (`skins-auftrag-45.md`), Mindestnote 4,8.
+
+| Subklasse | s6 | s7 |
+|---|---|---|
+| Thornwarden | Küchenritter: Kochtopf als Helm, Backblech-Schild, Fleischklopfer, Dornen = Gabeln und Messer | Schachturm: Marmor und Obsidian, Zinnenhelm, Schild = Schachbrett, Dornen = Bauern und Läuferspitzen |
+| Barbarian | Holzfäller: Karohemd, Fällaxt, Biber, Wut = Motorsäge läuft heiß, Harz brennt | Grillmeister: Schürze, Hackbeil-Axt, Kohlebecken auf der Schulter, Wut = Grillglut |
+| Gladiator | Schakalwächter aus dem Pharaonengrab: Goldkragen, Blau, Schild = Skarabäus | Gartenzwerg: rote Zipfelmütze, Harke, Schild = Fliegenpilz, Schnecke |
+| Elemental Mage | Discjockey: Kopfhörer, Neonbart, Plattenteller, Regler | Sturmfischer im gelben Ölzeug: Angel als Stab, Zitteraal als Blitz, Eisfisch, Laterne |
+| Druid | Eiszeit: alle Gestalten aus Gletschereis mit eingefrorenen Fundstücken, Tod = schmilzt oder bricht | Piñata: alle Gestalten aus bunten Papierfransen, Tod = platzt auf, Süßes fällt heraus |
+| Celestial Mage | Schwanenballett: weißer Schwan, im Zorn schwarzer Schwan | Neonreklame: Engel aus Leuchtröhren, im Zorn flackerndes Rot |
+| Thief | Zauberkünstler: Zylinder, Hase, Karten, Kiste mit doppeltem Boden | Maulwurf mit Grubenlampe: Einbruch von unten, Schaufelpfoten |
+| Nightblade | Schornsteinfeger: Zylinder, Kehrbesen, Kugel, Glücksschwein | Barbier: Scheren als Klingen, gestreifter Umhang |
+| Plaguedoctor | Pinguin-Butler: Frack, Silbertablett, Glocke | Kammerjäger mit Mückenrüssel-Maske: Spritze, Fliegenklatsche |
+| Deadeye | Luftschiffjägerin: Messing, Fliegerbrille, Dampfgewehr | Schießbude vom Jahrmarkt: Stoffpreise, Zielscheiben, Korkengewehr |
+| Stormweaver | Starkstrom-Monteurin: Helm, Isolatoren, Bogen aus Kabel | Dirigentin des Donners: Frack, Bogen = Geigenbogen und Cello |
+| Rift Architect | Bauleiter: Helm, Warnbaken, Portal = Baugrube mit Absperrung | Filmregisseur: Klappe, Megafon, Portal = Filmkulisse |
+| Knockout Champion | Kraftmensch vom Jahrmarkt: Schnurrbart, Trikot, Hantel | Yeti: Fell, Fäustlinge, Schal |
+| Drunken Master | Weinkönigin: Trauben, Rebenkranz, Fass | Feuerspuckerin: Fackeln, Flaschen, Zirkusrot |
+| Nightfighter | Billardhai: Weste, Queue, Kugeln | Türsteher: Ohrhörer, Samtkordel, Gästeliste |
+| Chainweaver | Leuchtturmwärterin: Ankerkette, Linse, Ölzeug | Strickmeisterin: Wollknäuel, Nadeln, Riesenschal |
+| Runebinder | Comiczeichner: Rasterpunkte, Tuschefeder, Sprechblasen ohne Text | Botaniker: Herbarium, Farnhut, Pflanzen wachsen aus dem Buch |
+| Soulforger | Uhrmacherin: Zahnräder, Lupe, Amboss = Standuhr | Glasbläserin: glühendes Glas, Pfeife, Glasvögel |
+| Acolyte | Bauchredner mit Puppe: Tentakel in den Fäden | Gärtner fleischfressender Pflanzen: Tentakel = Ranken mit Fangblättern |
+| Dreamweaver | Pyjamaparty: Schlafmaske, Schäfchen, Kissen, Mond = Nachtlicht | Quallenfrau: durchscheinender Schirm, leuchtende Fäden |
+| Tidecaller | Kapitän eines Geisterschiffs: zerfetzte Uniform, grünes Licht, Steuerrad | Badewannenkapitän: Gummiente, Duschhaube, Duschkopf-Dreizack |
+| Melody | Spieluhr-Tänzerin: Drehscheibe, Aufziehschlüssel, Porzellan | Punkrockerin: Irokese, Nieten, Karorock, Flügel aus Lederjacke |
+| Dissrapper | Nachrichtensprecher: Anzug, Pult, Zettel fliegen | Jodler: Lederhose, Gamsbart, Alphorn-Mikrofon |
+| Popidol | Roboter-Idol: weißes Gehäuse, Leuchtaugen, Hologramm | Glückskatze: Winkepfote, Glöckchen, Goldmünze |
+
 ### Stand der Skins 4 und 5 und der Nacharbeiten ab 31.12. abends
 | Subklasse | Skins | Stand |
 |---|---|---|
