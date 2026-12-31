@@ -1,11 +1,11 @@
 /* ===== Skins Nightblade (intern assassin): assassin_s1 Variante, assassin_s2 Thema, assassin_s3 Prestige. ENTWURF 31.12., nicht eingehaengt =====
    Braucht hero_rev/core.js und hero_rev/assassin.js. Bewegung, Gelenke und Clips kommen aus HR6.FIG.assassin, hier stehen nur Zeichnung und zusaetzliche lose Teile.
    Teilenamen (data-hp), Drehpunkte, Handpunkte, Griffmitte und Klingenlaenge (Spitze 53) wie in der Vorlage, damit Angriffe und Kartenanimationen passen. Doku: docs/projekt/skins.md
-   Die Figur bleibt gesichtslos: dunkle Leere mit denselben zwei schmalen Augen an denselben Punkten [70.4, 50.6] [87.6, 50].
+   Die Figur bleibt gesichtslos: dunkle Leere mit denselben zwei schmalen Augen an denselben Punkten [70.4, 50.6] [87.6, 50] (s3: Helm mit einem Leuchtschlitz ueber beide Punkte).
    Die Verlaeufe nbrB und nbrG stehen zusaetzlich in defs, weil der Doppelgaenger in hero_atk/assassin.js (shadeTpl) sie unter diesem Namen sucht. */
 /* BS = reine Haltung der Vorlage: den Zusatz der Angriffe (HATK.reg, merkt sich die alte als _hs) bekommt der Skin beim Einhaengen selbst, sonst liefe er doppelt */
 (() => { const HR = HR6, B = HR.FIG.assassin; if(!B) return;
-const {n, dk, F, P, L, C, EL, sd, hl, at, grad, form, seg, on, part, reg} = HR, BS = B._hs || B.solve, J = B.J, LN = HR.OL, W2 = Math.PI * 2, hid = {op:0};
+const {n, F, P, L, C, EL, sd, hl, at, grad, form, seg, on, part, reg} = HR, BS = B._hs || B.solve, J = B.J, LN = HR.OL, W2 = Math.PI * 2, hid = {op:0};
 const RR = 33, RL = 201, EY = [[70.4, 50.6], [87.6, 50]];
 
 /* ---------- Gemeinsames ---------- */
@@ -22,8 +22,6 @@ const faust = (g, gl, ex = '') => form('M-6.4 -5.6 Q-1 -7.6 5.6 -5.8 Q8 -2.2 7 2
 const quer = (a, b, t, f) => { const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; return at(x, y, Math.atan2(b[1] - a[1], b[0] - a[0]) / HR.R - 90, 1, f); };
 /* Schulterteil in Achsen des Oberarms: q(entlang, quer), quer > 0 = aussen oben */
 const lappen = (s, m, f) => { const S = J['sh' + s], K = J['el' + s], l = Math.hypot(K[0] - S[0], K[1] - S[1]), u = [(K[0] - S[0]) / l, (K[1] - S[1]) / l], v = [-u[1] * m, u[0] * m]; return part('lob' + s, f((a, b) => `${n(S[0] + u[0] * a + v[0] * b)} ${n(S[1] + u[1] * a + v[1] * b)}`, s)); };
-/* Punkte auf einem Bogen A-M-Z */
-const bogen = (A, M, Z, k, f) => [...Array(k)].map((_, i) => { const t = k > 1 ? i / (k - 1) : .5, x = (1 - t) * (1 - t) * A[0] + 2 * t * (1 - t) * M[0] + t * t * Z[0], y = (1 - t) * (1 - t) * A[1] + 2 * t * (1 - t) * M[1] + t * t * Z[1]; return [i, f(x, y, t, i)]; }).sort((a, b) => Math.abs(b[0] - (k - 1) / 2) - Math.abs(a[0] - (k - 1) / 2)).map(q => q[1]).join('');
 /* Bein: Oberschenkel, Unterschenkel, Schuh */
 const bein = (s, o) => { const h = J['hip' + s], k = J['kn' + s], a = J['an' + s], [x, y] = a, r = o.r || [9, 7.2, 7.4, 5.8];
   return part('thigh' + s, seg(h, k, r[0], r[1], o.tr, {sh:-1, bulge:1.1, in:o.thIn}) + (o.th ? o.th(h, k, s) : '')) + part('shank' + s, seg(k, [a[0], a[1] - 1], r[2], r[3], o.sk || o.tr, {join:1, sh:-1, bulge:1.06, in:o.shIn}) + (o.sh ? o.sh(k, a, s) : '')) + part('foot' + s, o.foot(x, y, s)); };
@@ -37,9 +35,9 @@ const bau = (id, o) => { const z = k => o[k] || '', gl = o.glow, G = q => grad(q
     + part('fig', part('cape0', o.cape0) + part('cape2', o.cape2) + z('xCape') + part('cape1', o.cape1) + bein('R', o.bein) + bein('L', o.bein) + z('xBein') + part('sk1', z('sk1')) + part('torso', o.torso) + part('bag', o.bag) + part('sk0', z('sk0')) + arm('L') + arm('R') + part('mant', o.mant) + part('head', o.head))
     + part('hopL', at(J.haL[0], J.haL[1], -56, 1, offen(o.g, o.gl)), hid) + dag('L', RL) + dag('R', RR) + part('scrap', o.fetzen, hid)
     + part('mnd', form('M111 158.6 Q114 154.6 117.6 155.6 Q120 152.6 123 155 Q127.4 154.6 130 158.6 Q121 160.6 111 158.6Z', '#3b3a48', sd('M121 150 V164 H134 V150Z', .3) + L('M114 157 Q116 156 118 156.6', '#6a6a80', 1, .7), 1.6), hid)
-    + [...Array(20)].map((_, i) => part('sm' + i, o.rauch(i), hid)).join('') + part('deye', augen(o.auge, 12), hid) + part('spark', F('M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z', '#fff') + L('M-7 -8 L-11 -13 M7 -7 L12 -11 M2 9 L4 15 M-8 6 L-13 9', o.auge, 1.6), hid);
+    + [...Array(20)].map((_, i) => part('sm' + i, o.rauch(i), hid)).join('') + part('deye', o.deye || augen(o.auge, 12), hid) + part('spark', F('M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z', '#fff') + L('M-7 -8 L-11 -13 M7 -7 L12 -11 M2 9 L4 15 M-8 6 L-13 9', o.auge, 1.6), hid);
   return m.replace(/ID_/g, id); };
-function skin(key, svg, o = {}){ const f = {...B, key, svg, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? c => { const T = BS(c); o.extra(T, c, k => c[k] || 0); return T; } : BS};
+function skin(key, svg, o = {}){ const f = {...B, key, svg, clips:{...B.clips, ...(o.clips || {})}, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? c => { const T = BS(c); o.extra(T, c, k => c[k] || 0); return T; } : BS};
   for(const k of ['_hs', '_hd', '_fc', '_bk', '_hq', 'html']) delete f[k]; const art = reg(f); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {})[key] = art; }
 /* Anhaengsel am Guertel: Drehpunkt q, tiefster Punkt e; kommt es dem Boden zu nah, legt es sich hin statt hindurchzuragen */
 const haengt = (T, q, e) => { const d = [e[0] - q[0], e[1] - q[1]], l = Math.hypot(...d), f = Math.atan2(-d[0], d[1]) / HR.R, k = (154.6 - T.bag.P[1]) / l; if(k < Math.cos((T.bag.a + f) * HR.R)) T.bag.a = Math.acos(Math.max(-1, Math.min(1, k))) / HR.R - f; };
@@ -162,54 +160,90 @@ skin('assassin_s2', () => bau('nb2', opt), {lag:{wehe:{src:c => (c.hx || 0) * 1.
     T.zopf = {p:[55, 14], P:[55, 14], a:kl(w * .6 - T.head.a * .3 + 1.6 * Math.sin(p - .8), 14)}; T.band = {p:[54, 15], P:[54, 15], a:kl(w * .9 - T.head.a * .5 + 3 * Math.sin(p - 1.5), 20), k:3 * Math.sin(p - 2.3)}; }}); }
 
 /* =====================================================================================================================
-   3 Prestige: The Last Rose. Kapuze und Umhang aus schwarzen, samtigen Bluetenblaettern mit scharfem Rubinrand, Dornenranken aus Weissgold, Klingen aus dunklem Glas mit Rubinader; er zerfaellt in Bluetenblaetter, eine Rose bleibt auf dem Griff
+   3 Prestige: The Obsidian Sentence. Henker in schlanker Ruestung aus geschliffenem Obsidian: wenige grosse Facetten, feine Platinkanten, hoher spitzer Helm mit einem einzigen Leuchtschlitz, glattes schwarzes Seidentuch, Klingen aus schwarzem Glas.
+   Beim Tod laufen leuchtende Risse durch die Platten, dann zerspringt er in Splitter; eine Klinge steckt im Boden, davor liegt der leere Helm und sein Schlitz erlischt
    ===================================================================================================================== */
-{ const SA = '#352a40', SAl = '#6a5878', SAd = '#17101f', RU = '#f5213f', RUl = '#ff8e98', RUd = '#8a0f30', RUt = '#4a0a22', WG = '#fff0c4', WGm = '#d6b36a', WGd = '#86703f';
-/* Blattrand: umgeschlagene dunkelrote Lippe, aussen scharf leuchtend */
-const rand = (e, k = 1) => L(e, RUd, 5 * k + 1.4) + L(e, RU, 4.6) + L(e, RUl, 2.8);
-/* Bluetenblatt, waechst aus 0,0 nach +y; l lang, w halbe Breite, m = -1 gespiegelt */
-const blatt = (x, y, a, l, w, o = {}) => { const m = o.m || 1, X = v => n(v * w * m), Y = v => n(v * l), r = `M${X(-1.04)} ${Y(.42)} C${X(-1.16)} ${Y(.62)} ${X(-.84)} ${Y(.8)} ${X(-.4)} ${Y(.89)} Q${X(-.08)} ${Y(.95)} ${X(.1)} ${Y(1.13)} Q${X(.2)} ${Y(.94)} ${X(.5)} ${Y(.86)} C${X(.94)} ${Y(.76)} ${X(1.12)} ${Y(.56)} ${X(.98)} ${Y(.34)}`;
-  return at(x, y, a, 1, form(`M0 ${-3} C${X(-.5)} ${Y(-.02)} ${X(-.92)} ${Y(.18)} ${r.slice(1)} C${X(.84)} ${Y(.14)} ${X(.5)} ${Y(-.02)} 0 -3Z`, o.f || g('c'), (o.sh === 0 ? '' : F(`M${X(.14)} -4 Q${X(.6)} ${Y(.5)} ${X(.1)} ${Y(1.1)} H${X(1.6)} V-4Z`, SAd, .34)) + L(`M${X(-.1)} ${Y(.16)} Q${X(-.34)} ${Y(.46)} ${X(-.3)} ${Y(.78)}${o.ad === 0 ? '' : ` M${X(.12)} ${Y(.18)} Q${X(.42)} ${Y(.46)} ${X(.4)} ${Y(.72)}`}`, SAl, 1.4, .6) + rand(r, o.k), o.sw || 2.2)); };
-/* Ranke aus Weissgold: d Verlauf, dorn = [[x, y, Winkel, Laenge]] */
-const ranke = (d, dorn = [], w = 2.6) => dorn.map(([x, y, a, l = 5.4]) => at(x, y, a, 1, P(`M-2.2 .6 Q-.6 ${-l * .5} .6 ${-l} Q1 ${-l * .4} 2.2 .6Z`, WG, 1.4))).join('') + L(d, LN, w + 2.5) + L(d, WGm, w) + dorn.map(([x, y, a, l = 5.4]) => at(x, y, a, 1, F(`M-1.9 1 Q-.5 ${n(-l * .5)} .6 ${-l} Q.8 ${n(-l * .4)} 1.9 1Z`, WG))).join('') + L(d, WG, w * .5);
-/* Rose von vorn: f aussen, i innen */
-const rose = (x, y, s) => at(x, y, 0, s, [18, 90, 162, 234, 306].map(a => at(0, 0, a, 1, form('M-3 0 Q-11 -4 -8.4 -11 Q-4 -15.4 1 -14 Q8.6 -13.6 9.4 -8 Q9 -2 3 0Z', '#b3163a', L('M-8.4 -11 Q-4 -15.4 1 -14 Q8.6 -13.6 9.4 -8', RUl, 4) + sd('M-9 -3 Q0 -9 10 -3 V2 H-9Z', .3), 1.9 / s))).join('') + [50, 170, 290].map(a => at(0, 0, a, 1, form('M-3 1 Q-7.6 -4 -4.4 -8.4 Q2 -10.6 6 -6.6 Q7 -1 3 1Z', '#7c0d2b', L('M-4.4 -8.4 Q2 -10.6 6 -6.6', RU, 3.4), 1.6 / s))).join('') + C(0, 0, 3.6, '#4a0619', 1.5 / s) + L('M-1.6 .6 Q-.6 -2 1.4 -.6 Q2 1.4 0 1.6', RUl, 1.1));
-const einzel = (i, k = 1) => at(0, 0, 0, k, form(i % 2 ? 'M0 9 Q-9 4 -8.4 -3 Q-6 -9 .6 -7.4 Q8 -9 9 -2 Q8.4 5 0 9Z' : 'M-9 3 Q-7 -6 1 -7 Q8 -7.4 10 -1 Q6 6 -1 6.6 Q-6 7 -9 3Z', i % 3 ? g('c') : '#a3143a', L(i % 2 ? 'M-8.4 -3 Q-6 -9 .6 -7.4 Q8 -9 9 -2' : 'M1 -7 Q8 -7.4 10 -1 Q6 6 -1 6.6', RU, 4.2) + L('M0 5 Q-1 0 1 -4', i % 3 ? SAl : RUt, 1.2, .8), 1.7));
-const OP = 'M60 76 Q49 61 55 43.6 Q62 28 80 20.6 Q97 33 99.4 50 Q100 65 91.4 76 Q74 82 60 76Z';
-const opt = {glow:['#ff8a9c', '#ff1f48'], auge:'#ffd2d8', klinge:[[0, '#4a3850'], [.5, '#241a2e'], [1, '#120a18']], g:'#2e2436', gl:'#55445e',
-  defs:grad('ID_c', [[0, '#66557a'], [.4, '#3b3048'], [1, '#231a2c']]) + grad('ID_K', [[0, '#3a2c46'], [1, '#1b1322']]) + grad('ID_V', [[0, '#26060f'], [.55, '#0a0206'], [1, '#040103']]) + grad('ID_l', [[0, '#43344e'], [1, '#1d1524']]) + grad('ID_r', [[0, '#c01c42'], [1, '#5a0a24']]),
-  dunst:() => schwade('#4a1a34'), rauch:i => i % 4 === 3 ? puff(i, '#241a2c', '#3c2c46', '#241a2c', '#3c2c46') : einzel(i, 1 + (i % 3) * .14),
-  cape0:blatt(48, 80, 44, 78, 15) + blatt(52, 80, 24, 70, 17, {m:-1}),
-  cape2:blatt(82, 80, -22, 69, 16),
-  cape1:blatt(67, 82, 1, 62, 24, {f:g('r'), m:-1}),
-  bein:{tr:'#3a2e46', sk:'#2c2236', thIn:q => L(`M${q(.1, .62)} L${q(.7, .6)}`, SAl, 1.4, .8), shIn:q => L(`M${q(.1, .6)} L${q(.7, .55)}`, SAl, 1.3, .7),
-    foot:stiefel('#33283e', '#7a688a', RUd, (x, y) => F(`M${x + 12} ${y - 2} Q${x + 9.6} ${y + 2} ${x + 11.6} 158 H${x + 24} V${y - 2}Z`, WGm) + L(`M${x + 12.4} ${y - 1} Q${x + 10} ${y + 2} ${x + 11.6} 157`, LN, 1.2))},
-  torso:form('M44 80 Q51 71 68 71 Q84 71 89 80 Q88 97 78 112 Q60 119 44 111 Q39 95 44 80Z', g('l'), sd('M76 68 Q84 92 70 118 H98 V68Z', .24) + L('M58 84 Q60 98 57 112 M74 84 Q74 98 69 112', SAd, 1.6, .9) + L('M47 84 Q45 94 48 104', SAl, 1.5, .8), 2.3)
-    + ranke('M41.6 104 Q47 99.6 52 103.6 Q57 108 62.4 105 Q68 101 73 104 Q78 106 83 101', [], 2.1) + ranke('M42 100 Q47 105.6 52.6 105 Q57 101.6 62 104 Q68 107.6 73 102.6 Q78 99.6 83 103.4', [[47.4, 102.2, -14, 6.6], [54.6, 105.4, 194, 6.6], [70.4, 104.2, 168, 6.6], [76.6, 101.4, 14, 6.6]], 2.1) + form('M62.4 97.4 L68.6 105 L62.4 114 L56.2 105Z', RU, F('M62.4 96 L70 105 L62.4 115Z', RUd, .6) + L('M59.4 104.2 L62.2 101', '#fff', 1.4, .7), 2) ,
-  /* Knospe an einer Ranke */
-  bag:ranke('M78 104 Q80.4 111 78.6 118', [], 1.3) + form('M78.6 117 Q72.6 121 74.6 128 Q78 132 82 128.6 Q85 121 78.6 117Z', g('r'), L('M78 119 Q76 125 79.4 130 M80 120 Q82 125 80 130', RUl, 1.2, .8), 1.8),
-  sk0:blatt(49, 108, 34, 43, 13.6, {m:-1}),
-  sk1:blatt(76, 109, -26, 34, 10.6),
-  arm:(a, b, s) => seg(a, b, 8, 7, SA, {sh:s === 'L' ? 1 : 0, so:.24, in:q => L(`M${q(.5, .8)} Q${q(.62, .1)} ${q(.54, -.7)}`, SAd, 1.4, .8) + L(`M${q(.1, s === 'L' ? .6 : -.62)} L${q(.9, s === 'L' ? .6 : -.6)}`, SAl, 1.4, .8)}),
-  fore:(a, b, s) => seg(a, b, 7.2, 5.8, '#2c2236', {join:1, sh:s === 'R' ? -1 : 1, so:.2}) + quer(a, b, .56, ranke('M-7 -5 Q0 -5.6 6.4 3.4 M6.8 -5 Q0 -5 -6 3.8', [[-6.8, -4.4, -70, 5], [6.8, -4.4, 70, 5]], 2.1)),
-  /* Schulter: zwei Blaetter in Achsen des Oberarms */
-  lob:q => { const e = `M${q(4, -13)} Q${q(16, -15)} ${q(21, -7.6)} Q${q(23, -1)} ${q(27, 1)} Q${q(23, 3)} ${q(20.6, 8.4)} Q${q(15, 15.6)} ${q(3, 13.6)}`; return form(`M${q(-10, -6)} Q${q(-6, -12)} ${e.slice(1)} Q${q(-8, 12)} ${q(-10, 7)} Q${q(-13, 1)} ${q(-10, -6)}Z`, g('c'), L(`M${q(-2, 0)} Q${q(6, 1)} ${q(13, 0)}`, SAl, 1.4, .7) + rand(e, .8), 2.3); },
-  mant:blatt(42, 74, 60, 27, 9) + blatt(92, 74, -60, 23, 9, {m:-1}) + blatt(50, 75, 33, 28, 10.6, {m:-1}) + blatt(83, 75, -33, 26, 10.6) + blatt(67, 76, 2, 27, 12),
-  head:/* Knospe: drei aeussere Blaetter, davor die Kapuze */ (() => { const eB = 'M42 28 Q46 8 58 -5 Q82 0 98 24', eL = 'M52 82 Q31 70 30 48 Q29.6 34 33 26 Q32 18 23.6 11.4 Q42 9 54 27', eR = 'M88 82 Q108 68 108.6 47 Q108.8 32 105 22 Q96 20 90 27', eF = 'M45 46 Q50 24 80 8.6 Q100 24 104 48';
-    return form(`${eB} L92 50 H50Z`, g('K'), L('M59 2 Q58 14 62 26', SAl, 1.4, .7) + rand(eB, .9), 2.3) + form(`${eR} Q96 50 88 82Z`, g('c'), rand(eR, .9), 2.3) + form(`${eL} Q44 50 52 82Z`, g('c'), L('M38 22 Q34 44 42 66', SAl, 1.5, .75) + rand(eL, .9), 2.3)
-      + form(`M50 82 Q40 66 ${eF.slice(1)} Q104 68 93.6 80 Q70 91 50 82Z`, g('c'), sd('M90 6 Q104 42 90 90 H112 V6Z', .22) + sd('M42 70 Q68 96 102 70 V94 H42Z', .2) + L('M50 46 Q55 29 72 18 M48.6 58 Q49 70 56 79', SAl, 1.7, .8) + rand(eF, .7), 2.4); })()
-    + leere({d:OP, au:'#ffd0d8', grd:RU, lid:'#0a0206'}) + L(OP, LN, 5) + L(OP, RU, 2.3) + L('M58.6 72 Q51.6 59 57.4 44.6 Q64 30.6 79 24', RUl, 1.1)
-    + ranke('M51.6 80.6 Q55 87.6 60.4 85.4 Q66 85.6 72 89.6 Q78 85 83 86.6 Q90 86 93 78.6', [], 2) + ranke('M52 84 Q57.4 83.4 61 87.4 Q66 90.6 72 87.6 Q78 90 83.4 84.6 Q88 82 93.4 82', [[58, 86.2, 204, 6.4], [87, 85, 154, 6.4]], 2) + form('M72 81 Q78.6 84 78 90.6 Q75 96.4 72 98 Q69 96.4 66 90.6 Q65.4 84 72 81Z', RU, F('M72 80 V99 H80 V80Z', RUd, .6) + L('M69 87 Q69.6 84.6 71.6 83.8', '#fff', 1.4, .7), 2),
-  /* Klinge aus dunklem Glas, Rubinader, Parierstange aus Dornen */
-  dolch:id => form('M-4 9 Q-6.4 24 -4 38 L1 53 L4.8 37 Q6 22 4 9Z', g('B'), F('M-8 8 Q-7 30 -3 42 L1 55 L-.4 38 Q-2.6 24 -2 8Z', '#b8a4c8', .75) + L('M.8 11 Q2.4 20 .6 28 Q-.6 34 1.2 42', RU, 2) + L('M1.6 21 L4.6 17 M.6 30 L3.8 27', RU, 1.2) + L('M.8 11 Q2.4 20 .6 28 Q-.6 34 1.2 42', RUl, .8) + part('sh' + id, L('M-3 14 Q-4 24 -2.8 34', '#fff', 1.4, .9), {op:.35}), 1.9)
-    + form('M-2.4 -10 H2.4 V7 H-2.4Z', RUt, L('M-3 -6 l6 2.4 M-3 -2.4 l6 2.4 M-3 1.2 l6 2.4', WGm, 1.1), 1.7) + form('M0 4 Q-5 2.4 -11.4 5.6 Q-8.6 6.6 -7.4 9.8 Q-3.6 8 0 9.8 Q3.6 8 7.4 9.8 Q8.6 6.6 11.4 5.6 Q5 2.4 0 4Z', WG, sd('M0 2 V12 H13 V2Z', .16), 1.8) + C(0, -11.4, 2.7, RUd, 1.6),
-  fetzen:at(-1, -6, 0, 1, ranke('M2 10 Q9 5 2 0 Q-5 -4 -1 -9', [[5.6, 5, 84, 4.4], [-3, -4, -80, 4.4]], 2) + at(-2, -16, -8, 1, form('M-6 6 Q-18 6 -20 -2 Q-12 -3 -4 2Z', '#3c5a3e', L('M-17 0 Q-10 1 -5 4', '#7fa07c', 1.1), 1.7) + form('M6 6 Q17 7 20 0 Q12 -3 4 2Z', '#3c5a3e', L('M17 1 Q10 2 5 4', '#7fa07c', 1.1), 1.7) + rose(0, -4, 1.02))),
-  boden:[[70, 154, 2, .8], [89, 153.2, 3, .74], [140, 154, 1, .7]].map(([x, y, i, s]) => at(x, y, i * 24, [s, s * .55], einzel(i))).join('')};
-skin('assassin_s3', () => bau('nb3', opt).replace('<g data-hp="spark"', part('blt', opt.boden, hid) + '<g data-hp="spark"'), {
-  extra(T, c, v){ haengt(T, [77, 107], [79, 130]); T.blt = {op:Math.min(1, Math.max(0, v('scr') * 1.6))}; }}); }
+{ const G0 = '#0a0b15', G1 = '#161523', G2 = '#23213a', G3 = '#56527c', G4 = '#918fba', PT = '#eef2fb', PTd = '#8f9ab8', SE = '#17142a', SEl = '#453b6c', SEd = '#0a0813', LI = '#d9ccff', LIt = '#8a6cff';
+const pg = z => 'M' + z.map(p => n(p[0]) + ' ' + n(p[1])).join(' L') + 'Z', zug = z => pg(z).slice(0, -1);
+/* Facette (Flaeche ohne Kontur, Rand in eigener Farbe schliesst die Fugen) */
+const fc = (z, c) => `<path d="${pg(z)}" fill="${c}" stroke="${c}" stroke-width=".5"/>`;
+/* Platinkante aussen an einer Platte (liegt im Beschnitt der Platte, die Kontur kommt zuletzt) und Platinlinie auf der Flaeche */
+const kante = (z, w = 1) => { const d = typeof z === 'string' ? z : zug(z); return L(d, PTd, 4.6 + 2 * w) + L(d, PT, 3.4 + 2 * w); };
+const linie = (z, w = 1.9) => { const d = typeof z === 'string' ? z : zug(z); return L(d, LN, w + 2.4) + L(d, PT, w); };
+const platte = (z, fac, kn = '', sw = 2.2) => form(pg(z), G1, fac.map(f => fc(...f)).join('') + kn, sw);
+/* Achsen eines Glieds: q(entlang, quer), quer > 0 = im Bild links bzw. unten */
+const achs = (a, b, m = 1) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return (s, t) => [a[0] + u[0] * s - u[1] * t * m, a[1] + u[1] * s + u[0] * t * m]; };
+
+/* ---------- Helm ---------- */
+const LICHT = 'M55 41 Q64.6 45 73 49 Q77 51 80 52.2 Q82.8 51 86.4 48.8 Q93 45 99.4 42 Q95.8 49.4 89.4 52.4 Q84.6 54.2 80 54.2 Q75.4 54.4 69.6 53.2 Q61 50.2 55 41Z', KERN = 'M60.6 45.6 Q69 48.8 75 51.8 Q71 52.8 67.4 51.4 Q63.6 49.4 60.6 45.6Z M96.6 45.4 Q90.6 48.2 85 51.4 Q88.4 52.2 91 50.8 Q94.4 49 96.6 45.4Z';
+const blick = () => `<ellipse cx="70.4" cy="50.4" rx="14" ry="8" fill="url(#ID_G)"/><ellipse cx="87.4" cy="49.8" rx="13" ry="8" fill="url(#ID_G)"/>` + F(LICHT, LI) + F(KERN, '#fff');
+const SCHLITZ = [[47, 34], [80, 49], [103, 36], [103, 44], [90, 55.6], [80, 57.6], [69, 56.6], [51, 46]];
+const ATEM = 'M62.8 64 L65.4 65.4 L67.8 78.4 L65.4 76.4Z M69.8 66.4 L72.4 67.4 L73.8 82.4 L71.4 80.8Z M95.2 63.4 L93 65 L91 77.4 L93 75.2Z M89.8 66 L87.4 67.2 L86.4 81.4 L88.4 79.8Z';
+const helm = (licht, ex = '') => { const st = [80, 47], nu = [80, 57], ki = [82, 95], sp = 'M61 -5.6 Q74 16 80 47', um = 'M61 -5.6 Q68 4 79 10.6 Q93 20 99.6 35 Q102.4 43 101.6 51 L94.6 73.6 L82 95 L65 87.6 L50.6 70.4 L45.2 52 Q44 40 49.4 27 Q57 11 61 -5.6Z';
+  return form(um, G2, F('M61 -5.6 Q59.6 16 51 37 L80 50 Q74 16 61 -5.6Z', G3) + F('M61 -5.6 Q63 22 77 46 L80 47 Q74 16 61 -5.6Z', G4, .75) + F(sp + ' L104 34 L104 8 Z', G1) + F('M61 -5.6 Q82 14 92 41 L106 34 V6Z', G0) + L('M61 -5.6 Q68 4 79 10.6 Q93 20 99.6 35', G3, 4.6)
+      + fc([[44, 52], [47, 34], [55, 48], [68, 90], [50, 72]], G1) + fc([[55, 46], nu, ki, [67, 90]], G2) + fc([nu, [103, 42], [103, 60], [94.6, 73.6], ki], G0)
+      + F(ATEM, '#050409') + `<clipPath id="ID_A"><path d="${ATEM}"/></clipPath><g clip-path="url(#ID_A)">${licht ? part('grin', F('M56 60 H102 V86 H56Z', LI), hid) : ''}</g>`
+      + kante([[45.2, 52], [50.6, 70.4], [65, 87.6], ki, [94.6, 73.6], [101.6, 51]], .5) + L(sp, LN, 3.2) + L(sp, PT, 1.5) + L('M80 57 L82 91', LN, 2.8) + L('M80 57 L82 91', PTd, 1.2)
+      + `<clipPath id="ID_F"><path d="${pg(SCHLITZ)}"/></clipPath>` + F(pg(SCHLITZ), '#07050f') + `<g clip-path="url(#ID_F)">${licht ? part('eyes', blick()) + part('lid', F('M44 32 H107 V60 H44Z', '#07050f'), hid) : ex}</g>` + L(pg(SCHLITZ), LN, 1.6) + (licht ? part('rs0', riss('M80 58 L74 66 L77 74 L70 82 L71 90 M77 74 L82 79'), hid) : L('M80 58 L74 66 L77 74 L70 82 L71 90 M77 74 L82 79', '#050409', 1.3))
+      /* Stirnkante: schmale Obsidianleiste ueber die ganze Helmbreite, oben mit Platin eingefasst; der dunkle Grund laesst den Schlitz leuchten */
+      + P('M42 26.6 L80 43 L106 27.6 L106 35 L80 50.4 L42 33.2Z', G1, 1.6) + F('M80 44 L105 29.2 L105 34.4 L80 49.4Z', G0) + L('M42 27.4 L80 43.8 L106 28.4', LN, 4.6) + L('M42 27.4 L80 43.8 L106 28.4', PT, 2.3), 2.4); };
+
+/* Splitter: zwei Facetten und eine helle Kante */
+const SPL = [[[-7, 5], [-2, -9], [6, 2]], [[-8, 0], [0, -6], [9, -2], [2, 6]], [[-4, -9], [4, -5], [6, 7], [-3, 4]], [[-9, 3], [3, -5], [8, 4]], [[-5, -5], [5, -8], [3, 8]]];
+const splitter = i => { const z = SPL[i % 5]; return form(pg(z), [G2, G1, G3][i % 3], fc([z[0], z[1], [0, 1]], [G4, G3, G2][i % 3]) + (i % 2 ? L(zug([z[z.length - 1], z[0], z[1]]), PT, 3.6) : ''), 1.6); };
+const riss = d => L(d, LIt, 3.2, .75) + L(d, '#f4eeff', 1.3);
+
+const opt = {glow:['#e6dcff', '#8f74ff'], auge:LI, klinge:[[0, '#6d6b94'], [.4, '#2a2840'], [1, '#141320']], g:'#2b2942', gl:'#66638c', knoechel:L('M-7.4 -5.6 Q-1 -7.2 6 -5.4', PT, 3.4),
+  defs:grad('ID_s', [[0, '#282145'], [.5, SE], [1, '#100d1c']]) + grad('ID_S', [[0, '#14111f'], [1, '#0d0b16']]),
+  dunst:() => schwade('#2c2950'), rauch:i => i % 6 === 5 ? form('M-9 -3 Q-3 -7 2 -3 Q6 0 10 -2 Q8 5 2 4 Q-4 1 -8 5Z', SE, L('M-9 -3 Q-3 -7 2 -3 Q6 0 10 -2', PT, 3.4), 1.5) : splitter(i), deye:blick(),
+  /* Umhang: eine lange glatte Bahn nach hinten, eine Platinlinie */
+  cape0:(() => { const e = 'M46 78 Q34 86 20 98 Q4 112 -22 111 Q-13 134 17 151 Q40 143 52 118'; return form(e + ' Q60 102 64 84Z', g('s'), sd('M66 84 Q60 124 10 156 H70Z', .3) + L('M48 86 Q34 104 6 122', SEl, 1.8, .75) + L('M54 90 Q42 122 18 142', SEl, 1.6, .5) + L('M52 86 Q40 112 8 132', SEd, 1.8, .85) + kante(e, .1), 2.3); })(),
+  cape2:'', cape1:form('M48 84 Q42 118 26 148 Q46 154 66 149 Q72 118 80 84Z', g('S'), L('M58 92 Q54 122 46 148', '#2a2344', 1.8, .9) + linie('M22 144.6 Q46 150.4 70 145', 1.5), 2.3),
+  bein:{tr:G1, sk:G1, r:[8.4, 6.6, 6.8, 5], thIn:q => F(`M${q(-.4, 1.4)} L${q(-.4, .2)} L${q(1.3, .2)} L${q(1.3, 1.4)}Z`, G2),
+    shIn:q => F(`M${q(-.4, 1.4)} L${q(-.4, .15)} L${q(1.3, .15)} L${q(1.3, 1.4)}Z`, G3) + F(`M${q(-.4, -.5)} L${q(-.4, -1.4)} L${q(1.3, -1.4)} L${q(1.3, -.5)}Z`, G0),
+    sh:(k, a) => { const q = achs(k, a); return platte([q(-9, .6), q(-2, 7.6), q(5, 5), q(11.4, .4), q(5, -5), q(-2, -7.4)], [[[q(-9, .6), q(-2, 7.6), q(5, 5), q(11.4, .4)], G4], [[q(-9, .6), q(11.4, .4), q(5, -5), q(-2, -7.4)], G2]], kante([q(-2, 7.6), q(5, 5), q(11.4, .4), q(5, -5), q(-2, -7.4)], .4), 2); },
+    foot:(x, y) => platte([[x - 6, y - 7], [x + 5, y - 7], [x + 10, y - 1], [x + 21, 157], [x - 8, 157], [x - 8.4, y]], [[[[x - 6, y - 7], [x + 5, y - 7], [x + 3, y + 3], [x - 8.4, y]], G2], [[[x + 5, y - 7], [x + 10, y - 1], [x + 23, 157], [x + 3, y + 3]], G3], [[[x - 8.4, y], [x + 3, y + 3], [x + 23, 157], [x - 8, 157]], G0]], kante([[x - 8, 157], [x + 23, 157]], .3) + '')},
+  /* Seidenbahn zwischen den Beinen */
+  xBein:part('seide', form('M55 108 H76 Q77.6 124 75 136 L66 151 L57.6 138 Q54.6 124 55 108Z', g('s'), sd('M68 106 Q72 130 64 152 H80 V106Z', .3) + L('M63.6 112 Q62 126 64.4 139', SEl, 1.6, .7) + linie('M58.4 108 Q57.6 124 60.4 136.4 L66 145.4 L72.2 135 Q74.6 124 73 108', 1.4), 2.2)),
+  torso:platte([[46, 80], [54, 71], [84, 71], [89, 79], [84, 93], [74.6, 103], [79, 111], [62, 121.6], [43.4, 112], [49, 102.4], [48, 92]], [[[[46, 80], [66, 76], [65, 107], [49, 102.4], [48, 92]], G2], [[[66, 76], [89, 79], [84, 93], [74.6, 103], [65, 107]], G0], [[[43.4, 112], [49, 102.4], [63, 107.6], [62, 121.6]], G3], [[[63, 107.6], [74.6, 103], [79, 111], [62, 121.6]], G1]], linie([[44, 100.6], [63.4, 107], [80, 100.6]], 1.5) + kante([[43.4, 112], [62, 121.6], [79, 111]], .2) + part('rs2', riss('M47 104 L54 110 L52 116 M54 110 L63 108 L67 114 L74 110'), hid)),
+  bag:'',
+  arm:(a, b, s) => seg(a, b, 7.4, 6.2, '#2a2740', {sh:s === 'L' ? 1 : 0, so:.3, in:q => L(`M${q(.1, s === 'L' ? .6 : -.62)} L${q(.9, s === 'L' ? .6 : -.6)}`, G3, 1.6, .9)}),
+  /* Armschiene: Platte mit Spitze zum Ellbogen */
+  fore:(a, b, s) => { const m = s === 'R' ? 1 : -1, l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = achs(a, b, m); return seg(a, b, 6.6, 5.2, G1, {join:1, sh:0}) + platte([q(-4, 2), q(5, 8), q(l - 5, 6.6), q(l - 4, -6), q(5, -7)], [[[q(-4, 2), q(5, 8), q(l - 5, 6.6), q(l - 5, 1)], G3], [[q(-4, 2), q(l - 5, 1), q(l - 4, -6), q(5, -7)], G0]], kante([q(-4, 2), q(5, 8)], .1), 2); },
+  /* Schulterplatte: gestreckter Schliff in Achsen des Oberarms */
+  lob:(q, s) => { const Q = (a, b) => q(a, b).split(' ').map(Number), z = [Q(-11, -2), Q(-5, -13), Q(8, -14.4), Q(25, -4), Q(15, 9.6), Q(-4, 12)]; return platte(z, [[[z[0], z[1], z[2], Q(4, -3)], s === 'R' ? G4 : G2], [[Q(4, -3), z[2], z[3]], s === 'R' ? G3 : G1], [[z[0], Q(4, -3), z[3], z[4], z[5]], s === 'R' ? G1 : G0]], kante([z[2], z[3], z[4], z[5]]) + (s === 'R' ? part('rs3', riss('M' + [[-3, -13], [2, -6], [10, -8], [13, 0], [22, -2]].map(k => q(...k)).join(' L')), hid) : '')); },
+  /* Kragenplatte: zwei Haelften, die sich zu einer Spitze schliessen */
+  mant:platte([[34, 87], [43, 74], [58, 68], [86, 68], [97, 75], [102, 86], [90, 93], [70, 106], [49, 96]], [[[[43, 74], [58, 68], [72, 68], [70, 106], [49, 96]], G2], [[[34, 87], [43, 74], [49, 96]], G4], [[[43, 74], [60, 90], [49, 96]], G3], [[[72, 68], [86, 68], [97, 75], [102, 86], [90, 93], [70, 106]], G0], [[[102, 86], [90, 93], [70, 106], [84, 84]], G1]], kante([[34, 87], [49, 96], [70, 106], [90, 93], [102, 86]], .8) + part('rs1', riss('M38 78 L46 83 L45 90 L55 93 L57 100 M55 93 L62 86 L70 92 L78 90 L82 97 M70 92 L70 106'), hid), 2.3),
+  head:helm(1),
+  /* Klinge aus schwarzem Glas, helle Schneide, schmale Parierstange aus Platin */
+  dolch:id => form('M-3.4 9 L-4.4 40 L.4 60 L4 42 L3.4 9Z', g('B'), F('M.4 8 V60 L6 44 V8Z', G0, .75) + F('M-6 8 L-1.5 8 L-1.3 40 L.6 62 L-8 44Z', PT) + F('M-1.5 8 L-1.3 40 L.6 62 L.6 8Z', G3) + L('M4.2 8 L4.8 42 L.4 61', G4, 2.6) + part('sh' + id, L('M-3 14 L-3.4 35', '#fff', 1.5, .95), {op:.35}), 1.9)
+    + form('M-2.3 -10 H2.3 V7 H-2.3Z', G1, L('M-3 -6 H3 M-3 -2 H3 M-3 2 H3', PTd, 1), 1.6) + form('M-12 4.4 L0 6.4 L12 4.4 L8 8.6 L0 11.4 L-8 8.6Z', PT, F('M0 6 V13 H14 V3Z', PTd, .7), 1.7) + form('M0 -15.6 L3 -11.6 L0 -8.6 L-3 -11.6Z', PT, F('M0 -16 V-8 H4 V-16Z', PTd, .7), 1.5),
+  fetzen:helm(0, part('hgl', blick())).replace(/ID_([AF])/g, 'ID_$1h')};
+/* Umriss des Helms fuer das Aufliegen am Boden, HM = seine Mitte */
+const HU = [[61, -6.6], [79, 10], [99.6, 34], [102.4, 51], [95, 74.4], [82, 96], [64.4, 88.6], [49.8, 71], [44.4, 52], [48.6, 27]], HM = [74, 46], TB = 2.12, RN = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+const tief = (a, s) => Math.max(...HU.map(z => HR.rot([(z[0] - HM[0]) * s, (z[1] - HM[1]) * s], a)[1]));
+/* Tod: wie die Vorlage auf das Knie, dann Risse, bei TB zerspringt er. zr = Zeit seit dem Zerspringen */
+const TD = B.clips.death, bis = (k, v) => [...TD.tr[k].filter(z => z[0] < 1.9), [TB - .1, v, 's'], [4.2, v]];
+const tod = {...TD, ev:[[.98, 'stab'], [1.02, 'thud'], [1.3, 'crack'], [1.7, 'clank'], [1.8, 'crack'], [TB, 'shatter'], [2.52, 'thunk'], [3.45, 'lightoff']], tr:{...TD.tr, hx:bis('hx', 4), hy:bis('hy', 25), tw:bis('tw', 17), hd:bis('hd', 8), hdy:[[0, 0], [1.7, 0], [2, 2], [4.2, 2]],
+  ly:[[0, 0], [.16, -14, 'o'], [.55, -16], [.98, 21, 'i'], [1.05, 22.4], [4.2, 22.4]], eoff:[[0, 0], [1.15, 0], [1.2, .7], [1.3, 0], [4.2, 0]], nar:[[0, 0], [.1, -1.4], [.6, 0], [4.2, 0]],
+  stich:[[0, 0], [.2, 0], [.6, 1], [4.2, 1]], fade:[[0, 0], [TB, 0], [TB + .03, 1, 'l'], [4.2, 1]], deye:0, smk:0, moff:[[0, 0], [1.6, 0], [2.6, 1], [4.2, 1]], scr:[[0, 0], [TB, 1, 'h'], [4.2, 1]], zr:[[0, 0], [TB, 0], [4.2, 4.2 - TB, 'l']],
+  rs1:[[0, 0], [1.28, 0], [1.34, 1, 'o'], [1.7, .7], [2, 1], [4.2, 1]], rs2:[[0, 0], [1.5, 0], [1.56, 1, 'o'], [4.2, 1]], rs3:[[0, 0], [1.62, 0], [1.68, 1, 'o'], [4.2, 1]], rs0:[[0, 0], [1.8, 0], [1.86, 1, 'o'], [4.2, 1]],
+  hgl:[[0, 1], [2.95, 1], [3.02, .3], [3.12, .95], [3.24, .2], [3.34, .6], [3.75, 0, 's'], [4.2, 0]]}};
+skin('assassin_s3', () => bau('nb3', opt), {clips:{death:tod}, lag:{wehe:{src:c => (c.hx || 0) * 1.1 + (c.tw || 0) * .7, w:5.8, z:.32, g:1.3}},
+  extra(T, c, v){ const p = c.ph * W2, H = T.hips, q = [66, 108], P = on(H, q), zr = v('zr'); T.seide = {p:q, P, a:kl(v('wehe') * .7, 11) + 1.2 * Math.sin(p - 1.2), k:kl(v('wehe') * .5, 9) + 1.8 * Math.sin(p - 2), sy:Math.max(.3, Math.min(1, (155 - P[1]) / 44))};
+    for(let i = 0; i < 4; i++) T['rs' + i] = {op:v('rs' + i)}; T.hgl = {op:v('hgl')};
+    /* laengere Klinge: kommt nur ihre zusaetzliche Laenge dem Boden zu nah, dreht die Hand sie etwas hoeher */
+    for(const s of ['R', 'L']){ const D = T['dag' + s], h = T['hand' + s], a = ((D.a + (s === 'R' ? RR : RL)) % 360 + 540) % 360 - 180, y = D.P[1], f = Math.max(155.6 - y, 53 * Math.cos(a * HR.R)) / 60; if(v('d' + s + 'f') || f >= 1 || Math.cos(a * HR.R) <= f) continue; const w = (Math.acos(f) / HR.R * (a < 0 ? -1 : 1) - a) * (1 - v('stich')); D.a += w; h.a += w; }
+    if(!(zr > 0)) return;
+    /* Helm: kippt frei, schlaegt auf, legt sich auf den Hinterkopf und schwingt aus */
+    { const h = T.head, m = on(h, HM), a0 = h.a, u = Math.min(1, zr / .44), aE = -73, a = zr < .44 ? a0 + (aE + 14 - a0) * u * u * (3 - 2 * u) : aE + 14 * Math.exp(-5 * (zr - .44)) * Math.cos(11 * (zr - .44)), s = 1 - .2 * u, y0 = m[1] - 60 * zr + 330 * zr * zr, yB = 157 - tief(a, s) - (zr > .44 ? 7 * Math.max(0, Math.sin((zr - .44) / .2 * Math.PI)) * (zr < .64 ? 1 : 0) : 0);
+      T.scrap = {p:HM, P:[m[0] + (80 - m[0]) * (1 - (1 - Math.min(1, zr / .8)) ** 2), Math.min(y0, yB)], a, sx:s, sy:s, op:1}; }
+    /* Splitter: aus dem Koerper heraus, Wurf, liegen flach am Boden; einige bleiben. Jeder sechste ist ein Seidenfetzen und segelt */
+    for(let i = 0; i < 20; i++){ const r = k => RN(i, k), x0 = 26 + 80 * ((i * .618) % 1), y0 = 92 + (i / 19) * 54 + r(1) * 6, tuch = i % 6 === 5, vx = (x0 - 66) * (1.1 + r(2)) + (r(3) - .5) * 40, vy = tuch ? 40 + r(4) * 30 : 40 + r(4) * 120, g2 = tuch ? 60 : 300, b = 153.6 + r(5) * 2.8, t1 = (vy + Math.sqrt(vy * vy + 4 * g2 * (b - y0))) / (2 * g2), t = Math.min(zr, t1), ab = Math.max(0, zr - t1), s = (tuch ? 1.1 : (1.75 - .5 * r(6)) * (1 - .3 * Math.min(1, zr / .5))), fl = tuch ? 1 : 1 - .6 * Math.min(1, ab / .1);
+      const x = kl(x0 + vx * t * (tuch ? .6 : 1) + (tuch ? 6 * Math.sin(zr * 5 + i) : vx * .1 * (1 - Math.exp(-6 * ab))) - 60, 78) + 60, bleibt = !tuch && i % 2 === 0; T['sm' + i] = {p:[0, 0], P:[x, b < y0 ? b : y0 - vy * t + g2 * t * t], a:tuch ? 25 * Math.sin(zr * 4 + i) : ((i % 2 ? 180 : -180) * (1 + (i >> 1) % 2) + (r(7) - .5) * 26) * t / t1, sx:s, sy:s * fl, op:tuch ? Math.max(0, 1 - Math.max(0, zr - .5) / .7) : bleibt ? 1 : Math.max(0, 1 - Math.max(0, ab - .35) / .5)}; } }}); }
 
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).assassin = [
   {key:'assassin_s1', name:'Cinderstalker', kind:'variant', text:'He walked out of the fire that took the whole guild. The fire came along.', note:4.7},
   {key:'assassin_s2', name:'Oni of the Quiet Blade', kind:'theme', text:'Nobody has ever heard him draw. A few have seen the mask.', note:4.8},
-  {key:'assassin_s3', name:'The Last Rose', kind:'prestige', text:'One rose for every name on the list. This one is still in bloom.', note:4.8}];
+  {key:'assassin_s3', name:'The Obsidian Sentence', kind:'prestige', text:'The verdict was cut from black glass. It only needs to be read once.', note:4.8}];
 })();
