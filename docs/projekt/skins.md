@@ -21,7 +21,7 @@ Der Skin vertritt auf der Kampfbühne die Figur der Subklasse (`bridge2.js`, `we
 |---|---|---|
 | Thornwarden (templar) | Briarwood Warden 4,7 / Hivekeeper 4,8 / Vesper Saint 4,8 | fertig, in der Schau, Rückmeldung offen |
 | Gladiator (gladiator) | Harbor Champion 4,7 / Colosseum Chef 4,8 / Jade Ancestor 4,8 | fertig, in der Schau. Rückmeldung 31.12. eingearbeitet: Koch hält die Pfanne am Griff, Kugel beim Jade Ancestor entfernt. Beim Einhängen ansehen: goldene Sternscheibe über dem Schild beim Fangen und bei Aegis Cataclysm |
-| Elemental Mage (elemental) | Black Opal Sovereign 4,8 (vom Nutzer gut befunden) | Variante und Thema 31.12. abgelehnt (zu nah am Original), werden neu gezeichnet: Thema jetzt verrückter Wissenschaftler. Augenpunkte wie das Original; Feuerball, Eislanze und Blitz aus `hero_atk/mage.js` behalten die Originalfarben |
+| Elemental Mage (elemental) | Monsoon Scholar 4,7 / Doctor Tempest 4,8 / Black Opal Sovereign 4,8 | Prestige vom Nutzer gut befunden; Variante und Thema nach Rückmeldung (zu nah am Original) 31.12. neu gezeichnet, Rückmeldung offen. Effekte aus `hero_atk/mage.js` behalten die Originalfarben. Augen s2 `[61.6, 50.6] [75.6, 50.4]`, sonst wie Original; bei s2 sind `c0`-`c6` Haarsträhnen, Flammen heißen `fl0`-`fl2` |
 | Barbarian (barbarian) | Fjord Reaver 4,7 / Headliner 4,8 | Variante und Thema fertig, Rückmeldung offen. Prestige „Amber King“ 31.12. vom Nutzer abgelehnt, neu: Wolfskönig, normale Haut. Augenpunkte `[57, 41.7] [75.1, 41.7]` |
 
 Einbau ins Spiel erst nach Freigabe. Dafür nötig: `HRH.keyOf` (hook.js) und `HATK.reg` (hero_atk) kennen nur die Grundfigur, Leistung im 4er-Koop messen.
