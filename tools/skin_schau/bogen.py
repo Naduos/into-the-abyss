@@ -3,7 +3,7 @@
   bogen.py clips <spec>                                   alle Clips der Figuren mit Dauer (Ruhe, Reaktionen, Tod und die Angriffe aus hero_atk als a_<name>)
   bogen.py still <key,key..> <out.png> [breite] [viewBox]  Ruhebilder nebeneinander, z. B. viewBox "40 0 60 60" fuer das Gesicht
   bogen.py strip <key> <clip|base> <out.png> [n] [t0:t1] [breite]   Einzelbildfolge
-  bogen.py alles <spec> [ordner]                          Standardboegen nach bilder/skins/<spec>/: ruhe, s1..s3 je _ruhe, _reaktionen, _tod, _atk, dazu formen
+  bogen.py alles <spec> [ordner]                          Standardboegen nach bilder/skins/<spec>/: ruhe, s1..s5 (vorhandene, NUM=4,5 nur diese) je _ruhe, _reaktionen, _tod, _atk, dazu formen
   bogen.py pruef <spec|key> [weitere Angaben fuer hero_rev_clip.py: --w --arm --in --over --hits ...]   Waffe, Huelle, Schicht, Boden je Skin, nur Meldungen, die das Original nicht auch hat; Teile mit SKIP=bee0,smk auslassen
   bogen.py last <spec>                                    Teilezahl und Groesse gegen das Original
 Umgebung: SKIN=/pfad/datei.js (andere Fassung der Skindatei), COLS, BGC (Hintergrundfarbe), SET="HR6.templarThorns(s,3,{now:1})" (Zustand je Figur s)."""
@@ -15,6 +15,7 @@ SPECS = 'templar barbarian gladiator elemental druid celestial thief assassin de
 DEPS = {'drunkmaster': ['knockout'], 'nightfighter': ['knockout'], 'stormweaver': ['deadeye'], 'rift': ['deadeye'], 'melody': ['dissrapper'], 'popidol': ['dissrapper'], 'dreamweaver': ['dissrapper'], 'druid': ['spirits']}
 FORMS = {'druid': ['_b', '_b_wolf', '_b_bear', '_b_deer', '_b_raven', '_b_spider'], 'acolyte': ['_0', '_1', '_2', '_3', '_4'], 'barbarian': ['', '_1', '_2', '_3'], 'celestial': ['', '_wrath']}
 spec_of = lambda k: next(s for s in SPECS if k == s or k.startswith(s + '_'))
+NUM = [int(x) for x in os.environ.get('NUM', '1,2,3,4,5').split(',')]
 forms = lambda s: FORMS.get(s, [''])
 base_key = lambda k: re.sub(r'_s\d', '', k)
 STUB = "window.HATK={SPEC:{},reg:(k,o)=>{HATK.SPEC[k]=o; if(o.solve) for(const [n,f] of Object.entries(HR6.FIG)) if((n===k||n.startsWith(k+'_'))&&!f._hs){ f._hs=f.solve; f.solve=c=>{ const T=f._hs(c); o.solve(T,c); return T; }; }},SND:new Proxy({},{get:()=>()=>0}),react(){},shake(){},trail(){},rush(){},crack(){},T:x=>x,zz:()=>1,sample:()=>({}),lerp:(a,b,t)=>a+(b-a)*t,n:v=>+(+v).toFixed(2),cl:(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),OL:'#140b12'};window.ENFX=new Proxy({},{get:()=>()=>0});window.ATK_FX={};window.SPEC_PASSIVE_ICON={};"
@@ -59,13 +60,13 @@ def stapel(fs, out):
 async def alles(spec, d):
     os.makedirs(d, exist_ok=True); t = tempfile.mkdtemp()
     async with async_playwright() as p:
-        b, pg = await seite(p, spec); F = forms(spec); f0 = F[0]; bk = [spec + f0] + [f'{spec}_s{i}{f0}' for i in (1, 2, 3)]
-        await still(pg, bk, t + '/r1.png'); bg = W0 + '/tools/skin_schau/buehne.png'; import base64; await pg.set_viewport_size({'width': 800, 'height': 300})
+        b, pg = await seite(p, spec); F = forms(spec); f0 = F[0]; da = await pg.evaluate('Object.keys(HR_ART)'); I = [i for i in NUM if f'{spec}_s{i}{f0}' in da]; bk = [spec + f0] + [f'{spec}_s{i}{f0}' for i in range(1, 10) if f'{spec}_s{i}{f0}' in da]
+        await still(pg, bk, t + '/r1.png'); bg = W0 + '/tools/skin_schau/buehne.png'; import base64; await pg.set_viewport_size({'width': max(800, 40 + 190 * len(bk)), 'height': 300})
         await pg.evaluate("([ks,bg])=>{ document.querySelectorAll('.c').forEach(e=>e.remove()); document.body.style.background=`url(data:image/png;base64,${bg}) center bottom`; document.body.insertAdjacentHTML('beforeend',ks.filter(k=>HR_ART[k]).map((k,i)=>`<div class=c style='float:none;position:absolute;overflow:visible;border:0;left:${30+i*190}px;top:78px'>${UID(HR_ART[k])}</div>`).join('')); }", [bk, base64.b64encode(open(bg, 'rb').read()).decode()])
         await pg.wait_for_timeout(150); await pg.screenshot(path=t + '/r2.png'); stapel([t + '/r1.png', t + '/r2.png'], d + '/ruhe.png'); await pg.evaluate("c=>{document.body.style.background=c}", os.environ.get('BGC', '#1f2632'))
         if len(F) > 1:
-            os.environ['COLS'] = str(len(F)); await still(pg, [k + f for k in [spec] + [f'{spec}_s{i}' for i in (1, 2, 3)] for f in F], d + '/formen.png', 380); del os.environ['COLS']
-        for i in (1, 2, 3):
+            os.environ['COLS'] = str(len(F)); await still(pg, [k + f for k in [spec] + [f'{spec}_s{i}' for i in I] for f in F], d + '/formen.png', 380); del os.environ['COLS']
+        for i in I:
             k = f'{spec}_s{i}{f0}'; cl = await pg.evaluate("k=>HR6.FIG[k]?Object.keys(HR6.FIG[k].clips):[]", k)
             if not cl: print('kein', k); continue
             atk = [c for c in cl if c.startswith('a_')]; ruhe = [c for c in cl if not re.match(r'(a_|hurt|death|morph|cast|atk|act$|out$)', c)]
@@ -94,7 +95,7 @@ def pruef(ziel, rest):
     T = {m: eval(re.search(r'\n' + m + r' = (\{.*?\n?\})(?=\s*(#|\n[A-Z]))', src, re.S)[1]) for m in ('W', 'A', 'IN', 'OV')}
     XW = {'templar': ('hamH,shield', 'hamH=R'), 'gladiator': ('tri,shield', 'tri=R'), 'druid': ('staff+orb', 'staff=R'), 'popidol': ('mic', 'mic=R-'), 'dissrapper': ('mic', 'mic=L-'), 'melody': ('bell', 'bell=R-'), 'barbarian': ('axe', 'axe=L'), 'celestial': ('staff+sg', 'staff=R'), 'elemental': ('staff,bolt', 'staff=L,bolt=R'), 'deadeye': ('bow,arr', 'bow=L'), 'stormweaver': ('bow,arr', 'bow=L'), 'rift': ('bow', 'bow=L'), 'drunkmaster': ('gourd', ''), 'nightfighter': ('case', ''), 'tidecaller': ('tri', 'tri=L'), 'dreamweaver': ('ndl', 'ndl=L-'), 'acolyte': ('dagH', '')}
     opt = {'--w': T['W'].get(spec) or XW.get(spec, ('', ''))[0], '--arm': T['A'].get(spec) or XW.get(spec, ('', ''))[1], '--in': T['IN'].get(spec, ''), '--over': T['OV'].get(spec, '')}
-    ks = [ziel] if re.search(r'_s\d', ziel) else [f'{spec}_s{i}{f}' for i in (1, 2, 3) for f in forms(spec)]; arg = []
+    ks = [ziel] if re.search(r'_s\d', ziel) else [f'{spec}_s{i}{f}' for i in NUM for f in forms(spec)]; arg = []
     for k, v in opt.items():
         if v and k not in rest: arg += [k, v]
     if not opt['--w'] and '--w' not in rest and not opt['--in']: arg += ['--in', 'torso=torso']

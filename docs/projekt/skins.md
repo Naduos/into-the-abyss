@@ -1,4 +1,4 @@
-# Skins (3 je Subklasse)
+# Skins (5 je Subklasse)
 
 Auftrag des Nutzers (31.12.2026): je Subklasse drei Skins auf Grundlage des Modells der Subklasse: 1 Variante (sehr ähnlich, leicht andere Kleidung und Farben), 2 Thema (gleicher Charakter, anderes Kostüm, Frisur, Elemente, klares Thema), 3 Prestige (edel, wertvoll, geheimnisvoll). Selbst benoten, mindestens 4,7. Gezeigt wird alles in einem Artefakt „Skins“ mit Knöpfen für die Animationen, Rückmeldung im eigenen Thread. **Nichts ist im Spiel eingebaut**, das erst nach dem OK des Nutzers.
 
@@ -73,9 +73,43 @@ Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladia
 | Diss Rapper | Blockparty: Farbblock, Weinrot | der Barde: Halskrause, Federhut, Samtwams | Schwarzer Diamant: weißer Pelz, Platin |
 | Pop Idol | Mitternachtszugabe: blaues Haar | Vampir-Idol: Fledermausflügel, Rüschen, Sargkoffer | Schwanengesang: weiße Federn, Perlen, Kristall |
 
+## Prestige-Skins 4 und 5 (Auftrag Nutzer 31.12.)
+„Für alle Klassen nochmal 2 Skins wie den 3., also zusätzlich, mit je einem neuen Thema. Achte auf sehr hochwertig. Beim Deadeye einen mit Sniper.“ Schlüssel `<spec>_s4` und `<spec>_s5`, `kind:'prestige'`, angehängt an dieselbe Datei. **Mindestnote für alles ist jetzt 4,8.** Jeder Skin hat ein eigenes, sofort erkennbares Thema UND kostbares Material.
+| Subklasse | s4 | s5 |
+|---|---|---|
+| Thornwarden | Drachentöter: Rüstung aus dunkelroten Drachenschuppen, Hörnerhelm, Schild = Drachenschädel, Hammer mit Klaue, Glut in den Fugen | Hüter des ewigen Winters: Silberplatten, tiefblauer Samt, Schild wie eine gefrorene Rose, Dornen = Eiszapfen |
+| Gladiator | Nemeischer Löwe: Löwenhelm mit voller Mähne, Goldbronze, cremeweißer Stoff, Schild mit Löwenkopf | Skorpion der Pharaonen: Lapislazuli, Gold, schwarzer Skorpion; Dreizack mit Stachel, Schild = Skarabäus |
+| Elemental Mage | Dschinn der tausend Sande: tiefblaue Seide, Goldlampe am Stab, Turban, Robe geht unten in Sandwirbel über | Zar des langen Winters: Zobel, eisblauer Brokat, Kokoschnik-Krone aus Eis, Stab mit Eiskristall |
+| Druid | Kirin der Kirschblüte: Geweih als blühender Kirschzweig, Perlmutt, Rosé, Gold | König unter dem Hügel: leuchtende Pilze, dunkelblauer Samt, Kupfer, Geisterlicht (jede Gestalt leuchtet) |
+| Celestial Mage | Phönix: Glutrot, Orange, Gold, Flammenfedern (Wrath = blaue Flamme) | Mondkönigin: Silber, Perlweiß, Nachtblau, Mondsichel (Wrath = Blutmond) |
+| Thief | Phantom der Oper: Frack, Zylinder, Umhang mit rotem Seidenfutter, Weißgold, Beute = Kronleuchterkristall | Prinz der vierzig Räuber: Wüstenprinz, Türkis, Safran, Goldbrokat, Krummdolch, Schatzsack aus Teppich |
+| Nightblade | Neunschwänziger Fuchs: weiße Porzellanmaske, zinnoberrote Seide, Fuchsschwänze als Umhang | Goldene Kobra: dunkelgrünes Schuppenleder, goldener Kobraschild als Kapuze, Giftklingen |
+| Plaguedoctor | Uhrwerkkrähe: Messing, Kupfer, Rubinlager, sichtbare Zahnräder, Mantel aus Metallfedern | Schleiereule des Apothekers: Elfenbeinmaske, Goldbraun, Glasphiolen, Mondlicht |
+| Deadeye | **Sniper:** Falkin der Dünen: langes Gewehr aus Elfenbein und Türkis mit goldenem Falkenkopf, sandgoldener Mantel, langes Tuch (klar anders als „Her Last Courtesy“) | Jägerin des Silberhirsches: Mondbogen, Geweihdiadem, weißes Fell, Tannengrün, Silber |
+| Stormweaver | Donnervogel: indigoblaue Federn, Kupfer, Türkisperlen, Flügelumhang, Bogen aus Federn und Blitz | Regendrachin: Ostasien, Seide in Meergrün und Perlgrau, Drachenbogen, Wolkenmuster |
+| Rift Architect | Herr der Stundengläser: Messing, Sand, Mitternachtsblau, Portal = Zifferblatt | Kaleidoskop: Prismenglas, Regenbogenlicht in dunklem Samt, Portal = Rosettenfenster |
+| Knockout Champion | Minotaurus: Hörnerhelm mit Goldring, dunkles Karmin, Goldhandschuhe mit Hufeisen | Eiserner Samurai: Lackrüstung, Halbmondhelm, Handschuhe als Panzerfäuste |
+| Drunken Master | Löwentanz: Löwenkopf als Haube, Rot, Gold, Fransen, Kürbis als Trommel | Lotos-Unsterbliche: Jade-Rosé, Seide, Lotosblüte, Kürbisflasche aus Bergkristall |
+| Nightfighter | Banker to the Dead (Entwurf A vom 31.12. liegt vor) | The House Always Wins (Entwurf C vom 31.12. liegt vor) |
+| Chainweaver | Schwarze Witwe: schwarze Spitze, Rubine, Ketten = Silberfäden, Kugeln = Spinnen aus Edelstein | Laternenkaiserin: Zinnober und Gold, Kugeln = kostbare Laternen |
+| Runebinder | Hofastronom: Mitternachtsblau, Messing-Armillarsphäre als Hut, Buch = Sternatlas | Siegelbewahrer: rotschwarzer Lack, Drachenseide, Buch = Faltbuch mit Goldsiegeln, Pinsel |
+| Soulforger | Sternenschmiedin: Meteoreisen, violettblaue Sternglut, Amboss = Meteorit | Glasbläserin von der Laguneninsel: Kleid und Amboss mit geschmolzenem Buntglas, Rosé, Bernstein |
+| Acolyte | Voice of the Sunken Idol (Entwurf liegt vor) | Keeper of the Black Pearl (Entwurf liegt vor) |
+| Dreamweaver | Mondspinner: mintgrüne Mondfalterflügel, Gold, Elfenbein | Herrin des Schlafsands: Roségold, Koralle, Sanduhr als Mond, Schleier |
+| Tidecaller | Admiral des Geisterschiffs: verwitterter Prunkrock, Dreispitz, grünes Geisterlicht, Anker-Dreizack | Kaiser ohne Licht: Tiefseeangler, Schwarzblau, leuchtende Punkte, Laternen-Dreizack |
+| Melody | Schwanensee: weiße und schwarze Federn, Kristall, Silber, Harfenflügel | Nachtigall der Kaiserin: Saphirblau, Goldkäfig-Rock, emaillierte Flügel |
+| Dissrapper | Drachenseide: schwarzer Seidenblouson mit goldgesticktem Drachen, Rot, Gold | Flüssiges Chrom: verspiegelter Mantel, Irisfarben, Neonkante, zurückhaltend |
+| Popidol | Herzkönigin: Rot, Weiß, Gold, Rosen, Herz-Zepter-Mikrofon | Eiskristall: gläserner Rock, Aurora-Haar, Platin |
+
+### Stand der Skins 4 und 5 und der Nacharbeiten ab 31.12. abends
+| Subklasse | Skins | Stand |
+|---|---|---|
+<!-- neue Standzeilen hier -->
+
 ## Auftrag an jeden Zeichner
 **Vorher lesen:** dieses Dokument, `CLAUDE.md` 1b bis 1i, `ev2/c30/hero_rev/README.md` (allgemeiner Teil und Abschnitt der Subklasse), die Vorlage `ev2/c30/hero_rev/<spec>.js`, `ev2/c30/hero_skins/gladiator.js` als Muster (Aufbau, Kopf, `HERO_SKINS`). Ansehen: `bilder/skins/templar/ruhe.png`, `bilder/skins/gladiator/ruhe.png` = Maßstab für Unterschied und Dichte.
 **Regeln**
+- **Gelernt (31.12.):** Abgelehnt wurden zerfetzte grelle Kutten, dünn aufgesetzte Ästchen am Kopf, viele kleine Wiederholungen (Federaugen), alles, was wie ein Karnevalskostüm wirkt. Gewählt wurden ruhige Flächen, dicke Stoffe mit 3 bis 4 Falttönen, kontrastierendes Futter, EIN großes Schaustück, klarer Umriss, dazu Bedrohung oder Würde der Figur (Muster: `nightfighter_s3` White Tiger, `acolyte_s3` Emerald Apostate, `assassin_s3`, `deadeye_s3`).
 - Nur `ev2/c30/hero_skins/<spec>.js` anlegen, sonst keine Datei ändern, nichts committen. Zwischenstände im eigenen Scratchpad.
 - Bewegung, Gelenke, `J`, Clips, `lag`, `solve` kommen aus `HR6.FIG[...]`; neu sind Zeichnung und zusätzliche lose Teile. Alle Teilenamen der Vorlage müssen vorkommen (Teile ohne Zeichnung als leeres `part`), denn Angriffe, Karten und Zustände greifen darauf zu. Proportion, Drehpunkte, Handpunkte und Griff der Waffe wie in der Vorlage.
 - Formen: jede Form der Vorlage auch je Skin (`druid_s1_b_wolf`, `acolyte_s1_0`, `barbarian_s1_2`, `celestial_s1_wrath`), auch der Formwechsel muss stimmen.
@@ -89,6 +123,6 @@ Schon vergeben: Wald, Imker, Glaskirche (Thornwarden); Hafen, Koch, Jade (Gladia
 - Keine Filter, Teile höchstens 15 % mehr als die Vorlage, eigene IDs je Skin (`scope`).
 - Keine Marken, keine fremden Figuren, keine religiösen Zeichen als Witz.
 **Prüfen:** `tools/skin_schau/bogen.py` (Aufruf steht im Kopf). Erst `still`, dann `alles <spec>`, dann `pruef <spec>`. Befehle über 60 s vermeiden: je Skin einzeln und gleichzeitig starten, `JOBS=3`. Jeden Bogen wirklich ansehen, Gesicht und Hände vergrößert, dazu Zwischenbilder schneller Schläge (`strip … t0:t1`). Tod Ende: nichts schwebt, nichts unter dem Boden.
-**Benoten:** je Skin ehrlich gegen das Original daneben, Schwächen nennen, neu zeichnen bis mindestens 4,7. Erst dann `note` eintragen.
+**Benoten:** je Skin ehrlich gegen das Original daneben, Schwächen nennen, neu zeichnen bis mindestens 4,8 (Nutzer 31.12., vorher 4,7). Erst dann `note` eintragen.
 **Bericht (höchstens 15 Zeilen):** Namen mit Note und größter verbliebener Schwäche, neue Meldungen aus `pruef`, Teilezahl, Augenpunkte je Skin (für `HRH.EYES`), was beim Einhängen zu beachten ist. Bilder liegen in `bilder/skins/<spec>/`.
 - Teile der Vorlage aus `HR_ART.<spec>` **beim Laden** in einer Konstante festhalten, nie erst in `svg()` lesen: Beim Umziehen steht dort schon der getragene Skin, sonst mischen sich zwei Skins (Fehler beim Druid, `tests/skinschau_t.py` prüft das jetzt).
