@@ -288,17 +288,19 @@ function achOpen(id){
   w.addEventListener('click', e => { if(e.target === w) achClose(); });
   w.querySelector('#achX').onclick = w.querySelector('#achClose').onclick = achClose;
   w.querySelector('.ach-body').addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('.ach-tile'); if(t && t.dataset.id){ ACHW.detail = t.dataset.id; achRender(); return; }
-    if(e.target.closest && e.target.closest('.ach-back')){ ACHW.detail = null; achRender(); } });
+    const t = e.target.closest && e.target.closest('.ach-tile'); if(t && t.dataset.id){ ACHW.top = e.currentTarget.scrollTop; ACHW.detail = t.dataset.id; achRender(); return; }
+    if(e.target.closest && e.target.closest('.ach-back')){ ACHW.detail = null; achRender(); e.currentTarget.scrollTop = ACHW.top || 0; } });   // zurueck an dieselbe Stelle der Liste
   addEventListener('keydown', achKey, true);
   achRender();
 }
-function achClose(){ const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
-function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(ACHW.detail){ ACHW.detail = null; achRender(); } else achClose(); } }
+function achClose(){ ACHW.top = 0; const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
+function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(ACHW.detail){ ACHW.detail = null; achRender(); const b = document.querySelector('#achWin .ach-body'); if(b) b.scrollTop = ACHW.top || 0; } else achClose(); } }
 const ACH_CHECK = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#3a8a4a" stroke="#0e2a14" stroke-width="1.2"/><path d="M4.4 8.4 L7 11 L11.8 5.4" fill="none" stroke="#f2ffe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ACH_MISS = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5a4e70" stroke-width="1.4"/></svg>';
 function achProgHtml(d, sm){ const got = achGot(d.id), g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
   return g > 1 ? `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''; }
+const achSecTxt = (d, sec) => sec && !d.clsHid ? 'Secret achievement.' : achEsc(d.desc || '');   // versteckte Klassen-Erfolge nennen Art und Belohnung, nicht die Bedingung
+const achRwShown = (d, sec) => !!d.reward && (!sec || !!d.clsHid);
 function achRenderDetail(w){
   const d = achDef(ACHW.detail), body = w.querySelector('.ach-body'); if(!d){ ACHW.detail = null; return achRender(); }
   const got = achGot(d.id), sec = d.hidden && !got, g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
@@ -313,14 +315,13 @@ function achRenderDetail(w){
   }
   body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}"><button class="ach-back b-no">&lsaquo; All achievements</button>
     <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon() : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
-      <p>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</p>
+      <p>${achSecTxt(d, sec)}</p>
       ${!sec && g > 1 ? `<div class="ach-pr big"><div class="ach-bar"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''}
-      <div class="ach-state">${got ? 'Unlocked ' + when : (sec ? 'Not unlocked yet' : 'Not unlocked yet')}</div>
-      ${!sec && d.reward ? `<div class="ach-rw big">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>${list}</div>`;
+      <div class="ach-state">${got ? 'Unlocked ' + when : (sec ? 'Not unlocked yet' : 'Not unlocked yet')}</div></div>${typeof achRwBox === 'function' ? achRwBox(d, sec) : ''}</div>${list}</div>`;
 }
-/* 22.12.: Reiter Classes nach Subklasse gruppiert, Subklassen alphabetisch (IDs sp_<spec>_n und nmc_<spec>) */
+/* 22.12.: Reiter Classes nach Subklasse gruppiert, Subklassen alphabetisch (IDs sp_<spec>_n, nmc_/nmw_/nmh_<spec>) */
 const ACH_CLS_SHORT = {diss:'dissrapper', dream:'dreamweaver', drunk:'drunkmaster', ko:'knockout', plague:'deathbringer', pop:'popidol', storm:'stormweaver', street:'nightfighter', tide:'tidecaller'};   // Kurznamen in alten IDs (IDs bleiben wegen der Spielstaende)
-const achClsOf = d => { const k = d.cat === 'subclasses' ? (/^(?:sp|nmc)_([a-z0-9]+)/i.exec(d.id) || [])[1] || '' : ''; return ACH_CLS_SHORT[k] || k; };
+const achClsOf = d => { const k = d.cat === 'subclasses' ? (/^(?:sp|nm[cwh])_([a-z0-9]+)/i.exec(d.id) || [])[1] || '' : ''; return ACH_CLS_SHORT[k] || k; };
 function achRender(){
   const w = document.getElementById('achWin'); if(!w) return;
   const T = achTotals(ACHW.cat && ACHW.cat !== 'all' ? ACHW.cat : null), pct = T.all ? Math.round(T.got / T.all * 100) : 0;
@@ -340,9 +341,9 @@ function achRender(){
     let hd = ''; if(byCls && (!i || achClsOf(LS[i - 1]) !== achClsOf(d))){ const G = LS.filter(x => achClsOf(x) === achClsOf(d)); hd = `<div class="ach-ch"><b>${achEsc(cn(d))}</b><span>${G.filter(x => achGot(x.id)).length}/${G.length}</span></div>`; }
     const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon() : achIconOf(d);
     const when = got ? achDate(achLoad().got[d.id]) : '';
-    return hd + `<div class="ach-tile${byCls && d.id.startsWith('nmc_') ? ' wide' : ''}${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</span>
+    return hd + `<div class="ach-tile${byCls && d.wide ? ' wide' : ''}${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${achSecTxt(d, sec)}</span>
       ${!sec && !got ? achProgHtml(d) : ''}
-      ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${!sec && d.reward ? `<div class="ach-rw">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>`; }).join('') + '</div>';
+      ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${achRwShown(d, sec) ? `<div class="ach-rw">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>`; }).join('') + '</div>';
 }
 
 /* ---------- Zugriff im Run: Medaillen-Symbol mit Zaehler neben "Stats" (nur auf der Karte) und Reiter "Achievements" im Stats-Fenster ---------- */

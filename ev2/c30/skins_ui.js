@@ -4,6 +4,20 @@
 const SKIN_CODES = false;   // Feld "Redeem a code" erst zeigen, wenn der Server /redeem kennt (cloudflare/README.md)
 const SKX_ICO = '<svg class="skx-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6.6 2.6 1.8 5.6 3.6 9.4 5.6 8.5V17.2H14.4V8.5L16.4 9.4 18.2 5.6 13.4 2.6Q10 6 6.6 2.6Z" fill="#b48af0" stroke="#1c1030" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 9.2 10.9 11.3 13 11.6 11.5 13 11.9 15.1 10 14.1 8.1 15.1 8.5 13 7 11.6 9.1 11.3Z" fill="#ffd870"/></svg>';
 const skinStill = (spec, id) => { try { return HR6.pose(skinSvg(spec, id)); } catch(e){ return ''; } };
+/* Vorschau in Bewegung (Skin-Menue, Belohnungskasten): Skins mit mehreren Formen oder Stufen wechseln alle 10 Sekunden eine weiter, mit der Verwandlung aus dem Spiel, nach der letzten wieder die erste.
+   SKIN_FORMS = Endungen der Figurenschluessel, SKIN_STAGES = Stufen an derselben Figur (Werte wie im Kampf, hero_rev/hook.js). Die Uhr endet, sobald die Vorschau verschwindet. */
+const SKIN_FORMS = {celestial:['', '_wrath'], barbarian:['', '_1', '_2', '_3'], acolyte:['_0', '_1', '_2', '_3', '_4'], druid:['_b', '_b_wolf', '_b_bear', '_b_deer', '_b_raven', '_b_spider']};
+const SKIN_STAGES = {templar:[[0, 5, 15, 30, 60], (s, v) => HR6.templarThorns(s, HR6.templarThornStage(v))], gladiator:[[0, 10, 25, 50, 100], (s, v) => HR6.gladiatorWrath(s, HR6.gladiatorWrathStage(v))], thief:[[0, 90, 250, 500], (s, v) => HR6.thiefCoins(s, Math.min(10, Math.floor(v / 50)))]};
+const SKIN_CYCLE = 10000;
+function skinShow(el, spec, id){
+  const F = SKIN_FORMS[spec], G = SKIN_STAGES[spec], n = F ? F.length : G ? G[0].length : 1, put = k => { el.insertAdjacentHTML('afterbegin', skinSvg(spec, id, F ? F[k] : undefined)); return el.firstElementChild; }; let i = 0;
+  el.classList.add('sk-show'); el.replaceChildren(); const first = put(0); if(G) try { G[1](first, G[0][0]); } catch(e){} if(n < 2) return;
+  const next = () => { if(!el.isConnected) return; if(!document.hidden) try { const j = (i + 1) % n, alt = el.firstElementChild; el.dataset.form = j;
+      if(G) G[1](alt, G[0][j]);
+      else { while(el.children.length > 1) el.lastElementChild.remove(); HR6.stop(alt); const neu = put(j), /* das alte Bild liegt wie im Kampf ueber dem neuen */ ms = (spec === 'celestial' ? HR6.celestialSwap(alt, neu, j > 0) : HR6.swap(alt, neu, spec === 'druid' || j > i)) || 0; setTimeout(() => alt.remove(), ms); }
+      i = j; } catch(e){ console.warn('skin form', e); } setTimeout(next, SKIN_CYCLE); };
+  setTimeout(next, SKIN_CYCLE);
+}
 const skinGroups = () => [...new Set(HS_ROWS.concat(CLASS_ORDER))].filter(c => HEROES[c] && SPECS[c]).map(c => ({cls:c, name:HEROES[c].name, specs:SPECS[c].filter(s => !s.locked)})).sort((a, b) => a.name.localeCompare(b.name));
 const skinOrder = () => skinGroups().flatMap(g => g.specs.map(s => s.id));
 const skinCnt = spec => { const L = skinsOf(spec); return [L.filter(skinOwned).length, L.length]; };
@@ -13,7 +27,8 @@ function skinOpen(spec){ CZ.sub = 'skin'; CZ.skSpec = spec || ''; CZ.skTo = null
 function skinPrev(box, spec, id){
   const s = skinDef(spec, id) || skinDef(spec, ''), sp = muSpecOf(spec), own = skinOwned(s), eq = skinSel(spec) === s.id, k = spec + '|' + s.id + '|' + own + eq; if(box._k === k) return; box._k = k;
   box.style.setProperty('--sc', sp.color || '#8a6ab8');
-  box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}">${own ? skinSvg(spec, s.id) : skinStill(spec, s.id)}<i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${eq ? 'on' : own ? '' : 'no'}">${eq ? 'Equipped' : own ? 'Click to equip' : muEsc(skinHint(s))}</small>`;
+  box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}"><span></span><i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${eq ? 'on' : own ? '' : 'no'}">${eq ? 'Equipped' : own ? 'Click to equip' : muEsc(skinHint(s))}</small>`;
+  skinShow(box.querySelector('.skx-stage>span'), spec, s.id);
 }
 /* Inhalt des Unterreiters; kopf = Leiste der Unterreiter aus cosm.js */
 function skinPane(body, kopf){
@@ -63,10 +78,11 @@ function skinHsBtn(){
 { const st = document.createElement('style'); st.textContent = `
 .skx-row{display:flex;gap:6px;justify-content:flex-end}#heroSelect .hs-act:has(.skx-row){max-width:none}
 .skx .cz-prev{width:230px;align-self:stretch!important;min-height:0;overflow:hidden;gap:5px}
-.skx-stage{position:relative;width:176px;height:206px;display:flex;align-items:flex-end;justify-content:center;flex:0 1 auto;min-height:120px}
-.skx-stage>svg{position:relative;z-index:1;width:172px;height:auto;max-height:100%;display:block}
+.skx-stage{position:relative;width:200px;height:206px;display:flex;align-items:flex-end;justify-content:center;flex:0 1 auto;min-height:120px}
+.sk-show{position:relative;z-index:1;display:grid;justify-items:center;align-items:end}.sk-show>svg{grid-area:1/1;display:block;width:auto!important}
+.skx-stage>.sk-show>svg{height:160px!important}
 .skx-stage>i{position:absolute;left:12%;right:12%;bottom:4px;height:16px;border-radius:50%;background:rgba(0,0,0,.45)}
-.skx-stage.lock>svg{filter:grayscale(.85) brightness(.5)}
+.skx-stage.lock>.sk-show{filter:grayscale(.85) brightness(.5)}
 .skx .cz-prev b{font-size:16px;white-space:normal;text-align:center}
 .skx .cz-prev p{margin:2px 0 0;font:500 12px/1.4 Inter,sans-serif;color:#b8abc9;text-align:center;text-wrap:balance}
 .skx .cz-prev small{margin-top:auto;padding-top:6px;font:700 11.5px Inter,sans-serif}.skx .cz-prev small.on{color:#9fd8a0}.skx .cz-prev small.no{color:#d0a878}
@@ -82,6 +98,6 @@ function skinHsBtn(){
 .skx-h:hover{border-color:var(--sc)}.skx-h.own small{color:#9fd8a0}
 #achWin.skx-solo .ach-sum,#achWin.skx-solo .ach-tabs,#achWin.skx-solo .cz-tabs,#achWin.skx-solo .cz-sub{display:none!important}
 .skx.det .cz-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
-.skx-s{padding:12px 8px 10px!important}.skx-s .cz-iv{height:142px;align-items:flex-end}.skx-s .cz-iv svg{width:120px;height:141px}.skx-s b{font-size:13px;margin-top:5px}.skx-s small{white-space:normal;text-align:center;line-height:1.3}
+.skx-s{padding:12px 8px 10px!important}.skx-s .cz-iv{height:142px;align-items:flex-end}.skx-s .cz-iv svg{width:110px;height:129px}.skx-s b{font-size:13px;margin-top:5px}.skx-s small{white-space:normal;text-align:center;line-height:1.3}
 `; document.head.appendChild(st); }
 addEventListener('load', () => setTimeout(() => { try { if(skinOwn()){ skinMinis(); if(document.getElementById('titleScreen').classList.contains('show')) tiHeroes(); } } catch(e){ console.warn('skin load', e); } }, 60));

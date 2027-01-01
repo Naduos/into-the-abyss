@@ -157,21 +157,8 @@ function cbuBtn(){
   sum.appendChild(b); sum.classList.add('cbu-sum');
 }
 const cbuTabFix = () => {};
-function cbuDetailFix(){
-  const w = document.getElementById('achWin'); if(!w || !ACHW.detail) return; const rw = w.querySelector('.ach-det .ach-rw.big'); if(!rw) return;
-  const L = cbBackOf(ACHW.detail);
-  if(!L.length){ const d = achDef(ACHW.detail); if(d && d.reward && CBU_RW_ICON[d.id] && !(d.hidden && !achGot(d.id))){   // 10.12.: Belohnung ohne Ruecken (The scar)
-      const row = document.createElement('div'); row.className = 'cbu-dr cbu-drx'; row.insertAdjacentHTML('beforeend', CBU_RW_ICON[d.id]); const s = document.createElement('span'); s.textContent = d.reward; row.appendChild(s);
-      rw.parentNode.insertBefore(row, rw.nextSibling); } return; }
-  const row = document.createElement('div'); row.className = 'cbu-dr';
-  L.forEach(b => { const o = cbOwned(b), c = cardBackEl(34, {id:b, still:true}); if(!o) c.classList.add('dim'); row.appendChild(c);
-    const s = document.createElement('span'); s.textContent = cbuName(b); row.appendChild(s);
-    if(o){ const e = document.createElement('button'); e.className = 'cbu-eqb sm b-no' + (cardBackId === b ? ' on' : ''); e.textContent = cardBackId === b ? 'Equipped' : 'Equip'; e.disabled = cardBackId === b;
-      e.onclick = () => { if(cbEquip(b)) achRender(); }; row.appendChild(e); } });
-  rw.parentNode.insertBefore(row, rw.nextSibling);
-}
 { const _r = achRender; achRender = function(){ const r = _r.apply(this, arguments);
-    try { cbuRenderBody(); cbuMarks(); cbuBtn(); cbuDetailFix(); } catch(e){ console.warn('cardback_ui render', e); } return r; }; }
+    try { cbuRenderBody(); cbuMarks(); cbuBtn(); } catch(e){ console.warn('cardback_ui render', e); } return r; }; }
 /* Reiter direkt oeffnen (Heldenwahl, Toast) */
 function cbOpenTab(){ achOpen(); ACHW.cat = 'backs'; ACHW.detail = null; achRender(); }
 

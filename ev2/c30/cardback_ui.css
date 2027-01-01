@@ -34,9 +34,6 @@
 .cbu-eqb:active:not(:disabled){transform:translateY(1px)}
 .cbu-eqb:disabled,.cbu-eqb.on{cursor:default;background:linear-gradient(#2e5a34,#173a20);border-color:#4a8a56;color:#bfeccb;box-shadow:0 2px 0 #0a0614}
 .cbu-eqb.sm{margin:0 0 0 auto;padding:2px 10px;font-size:10.5px;border-radius:6px;border-width:1.5px}
-.cbu-dr{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13px Cinzel,serif;color:#e2d6f2}
-.cbu-dr .cback{box-shadow:0 0 0 1px #0b0612,0 2px 5px rgba(0,0,0,.6)}.cbu-dr .cback.dim{filter:grayscale(.75) brightness(.5)}
-.cbu-dr .cbu-eqb.sm{margin-left:6px}
 /* Toast: eine Zeile ueber die volle Breite unter dem Achievement-Text, alles vertikal mittig */
 .ach-tst .cbu-tst{position:relative;margin:5px 0 6px -30px}
 .cbu-tst{flex:none;box-sizing:border-box;display:flex;align-items:center;gap:10px;margin-top:2px;padding:7px 8px;border-radius:8px;background:rgba(10,6,18,.5);border:1px solid rgba(200,168,96,.28)}
@@ -71,6 +68,5 @@
 
 #achWin .cbm-m .cback,#achWin .cbm-m .cbm-q,#achWin .cbm-m .cback *{pointer-events:auto;cursor:help}
 #achWin .cbm-m .cback *{pointer-events:none}
-.cbu-drx .cbu-rwi{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .cbu-tst .cbu-rwi{flex:none}
 .ach-tst:has(.cbu-tst){padding-top:18px}   /* hohe Tafel: der Rahmen waechst mit */

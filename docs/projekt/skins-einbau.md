@@ -20,3 +20,8 @@ Ausprobieren ohne Eintrag: `SKINTEST=templar_s1,deadeye_s3 sh tools/leck/bau.sh 
 - Neue Anzeigestelle: im Menü und im Run reicht `SPEC_ART[spec]`. Nur wo der Skin eines anderen Spielers vor dem Run zu sehen ist: `skinSvg(spec, id)`.
 - Zwischenspeicher, die sich eine Figur nach Namen merken, brauchen `skinTag(name)` im Schlüssel.
 - `skins_ui.js`: Menü im Cosmetics-Fenster, Knopf in der Heldenauswahl.
+
+## Klassen-Erfolge und Vorschau (01.01.2027)
+- Skin für den Nightmare-Sieg: `{key:'barbarian_s1', unlock:{ach:'nmw_barbarian'}}`, für den versteckten Erfolg `nmh_barbarian`. Belohnungstext und Belohnungskasten (`ev2/c30/ach_reward.js`) lesen das von selbst.
+- Skins mit Formen oder Stufen wechseln in der Vorschau alle 10 Sekunden (`skinShow`, `SKIN_FORMS`, `SKIN_STAGES` in `ev2/c30/skins_ui.js`). Neue Subklasse mit Formen dort eintragen.
+- Die Figuren im Kasten sind so groß, dass der größte gemessene Ausschlag aller Skins und Formen hineinpasst (halbe Breite höchstens 60 % der Figurenhöhe, 9 % über den Kopf hinaus). Ein Skin, der weiter ausschlägt, würde am Rahmen abgeschnitten.

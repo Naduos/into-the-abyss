@@ -50,8 +50,8 @@ function skinWear(spec, id){
 function skinApply(map){ let n = 0; for(const c in SPECS) for(const sp of SPECS[c] || []) try { if(skinWear(sp.id, map[sp.id] || '')) n++; } catch(e){ console.warn('skin', sp.id, e); } return n; }
 const skinOwn = () => skinApply(skinMine());
 /* Bild einer Subklasse mit beliebigem Skin (Team-Vorschau anderer Spieler, Menue), ohne ihn anzulegen */
-function skinSvg(spec, id){
-  const s = id ? skinDef(spec, id) : null, want = s && s.key ? id : '', f0 = skinForm0(spec); if(want === (SKX.cur[spec] || '')) return svgUid(SPEC_ART[spec]);
+function skinSvg(spec, id, form){
+  const s = id ? skinDef(spec, id) : null, want = s && s.key ? id : '', f0 = form == null ? skinForm0(spec) : form; if(want === (SKX.cur[spec] || '')) return svgUid(form == null ? SPEC_ART[spec] : HR_ART[spec + f0] || SPEC_ART[spec]);
   if(want) return svgUid(HR_ART[s.key + f0] || HR_ART[s.key]); const k = spec + '_s0' + f0;                                                     // Original, waehrend ein Skin angelegt ist: einmal unter eigenem Namen anmelden
   if(!HR6.FIG[k]){ const g = {...SKX.alt[spec + f0], key:k}; for(const q of ['_hd', '_fc', '_bk', '_hq', 'html']) delete g[q]; HR_ART[k] = HR6.reg(g); } return svgUid(HR_ART[k]);
 }
