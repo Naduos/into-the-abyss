@@ -32,7 +32,10 @@ async def one(p, t):
         if await pg.evaluate("!!localStorage.getItem(c3SlotKey())"): break
         await pg.wait_for_timeout(200); await pg.evaluate("c3SaveNow()")
     else: print('FEHLER', t, 'kein Spielstand', await pg.evaluate("[S.phase, S.runActive, qRunning, Q.length, !!NET.runStart, C3SV.over, C3SV.resuming]")); return
-    a = await pg.evaluate(ST); await pg.wait_for_timeout(6000)   # Chrome schreibt den Speicher bei file:// erst nach ein paar Sekunden fest
+    a = await pg.evaluate(ST)
+    # Chrome verliert bei file:// beim Neuladen manchmal den ganzen localStorage (auch Einstellungen, 01.01.2027 mit Protokoll geprueft: das Spiel loescht nichts). Deshalb den Stand vor dem Spielstart zuruecklegen, falls er fehlt.
+    snap = await pg.evaluate("JSON.stringify(Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage[k]])))")
+    await pg.add_init_script("(d => { try { if(!localStorage.getItem('abyssSlot1')) for(const k in d) localStorage.setItem(k, d[k]); } catch(e){} })(" + snap + ")")
     await pg.reload(timeout=90000); await pg.wait_for_timeout(1800);
     if not await pg.evaluate("!!document.querySelector('#tiCont')"): print('FEHLER', t, 'kein Continue', await pg.evaluate("[Object.keys(localStorage).join(), typeof ALOG, JSON.stringify(ALOG.all.slice(-3)).match(/[^\"]*(save|slot|storage)[^\"]*/g), document.querySelector('#title,.title') && document.querySelector('#title,.title').className]")); await pg.screenshot(path=f'/tmp/eva/nosave_{t}.png', timeout=60000); return
     await pg.click('#tiCont', timeout=60000); await pg.wait_for_timeout(400); await pg.click('.c3slot[data-n="1"]', timeout=60000)
