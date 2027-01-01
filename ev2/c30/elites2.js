@@ -508,7 +508,7 @@ const PH_LIFT = () => { try { heroList().forEach(h => { const alt = new Set((h.d
       if(e.elk === 'briarblade' || e.elk === 'thornblade'){ const pr = alive().find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade'));
         if(pr){ e.passive.regrow = 1; ev.seed = true; if(!EV(pr).grief){ EV(pr).grief = 2; applyStatus(pr, 'strength', 2); } } else { delete e.passive.regrow;
           const sd = S.enemies.find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade') && o.dead && EV(o).seed);   // zweiter Zwilling faellt, waehrend der erste noch Samen ist: beide besiegt, der Samen verschwindet (auch wenn noch andere Gegner stehen)
-          if(sd){ EV(sd).seed = false; sd.regrowIn = 0; delete sd.passive.regrow; delete sd.passive.vineSeed; if(!PREVIEW){ try { sd.el && sd.el.classList.remove('regrowing'); updateUnit(sd); } catch(x){} } } } }
+          if(sd){ EV(sd).seed = false; sd.regrowIn = 0; delete sd.passive.regrow; if(!PREVIEW){ try { updateUnit(sd); if(sd.el){ sd.el.classList.remove('regrowing'); sd.el.classList.add('dead'); } } /* 01.01.: stand sonst mit 0 HP da, solange ein dritter Gegner lebte; vineSeed bleibt, damit der Keimling ausblendet und nicht die ganze Figur */ catch(x){} } } } }
     } catch(x){ console.error('elites2 kill pre', x); }
     const r = _ke.apply(this, arguments);
     try {

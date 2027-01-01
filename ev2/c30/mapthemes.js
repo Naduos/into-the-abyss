@@ -329,3 +329,28 @@ for(const t of ['normal', 'elite', 'event', 'camp', 'shop', 'boss']){ const _i =
     }
     const r = _smv.apply(this, arguments); roomScreen._mvSig = sig; return r; };
 }
+
+/* 01.01. (Nutzer: im Koop konnten manche erst abstimmen, wenn ein bestimmter Mitspieler gewaehlt hatte; alle sollen sofort abstimmen koennen)
+   1. Uebersprang postFlow die Wegwahl einmal (Menue offen, Antwort des Hosts stand aus), holte sie erst die naechste Aktion eines Mitspielers nach. Jetzt sieht jeder Rechner selbst nach.
+   2. Die Stimme war ein Umschalter: ein zweiter Klick, bevor die erste Antwort da war, nahm sie wieder zurueck. Jetzt sagt jede Stimme, was gelten soll (a.on), und wird wiederholt, wenn sie nach 1,5 s nicht angekommen ist. */
+{ let fehlt = 0, soll = null, klick = null;
+  const platz = () => { const me = (S.party || []).find(mine); return me && S.roles[me]; };
+  const _dp = dispatch; dispatch = function(a){
+    if(a && a.t === 'mvote' && a.on === undefined){
+      const da = soll && soll.o === S.mapOpts ? soll.v : (S.mapVote || {})[platz()], jetzt = performance.now();
+      if(klick && klick.type === a.type && jetzt - klick.t < 400) return;   // Doppelklick
+      klick = {type:a.type, t:jetzt};
+      const on = da !== a.type; a = {...a, on}; soll = {o:S.mapOpts, v:on ? a.type : '', t:jetzt, a, n:0};
+      return _dp.call(this, a); }
+    return _dp.apply(this, arguments); };
+  const _ex = execute; execute = async function(a){
+    if(a && a.t === 'mvote' && a.on !== undefined && S.roles && ((S.mapVote || {})[S.roles[a.h]] === a.type) === !!a.on) return;   // gilt schon
+    return _ex.apply(this, arguments); };
+  setInterval(() => { try {
+    if(!S.runActive || S.phase !== 'map' || PREVIEW || FASTFWD || (window.HUELLE && HUELLE.tot)){ fehlt = 0; soll = null; return; }
+    if(busy() || menuOpen()){ fehlt = 0; return; }
+    if(!(roomScreen.classList.contains('show') && roomScreen.classList.contains('map')) || document.querySelector('#overlay.show .spinner')){ if(++fehlt >= 2){ fehlt = 0; postFlow(); } return; }
+    fehlt = 0;
+    if(soll){ if(soll.o !== S.mapOpts || ((S.mapVote || {})[platz()] || '') === soll.v) soll = null;
+      else if(performance.now() - soll.t > 1500){ if(soll.n++ > 2) soll = null; else { soll.t = performance.now(); _dp.call(window, soll.a); } } }
+  } catch(e){} }, 250); }

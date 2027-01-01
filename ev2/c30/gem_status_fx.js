@@ -18,7 +18,7 @@ const GM4_D = {   // Debuffs und DoTs auf Gegnern
   kx:['bleed', 'lo50Bleed', 'lo50WeakAll']};
 try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }   // 11.12.: gemeinsamer Katalog mit gem_vals.js (Ressourcen und Selbst-Debuffs inklusive)
 const GM4_LV_CAP = {sleepingeyes:2, unbreak:2, guardAvatar:2, unbChamp:2, kingArena:2, empire:4, heartVenom:4};   // Stufen-Buffs: Text/Wirkung aendert sich nur bis zu dieser Stufe
-const GM4_BUFF_NO = new Set(['celFort', 'colChamp', 'sgLegends', 'sgShowGo', 'acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc', 'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound']);   // Power-Buffs, deren Zahl nichts staerker macht (Schalter)
+const GM4_BUFF_NO = new Set(['c3apex', 'celFort', 'colChamp', 'sgLegends', 'sgShowGo', 'acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc', 'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound']);   // Power-Buffs, deren Zahl nichts staerker macht (Schalter)
 
 /* Feld-Abbildung: fn auf jeden Status-Stapel der Karte; true, wenn es etwas gab */
 function gm4Map(s, F, fn){
