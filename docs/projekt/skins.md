@@ -227,6 +227,7 @@ Nach s4 und s5 noch einmal je zwei Thema-Skins, also sieben pro Held. „Qualit�
 | Thief s8 bis s10 | gelöscht | 01.01.2027 auf Wunsch des Nutzers: Silver Spooner, Squirreled Away, Fox of the Velvet Hour. Bleiben s1, s2, s4, s5, s6. |
 | Rift Architect (rift), Änderung 01.01. | Lost Cosmonaut | Nutzerwunsch: brennender Meteor statt Kristall (fällt in `loop` durch die Portale, teilt sich in `hexa`), Bogenarme je ein Stück mit eingelegten Solarzellen; technischer Test ok |
 | Drunken Master s8 | No Fixed Abode 4,81 | Wunsch des Nutzers (01.01.2027): obdachlos, zerrissene und dreckige Kleidung. Langer Mantel mit Flicken, Strickgürtel, gelbe Wollmütze (auf Wunsch ohne Loch und Strähne), Flasche in der Papiertüte, struppiger Hund im Mantel. Ruhe: Hund klaut die Wurst (`crane`), leckt sie wach (`nod`). Tod: sie schläft unter dem Mantel ein, der Hund hält mit Pappschild „GUARD DOG“ Wache. Unabhängig geprüft: Bild 4,83, Bewegung 4,81. |
+| Melody s8 | Left Off the Guest List 4,8 | Wunsch des Nutzers (01.01.2027): wirklich böse Fee. Schwarze Fledermausflügel, mit Spinnennetz geflickt, Dornenkrone mit Netz, weiße Strähne, Totenkopf am Dornzweig als Mikrofon, Spinne am Faden. Ruhe: Totenkopf singt mit (`trill`), Lachen mit Fledermäusen (`dance`), Schmetterling wird gefressen (`butterfly`). Tod: die Spinne wickelt sie ein und setzt sich die Krone auf. Unabhängig geprüft: Bild 4,81, Bewegung 4,80. Beim Einhängen: Angriffseffekte des Spiels bleiben golden und blumig. |
 <!-- neue Standzeilen hier -->
 
 ## Auftrag an jeden Zeichner
