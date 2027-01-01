@@ -48,7 +48,8 @@ const bau = (id, o) => { const H = haende(o.hand), z = k => o[k] || '', coin = o
   return s.replace(/ID_/g, id); };
 /* Anhaengendes: Winkel begrenzt, liegt im Sitzen auf dem Boden statt darunter. q = Drehpunkt, e = tiefster Punkt in Ruhe */
 const haengt = (H, q, e, a, m) => { const Q = on(H, q), d = [e[0] - q[0], e[1] - q[1]], r = Math.hypot(...d), f = Math.atan2(-d[0], d[1]) / HR.R; a = Math.max(-m, Math.min(m, a)); const c = (155 - Q[1]) / r; if(c < 1) a = Math.max(a, Math.acos(Math.max(-1, c)) / HR.R - f); return {p:q, P:Q, a}; };
-function skin(key, svg, o = {}){ const f = {...B, key, svg, ...(o.zusatz ? {zusatz:o.zusatz} : {}), clips:{...B.clips, ...(o.clips || {})}, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? c => { const T = B.solve(c); o.extra(T, c, k => c[k] || 0); return T; } : B.solve};
+function skin(key, svg, o = {}){ const f = {...B, key, svg, _hs:undefined, ...(o.zusatz ? {zusatz:o.zusatz} : {}), clips:{...B.clips, ...(o.clips || {})}, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? function(c){ const T = (this && this._hs && B._hs || B.solve)(c);   /* haengt die Angriffshaltung schon am Skin, wird die Vorlage ohne sie gerufen, sonst liefe sie doppelt */
+  o.extra(T, c, k => c[k] || 0); return T; } : B.solve};
   for(const k of ['_hd', '_fc', '_bk', '_hq', 'html']) delete f[k]; const art = reg(f); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {})[key] = art; }
 const licht = (a, b) => grad('ID_h', [[0, a, .75], [.45, b, .26], [1, b, 0]], 1, 1);
 const flamme = (lx, y) => F(`M${lx} ${y} Q${lx + 3.4} ${y + 4.6} ${lx + 2.2} ${y + 8} Q${lx} ${y + 9.6} ${lx - 2.2} ${y + 8} Q${lx - 3} ${y + 5} ${lx} ${y}Z`, '#fffbe0');

@@ -411,7 +411,7 @@ skinT('knockout_s7', 'ko7', opt, {ohne:'s[bf]\\d', huelle, lag:{sw:{src:c => (c.
   extra(T, c, v){ const H = T.torso, t = c.t, p = c.ph * W2, q = kl(v('sw'), -24, 24), dth = v('tod');
     for(const k of ['lw0', 'lw1', 'has', 'fah']) T[k] = {op:0}; T.fat = {p:[0, -34], P:[0, -34], a:0};
     /* Deckung: hintere Hand etwas tiefer und weiter hinten, damit das Gesicht frei bleibt; beim Schlag wie in der Vorlage */
-    { const e = rot([T.handR.P[0] - T.armR.P[0], T.handR.P[1] - T.armR.P[1]], -(H.a || 0)), d = len(e, [9, -9]), z = Math.exp(-d * d / 200); T.handR.P = add(T.handR.P, rot([-1 * z, 13 * z], H.a || 0)); HR.arms(T, J); B.fix(T); }
+    { const e = rot([T.handR.P[0] - T.armR.P[0], T.handR.P[1] - T.armR.P[1]], -(H.a || 0)), d = len(e, [9, -9]), z = Math.exp(-d * d / 200); T.handR.P = add(T.handR.P, rot([-1 * z, 13 * z], H.a || 0)); /* nur der hintere Arm wird neu gerechnet, der vordere behaelt den gedrehten Ellbogen des Hakens */ const {armL, foreL} = T; HR.arms(T, J); T.armL = armL; T.foreL = foreL; B.fix(T); }
     /* Fell gibt beim Federn nach */
     { const w = kl(v('fe'), -5, 5) * .006 + .01 * Math.sin(p - .6); T.torso = {...H, sx:(H.sx || 1) * (1 + w), sy:(H.sy || 1) * (1 - w * .5)}; }
     T.krg = {...H, p:[70, 74], P:on(H, [70, 74]), a:H.a * .85 + v('hd') * .12}; T.eis = {p:[74, 70], P:[74, 70], a:kl(-T.head.a * .5 + q * .5, -14, 14)};

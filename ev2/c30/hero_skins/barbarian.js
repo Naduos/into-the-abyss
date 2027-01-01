@@ -56,7 +56,7 @@ const dampf = (st, a, b, s) => [0, 1].map(i => part('pf' + i, C(0, 0, 4, a) + C(
 const funken = (st, b) => st === 3 ? [[26, 120], [96, 128], [44, 96], [84, 84]].map(([x, y], i) => part('em' + i, b(x, y, i), {op:0})).join('') : '';
 const glut = (st, g) => st > 1 ? part('gg', EL(60, 157, st === 3 ? 66 : 56, st === 3 ? 10 : 8, g), {op:.7}) : '';
 /* Reihenfolge der Vorlage */
-const bau = o => (o.defs || '') + boden + (o.glow || '') + (o.aura || '') + (o.hinten || '') + o.beine + o.kilt + o.torso + o.armL + (o.pauL || '') + o.foreL + (o.maehne || '') + o.armR + o.pauR + o.foreR + o.handR + (o.haar || '') + o.kopf + o.hit + part('axe', at(AX[0], AX[1], AA, 1, o.axt)) + o.handL + o.puff + o.emb + o.dust;
+const bau = o => (o.defs || '') + boden + (o.glow || '') + (o.aura || '') + (o.hinten || '') + o.beine + o.kilt + o.torso + o.armL + o.foreL + (o.pauL || "") + (o.maehne || '') + o.armR + o.foreR + o.pauR + o.handR + (o.haar || '') + o.kopf + o.hit + part('axe', at(AX[0], AX[1], AA, 1, o.axt)) + o.handL + o.puff + o.emb + o.dust;
 /* hero_atk haengt den Zusatz zur Axtfuehrung an solve (merkt sich das alte als _hs): haengt er schon am Skin, wird die Vorlage ohne ihn gerufen, sonst liefe er doppelt */
 /* Figur anmelden: Bewegung der Vorlage, dazu eigene Teile (extra), eigene Federn (lag) und Spuren (clips) */
 function skin(s, mk, o = {}){ for(let st = 0; st < 4; st++){ const B = HR.FIG['barbarian' + (st ? '_' + st : '')], key = fk(s, st), clips = {...B.clips}; for(const k in o.clips || {}) clips[k] = {...B.clips[k], ...o.clips[k], tr:{...B.clips[k].tr, ...(o.clips[k].tr || {})}};

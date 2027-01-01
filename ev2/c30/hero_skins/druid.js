@@ -281,6 +281,11 @@ skin(3, {F:F3, defs:(id, c, f) => { const w = f === 'deer' ? ['#ffffff', '#c4ece
       head:rein(V.head.replace(/<path d="M60 25[^>]*>/, ''), lotus(66, 32, 6, .56) + L('M50 58 Q56 64 66 65 M82 57 Q76 63 70 65', KB, 1.9) + riss('M47 38 L52 44 L48.6 52 L53 58 L52 64')), pauR:V.pauR + paeonie(33, 76, 6), pauL:V.pauL + paeonie(96, 76, 5.4, 20)}; }});
 }
 
+/* Blume in der Pfote liegt bei der Pfote: unter Schulterfell, Umhang und Kopf statt ganz vorn */
+for(const s of ['s1', 's2', 's3']) for(const f of ['', '_deer']){ const key = 'druid_' + s + '_b' + f, fig = HR.FIG[key]; if(!fig) continue;
+  const um = h => { const st = (n, ab = 0) => { const m = new RegExp('<g[^>]*data-hp="' + n + '"').exec(h.slice(ab)); return m ? ab + m.index : -1; }, end = i => { let d = 0; const re = /<(\/?)g\b[^>]*>/g; re.lastIndex = i; let m; while((m = re.exec(h))){ d += m[1] ? -1 : 1; if(!d) return re.lastIndex; } return -1; };
+    let teil = ''; for(const n of ['spr', 'bud', 'blo']){ const a = st(n); if(a < 0) continue; const b = end(a); teil += h.slice(a, b); h = h.slice(0, a) + h.slice(b); } const z = end(st('handL')); return h.slice(0, z) + teil + h.slice(z); };
+  const sv = fig.svg; fig.svg = function(){ return um(sv.apply(this, arguments)); }; fig.html = um(fig.html); window.HR_ART[key] = fig.html; }
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).druid = [
   {key:'druid_s1', name:'Maple Elder', kind:'variant', text:'He is not dying. He is merely letting go of a few leaves.', note:4.7},
   {key:'druid_s2', name:'Threadbare Sage', kind:'theme', text:'Loved to pieces. Every time, something in the woods sews him back together.', note:4.8},
