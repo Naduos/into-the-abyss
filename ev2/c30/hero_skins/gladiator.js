@@ -112,7 +112,7 @@ const svg = () => {
 skin('gladiator_s1', svg); }
 
 /* =====================================================================================================================
-   2 Thema: Colosseum Chef. Ohne Helm: Schnauzbart und Kochmuetze, Kochjacke, Tischtuch als Umhang, Gugelhupfform als Schulter, Tranchiergabel statt Dreizack, Pfanne mit Spiegelei statt Schild. Vergeltung: die Pfanne wird heiss, bis sie brennt
+   2 Thema: Colosseum Chef. Ohne Helm: Schnauzbart und Kochmuetze, Kochjacke, Tischtuch als Umhang, Gugelhupfform als Schulter, Pizzaschieber statt Dreizack (Nutzer 01.01.), Pfanne mit Spiegelei statt Schild. Vergeltung: die Pfanne wird heiss, bis sie brennt
    ===================================================================================================================== */
 { const g = k => `url(#gl2${k})`, SK = '#d09a6e', SKd = '#93603d', HA = '#2c1b16', HAl = '#7a5140', RE = '#c22f2a', REd = '#6d1116', WH = '#f7f5f0', GR = '#b9bcc6', IN = '#3a3f49', EG = '#fffaf0', YO = '#ffb42a', BRl = '#f3cf86';
 /* Karomuster: waagerechte und senkrechte Baender als zwei Pfade */
@@ -188,13 +188,16 @@ const svg = () => {
     + part('gwc', sparks(() => F('M0 -3.6 Q2 -.6 1.5 1.2 Q0 3 -1.5 1.2 Q-2 -.6 0 -3.6Z', '#ff8a24') + F('M0 -1.4 Q.8 0 .6 .8 Q0 1.6 -.6 .8 Q-.8 0 0 -1.4Z', '#fff0b0')))
     + burst(l => P(`M-3.6 -13 Q-5 ${n(-l * .6)} -.6 ${n(-l * .72)} Q.4 ${n(-l * .86)} -.4 ${-l} Q5 ${n(-l * .66)} 3.6 -13 Q0 -10.4 -3.6 -13Z`, '#ee5a1c', 1.2) + F(`M-1.6 -14 Q-2.4 ${n(-l * .5)} 0 ${n(-l * .62)} Q.8 ${n(-l * .7)} .4 ${n(-l * .8)} Q3 ${n(-l * .56)} 1.8 -14Z`, '#ffd868'), F(egg(1.04), '#ffe2a0')));
   const steam = [0, 1].map(i => part('sm' + i, L(i ? 'M112 66 q3 -3.4 0 -6.6 q-3 -3.4 0 -6.8' : 'M104 66 q-3.4 -4 0 -7.6 q3.4 -4 0 -8', '#ffffff', 2.2, .62), {op:0})).join('');
-  /* Tranchiergabel mit Fleischbaellchen, kariertes Tuch am Stiel */
-  const x = TX, tine = (px, top, w) => P(`M${n(px - w)} 21 L${n(px - w * .95)} ${top + 10} Q${n(px - w * .8)} ${top + 4} ${px} ${top} Q${n(px + w * .8)} ${top + 4} ${n(px + w * .95)} ${top + 10} L${n(px + w)} 21Z`, g('S'), 1.7) + F(`M${px + .3} ${top + 3} Q${n(px + w * .8)} ${top + 5} ${n(px + w * .9)} ${top + 10} L${n(px + w)} 21 H${px + .3}Z`, '#08020e', .22);
-  const tri = part('tri', form(`M${x - 2.6} 40 H${x + 2.6} V152 Q${x + 2.6} 157.4 ${x} 157.4 Q${x - 2.6} 157.4 ${x - 2.6} 152Z`, g('H'), L(`M${x - 3} 46 h6 M${x - 3} 49 h6 M${x - 3} 86 h6 M${x - 3} 89 h6 M${x - 3} 120 h6 M${x - 3} 123 h6`, '#4a2a16', 1.2, .9) + F(`M${x - 3} 146 H${x + 3} V158 H${x - 3}Z`, '#cf7341') + L(`M${x - 3} 146 h6`, LN, 1.2) + C(x, 151.4, 1, LN), 1.9)
+  /* Pizzaschieber: breites Ahornblatt mit Stahlkante, Mehl und Ofenspuren, kariertes Tuch am langen Stiel */
+  const x = TX;
+  const tri = part('tri', form(`M${x - 2.6} 36 H${x + 2.6} V152 Q${x + 2.6} 157.4 ${x} 157.4 Q${x - 2.6} 157.4 ${x - 2.6} 152Z`, g('H'), L(`M${x - 3} 46 h6 M${x - 3} 49 h6 M${x - 3} 86 h6 M${x - 3} 89 h6 M${x - 3} 120 h6 M${x - 3} 123 h6`, '#4a2a16', 1.2, .9) + F(`M${x - 3} 146 H${x + 3} V158 H${x - 3}Z`, '#cf7341') + L(`M${x - 3} 146 h6`, LN, 1.2) + C(x, 151.4, 1, LN), 1.9)
     + P(`M${x - 2} 40 Q${x - 9} 43 ${x - 9.6} 54 L${x - 5.6} 51.6 L${x - 3} 56 Q${x - 1.6} 47 ${x + 1} 41Z`, WH, 1.3) + L(`M${x - 8.6} 48 l6.4 1.4 M${x - 6.8} 43.6 l4.4 1 M${x - 6.6} 44 Q${x - 7} 48 ${x - 6.8} 51.6`, RE, 1.5, .9)
-    + form(`M${x - 14.6} 14 Q${x - 15.4} 27 ${x} 27.6 Q${x + 15.4} 27 ${x + 14.6} 14 L${x + 10} 15 Q${x + 9.4} 21.6 ${x} 22 Q${x - 9.4} 21.6 ${x - 10} 15Z`, g('S'), sd(`M${x - 16} 23.6 Q${x} 29 ${x + 16} 23.6 V30 H${x - 16}Z`, .26), 1.8) + tine(x - 12.3, -2, 2.1) + tine(x + 12.3, -2, 2.1) + tine(x, -8, 2.3)
-    + form(`M${x - 4.8} 13 Q${x - 4.4} 8.4 ${x} 8.2 Q${x + 4.6} 8.4 ${x + 4.8} 13 Q${x + 4.4} 17.8 ${x} 17.8 Q${x - 4.6} 17.6 ${x - 4.8} 13Z`, '#8a4526', sd(`M${x - 6} 14.4 Q${x} 17.4 ${x + 6} 13.4 V20 H${x - 6}Z`, .3) + F(`M${x - 6} 7 H${x + 6} V11.4 Q${x + 3.4} 13.4 ${x + 1.4} 11.6 Q${x - .6} 14.8 ${x - 2.4} 11.8 Q${x - 4} 12.6 ${x - 6} 11Z`, '#d63d2a'), 1.6)
-    + form(`M${x - 2.4} 26 H${x + 2.4} L${x + 3} 36 H${x - 3}Z`, g('S'), sd(`M${x + .5} 22 V40 H${x + 6} V22Z`, .24), 1.7) + form(`M${x - 4.2} 35 H${x + 4.2} V41.4 H${x - 4.2}Z`, g('B'), sd(`M${x + .8} 32 V44 H${x + 6} V32Z`, .24) + L(`M${x - 5} 38.2 h10`, '#6e2d19', 1), 1.6));
+    + at(x, 0, 0, 1, form('M-16.6 -14 Q-16.6 -18.8 -11 -19.5 Q0 -20.9 11 -19.5 Q16.6 -18.8 16.6 -14 V13 Q16.6 21.6 9 25.2 Q3.8 27.8 3.5 37 H-3.5 Q-3.8 27.8 -9 25.2 Q-16.6 21.6 -16.6 13Z', '#e9bd80', F('M10 -22 Q11.4 10 5 22.6 Q1.4 28 1.6 38 H8 L20 20 V-22Z', '#c08544', .6)
+      + F('M-18 -12 H18 V-8.6 Q12 -10.6 8.6 -7 Q3 -10.6 -2 -8 Q-7 -5.4 -10.6 -8.6 Q-14 -10.6 -18 -6.6Z', '#8a5526', .5)
+      + L('M-10.6 -3 Q-10 8 -10.8 14 Q-9.6 20 -5 22.8 M-4.6 -1 Q-5.4 9 -3.4 17 Q-1.8 23 -1.3 33 M1.6 -4 Q2.6 6 1.6 13 M7.4 -2 Q6.4 8 7.6 15', '#a8713a', .95, .75) + L('M-14.4 -6 V12', '#fbe2b6', 1.3, .85)
+      + F('M-7.6 3.4 Q-3.6 -2 2.6 .4 Q8.6 1.4 7.6 6.6 Q6.4 11.6 .6 11 Q-3 14 -6 10.4 Q-10 8.4 -7.6 3.4Z', '#fffaf0', .42) + [[-10.4, 1.4, .8], [9.8, 11.4, .8], [-7.6, 15.4, .7], [4.4, 15.6, .9], [10.6, -1.6, .6]].map(([a, b, r]) => F(`M${a - r} ${b} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0Z`, '#fffaf0', .7)).join('')
+      + F('M-19 -22 H19 V-13.6 Q0 -15.6 -19 -13.6Z', GR) + F('M-19 -22 H19 V-17.6 Q0 -19.2 -19 -17.6Z', '#eef1f5') + L('M-17 -13.6 Q0 -15.6 17 -13.6', LN, 1.3) + C(-12.4, -11.6, .9, '#6a6f7c') + C(0, -12.6, .9, '#6a6f7c') + C(12.4, -11.6, .9, '#6a6f7c'), 2.1))
+    + form(`M${x - 4.2} 35 H${x + 4.2} V41.4 H${x - 4.2}Z`, g('B'), sd(`M${x + .8} 32 V44 H${x + 6} V32Z`, .24) + L(`M${x - 5} 38.2 h10`, '#6e2d19', 1), 1.6));
   const [dust, dus2] = staub('#d9d4ca', '#ffffff');
   return defs + boden() + cape + armL + leg('L') + leg('R') + pt + plB + torso + loin + gurt + pauL + plume + head + armR + foreR + pauR + tri + part('handR', fist(SK, lt(SK, .1), SKd)) + dus2 + shield + part('fstL', at(GP[0], GP[1], STW - 180, .96, `<g transform="translate(${-J.haR[0]} ${-J.haR[1]})">${fist(SK, lt(SK, .1), SKd)}</g>`)) + steam + dust; };
 /* Der Koch haelt die Pfanne am Stiel: Faust fstL am Griffpunkt GP (vor dem Stiel), der Arm wird dorthin gerechnet, die Pfanne sitzt um HD neben der Schildmitte. Im Tod loest sich die Pfanne (sdr) und dreht den Stiel im Rollen nach vorn weg */
