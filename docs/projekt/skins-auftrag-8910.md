@@ -47,6 +47,11 @@ Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchsten
 **Tabu:** Bildwitze auf Kosten realer Gruppen, religiöse oder politische Zeichen, echte Marken, erkennbare echte Personen.
 - **Bewegung (Nussknacker, erst 4,78):** Die Faust bleibt am Stiel, bis die Hand sich sichtbar öffnet, auch im Tod. Hände in Gesten immer mit Unterarm und Manschette, flache Hand mit Fingerlinien. Begleittiere ducken sich beim Ausholen und verdecken nie Faust, Stiel oder Gesicht. Was in den Mund geht, liegt durchgehend vor dem Bart. Dornen und Anhänge schrumpfen, statt schlagartig zu verschwinden.
 - **Schlussbild im Tod:** muss auch ohne den Ablauf verständlich sein. Ein Gegenstand mit zwei Pfoten davor liest sich schnell als Gesicht.
+- **Kein Teil springt zwischen zwei Bildern:** Schulterstücke, die beim Schlag in einem Bild um 50 Grad kippen, Hände, die in einem Bild von Faust zu offen wechseln, Gegenstände, die in voller Größe auftauchen oder verschwinden. Immer 2 bis 4 Zwischenbilder, Wachsen und Schrumpfen statt Ein und Aus. In 1/30-s-Schritten prüfen.
+- **Geerbte Fehler der Vorlage** (Hosenbein vor dem Schuh, hintere Hand neben dem Stiel, Schulterstück springt) zählen bei den neuen Skins mit und werden dort gelöst.
+- **Tiere im Sprung** brauchen eine eigene gestreckte Haltung, stehen nicht in der Luft und berühren am Ende wirklich, was sie halten. Wer streichelt, hat die offene Hand auf dem Fell.
+- **Wer verpackt, verschüttet oder verdeckt ist**, bleibt im Schlussbild an Mütze, Bart oder Gesicht erkennbar.
+- **Haare** nicht als glatte Kappe und nicht als steife Vorhangbahnen.
 - **Großbilder** `sN_gross.png` bei jeder Runde mit erneuern, sonst wird ein alter Stand bewertet.
 
 ## Ehrliche Note
