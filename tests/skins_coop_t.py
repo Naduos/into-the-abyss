@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Character Skins im Koop: Host + 2 Gaeste waehlen Skins. Erwartet: Lobby-Vorschau zeigt je Held den Skin seines Spielers, links die eigene Auswahl, im Run auf allen Rechnern dieselben Figuren, STATE_HASH gleich,
-Spielstand behaelt die Skins, danach im Menue wieder die eigene Auswahl.  Braucht einen Build mit Test-Skins:
-SKINTEST=templar_s1,templar_s3,celestial_s1,acolyte_s1,deadeye_s3 sh tools/leck/bau.sh /tmp/x/S.html; GAME=/tmp/x/S.html python3 tests/skins_coop_t.py"""
+Spielstand behaelt die Skins, danach im Menue wieder die eigene Auswahl.  Alle Skins sind gesperrt, der Test schaltet seine frei.
+GAME=/tmp/x/g.html python3 tests/skins_coop_t.py"""
 import asyncio, json, os, sys
 sys.argv = [sys.argv[0]]
 from playwright.async_api import async_playwright
@@ -23,7 +23,7 @@ async def main():
             await pg.expose_function('relay', relay)
             await pg.add_init_script(INIT + f"window.__me='{name}'; localStorage.setItem('dc-tips', JSON.stringify({{v:1,seen:[],intro:[],tutAsked:true,tutDone:true}}));")
             await pg.goto('file://' + GAME); await pg.wait_for_timeout(2500)
-            await pg.evaluate("([n, sk]) => { OPT.name = n; OPT.speed = 25; window.muFreeOwn = () => []; for(const s in sk) if(!skinSet(s, sk[s])) throw new Error('nicht waehlbar ' + s); }", [name, SK[name]]); pages[name] = pg
+            await pg.evaluate("([n, sk]) => { OPT.name = n; OPT.speed = 25; window.muFreeOwn = () => []; window.__frei = (sp, id) => { const s = skinDef(sp, id); skinKeyAdd(sp + '_' + id); if(s && s.unlock && s.unlock.ach) achLoad().got[s.unlock.ach] = Date.now(); }; for(const s in sk) __frei(s, sk[s]); for(const s in sk) if(!skinSet(s, sk[s])) throw new Error('nicht waehlbar ' + s); }", [name, SK[name]]); pages[name] = pg
         await asyncio.gather(*[mk(n) for n in ('host', 'g1', 'g2')]); H = pages['host']
         await H.evaluate('hostGame()'); await H.wait_for_timeout(700); code = await H.evaluate('NET.code')
         for g in ('g1', 'g2'): await pages[g].evaluate('c => joinGame(c)', code); await pages[g].wait_for_timeout(900)
