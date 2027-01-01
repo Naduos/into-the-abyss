@@ -107,6 +107,8 @@ Nicht gebrauchte Prestige-Entwürfe (Banker to the Dead, The House Always Wins, 
 ## Skins 8, 9 (Thema) und 10 (Prestige) (Auftrag Nutzer 01.01. nachts)
 „Für jeden nochmal 2 solche skins und einen weiteren Prestige skin. Dieses müssen aber mit 4,9 oder 5,0 werden, kein schummeln, nimm dir die Zeit die du brauchst und mach es bis du es hast.“ Maßstab und Ablauf: `docs/projekt/skins-auftrag-8910.md`. Knockout: weil s8 der Reifenmann ist, dort s9 und s10 Thema, s11 Prestige.
 
+**Grenze (Nutzer 01.01.2027):** „Die Anzahl der Skins reicht mir wie es ist. Baue die skins fertig, an denen du gerade noch arbeitest.“ Skins 8 bis 10 gibt es also nur bei Thornwarden, Barbarian, Gladiator (dazu s11), Elemental, Celestial, Thief, Druid, Nightblade und Plaguedoctor. Die übrigen Themen der Tabelle bleiben nur als Ideen stehen und werden nicht gezeichnet.
+
 | Subklasse | Thema A (s8) | Thema B (s9) | Prestige (s10) |
 |---|---|---|---|
 | Thornwarden | Pappkarton-Ritter: selbst gebastelte Rüstung, Kochtopf als Helm, Klebeband, „FRAGILE“ | Nussknacker: lackierte Holzfigur, Hebelkiefer als Visier, Walnüsse als Dornen | Bernstein-Ritter: dunkle Bronze, glühender Bernstein mit eingeschlossener Rose |
