@@ -1,6 +1,6 @@
 # Fünf neue Events mit „Karte entfernen“ (Entwurf, 01.01.2027)
 
-**Stand:** Magpie, Portrait, Scales und Bureau sind freigegeben und eingebaut (`ev2/c30/ev_0101.js`). Abweichung: „Back“ in der Kartenauswahl führt kostenlos zu den Optionen zurück. The Scarab Derby wartet auf Freigabe.
+**Stand:** Alle fünf Events sind vom Nutzer freigegeben (01.01.2027) und eingebaut (`ev2/c30/ev_0101.js`, The Scarab Derby in `ev2/c30/ev_derby.js`). Abweichung: „Back“ in der Kartenauswahl führt kostenlos zu den Optionen zurück.
 
 Nur Entwurf, nichts eingebaut. Werte `a/b/c/d` gelten für Biom-Stufe L1/L2/L3/L4.
 
@@ -145,7 +145,7 @@ Der Boss der Nacht ist immer Malgrath, the Hollow King, die Story passt also fes
 
 ---
 
-## 4. The Scarab Derby (The Scorching Sands, pro Held, gemeinsames Rennen) – ENTWURF, wartet auf Freigabe
+## 4. The Scarab Derby (The Scorching Sands, pro Held, gemeinsames Rennen)
 
 Ersetzt The Sphinx's Wager (vom Nutzer am 01.01.2027 abgelehnt). Vier Skarabäen laufen, sobald alle Helden gewählt haben: Ruby, Jade, Lapis, Amber. Allein laufen nur drei.
 

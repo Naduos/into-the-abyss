@@ -1,6 +1,6 @@
 # Into the Abyss – Events (Übersicht)
 
-*Kopie aus dem claude.ai-Projekt (19.12.2026). Wird bei jeder Änderung an Events sofort mit aktualisiert (CLAUDE.md Regel 15). Stand: 01.01.2027 (vier neue Events, Forge mit Auflösungsszene; davor: neue Oberfläche für Anomaly und Forge; The Arena erst ab Akt 2; Klicksperre 0,4 s beim Betreten; pro Klick genau eine Aktion; bei Pro-Held-Wahl nur die eigene Animation), 19.12.: The Bell doppelte HP, Bell Warden neues Design. Davor: 11.12.2026, Release 0.8 (Boss-Abstimmung im Event-Stil, Endraum „The Abyss Is Not Done“, Sanctum of the Last Hope – Details ganz unten unter „Stand 11.12.“). Vorher: 08.12.2026, Release 0.7.4 (The Fairy Ring, The Sleepless Bell mit Bell Warden, The Glass Storm; 18 neue Szenenbilder; Auswahl-Animation für jede Option; Zeilenfarben; Banner vor Event-Kämpfen entfernt – Details unter „Stand 08.12.“)*
+*Kopie aus dem claude.ai-Projekt (19.12.2026). Wird bei jeder Änderung an Events sofort mit aktualisiert (CLAUDE.md Regel 15). Stand: 01.01.2027 (fünf neue Events, Forge mit Auflösungsszene; davor: neue Oberfläche für Anomaly und Forge; The Arena erst ab Akt 2; Klicksperre 0,4 s beim Betreten; pro Klick genau eine Aktion; bei Pro-Held-Wahl nur die eigene Animation), 19.12.: The Bell doppelte HP, Bell Warden neues Design. Davor: 11.12.2026, Release 0.8 (Boss-Abstimmung im Event-Stil, Endraum „The Abyss Is Not Done“, Sanctum of the Last Hope – Details ganz unten unter „Stand 11.12.“). Vorher: 08.12.2026, Release 0.7.4 (The Fairy Ring, The Sleepless Bell mit Bell Warden, The Glass Storm; 18 neue Szenenbilder; Auswahl-Animation für jede Option; Zeilenfarben; Banner vor Event-Kämpfen entfernt – Details unter „Stand 08.12.“)*
 
 ## Grundregeln
 
@@ -282,6 +282,19 @@ Wenn alle gewählt haben: Stimmt das Gewicht genau, bekommt jeder Held einen Rar
 
 ## Wüste (The Scorching Sands)
 
+### The Scarab Derby – pro Held, gemeinsames Rennen (neu 01.01.2027)
+
+Vier Käfer: Ruby, Jade, Lapis, Amber (allein nur drei, ohne Amber). Das Rennen startet, wenn alle Helden gewählt haben. Code `ev2/c30/ev_derby.js`, Test `tests/ev_derby_t.py`.
+
+| Option | Wirkung (L1/L2/L3/L4) |
+|---|---|
+| Bet Gold | 30/35/40/45 Gold auf einen Käfer. Gewinnt er: 150/175/200/225 Gold. |
+| Bet a Gem | Gem aus dem Beutel setzen (keine Runen, kein Prismatic). Gewinnt der Käfer: Gem zurück und 3 weitere derselben Stufe. |
+| Feed a Runner | Eine Karte entfernen, Schaden 10 % der max HP. Der Käfer kann nicht mehr gewinnen. Nicht möglich, wenn schon jemand auf ihn gesetzt hat. |
+| Polish the Shells | 20/25/30/35 Gold |
+
+Alle laufenden Käfer haben dieselbe Chance (25 %, 33 %, 50 %, 100 %; allein 33 %, 50 %, 100 %). Sind alle satt, fällt das Rennen aus. Bezahlt wird erst mit der Wahl des Käfers, „Back“ geht kostenlos einen Schritt zurück.
+
 ### The Oasis at Dusk – Abstimmung pro Stunde, bei Gleichstand entscheidet der Host
 
 Es gibt 3 Stunden; Wiederholungen sind erlaubt. Szene (03.12. überarbeitet): Oase in der Abenddämmerung mit ersten Sternen, violetten Dünen, Palmen am Ufer mit Spiegelung und Sonnenglitzern; erscheint auch abgedunkelt hinter der Forage-Auswahl. Mehrfachklick führt eine Stunde nur einmal aus (13.12.).
@@ -451,7 +464,7 @@ Die Bilder von Bossen in den Szenen (z. B. Boss-Abstimmung) kommen zur Laufzeit 
 
 Motor `ev2/c30/evoptfx.js`, etwa 70 Rezepte, Liste `tools/evoptanim_2026-12-08.md`.
 
-- **Vier neue Events (01.01.2027):** Magpie Queen, Midnight Portrait, Giant's Scales (`ev2/c30/ev_0101_fx_fnm.js`) und Bureau of Corrections (`ev2/c30/ev_0101_fx_dc.js`): jede Option mit eigener Animation und leisem Klang. Bei Karten- und Gem-Optionen läuft sie erst, wenn die Karte oder der Gem wirklich abgegeben ist. Let Her Pick zeigt die drei Karten an einer Leine im Schnabel der Königin.
+- **Fünf neue Events (01.01.2027):** The Scarab Derby (`ev2/c30/ev_derby_fx.js`, mit Rennen), Magpie Queen, Midnight Portrait, Giant's Scales (`ev2/c30/ev_0101_fx_fnm.js`) und Bureau of Corrections (`ev2/c30/ev_0101_fx_dc.js`): jede Option mit eigener Animation und leisem Klang. Bei Karten- und Gem-Optionen läuft sie erst, wenn die Karte oder der Gem wirklich abgegeben ist. Let Her Pick zeigt die drei Karten an einer Leine im Schnabel der Königin.
 - Neu (vorher ohne Animation): Heartwood Spring, Spirit Hunt, Snared Stag, Fairy Ring, Dark Bargain, Hollow Manor, Crimson Embrace, Sleepless Bell (Silence, Ring it Louder, Slip past), Collapsing Mine (Take the cart, Leave), Guildhall Donation, Crystal Golem, Avalanche, Oasis at Dusk, Djinn's Three Wishes, Stranded Caravan, Quicksand, Glass Storm (Break the Statue, Shelter), Fortune Engine (Walk away), Pawnbroker of Hours, Steam Tram (Ride inside, Let it go), The Forge, The Arena, The Anomaly, Build your Buddy (Held und Modifikation).
 - Bereits vorhanden und unverändert: Bloodroot Altar, Ferryman's Toll, Pray for the Dead, Collapsing Mine (Dig on), Abandoned Armory, Fortune Engine (Hebel), Replicator, Steam Tram (Tunnel!), Build your Buddy (Roll).
 - Optionsbilder: 59 Bilder der älteren Events neu (`ev2/c30/ev_optart_1208.js`, `tools/evoptart_2026-12-08.md`).
