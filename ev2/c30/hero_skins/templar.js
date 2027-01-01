@@ -934,7 +934,7 @@ HR.FIG.templar_s7.clips.death = {D:4.8, hold:true, calm:[[0, 0], [1.1, 1]], ev:[
   bs:[[0, 0], [2.24, 0], [2.98, 1, 'l'], [4.8, 1]], sq:[[0, 0], [2.98, 0], [3.05, 1, 'o'], [3.18, -.4], [3.3, .2], [3.4, 0], [4.8, 0]], sal:[[0, 0], [3.6, 0], [3.78, 1.14, 'o'], [3.9, 1], [4.8, 1]]},
   fn(c, t){ const d = t > 2.72 ? Math.min(1, (t - 2.72) / .9) : 0; c.dux = 50; c.dus = (1 - Math.pow(1 - d, 3)) * 1.7; c.duo = d > 0 && d < 1 ? .75 * (1 - d) : 0; }}; }
 /* Tod: Dornen ziehen sich wie in der Vorlage beim ersten Treffer zurueck */
-{ const play0 = HR.play; HR.play = (svg, name, o = {}) => { const ms = play0(svg, name, o); if(name === 'death' && svg && /^templar_s\d$/.test(svg.dataset.hr || '')) HR.templarThorns(svg, 0, {now:o.end}); return ms; }; }
+{ const play0 = HR.play; HR.play = (svg, name, o = {}) => { const ms = play0(svg, name, o); if(name === 'death' && svg && /^templar_s\d+$/.test(svg.dataset.hr || '')) HR.templarThorns(svg, 0, {now:o.end}); return ms; }; }
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).templar = [
   {key:'templar_s1', name:'Briarwood Warden', kind:'variant', text:'Mossy steel, old bronze and warm amber from the forest that raised him.', note:4.7},
   {key:'templar_s2', name:'Hivekeeper', kind:'theme', text:'He keeps his helmet under the veil. The bees do not mind, and they remember every blow.', note:4.8},

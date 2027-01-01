@@ -92,7 +92,7 @@ const atkOf = (sp, f) => sp === 'celestial' ? ['single', 'area', 'pierce'].map((
 const FORM = {druid:{n:'Gestalt', l:[['', 'Ohne Geist', '_b'], ['wolf', 'Wolf', '_b_wolf'], ['bear', 'Bär', '_b_bear'], ['deer', 'Hirsch', '_b_deer'], ['raven', 'Rabe', '_b_raven'], ['spider', 'Spinne', '_b_spider']]},
   celestial:{n:'Form', l:[['', 'Licht', ''], ['1', 'Wrath', '_wrath']]}, acolyte:{n:'Verderbnis', l:[['0', '0', '_0'], ['10', '10', '_1'], ['25', '25', '_2'], ['50', '50', '_3'], ['100', '100', '_4']]},
   barbarian:{n:'Wut', l:[['.9', 'Ruhig', ''], ['.6', 'Stufe 1', '_1'], ['.4', 'Stufe 2', '_2'], ['.2', 'Stufe 3', '_3']]}};
-const fk = (key, f) => { const sp = key.replace(/_s\d$/, ''), F = FORM[sp]; return key + (F ? (F.l.find(x => x[0] === f) || F.l[0])[2] : ''); };   // Figur zu Skin und Form
+const fk = (key, f) => { const sp = key.replace(/_s\d+$/, ''), F = FORM[sp]; return key + (F ? (F.l.find(x => x[0] === f) || F.l[0])[2] : ''); };   // Figur zu Skin und Form
 /* Stufen, die man an der Figur sieht: [Wert, Knopf]; set = Kachel, der Wert geht auch an den Kampf */
 const STAGE = {templar:{n:'Dornen', l:[['0','Keine'],['5','5'],['15','15'],['30','30'],['60','60']], set:(s, v) => HR6.templarThorns(s, HR6.templarThornStage(+v))},
   gladiator:{n:'Vergeltung', l:[['0','Keine'],['10','10'],['25','25'],['50','50'],['100','100']], set:(s, v) => HR6.gladiatorWrath(s, HR6.gladiatorWrathStage(+v))},

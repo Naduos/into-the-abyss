@@ -798,7 +798,7 @@ skin('gladiator_s7', svg, {clips:{death:{D:5.2, calm:[[0, 0], [.3, 1]], ev:[[.1,
     T.vog = {p:[0, 0], P, a:nk, sx:1.15, sy:1.15 + .1 * an, op:t > 3.02 ? Math.min(1, (t - 3.02) * 9) : 0}; const S0 = [-2, -13]; T.vof = {p:S0, P:on(T.vog, S0), a:nk + (fl ? 52 + 62 * Math.sin(t * 34) : 0), sx:fl ? 1.5 : 1.15, sy:fl ? 1.5 : 1.15, op:T.vog.op}; }}); }
 
 /* Tod: die Glut verlischt im Clip (Spur wd), der Zustand steht danach auf 0 (wie in der Vorlage) */
-{ const play0 = HR.play; HR.play = (svg, name, o = {}) => { const ms = play0(svg, name, o); if(name === 'death' && svg && /^gladiator_s\d$/.test(svg.dataset.hr || '')){ svg._wdead = 1; svg.dataset.wrath = 0; } return ms; }; }
+{ const play0 = HR.play; HR.play = (svg, name, o = {}) => { const ms = play0(svg, name, o); if(name === 'death' && svg && /^gladiator_s\d+$/.test(svg.dataset.hr || '')){ svg._wdead = 1; svg.dataset.wrath = 0; } return ms; }; }
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).gladiator = [
   {key:'gladiator_s1', name:'Harbor Champion', kind:'variant', text:'Steel from the shipyards, cloth dyed in seawater, and a net he never lost.', note:4.7},
   {key:'gladiator_s2', name:'Colosseum Chef', kind:'theme', text:'The crowd came for blood. He serves breakfast.', note:4.8},
