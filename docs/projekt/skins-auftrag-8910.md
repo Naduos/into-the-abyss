@@ -45,6 +45,9 @@ Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchsten
 - Eichung der Prüfer: `templar_s2` 4,80, `templar_s6` 4,75, `barbarian_s6` 4,78, `barbarian_s7` 4,70. 4,9 heißt also sichtbar besser als unsere bisher besten.
 
 **Tabu:** Bildwitze auf Kosten realer Gruppen, religiöse oder politische Zeichen, echte Marken, erkennbare echte Personen.
+- **Bewegung (Nussknacker, erst 4,78):** Die Faust bleibt am Stiel, bis die Hand sich sichtbar öffnet, auch im Tod. Hände in Gesten immer mit Unterarm und Manschette, flache Hand mit Fingerlinien. Begleittiere ducken sich beim Ausholen und verdecken nie Faust, Stiel oder Gesicht. Was in den Mund geht, liegt durchgehend vor dem Bart. Dornen und Anhänge schrumpfen, statt schlagartig zu verschwinden.
+- **Schlussbild im Tod:** muss auch ohne den Ablauf verständlich sein. Ein Gegenstand mit zwei Pfoten davor liest sich schnell als Gesicht.
+- **Großbilder** `sN_gross.png` bei jeder Runde mit erneuern, sonst wird ein alter Stand bewertet.
 
 ## Ehrliche Note
 Der Zeichner nennt seine eigene Note, die drei schwächsten Stellen und was er daran noch versucht hat. Danach bewertet jemand, der nicht gezeichnet hat und die Note nicht kennt, nur nach den Bildern. Es zählt die niedrigste der drei Noten (Zeichner, Prüfer, Auftraggeber). Unter 4,9 geht es zurück. Erreicht ein Skin 4,9 nach mehreren Runden nicht, wird das Motiv neu entworfen und nicht die Note angehoben.
