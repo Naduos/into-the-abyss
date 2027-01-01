@@ -19,11 +19,11 @@ for(const k in COSM_CLS){ const I = COSM_CLS[k], sp = achSpecName(k), H = CLS_HI
   for(const id of ['nmw_' + k, 'nmh_' + k]) Object.defineProperty(achDef(id), 'reward', {enumerable:true, get(){ const e = clsSkinOf(id), s = e && clsSkinDef(e); return s ? `${s.name}, hero skin` : 'Hero skin'; }});
   Object.defineProperty(ACH_ICONS, clsAchId(k), {enumerable:true, configurable:true, get:() => `<span class="nc-st">${cosmIconSvg('cls_' + k, 54)}</span>`});
   Object.defineProperty(ACH_ICONS, 'nmw_' + k, {enumerable:true, configurable:true, get:() => clsNmIcon(k)}); }
-/* Symbol des Nightmare-Siegs: Kopf des Helden im dunklen Hoernerring (stehend, je Held einmal gezeichnet) */
+/* Symbol des Nightmare-Siegs: Kopf des Helden auf seiner Farbe, der Rahmen kommt aus ach_ring.js (stehend, je Held einmal gezeichnet) */
 const CLS_NMI = {};
 function clsNmIcon(k){ const c = (muSpecOf(k) || {}).color || '#8a6ab8';
   if(!CLS_NMI[k]) try { CLS_NMI[k] = HR6.pose(SPEC_ART[k + (k === 'acolyte' ? '_0' : '')] || SPEC_ART[k]); } catch(e){ CLS_NMI[k] = SPEC_ART[k]; }
-  return `<span class="nc-nm"><i style="--c:${c}">${svgUid(CLS_NMI[k])}</i><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 17Q5 12 5 2Q11 9 20 10Z" fill="#8a2436" stroke="#16080f" stroke-width="2.2" stroke-linejoin="round"/><path d="M51 17Q59 12 59 2Q53 9 44 10Z" fill="#8a2436" stroke="#16080f" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="34" r="26" fill="none" stroke="#16080f" stroke-width="7"/><circle cx="32" cy="34" r="26" fill="none" stroke="#a42e42" stroke-width="3.4"/><path d="M12.6 20A24 24 0 0 1 24 10.9" fill="none" stroke="#f0a0a0" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><path d="M32 54.5L37 60L32 65.5L27 60Z" transform="translate(0 -2.5)" fill="#e0a83e" stroke="#16080f" stroke-width="1.8" stroke-linejoin="round"/></svg></span>`; }
+  return `<span class="nc-nm"><i style="--c:${c}">${svgUid(CLS_NMI[k])}</i></span>`; }
 const cosmClsOwn = id => { const I = COSM_ICONS[id]; return !!(I && I.cls) && !!achGot(clsAchId(I.cls)); };
 { const _av = cosmAvail; cosmAvail = function(kind, id){ return kind === 'icon' && COSM_ICONS[id] && COSM_ICONS[id].cls ? cosmClsOwn(id) : _av.apply(this, arguments); }; }
 function clsAchRetro(){ try { if(achOff()) return; const s = achLoad(), set = s.sets || {}, all = Object.keys(COSM_CLS), nm = achGot('nm_specs') ? all : set.nm_specs || [], hard = [...nm, ...(set.diff_5specs || [])];
@@ -32,7 +32,7 @@ function clsAchRetro(){ try { if(achOff()) return; const s = achLoad(), set = s.
 for(const k in COSM_FRAMES){ const d = COSM_FRAMES[k].ach && achDef(COSM_FRAMES[k].ach); if(d) d.reward = `${COSM_FRAMES[k].name}, animated profile frame`; }
 addEventListener('load', () => setTimeout(clsAchRetro, 160));
 { const st = document.createElement('style'); st.textContent = `
-.nc-nm{position:relative;display:block;width:100%;height:100%}.nc-nm>i{position:absolute;left:10%;top:14%;width:80%;height:80%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--c),#140c1c 82%)}
-.nc-nm>i>svg{position:absolute!important;left:-36%;top:-4%;width:172%!important;height:196%!important;filter:none!important}.nc-nm>svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.nc-nm{position:relative;display:block;width:100%;height:100%}.nc-nm>i{position:absolute;left:12%;top:12%;width:76%;height:76%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--c),#140c1c 82%)}
+.nc-nm>i>svg{position:absolute!important;left:-36%;top:-4%;width:172%!important;height:196%!important;filter:none!important}
 .nc-st{display:inline-grid;line-height:0}.ach-tile:not(:hover) .nc-st *,.ach-sr:not(:hover) .nc-st *{animation:none!important}
 .cz-it.lock:not(:hover) .cz-ico *,.cz-it.lock:not(:hover) .cz-frame *{animation:none!important}`; document.head.appendChild(st); }

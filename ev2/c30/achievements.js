@@ -203,7 +203,7 @@ function achIconOf(d){
   try { const g = window.ACH_ICONS && window.ACH_ICONS[d.id]; if(g) return g; } catch(e){}
   return achIcon(d.icon || {e:ACH_CAT_EMB[d.cat] || 'star'}, d.cat);
 }
-const achSecretIcon = () => achIcon({e:'question', c:'#4a4460'}, 'secret');
+let achSecretIcon = () => achIcon({e:'question', c:'#4a4460'}, 'secret');
 
 /* ---------- Einblendung (Toast) unten rechts, wartet auf ruhige Stelle, stapelbar, fliegt danach zum Menue-Symbol ---------- */
 const achInFight = () => { try { return ['hero', 'enemy', 'fight'].includes(S.phase) && (S.enemies || []).some(e => !e.dead); } catch(e){ return false; } };
@@ -314,7 +314,7 @@ function achRenderDetail(w){
       return `<div class="ach-li ${ok ? 'done' : 'miss'}">${ok ? ACH_CHECK : ACH_MISS}${art ? `<span class="ach-art">${art}</span>` : ''}<b>${achEsc(nm)}</b></div>`; }).join('') + '</div>';
   }
   body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}"><button class="ach-back b-no">&lsaquo; All achievements</button>
-    <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon() : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
+    <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon(d) : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
       <p>${achSecTxt(d, sec)}</p>
       ${!sec && g > 1 ? `<div class="ach-pr big"><div class="ach-bar"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''}
       <div class="ach-state">${got ? 'Unlocked ' + when : (sec ? 'Not unlocked yet' : 'Not unlocked yet')}</div></div>${typeof achRwBox === 'function' ? achRwBox(d, sec) : ''}</div>${list}</div>`;
@@ -339,7 +339,7 @@ function achRender(){
   const LS = L.slice().sort(byCls ? (a, b) => cn(a).localeCompare(cn(b), 'en') : (a, b) => ord(a) - ord(b));
   body.innerHTML = `<div class="ach-grid${byCls ? ' cls' : ''}">` + LS.map((d, i) => {
     let hd = ''; if(byCls && (!i || achClsOf(LS[i - 1]) !== achClsOf(d))){ const G = LS.filter(x => achClsOf(x) === achClsOf(d)); hd = `<div class="ach-ch"><b>${achEsc(cn(d))}</b><span>${G.filter(x => achGot(x.id)).length}/${G.length}</span></div>`; }
-    const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon() : achIconOf(d);
+    const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon(d) : achIconOf(d);
     const when = got ? achDate(achLoad().got[d.id]) : '';
     return hd + `<div class="ach-tile${byCls && d.wide ? ' wide' : ''}${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${achSecTxt(d, sec)}</span>
       ${!sec && !got ? achProgHtml(d) : ''}
