@@ -35,7 +35,13 @@ def bundle(spec):
     js = [f('hero_rev/core.js')] + [f('hero_rev/' + d + '.js') for d in DEPS.get(spec, [])] + [f('hero_rev/' + spec + '.js')] + ([f('hero_rev/druid_b.js')] if spec == 'druid' else [])
     sk = os.environ.get('SKIN') or R + 'hero_skins/' + spec + '.js'
     if os.path.exists(sk): js.append(rd(sk))
-    return '\n'.join(js + atk_js([spec]))
+    return '\n'.join(js + atk_js([spec])) + GEAR % spec
+# Teile, die das Spiel nur fuer die Dauer eines Angriffs einhaengt (HATK.SPEC[..].gear: Dolch, Faust, naher Arm), samt Tausch durch FIG.zusatz. Ohne sie fehlt im Bogen z. B. der Arm beim Sackschwung, im Spiel nicht.
+GEAR = """
+;{ const G=(HATK.SPEC['%s']||{}).gear||[]; for(const k in G.length?HR_ART:{}) try{ const z=(HR6.FIG[k]||{}).zusatz||{}, d=document.createElement('div'); d.innerHTML=HR_ART[k];
+  for(const [n,h,b] of G){ const e=d.querySelector(`[data-hp="${b}"]`); if(!e||d.querySelector(`[data-hp="${n}"]`)) continue; let s=h[0]==='='?(d.querySelector(`[data-hp="${h.slice(1)}"]`)||{}).innerHTML||'':(z[n]||[]).reduce((s,[a,c])=>s.split(a).join(c),h);
+    s=s.replace(/(id="|url\\(#)([^")]+)/g,(m,a,x)=>a+x+'_g'); const g=document.createElementNS('http://www.w3.org/2000/svg','svg'); g.innerHTML=HR6.part(n,s,{op:0}); e.parentNode.insertBefore(g.firstChild,e); }
+  HR_ART[k]=d.innerHTML; }catch(x){ console.error('gear '+k+' '+x.message); } }"""
 UID = "let _u=0; window.UID=s=>{const x='_v'+(++_u); return s.replace(/id=\"([^\"]+)\"/g,(m,i)=>`id=\"${i}${x}\"`).replace(/url\\(#([^)]+)\\)/g,(m,i)=>`url(#${i}${x})`)};window.FIGS=(k,w,h,vb)=>UID(HR_ART[k]).replace('width=\"150\" height=\"176\" viewBox=\"-13 -8 150 176\"',`width=\"${w}\" height=\"${h}\" viewBox=\"${vb||'-33 -28 190 200'}\"`);"
 def html(js): return f"<!doctype html><meta charset=utf-8><style>body{{margin:0;background:{os.environ.get('BGC','#1f2632')};font:600 14px sans-serif;color:#dfe6ee}}.c{{float:left;position:relative;overflow:hidden;box-sizing:border-box;border-right:1px solid #39424e;border-bottom:1px solid #39424e}}.c span{{position:absolute;left:8px;top:6px;z-index:2}}</style><body><script>{UID}</script><script>" + js.replace('</script', '<\\/script') + '</script>'
 STRIP = """([k,cl,N,rng,cw,ch,set])=>{ document.querySelectorAll('.c').forEach(e=>e.remove()); const f=HR6.FIG[k]; if(!f||cl!=='base'&&!f.clips[cl]) return 'fehlt: '+k+' '+cl; const C=cl==='base'?{D:f.T,tr:{}}:f.clips[cl], D=C.D, [a,b]=rng?rng.split(':').map(Number):[0,D], fr=HR6.frames(f,C,0,60,cl==='base'), Tk=HR6.tracks(fr);
