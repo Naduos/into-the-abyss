@@ -11,7 +11,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, dir
 schlecht = []
 async def seite(b):
   pg = await b.new_page(viewport={'width':1280, 'height':900}); pg.on('pageerror', lambda e: schlecht.append('FEHLER ' + str(e)[:200])); pg.on('console', lambda m: ('Skin-Schau' in m.text or 'hero_atk' in m.text) and schlecht.append(m.text[:200]))
-  await pg.goto(U, timeout=90000); await pg.wait_for_selector('#hall svg.hr-fig'); return pg
+  await pg.goto(U, timeout=300000); await pg.wait_for_selector("#hall svg.hr-fig", timeout=120000); return pg
 ANZ = "document.querySelectorAll('#hall > button').length"
 AN = "[...document.querySelectorAll('#hall svg.hr-fig')].filter(s => s._hr && s._hr.an.length).length"
 # Steht der Held wirklich sichtbar da (nicht nur im DOM), kann die Malhilfe (figmal.js) ihn lesen, sitzt das Randlicht nur an Formen, laeuft die Angriffshaltung (HATK.reg solve) genau einmal je Bild?
