@@ -1,8 +1,7 @@
-/* ===== Skins Nightblade (intern assassin): assassin_s1 Variante, assassin_s2 Thema, assassin_s3 Prestige, assassin_s4 bis assassin_s7 weitere Themen. ENTWURF 31.12., nicht eingehaengt =====
+/* ===== Skins Nightblade (intern assassin): assassin_s1 Variante, assassin_s2 Thema, assassin_s3 Prestige, assassin_s4, s5 weitere Themen (s6, s7 am 01.01.2027 auf Wunsch des Nutzers geloescht). ENTWURF 31.12., nicht eingehaengt =====
    Braucht hero_rev/core.js und hero_rev/assassin.js. Bewegung, Gelenke und Clips kommen aus HR6.FIG.assassin, hier stehen nur Zeichnung und zusaetzliche lose Teile.
    Teilenamen (data-hp), Drehpunkte, Handpunkte, Griffmitte und Klingenlaenge (Spitze 53) wie in der Vorlage, damit Angriffe und Kartenanimationen passen. Doku: docs/projekt/skins.md
    Die Figur bleibt bis s5 gesichtslos: dunkle Leere mit denselben zwei schmalen Augen an denselben Punkten [70.4, 50.6] [87.6, 50]. s6 (Schornsteinfeger) und s7 (Barbier) zeigen ein Gesicht, Augen an denselben Punkten.
-   s6 und s7: Leiter, Seil, Kugel, Schwein (ltr, rol, kug, sau) und Ladensaeule (pol) liegen ausserhalb von fig und blenden in extra selbst aus (Spur van, fade).
    Die Verlaeufe nbrB und nbrG stehen zusaetzlich in defs, weil der Doppelgaenger in hero_atk/assassin.js (shadeTpl) sie unter diesem Namen sucht. */
 /* BS = reine Haltung der Vorlage: den Zusatz der Angriffe (HATK.reg, merkt sich die alte als _hs) bekommt der Skin beim Einhaengen selbst, sonst liefe er doppelt */
 (() => { const HR = HR6, B = HR.FIG.assassin; if(!B) return;
@@ -60,7 +59,6 @@ const glut = (e, k = 1) => L(e, '#7d6a5e', 21 * k, .55) + L(e, KO, 14 * k) + L(e
 /* Brandloch: glimmender Ring um dunkles Futter */
 const loch = (x, y, r, a) => at(x, y, a, r, (d => L(d, '#7d6a5e', .9, .6) + L(d, KO, .62) + F(d, KOd) + L(d, GUd, .3) + L(d, GU, .17))('M-1.1 -.1 Q-.8 -.7 -.2 -.62 Q.5 -.95 .9 -.4 Q1.25 .1 .7 .45 Q.3 .8 -.2 .6 Q-.9 .7 -1.1 -.1Z'));
 const riss = d => L(d, KO, 3.6) + L(d, GU, 1.7) + L(d, GUl, .7);
-const tuch = (vor, e, nach, f, x = '', k = 1) => form(vor + e.replace(/^M\S+ \S+/, '') + nach, f, x + glut(e, k), 2.3);
 /* Bahn: Saumlinie A-Z, vor = Weg zum Punkt A, nach = Weg zurueck */
 const bahn = (start, hin, A, Z, k, h, s, her, f, x, w) => { const b = biss(A, Z, k, h, s), e = `M${A[0]} ${A[1]}${b}`; return form(`${start} ${hin} ${A[0]} ${A[1]}${b} ${her}Z`, f, x + glut(e, w), 2.3); };
 const OP = 'M61 75.4 Q49 61 53.6 44 Q59.6 29.6 75.4 23.4 L73 18.4 L76 14 L73.6 6.8 L79.8 13 L78.8 17.4 L83.4 21.4 Q97.6 32 100 49 Q101 64 91.4 75.4 Q75 81 61 75.4Z';
@@ -357,7 +355,7 @@ skin('assassin_s4', () => bau('nb4', opt), {clips:{death:tod, whet:{...B.clips.w
    Lose Teile: fu0/fu1 Fuehler, sf0/sf1 Schaufluegel (Drohgebaerde), ko* Blattkokon (nur Tod).
    Tod: er faltet die Klingen wie zum Gebet, die Fluegel schliessen sich um ihn zu einem Blatt, die Augen verloeschen im Spalt, das Blatt welkt
    ===================================================================================================================== */
-{ const G0 = '#12301f', G1 = '#1f5a2c', G2 = '#3f9436', G3 = '#74c243', G4 = '#c3ec7a', GO = '#f2b632', GOl = '#ffe696', GOd = '#97600f', RO = '#e8487e', ROl = '#ffa9c0', ROd = '#8c1c4c', DK = '#2c1c33', DKl = '#5c3f66', CR = '#f5f0cf';
+{ const G0 = '#12301f', G1 = '#1f5a2c', G2 = '#3f9436', G3 = '#74c243', G4 = '#c3ec7a', GO = '#f2b632', GOl = '#ffe696', GOd = '#97600f', RO = '#e8487e', ROd = '#8c1c4c', DK = '#2c1c33', DKl = '#5c3f66';
 /* Blatt von A nach Z: Rand rechts/links gebaucht, Mittelrippe, wenige Seitenadern; quadratische Kurven */
 const blatt = (d, f, rippe, adern, schatten, sw = 2.3) => form(d, f, (schatten ? F(schatten, G0, .42) : '') + L(adern, G1, 1.6, .75) + L(rippe, G1, 4) + L(rippe, G4, 2), sw);
 const AL = 'M73 53 Q71.4 33 57 26.6 Q42 23.4 39.4 38 Q39.4 55 53.6 61.6 Q67.6 65.4 73 53Z', AR = 'M84.6 52.4 Q86.4 32.4 98.6 26 Q110.6 23 111.4 36.6 Q110 53.4 98 60.6 Q87.4 64.4 84.6 52.4Z';
@@ -428,266 +426,13 @@ skin('assassin_s5', () => bau('nb5', opt), {clips:{death:tod, whet:{...B.clips.w
     for(let i = 0; i < 20; i++){ const F0 = FALL[i]; if(!F0){ T['sm' + i] = {op:0}; continue; } const t = e01((z - 3.3 - i * .16) / (.9 + .1 * i)), y = F0[1] + ([153.6, 154.4, 157, 156][i] - F0[1]) * t; T['sm' + i] = {p:[0, 0], P:[F0[0] + F0[2] * -14 * t * (i % 2 ? 1 : 1) + 7 * Math.sin(t * 9 + i) * (1 - t), y], a:F0[2] * 180 * t + (1 - t) * 40 + 6 * i, sx:.62, sy:.62 * (.55 + .45 * Math.abs(Math.cos(t * 9.4))), op:t > 0 ? 1 : 0}; }
   }}); }
 
-/* ---------- Gemeinsames von 6 und 7: zum ersten Mal ist das Gesicht zu sehen (helle Haut, dieselben schmalen eisblauen Augen an denselben Punkten, blauschwarzes Haar) ---------- */
 const HA = {h:'#f6cfae', m:'#e9b48d', d:'#c4835f', t:'#8f5340', haar:'#262d4c', haarL:'#5570b8', haarD:'#12152a'};
-/* Auge: Mandel mit kraeftigem Oberlid, eisblaue Iris */
-const blick = r => EY.map(([x, y], i) => { const m = i ? 1 : -1, X = d => n(x + d * m), f = `M${X(-6.6)} ${n(y + 2.4)} Q${X(-2)} ${n(y - 3.8)} ${X(6)} ${n(y - 4.2)} Q${X(5)} ${n(y + 2.6)} ${X(-.6)} ${n(y + 3.9)} Q${X(-4)} ${n(y + 4.2)} ${X(-6.6)} ${n(y + 2.4)}Z`;
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#ID_G)"/>` + form(f, '#f2fbff', C(x + .7, y, 3.5, '#1f7fe0') + C(x + .7, y + .3, 2.5, '#5cc4ff') + C(x + .9, y, 1.4, '#0a1838') + C(x - .1, y - 1.2, .8, '#fff'), 0) + L(`M${X(-6.8)} ${n(y + 2.6)} Q${X(-2)} ${n(y - 4)} ${X(6.4)} ${n(y - 4.6)}`, LN, 2.2) + L(`M${X(-5)} ${n(y + 4)} Q${X(1)} ${n(y + 4.6)} ${X(5)} ${n(y + .6)}`, LN, 1, .75); }).join('');
-const zu = EY.map(([x, y], i) => { const m = i ? 1 : -1, X = d => n(x + d * m); return `<ellipse cx="${n(x)}" cy="${n(y)}" rx="8" ry="5.6" fill="${HA.h}"/>` + L(`M${X(-6.4)} ${n(y + 1.4)} Q${X(0)} ${n(y + 4.4)} ${X(6)} ${n(y - .6)}`, LN, 2.2); }).join('');
 const e01 = x => Math.max(0, Math.min(1, x)), so = x => { x = e01(x); return x * x * (3 - 2 * x); }, RN = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-/* Schattenmoment: ganz weg bis auf die Augen, damit kein dunkles Gesicht durchscheint */
-const WEG = {fade:[[0, 0], [.55, 0], [1.15, 1], [2.9, 1], [3.35, 0], [4.8, 0]], bf:[[0, 0], [.6, 0], [1.2, .7], [2.9, .7], [3.3, 0], [4.8, 0]]};
-/* Klingen breiter als der Dolch der Vorlage: kommt eine Ecke unter den Boden, dreht das Handgelenk sie so weit hoch, dass sie aufliegt. ec = Ecken bei Griffmitte 0,0 */
-const auflegen = (T, s, r0, ec) => { const D = T['dag' + s], G = T['hand' + s], h = J['ha' + s], tief = a => Math.max(...ec.map(([x, y]) => HR.rot([x, y], r0 + a)[1])) + D.P[1]; if(D.op === 0 || tief(D.a) <= 157.4 || D.P[1] > 150) return;
-  const q = (((r0 + D.a) % 360) + 540) % 360 - 180, m = q >= 0 ? 1 : -1; let a = 0, b = 70; for(let i = 0; i < 9; i++){ const c = (a + b) / 2; if(tief(D.a + m * c) > 157.4) a = c; else b = c; } D.a += m * b; if(Math.hypot(D.P[0] - G.P[0], D.P[1] - G.P[1]) < 3) G.a += m * b; };
-const augenzu = T => { T.eyes.op *= 1 - T.lid.op; };
-
-/* =====================================================================================================================
-   6 Thema: Soot Yourself. Schornsteinfeger: Zylinder mit Kleeblatt, schwarze Jacke mit zwei Reihen Goldknoepfe, weisse Hose, dicker roter Schal vor dem Mund (er bleibt der, den keiner erkennt), Leiter und Kehrleine mit Eisenkugel auf dem Ruecken. Waffen: Sternbesen und Schaber.
-   Lose Teile: ltr Leiter, rol Seilschlaufen, kug Eisenkugel, bag Schalende, hut Zylinder, sau Gluecksschwein mit sak Kopf. gru fasst die Figur zusammen (Verschiebung im Tod), der Schnitt bei y = 158,8 liegt unter dem Boden und wirkt nur im Tod. ka*, bs2, hu2 nur im Tod.
-   Tod: ein Schornstein schiebt sich unter ihm aus dem Boden, er balanciert, kippt rueckwaerts hinein, steckt fest, rutscht durch; der Zylinder bleibt als Deckel liegen, es rumst, eine Russwolke, der Besen schiebt den Zylinder hoch, das Schweinchen schnuppert
-   ===================================================================================================================== */
-{ const B0 = '#0f1019', B1 = '#1d1f2c', B2 = '#33364a', B3 = '#5a607d', B4 = '#98a2c6', R0 = '#7c0f1f', R1 = '#b01a2c', R2 = '#dc2f3a', R3 = '#ff6f64', G1 = '#8a5207', G2 = '#e8a522', G3 = '#ffd968', G4 = '#fff3b8', H1 = '#7a4a22', H2 = '#c78841', H3 = '#eab76c', W1 = '#8e97b4', W2c = '#c9d0e2', W3 = '#f6f7fb', S1 = '#c8637c', S2 = '#f59cae', S3 = '#ffc6cf';
-const knopf = (x, y, r = 2.9) => C(x, y, r, G2, 1.5) + C(x - .7, y - .8, r * .42, G4);
-/* Holzstab von a nach b, Breite w */
-const holz = (a, b, w) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return at(a[0], a[1], Math.atan2(b[1] - a[1], b[0] - a[0]) / HR.R, 1, form(`M0 ${-w} H${n(l)} V${w} H0Z`, H2, F(`M-1 ${n(w * .2)} H${n(l + 1)} V${w + 2} H-1Z`, H1, .75) + L(`M2 ${n(-w * .45)} H${n(l - 2)}`, H3, w * .45), 2)); };
-const LT = [[-3, 3], [38, 118]], LB = [[17, -5], [58, 110]], auf = (g, t) => [g[0][0] + (g[1][0] - g[0][0]) * t, g[0][1] + (g[1][1] - g[0][1]) * t];
-const leiter = [.09, .25, .41, .57, .73, .89].map(t => holz(auf(LT, t), auf(LB, t), 2.3)).join('') + holz(...LT, 3.1) + holz(...LB, 3.1);
-/* Leine: drei Schlaufen ueber dem Holm, die Kugel haengt am Ende */
-const seil = d => L(d, LN, 5.4) + L(d, '#e9dcbc', 2.9) + L(d, '#a58a5c', 1, .8);
-const leine = seil('M4 24 Q-14 32 -12 50 Q-9 64 3 60 Q15 54 12 36') + seil('M5 24 Q-7 34 -6 48 Q-3 57 4 53 Q10 48 9 34');
-const hutR = 'M53 34 Q52 12 48.6 -9 Q71 -19 99 -15.4 Q98.6 8 101 29 Q78 42 53 34Z';
-const star = (() => { let o = '', N = 12; for(let i = 0; i <= N * 2; i++){ const a = (i / (N * 2) * 360 - 90) * HR.R, r = i % 2 ? 10.8 : 16.2; o += `${i ? 'L' : 'M'}${n(Math.cos(a) * r)} ${n(36 + Math.sin(a) * r)}`; } return o + 'Z'; })();
-const strahl = (r0, r1, N, o = 0) => [...Array(N)].map((_, i) => { const a = (i + o) / N * W2; return `M${n(Math.cos(a) * r0)} ${n(36 + Math.sin(a) * r0)} L${n(Math.cos(a) * r1)} ${n(36 + Math.sin(a) * r1)}`; }).join(' ');
-const besen = form('M-3.4 30 L.4 54.6 L4 30Z', '#dfe7f4', F('M.4 26 V56 H6 V26Z', W1), 1.9) + form(star, g('s'), F('M2 18 Q20 26 12 54 L2 54Z', '#3b4a68', .4) + L(strahl(6, 11, 12, .5), '#46567a', 1.5, .8) + L(strahl(8, 14, 12), '#f4f8ff', 1.3, .75), 1.8)
-  + form('M-2.7 -11 H2.7 V26 H-2.7Z', H2, F('M.4 -15 V27 H4 V-15Z', H1, .75) + L('M-1.3 -12 V24', H3, 1.2), 1.9) + C(0, 36, 5.2, G2, 1.8) + C(0, 36, 2, G1) + L('M-3 34.6 Q-2 32.6 .2 32.4', G4, 1.2) + form('M-3.4 -12.6 H3.4 V-9 H-3.4Z', G2, '', 1.6);
-const schaber = form('M-3 14 L-4.6 23 Q-5.6 33 -11.6 45.6 L10.6 47 Q6 33 4.6 23 L3 14Z', g('B'), F('M.6 12 Q2 30 4 50 H16 V12Z', '#5a6a8c', .42) + F('M-15 41.8 L15 43.6 V52 H-15Z', '#ffffff') + L('M-14 41.4 L14 43.2', '#66769a', 1.2) + part('shR', L('M-2.8 20 Q-3.6 30 -7 38', '#fff', 1.4, .9), {op:.35}), 2)
-  + form('M-2.8 -11 H2.8 V10 H-2.8Z', H2, F('M.4 -14 V11 H4 V-14Z', H1, .75) + L('M-1.3 -11 V8', H3, 1.2), 1.9) + form('M-4.6 8 H4.6 L4 16 H-4Z', G2, F('M.6 6 V18 H7 V6Z', G1, .6), 1.7) + form('M-3.4 -12.4 H3.4 V-8.8 H-3.4Z', G2, '', 1.6);
-/* Gluecksschwein, blickt nach rechts; Ursprung zwischen den Fuessen */
-const bein6 = (x, c) => form(`M${x - 2.8} -9 H${x + 2.8} L${x + 2.4} 0 H${x - 2.4}Z`, c, F(`M${x - 4} -2.6 H${x + 4} V2 H${x - 4}Z`, '#a34a63'), 1.7);
-const schwein = L('M-12 -13 Q-17.4 -14 -16.6 -18 Q-15.4 -20.6 -13.6 -18.6 Q-12.8 -16 -16 -15.4', LN, 3.6) + L('M-12 -13 Q-17.4 -14 -16.6 -18 Q-15.4 -20.6 -13.6 -18.6 Q-12.8 -16 -16 -15.4', S2, 1.7)
-  + bein6(-6.4, S1) + bein6(6, S1) + form('M-13 -12 Q-12.6 -21.6 -1 -22 Q11.4 -21.4 12 -11.6 Q11.6 -3 0 -3 Q-12.6 -3 -13 -12Z', S2, F('M-14 -9 Q0 -3.4 13 -9 V0 H-14Z', S1, .6) + L('M-9.6 -15.6 Q-6.6 -19.4 -1 -19.8', S3, 1.8) + EL(-5, -10.4, 2.6, 1.9, '#5b4a5c', 0, ' opacity=".55"'), 2.1) + bein6(-9.8, S2) + bein6(2.6, S2);
-const saukopf = form('M-6 -7 Q-9.4 -14 -5.4 -16.6 Q-1 -15.4 1 -9.6Z', S1, '', 1.8) + form('M-9 0 Q-9.6 -9.8 .4 -10 Q9.6 -9.6 9.4 0 Q8.6 8.4 0 8.4 Q-8.6 8.2 -9 0Z', S2, F('M-10 3 Q0 8.4 10 2.4 V10 H-10Z', S1, .5) + L('M-6 -4 Q-4 -7.4 -.4 -7.8', S3, 1.7), 2.1) + form('M3.6 -8.4 Q5.6 -15.6 10 -15.4 Q12.4 -11.6 8.4 -5Z', S2, F('M6.6 -8 Q7.6 -12.4 9.6 -13 Q10 -10.6 8.4 -7Z', S1), 1.8)
-  + C(-1.6, -1.8, 1.6, '#1a0f1c') + C(-2.1, -2.4, .55, '#fff') + C(6.2, -2.6, 1.5, '#1a0f1c') + C(5.8, -3.2, .5, '#fff') + form('M.8 2.6 Q.8 -1 5 -1 Q9.8 -1 9.8 2.6 Q9.6 6.2 5.2 6.2 Q1 6.2 .8 2.6Z', S3, '', 1.7) + EL(3.6, 2.6, .85, 1.3, '#8a2f4c') + EL(7, 2.6, .85, 1.3, '#8a2f4c');
-/* Kleeblatt */
-const klee = (x, y, r) => at(x, y, 12, r, [45, 135, 225, 315].map(a => at(0, 0, a, 1, form('M0 0 Q-7.4 -3.4 -5.4 -8 Q-2.8 -10.4 0 -7.4 Q2.8 -10.4 5.4 -8 Q7.4 -3.4 0 0Z', '#3fb54a', L('M0 -1 V-5.6', '#1d6e2c', 1.1), 1.7))).join(''));
-const zyl = () => form(hutR, g('z'), F('M46 -4 Q72 -13 102 -9 V-20 H46Z', B3, .5) + F('M88 -20 Q91 10 91 40 H106 V-20Z', B0, .5) + F('M50 17.6 Q76 26 103 14 V26.6 Q78 38 51 29.6Z', R1) + F('M50 17.6 Q76 26 103 14 V18.6 Q78 30 50.6 22Z', R2) + L('M49 17.4 Q76 25.6 103 13.8', LN, 1.5) + L('M60 -9 Q62 4 62.4 15.6', B4, 2.4, .7), 2.5)
-      + form('M37 38.4 Q32.4 32.6 38 28.6 Q43.6 26.4 51.8 27.6 Q76 35.6 101.4 23.4 Q108.6 20.4 113.4 23.6 Q116.6 28 111.4 32 Q97 40.6 76 42 Q51 43.6 37 38.4Z', g('j'), F('M34 35.4 Q60 41.6 84 37.6 Q102 34.6 115 26 V48 H34Z', B0, .55) + L('M40.4 32.4 Q45 30.4 51 31.4 M102.6 26.8 Q107.6 24.4 110.8 25.4', B4, 1.8, .8), 2.5) + klee(88, 20.6, .98);
-const opt = {glow:['#d9f3ff', '#6fc4ff'], auge:'#bfe9ff', klinge:[[0, '#ffffff'], [.5, '#cfd9ea'], [1, '#8496b6']], g:'#b8763a', gl:'#dc9d58',
-  defs:grad('ID_j', [[0, '#4a4f69'], [.4, B2], [1, B1]]) + grad('ID_z', [[0, B0], [.22, B2], [.42, '#4f5570'], [.62, B2], [1, B0]], 0) + grad('ID_r', [[0, '#f04a4a'], [.55, '#d02a36'], [1, R1]]) + grad('ID_w', [[0, '#ffffff'], [1, '#d3d9e9']]) + grad('ID_s', [[0, '#c4d0e4'], [1, '#7f8fae']]) + grad('ID_f', [[0, HA.m], [.3, HA.h], [1, HA.h]]) + grad('ID_l', [[0, '#b0713a'], [1, '#6d3f1e']]),
-  dunst:() => schwade('#3a3c4c'),
-  rauch:i => puff(i, '#34374c', '#565b78', '#454963', '#747b9e'),
-  cape0:'', cape2:'', cape1:'', xCape:'', hinten:part('ltr', leiter) + part('rol', leine) + part('kug', at(-6, 58, 0, 1, seil('M0 0 V24') + C(0, 33, 9.4, B2, 2.2) + F('M-8 36 Q0 42 8.4 34 Q7 42 0 42 Q-6.4 41.6 -8 36Z', B0, .7) + L('M-5.4 31 Q-4 27.6 -.6 26.8', B4, 2, .85) + form('M-3 21.6 H3 V25.4 H-3Z', G2, '', 1.5))),
-  bein:{tr:g('w'), sk:g('w'), r:[9.6, 8, 7.8, 6.8], thIn:q => L(`M${q(.86, .5)} Q${q(.8, -.1)} ${q(.9, -.6)}`, W1, 1.5, .8), shIn:q => L(`M${q(.12, .3)} Q${q(.2, -.2)} ${q(.12, -.6)}`, W1, 1.4, .7) + F(`M${q(.7, 1.4)} L${q(.7, -1.4)} L${q(1.4, -1.4)} L${q(1.4, 1.4)}Z`, W1, .35),
-    foot:(x, y) => form(`M${x - 7.4} ${y - 8} H${x + 6.4} Q${x + 7.6} ${y - 2} ${x + 13} ${y - .4} Q${x + 21} ${y + 1} ${x + 21.6} 157 H${x - 8} Q${x - 9} ${y} ${x - 7.4} ${y - 8}Z`, g('j'), F(`M${x - 12} ${y + 3.8} H${x + 24} V160 H${x - 12}Z`, B0) + L(`M${x - 10} ${y - 4.4} H${x + 9}`, B0, 1.4) + L(`M${x + 11} ${y + .8} Q${x + 15} ${y + .8} ${x + 18} ${y + 3}`, B4, 1.5, .8), 2.2)},
-  /* Jacke: eng, zwei Reihen Goldknoepfe */
-  torso:form('M43 80 Q51 70 68 70 Q86 71 90 80 Q90 97 81 113 Q61 121 43.6 112.6 Q38.6 95 43 80Z', g('j'), F('M80 68 Q86 92 74 120 H98 V68Z', B0, .5) + L('M65.4 70 Q67.6 94 63.6 118', B0, 1.9) + L('M46.4 88 Q45.4 96 47 104', B4, 1.5, .6), 2.3) + knopf(56.6, 99) + knopf(73.4, 98.6)
-    + form('M42.6 105 Q61 113 82.6 104.6 L81 112.8 Q61 121 43.4 113.2Z', g('l'), L('M45.6 108 Q53 110.8 60 111.4', '#e0a468', 1.2, .7), 2) + form('M56.6 106.6 Q63.4 108.4 70.4 106.4 L69.6 117.8 Q63.4 119.6 57 118Z', G2, F('M64 104 V122 H74 V104Z', G1, .45) + L('M59 109.4 Q61 109.8 63 109.8', G4, 1.3), 1.9) + L('M60.6 112.8 H66.4', '#5a3208', 2.2),
-  sk0:form('M44.6 105 Q38 113 33 124 Q41 130 52.6 129.4 Q59 121 61 111.6Z', g('j'), F('M52 104 Q50 124 40 140 H66 V104Z', B0, .45) + L('M44.6 110 Q39.6 116 36.8 122.6', B4, 1.6, .65), 2.3) + knopf(54, 120.4),
-  sk1:form('M65 111.6 Q75 111 82.6 106.6 Q90 114 93.6 124.6 Q85 129.6 75 128.4 Q69 121 65 111.6Z', g('j'), F('M82 104 Q90 120 88 138 H100 V104Z', B0, .45), 2.3) + knopf(74, 119.6),
-  /* Schalende: haengt vorn rechts herunter, Fransen */
-  bag:form('M78 84 L95 83 Q94 100 97.4 116 L93.6 122.6 L91 118.4 L87.4 124 L84.6 119 L80.6 123 L80 116.6 Q80.6 99 78 84Z', g('r'), F('M88 80 Q87 102 90 126 H100 V80Z', R0, .4) + L('M76 107 L98 106 M76 112.2 L98 111.4', '#fff', 2.1, .95) + L('M81.6 90 Q82.6 97 82.2 103', R3, 1.6, .7), 2.2),
-  arm:(a, b, s) => seg(a, b, 8.6, 7.4, B2, {sh:s === 'L' ? 1 : 0, so:.3, in:q => L(`M${q(.1, s === 'L' ? -.55 : .55)} L${q(.8, s === 'L' ? -.55 : .55)}`, B4, 1.5, .6)}),
-  fore:(a, b, s) => seg(a, b, 7.6, 6.4, B2, {join:1, sh:s === 'R' ? -1 : 1, so:.26, in:q => L(`M${q(.04, s === 'L' ? -.5 : .5)} L${q(.42, s === 'L' ? -.5 : .5)}`, B4, 1.4, .55) + F(`M${q(.5, 1.5)} L${q(.56, -1.5)} L${q(1.6, -1.5)} L${q(1.6, 1.5)}Z`, '#b8763a') + sd(`M${q(.5, .1 * (s === 'R' ? -1 : 1))} L${q(.5, s === 'R' ? -1.5 : 1.5)} L${q(1.6, s === 'R' ? -1.5 : 1.5)} L${q(1.6, .1 * (s === 'R' ? -1 : 1))}Z`, .24) + L(`M${q(.5, 1.4)} L${q(.56, -1.4)}`, LN, 1.7)}),
-  /* Lederpolster auf der Schulter, wo sonst die Leiter liegt */
-  lob:(q, s) => form(`M${q(-9, -7)} Q${q(-1, -13)} ${q(9, -12)} Q${q(17, -9)} ${q(17.4, 0)} Q${q(17, 9)} ${q(9, 12)} Q${q(-4, 13)} ${q(-9, 8)} Q${q(-13, 1)} ${q(-9, -7)}Z`, g('l'), F(`M${q(-14, 2)} Q${q(4, 6)} ${q(20, 1)} L${q(20, 16)} L${q(-14, 16)}Z`, '#3c1f0e', .45) + L(`M${q(12.4, -8)} Q${q(13.6, 0)} ${q(12, 8)}`, '#f0c48c', 1.3, .8) + L(`M${q(-3, -8.6)} Q${q(3, -9.6)} ${q(8, -8.6)}`, '#f0c48c', 1.6, .7), 2.3),
-  /* Schalrolle um den Hals */
-  mant:form('M37.6 81 Q36 72 46 68 Q68 63 92 67 Q103 72 100.6 82 Q96 92 82 93.4 Q62 96.6 47 92 Q39.4 88.6 37.6 81Z', g('r'), F('M36 82.6 Q58 92 80 88.6 Q95 86 103 76 V104 H36Z', R0, .5) + L('M42 79 Q44 74 51 71.6', R3, 1.9, .75) + L('M51 92.6 Q58 87 59.6 80', R0, 1.8, .8), 2.4),
-  head:
-    /* Hinterkopf, Ohr, Gesicht */
-    form('M44 34 Q36 48 42 64 Q46 70 54 73 L62 40Z', HA.haar, L('M44.6 44 Q42.4 54 47 63 M50 44 Q48 54 51 64', HA.haarL, 1.7, .7), 2.3)
-    + form('M54 36 H102.6 Q105 47 102.6 56 Q100 70 93 78 L62 78 Q54 66 53 54Z', g('f'), F('M50 34 H106 V39 Q80 47 52 42.6Z', HA.m, .75) + F('M53 56 Q58 66 66 74 H54Z', HA.m, .8), 2.3)
-    + form('M54.6 46 Q46.4 43.6 46.4 51.4 Q47 60 55 60Z', HA.h, L('M52.6 49.6 Q49.4 49.4 50.4 53.4 Q51 55.6 53 56', HA.d, 1.4), 2) + P('M51.6 38 H60.4 Q60 48 56.4 55 Q54.4 47 51.6 38Z', HA.haar, 1.3)
-    + part('eyes', blick(7)) + part('lid', zu, hid) + P('M60.4 45.4 Q61 41.6 66 42.4 Q73 43.8 77 48.4 Q74.6 49.4 72 47.8 Q66.6 45.4 60.4 45.4Z', HA.haar, 1.5) + P('M98.4 44 Q97.8 40.4 93 41.4 Q86.4 43 82.4 47.8 Q84.6 48.8 87 47.2 Q92 44.4 98.4 44Z', HA.haar, 1.5)
-    + L('M82.8 55 Q84 58 85 60 Q83.6 62.4 80.6 62', HA.t, 1.5) + EL(62.4, 59.4, 3.4, 2, '#6b5a5e', 0, ' opacity=".5"') + EL(94.6, 58.6, 2.4, 1.5, '#6b5a5e', 0, ' opacity=".42"')
-    /* Schal vor dem Mund */
-    + form('M50.6 62.6 Q64 69.6 78 65.4 Q82.6 63.8 86.4 65 Q96 66 103 60 Q105.4 71 99.4 80 Q91 91 76 90.6 Q60 90 52.6 79.6 Q48.6 71 50.6 62.6Z', g('r'), F('M92 60 Q95 76 82 93 H108 V58Z', R0, .4) + F('M49 77 Q62 88 80 86.6 L78 93 H50Z', R0, .35) + L('M55.6 69.4 Q66 74 78 71', R3, 2, .8) + L('M54 76 Q66 82.4 82 79.4 M100 68 Q94 73.6 87 74.6', R0, 1.8, .75) + part('grin', L('M64 74.6 Q80 86 97 71.4', R0, 3.4) + L('M63.6 72.6 Q62.6 75 64.6 77 M97.6 69 Q99.4 71 98 74', R0, 2.6) + L('M66 73.4 Q80 82 94 71.6', R3, 1.4, .8), hid), 2.4)
-    /* Zylinder */
-    + form('M50 41 Q47 25 62 21 Q82 15 98 21 Q105.6 27 103.4 38 Q92 34 80 37.6 Q64 41 50 41Z', HA.haar, L('M56 34 Q60 25 72 23', HA.haarL, 1.8, .7), 2)
-    + part('hut', zyl()),
-  deye:blick(12), dolch:id => id === 'L' ? besen : schaber, fetzen:''};
-
-/* ---------- Tod: der Schornstein ---------- */
-const KX = 58, ZI = ['#c9674b', '#a8472f', '#8a3423'], ziegel = [[0, 0, 26], [28, 0, 40], [-12, 15, 24], [14, 15, 28], [44, 15, 24], [0, 30, 26], [28, 30, 40], [-12, 45, 24], [14, 45, 28], [44, 45, 24]];
-const schlot = form('M29 100 H87 V157.2 Q58 158.4 29 157.2Z', '#5b1f18', ziegel.map(([x, y, w], i) => `<rect x="${29 + x}" y="${103 + y}" width="${w}" height="13" rx="1.6" fill="${ZI[[0, 1, 1, 0, 1, 1, 0, 0, 1, 2][i]]}"/>`).join('') + L('M31 104.6 H53 M59 104.6 H84 M45 119.6 H69 M59 134.6 H84', '#ea9a7c', 1.5, .7) + F('M74 98 V168 H90 V98Z', '#2a0c12', .4) + F('M27 98 H90 V108 Q80 113 74 108 Q66 117 58 109 Q48 114 42 108 Q34 111 27 107Z', '#1a1018', .55), 2.4)
-  + form('M22 91 Q58 100 94 91 L92.6 102.6 Q58 109 23.4 102.6Z', '#b9b3bd', F('M78 88 V108 H96 V88Z', '#4a4456', .5) + F('M20 99 Q58 106 96 99 V110 H20Z', '#5f586b', .7) + L('M26 95.4 Q40 98.6 56 98.6', '#fff', 1.6, .7), 2.3);
-const stiel = form('M56 60 H61 V150 H56Z', H2, F('M58.8 58 V152 H63 V58Z', H1, .75) + L('M57.4 66 V146', H3, 1.2), 2) + at(58.5, 20, 0, 1, form(star, g('s'), F('M2 18 Q20 26 12 54 L2 54Z', '#3b4a68', .4) + L(strahl(6, 11, 12, .5), '#46567a', 1.5, .8) + L(strahl(8, 14, 12), '#f4f8ff', 1.3, .75), 1.8) + C(0, 36, 5.2, G2, 1.8) + C(0, 36, 2, G1));
-opt.xVor = part('sau', at(122, 157, 0, 1, schwein + part('sak', at(9, -17, 0, 1, saukopf))));
-const TD = B.clips.death, zeig = (x, y) => [x, y];
-/* Handlagen als Punkt im Bild, solange der Rumpf aufrecht steht */
-const tod = {D:5.4, hold:true, calm:[[0, 0], [.9, 1]], ev:[[.62, 'thud'], [1.62, 'whoosh'], [1.86, 'thunk'], [2.5, 'whoosh'], [2.72, 'thud'], [2.95, 'thunk'], [3.2, 'smoke'], [3.24, 'thud']], tr:{
-  hx:[[0, 0], [.16, -6, 'o'], [.42, -2], [.62, 0], [.84, -2, 'o'], [1.1, 3], [1.34, -4], [1.5, 0], [1.66, -2, 'o'], [1.88, -2, 'i'], [5.4, -2]],
-  hy:[[0, 0], [.16, -1, 'o'], [.42, 5], [.6, 6], [.76, -20, 'o'], [.9, -12, 'i'], [1.1, -14], [1.34, -12], [1.48, -8], [1.66, -36, 'o'], [1.88, 17, 'i'], [1.96, 11, 'o'], [2.06, 14], [5.4, 14]],
-  tw:[[0, 0], [.16, -13, 'o'], [.42, 4], [.6, 5], [.8, -5], [1.08, 11, 's'], [1.36, -13, 's'], [1.5, -8], [1.66, -9], [1.9, 0], [2.06, 4], [2.2, -5], [2.34, 4], [2.46, 0], [5.4, 0]],
-  hd:[[0, 0], [.16, -14, 'o'], [.42, 12], [.6, 13], [.8, -8, 'o'], [1.08, 9, 's'], [1.36, -10, 's'], [1.66, -4], [1.9, 9, 'i'], [2.02, -2], [2.2, 7], [2.34, -7], [2.46, 0], [5.4, 0]],
-  frx:[[0, 0], [.6, 0], [.76, 8, 'o'], [1.1, 13], [1.36, 4], [1.5, 8], [1.66, -6, 'o'], [1.88, -8], [5.4, -8]], fry:[[0, 0], [.6, 0], [.76, -26, 'o'], [.9, -19, 'i'], [1.1, -26], [1.36, -16], [1.5, -20], [1.66, -84, 'o'], [1.88, -64, 'i'], [2.06, -64], [2.18, -72], [2.32, -62], [2.46, -68], [5.4, -68]], fra:[[0, 0], [.6, 0], [.8, 20], [1.1, -6], [1.36, 24], [1.5, 0], [1.66, -96, 'o'], [1.9, -120], [2.12, -140], [2.28, -112], [2.44, -130], [5.4, -130]],
-  flx:[[0, 0], [.6, 0], [.76, -4, 'o'], [1.1, -9], [1.36, 3], [1.5, -2], [1.66, 18, 'o'], [1.88, 13], [5.4, 13]], fly:[[0, 0], [.6, 0], [.76, -24, 'o'], [.9, -18, 'i'], [1.1, -15], [1.36, -26], [1.5, -20], [1.66, -86, 'o'], [1.88, -71, 'i'], [2.06, -72], [2.18, -66], [2.32, -78], [2.46, -73], [5.4, -73]], fla:[[0, 0], [.6, 0], [.8, 10], [1.1, 26], [1.36, -8], [1.5, 0], [1.66, -50, 'o'], [1.9, -34], [2.12, -20], [2.28, -46], [2.44, -30], [5.4, -30]],
-  rx:[[0, 0], [.16, -4, 'o'], [.42, 0], [.6, 0], [.8, -9], [1.08, 2, 's'], [1.36, -8, 's'], [1.66, -2], [1.9, 7], [2.46, 9], [5.4, 9]], ry:[[0, 0], [.16, -12, 'o'], [.42, -2], [.6, 0], [.8, -26], [1.08, -6, 's'], [1.36, -34, 's'], [1.66, -44], [1.9, -60], [2.12, -54], [2.28, -66], [2.46, -62], [5.4, -62]], ra:[[0, 0], [.16, 24], [.6, 0], [.8, 60], [1.08, 14, 's'], [1.36, 76, 's'], [1.66, 104], [1.9, 122], [2.46, 128], [5.4, 128]],
-  lx:[[0, 0], [.16, 6, 'o'], [.42, 2], [.8, 5], [1.08, 1, 's'], [1.36, 7, 's'], [1.66, 4], [1.9, -3], [2.46, -5], [5.4, -5]], ly:[[0, 0], [.16, -14, 'o'], [.42, 2], [.6, 4], [.8, -14], [1.08, -30, 's'], [1.36, -4, 's'], [1.66, -10], [1.9, -26], [2.12, -34], [2.28, -22], [2.46, -30], [5.4, -30]], la:[[0, 0], [.16, -20, 'o'], [.6, 4], [.8, -10], [1.08, -34, 's'], [1.36, 24, 's'], [1.66, 0], [2.46, -14], [5.4, -14]],
-  nar:[[0, 0], [.1, -1.2], [.5, 0], [.7, -1.4], [2.46, -1.2], [5.4, 0]], eoff:0, fade:0, bf:0, deye:0, smk:0, moff:[[0, 0], [.6, 0], [.7, 1], [5.4, 1]], hua:[[0, 0], [.6, 0], [.78, -5], [1.08, 6], [1.36, -6], [1.7, 0]], huy:[[0, 0], [.6, 0], [.78, 7, 'o'], [.92, 0, 'i'], [1.6, 0], [1.76, 8, 'o'], [1.9, 0, 'i']], dth:1, zt:[[0, 0], [5.4, 5.4, 'l']],
-  /* Schweinchen: springt beim Beben auf, bei der Wolke zurueck, trippelt dann heran und schnuppert nach oben */
-  say:[[0, 0], [.3, 0], [.4, 3, 'o'], [.5, 0, 'i'], [.62, 0], [.76, 11, 'o'], [.92, 0, 'i'], [3.2, 0], [3.34, 10, 'o'], [3.5, 0, 'i'], [3.86, 0], [3.94, 2], [4.02, 0], [4.1, 2], [4.18, 0], [4.26, 2], [4.34, 0], [5.4, 0]], sax:[[0, 0], [3.2, 0], [3.5, 5, 'o'], [3.86, 5], [4.34, -10, 'l'], [5.4, -10]], sas:[[0, 1], [3.54, 1], [3.6, .5], [3.61, -.5, 'h'], [3.68, -1], [5.4, -1]], saa:[[0, 0], [.62, 0], [.76, -10], [.92, 0], [3.2, 0], [3.34, -12], [3.5, 0], [5.4, 0]], ska:[[0, 0], [.7, -14], [1.6, -20], [2.6, -14], [3.1, -8], [3.34, -24], [3.8, -4], [4.34, 0], [4.6, -30, 's'], [4.72, -24], [4.84, -31], [4.96, -25], [5.08, -31], [5.4, -29]]}};
-const STO = 2.46, BU = 3.2;
-const ganz = () => { const s0 = bau('nb6', opt), vorn = o => part(o, 'x'); return s0.replace(/<g data-hp="?fig"?[^>]*>/, m => `<clipPath id="nb6S"><path d="M-300 -300 H460 V158.8 H-300Z"/></clipPath>` + opt.hinten.replace(/ID_/g, 'nb6') + '<g clip-path="url(#nb6S)">' + part('kaB', schlot + EL(KX, 91.6, 30, 5.6, '#0b0709', 2), hid) + (z => z.slice(0, z.lastIndexOf('</g>')))(part('gru', '')) + m)
-  .replace(/<g data-hp="?scrap"?[^>]*><\/g>/, () => '</g>' + part('bs2', stiel.replace(/ID_/g, 'nb6'), hid) + part('kaF', schlot, hid) + '</g>' + part('hu2', zyl().replace(/ID_/g, 'nb6'), hid)); };
-skin('assassin_s6', ganz, {clips:{death:tod,
-  whet:{...B.clips.whet, tr:{...B.clips.whet.tr, hua:[[0, 0], [.9, 3], [2.4, 4], [2.62, -5, 'o'], [3.4, -3], [4.4, 0]], ska:[[0, 0], [.9, -14], [2.4, -16], [2.6, -26, 'o'], [3.4, -16], [4.2, 0]], say:[[0, 0], [2.46, 0], [2.6, 5, 'o'], [2.76, 0, 'i'], [4.6, 0]]}},
-  twirl:{...B.clips.twirl, tr:{...B.clips.twirl.tr, huy:[[0, 0], [.6, 0], [.9, 7, 'o'], [1.2, 0, 'i'], [3.6, 0]], hua:[[0, 0], [.6, 0], [.9, -7, 'o'], [1.2, 2, 'i'], [1.4, 0], [3.6, 0]], ska:[[0, 0], [.7, -8], [1.1, -30], [1.6, -14], [2.2, -20], [3.2, 0]]}},
-  /* er verschwindet im Russ, das Schweinchen bleibt sitzen und verraet ihn */
-  shade:{...B.clips.shade, tr:{...B.clips.shade.tr, ...WEG, sbl:1, ska:[[0, 0], [.6, -6], [1.2, -20], [1.7, -20], [2.1, 8, 's'], [2.5, 8], [2.9, -20, 's'], [3.5, -24], [4.4, 0]], say:[[0, 0], [3.1, 0], [3.24, 6, 'o'], [3.4, 0, 'i'], [4.8, 0]], sax:[[0, 0], [4.8, 0]]}}},
-  lag:{wehe:{src:c => (c.hx || 0) * 1.1 + (c.tw || 0) * .8, w:5.4, z:.26, g:1.3}},
-  extra(T, c, v){ augenzu(T); if(!v('dth')){ auflegen(T, 'R', RR, [[-11.6, 45.6], [10.6, 47]]); auflegen(T, 'L', RL, [[-15, 38], [15, 38], [0, 54], [-10, 48], [10, 48]]); }
-    const p = c.ph * W2, H = T.torso, w = kl(v('wehe'), 16), z = v('zt'), da = v('van') > .5 ? 0 : T.fig.op;
-    T.ltr = {p:[48, 96], P:on(H, [48, 96]), a:H.a, op:da}; T.rol = {p:[5, 24], P:on(T.ltr, [5, 24]), a:H.a * .5 + w * .3 + .8 * Math.sin(p - .8), op:da}; T.kug = {p:[-6, 58], P:on(T.rol, [-6, 58]), a:H.a * .2 + w * 1.1 + 2.6 * Math.sin(p - 1.2), op:da};
-    T.bag = {p:[86, 88], P:on(H, [86, 88]), a:H.a * .4 - w * .7 + 1.8 * Math.sin(p - 1.4)}; T.hut = {p:[78, 36], P:[78, 36 - v('huy')], a:v('hua'), op:1};
-    /* bei Treffern huepft das Schweinchen erschrocken; huscht er durch den Schatten, nimmt er es mit */
-    const er = v('dth') ? 0 : kl(Math.max(0, -H.a - 5) * .7, 6); /* kommt eine Waffe tief ueber ihm vorbei, duckt es sich */
-    const du = v('dth') ? 0 : Math.max(...[[T.dagL, [127.8, 36]], [T.dagR, [-4, 149]]].map(([t, q]) => { const [x, y] = on(t, q); return so((y - 88) / 24) * so((x - 88) / 14) * t.op; }));
-    T.sau = {p:[122, 157], P:[122 + v('sax') + 3 * du, 157 - v('say') - er], a:v('saa') - er, sx:(v('sas') || 1) * (1 + .1 * du), sy:1 - .4 * du, op:v('sbl') ? 1 : v('van') > .5 ? 0 : Math.max(0, 1 - Math.max(v('fade'), v('bf')))}; T.sak = {p:[6, -15], P:[6, -15 + .5 * Math.sin(p)], a:-2 + 2 * Math.sin(p + 1) + v('ska')};
-    T.gru = {op:1}; for(const k of ['kaB', 'kaF', 'bs2', 'hu2']) T[k] = {op:0}; if(!v('dth')) return;
-    /* Schornstein: schiesst aus dem Boden, bebt beim Steckenbleiben und beim Rumsen */
-    const hoch = HR.val([[0, 76], [.58, 76], [.76, -7, 'o'], [.88, 0], [5.4, 0]], z), st = (t0, k, f) => z > t0 ? k * Math.exp(-6 * (z - t0)) * Math.sin(f * (z - t0)) : 0, beb = (z > .3 && z < .58 ? .8 * Math.sin(z * 70) : 0) + st(1.86, 2.4, 30) + st(2.72, 2.6, 34) + st(2.95, 3.4, 38) + st(BU, 4, 34), bau6 = z > 2.7 && z < 3.3 ? .05 * Math.max(0, Math.sin((z - 2.7) * 13)) : 0;
-    const K0 = {p:[KX, 160], P:[KX + (z > .9 ? beb : 0), 160 + Math.max(0, hoch)], a:(z > .9 ? beb : 0) * .5, sx:1 + bau6, sy:1 - bau6 * .8 - Math.min(0, hoch) / 68, op:z > .3 ? 1 : 0}, drin = z >= 1.66; T.kaB = K0; T.kaF = {...K0, op:drin ? 1 : 0};
-    /* Rutschpartie: erst klemmt er, dann saugt es ihn nach unten; Teile unter dem Rand verdeckt die Vorderwand */
-    const u = e01((z - STO) / .24), d = 96 * u * u; T.gru = {p:[KX, 94], P:[KX, 94 + d], a:0, sx:1 - .4 * so((z - STO) / .12) - .12 * so((z - 1.7) / .16), sy:1, op:u >= 1 ? 0 : 1};
-    if(z > 1.84) for(const k of ['bag', 'sk0', 'sk1', 'thighR', 'thighL']) T[k].op = 0;
-    /* Leiter loest sich beim Hochschiessen und lehnt danach am Schornstein */
-    if(z > .62){ const q = e01((z - .62) / .44), e = q * q, A = T.ltr, ZP = [6, 137], w9 = z > 1.06 ? 5 * Math.exp(-6 * (z - 1.06)) * Math.sin(20 * (z - 1.06)) : 0; T.ltr = {p:[48, 96], P:[A.P[0] + (ZP[0] - A.P[0]) * q, A.P[1] + (ZP[1] - A.P[1]) * e - 26 * 4 * q * (1 - q) * .5], a:A.a * (1 - q) + 34 * e - Math.abs(w9) * .8, op:1}; T.rol.P = on(T.ltr, [5, 24]); T.rol.a = 6 * w9 * .3; T.kug.P = on(T.rol, [-6, 58]); T.kug.a = w9 * 2 + 1.6 * Math.sin(p) * e; }
-    /* Zylinder: zu breit fuer die Oeffnung, bleibt als Deckel liegen, klappert, der Besen schiebt ihn hoch */
-    if(z >= STO){ const h = on(T.head, [76, 36]), y0 = h[1] + d, lie = Math.min(y0, 87), kl9 = z > 2.7 && z < BU ? 3 * Math.abs(Math.sin((z - 2.7) * 21)) : 0, auf9 = z > BU ? HR.val([[BU, 0], [BU + .24, 60, 'o'], [BU + .44, 49, 'q'], [BU + .6, 53], [BU + .8, 51.5], [5.4, 51.5]], z) : 0, wk = z > BU ? 7 * Math.exp(-2.6 * (z - BU - .1)) * Math.sin(11 * (z - BU)) + 1.6 * Math.sin((z - BU) * 2.2) : 0;
-      T.hut.op = 0; T.hu2 = {p:[76, 36], P:[h[0] * (1 - u) + KX * u + (auf9 ? 1.4 * wk * .5 : 0), lie - kl9 - auf9 - (auf9 ? 8 * Math.sin(Math.PI * e01((z - BU) / .44)) : 0)], a:(T.head.a) * (1 - u) + (kl9 ? 4 * Math.sin((z - 2.7) * 21) : 0) + (auf9 ? 7 * so((z - BU) / .5) + wk : 0), sx:1 - .1 * u, op:1};
-      T.bs2 = {p:[58.5, 150], P:[58.5, 150 + 51.5 - Math.min(auf9, 60) - 12], a:auf9 ? wk * .45 + 1.5 : 0, op:auf9 > 2 ? 1 : 0}; }
-    /* Staub beim Durchbruch, dann die grosse Wolke aus dem Schlot */
-    for(let i = 0; i < 20; i++){ const a = i < 6, t0 = a ? .58 + (i % 3) * .03 : i < 9 ? 2.74 + (i - 6) * .16 : BU + (i - 9) * .022, D9 = a ? .7 : i < 9 ? .6 : 1.25 + .5 * RN(i, 1), t = (z - t0) / D9, e = 1 - (1 - e01(t)) ** 2.6, r = k => RN(i, k), s = i % 2 ? 1 : -1;
-      const P9 = a ? [KX + s * (26 + 26 * r(2) * e), 153 - 12 * r(3) * e] : i < 9 ? [KX + s * (30 + 14 * e), 88 - 16 * e] : [KX + s * (8 + 46 * r(2)) * e, 86 - (26 + 66 * r(3)) * e]; T['sm' + i] = {p:[0, 0], P:P9, a:(r(5) - .5) * 80 * e, sx:(a ? .3 : i < 9 ? .24 : .5) + (a ? .4 : i < 9 ? .3 : 1.15) * e * (.7 + .5 * r(4)), sy:(a ? .3 : i < 9 ? .24 : .5) + (a ? .35 : i < 9 ? .3 : 1.05) * e * (.7 + .5 * r(4)), op:t > 0 && t < 1 ? Math.min(1, (1 - t) * 2.2) : 0}; }
-  }}); }
-
-/* =====================================================================================================================
-   7 Thema: Just a Little Off the Top. Barbier: hohe Tolle, gezwirbelter Schnurrbart, weisse Barbierjacke mit Seitenknoepfen, gestreiftes Handtuch um den Hals, auf dem Ruecken die drehende Barbiersaeule. Waffen: offenes Rasiermesser und grosse Schere, am Guertel der Rasierpinsel.
-   Lose Teile: pol Saeule mit str laufenden Streifen, scA/scB Scherenhaelften, brL/brR Bartenden, wir Wirbel an der Tolle. gru fasst Figur und Stuhl zusammen (Drehen, Kippen im Tod). st*, sei, sc2, ra2, tu, sfa, wi2 nur im Tod.
-   Tod: Schaum im Gesicht, er tritt auf die Seife, faellt in den heranrollenden Friseurstuhl, der dreht sich, kippt nach hinten, das heisse Handtuch klappt ihm auf die Augen; die hochgeworfene Schere kommt zurueck und schneidet den Wirbel ab
-   ===================================================================================================================== */
-{ const W0 = '#7f8bb0', W1 = '#b4bfd9', W2c = '#dfe5f2', W3 = '#ffffff', N0 = '#0f1630', N1 = '#1d2a55', N2 = '#2c4286', N3 = '#4b69bd', R0 = '#7c0f1f', R1 = '#c02334', R2 = '#e8384a', R3 = '#ff8580', G1 = '#8a5207', G2 = '#e8a522', G3 = '#ffd968', G4 = '#fff3b8', T1 = '#3a4160', T2 = '#59628a', T3 = '#8b95bd';
-/* Saeule: gerade gezeichnet um 0,0 (oben -58, unten 58), Streifen laufen in str nach unten, Periode 44 */
-const PO = [22, 50], PA = -11;
-const streif = [...Array(5)].map((_, i) => { const y = -88 + i * 44, b = (o, c) => F(`M-14 ${y + o + 14} L14 ${y + o - 6} V${y + o + 5} L-14 ${y + o + 25}Z`, c); return b(0, R2) + b(22, N2); }).join('');
-const saeule = form('M-11 -42 H11 V46 H-11Z', W3, part('str', streif) + F('M5 -44 V48 H13 V-44Z', N0, .3) + F('M-13 -44 V48 H-9 V-44Z', N0, .16) + L('M-5.4 -36 V38', '#fff', 2.6, .75), 2.3)
-  + form('M-12.6 22 H12.6 V30.4 H-12.6Z', '#7a4a2a', F('M4 20 V33 H15 V20Z', '#2a140a', .45) + L('M-9.6 24.4 H1', '#d79a62', 1.3, .8), 2) + form('M-4.6 20.6 H4 V31.8 H-4.6Z', G2, F('M-1.8 23.8 H1.4 V28.6 H-1.8Z', '#5a3208') + L('M-3 22.4 H1', G4, 1.1), 1.7)
-  + form('M-13.6 -50 H13.6 L12.4 -40.6 H-12.4Z', g('c'), F('M4 -52 V-38 H16 V-52Z', N0, .35) + L('M-9 -47.6 H-2', '#fff', 1.6, .8), 2.2) + form('M-10 -50 Q-9.6 -61.6 0 -62 Q9.6 -61.6 10 -50Z', g('c'), F('M3 -64 Q8 -56 6 -48 H14 V-64Z', N0, .35) + L('M-6 -53.6 Q-5 -58 -1 -58.8', '#fff', 1.8, .85), 2.2) + form('M-13.6 45 H13.6 L10 56 H-10Z', g('c'), F('M4 42 V58 H16 V42Z', N0, .35), 2.2);
-/* Schere: zwei Haelften um die Schraube bei 0,14 */
-const haelfte = m => { const X = v => n(v * m); return L(`M${X(.4)} 14 Q${X(-1.4)} 2 ${X(-5.4)} -7`, LN, 6.2) + `<circle cx="${X(-7)}" cy="-13" r="5.6" fill="none" stroke="${LN}" stroke-width="6"/>` + L(`M${X(.4)} 14 Q${X(-1.4)} 2 ${X(-5.4)} -7`, G2, 2.8) + `<circle cx="${X(-7)}" cy="-13" r="5.6" fill="none" stroke="${G2}" stroke-width="2.6"/>` + L(`M${X(-11.4)} -14.6 Q${X(-10.4)} -17.6 ${X(-7.4)} -17.8`, G4, 1.3, .9)
-  + form(`M${X(-3.4)} 9 Q${X(-1)} 7 ${X(3.4)} 10 Q${X(6)} 18 ${X(5.6)} 30 Q${X(4)} 44 ${X(-.4)} 54.6 Q${X(-1.6)} 34 ${X(-3.4)} 9Z`, g('B'), F(m > 0 ? 'M2.4 6 Q4 30 -1 56 H9 V6Z' : 'M-2.4 6 Q-4 30 1 56 H-9 V6Z', '#5a6a8c', .4) + L(`M${X(-1.4)} 14 L${X(.2)} 46`, '#fff', 1.4, .9), 1.9); };
-const schere = part('scB', at(0, 14, 12, 1, at(0, -14, 0, 1, haelfte(-1)))) + part('scA', at(0, 14, -12, 1, at(0, -14, 0, 1, haelfte(1)))) + C(0, 14, 2.9, G2, 1.7) + L('M-1.4 15 L1.4 13', G1, 1.2);
-const messer = form('M-2.6 11 L-6.4 17 L-7 47 Q-6.6 51.4 -2.6 51 Q5.6 50.4 8.6 45.6 L7.4 17.4 Q3.6 16.4 2.6 11Z', g('B'), F('M2.6 14 L3.4 54 H12 V14Z', '#ffffff') + L('M2.4 17 L3.2 50', '#7a8cae', 1.2, .9) + F('M-10 10 H-3.6 V54 H-10Z', '#4e5d84', .75) + L('M-1 20 V44', '#8a9abf', 1.2, .7) + part('shR', L('M5.4 21 L6 42', '#fff', 1.5, .9), {op:.35}), 2)
-  + form('M-3.4 12.4 Q-5.6 0 -4 -10 Q-2 -20 5 -25.6 Q9 -26.6 9.4 -22.6 Q4.6 -16 4.2 -8 Q3.4 2 4.4 11.4 Q.6 14.6 -3.4 12.4Z', R1, F('M1.6 -8 Q.8 2 1.4 15 H7 V-8 L12 -24Z', R0, .7) + L('M-1.8 7 Q-3 -8 4 -21', R3, 1.4, .9), 1.9) + C(.4, 9.4, 1.8, G3, 1.2) + C(5.6, -22.4, 1.3, G3, 1);
-  + form('M-4.2 -14.6 Q0 -17.6 4.2 -14.6 L3.8 10.4 Q0 12.4 -3.8 10.4Z', R1, F('M.8 -18 V14 H6 V-18Z', R0, .7) + L('M-1.8 -13 V8', R3, 1.4, .9), 1.9) + C(0, 8.6, 1.7, G3, 1.2) + C(0, -12.6, 1.5, G3, 1.1);
-const schaum = (i, a = '#ffffff', b = '#c3d2ee') => F(PUF[i % 3], LN) .replace('/>', ` stroke="${LN}" stroke-width="3" stroke-linejoin="round"/>`) + F(PUF[i % 3], a) + F(['M-13 2 Q-6 7 2 4 Q10 5 15 -1 Q17 7 7 7 Q1 11 -5 8 Q-12 10 -13 2Z', 'M-13 2 Q-5 6 2 5 Q10 4 15 0 Q17 7 9 8 Q3 12 -4 8 Q-9 11 -13 2Z', 'M-15 3 Q-8 5 0 4 Q8 5 14 1 Q17 5 13 6 Q8 11 1 8 Q-6 11 -10 7 Q-15 7 -15 3Z'][i % 3], b);
-const TOL = 'M46 48 Q39 38 41 24 Q43 8 58 -1 Q76 -14 96 -9 Q113 -3 112.6 13 Q111 25 98 28.6 Q88 30.4 78 29.4 Q66 30 61 39 L57 52Z';
-const WIR = () => form('M88 -6 Q90 -18 102 -21 Q112 -22 113 -14 Q111 -9.6 106.6 -11.6 Q104 -13 101.6 -9 Q100 -5 100 0 Q92 2 88 -6Z', g('h'), L('M93 -7 Q95 -14 104 -16.6', HA.haarL, 1.8, .9), 2);
-const bart = f => ['brL', 'brR'].map((k, i) => f(k, form(['M82 66 Q76 63.6 70.6 68.4 Q65 73 59.8 70 Q55.8 66.4 59.4 63 Q62.4 61.4 63.8 64 Q61 64 61.6 66.4 Q64.6 68.4 68 64.6 Q75 58.6 82.4 62.6Z', 'M82 66 Q87 63.4 91.6 67.4 Q96.6 71.4 101.4 67.8 Q105 64 101.4 61 Q98.6 59.6 97.4 62 Q100 62.2 99.4 64.4 Q96.8 66.2 94 63 Q88.6 58.4 82 62.6Z'][i], g('h'), L(['M78 64.6 Q72 63.4 67.6 67.6', 'M86 64.2 Q90.4 63 94 66.2'][i], HA.haarL, 1.4, .9), 1.8))).join('');
-/* Schaum im Gesicht: Bart aus Schaum, ein Klecks auf dem Auge */
-const wolk = (d, sch) => form(d, '#fff', F(sch, '#c3d2ee'), 2.1);
-const SF = wolk('M51 56 Q46 62 51 68 Q48 76 56 80 Q58 88 67 88 Q73 95 81 92 Q90 95 94 87 Q102 84 101 76 Q107 70 103 63 Q105 57 99 58 Q94 66 86 64 Q80 62 74 66 Q66 66 62 60 Q56 54 51 56Z', 'M48 70 Q58 80 70 81 Q84 86 94 80 Q102 74 107 62 V98 H46Z') + wolk('M78 48 Q74 42 80 38 Q82 31 90 34 Q98 31 100 38 Q107 42 102 48 Q102 56 94 55 Q87 59 83 54 Q77 54 78 48Z', 'M76 48 Q86 54 104 44 V60 H76Z');
-const opt = {glow:['#d9f3ff', '#6fc4ff'], auge:'#bfe9ff', klinge:[[0, '#ffffff'], [.5, '#d3deee'], [1, '#93a5c4']], g:HA.h, gl:'#fbdcc0',
-  defs:grad('ID_j', [[0, '#ffffff'], [.6, '#eef2fa'], [1, '#c6d0e6']]) + grad('ID_c', [[0, '#7b88a8'], [.3, '#f2f6ff'], [.6, '#b3c0da'], [1, '#6b7898']], 0) + grad('ID_k', [[0, N2], [1, N1]]) + grad('ID_h', [[0, '#3f5196'], [.45, HA.haar], [1, '#171b34']]) + grad('ID_t', [[0, T2], [1, T1]]) + grad('ID_f', [[0, HA.m], [.3, HA.h], [1, HA.h]]),
-  dunst:() => schwade('#5d6b92'),
-  rauch:i => schaum(i),
-  cape0:form('M46 78 Q20 92 2 124 Q-6 138 -14 147 Q0 153 14 148 Q24 154 34 148 Q50 120 62 84Z', g('k'), F('M62 84 Q46 124 26 156 H60 V84Z', N0, .5) + L('M-18 143 Q-2 149 13 143.6 Q24 149 40 142', W3, 7) + L('M-18 143 Q-2 149 13 143.6 Q24 149 40 142', R2, 3) + L('M44 86 Q22 104 6 132', N3, 1.8, .7) + L('M52 90 Q34 116 20 142', N0, 1.8, .7), 2.3),
-  cape2:form('M80 78 Q100 94 106 122 Q110 138 113 148 Q100 152 90 147 L74 148 L66 84Z', g('k'), F('M66 80 L92 152 H70Z', N0, .5) + L('M66 142 H88 Q100 147 118 141', W3, 7) + L('M66 142 H88 Q100 147 118 141', R2, 3) + L('M90 90 Q101 108 104.6 130', N3, 1.7, .7), 2.3),
-  cape1:form('M50 84 Q40 116 34 147 Q58 154 88 147 Q84 112 80 84Z', '#121a38', '', 2.2),
-  bein:{tr:g('t'), sk:g('t'), r:[9.6, 8, 7.8, 6.8], thIn:q => L(`M${q(.1, .5)} L${q(.94, .5)} M${q(.1, -.1)} L${q(.94, -.1)}`, T3, 1.1, .6), shIn:q => L(`M${q(0, .5)} L${q(.98, .5)} M${q(0, -.1)} L${q(.98, -.1)}`, T3, 1.1, .6),
-    foot:(x, y) => form(`M${x - 7} ${y - 6.4} H${x + 6.4} Q${x + 8} ${y - 1.4} ${x + 13} ${y} Q${x + 21} ${y + 1} ${x + 22} 157 H${x - 8} Q${x - 9} ${y} ${x - 7} ${y - 6.4}Z`, W2c, F(`M${x + 11} ${y - 3} Q${x + 9} ${y + 2} ${x + 11.6} 158 H${x + 26} V${y - 3}Z M${x - 12} ${y - 8} H${x - 3.6} Q${x - 2} ${y} ${x - 3.6} 158 H${x - 12}Z`, N1) + L(`M${x + 11} ${y - 2} Q${x + 9} ${y + 2} ${x + 11.6} 158 M${x - 3.6} ${y - 8} Q${x - 2} ${y} ${x - 3.6} 158`, LN, 1.3) + F(`M${x - 12} ${y + 4.6} H${x + 26} V160 H${x - 12}Z`, N0) + L(`M${x + 14.6} ${y + 1.8} Q${x + 17} ${y + 2} ${x + 18.6} ${y + 3.2}`, '#8ea4e0', 1.3, .85), 2.2)},
-  torso:form('M43 80 Q51 70 68 70 Q86 71 90 80 Q90 97 82 114 Q61 121 42.6 113 Q38.6 95 43 80Z', g('j'), F('M82 68 Q88 92 76 120 H98 V68Z', W0, .5) + L('M47 88 Q46 96 47.6 106', W1, 1.8), 2.3) + L('M67 88 Q68.6 98 66.6 107', W0, 1.6) + C(74, 95.4, 2.2, R2, 1.4) + C(73.6, 102, 2.2, R2, 1.4)
-    + form('M41.6 105.6 Q61 113.4 83 105 L81.6 112 Q61 120.4 42.4 112.8Z', N1, L('M45 108 Q54 111 62 111.6', N3, 1.3, .8), 2) + form('M56 107.4 Q61 108.8 66.4 107.6 L66 117.2 Q61 118.4 56.4 117Z', g('c'), F('M59 110.6 H63.4 V114 H59Z', N1), 1.8),
-  sk0:form('M44 108 Q32 120 25 137 Q36 143.6 50 141 Q60 127 61.4 113Z', g('j'), F('M53 106 Q51 128 40 146 H68 V106Z', W0, .5) + L('M44 114 Q36 123 31 135', '#fff', 1.6, .9) + L('M22 131.6 Q36 139 54 135.6', N2, 2.4), 2.3),
-  sk1:form('M66 112.8 Q76 112 83.6 108.4 Q93 120 97.4 136 Q88 142 77.4 140 Q70 127 66 112.8Z', g('j'), F('M84 106 Q91 124 89 144 H102 V106Z', W0, .5) + L('M70 134.4 Q86 137.4 100 130', N2, 2.4), 2.3),
-  /* Rasierpinsel am Guertel, Schaum nach unten */
-  bag:at(3, 0, 0, 1, form('M75.6 105 H84.4 L83.4 114 H76.6Z', R1, F('M80.4 104 V116 H87 V104Z', R0, .6) + L('M77.8 107 V111', R3, 1.2), 1.8) + form('M75.6 113 H84.6 L87.6 123.4 Q80 127 72.8 123.4Z', '#e9d6b0', F('M81 112 V128 H90 V112Z', '#9a7b45', .5) + L('M78.4 115 L77 123 M81.6 115 L83 123', '#9a7b45', 1), 1.8) + form('M71 124 Q69 119.6 73 119 Q75.4 116.6 79 118.6 Q83 116 86 119 Q91 119.6 89.4 124.4 Q90 129 84.6 128.6 Q80 132 76 128.8 Q70.4 128.6 71 124Z', '#fff', F('M70 125 Q80 129 91 123 V133 H70Z', W1), 1.8)),
-  arm:(a, b, s) => seg(a, b, 8.8, 7.6, W3, {sh:s === 'L' ? 1 : -1, so:.16, in:q => L(`M${q(.42, .9)} Q${q(.56, .2)} ${q(.46, -.6)}`, W1, 1.6)}),
-  fore:(a, b, s) => { const m = s === 'R' ? -1 : 1; return seg(a, b, 6.6, 5.4, HA.h, {join:1, sh:m, so:.2, in:q => F(`M${q(-1, 1.6)} L${q(.36, 1.6)} L${q(.36, -1.6)} L${q(-1, -1.6)}Z`, W3) + F(`M${q(-1, 0)} L${q(.36, 0)} L${q(.36, 1.6 * m)} L${q(-1, 1.6 * m)}Z`, W1, .7) + F(`M${q(.2, 1.6)} L${q(.42, 1.6)} L${q(.42, -1.6)} L${q(.2, -1.6)}Z`, N2) + L(`M${q(.2, 1.5)} L${q(.2, -1.5)} M${q(.42, 1.5)} L${q(.42, -1.5)}`, LN, 1.5)}); },
-  lob:(q, s) => form(`M${q(-9, -7)} Q${q(-1, -13)} ${q(9, -11)} Q${q(14.6, -8)} ${q(15, 0)} Q${q(14.6, 8)} ${q(9, 11)} Q${q(-4, 12.6)} ${q(-9, 8)} Q${q(-13, 1)} ${q(-9, -7)}Z`, g('j'), F(`M${q(-14, 3)} Q${q(4, 7)} ${q(20, 2)} L${q(20, 16)} L${q(-14, 16)}Z`, W0, .45) + L(`M${q(10.8, -12)} Q${q(12, 0)} ${q(10.4, 12)}`, N2, 2), 2.3),
-  /* Handtuch: Rolle um den Nacken, Enden vorn */
-  mant:form('M44 84 Q41 98 43.4 113 L56.6 114.4 Q56.8 98 60 88Z', W3, F('M52 84 V118 H62 V84Z', W0, .4) + L('M40 103.6 L60 105 M40 110.4 L60 111.8', R2, 3.2) + L('M40 107 L60 108.4', N2, 1.8), 2.2)
-    + form('M37.6 82 Q36 72 46 68 Q68 63 92 67 Q103 72 100.6 82 Q95 91.6 82 91 Q70 96.6 56 92.4 Q41 92 37.6 82Z', W3, F('M36 84 Q58 92 80 87.6 Q95 86 103 76 V104 H36Z', W1, .9) + L('M50 66 Q46 78 50 94 M91 64 Q95 76 89 94', R2, 4.4) + L('M55.6 66 Q52 78 55.6 94 M85.6 64 Q89 78 83.6 94', N2, 2.2), 2.4),
-  head:
-    form('M46 40 Q38 54 45 68 Q50 74 58 76 L62 44Z', HA.haar, L('M45.6 50 Q44 60 50 68 M51 48 Q49.6 58 53 67', HA.haarL, 1.7, .7), 2.3)
-    + form('M55 30 H103 Q105.4 45 103 57 Q101.6 70 94 79 Q87 87.4 78 87 Q66 85 58 74 Q53.6 66 53.4 54Z', g('f'), F('M50 24 H108 V34 Q84 44 58 41Z', HA.m, .8) + F('M53 58 Q60 74 76 82 L80 90 H54Z', HA.m, .75), 2.3)
-    + form('M55 47 Q46.8 44.6 46.8 52.4 Q47.4 61 55.4 61Z', HA.h, L('M53 50.6 Q49.8 50.4 50.8 54.4 Q51.4 56.6 53.4 57', HA.d, 1.4), 2) + P('M52 38 H61.6 Q61 50 57 60 Q54.6 49 52 38Z', HA.haar, 1.4)
-    + part('eyes', blick(7)) + part('lid', zu, hid) + P('M60.6 42 Q63 37 69 38.6 Q74.6 41 77.4 46.4 Q74 46.4 71 44 Q66.6 41.6 60.6 42Z', HA.haar, 1.5) + P('M99 38.8 Q97 34 91 35.8 Q85.4 38.6 82.6 45 Q85.6 44.6 88 41.8 Q92.6 38.8 99 38.8Z', HA.haar, 1.5)
-    + L('M83 53.4 Q84.4 56.2 85.8 58 Q84.6 60.4 81 60', HA.t, 1.5)
-    /* Mund, Bart */
-    + P('M79 82.6 Q81.4 81 84 82.4 Q83.6 86 81.4 87.4 Q79.4 86 79 82.6Z', HA.haar, 1.3) + part('sfa', SF, hid)
-    + part('mth', L('M76 75.4 Q81.6 77.4 87.4 74.2', '#8a3f38', 2)) + part('grin', form('M70 71.6 Q81 75.6 92 70 Q90.6 80.4 82 81 Q73 80.6 70 71.6Z', '#5a1420', F('M69 70 Q81 75.6 93 69 L91.6 75 Q81 79 71 76Z', '#fff'), 1.7), hid)
-    + bart(part)
-    /* Tolle */
-    + part('wir', WIR()) + form(TOL, g('h'), F('M60 42 Q66 30 80 30 Q100 32 112 14 V36 H60Z', HA.haarD, .55) + L('M51 34 Q49 16 64 7 Q80 -3 96 -1', HA.haarL, 4, .95) + L('M53.4 27 Q56 14 70 7.6 Q80 3 90 2.8', '#a9c0f2', 1.6, .8) + L('M58 38 Q58 22 74 15 Q90 10 103 11', HA.haarD, 2, .9) + L('M66 29 Q74 21 87 21 Q97 21 104 17', HA.haarL, 2, .7), 2.5)
-    + form('M76 28 Q85 27.6 85.6 33.4 Q85 38.6 80.6 37 Q79.2 34.6 81.6 34 Q80.4 31.6 75 32.6Z', g('h'), '', 1.6),
-  deye:blick(12) + bart((k, x) => x), dolch:id => id === 'L' ? schere : messer, fetzen:''};
-/* ---------- Tod: der Friseurstuhl ---------- */
-opt.defs += grad('ID_R', [[0, '#f0525a'], [.5, R1], [1, '#8f1626']]);
-const leder = (d, x, sw = 2.3) => form(d, g('R'), x, sw);
-const stB = form('M20 50 L14 52 L30 120 L38 122 Z', g('c'), '', 2) + leder('M17 58 Q16 50 24 48 L42 45 Q50 45 52 53 L64 116 Q64 124 56 125 L40 126 Q33 126 31 119Z', F('M44 40 L62 130 H74 V40Z', R0, .5) + L('M19 72 Q36 72 56 66 M23 90 Q40 90 60 84 M27 108 Q44 108 63 102', R0, 2.2) + L('M22 56 Q26 52 36 50.6', R3, 2, .8)) + form('M24 40 H34 L36 52 L27 54Z', g('c'), '', 1.8) + leder('M9 32 Q8 23 17 21.6 L36 19 Q45 19 46 28 L47 36 Q46.6 44 38 45 L20 47 Q11 47 10 40Z', F('M8 38 Q28 40 48 32 V50 H8Z', R0, .5) + L('M14 29 Q18 26 26 25', R3, 2, .8));
-const stF = form('M88 126 L98 124 L112 142 L104 147Z', g('c'), '', 2) + form('M97 145 L125 138.6 Q129 138.6 128.6 142.6 L128 145 L101 151.6 Q96.6 151.6 97 145Z', g('c'), F('M96 149 L130 141 V156 H96Z', N0, .4), 2) + form('M38 104 H82 L79 123 H41Z', '#f4efe2', F('M66 100 L68 126 H86 V100Z', '#a59b86', .55) + L('M46 116.4 H61', '#c9bfa8', 2), 2.2) + leder('M30 121 Q31 117 36 117 H90 Q98 118 98 125 Q97 133 90 133.4 H38 Q30 133 30 126Z', F('M28 127 H100 V138 H28Z', R0, .55) + L('M36 121 H70', R3, 1.8, .8)) + form('M34 132.4 H90 L86 138 H38Z', g('c'), F('M64 130 V140 H92 V130Z', N0, .35), 1.9)
-  + leder('M33 105.4 Q33 99.4 40 99 H80 Q88 99.4 88 105.4 Q88 111.4 81 111.8 H40 Q33 111.4 33 105.4Z', F('M31 106.4 H90 V116 H31Z', R0, .5) + L('M40 102.2 H64', R3, 1.8, .8));
-const stS = form('M52 134 H68 V152 H52Z', g('c'), F('M61 132 V154 H70 V132Z', N0, .3) + L('M50 142.6 H70', LN, 1.4), 2) + form('M34 158 Q36 149.6 48 149 H72 Q84 149.6 86 158Z', '#f4efe2', F('M66 146 V160 H90 V146Z', '#a59b86', .55) + L('M42 153.6 H60', '#fff', 1.6), 2.2);
-const TUCH = form('M-32 -7 Q-18 -14 -1 -12 Q18 -14 32 -8 Q36 2 32 12 Q16 18 0 15 Q-16 18 -31 12 Q-36 1 -32 -7Z', W3, F('M-36 4 Q-16 11 0 8 Q18 11 36 2 V20 H-36Z', W1, .9) + L('M-23 -14 Q-27 0 -22 18 M23 -14 Q27 0 23 18', R2, 3.6) + L('M-18.4 -14 Q-22 0 -17.4 18 M18.4 -14 Q22 0 18.4 18', N2, 1.8) + L('M-10 -4 Q0 -7 10 -4 M-8 3 Q2 .6 11 3.4', W1, 1.5), 2.3);
-const SEIFE = form('M-10 -7.6 Q-10 -9.4 -7 -9.4 H7 Q10 -9.4 10 -7.6 L11.4 -1.6 Q11 0 8.6 0 H-8.6 Q-11 0 -11.4 -1.6Z', '#ffa9c8', F('M-13 -4 H13 V2 H-13Z', '#d9648f') + L('M-6 -7 H2', '#fff', 1.5, .9), 1.9);
-const ganz = () => { const Z = x => x.replace(/ID_/g, 'nb7'); return bau('nb7', opt).replace(/<g data-hp="?fig"?[^>]*>/, m => Z(part('pol', at(...PO, PA, 1, saeule)) + part('stS', stS, hid) + part('sc2', part('scC', at(0, -14, 0, 1, haelfte(-1))) + part('scD', at(0, -14, 0, 1, haelfte(1))) + C(0, 0, 2.9, G2, 1.7), hid)) + part('gru', '').replace('</g>', '') + Z(part('stB', stB, hid)) + m)
-  .replace(/<g data-hp="?scrap"?[^>]*><\/g>/, () => Z(part('stF', stF, hid) + part('tu', TUCH, hid)) + '</g>' + Z(part('sei', SEIFE, hid) + part('ra2', at(0, -16, 0, 1, messer), hid) + part('wi2', at(-101, 12, 0, 1, WIR()), hid))); };
-const REK = -36, NI = 3.62;
-const tod = {D:5.4, hold:true, calm:[[0, 0], [.9, 1]], ev:[[.38, 'smoke'], [.98, 'whoosh'], [1.3, 'thud'], [1.6, 'clank'], [1.96, 'thunk'], [2.86, 'thud'], [3.16, 'smoke'], [NI, 'cross'], [4, 'stab']], tr:{
-  hx:[[0, 0], [.16, -6, 'o'], [.36, -3], [.44, -8, 'o'], [.7, 2], [.94, 6], [1.06, 2], [1.3, -8, 'i'], [5.4, -8]], hy:[[0, 0], [.16, -1, 'o'], [.44, 3], [.7, 2], [.94, 5], [1.08, -12, 'o'], [1.3, 12, 'i'], [1.38, 2, 'o'], [1.48, 5], [2.86, 5], [2.92, 7], [3.04, 5], [5.4, 5]],
-  tw:[[0, 0], [.16, -13, 'o'], [.36, -6], [.44, -15, 'o'], [.7, 6, 's'], [.94, 9], [1.1, -26, 'o'], [1.3, -8, 'i'], [1.4, -2], [1.5, -5], [5.4, -5]], hd:[[0, 0], [.16, -14, 'o'], [.36, -4], [.44, -18, 'o'], [.7, 8, 's'], [.94, 4], [1.1, -14, 'o'], [1.3, 12, 'i'], [1.46, -6, 'o'], [1.7, 0], [2.6, 0], [2.86, 8, 'i'], [3.0, -12, 'o'], [3.2, -9], [5.4, -9]],
-  frx:[[0, 0], [.44, 0], [.56, -10], [.7, -6], [.94, -4], [1.14, 40, 'o'], [1.3, 57], [5.4, 57]], fry:[[0, 0], [.44, 0], [.5, -5], [.56, 0], [.94, 0], [1.14, -34, 'o'], [1.32, -10, 'i'], [1.42, -16, 'o'], [1.54, -12], [5.4, -12]], fra:[[0, 0], [.94, 0], [1.14, -40, 'o'], [1.32, -8, 'i'], [1.42, -18], [1.54, -12], [5.4, -12]],
-  flx:[[0, 0], [.6, 0], [.92, 10], [.98, 16, 'i'], [1.12, 40, 'o'], [1.3, 16], [5.4, 15]], fly:[[0, 0], [.6, 0], [.76, -9, 'o'], [.92, -5, 'i'], [.98, -5], [1.12, -48, 'o'], [1.32, -12, 'i'], [1.42, -19, 'o'], [1.54, -15], [5.4, -15]], fla:[[0, 0], [.6, 0], [.76, 8], [.92, 0], [1.12, -56, 'o'], [1.32, -8, 'i'], [1.42, -18], [1.54, -12], [5.4, -12]],
-  rx:[[0, 0], [.16, -4, 'o'], [.44, -6], [.7, 4], [.94, -4], [1.1, -4, 'o'], [1.36, 24], [1.5, 28], [5.4, 28]], ry:[[0, 0], [.16, -12, 'o'], [.44, -8], [.7, -4], [.94, -10], [1.1, -44, 'o'], [1.36, -20], [1.5, -19], [5.4, -19]], ra:[[0, 0], [.16, 24], [.44, 30], [.94, 40], [1.1, 90, 'o'], [1.36, 20], [1.5, -30], [5.4, -30]],
-  lx:[[0, 0], [.16, 6, 'o'], [.44, 4], [.7, 9], [.94, 8], [1.04, 2, 'o'], [1.2, 4], [1.44, -16], [5.4, -20]], ly:[[0, 0], [.16, -14, 'o'], [.44, -10], [.7, 6], [.94, 2], [1.04, -30, 'o'], [1.2, -20], [1.44, 14], [5.4, 14]], la:[[0, 0], [.16, -20, 'o'], [.7, 14], [.94, 6], [1.04, -10, 'o'], [1.44, 40], [5.4, 40]], opn:[[0, 0], [1.02, 1, 'h'], [1.4, 0, 'h'], [5.4, 0]], opa:[[0, 0], [1.2, -20], [1.5, 40], [5.4, 40]],
-  nar:[[0, 0], [.1, -1.2], [.5, 1.4], [5.4, 1.4]], lid:[[0, 0], [.4, 1, 'h'], [5.4, 1]], grin:[[0, 0], [3.24, 0], [3.5, 1], [5.4, 1]], eoff:0, fade:0, bf:0, deye:0, smk:0, moff:[[0, 0], [.6, 0], [.9, 1], [5.4, 1]], dreh:[[0, 0], [1.4, 0], [5.4, 3, 'l']], dth:1, zt:[[0, 0], [5.4, 5.4, 'l']]}};
-skin('assassin_s7', ganz, {clips:{death:tod,
-  whet:{...B.clips.whet, tr:{...B.clips.whet.tr, snp:[[0, 0], [2.3, 0], [2.46, -6], [2.56, 11, 'i'], [2.7, 0, 'o'], [3.1, 0], [3.2, 11, 'i'], [3.32, 0, 'o'], [3.42, 11, 'i'], [3.56, 0, 'o'], [4.6, 0]]}},
-  twirl:{...B.clips.twirl, tr:{...B.clips.twirl.tr, snp:[[0, 0], [.7, 0], [1, -10], [1.5, -10], [1.62, 11, 'i'], [1.8, 0, 'o'], [2.4, 0], [2.5, 11, 'i'], [2.62, 0, 'o'], [3.6, 0]], dreh:[[0, 0], [.4, 0], [1.8, 2, 's'], [3.6, 2]]}},
-  shade:{...B.clips.shade, tr:{...B.clips.shade.tr, ...WEG, snp:[[0, 0], [2.3, 0], [2.42, 11, 'i'], [2.56, 0, 'o'], [4.8, 0]]}}},
-  lag:{wehe:{src:c => (c.hx || 0) * 1.1 + (c.tw || 0) * .8, w:5.4, z:.26, g:1.3}},
-  extra(T, c, v){ augenzu(T); if(!v('dth')){ auflegen(T, 'R', RR, [[-7, 47], [-2.6, 51], [6, 49]]); auflegen(T, 'L', RL, [[-10, 52], [10, 52]]); }
-    const p = c.ph * W2, H = T.torso, w = kl(v('wehe'), 16), g1 = v('grin'), z = v('zt');
-    T.pol = {p:[50, 90], P:on(H, [50, 90]), a:H.a, op:v('van') > .5 ? 0 : T.fig.op}; T.str = {p:[0, 0], P:[0, 44 * ((((2 * c.ph + v('dreh')) % 1) + 1) % 1)], a:0};
-    T.scA = {p:[0, 14], P:[0, 14], a:v('snp')}; T.scB = {p:[0, 14], P:[0, 14], a:-v('snp')};
-    haengt(T, [82, 107], [83, 130]); T.mth = {op:g1 > .1 ? 0 : 1}; T.wir = {p:[94, -4], P:[94, -4], a:3 * Math.sin(p - .4) - w * .7, op:1};
-    T.brL = {p:[82, 64], P:[82, 64], a:1.2 * Math.sin(p) + 13 * g1}; T.brR = {p:[82, 64], P:[82, 64], a:-1.2 * Math.sin(p) - 13 * g1};
-    T.gru = {op:1}; for(const k of ['stS', 'stB', 'stF', 'sc2', 'tu', 'sei', 'ra2', 'wi2', 'sfa']) T[k] = {op:0}; T.scC = {p:[0, 0], P:[0, 0], a:12}; T.scD = {p:[0, 0], P:[0, 0], a:-12}; if(!v('dth')) return;
-    const fed = (t0, k, d, f) => z > t0 ? k * Math.exp(-d * (z - t0)) * Math.sin(f * (z - t0)) : 0, W = t => HR.val(t, z);
-    /* Schaum fliegt von rechts ins Gesicht */
-    if(z >= .38){ const q = 1 + .22 * Math.exp(-9 * (z - .38)) * Math.cos(20 * (z - .38)); T.sfa = {p:[82, 66], P:[82, 66], a:0, sx:q, sy:2 - q, op:1}; }
-    /* Seife rutscht heran, schiesst unter dem Schuh weg */
-    if(z > .45 && z < 1.5){ const q = so((z - .45) / .4), f = z > .98 ? e01((z - .98) / .4) : 0; T.sei = {p:[0, 0], P:[160 - 54 * q + 60 * f, 157 - 8 * Math.sin(Math.PI * f)], a:200 * f, op:z < .55 ? (z - .45) * 10 : 1 - so((f - .6) / .4)}; }
-    /* Stuhl rollt heran, dreht sich zweimal, kippt nach hinten */
-    const X = W([[0, -160], [.94, -160], [1.27, 5, 'o'], [1.36, 0], [5.4, 0]]) + fed(1.3, -3, 7, 22), da = z > .95 ? 1 : 0, sx = W([[0, 1], [1.42, 1], [1.54, .47, 'i'], [1.55, -.47, 'h'], [1.66, -1, 'o'], [1.77, -.47, 'i'], [1.78, .47, 'h'], [1.9, 1, 'o'], [2.06, .47, 'i'], [2.07, -.47, 'h'], [2.22, -1, 'o'], [2.4, -.47, 'i'], [2.41, .47, 'h'], [2.62, 1, 'o'], [5.4, 1]]), re = W([[0, 0], [2.6, 0], [2.86, REK - 3, 'i'], [2.98, REK + 3, 'o'], [3.12, REK], [5.4, REK]]);
-    T.gru = {p:[58, 118], P:[58, 118], a:re, sx, sy:1, op:1}; T.stS = {p:[60, 157], P:[60 + X, 157], a:0, sx:1 + .02 * fed(1.3, 1, 8, 24), op:da}; T.stB = {p:[60, 120], P:[60 + X, 120], a:fed(1.3, -4, 7, 20), op:da}; T.stF = {p:[60, 120], P:[60 + X, 120], a:0, op:da};
-    /* sitzt er, faellt der Umhang zwischen Ruecken und Lehne zusammen */
-    const si = so((z - 1.12) / .2); if(si) for(const k of ['cape0', 'cape1', 'cape2']){ const t = T[k]; t.sx = (t.sx || 1) * (1 - .5 * si); t.sy = (t.sy || 1) * (1 - .62 * si); t.a += (k === 'cape0' ? -16 : -8) * si; } if(si){ T.sk0.a -= 34 * si; T.sk1.a -= 30 * si; for(const k of ['bag', 'sk0', 'sk1']) T[k].op = si > .8 ? 0 : 1; }
-    /* Barbiersaeule: der Aufprall schleudert sie ueber ihn, rechts bleibt sie als Ladenschild stehen */
-    if(z > 1.3){ const q = e01((z - 1.3) / .66), A = on(T.pol, PO), n1 = z - 1.96; T.pol = {p:PO, P:[A[0] + (128 - A[0]) * q, A[1] + (101 - A[1]) * q - 74 * 4 * q * (1 - q)], a:(H.a) * (1 - q) + (360 + 11) * q + (n1 > 0 ? 9 * Math.exp(-4.4 * n1) * Math.sin(15 * n1) : 0), op:1}; }
-    /* heisses Handtuch: haengt ueber der Kopfstuetze, klappt beim Kippen auf die Augen */
-    { const q = e01((z - 2.88) / .3), h = on(T.head, [80, 43]), A = [28 + X, 22], nb = z > 3.18 ? .16 * Math.exp(-8 * (z - 3.18)) * Math.cos(22 * (z - 3.18)) : 0; T.tu = {p:[0, 0], P:[A[0] + (h[0] - A[0]) * q, A[1] + (h[1] - A[1]) * q - 26 * 4 * q * (1 - q)], a:-6 + (T.head.a + 6) * q + 120 * Math.sin(Math.PI * q) * .3, sx:.6 + .4 * q + nb, sy:.62 + .26 * q - nb, op:da}; }
-    /* Schere: hochgeworfen, kommt zurueck, schnappt den Wirbel ab, steckt hinter ihm im Boden */
-    if(z >= 1.02){ T.dagL.op = 0; const L0 = [112, 60], wo = [15, -10], q1 = e01((z - 1.02) / .42), q2 = e01((z - 3.34) / (NI - .02 - 3.34)), q3 = e01((z - NI - .1) / .28), hin = z < 2;
-      T.sc2 = {p:[0, 0], P:hin ? [L0[0] - 30 * q1, L0[1] - 190 * q1 * (1.4 - .4 * q1)] : [wo[0] - 27 * q3, wo[1] - 100 * (1 - q2 * q2) + (118 - wo[1]) * q3 * q3 + 0], a:hin ? 180 + 500 * q1 : (1 - q2) * -160 + fed(4, 8, 6, 26) , op:hin ? (q1 < 1 ? 1 : 0) : q2 > 0 ? 1 : 0};
-      const zu7 = z > NI - .07 ? (z < NI + .1 ? 1 : 1 - so((z - NI - .1) / .2)) : 0; T.scC.a = 14 - 13 * zu7; T.scD.a = -14 + 13 * zu7; }
-    /* Rasiermesser: beim Ausrutschen losgelassen, klappert vorn auf den Boden */
-    if(z > 1.1){ T.dagR.op = 0; const M0 = [14, 66], q = e01((z - 1.1) / .5), q2 = e01((z - 1.6) / .16); T.ra2 = {p:[0, 0], P:[M0[0] + (84 - M0[0]) * q, M0[1] + (150 - M0[1]) * q * q - 40 * 4 * q * (1 - q) * .6 - 7 * Math.sin(Math.PI * q2)], a:120 + (450 - 120) * q, op:1}; }
-    if(z >= NI){ T.wir.op = 0; const t = z - NI, q = e01(t / 1.25), e = q * q * (3 - 2 * q); T.wi2 = {p:[0, 0], P:[14 - 42 * so(q * 2) + 48 * so((q - .52) / .48) + 6 * Math.sin(q * 11) * (1 - q) * so(q * 3), -6 - 9 * Math.sin(Math.PI * e01(q * 3)) + 156 * e], a:-34 + 60 * Math.sin(q * 11 + .8) * (1 - q) + 124 * q, sx:1, sy:1, op:1}; }
-    /* Schaumtropfen: Wurf, Treffer, Drehung; danach Dampf vom Handtuch */
-    for(let i = 0; i < 20; i++){ const r = k => RN(i, k), wurf = i === 0, sp = i < 7, dr = i < 13, t0 = wurf ? .2 : sp ? .38 : dr ? 1.46 + (i - 7) * .13 : 3.16 + (i - 13) * .3, D9 = wurf ? .18 : sp ? .4 + .2 * r(1) : dr ? .45 : 1.3, t = (z - t0) / D9, k = e01(t), hh = on(T.head, [84, 58]); let P9, s9, o9 = t > 0 && t < 1 ? 1 : 0;
-      if(wurf){ P9 = [160 - 72 * k, 44 + 10 * k - 10 * Math.sin(Math.PI * k)]; s9 = .9; } else if(sp){ const a = (-60 + 240 * r(2)) * HR.R; P9 = [86 + 36 * Math.cos(a) * k, 56 - 30 * Math.sin(a) * k + 40 * k * k]; s9 = .42 * (1 - .5 * k); } else if(dr){ const m = i % 2 ? 1 : -1; P9 = [58 + m * (30 + 44 * k), 40 + 40 * r(3) + 50 * k * k]; s9 = .36 * (1 - .4 * k); }
-      else { P9 = [24 + (i % 3) * 13 + 5 * Math.sin(t * 5 + i), 44 - 46 * k]; s9 = .3 + .5 * k; o9 = t > 0 && t < 1 ? .5 * Math.sin(Math.PI * k) : 0; } T['sm' + i] = {p:[0, 0], P:P9, a:(r(5) - .5) * 90 * k, sx:s9, sy:s9, op:o9}; }
-  }}); }
 
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).assassin = [
   {key:'assassin_s1', name:'Cinderstalker', kind:'variant', text:'He walked out of the fire that took the whole guild. The fire came along.', note:4.7},
   {key:'assassin_s2', name:'Oni of the Quiet Blade', kind:'theme', text:'Nobody has ever heard him draw. A few have seen the mask.', note:4.8},
   {key:'assassin_s3', name:'Veil of a Thousand Nights', kind:'prestige', text:'Every star in the lining was once a name. The moon remembers all of them.', note:4.8},
   {key:'assassin_s4', name:'Zero-Day', kind:'theme', text:'Nobody noticed the breach. He left a smiley in the logs.', note:4.8},
-  {key:'assassin_s5', name:'Still Life with Blades', kind:'theme', text:'You took it for a leaf. It took you for lunch.', note:4.8},
-  {key:'assassin_s6', name:'Soot Yourself', kind:'theme', text:'White trousers. That is how good he is. The pig handles the luck.', note:4.8},
-  {key:'assassin_s7', name:'Just a Little Off the Top', kind:'theme', text:'Short back and sides. He starts with the back.', note:4.8}];
+  {key:'assassin_s5', name:'Still Life with Blades', kind:'theme', text:'You took it for a leaf. It took you for lunch.', note:4.8}];
 })();
