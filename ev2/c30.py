@@ -38,6 +38,7 @@ _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dod
 _files += ['lowhp.js']   # 20.12.: Zielmodus 'Lowest HP' (ax.lowHp): Bottle Smash trifft immer den Gegner mit den wenigsten HP, auch gegen das Drunk-Master-Passiv
 _files += ['spiritbond.js']   # 20.12.: Status Spirit Bond (Druid) in der Buff-Leiste + Fix: verstaerkte erzeugte Karten werden markiert
 _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, Gold-Spielweise (14 Karten, Protection Money, Bribed)
+_files += ['sf_bribe2_art.js', 'sf_bribe2.js']   # 01.01.: Street Fighter at Night: Settle Out of Court, Breach of Contract
 _files += ['noscroll.js']   # 06.12.: keine Scrollbalken, kein horizontales Scrollen
 _files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
 _files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-Karten + Timed Spotlight (sgSpotT)

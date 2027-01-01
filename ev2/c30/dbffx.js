@@ -186,7 +186,8 @@ const DFX = window.DFX = (() => {
   const LIVE = new WeakMap(), Q = new WeakMap(); let WAVE = {k:'', t:0, n:0};
   /* je Ziel: was gerade lief. Bleibt der Debuff liegen, zeigt erneutes Auftragen die kleine Fassung */
   const st = u => { let q = Q.get(u); if(!q) Q.set(u, q = {seen:new Map(), next:0}); return q; }, has = (u, k) => k === 'dbVir' || k === 'dbInfect' ? (u.status.dbInfect || 0) > 0 : (u.status[k] || 0) > 0;
-  function play(u, key, delay = 0){ if(off() || !u || !u.el || !u.el.isConnected || u.dead || !FX[key]) return false; const q = st(u), now = performance.now(), l = q.seen.get(key); if(l && now + delay - l.t < T(330)) return false;     // gleicher Moment: Mehrfachtreffer, zwei Wege
+  let spaet = 0;
+  function play(u, key, delay = 0){ if(key === 'sfFine' && !spaet && document.querySelector('.ca-l')){ setTimeout(() => { spaet = 1; try { play(u, key); } finally { spaet = 0; } }, T(1000)); return false; }   /* 01.01.: erst nach dem grossen Siegel der Karte, Ton macht die Karte */ if(off() || !u || !u.el || !u.el.isConnected || u.dead || !FX[key]) return false; const q = st(u), now = performance.now(), l = q.seen.get(key); if(l && now + delay - l.t < T(330)) return false;     // gleicher Moment: Mehrfachtreffer, zwei Wege
     if(key === 'dbVir' && q.seen.has('dbInfect') && now + delay - q.seen.get('dbInfect').t < T(500)) return false; const m = !!(l && l.on); let t = Math.max(now + delay, q.next); const late = t > now + delay + 60;
     if(WAVE.k === key && now - WAVE.t < 60){ if(WAVE.u !== u){ WAVE.n++; WAVE.u = u; } t += T(55) * Math.min(WAVE.n, 4); } else WAVE = {k:key, t:now, n:0, u}; if(t - now > T(1400)) return false; q.next = t + T(m ? 170 : late ? 270 : 320); q.seen.set(key, {t, on:1}); setTimeout(() => { SP = late ? .84 : 1; try { run(u, key, m); } finally { SP = 1; } }, t - now); return true; }
   /* Treffer aus einem Angriff: Moment kurz nach dem Einschlag; ersetzt eine Karte das Bild (CANIM.covers), bleibt es weg */

@@ -178,7 +178,7 @@ function coins(u, gain, tgtEl){
   const to = tgtEl && tgtEl.offsetWidth ? mid(tgtEl) : null;
   for(let i = 0; i < n; i++){
     const c = document.createElement('i'); c.className = 'fx2coin'; c.innerHTML = COIN; L.appendChild(c);
-    const x0 = a.x + (rnd() - .5) * 30 * k, y0 = a.y - 10 * k, xm = x0 + (rnd() - .5) * 70 * k, ym = y0 - (40 + rnd() * 30) * k;
+    const x0 = a.x + (gain ? (rnd() - .5) * 30 : (u.hero ? 1 : -1) * (16 + rnd() * 12)) * k, y0 = a.y + (gain ? -10 : 22) * k, xm = x0 + (gain ? (rnd() - .5) * 70 : (u.hero ? 1 : -1) * (14 + i * 8)) * k, ym = y0 - (gain ? 40 + rnd() * 30 : 14 + rnd() * 16) * k;   /* 01.01.: Bezahltes faellt vor der Huefte heraus, nicht vor dem Gesicht */
     const fr = gain && to
       ? gxArc(x0, y0, to.x, to.y, (60 + rnd() * 40) * k, 8).map(([x, y, t]) => ({transform:`translate(${x - 7}px,${y - 7}px) scale(${k * (1 - .3 * t)})`, opacity:t > .95 ? 0 : 1}))
       : [{transform:`translate(${x0 - 7}px,${y0 - 7}px) scale(${k * .6})`, opacity:0}, {transform:`translate(${xm - 7}px,${ym - 7}px) scale(${k})`, opacity:1, offset:.4}, {transform:`translate(${xm + (xm - x0) * .4 - 7}px,${ym + 70 * k - 7}px) scale(${k * .7}) rotate(200deg)`, opacity:0}];

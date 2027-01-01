@@ -374,6 +374,7 @@ Quelle: `ev2/c30/sf_gold.js`.
 | **Payroll** | Rundenbeginn: 5 Gold zahlen, ein zufälliger Gegner erhält 1 Bribed. Status `sfPayroll`. | Zahlen addieren sich: 2 Kopien ergeben 2 Bribed je Runde, Goldkosten bleiben bei 5. |
 | **Kingpin** | Bestochene Gegner (keine Bosse oder Elites) greifen statt eines Helden einen anderen Gegner an. Status `sfKingpin`. | Stufen-Buff (Schalter, Maximum). Der Schaden wird mit der Kopienzahl multipliziert (×2 bei zwei Kopien). |
 | **Hired Muscle** | 15 Gold zahlen (Foil 10), der nächste Angriff des Ziels wird zweimal gespielt. Status `sfMuscle`. | Jede Kopie zahlt eigene 15 Gold und fügt +1 Wiederholung hinzu (Status addiert sich). |
+| **Breach of Contract** (Debuff, `sf_bribe2.js`, 01.01.) | 10 Gold zahlen, 2 Bribed (Foil 3). Solange das Ziel Bribed ist, erhält es bei jedem Angriff 5 (Upgrade 8) Deserves a Beating. Status `sfFine`, endet mit Bribed. | Zahlen addieren sich: 2 Kopien ergeben 4 Bribed und 10 Deserves a Beating je Angriff. |
 
 ## Knockout (Ergänzung 06.12.)
 

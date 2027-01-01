@@ -892,6 +892,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Unpaid Tab | sf_gift_sn_off | Uncommon | 4,8 | vorn | zieht den langen Bierdeckelzettel aus, das Stempelholz schlägt von schräg oben auf den Leib des Gegners: dort steht DUE, das Gesicht bleibt frei |  |
 | Collection Day | sfg_collection | Uncommon | 4,8 | vorn | Koffer, Gerade, Haken, je Treffer reißt ein Kalenderblatt ab |  |
 | Hush Money | sfg_hush | Uncommon | 4,8 | vorn | Finger auf die Lippen, dann stapelt sich vor dem Schützling eine Mauer aus Geldbündeln |  |
+| Settle Out of Court | sfg_settle | Uncommon | 4,75 | geteilt | hält den Schuldschein mit rotem Kreuz vor und zerreißt ihn, das Kreuz am Gegner bricht mit; die Fetzen werden zu Geldscheinen | `nightfighter2.js`, 01.01. |
 | Generous Tip | sfg_tip | Uncommon | 4,8 | geteilt | wirft dem Mitspieler das volle Trinkgeldglas zu, dort platzt es in Scheine und blaue Funken |  |
 | Sucker Punch | suckerpunch | Uncommon | 4,8 | vorn | pfeift unschuldig, dann der Haken: der Gegner hebt vom Boden ab, Münzen spritzen |  |
 | Too Hard to Hit | toohard | Uncommon | 4,8 | vorn | er klopft sich zweimal auf die Brust: vor der ganzen Gruppe fährt eine Stahlwand hoch und schiebt eine zweite Reihe aus, Flasche und Barhocker fliegen im Bogen heran und zerbrechen daran |  |
@@ -903,6 +904,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Daypay | payday | Rare | 4,8 | vorn | zwei Hiebe mit dem vollen Geldsack von oben, Nebenmänner bekommen Münzen ab |  |
 | Hired Muscle | sfg_hired | Rare | 4,7 | geteilt | der gemietete Hüne stapft herbei, stellt sich neben den Schützling und schlägt zweimal die Faust in die Hand | Hüne steht neben dem Schützling |
 | Paid Off the Ref | sfg_paidref | Rare | 4,8 | geteilt | pfeift auf der goldenen Pfeife ab und wirft jedem Gegner ein dickes Geldbündel zu, es platzt in Scheine auf |  |
+| Breach of Contract | sfg_breach | Rare | 4,8 | geteilt | rollt den Vertrag aus, zahlt Handgeld und haut mit dem Schlagring das Siegel darauf; die Zeilen legen sich als Band um den Gegner | `nightfighter2.js`, 01.01. |
 | On the Take | sfg_take | Rare | 4,7 | vorn | die Umschläge der Bestochenen fliegen ihm zu, er steckt sie ein und klopft sich auf die Brusttasche | Umschläge klein |
 | Briefcase Swing | briefcaseswing | Epic | 4,8 | geteilt | der Koffer wächst im Schwung zum Ungetüm, Scheine und Münzen fliegen vom Ziel auf alle anderen |  |
 | Compound Interest | interest | Epic | 4,8 | vorn | schnippt: neben jedem Gegner wachsen Münztürme, das rote Kreuz verdoppelt sich und verdoppelt sich wieder |  |
@@ -1981,6 +1983,7 @@ Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten
 | Collection Day | sfg_collection | Attack | Uncommon | nein, teilt sich einen Schlag |
 | Generous Tip | sfg_tip | Skill | Uncommon | nein |
 | Hush Money | sfg_hush | Block | Uncommon | nein |
+| Settle Out of Court | sfg_settle | Skill | Uncommon | ja |
 | Nice Suit! | nicesuit | Power | Uncommon | nein |
 | On the House | sf_gift_sn_def | Block | Uncommon | nein |
 | Rabbit Punches | rabbitpunch | Attack | Uncommon | nein, teilt sich einen Schlag |
@@ -1997,6 +2000,7 @@ Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten
 | Next Time | nexttime | Skill | Rare | nein |
 | On the Take | sfg_take | Power | Rare | nein |
 | Paid Off the Ref | sfg_paidref | Skill | Rare | nein |
+| Breach of Contract | sfg_breach | Skill | Rare | ja |
 | Briefcase Swing | briefcaseswing | Attack | Epic | ja |
 | Compound Interest | interest | Skill | Epic | nein |
 | Everyone Has a Price | sfg_price | Skill | Epic | nein |
