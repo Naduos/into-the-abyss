@@ -86,3 +86,7 @@ Schon vergebene Pointen: siehe `bilder/skins/*/s*_tod.png`.
 
 ### Klangnamen
 In `ev` nur Namen verwenden, die es in `ev2/c30/hero_rev/snd.js` gibt, unbekannte bleiben einfach stumm. Prüfung: `python3 tools/skin_schau/klang.py` (keine Ausgabe = alles da).
+
+**Schwelle ab 01.01.2027: eine ehrliche 4,8 reicht** (Nutzer: „Mir reicht es mit rating 4.8 und höher, muss nicht 4.9 sein“). Kein weiteres Feilen an der 4,9.
+
+**Stand 01.01.2027: eingestellt.** Der Nutzer will Nightblade, Druid und Plaguedoctor 8 bis 10 nicht mehr („müssen nicht mehr gemacht werden“). Gemacht werden nur noch die einzeln gewünschten Skins: Druid Vogelscheuche und Schneemann, Drunken Master obdachlos, Dreamweaver Regenbogen, Melody Weaver böse Fee, Pop Idol Punkrock-Girl, Soulforger drei neue.
