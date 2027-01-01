@@ -17,7 +17,7 @@ C3H.rbgift_def = {post:async (h, c, s) => { give(h, 'fortify', s.ax.rbGn, s.ax.r
 for(const g of RBD_GIFTS){
   const key = g.key, off = key === 'sf_gift_rb_off';
   const d = {name:g.name, rarity:'uncommon', type:g.type === 'block' ? 'block' : 'skill', c3kw:['Edge'].concat(off ? [] : ['Fortify']), ax:{c3:off ? 'rbgift_off' : 'rbgift_def', rbGn:0, rbGv:0}, selfOnly:true, sfv:{U:{}, F:{}, FU:{}, T:{}}, sfRb:1, block:0,
-    c3fix:(s, x, L) => { L.length = 0; L.push(...lines(key, {n:x.rbGn, v:x.rbGv, b:s.block})); }};
+    c3fix:(s, x, L, c) => sbOwnText(c, L, () => lines(key, {n:x.rbGn, v:x.rbGv, b:s.block}))};
   d.art = () => SVG['card_' + key] || SVG.sword(.9); d.costConverted = true; d.c3 = true; d.noRuneSlot = true; d.spec = 'runebinder';
   sfDefGift(key, d, 'runebinder', off ? 'off' : 'def');
   SVG['card_' + key] = `<svg width="54" height="54" viewBox="0 0 54 54">${g.art}</svg>`; CARD_ART[key] = g.art;

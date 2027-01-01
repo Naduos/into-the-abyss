@@ -1,7 +1,7 @@
 /* === Runebinder Rework (15.12.): Kartenpool (44 Karten), Verhalten, Texte, Start-Deck ===
    Daten GENERIERT (rune_cards_data.js RBD, rune_cards_art.js RBD_ART) aus /tmp/runebinder/kern.json. Verhalten je Karte: RBK[key] = {im, st, pk, give, post, need, hit}.
    vi: 0 Normal, 1 Upgrade, 2 Foil, 3 Foil+Upgrade. Auswahl: S.playPick (Karten-IDs, aus dem Menue rune_ui.js) oder, ohne Auswahl (Bot/Sim), deterministisch automatisch. */
-const RBD_BY = {}; for(const r of RBD) RBD_BY[r.key] = r;
+const RBD_BY = {}; for(const r of RBD){ sbFix(r); RBD_BY[r.key] = r; }
 const rbF = vi => vi >= 2, rbU = vi => vi % 2 === 1, rbV = (vi, a) => a[vi];
 const rbBy = (h, c) => h.id;
 /* ---------- Auswahl und Vergabe ---------- */
@@ -61,14 +61,14 @@ const gv1 = (t, vf, chf) => ({pk:vi => [{f:t}], give:vi => [{t, ...(vf ? {v:vf(v
 const rbEx = x => [...(x.taken || []), ...(x.c ? [x.c.id] : [])];
 const RBK = {
   rb_whettingglyph:{im:(v, vi) => ({draw:1}), sel:x => rbPickRandom('edge', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'edge', v:rbF(vi) ? 5 : 4}]},
-  rb_etchedstrike:{im:v => ({dmg:v[0]}), post:x => { if(x.hadImp) drawCards(x.h, 1); }},
+  rb_etchedstrike:{im:v => ({dmg:v[0]}), post:x => { if(x.hadImp) drawCards(x.h, x.v[1]); }},
   rb_crackingblow:{im:v => ({dmg:v[0]}), sel:x => rbPickRandom('shatter', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'shatter'}]},
   rb_shieldsigil:{im:v => ({block:v[0]}), sel:x => rbPickRandom('fortify', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'fortify'}]},
   rb_quickeningglyph:{im:(v, vi) => ({draw:1}), sel:x => rbMostExpensive('quicken', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'quicken', ch:rbF(vi) ? 3 : 2}]},
   rb_wideningsigil:{im:v => ({block:v[0]}), sel:x => rbPickRandom('radius', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
   rb_mendingglyph:{im:v => ({heal:v[0]}), sel:x => rbTopHeal('mending', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'mending'}]},
   rb_coiledglyph:{post:x => { { const g = rbGemB(x.c, 'edge') || {ch:0, v:0}; rbPrime(x.t, 'edge', {v:(rbU(x.vi) ? 4 : 3) + g.v, ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 4 : 3) + g.ch), by:x.h.id}); } }},
-  rb_glyphburst:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const o = rbOwner(c); if(!o) return; const d = RBD_BY[c.key], vi = s.ax ? s.ax.rbV | 0 : 0, n = (o.hand || []).filter(y => y !== c && rbHas(y)).length; if(n) s.dmg += n * (rbF(vi) ? 2 : 1); }},
+  rb_glyphburst:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const o = rbOwner(c); if(!o) return; const d = RBD_BY[c.key], vi = s.ax ? s.ax.rbV | 0 : 0, n = (o.hand || []).filter(y => y !== c && rbHas(y)).length; if(n) s.dmg += n * sbVals(s, d, vi)[1]; }},
   rb_retrace:{im:v => ({draw:1}), fit:x => rbMostDrained(x.h, {exclude:rbEx(x)}), post:x => { const L = rbMostDrained(x.h, {exclude:rbEx(x)}); for(const c of L){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } try { rbFx(c, 'refill'); } catch(e){} } rbAnnounce(x.h, L, 'Retrace', '#b47cff'); }},
   rb_keensight:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbTopDamage('precision', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}]},
   rb_deepetch:{sel:x => rbCheapest('edge', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'edge', v:rbU(vi) ? 4 : 3, ch:rbF(vi) ? 5 : 4}]},
@@ -88,7 +88,7 @@ const RBK = {
       if(moved){ try { const ow = rbOwner(dst); if(!PREVIEW && ow) rbBeam(x.h, [dst]); } catch(e){} rbAnnounce(x.h, [dst], 'Shift Sigil', '#b47cff'); } }},
   rb_honingstrike:{im:v => ({dmg:v[0]}), post:x => { rbGiveBy(x, x.c, 'edge', {auto:true}); }},
   rb_etchedbarrier:{im:v => ({block:v[0]}), sel:x => rbTopBlock('fortify', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'fortify'}]},
-  rb_hurriedscript:{post:x => { { const g = rbGemB(x.c, 'quicken') || {ch:0}; rbPrime(x.t, 'quicken', {ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 3 : 2) + g.ch), by:x.h.id}); } drawCards(x.t, 1); }},
+  rb_hurriedscript:{post:x => { { const g = rbGemB(x.c, 'quicken') || {ch:0}; rbPrime(x.t, 'quicken', {ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 3 : 2) + g.ch), by:x.h.id}); } drawCards(x.t, x.v[0]); }},
   rb_faultlinestrike:{im:v => ({dmg:v[0]}), hit:(x, t) => t && t.status && t.status.vulnerable > 0 ? x.v[1] : 0},
   rb_rallyingglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => {
       const L = rbTopDamage('edge', x.h, {n:living().length, perHero:true}); for(const c of L) rbGiveBy(x, c, 'edge', {v:rbF(x.vi) ? 4 : 3, auto:true}); rbAnnounce(x.h, L, 'Rallying Glyph', RBI.edge.col); }},
@@ -97,18 +97,18 @@ const RBK = {
       for(const sl of ['mod', 'amp']){ const i = m[sl]; if(!i) continue; if(sl === 'mod' && i.t !== 'echo' && m.amp && rbOk(dst, m.amp.t, {manual:true})) continue; if(!rbOk(dst, i.t, {manual:true})) continue;
         if(rbGive(dst, i.t, {v:rbRaw(i), ch:rbF(x.vi) ? i.cap : i.ch, by:x.h.id, manual:true})) break; } }},
   rb_surgeglyph:{fit:x => rbMostCharges(x.h, {exclude:rbEx(x)}), post:x => { const L = rbMostCharges(x.h, {exclude:rbEx(x)}); for(const c of L){ const a = (rbImpOf(c) || {}).amp; if(!a || !RB_NUM.has(a.t)) continue; a.v = Math.min(RBI[a.t].max, a.v + x.v[0]); } rbAnnounce(x.h, L, 'Surge Glyph', '#ffd24a'); }},
-  rb_runicrenewal:{fit:x => [1], post:x => { const u = rbHeroMostDrained(x.h) || x.h; for(const c of [...(u.hand || []), ...(u.discard || [])]){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } } drawCards(u, rbU(x.vi) ? 2 : 1); try { rbFx(null, 'refill', {hero:u}); } catch(e){} }},
-  rb_greaterinscription:RB_PW('greaterinscription', 'rbGreater', [2, 2, 3, 3]),
+  rb_runicrenewal:{fit:x => [1], post:x => { const u = rbHeroMostDrained(x.h) || x.h; for(const c of [...(u.hand || []), ...(u.discard || [])]){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } } drawCards(u, x.v[0]); try { rbFx(null, 'refill', {hero:u}); } catch(e){} }},
+  rb_greaterinscription:{post:x => buffApply(x.h, 'rbGreater', x.v[0])},
   rb_enduringglyphs:RB_PW('enduringglyphs', 'rbEndure', [1, 1, 2, 2]),
   rb_scatterglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbTopDamage('radius', x.h, {n:2, perHero:true, exclude:rbEx(x)}), give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
-  rb_sunderingedge:{im:v => ({dmg:v[0]}), post:x => { const t = x.K && x.K.c3t; if(x.hadAmp && t && !t.hero && !t.dead) applyStatus(t, 'vulnerable', 2); }},
+  rb_sunderingedge:{im:v => ({dmg:v[0]}), post:x => { const t = x.K && x.K.c3t; if(x.hadAmp && t && !t.hero && !t.dead) applyStatus(t, 'vulnerable', x.v[1]); }},
   rb_perfectetching:{sel:x => { const both = c => rbOk(c, 'quicken'); const L = rbMostExpensive('precision', x.h, {n:1, exclude:rbEx(x), filter:both}); return L.length ? L : rbMostExpensive('precision', x.h, {n:1, exclude:rbEx(x)}); }, give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}, {t:'quicken', ch:2}]},
   rb_lightenedload:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const all = []; for(const u of heroList()){ if(u.dead) continue;
       const L = rbMostExpensive('quicken', x.h, {n:1, heroes:[u]}); for(const c of L){ rbGiveBy(x, c, 'quicken', {ch:rbF(x.vi) ? 2 : 1, auto:true}); all.push(c); } } rbAnnounce(x.h, all, 'Lightened Load', RBI.quicken.col); }},
   rb_runicpreservation:RB_PW('runicpreservation', 'rbPres', [1, 1, 2, 2]),
   rb_runicconvergence:RB_PW('runicconvergence', 'rbConv', [1, 1, 2, 2]),
   rb_doubledglyph:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 5 : 3, ch:rbF(vi) ? 2 : 3}, {t:'flurry', ch:rbF(vi) ? 2 : 1}]},
-  rb_codexstrike:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const n = m ? (m.amp ? 1 : 0) + (m.mod ? 1 : 0) : 0; if(n) s.dmg += 4 * n; }},
+  rb_codexstrike:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const n = m ? (m.amp ? 1 : 0) + (m.mod ? 1 : 0) : 0; if(n) s.dmg += n * sbVals(s, RBD_BY[c.key], s.ax ? s.ax.rbV | 0 : 0)[1]; }},
   rb_glyphwall:{im:v => ({blockAll:v[0]}), post:x => { const L = rbTopBlock('fortify', x.h, {n:living().length, perHero:true}); for(const c of L) rbGiveBy(x, c, 'fortify', {auto:true}); rbAnnounce(x.h, L, 'Glyphwall', RBI.fortify.col); }},
   rb_stormofglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbPickRandom('flurry', x.h, {n:rbF(x.vi) ? 4 : 3, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'flurry'}]},
   rb_livingscript:RB_PW('livingscript', 'rbLiving', [1, 1, 1, 1]),
@@ -124,7 +124,7 @@ const RBK = {
       rbGiveBy(x, c, 'edge', {manual:true}); const R = rbS(); (R.eternal = R.eternal || []).push({hero:ow.id, card:c.id, n:[2, 3, 3, 5][x.vi]}); c.rbEtB = rbBiomeNo(); }},
   rb_masterengraver:RB_PW('masterengraver', 'rbMaster', [2, 2, 3, 3]),
   rb_spreadingscript:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const L = rbAutoCards('radius', x.h, {n:99, noRenew:true}); for(const c of L) rbGiveBy(x, c, 'radius', {ch:rbF(x.vi) ? 2 : 1, auto:true}); rbAnnounce(x.h, L, 'Spreading Script', RBI.radius.col); }},
-  rb_wakingglyphs:{im:(v, vi) => ({}), post:x => { for(const u of living()){ if(!u.rbPrime) rbPrime(u, 'flurry', {by:x.h.id, auto:true}); if(rbF(x.vi)) drawCards(u, 1); } }},
+  rb_wakingglyphs:{im:(v, vi) => ({}), post:x => { for(const u of living()){ if(!u.rbPrime) rbPrime(u, 'flurry', {by:x.h.id, auto:true}); if(x.v[0] > 0) drawCards(u, x.v[0]); } }},
   rb_masterpiece:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 8 : 6, ch:rbF(vi) ? 4 : 3}, {t:'quicken', ch:rbF(vi) ? 4 : 3}]},
 };
 /* ---------- Texte ---------- */
@@ -142,13 +142,13 @@ function rbCondOn(key){
 }
 const RB_LIVE_STAT = ['dmg', 'block', 'heal', 'blockAll'];
 function rbLines(key, vi, st){
-  const r = RBD_BY[key], out = [], K = RBK[key] || {};
+  const r = RBD_BY[key], out = [], K = RBK[key] || {}, v = sbVals(st, r, vi);
   /* Slot 0 zeigt die Wirkung (stats inkl. Edge/Fortify/Mending/Edelsteine/Zaehl-Boni), Bonus gelb (gmy) wie bei Edelstein-Werten */
   let live = null; try { if(st && K.im){ const o = K.im(r.slots.map(a => a[vi]), vi), k = RB_LIVE_STAT.find(q => o[q] != null); if(k && st[k] > 0 && r.slots[0]) live = st[k]; } } catch(e){}
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi]; if(live != null && +i === 0) n = live; hold.push(`<b${live != null && +i === 0 && n > a[vi] ? ' class="gmy"' : n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
-    t = rbBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = v[+i]; if(live != null && +i === 0) n = live; hold.push(`<b${live != null && +i === 0 && n > a[vi] ? ' class="gmy"' : n > (+i >= r.fix0 ? a[vi] : a[0]) ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    t = sbPlural(rbBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]));
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If this card has an Imprint/.test(t)) t = cnd(rbCondOn('imp'), t);
     else if(/^If this card has an Amplification/.test(t)) t = cnd(rbCondOn('amp'), t);
@@ -162,9 +162,9 @@ function rbLines(key, vi, st){
 /* ---------- CARDS aufbauen ---------- */
 const RBC = {}, RB_AUTO_TGT = ['Random card', 'Auto card', 'Auto hero'];
 for(const r of RBD){
-  const K = RBK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(r.slots.map(a => a[0]), 0) : {};
-  const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'runebinder', ax:{c3:'rbp', rbk:r.key, rbV:0}, up:{ax:{rbV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', rb:{r, K},
-    c3fix:(s, x, L) => { L.length = 0; L.push(...rbLines(r.key, (x && x.rbV) | 0, s)); if(typeof rbGemLines === 'function') rbGemLines(L, r, x);  }};
+  const K = RBK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(r.slots.map(a => a[0]), 0) : {}; sbPrep(r, K.im);
+  const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'runebinder', ax:{c3:'rbp', rbk:r.key, rbV:0, ...sbAx(r, 0)}, up:{ax:{rbV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', rb:{r, K},
+    c3fix:(s, x, L, c) => { sbOwnText(c, L, () => { const O = rbLines(r.key, (x && x.rbV) | 0, s); if(typeof rbGemLines === 'function') rbGemLines(O, r, x); return O; }); }};
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes' || tg === 'Chosen card' || RB_AUTO_TGT.includes(tg)) d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes' || tg === 'Chosen card' || RB_AUTO_TGT.includes(tg)) d.rbTgt = tg;
   if(r.lines.some(l => l === 'Vanish') || r.type === 'buff') d.exhaust = true;
@@ -175,7 +175,7 @@ for(const r of RBD) SVG['card_' + r.key] = `<svg width="54" height="54" viewBox=
 function rbVarApply(s, d, vi){
   const r = d.rb.r, K = d.rb.K, o = K.im ? K.im(r.slots.map(a => a[vi]), vi) : {};
   for(const k in o) if(k !== 'ax') s[k] = o[k];
-  s.ax = {...s.ax, rbV:vi}; s.cost = r.cost[vi];
+  s.ax = {...s.ax, rbV:vi, ...sbAx(r, vi)}; s.cost = r.cost[vi];
 }
 { const _au = applyUpgrade; applyUpgrade = function(s, d){ if(d && d.rb) return rbVarApply(s, d, 1); return _au.apply(this, arguments); }; }
 { const _af = applyFoil; applyFoil = function(s, d){ if(d && d.rb) return rbVarApply(s, d, s.upgraded ? 3 : 2); return _af.apply(this, arguments); }; }
@@ -188,11 +188,11 @@ C3H.rbp = {
       if(K.pk){ const st = K.pk(vi); if(st.length && !st.some(p => rbCands(p, null).length)) return 'No fitting card'; }
       else if(K.sel || K.fit){ const f = K.fit || K.sel; if(!f({h, c:null, vi, dry:true, taken:[]}).length) return 'No fitting card'; } }
     return ''; },
-  hit:(h, s, t, K0) => { const K = RBK[s.ax.rbk]; return K && K.hit ? K.hit({h, s, v:RBD_BY[s.ax.rbk].slots.map(a => a[s.ax.rbV | 0])}, t) || 0 : 0; },
+  hit:(h, s, t, K0) => { const K = RBK[s.ax.rbk]; return K && K.hit ? K.hit({h, s, v:sbVals(s, RBD_BY[s.ax.rbk], s.ax.rbV | 0)}, t) || 0 : 0; },
   post:async (h, c, s, d, K0) => {
     const k = s.ax.rbk, K = RBK[k], r = RBD_BY[k], vi = s.ax.rbV | 0, pl = S.rb && S.rb.play && S.rb.play[c.id];
     const t = K0 && K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
-    const x = {h, c, s, d, K:K0, t, vi, v:r.slots.map(a => a[vi]), hadImp:!!(pl && (pl.amp || pl.mod)), hadAmp:!!(pl && pl.amp), pk:K.pk ? K.pk(vi) : [], taken:[], dry:false};
+    const x = {h, c, s, d, K:K0, t, vi, v:sbVals(s, r, vi), hadImp:!!(pl && (pl.amp || pl.mod)), hadAmp:!!(pl && pl.amp), pk:K.pk ? K.pk(vi) : [], taken:[], dry:false};
     if(K.sel){ const gives = K.give(vi), reps = Math.min(3, Math.max(1, s.repeats || 1)), all = [];   // Wiederholung (Echo): waehlt neu und laesst schon getroffene Karten aus
       for(let rp = 0; rp < reps; rp++){ const picks = K.sel(x); for(const c2 of picks){ for(const g of gives) rbGiveBy(x, c2, g.t, {...g, auto:true}); x.taken.push(c2.id); all.push(c2); } if(!picks.length) break; }
       if(all.length) rbAnnounce(h, all, c.name || cardName(c), RBI[gives[0].t].col); }

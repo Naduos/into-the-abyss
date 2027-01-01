@@ -9203,6 +9203,51 @@
     }
    }
   },
+  "sfg_settle": {
+   "sheet": "Street Fighter at Night",
+   "name": "Settle Out of Court",
+   "rarity": "Uncommon",
+   "type": "Skill",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "Apply 1 Bribed.\nRemove 3 Deserves a Beating from the target to apply 1 more Bribed, up to 2 times.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Apply 1 Bribed.\nRemove 3 Deserves a Beating from the target to apply 1 more Bribed, up to 3 times.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "Apply 2 Bribed.\nRemove 3 Deserves a Beating from the target to apply 1 more Bribed, up to 2 times.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "Apply 2 Bribed.\nRemove 3 Deserves a Beating from the target to apply 1 more Bribed, up to 3 times.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "suckerpunch": {
    "sheet": "Street Fighter at Night",
    "name": "Sucker Punch",
@@ -9425,6 +9470,51 @@
      "block": "",
      "heal": "",
      "status": "Draw 2"
+    }
+   }
+  },
+  "sfg_breach": {
+   "sheet": "Street Fighter at Night",
+   "name": "Breach of Contract",
+   "rarity": "Rare",
+   "type": "Skill",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "Pay 10 Gold. Apply 2 Bribed. While Bribed, the target gets 5 Deserves a Beating each time it attacks.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Pay 10 Gold. Apply 2 Bribed. While Bribed, the target gets 8 Deserves a Beating each time it attacks.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "Pay 10 Gold. Apply 3 Bribed. While Bribed, the target gets 5 Deserves a Beating each time it attacks.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "Pay 10 Gold. Apply 3 Bribed. While Bribed, the target gets 8 Deserves a Beating each time it attacks.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
     }
    }
   },

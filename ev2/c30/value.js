@@ -27,8 +27,7 @@ function c3ValueParts(s){                                                   // w
     } catch(e){}
     return s; }; }
 function c3ValTableOk(c){ const d = CARDS[c.key]; if(!d || d.curse) return false;
-  const rs = [d.cw && d.cw.r, d.sf && d.sf.r, d.sb && d.sb.r].filter(Boolean), tc = {...c, gems:[{type:'damage', tier:1}]};
-  return rs.some(r => r.slots && c3ValSlotAdd(r, tc, 0, null).some(a => a > 0)); }
+  return sbHasVal(c); }   // Tabellenkarten der drei Soulbinder-Klassen (sbslots.js)
 { const _csV = canSocket; canSocket = function(c, g){
     let r = _csV.apply(this, arguments);
     try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
@@ -48,19 +47,7 @@ function c3ValTableOk(c){ const d = CARDS[c.key]; if(!d || d.curse) return false
 /* Strength-Power-Karten (Anthem, Bottomless Gourd): kein Value-/Status-Edelstein mehr – war zu stark */
 GEM_FLEX.dmg.buffs = GEM_FLEX.dmg.buffs.filter(k => k !== 'strength');
 
-/* 17.12.: Value auch auf zweite, eigenständige Werte der Tabellen-Karten (Soulbinder/Soulforger/Chainweaver), z. B. Soul Lash "lowest HP gains {1} Block".
-   Erkennung über die Textvorlage: "{i} damage/Block/HP" oder "Heal {i}". Nicht: Boni ("{i} more", "per", "for each", %), Kosten ("Lose {i} HP"), Schwellen ("at least {i}").
-   skip = Slots, die schon als Kartenwert (dmg/block/heal) laufen und daher über stats erhöht werden. */
+/* Summe der Value-Edelsteine einer Karte */
 function c3ValGemV(c){ let v = 0; if(c && c.gems) for(const g of c.gems) if(g && !g.rune && g.type === 'damage') v += g.tier * (g.fleeting ? FLEET_MULT : 1); return v; }
-function c3ValSlotAdd(r, c, vi, skip){
-  const v = c3ValGemV(c), add = r.slots.map(() => 0); if(!v) return add;
-  for(const l of r.lines){ const t = Array.isArray(l) ? l[vi | 0] : l; if(!t) continue;
-    t.replace(/\{(\d+)\}/g, (m, i, at) => { i = +i; if(skip && skip[i] != null) return m;
-      const bef = t.slice(Math.max(0, at - 14), at), aft = t.slice(at + m.length, at + m.length + 22);
-      const ok = /^\s*(damage|Block|HP)\b/.test(aft) || /(Heal|heals?)\s*$/.test(bef);
-      const no = /^(%|\s*(more|per|for|times|hits?|Max)\b)/.test(aft) || /^\s*(damage|Block|HP)\s+(per|for every|for each)\b/.test(aft) || /(Lose|lose|least|below|above|max|up to|every)\s*$/.test(bef);
-      if(ok && !no) add[i] = v; return m; }); }
-  return add; }
-function c3ValSlots(r, vi, c, skip){ const a = c3ValSlotAdd(r, c, vi, skip); return r.slots.map((x, i) => x[vi | 0] + a[i]); }
 /* aktuelle Karte waehrend cardDesc (fuer Kartentexte ohne Kartenzugriff, z. B. Evergreen Ballad) */
 { const _cdC = cardDesc; cardDesc = function(c){ const o = window.__c3DescCur; window.__c3DescCur = c; try { return _cdC.apply(this, arguments); } finally { window.__c3DescCur = o; } }; }

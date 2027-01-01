@@ -167,6 +167,7 @@ _js += '\n' + open(_D + 'dyncards.js').read()   # 13.12.: Laufzeit-Karten (Buddy
 _js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiting… is not done yet) bleibt stehen, nur Text wird getauscht; umhuellt postFlow/showOverlay/hideOverlay zuletzt
 _js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
 _js += '\n' + open(_D + 'sforge2.js').read()   # 14.12.: Soulforger Rework V2 Phase 1 (Threat-Snapshot, Prepare, Anticipation, Temper, Tailored Gifts, Passiv Soulforge)
+_js += '\n' + open(_D + 'sbslots.js').read()   # 01.01.: Soulbinder-Tabellenkarten an der allgemeinen Edelstein-Kette (Slots in stats, Gem-Zeilen im Text); VOR den Kartentabellen
 _js += '\n' + open(_D + 'sforge_cards_data.js').read() + '\n' + open(_D + 'sforge_cards_art.js').read() + '\n' + open(_D + 'sforge_cards.js').read()   # 14.12.: Soulforger Phase 2: Kartenpool (6 Soulbinder-Basis + 49 Soulforger), generiert aus kern.json
 _js += '\n' + open(_D + 'sforge_gifts_art.js').read()   # 14.12.: Soulforger Phase 2: Bilder der 44 Tailored Gifts
 _js += '\n' + open(_D + 'sforge_gifts.js').read()   # 14.12.: Soulforger Phase 2: 44 Tailored Gifts (nach sforge2.js)

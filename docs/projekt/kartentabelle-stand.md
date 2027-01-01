@@ -52,3 +52,7 @@ Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoy
 
 ## Kartenchanges (Seite 1, unverändert)
 Alle Zeilen bis 17.12. haben einen Status: Pop Idol 14.12. (3 umgesetzt, Earworm abgelehnt), Melody 14.12. (8 Karten umgesetzt, Grand Fermata abgelehnt), Soulforger Rework V2 und Prepare-Block 14.12., Chainweaver Rework 15.12., Diss Rapper 17.12. (Prüfungen erledigt, alle Vorschläge umgesetzt). Keine offenen Wünsche.
+
+## Nachtrag 01.01.2027
+- Street Fighter at Night: Settle Out of Court (Uncommon, Zeile 19) und Breach of Contract (Rare, Zeile 25) eingetragen, alle 4 Varianten mit Bildern auf dem Zweig `kartenbilder`. Übersicht: 45 Karten, Summe 1259. `tools/cardxl_ref.json` entspricht dem Build mit beiden Karten.
+- Soulbinder-Gem-Umbau: Kartentexte ohne Gems unverändert, daher keine Änderung in der Tabelle.

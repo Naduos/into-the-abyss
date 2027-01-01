@@ -128,6 +128,7 @@ function gmvValueFn(c, s, base){
       if(v || p){ const bn = flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk'));   // 21.12.: Protection erhoeht nur Block, nicht die Zahl verhinderter Debuffs (dbBlock, Aegis of the Seraphim)
         add(bn.filter(f => f !== 'dbBlock'), v + p); if(v && bn.includes('dbBlock')) add(['dbBlock'], v); }
       if(v) add(flat('heal', C3_VAL_HEAL_AX), v);
+      if(v && s.ax && s.ax.slv) sbSlotAdd(s, v, s.dmg > 0 && !gemMulti(s));   // Zweitwerte der Soulbinder-Tabellenkarten (sbslots.js)
     } catch(e){ console.error(e); }
     return s; }
 /* 16.12.: Felder, die Value (Typ 'damage') und Protection erhoehen = Schaden-/Block-/Heilwerte in ax/kx. Resonating (chain_core.js sbScale) skaliert genau dieselben Felder (ohne Pro-X-Werte aus GMV_PER und ohne Prozent-Boni). */

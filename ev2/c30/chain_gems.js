@@ -29,7 +29,6 @@ STATUS.pdlinkgem.icon = 'pdResIcon'; STATUS.pdanchorgem.icon = 'pdAnchorIcon';
 /* ---- Hilfen ---- */
 const gemsOf = (c, k) => ((c && c.gems) || []).filter(g => g && !g.rune && g.type === k);
 const rSum = c => gemsOf(c, 'linkgem').reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0);
-window.cwRSum = rSum;
 const singleHit = (s, d) => d.type === 'attack' && s.dmg > 0 && !s.aoe && !s.random && (s.hits || 1) <= 1 && !s.hitsMax;
 /* ---- Resonance: Wert (VOR Resonating, nur auf vorhandene Werte der Karte ohne Edelsteine) ---- */
 { const _st = stats; stats = function(c){
@@ -41,6 +40,7 @@ const singleHit = (s, d) => d.type === 'attack' && s.dmg > 0 && !s.aoe && !s.ran
       if(b.dmg > 0 && s.dmg > 0){ const k = singleHit(b, CARDS[c.key]) ? 2 : 1; s.dmg += v * k; if(s.dmgMax){ s.dmgMin += v * k; s.dmgMax += v * k; } if(s.backstab) s.backstab = s.backstab.map(x => x + v * k); }
       if(b.block > 0 && s.block > 0) s.block += v; else if(b.blockAll > 0 && s.blockAll > 0) s.blockAll += v;
       if(b.heal > 0 && s.heal > 0) s.heal += v; else if(b.healAll > 0 && s.healAll > 0) s.healAll += v;
+      if(s.ax && s.ax.slv) sbSlotAdd(s, v, singleHit(b, CARDS[c.key]));   // Zweitwerte der Karte (sbslots.js)
     } catch(e){}
     return s; }; }
 /* ---- Sockelregeln ---- */

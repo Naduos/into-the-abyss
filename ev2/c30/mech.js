@@ -272,7 +272,7 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
       if(d.c3txt) L.push(...d.c3txt(s, x, b, c));
       if(c.c3merge && CARDS[c.c3merge.key] && CARDS[c.c3merge.key].txt){ const d2 = CARDS[c.c3merge.key]; L.push(...d2.txt(s, x, k => (d2.ax || {})[k] || 0)); }
       if(s.c3heat) L.push('<b class="up">Overheated: +' + S.c3heat.pct + '%</b>');
-      if(d.c3fix) d.c3fix(s, x, L); } catch(e){}
+      if(d.c3fix) d.c3fix(s, x, L, c); } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { (d.c3kw || []).forEach(k => add(k)); } catch(e){} return r; }; }
 { const _tb = dmTouchesBuffs; dmTouchesBuffs = function(c){ try { const d = CARDS[c.key]; if(d && d.c3steal) return true; } catch(e){} return _tb.apply(this, arguments); }; }

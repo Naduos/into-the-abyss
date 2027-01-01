@@ -57,8 +57,7 @@ function gm4XMap(s, side, fn){
 /* ===== Karten mit fest eingeschriebenen Status-Zahlen: Bolster/Malice/Equilibrium wirken beim Ausspielen (applyStatus/Momentum/Soul Essence) und im Text ===== */
 const GM4_TRAP = new Set(['c3_snarepurse', 'c3_houseoftraps']);   /* Fallen: Prozente wandern mit der Falle und wirken beim Ausloesen */
 const GM4_RT = new Set(['jugtoss', 'sgcounterpoint', 'sgcrescendo', 'ko_transfer', 'ko_mighty', 'ko_turtle', 'dmx_jab', 'sfg_shakedown',
-  'lucidnightmare', 'rb_sunderingedge', 'rb_shatteringverdict', 'ra_shatterline', 'ra_vectorshift',
-  'cw_resonantremedy', 'cw_wellspringthread', 'cw_reckoningthread', 'sf_gift_cw_off', 'cw_harmonicconvergence']);
+  'lucidnightmare', 'rb_shatteringverdict', 'ra_shatterline', 'ra_vectorshift', 'sf_gift_cw_off']);
 const GM4_RE = () => { if(GM4_RE.v) return GM4_RE.v; const m = {'Soul Essence':'cwEss', Weak:'weak', Vulnerable:'vulnerable', Strength:'strength', Thorns:'thorns', Momentum:'momentum', Dream:'dream', Poison:'poison', Burn:'burn', Mark:'mark'};
   for(const k in STATUS){ const L = (typeof STATUS_LABEL !== 'undefined' && STATUS_LABEL[k]) || ''; if(L && L.length > 2 && !m[L] && !/^(Block|Energy|Gold|HP|Depth|Sanity)$/.test(L)) m[L] = k; }
   const names = Object.keys(m).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -98,20 +97,6 @@ const gm4Busy = (fn, self, a) => { const X = GM4_RTC, pv = X.busy; X.busy = true
 function gm4RtHook(k, n, hero){ if(!GM4_RTC || GM4_RTC.busy) return n; return gm4Rt(k, n, hero); }
 { const _ad = addDream; addDream = function(e, n){ if(GM4_RTC && !GM4_RTC.busy && e && !e.hero){ const a = [...arguments]; a[1] = gm4Rt('dream', n, false); return gm4Busy(_ad, this, a); } return _ad.apply(this, arguments); }; }
 if(typeof window.cwGainEssence === 'function'){ const _ge = window.cwGainEssence; window.cwGainEssence = function(h, n){ if(!GM4_RTC || GM4_RTC.busy) return _ge.call(this, h, n); return gm4Busy(_ge, this, [h, gm4Rt('cwEss', n, true)]); }; }
-/* Chainweaver-Tabellenkarten: Soul Essence (Buff) und Weak (Debuff) in den Slots */
-function gm4CwSides(r, vi){ const o = {}, R = GM4_RE(); for(const l of r.lines){ const t = Array.isArray(l) ? l[vi | 0] : l; if(!t) continue;
-    t.replace(/(\w+) \{(\d+)\}( more)? ([A-Z][A-Za-z]+(?: [A-Z][a-z]+)?)/g, (m, v, i, mo, L) => { const k = R.m[L]; if(k && !/^(per|for)$/.test(v)) o[+i] = /pply/.test(v) || DEBUFF_SET.has(k) ? 'd' : 'b'; return m; }); } return o; }
-{ const _sa = c3ValSlotAdd; c3ValSlotAdd = function(r, c, vi, skip){
-    const add = _sa.apply(this, arguments);
-    try { if(r && c && r.key && r.slots){ const {pb, pd} = gm4Pcts(c); if(pb || pd){ const S2 = gm4CwSides(r, vi);
-      for(const i in S2){ const p = S2[i] === 'b' ? pb : pd; if(!p) continue; const v = r.slots[i][vi | 0] + add[i]; if(v > 0) add[i] += gm4Up(v, p) - v; } } } } catch(e){}
-    return add; }; }
-const gm4CwInfo = c => { try { const d = c && CARDS[c.key], r = d && ((d.cw && d.cw.r) || (d.sf && d.sf.r)); if(!r) return null; const o = gm4CwSides(r, 0), v = Object.values(o); return v.length ? {b:v.includes('b'), d:v.includes('d')} : null; } catch(e){ return null; } };
-{ const _cs = canSocket; canSocket = function(c, g){
-    const r = _cs.apply(this, arguments);
-    try { if(r && g && !g.rune && GM4_NAMES[g.type] && /only$/.test(r)){ const I = gm4CwInfo(c); if(I && (g.type === 'bolstergem' ? I.b : g.type === 'malicegem' ? I.d : I.b || I.d)) return null; } } catch(e){}
-    return r; }; }
-{ const _hc = gm4HasC; gm4HasC = function(c){ const r = _hc.apply(this, arguments); try { const I = gm4CwInfo(c); if(I) return {b:r.b || I.b, d:r.d || I.d}; } catch(e){} return r; }; }
 /* Fallen */
 let GM4_TRAPC = null;
 { const _pc = playCard; playCard = async function(h, i){

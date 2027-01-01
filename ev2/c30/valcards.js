@@ -21,11 +21,6 @@ try { if(!GMV_VAL_PCT.includes('sgReverb')) GMV_VAL_PCT.push('sgReverb'); } catc
 { const d = CARDS.sgsonata; if(d){ const _t = d.txt; d.txt = function(s, x, b){ const o = _t.apply(this, arguments), n = x && x.sgSonVal | 0;
     if(!n || !o || !o[0]) return o;
     return [o[0].replace(/heal 30, the next hero in line 20, the next 10/, `heal ${m2v(30 + n, 30)}, the next hero in line ${m2v(20 + n, 20)}, the next ${m2v(10 + n, 10)}`).replace(/<b class="up">the last 10<\/b>/, `<b class="up">the last ${10 + n}</b>`), ...o.slice(1)]; }; } }
-/* Heart of the Network: "Soul Mend heals {0} more HP" – Value erhoeht den Bonus (wie Astral Infusion "heals N more") */
-{ const _a = c3ValSlotAdd; c3ValSlotAdd = function(r, c, vi, skip){
-    const a = _a.apply(this, arguments);
-    try { const v = c3ValGemV(c); if(v && r && r.lines) for(const l of r.lines){ const t = Array.isArray(l) ? l[vi | 0] : l; const m = t && /heals \{(\d+)\} more HP/.exec(t); if(m && !(skip && skip[+m[1]] != null)) a[+m[1]] = v; } } catch(e){}
-    return a; }; }
 /* Sockel: Value ist erlaubt, sobald es irgendeinen Kartenwert wirklich aendert (statt der alten Pauschal-Ablehnung) */
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments);

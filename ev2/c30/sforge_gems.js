@@ -56,7 +56,7 @@ const sumB = (c, k, f) => gemsOf(c, k).reduce((a, g) => a + f(g.tier, !!g.fleeti
 const isCnd = l => /^<span class="cnd/.test(l);
 /* ---- Normale Edelsteine auf Prepare-Karten (Regel 13) ----
    Protection: Karten ohne sofortigen Block bekommen den Wert als vorbereiteten Block (stats: s.block -> s.ax.sfGb; sfGemOps/sfGemLines).
-   Value (damage): +t Block auf JEDEN vorbereiteten Block-Wert (zusaetzlich zum sofortigen Wert, den die Engine erhoeht).
+   Value (damage): hebt jeden Block-Wert der Karte ueber die gemeinsame Slot-Kette (sbslots.js), auch vorbereitete.
    Gesperrt auf Karten ohne sofortigen Block: Radius und Bulwark (kein sofortiger Block, den sie verbreiten oder halten koennten). */
 const prepBlock = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && d.type !== 'buff' && d.sf.K.pk && /Block/.test(JSON.stringify(d.sf.r.lines))); };
 const pureP = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && !(d.block > 0)); };
@@ -69,7 +69,7 @@ const gemSum = (c, k) => gemsOf(c, k).reduce((a, g) => a + g.tier * (g.fleeting 
 { const _c0 = canSocket0; canSocket0 = function(c, g){
     const r = _c0.apply(this, arguments);
     if(c && g && !g.rune && c.key && CARDS[c.key] && CARDS[c.key].sf && !CARDS[c.key].sf.r.basic){
-      if(CARDS[c.key].type === 'buff' && (g.type === 'damage' || g.type === 'protection') && !r) return 'No Block on this card';   // Powers haben keinen Wert
+      if(CARDS[c.key].type === 'buff' && (g.type === 'damage' && !sbHasVal(c) || g.type === 'protection') && !r) return 'No Block on this card';   // Powers haben keinen Wert
       if(g.type === 'damage' && prepBlock(c.key) && r && /^(No .* on this card|No values.*|Attacks only|Needs .*)$/.test(r) && !/tier/.test(r)) return '';
       if(r === '' && (g.type === 'radius' || g.type === 'bulwarkgem') && pureP(c.key)) return 'No immediate Block on this card';
     }
@@ -86,11 +86,9 @@ const gemSum = (c, k) => gemsOf(c, k).reduce((a, g) => a + g.tier * (g.fleeting 
 const gildP = (p, b) => { if(p.gift){ p.giftVar = sfTv(p.giftVar || 'N'); p.giftBlk = (p.giftBlk || 0) + b; } for(const t of (p.tiers || [])) if(t.pkg) gildP(t.pkg, b); };
 window.sfGemOps = (ops, c, d) => {
   const qb = sumB(c, 'quenchgem', qBlk), gb = sumB(c, 'gildgem', gBlk), hq = gemsOf(c, 'quenchgem').length, hg = gemsOf(c, 'gildgem').length;
-  let pg = 0, pv = 0; try { pg = (stats(c).ax || {}).sfGb || 0; } catch(e){} if(prepBlock(c.key)) pv = gemSum(c, 'damage');
-  if(!hq && !hg && !pg && !pv) return ops;
-  const addVal = (p, n) => { if(p.block > 0) p.block += n; for(const t of (p.tiers || [])) if(t.pkg) addVal(t.pkg, n); };
+  let pg = 0; try { pg = (stats(c).ax || {}).sfGb || 0; } catch(e){}
+  if(!hq && !hg && !pg) return ops;
   return ops.map(op => { const p = sfClone(op.p);
-    if(pv > 0) addVal(p, pv);
     if(pg > 0) p.block = (p.block || 0) + pg;
     if(hq && Q_OK.has(c.key)){ p.tempered = true; if(qb > 0) p.block = (p.block || 0) + qb; }
     if(hg && G_OK.has(c.key)) gildP(p, gb);
@@ -109,8 +107,7 @@ window.sfGemLines = (L, r, x) => {
   const c = CUR; if(!c || !c.gems || !c.gems.length) return;
   const hq = gemsOf(c, 'quenchgem').length && Q_OK.has(r.key), hg = gemsOf(c, 'gildgem').length && G_OK.has(r.key);
   const at = () => { const i = L.findIndex(isCnd); return i < 0 ? L.length : i; };
-  const pv = prepBlock(r.key) ? gemSum(c, 'damage') : 0, pg = (x && x.sfGb) || 0;
-  if(pv > 0) for(let i = 0; i < L.length; i++) L[i] = L[i].replace(/<b[^>]*>(\d+)<\/b>((?: more)? Block)/g, (m, n, t) => `<b class="up">${+n + pv}</b>${t}`);   // Value: jeder vorbereitete Block-Wert
+  const pg = (x && x.sfGb) || 0;
   if(hg){
     const b = sumB(c, 'gildgem', gBlk), multi = ['sf_perfectbalance', 'sf_soulcontingency', 'sf_echoinganvil', 'sf_masteroftheforge', 'sf_undyingforge'].includes(r.key);
     let last = -1;

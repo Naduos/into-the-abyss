@@ -4,7 +4,7 @@
    Alle Zahlen und Kosten je Variante kommen aus der Tabelle (applyUpgrade/applyFoil werden fuer diese Karten ersetzt), Texte aus den Vorlagen (c3fix ersetzt die Engine-Zeilen).
    Neue Hilfsfunktionen fuer sforge2.js: sfMocF, sfSpiteN, sfPassiveExtra, sfPassivePost, sfAttune. */
 {
-const SFD_BY = {}; for(const r of SFD) SFD_BY[r.key] = r;
+const SFD_BY = {}; for(const r of SFD){ sbFix(r); SFD_BY[r.key] = r; }
 const sfLive = () => CND_CTX && CND_CTX.live;
 const vOf = (r, vi) => r.slots.map(a => a[vi]);
 const lowestHero = () => living().slice().sort((a, b) => a.hp - b.hp)[0];
@@ -16,7 +16,7 @@ const SFK = {
   sb_spiritveil:{im:v => ({block:v[0]})},
   sb_kindredshield:{im:v => ({block:v[0]}), now:x => gainBlock(x.h, x.v[1], true)},
   sb_soulsiphon:{im:v => ({dmg:v[0]}), now:x => { const l = lowestHero(); if(l) heal(l, x.v[1]); }},
-  sb_sharedinsight:{im:() => ({}), now:x => { drawCards(x.t, 1); gainBlock(x.t, x.v[0], true); }},
+  sb_sharedinsight:{im:() => ({}), now:x => { drawCards(x.t, x.v[1]); gainBlock(x.t, x.v[0], true); }},
   sb_spiritmend:{im:(v, vi) => ({heal:v[0]}), now:x => { m2Cleanse(x.t, x.vi % 2 ? 2 : 1); }},
   sf_ironinstinct:{pk:x => [P('t', {block:x.v[0], tiers:[TIER('dmg>=15', {block:x.v[1]}, {top:1})]})]},
   sf_giftofpower:{pk:x => [P('t', {gift:'off', giftVar:x.gv})]},
@@ -28,8 +28,8 @@ const SFK = {
   sf_spikedrampart:{pk:x => [P('t', {block:x.v[0], thorns:x.v[1]})]},
   sf_forgesparks:{im:v => ({dmg:v[0]}), pk:x => [P('self', {block:x.v[1]})]},
   sf_standfirm:{im:v => ({block:v[0]}), pk:x => [P('self', {block:x.v[1]})]},
-  sf_bitterforesight:{pk:x => [P('t', {tiers:[TIER('!debuffIncoming', {block:x.v[0]}), TIER('debuffIncoming', {block:x.v[1], ward:1}, {top:1})]})]},
-  sf_calmstorm:{pk:x => [P('t', {block:x.v[0], tiers:[TIER('dmg==0', {energy:2}, {top:1, replace:1})]})]},
+  sf_bitterforesight:{pk:x => [P('t', {tiers:[TIER('!debuffIncoming', {block:x.v[0]}), TIER('debuffIncoming', {block:x.v[1], ward:x.v[2]}, {top:1})]})]},
+  sf_calmstorm:{pk:x => [P('t', {block:x.v[0], tiers:[TIER('dmg==0', {energy:x.v[1]}, {top:1, replace:1})]})]},
   sf_personalprotection:{pk:x => [P('t', {block:x.v[0], gift:'def', giftVar:x.gv})]},
   sf_whetstonegift:{pk:x => [P('t', {empower:x.v[0], gift:'off', giftVar:x.gv})]},
   sf_braceforimpact:{pk:x => [P('t', {block:x.v[0], tiers:[TIER('dmg>=15', {dr:x.v[1]}, {top:1})]})]},
@@ -42,12 +42,12 @@ const SFK = {
   sf_countblows:{pk:x => [P('t', {tiers:[TIER('hits<=1', {block:x.v[0]}), TIER('hits>=2&&hits<=3', {block:x.v[1]}), TIER('hits>=4', {block:x.v[2]}, {top:1})]})]},
   sf_revengeprotocol:{pk:x => [P('t', {block:x.v[0], scale:{m:'attacks', thorns:x.v[1]}})]},
   sf_titansprotection:{pk:x => [P('t', {block:x.v[0], titan:x.v[1]})]},
-  sf_masterwork:{choose:true, pk:x => [P('t', {gift:S.playOpt === 'off' ? 'off' : 'def', giftVar:'T', block:x.vi >= 2 ? 7 : 0})]},
-  sf_foreseenneed:{pk:x => [P('t', {block:[5, 7, 7, 10][x.vi], tiers:[TIER('dmg>=15', {gift:'def', giftVar:x.gv}, {top:1}), TIER('dmg<15', {gift:'off', giftVar:x.gv})]})]},
+  sf_masterwork:{choose:true, pk:x => [P('t', {gift:S.playOpt === 'off' ? 'off' : 'def', giftVar:'T', block:x.v[0]})]},
+  sf_foreseenneed:{pk:x => [P('t', {block:x.v[0], tiers:[TIER('dmg>=15', {gift:'def', giftVar:x.gv}, {top:1}), TIER('dmg<15', {gift:'off', giftVar:x.gv})]})]},
   sf_overforge:{im:v => ({dmg:v[0]}), pk:x => [P('self', {block:x.v[1]})]},
   sf_sentinelsvigil:{pk:x => [P('all', {block:x.v[0], tiers:[TIER('inDanger', {block:x.v[1]}, {top:1})]})]},
   sf_forgeroutine:{now:x => { buffApply(x.h, 'sfRoutine', 1); if(x.vi >= 2) x.h.sfRtB = (x.h.sfRtB || 0) + 2; }},
-  sf_flashpoint:{pk:x => [P('t', {empower:x.v[0], tiers:[TIER('dmg==0', {energy:1}, {top:1})]})]},
+  sf_flashpoint:{pk:x => [P('t', {empower:x.v[0], tiers:[TIER('dmg==0', {energy:x.v[1]}, {top:1})]})]},
   sf_longwatch:{pk:x => [P('t', {block:x.v[0]}, {rounds:[1, 2]})]},
   sf_shieldwalloath:{im:v => ({block:v[0]}), now:x => { const m = sfThreat(x.t.id); if(m && m.inDanger) gainBlock(x.t, x.v[1], true); }},
   sf_measuredbulwark:{pk:x => [P('t', {tiers:[TIER('maxHit<=9', {block:x.v[0]}), TIER('maxHit>=10&&maxHit<=24', {block:x.v[1]}), TIER('maxHit>=25', {block:x.v[2]}, {top:1})]})]},
@@ -66,17 +66,16 @@ const SFK = {
   sf_masteroftheforge:{pk:x => [P('all', {gift:'both', giftVar:x.gv})]},
   sf_undyingforge:{now:x => { buffApply(x.h, 'sfUndying', 1); if(x.vi >= 2) x.h.sfUndF = (x.h.sfUndF || 0) + 1; }},
   sf_bulwarkofages:{pk:x => [P('all', {block:x.v[0], tiers:[TIER('inDanger', {block:x.v[1]}, {top:1})]}, {rounds:[1, 2, 3]})]},
-  sf_dauntingvigil:{pk:x => [P('t', {tiers:[TIER('dmgPct<20', {block:x.v[0]}), TIER('dmgPct>=20&&dmgPct<40', {block:x.v[1]}), TIER('inDanger', {block:x.v[2], weakAtk:2}, {top:1})]})]},
+  sf_dauntingvigil:{pk:x => [P('t', {tiers:[TIER('dmgPct<20', {block:x.v[0]}), TIER('dmgPct>=20&&dmgPct<40', {block:x.v[1]}), TIER('inDanger', {block:x.v[2], weakAtk:x.v[3]}, {top:1})]})]},
 };
 /* ---------- Texte ---------- */
 const sfBold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
-const sfImMap = r => { const K = SFK[r.key] || {}, m = {}; if(!K.im) return m; try { const o = K.im(r.slots.map((x, i) => 1000 + i), 0); for(const k of ['dmg', 'block', 'heal']) if(o[k] >= 1000 && o[k] < 1100) m[o[k] - 1000] = k; } catch(e){} return m; };
 function sfLines(key, vi, st){
-  const r = SFD_BY[key], out = [], im = st ? sfImMap(r) : {}, va = c3ValSlotAdd(r, window.__sfCur && window.__sfCur.key === key ? window.__sfCur : null, vi, sfImMap(r));
+  const r = SFD_BY[key], out = [], im = st ? r.slm : {}, v = sbVals(st, r, vi);
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi] + va[+i]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
-    t = sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = v[+i]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > (+i >= r.fix0 ? a[vi] : a[0]) ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    t = sbPlural(sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]));
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const t = cndDragTgt(), L = living(), u = t ? t : L.length === 1 ? L[0] : null, m = u && u.hero ? sfThreat(u.id) : null; return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
     out.push(t);
@@ -89,9 +88,9 @@ function sfLines(key, vi, st){
 /* ---------- CARDS aufbauen ---------- */
 const SFC = {};
 for(const r of SFD){
-  const K = SFK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(vOf(r, 0), 0) : {};
-  const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, ax:{c3:'sfp', sfV:0}, up:{ax:{sfV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', sf:{r, K},
-    c3fix:(s, x, L) => { L.length = 0; L.push(...sfLines(r.key, x.sfV | 0, s)); if(typeof sfGemLines === 'function') sfGemLines(L, r, x); }};
+  const K = SFK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(vOf(r, 0), 0) : {}; sbPrep(r, K.im);
+  const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, ax:{c3:'sfp', sfV:0, ...sbAx(r, 0)}, up:{ax:{sfV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', sf:{r, K},
+    c3fix:(s, x, L, c) => sbOwnText(c, L, () => { const O = sfLines(r.key, x.sfV | 0, s); if(typeof sfGemLines === 'function') sfGemLines(O, r, x); return O; })};
   if(!r.basic) d.spec = 'soulforger';
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes') d.sfAllTag = true;
@@ -107,16 +106,16 @@ for(const r of SFD){ SVG['card_' + r.key] = `<svg width="54" height="54" viewBox
 function sfVarApply(s, d, vi){
   const r = d.sf.r, K = d.sf.K, o = K.im ? K.im(vOf(r, vi), vi) : {};
   for(const k in o) if(k !== 'ax') s[k] = o[k];
-  s.ax = {...s.ax, ...(o.ax || {}), sfV:vi}; s.cost = r.cost[vi];
+  s.ax = {...s.ax, ...(o.ax || {}), sfV:vi, ...sbAx(r, vi)}; s.cost = r.cost[vi];
 }
 { const _au = applyUpgrade; applyUpgrade = function(s, d){ if(d && d.sf) return sfVarApply(s, d, 1); return _au.apply(this, arguments); }; }
 { const _af = applyFoil; applyFoil = function(s, d){ if(d && d.sf) return sfVarApply(s, d, s.upgraded ? 3 : 2); return _af.apply(this, arguments); }; }
 /* ---------- Ausfuehrung ---------- */
 C3H.sfp = {
-  pre0:(h, c, s, d) => { const K = d.sf && d.sf.K; if(K && K.pre){ const vi = s.ax.sfV | 0; K.pre(h, s, {v:c3ValSlots(d.sf.r, vi, c, sfImMap(d.sf.r)), vi}); } },
+  pre0:(h, c, s, d) => { const K = d.sf && d.sf.K; if(K && K.pre){ const vi = s.ax.sfV | 0; K.pre(h, s, {v:sbVals(s, d.sf.r, vi), vi}); } },
   post:async (h, c, s, d, K0) => {
     const r = d.sf.r, K = d.sf.K, vi = s.ax.sfV | 0, t = K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
-    const x = {h, t, K:K0, s, vi, v:c3ValSlots(r, vi, c, sfImMap(r)), gv:r.gv[vi], c};
+    const x = {h, t, K:K0, s, vi, v:sbVals(s, r, vi), gv:r.gv[vi], c};
     if(K.now) K.now(x);
     if(K.now && typeof sfGemNow === 'function') sfGemNow(x);        // Gilding auf Undying Forge (sforge_gems.js)
     const PK = K.pk ? K.pk(x) : s.ax.sfGb > 0 ? [P('self', {})] : null;      // 22.12.: Protection auf Karten ohne eigene Vorbereitung (Quenching Blow, Strike While Hot): Block fuer den Soulforger selbst
@@ -126,8 +125,6 @@ C3H.sfp = {
     }
     if(!PREVIEW) try { updateUnit(h); } catch(e){}
   }};
-/* aktuelle Karte fuer sfLines (Value-Edelstein auf zweiten Werten, 17.12.) */
-{ const _dp = krDescPost; krDescPost = function(c, s, d, L){ const o = window.__sfCur; window.__sfCur = d && d.sf ? c : o; try { return _dp.apply(this, arguments); } finally { window.__sfCur = o; } }; }
 /* Zielzeile "ALL heroes" */
 { const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { const d = c && CARDS[c.key]; if(d && d.sfAllTag) return o.replace('<span class="tgt">Self only</span>', '<span class="tgt">ALL heroes</span>'); } catch(e){} return o; }; }
 /* Masterwork: Wahl Offensive/Defensive beim Ausspielen (Aktion mit opt, koop-sicher) */

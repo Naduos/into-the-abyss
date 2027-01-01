@@ -31,8 +31,9 @@ const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|St
         else add.push(`Gain <b class="up">${s.energy}</b> Energy.`); }
       if(has('radius') && s.extra > 0 && /damage/i.test(txt()) && !/more enem|nearby|ALL |additional/.test(txt())) add.push(`Hits <b class="up">${s.extra}</b> more enem${s.extra > 1 ? 'ies' : 'y'}.`);
       if(has('cuts') && s.repeats > 1 && !/Twice|times:/.test(txt())) L.unshift(`<i class="up">${s.repeats === 2 ? 'Twice' : s.repeats + ' times'}:</i>`);
+      /* Tabellenkarten (s.ax.slv, sbslots.js) lesen ihre Zahlen selbst aus stats; hier wuerde eine Zahl, die zufaellig der alten Gesamtsumme gleicht, falsch ersetzt (Binding Ward, Tether Lash) */
       for(const [k, re] of [['dmg', /(\bDeal\s*)<b[^>]*>(\d+)<\/b>(\s*damage)/], ['block', /((?:\bGain|\bGrant|grants?|gains?)\s*)<b[^>]*>(\d+)<\/b>(\s*(?:<[^>]+>)*Block)/], ['draw', /(\bDraw\s*)<b[^>]*>(\d+)<\/b>(\s*cards?)/], ['energy', /(\bgains?\s*)<b[^>]*>(\d+)<\/b>(\s*(?:<[^>]+>)*Energy)/i]])
-        if(s[k] > 0 && b0[k] > 0 && s[k] !== b0[k] && !(k === 'draw' && has('knowledge')) && !(k === 'energy' && has('energy'))){
+        if(!(s.ax && s.ax.slv) && s[k] > 0 && b0[k] > 0 && s[k] !== b0[k] && !(k === 'draw' && has('knowledge')) && !(k === 'energy' && has('energy'))){
           const j = L.findIndex(l => !/^<span class="c(3)?nd/.test(l) && re.test(l) && +l.match(re)[2] === b0[k]);
           if(j >= 0) L[j] = L[j].replace(re, `$1<b class="up">${s[k]}</b>$3`); }
       if(has('flurrygem') && s.hits > 1 && !/twice|\btimes\b/.test(txt())){

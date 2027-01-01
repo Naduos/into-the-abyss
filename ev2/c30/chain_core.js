@@ -160,6 +160,8 @@ const SB_C3N_OK = key => gmvC3nOk(key);
    aufrunden, mind. +1, Schwellen/Dauer/Draw/Energie unberuehrt). Additiv zu Bolster/Malice/Equilibrium: Basis ohne diese Gems x (1 + Gem-% + Resonating-%), nur der Aufschlag kommt dazu. Mehrere Links addieren sich schon in b. ---------- */
 function sbStatusScale(c, s, b, base, self){
   if(typeof gm4Map !== 'function' || !(b > 0) || !s) return s;
+  SB_SLOFF++; try { return sbStatusScale0(c, s, b, base, self); } finally { SB_SLOFF--; } }   // Slots der Tabellenkarten resonieren einzeln (x.r)
+function sbStatusScale0(c, s, b, base, self){
   let pb = 0, pd = 0;
   for(const g of (c.gems || [])){ if(!g || g.rune || !GM4_NAMES[g.type]) continue; const p = gm4Pc(g); if(g.type !== 'malicegem') pb += p; if(g.type !== 'bolstergem') pd += p; }
   let s0 = null;
