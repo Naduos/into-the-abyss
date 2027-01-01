@@ -52,7 +52,11 @@ async def kacheln(b, specs):
       if t != N: schlecht.append(f'{s} {n}: nur {t} von {N} bewegen sich')
       if n == 'Tod': await pg.wait_for_timeout(7000)
     for v in await pg.evaluate("[...document.querySelectorAll('#stufen button')].map(e => e.dataset.v).reverse()") if not await pg.evaluate("document.getElementById('stufen').hidden") else []:
-      await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", v); await pg.wait_for_timeout(3500 if s in ('druid', 'celestial', 'acolyte', 'barbarian') else 900); t = await pg.evaluate("[document.querySelectorAll('#hall svg.hr-fig').length, [...document.querySelectorAll('#hall svg.hr-fig')].filter(e => +getComputedStyle(e).opacity > .9).length]")
+      await pg.evaluate("v => [...document.querySelectorAll('#stufen button')].find(e => e.dataset.v === v).click()", v); await pg.wait_for_timeout(900)
+      for _ in range(26):   # der Wechsel dauert bis 3,3 s, auf vollem Rechner etwas laenger; bleibt eine alte Gestalt laenger als 6 s stehen, ist es ein Fehler
+        t = await pg.evaluate("[document.querySelectorAll('#hall svg.hr-fig').length, [...document.querySelectorAll('#hall svg.hr-fig')].filter(e => +getComputedStyle(e).opacity > .9).length]")
+        if t == [N, N]: break
+        await pg.wait_for_timeout(200)
       if t != [N, N]: schlecht.append(f'{s} Form {v}: Figuren {t}')
       if B: await pg.locator('#hall').screenshot(path=f'{B}/{s}_form_{v}.png')
     await pg.evaluate("document.querySelectorAll('#hall > button')[1].click(); document.querySelector('#wen [data-n=\"1\"]').click(); document.querySelector('#clips button').click()"); await pg.wait_for_timeout(200); t = await pg.evaluate(AN)
