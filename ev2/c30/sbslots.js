@@ -5,7 +5,7 @@
              Value ueber gmvValueFn. Text UND Wirkung lesen dieselbe Zahl (sbVals).
           2) Feste Zahlen im Text ("draw 1 card", "prepare 2 Energy") werden beim Laden zu Slots (SB_FIX).
           3) sbOwnText: Zeilen, die ein Edelstein im allgemeinen Kartentext ergaenzt ("Lose 5 HP."), stehen auch hier.
-   Keine Werte: Dauer, Anzahl, Aufladungen und Edge-Staerke von Imprints, Obergrenzen (Art null). */
+   Keine Werte: Dauer, Anzahl, Aufladungen und Edge-Staerke von Imprints, Obergrenzen (Art null). Nutzer 01.01.2027: Prozent-Gems staerken Imprints bewusst nicht, 24 Runebinder-Karten bleiben dafuer gesperrt. */
 const SB_FIX = {   // Karte -> Muster mit genau einer Zahl; jedes Muster wird ein neuer Slot (hinten angehaengt, Reihenfolge = Index)
   cw_resonantstrike:[/draw (\d+) card/], cw_threadsense:[/gain (\d+) Energy/], cw_resonantremedy:[/gain (\d+) Soul Essence/], cw_wellspringthread:[/Gain (\d+) Soul Essence/],
   cw_reckoningthread:[/Gain (\d+) Soul Essence/], cw_harmonicconvergence:[/Gain (\d+) Soul Essence/], cw_kindredbloom:[/draws (\d+) card/], cw_threadneedle:[/draws (\d+) card/],
