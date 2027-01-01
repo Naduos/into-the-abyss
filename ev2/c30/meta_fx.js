@@ -3,7 +3,7 @@
    NICHT enthalten: die 4 Klassenknoten je Subklasse (VC/MCR/CCR/SCR), kommen spaeter.
    Regeln: alle Wirkungen lesen nur S.meta[hero.id] (metaHas/metaCount), nie localStorage. Zufall nur ueber rng()/pick() (Seed), in fester Reihenfolge,
    nur dort, wo alle Clients denselben Ablauf haben (Start-Aktion, execute-Aktionen). Tutorial/Echos: S.meta leer -> keine Wirkung. */
-const META_FX = {a:null, cur:null, any:null, anyKey:null};
+const META_FX = {a:null, any:null, anyKey:null};
 const META_BRACE = {VB1:2, VB2:2, VB3:1};   // Runde 1: Block je Knoten
 const META_MAXHP_NAMES = ['+1 Max HP'];
 const mfxOn = () => { try { return !!(S && S.meta && Object.keys(S.meta).length); } catch(e){ return false; } };
@@ -185,25 +185,47 @@ setInterval(() => { try { const st = S && S.mfx && S.mfx.rf; if(st && S.runActiv
     if(elite){ const first = m.el[S.biomeIdx] === undefined; if(first) m.el[S.biomeIdx] = S.fight;
       for(const h of heroList()){ const p = S.post[h.id]; if(!p || p.fell) continue;
         const g = (metaHas(h, 'F2R') ? 5 : 0) + (metaHas(h, 'JMF') ? 15 : 0); if(g){ h.gold += g; p.gold += g; }
-        if(first && metaHas(h, 'FK')){ const gem = rollGem('eliteGem', h); h.gems.push(gem); (p.bonus = p.bonus || []).push(gemTitle(gem)); } } } } } } catch(e){ console.error(e); }
+        if(first && metaHas(h, 'FK')){ const gem = rollGem('spoilGem', h); h.gems.push(gem); (p.bonus = p.bonus || []).push(gemTitle(gem)); } } } } } } catch(e){ console.error(e); }
   return r; }; }
 
-/* ---------- Belohnungen: Keen Eye, Gem Sense, Prospector ---------- */
-{ const _rc = rewardChoices; rewardChoices = function(heroId){ const pv = META_FX.cur; META_FX.cur = heroId; try { return _rc.apply(this, arguments); } finally { META_FX.cur = pv; } }; }
-{ const _dr = dropRarity; dropRarity = function(kind){ const r = _dr.apply(this, arguments);
-  try { const h = META_FX.cur && S.heroes[META_FX.cur];
-    if(h && !PREVIEW && mfxHero(h) && metaHas(h, 'FM3') && /^(card|eliteCard|bossCard|arena)$/.test(kind) && RARITY_ORDER.indexOf(r) < 2){
-      const rows = DROP[kind], w = rows && rows[Math.min(rows.length - 1, S.biomeIdx || 0)];
-      const non = w ? (w[0] + w[1]) / w.reduce((a, b) => a + b, 0) : 1;
-      if(non > 0 && rng() < 0.03 / non) return 'rare'; } } catch(e){ console.error(e); }
+/* ---------- Belohnungen: Keen Eye, Gem Sense, Prospector (Wirkung neu 01.01.2027, Animation in tierup.js) ---------- */
+/* Gem Sense: 10 % je erhaltenem Gem, Ergebnis hoechstens Legendary. Prospector: der naechste erhaltene Gem je Biom, sicher (verbraucht sich nur, wenn der Gem steigen kann).
+   Gilt fuer gefundene und geschenkte Gems, nicht fuer gekaufte, fusionierte oder zurueckgegebene. g.mup = [Knoten, neue Stufe] merkt die Verwandlung fuer die Anzeige. */
+DROP.spoilGem = DROP.eliteGem.map(w => [0, 0, w[0] + w[1] + w[2], w[3], w[4]]);   // Spoils of War: wie ein Elite-Gem des Bioms, Common und Uncommon zaehlen als Rare
+const MFX_GEM_P = .1, MFX_EYE_P = .05;
+/* Nie ein toter Gem (Nutzer 01.01.2027): jeder gefundene oder geschenkte Gem passt in mindestens eine Karte des Decks, die noch Platz hat. Passt der gewuerfelte Typ nicht, kommt ein anderer derselben Stufe.
+   Deck ganz voll: dann zaehlt, ob der Typ ohne die vorhandenen Gems passen wuerde. Nur so viele Pruefungen wie noetig (erster Treffer reicht), Zufall ueber rng() -> Koop gleich. */
+const gemFitsDeck = (h, g, empty) => (h.deck || []).some(c => { if(!c) return false; try { return canSocket(empty && (c.gems || []).length ? {...c, gems:[]} : c, g) === ''; } catch(e){ return false; } });
+function gemForDeck(h, g){
+  try { if(!g || g.rune || !h || PREVIEW || !(h.deck || []).length || gemFitsDeck(h, g)) return g;
+    const W = {poison:'deathbringer', burn:'elemental', ice:'elemental', lightning:'elemental'}, t0 = g.type, f0 = g.fleeting, mix = L => L.map(t => [Math.pow(rng(), 1 / (W[t] ? h.spec === W[t] ? 3 : .5 : 1)), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const gen = g.tier >= 6 ? prismPool() : GEM_ORDER.filter(t => t !== 'foilgem' && gemFits(t, g.tier)), own = g.tier >= 6 ? [] : (SPEC_GEMS[h.spec] || []).filter(t => gemFits(t, g.tier));
+    const L = (GEM_TYPES[t0] && GEM_TYPES[t0].spec ? [...mix(own), ...mix(gen)] : [...mix(gen), ...mix(own)]).filter(t => t !== t0);
+    const set = t => { const T = GEM_TYPES[t]; g.type = t; g.fleeting = !!(T.onlyFleet || (f0 && !T.noFleet)); };
+    for(const t of L){ set(t); if(gemFitsDeck(h, g)) return g; }
+    set(t0); g.fleeting = f0; if(gemFitsDeck(h, g, true)) return g;
+    for(const t of L){ set(t); if(gemFitsDeck(h, g, true)) return g; }
+    set(t0); g.fleeting = f0; } catch(e){ console.error(e); }
+  return g; }
+function mfxGemUp(h, g){
+  gemForDeck(h, g);
+  try { if(!g || g.rune || !h || PREVIEW || !mfxHero(h)) return g;
+    const can = g.tier < 6 && gemFits(g.type, g.tier + 1) && (gemFitsDeck(h, {...g, tier:g.tier + 1}) || !gemFitsDeck(h, g)); let by = null;
+    if(can && metaHas(h, 'FNL') && h.mfxProsp !== S.biomeIdx){ h.mfxProsp = S.biomeIdx; by = 'FNL'; }
+    else if(metaHas(h, 'FCR') && rng() < MFX_GEM_P && can && g.tier < 5) by = 'FCR';
+    if(by){ g.tier += 1; g.mup = [by, g.tier]; TIERUP.gem(h, g); } } catch(e){ console.error(e); }
+  return g; }
+const evGemH = (h, tier) => mfxGemUp(h, evGem(tier));
+{ const _rg = rollGem; rollGem = function(kind, h){ const g = _rg.apply(this, arguments); return h ? mfxGemUp(h, g) : g; }; }
+/* Keen Eye: 5 % je Kartenbelohnung (auch nach Reroll), eine zufaellige Karte wird zu einer Karte der naechsten Seltenheit. h.mfxKE = {i, from, to} fuer die Anzeige. */
+{ const _rc = rewardChoices; rewardChoices = function(heroId, n, minRarity, kind, exclude = []){ const r = _rc.apply(this, arguments);
+  try { const h = S.heroes[heroId]; if(PREVIEW || !h || !mfxHero(h) || !metaHas(h, 'FM3')) return r;
+    h.mfxKE = null; if(!(rng() < MFX_EYE_P)) return r;
+    const nm = new Set([...r, ...exclude].map(k => CARDS[k] && CARDS[k].name)), pool = cardPool(heroId, h.spec), L = [];
+    r.forEach((k, i) => { const q = RARITY_ORDER[RARITY_ORDER.indexOf(CARDS[k].rarity) + 1], o = q ? pool.filter(x => CARDS[x].rarity === q && !nm.has(CARDS[x].name)) : []; if(o.length) L.push([i, o]); });
+    if(!L.length) return r;
+    const [i, o] = pick(L), to = pick(o), out = r.slice(); h.mfxKE = {i, from:r[i], to}; out[i] = to; return out; } catch(e){ console.error(e); }
   return r; }; }
-{ const _rg = rollGem; rollGem = function(kind, h){ const g = _rg.apply(this, arguments);
-  try { if(g && h && !PREVIEW && mfxHero(h) && g.tier < 6){
-    let up = false;
-    if(metaHas(h, 'FNL') && h.mfxProsp !== S.biomeIdx){ h.mfxProsp = S.biomeIdx; up = true; }
-    if(!up && metaHas(h, 'FCR') && rng() < 0.05) up = true;
-    if(up && gemFits(g.type, g.tier + 1)) g.tier += 1; } } catch(e){ console.error(e); }
-  return g; }; }
 
 /* ---------- Shop: Haggler, Layaway ---------- */
 const mfxLayMatch = (e, kind, it) => e.kind === kind && (kind === 'card' ? e.item.key === it.key : e.item.gem.id === it.gem.id);
@@ -216,7 +238,7 @@ const mfxVisit = () => `${S.biomeIdx}:${S.room}:${S.fight}`;
         if(e.at === key){ keep.push(e); continue; }                // gleicher Besuch: Original-Shop bleibt
         if(e.inShop === undefined || e.inShop === key){ e.inShop = key; keep.push(e); const it = JSON.parse(JSON.stringify(e.item)); it.sold = false; it.lay = 1; (e.kind === 'card' ? s.cards : s.gems).push(it); } }
       h.lay = keep.length ? keep : null; }
-    if(metaHas(h, 'FN2')) for(const o of [...s.cards, ...s.gems]){ if(o.lay) continue; o.price = Math.max(1, Math.round(o.price * 0.9)); if(o.full) o.full = Math.round(o.full * 0.9); } } } catch(e){ console.error(e); }
+    if(metaHas(h, 'FN2')) for(const o of [...s.cards, ...s.gems]){ if(o.lay) continue; o.price = Math.max(1, Math.round(o.price * 0.8)); if(o.full) o.full = Math.round(o.full * 0.8); } } } catch(e){ console.error(e); }
   return s; }; }
 (function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:664px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.85}.mfx-rf.many{max-width:760px;gap:10px}.mfx-rf.many .card{zoom:.76}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
 const MFX_SNOW = '<svg viewBox="0 0 24 24"><g stroke="#0c2a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="mfxA" d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><g stroke="#dff4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><circle cx="12" cy="12" r="2.3" fill="#7fd0ff" stroke="#0c2a52" stroke-width="1.2"/></svg>';

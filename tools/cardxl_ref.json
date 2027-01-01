@@ -12406,38 +12406,38 @@
    "target": "Self only",
    "v": {
     "N": {
-     "cost": 3,
-     "text": "Taunt ALL enemies for 1 turn. Gain 30 Block. While Taunting: gain 8 Thorns whenever you are hit.",
+     "cost": 2,
+     "text": "Taunt ALL enemies for 1 turn. Gain 20 Block. While Taunting: gain 8 Thorns whenever you are hit.",
+     "dmg": "",
+     "hits": "",
+     "block": 20,
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "Taunt ALL enemies for 1 turn. Gain 30 Block. While Taunting: gain 12 Thorns whenever you are hit.",
      "dmg": "",
      "hits": "",
      "block": 30,
      "heal": "",
      "status": ""
     },
-    "U": {
-     "cost": 3,
-     "text": "Taunt ALL enemies for 1 turn. Gain 40 Block. While Taunting: gain 12 Thorns whenever you are hit.",
-     "dmg": "",
-     "hits": "",
-     "block": 40,
-     "heal": "",
-     "status": ""
-    },
     "F": {
-     "cost": 3,
-     "text": "Taunt ALL enemies for 1 turn. Gain 45 Block. While Taunting: gain 12 Thorns whenever you are hit.",
+     "cost": 2,
+     "text": "Taunt ALL enemies for 1 turn. Gain 30 Block. While Taunting: gain 12 Thorns whenever you are hit.",
      "dmg": "",
      "hits": "",
-     "block": 45,
+     "block": 30,
      "heal": "",
      "status": ""
     },
     "FU": {
-     "cost": 3,
-     "text": "Taunt ALL enemies for 1 turn. Gain 60 Block. While Taunting: gain 18 Thorns whenever you are hit.",
+     "cost": 2,
+     "text": "Taunt ALL enemies for 1 turn. Gain 45 Block. While Taunting: gain 18 Thorns whenever you are hit.",
      "dmg": "",
      "hits": "",
-     "block": 60,
+     "block": 45,
      "heal": "",
      "status": ""
     }
@@ -12631,7 +12631,7 @@
    "target": "No target",
    "v": {
     "N": {
-     "cost": 4,
+     "cost": 3,
      "text": "Until the end of the fight: Whenever you Taunt, ALL heroes gain 10 Block. Whenever you gain Block, gain 3 Thorns.\nVanish",
      "dmg": "",
      "hits": "",
@@ -12640,7 +12640,7 @@
      "status": ""
     },
     "U": {
-     "cost": 4,
+     "cost": 3,
      "text": "Until the end of the fight: Whenever you Taunt, ALL heroes gain 15 Block. Whenever you gain Block, gain 5 Thorns.\nVanish",
      "dmg": "",
      "hits": "",
@@ -12649,7 +12649,7 @@
      "status": ""
     },
     "F": {
-     "cost": 4,
+     "cost": 3,
      "text": "Until the end of the fight: Whenever you Taunt, ALL heroes gain 15 Block. Whenever you gain Block, gain 5 Thorns.\nVanish",
      "dmg": "",
      "hits": "",
@@ -12658,7 +12658,7 @@
      "status": ""
     },
     "FU": {
-     "cost": 4,
+     "cost": 3,
      "text": "Until the end of the fight: Whenever you Taunt, ALL heroes gain 23 Block. Whenever you gain Block, gain 8 Thorns.\nVanish",
      "dmg": "",
      "hits": "",
@@ -12676,7 +12676,7 @@
    "target": "All enemies",
    "v": {
     "N": {
-     "cost": 4,
+     "cost": 3,
      "text": "Area Attack. Deal 35 damage. +150% of your Thorns as damage to ALL enemies. Consume all your Thorns.",
      "dmg": 35,
      "hits": 1,
@@ -12685,7 +12685,7 @@
      "status": ""
     },
     "U": {
-     "cost": 4,
+     "cost": 3,
      "text": "Area Attack. Deal 45 damage. +200% of your Thorns as damage to ALL enemies. Consume all your Thorns.",
      "dmg": 45,
      "hits": 1,
@@ -12694,7 +12694,7 @@
      "status": ""
     },
     "F": {
-     "cost": 4,
+     "cost": 3,
      "text": "Area Attack. Deal 53 damage. +150% of your Thorns as damage to ALL enemies. Consume all your Thorns.",
      "dmg": 53,
      "hits": 1,
@@ -12703,7 +12703,7 @@
      "status": ""
     },
     "FU": {
-     "cost": 4,
+     "cost": 3,
      "text": "Area Attack. Deal 68 damage. +200% of your Thorns as damage to ALL enemies. Consume all your Thorns.",
      "dmg": 68,
      "hits": 1,

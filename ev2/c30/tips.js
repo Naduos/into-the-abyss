@@ -287,7 +287,7 @@ function confirmReset(){
 }
 function ensureOpts(){
   if(!avail()) return;
-  const op = document.getElementById('mOpts'), anchor = document.getElementById('optEndAsk');
+  const op = document.getElementById('mOpts'), anchor = document.getElementById('optReopen') || document.getElementById('optEndAsk');
   if(!op || !anchor || document.getElementById('optTips')) return;
   ensureCss();                                                  /* Reset-Knopf/Zeilenabstand brauchen das Tipp-CSS auch ohne sichtbaren Tipp */
   const rowEnd = anchor.closest('.orow'); if(!rowEnd) return;

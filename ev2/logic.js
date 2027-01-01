@@ -231,7 +231,7 @@ async function ev2Resolve(ev, v){
     }
     if(v === 'trophy'){
       const g = evL([80, 100, 120, 140]), sn = GXS();
-      for(const h of heroList()){ h.gold += g; h.gems.push(evGem(2)); floatText(h, `+${g} Gold`, 'gold-f'); updateUnit(h); }
+      for(const h of heroList()){ h.gold += g; h.gems.push(evGemH(h, 2)); floatText(h, `+${g} Gold`, 'gold-f'); updateUnit(h); }
       S.markedForest = 3; updateCounters(); GXE(sn, {title:'Trophies taken', theme:'gold', notes:['Marked by the Forest – the next 3 fights are harder']});
       return ev2Finish();
     }
@@ -256,7 +256,7 @@ async function ev2Resolve(ev, v){
   if(t === 'mine'){
     if(v === 'take'){
       const c = ev.cart, sn = GXS();
-      for(const h of heroList()){ if(c.gold){ h.gold += c.gold; floatText(h, `+${c.gold} Gold`, 'gold-f'); } for(const tier of c.gems) h.gems.push(evGem(tier)); updateUnit(h); }
+      for(const h of heroList()){ if(c.gold){ h.gold += c.gold; floatText(h, `+${c.gold} Gold`, 'gold-f'); } for(const tier of c.gems) h.gems.push(evGemH(h, tier)); updateUnit(h); }
       updateCounters(); if(ev.depth) GXE(sn, {title:'The cart is shared out', theme:'gold', col:'#ffd35a'});
       return ev2Finish();
     }
@@ -288,7 +288,7 @@ async function ev2HeroPick(ev, h, o){
     if(o.id === 'prune') ev.pend[h.id] = [{kind:'prune'}];
   }
   if(t === 'altar' && o.pct){
-    const sn = GXS(); evHurt(h, Math.round(h.maxHp * o.pct / 100)); h.gems.push(evGem(o.tier));
+    const sn = GXS(); evHurt(h, Math.round(h.maxHp * o.pct / 100)); h.gems.push(evGemH(h, o.tier));
     GXE(sn, {title:'The altar drinks', theme:'crimson'});
   }
   if(t === 'bargain'){
@@ -322,11 +322,11 @@ async function ev2HeroCheck(ev){
 function armoryGive(ev, h, it){
   const L = evLevel();
   if(it === 'plate'){ const n = evL([10, 12, 14, 16]); h.maxHp += n; heal(h, h.maxHp); floatText(h, `+${n} max HP`, 'heal-f'); }
-  if(it === 'rune'){ h.gems.push(evGem(4)); }
+  if(it === 'rune'){ h.gems.push(evGemH(h, 4)); }
   if(it === 'blueprint'){ (ev.pend[h.id] = ev.pend[h.id] || []).push({kind:'cards', keys:evSpecCards(h, 'rare'), foil:true}); }
   if(it === 'hoard'){ const g = evL([150, 175, 200, 225]); h.gold += g; floatText(h, `+${g} Gold`, 'gold-f'); updateCounters(); }
   if(it === 'anvil'){ (ev.pend[h.id] = ev.pend[h.id] || []).push({kind:'upgrade'}, {kind:'upgrade'}); }
-  if(it === 'lantern'){ const sk = (SPEC_GEMS[h.spec] || []).filter(k => gemFits(k, 3)); h.gems.push(sk.length ? {id:uid++, type:pick(sk), tier:3, fleeting:false} : evGem(3)); }
+  if(it === 'lantern'){ const sk = (SPEC_GEMS[h.spec] || []).filter(k => gemFits(k, 3)); h.gems.push(sk.length ? {id:uid++, type:pick(sk), tier:3, fleeting:false} : evGem(3)); mfxGemUp(h, h.gems[h.gems.length - 1]); }
   if(it === 'ale'){ for(const x of heroList()) if(!x.dead) heal(x, Math.round(x.maxHp * 0.4)); }
   if(it === 'map'){ S.mapThree = 3; }
   updateUnit(h);
@@ -339,8 +339,8 @@ function guildPayout(ev){
   const L = heroList();
   if(reached >= 1) L.forEach(h => heal(h, Math.round(h.maxHp * 0.3)));
   if(reached >= 2) L.forEach(h => (ev.pend[h.id] = ev.pend[h.id] || []).push({kind:'cards', keys:evSpecCards(h, 'rare')}));
-  if(reached >= 3) L.forEach(h => h.gems.push(evGem(4)));
-  if(reached >= 4) L.forEach(h => { h.gems.push(evGem(5)); if(h.deck.length > MIN_DECK) (ev.pend[h.id] = ev.pend[h.id] || []).push({kind:'remove'}); });
+  if(reached >= 3) L.forEach(h => h.gems.push(evGemH(h, 4)));
+  if(reached >= 4) L.forEach(h => { h.gems.push(evGemH(h, 5)); if(h.deck.length > MIN_DECK) (ev.pend[h.id] = ev.pend[h.id] || []).push({kind:'remove'}); });
   const top = Object.entries(ev.ledger).sort((a, b) => b[1] - a[1])[0];
   if(top && top[1] >= 50 && S.heroes[top[0]]){ ev.benefactor = top[0]; (ev.pend[top[0]] = ev.pend[top[0]] || []).push({kind:'cards', keys:evSpecCards(S.heroes[top[0]], 'rare'), bonus:true}); }
   L.forEach(updateUnit);
@@ -354,10 +354,10 @@ function evVictoryMods(h, post){                                          // Bel
   if(f.ev === 'hunt'){
     if(f.spirit === 'wolf'){ h.gold += post.gold; post.gold *= 2; post.cards = []; post.foils = []; post.picked = true; post.bonus.push('Double gold'); }
     if(f.spirit === 'bear'){ post.cardMin = 'rare'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'rare', 'card'); post.foils = post.cards.map(() => rollFoil()); }
-    if(f.spirit === 'serpent'){ const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); post.cards = []; post.foils = []; post.picked = true; }
+    if(f.spirit === 'serpent'){ const g = evGemH(h, 3); h.gems.push(g); post.bonus.push(gemTitle(g)); post.cards = []; post.foils = []; post.picked = true; }
     if(f.spirit === 'falcon'){ post.cardMin = 'epic'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); }
   }
-  if(f.ev === 'smash'){ const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); }                    // 1 Rare-Gem pro lebendem Held
+  if(f.ev === 'smash'){ const g = evGemH(h, 3); h.gems.push(g); post.bonus.push(gemTitle(g)); }                    // 1 Rare-Gem pro lebendem Held
   if(f.ev === 'rob'){ h.gold += 100; post.gold += 100; }
   if(EV3_VMOD[f.ev]) EV3_VMOD[f.ev](h, post, f);
 }

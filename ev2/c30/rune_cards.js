@@ -1,7 +1,7 @@
 /* === Runebinder Rework (15.12.): Kartenpool (44 Karten), Verhalten, Texte, Start-Deck ===
    Daten GENERIERT (rune_cards_data.js RBD, rune_cards_art.js RBD_ART) aus /tmp/runebinder/kern.json. Verhalten je Karte: RBK[key] = {im, st, pk, give, post, need, hit}.
    vi: 0 Normal, 1 Upgrade, 2 Foil, 3 Foil+Upgrade. Auswahl: S.playPick (Karten-IDs, aus dem Menue rune_ui.js) oder, ohne Auswahl (Bot/Sim), deterministisch automatisch. */
-const RBD_BY = {}; for(const r of RBD){ sbFix(r); RBD_BY[r.key] = r; }
+const RBD_BY = {}; for(const r of RBD){ sbFix(r); sbImpPrep(r); RBD_BY[r.key] = r; }
 const rbF = vi => vi >= 2, rbU = vi => vi % 2 === 1, rbV = (vi, a) => a[vi];
 const rbBy = (h, c) => h.id;
 /* ---------- Auswahl und Vergabe ---------- */
@@ -41,9 +41,11 @@ function rbPicked(x, stepIdx){
     const out = []; for(const id of S.playPick.slice(off, off + n)){ const o = rbFind(id); if(o && rbPkOk(st, o.c, x.c, src) && !out.includes(o.c)) out.push(o.c); } return out; }
   return rbAutoPicks(st, x.c, n, x.taken, src);
 }
+const rbImpPlus = (x, t) => { const r = RBD_BY[x.c.key], i = r && r.imi; if(i == null || r.key === 'rb_surgeglyph' || !RB_NUM.has(t)) return 0; return (x.v[i] - r.slots[i][x.vi]) || 0; };   // Prozent-Gems: so viel staerker wird der Imprint dieser Karte (sbslots.js SB_IMP)
 function rbGiveBy(x, c, t, o){   // Vergabe durch eine Karte: Etching-/Glyphwork-Edelstein, Convergence
   o = {...o, by:x.h.id}; const g = typeof rbGemB === 'function' ? rbGemB(x.c, t) : null;
   if(g){ o.ch = (o.ch != null ? o.ch : RBI[t].ch) + g.ch; if(RBI[t].v && o.manual !== 2) o.v = (o.v != null ? o.v : RBI[t].v) + g.v; }
+  const ip = rbImpPlus(x, t); if(ip && RBI[t].v) o.v = Math.max(1, (o.v != null ? o.v : RBI[t].v) + ip);
   const m = rbGive(c, t, o);
   if(m && t !== 'echo' && !o.noConv) rbConverge(x, c, t, m);
   return m;
@@ -67,7 +69,7 @@ const RBK = {
   rb_quickeningglyph:{im:(v, vi) => ({draw:1}), sel:x => rbMostExpensive('quicken', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'quicken', ch:rbF(vi) ? 3 : 2}]},
   rb_wideningsigil:{im:v => ({block:v[0]}), sel:x => rbPickRandom('radius', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
   rb_mendingglyph:{im:v => ({heal:v[0]}), sel:x => rbTopHeal('mending', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'mending'}]},
-  rb_coiledglyph:{post:x => { { const g = rbGemB(x.c, 'edge') || {ch:0, v:0}; rbPrime(x.t, 'edge', {v:(rbU(x.vi) ? 4 : 3) + g.v, ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 4 : 3) + g.ch), by:x.h.id}); } }},
+  rb_coiledglyph:{post:x => { { const g = rbGemB(x.c, 'edge') || {ch:0, v:0}; rbPrime(x.t, 'edge', {v:Math.max(1, (rbU(x.vi) ? 4 : 3) + g.v + rbImpPlus(x, 'edge')), ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 4 : 3) + g.ch), by:x.h.id}); } }},
   rb_glyphburst:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const o = rbOwner(c); if(!o) return; const d = RBD_BY[c.key], vi = s.ax ? s.ax.rbV | 0 : 0, n = (o.hand || []).filter(y => y !== c && rbHas(y)).length; if(n) s.dmg += n * sbVals(s, d, vi)[1]; }},
   rb_retrace:{im:v => ({draw:1}), fit:x => rbMostDrained(x.h, {exclude:rbEx(x)}), post:x => { const L = rbMostDrained(x.h, {exclude:rbEx(x)}); for(const c of L){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } try { rbFx(c, 'refill'); } catch(e){} } rbAnnounce(x.h, L, 'Retrace', '#b47cff'); }},
   rb_keensight:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbTopDamage('precision', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}]},
@@ -77,7 +79,7 @@ const RBK = {
   rb_rewrite:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), fit:x => rbWeakestAmp(x.h, {exclude:rbEx(x)}), post:x => {
       const c = rbWeakestAmp(x.h, {exclude:rbEx(x)})[0]; if(!c) return; const m = rbImpOf(c), old = m && m.amp; if(!old) return; const t = rbRewriteType(c); if(!t) return;
       const g = rbGemB(x.c, t) || {ch:0, v:0}; m.amp = null;
-      const r = rbGive(c, t, {v:Math.max(RBI[t].v, t === old.t ? rbRaw(old) : 0), ch:Math.min(RB_MAXCH, RBI[t].ch + (rbU(x.vi) ? 1 : 0)), by:x.h.id, manual:true}); if(!r){ m.amp = old; return; }
+      const r = rbGive(c, t, {v:Math.max(1, RBI[t].v + rbImpPlus(x, t), t === old.t ? rbRaw(old) : 0), ch:Math.min(RB_MAXCH, RBI[t].ch + (rbU(x.vi) ? 1 : 0)), by:x.h.id, manual:true}); if(!r){ m.amp = old; return; }
       rbAnnounce(x.h, [c], 'Rewrite', RBI[t].col); }},
   /* Shift Sigil (manuell, 15.12.): Schritt 1 Quelle = Karte mit Imprints im Ablagestapel des Teams, Schritt 2 Ziel = passende Karte in der Hand desselben Helden. Alle passenden Imprints wandern (U: +1 Aufladung, Echo nicht). */
   rb_shiftsigil:{pk:vi => [{f:'shiftsrc'}, {f:'shiftdst'}], im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), need:(h, s) => rbCands({f:'shiftsrc'}, null).length ? '' : 'No fitting card', post:x => {
@@ -141,13 +143,19 @@ function rbCondOn(key){
   return false;
 }
 const RB_LIVE_STAT = ['dmg', 'block', 'heal', 'blockAll'];
+/* Imprint-Staerke durch Prozent-Gems im Text: "Apply Edge" -> "Apply Edge +4" (gelb), gekappt wie im Spiel */
+function rbImpText(r, vi, v, t, hold){
+  if(r.imi == null || r.key === 'rb_surgeglyph') return t; const d = v[r.imi] - r.slots[r.imi][vi]; if(!d) return t;
+  const put = (k, b) => { const q = k.toLowerCase(); hold.push(`<b class="gmy">${Math.min(SB_IMAX[q], Math.max(1, b + d))}</b>`); return `${k} +\u0002${hold.length - 1}\u0003`; };
+  if(r.key === 'rb_rewrite') return /^Replace/.test(t) ? t.replace(/fresh .*$/, m => m.replace(/Edge|Fortify|Mending/g, k => put(k, RBI[k.toLowerCase()].v))) : t;
+  return /\b(?:Apply|Prime)\b/i.test(t) ? t.replace(/\b(Edge|Fortify|Mending)\b(?: \+(?:\d+|\{\d+\}))?/, (m, k) => put(k, r.slots[r.imi][vi])) : t; }
 function rbLines(key, vi, st){
   const r = RBD_BY[key], out = [], K = RBK[key] || {}, v = sbVals(st, r, vi);
   /* Slot 0 zeigt die Wirkung (stats inkl. Edge/Fortify/Mending/Edelsteine/Zaehl-Boni), Bonus gelb (gmy) wie bei Edelstein-Werten */
   let live = null; try { if(st && K.im){ const o = K.im(r.slots.map(a => a[vi]), vi), k = RB_LIVE_STAT.find(q => o[q] != null); if(k && st[k] > 0 && r.slots[0]) live = st[k]; } } catch(e){}
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = v[+i]; if(live != null && +i === 0) n = live; hold.push(`<b${live != null && +i === 0 && n > a[vi] ? ' class="gmy"' : n > (+i >= r.fix0 ? a[vi] : a[0]) ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    const hold = []; t = rbImpText(r, vi, v, t, hold).replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = v[+i]; if(live != null && +i === 0) n = live; hold.push(`<b${live != null && +i === 0 && n > a[vi] ? ' class="gmy"' : n > (+i >= r.fix0 ? a[vi] : a[0]) ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
     t = sbPlural(rbBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]));
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If this card has an Imprint/.test(t)) t = cnd(rbCondOn('imp'), t);

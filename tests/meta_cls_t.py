@@ -198,7 +198,9 @@ T['soulforger'] = """
  const h = H(), o = O();
  const pp = (t, m) => { h.block = 0; o.block = 0; S.actor = null; sfPassivePost(h, t, m); return [h.block, o.block]; };
  m0(); const a = pp(h, {inDanger:false}), a2 = pp(o, {inDanger:true}); m1(); const b = pp(h, {inDanger:false}), b2 = pp(o, {inDanger:true});
- R.push(['VC Ziel ist der Soulforger selbst +2', b[0] - a[0], 2]); R.push(['VC andere Ziele unveraendert', b2[0] - a2[0], 0]); R.push(['SCR In Danger +1 (4 statt 3)', b2[1] - a2[1], 1]); R.push(['SCR ohne In Danger +0', b[0] - a[0] - 2, 0]);
+ R.push(['VC eigenes Passiv ohne Zusatz', b[0] - a[0], 0]);
+ const rs = (on, r) => { on ? m1() : m0(); S.round = r; h.block = 0; h.sfPrep = []; evRoundStart(h); const p = h.sfPrep.map(e => [e.due, e.pkg.block]); const b1 = h.block; S.round = r + 1; h.block = 0; sfResolveHero(h); const b2 = h.block; S.round = 1; h.block = 0; h.sfPrep = []; return [b1, p, b2]; };
+ const r0 = rs(0, 1), r1 = rs(1, 1), r3 = rs(1, 3); R.push(['VC Runde 1: +10 Block, 5 vorbereitet fuer Runde 2', [r1[0] - r0[0], r1[1], r1[2] - r0[2]], [10, [[2, 5]], 5]]); R.push(['VC spaetere Runden nichts', r3[1].length, 0]); R.push(['VC andere Ziele unveraendert', b2[0] - a2[0], 0]); R.push(['SCR In Danger +1 (4 statt 3)', b2[1] - a2[1], 1]); R.push(['SCR ohne In Danger +0', b[0] - a[0], 0]);
  const offA = Object.keys(CARDS).find(k => CARDS[k].sfGift === 'off' && CARDS[k].type === 'attack' && stats({id:1, key:k, sfGift:1, sfv:'N', gems:[]}).dmg > 0), defK = Object.keys(CARDS).find(k => CARDS[k].sfGift === 'def' && CARDS[k].type === 'attack' && stats({id:1, key:k, sfGift:1, sfv:'N', gems:[]}).dmg > 0);
  const dm = k => stats({id:uid++, key:k, sfGift:1, sfv:'N', gems:[]}).dmg; m0(); const d0 = dm(offA); m1(); R.push(['MCR offensive Gift-Angriffe +2 (' + offA + ')', dm(offA) - d0, 2]);
  const nA = Object.keys(CARDS).find(k => CARDS[k].type === 'attack' && !CARDS[k].sfGift && /^sf_/.test(k)); m0(); const n0 = dm(nA); m1(); R.push(['MCR sf_-Angriffe (keine Gifts) unveraendert', dm(nA) - n0, 0]);

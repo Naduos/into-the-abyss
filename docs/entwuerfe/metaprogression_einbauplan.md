@@ -68,12 +68,12 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 | `F2L` | Fortune | +10 Gold | klein | 1 | +10 Startgold. |
 | `F2R` | Fortune | Bounty | klein | 1 | +5 Gold nach jedem Elite-Kampf. |
 | `FNL` | Fortune | Prospector | Notable | 2 | Einmal pro Biom: Der nächste gefundene Gem ist eine Stufe höher. |
-| `FM3` | Fortune | Keen Eye | Notable | 2 | Kartenbelohnungen: etwas bessere Seltenheit (+3 % Chance auf Rare oder höher). |
-| `FCR` | Fortune | Gem Sense | Notable | 2 | Gefundene Gems: etwas bessere Stufen (+5 % Chance auf eine Stufe höher). |
+| `FM3` | Fortune | Keen Eye | Notable | 2 | Je Kartenbelohnung 5 %: eine Karte wird zu einer Karte der nächsten Seltenheit, mit Animation (Nutzer 01.01.2027). |
+| `FCR` | Fortune | Gem Sense | Notable | 2 | Jeder erhaltene Gem: 10 % Chance auf eine Stufe höher, höchstens Legendary, mit Animation (Nutzer 01.01.2027). |
 | `F4` | Fortune | +10 Gold | klein | 1 | +10 Startgold. |
-| `FN2` | Fortune | Haggler | Notable | 2 | Alle Shop-Preise −10 %. |
+| `FN2` | Fortune | Haggler | Notable | 2 | Alle Shop-Preise −20 % (Nutzer 01.01.2027). |
 | `F5` | Fortune | +10 Gold | klein | 1 | +10 Startgold. |
-| `FK` | Fortune | Spoils of War | Keystone | 3 | Das erste Elite jedes Bioms gibt zusätzlich 1 Gem. |
+| `FK` | Fortune | Spoils of War | Keystone | 3 | Das erste Elite jedes Bioms gibt zusätzlich 1 Gem, mindestens Rare (Epic und Legendary wie beim normalen Elite-Drop; Nutzer 01.01.2027). |
 | `C1` | Craft | Cheap Remove | klein | 1 | Card Remove nach dem Kampf kostet 5 Gold weniger. |
 | `C2L` | Craft | +1 Reroll | klein | 1 | Einmal mehr pro Run: eine Kartenbelohnung neu würfeln. |
 | `C2R` | Craft | +1 Reroll | klein | 1 | Einmal mehr pro Run: eine Kartenbelohnung neu würfeln. |
@@ -138,7 +138,7 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 | Brawler | Street Fighter at Night | Bekommt er Payback-Stacks, bekommt er auch 1 Block pro Stack (höchstens 5). | Finisher +4 Schaden. | Beim Einlösen von Deserves a Beating bekommen alle Helden 60 % statt 50 % als Block. |
 | Soulbinder | Chainweaver | Schließt ein Soulbind ab: +2 Block. | Schließt ein Soulbind ab: +1 Strength. | Soul Mend heilt 3 statt 2. |
 | Soulbinder | Runebinder | Imprints, die Block verbessern, verbessern ihn um 1 mehr. | Edge gibt +1 Schaden mehr. | Imprints, die Heilung verbessern, verbessern sie um 1 mehr. |
-| Soulbinder | Soulforger | Ist der Soulforger selbst das Ziel seines Passivs: +2 Block. | Karten mit Prepare: +2 Schaden. | In Danger: +4 statt +3 Block. |
+| Soulbinder | Soulforger | Kampfbeginn: 10 Block in Runde 1 und 5 vorbereiteter Block für Runde 2 (Nutzer 01.01.2027). | Karten mit Prepare: +2 Schaden. | In Danger: +4 statt +3 Block. |
 | Eldritch | Cthulhu's Acolyte | Bekommt er Corrupted Mind, erhält er 5 Block. | Ab 50 Corruption: +1 Schaden pro Treffer, ab 100 Corruption +2. | Bei jeder Transformation heilt er sich um 5. |
 | Eldritch | Cthulhu's Dreamweaver | Löst ein Gegner Nightmare aus, bekommt der Dreamweaver 4 Block. | Nightmare macht 3 Schaden mehr. | Gegner mit 4+ Dream machen 1 Schaden weniger pro Treffer. |
 | Eldritch | Cthulhu's Tidecaller | Guardian-Servants geben dem Tidecaller 2 Block mehr. | Startet jeden Kampf mit 4 statt 3 Depth. | Healer-Servants heilen +1. |
@@ -174,13 +174,13 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 - **Zugende:** Steadfast (bis zu 5 Block bleiben erhalten), Overflow (Überheilung wird zu Block, höchstens 5 pro Zug).
 - **Biom-Start:** Hardy (+3 max HP), Prospector-Zähler, Purge (1 kostenloses Remove).
 - **Elite-Sieg:** Bounty, Plunder, Spoils of War (nur das erste Elite je Biom).
-- **Shop:** Haggler (−10 %, mit `dmPriceMul` verrechnen), Layaway (Karte oder Gem einfrieren, im nächsten Shop wieder da, koop-synchron).
+- **Shop:** Haggler (−20 %, mit `dmPriceMul` verrechnen), Layaway (Karte oder Gem einfrieren, im nächsten Shop wieder da, koop-synchron).
 - **Remove:**
   - `removeCost` wrappen: Cheap Remove −5 je Knoten, Thrift +15 statt +25.
   - Purge-Gutschein.
   - Cleansing Fire: neuer Knopf am Lagerfeuer, Muster wie `campGem`/`campChoice`.
 - **Lagerfeuer:** Vigor (+10 % Rast-Heilung), Campfire Tales (andere Helden heilen 10 %), Second Wind (Upgrade heilt 8 HP).
-- **Kartenbelohnung:** Reroll-Knopf (Zähler je Run), Keen Eye (+3 % Rare+). Gem-Drops: Gem Sense (+5 % Stufe höher).
+- **Kartenbelohnung:** Reroll-Knopf (Zähler je Run), Keen Eye (5 % je Belohnung). Gem-Drops: Gem Sense (10 % Stufe höher).
 - **Events:** Wayfarer (−25 % Schaden bei „Take damage …“).
 - **Run-Ende:** Score → XP (halbiert bei Niederlage); „End the Run“ nach dem Biom-Boss zählt als freiwilliges Ende mit voller XP.
 - **Achievements:** XP bei Freischaltung, Anzeige der XP im Achievement-Fenster.

@@ -178,14 +178,14 @@ async def main():
           S.meta = {{'{cls}':['FNL']}}; h.mfxProsp = undefined; seedRng(11); const g1 = rollGem('gem', h); h.mfxProsp = undefined; S.meta = {{}}; seedRng(11); const g0 = rollGem('gem', h);
           S.meta = {{'{cls}':['FNL']}}; h.mfxProsp = undefined; seedRng(12); rollGem('gem', h); const second = rollGem('gem', h); seedRng(12); S.meta = {{}}; rollGem('gem', h); const second0 = rollGem('gem', h);
           o.pro = [g1.tier - g0.tier, second.tier - second0.tier]; S.meta = {{}}; return o; }})()""")
-        check(2.0 <= (r3['r1'] - r3['r0']) * 100 <= 4.2, f'Keen Eye: Rare+ {r3["r0"]*100:.1f}% -> {r3["r1"]*100:.1f}% (+3 Pp)')
-        check(0.03 <= r3['t1'] - r3['t0'] <= 0.07, f'Gem Sense: mittlere Stufe {r3["t0"]:.3f} -> {r3["t1"]:.3f} (+5 % Chance auf +1)')
+        check(0.5 <= (r3['r1'] - r3['r0']) * 100 <= 3.5, f'Keen Eye: Rare+ {r3["r0"]*100:.1f}% -> {r3["r1"]*100:.1f}% (5 % je Belohnung, genau: tests/tierup_t.py)')
+        check(0.07 <= r3['t1'] - r3['t0'] <= 0.13, f'Gem Sense: mittlere Stufe {r3["t0"]:.3f} -> {r3["t1"]:.3f} (+10 % Chance auf +1)')
         check(r3['pro'] == [1, 0], f'Prospector: erster Gem je Biom +1 Stufe, zweiter nicht {r3["pro"]}')
         # Shop: Haggler, Layaway
         r4 = await E(f"""(async()=>{{ const h = S.heroes['{cls}'], o = {{}}; S.phase = 'post'; S.biomeIdx = 0;
           const shop = nodes => {{ S.meta = {{'{cls}':nodes}}; seedRng(31); return makeShop(h); }}; const s0 = shop([]), s1 = shop(['FN2']);
           o.prices = [s0.cards.map(c => c.price), s1.cards.map(c => c.price), s0.gems.map(c => c.price), s1.gems.map(c => c.price)];
-          o.haggle = [...s0.cards, ...s0.gems].every((c, i) => s1[i < s0.cards.length ? 'cards' : 'gems'][i < s0.cards.length ? i : i - s0.cards.length].price === Math.max(1, Math.round(c.price * 0.9)));
+          o.haggle = [...s0.cards, ...s0.gems].every((c, i) => s1[i < s0.cards.length ? 'cards' : 'gems'][i < s0.cards.length ? i : i - s0.cards.length].price === Math.max(1, Math.round(c.price * 0.8)));
           // Layaway: einfrieren, naechster Shop zeigt es wieder, uebernaechster nicht
           S.meta = {{'{cls}':['JFC']}}; h.lay = null; S.room = 5; S.fight = 5; seedRng(40); const a = makeShop(h); S.post['{cls}'] = {{kind:'shop', shop:a, picked:true, gemsDone:true}};
           await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'card', idx:0}}); o.frozen = h.lay && h.lay[0].item.key; const key = a.cards[0].key, gk = a.gems[0].gem.id;
@@ -197,7 +197,7 @@ async def main():
           S.room = 9; S.fight = 9; seedRng(45); const e = makeShop(h); o.gemBack = e.gems.some(g => g.gem.id === gid && g.lay) && e.gems.some(g => g.gem.id === gid2 && g.lay) && e.cards.some(c => c.key === ck && c.lay);
           // ohne Talent keine Freeze-Aktion
           S.meta = {{}}; h.lay = null; await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'card', idx:0}}); o.noNode = h.lay === null; S.meta = {{}}; return o; }})()""")
-        check(r4['haggle'] and r4['prices'][1] != r4['prices'][0], f'Haggler: alle Shop-Preise -10 % {r4["prices"][:2]}')
+        check(r4['haggle'] and r4['prices'][1] != r4['prices'][0], f'Haggler: alle Shop-Preise -20 % {r4["prices"][:2]}')
         check(r4['frozen'] and r4['back'] and r4['backReroll'] and r4['gone'] and r4['fg'] and r4['gemBack'] and r4['noNode'], f'Layaway: Karte+Gem kommen im naechsten Shop wieder, danach weg, ohne Talent nichts {r4}')
         # Lagerfeuer: Vigor, Tales, Second Wind, Cleansing Fire
         r5 = await E(f"""(async()=>{{ const h = S.heroes['{cls}'], o = {{}}; S.phase = 'post'; S.meta = {{}}; o.heal0 = campHeal(h); S.meta = {{'{cls}':['VHN2']}}; o.heal1 = campHeal(h);

@@ -218,6 +218,8 @@ _js += '\n' + open(_D + 'gem_audit_fix.js').read()   # 21.12.: Gem-Audit: Sockel
 _js += '\n' + open(_D + 'gem_defer.js').read()   # 22.12.: Gem-Audit: Gems auf Karten, deren Schaden spaeter/woanders faellt (Bloodlust, Battle Adaptation, Barbed Knot ...), Sperren
 _js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (Talentbaum-Daten, Konto-XP/Level, Speicher, Start-Aktion, Achievement-XP); vor meta_ui.js
 _js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B (Wirkungen der allgemeinen Knoten)
+_js += '\n' + open(_D + 'autoresume.js').read()   # 01.01.2027: Zugende zuruecknehmen, wenn sich Energie oder Hand aendern
+_js += '\n' + open(_D + 'tierup.js').read() + '\n' + open(_D + 'shopguar.js').read()   # 01.01.2027: Verwandlungs-Animation (Gem Sense, Prospector, Keen Eye); Mindestangebot im Shop
 _js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase C (Klassenknoten VC/MCR/CCR/SCR je Subklasse)
 _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
 _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Belohnungen 26+, Cosmetics-Menue, Rahmen, Koop-Anzeige); nach meta_ui.js und cardback_ui.js
@@ -1130,7 +1132,8 @@ R("""      <button class="mbtn" id="mBack">Back</button>
 # 19.12.: Mehrere Helden: zwei Optionen (Auto-Wechsel, Rueckfrage bei End Turn), nur lokal (OPT), nichts im Sync
 R("""      <div class="orow"><span>Show hotkeys on cards</span><div class="seg" id="optKeys"><button data-v="1">On</button><button data-v="0">Off</button></div></div>""", """      <div class="orow"><span>Show hotkeys on cards</span><div class="seg" id="optKeys"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
       <div class="orow"><span>Auto-switch hero</span><div class="seg" id="optAutoHero"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
-      <div class="orow"><span>Ask before ending turn</span><div class="seg" id="optEndAsk"><button data-v="1">On</button><button data-v="0">Off</button></div></div>""")
+      <div class="orow"><span>Ask before ending turn</span><div class="seg" id="optEndAsk"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="orow" data-tip="After you end your turn, you can act again as soon as your Energy or your hand changes."><span>Reopen turn on changes</span><div class="seg" id="optReopen"><button data-v="1">On</button><button data-v="0">Off</button></div></div>""")
 # 01.12.: Boss-Phasenwechsel (Ketten-Schwelle) würfelt den Intent NICHT sofort neu – der gezeigte Intent bleibt und wird ausgeführt,
 # der neue Phasen-Intent kommt beim normalen Würfeln am Ende des Gegnerzugs (turn = 0 → erster Phasenzug). Gilt für Malgrath und Khepri.
 R("""    e.turn = 0; rollIntent(e);""", """    e.turn = 0; updateUnit(e);""")
@@ -1199,11 +1202,14 @@ exec(open('/home/claude/ev2/ovtext.py').read())
 R("""    const rr = ['rare', 'rare', 'rare', 'epic', 'legendary'][Math.floor(rng() * 5)];
     const opts = pool.filter(k => CARDS[k].rarity === rr""", """    let rr = ['rare', 'rare', 'rare', 'epic', 'legendary'][Math.floor(rng() * 5)]; if(!(S.biomeIdx > 0) && rr === 'legendary') rr = 'epic';   // erstes Biom: Shop max. Epic
     const opts = pool.filter(k => CARDS[k].rarity === rr""")
+# 01.01.2027 Nutzer: jeder Shop hat mindestens 1 Rare Gem (ab Biom 3 Epic) und 1 Epic-Karte; ersetzt die alte Rare-Garantie (shopguar.js)
+s, _n = _re.subn(r"  const RI = r => RARITY_ORDER\.indexOf\(r\);[^\n]*\n  if\(!cards\.some[\s\S]*?\n  \}\n(?=  const offers)", "  shopGuarantee(h, pool, cards, gems, price);\n", s, count=1); assert _n == 1, 'shopGuarantee'
 # ---- Gem-Hinweise mit Namen (02.12.) ----
 R("""    if(s.makeRune){ const rn = rollRune(); h.gems.push(rn); updateCounters(); }""", """    if(s.makeRune){ const rn = rollRune(); h.gems.push(rn); rwShowGem(h, rn); updateCounters(); }""")
 R("""      h.gems.push(ng); updateCounters();
-    }""", """      h.gems.push(ng); rwShowGem(h, ng); updateCounters();
+    }""", """      h.gems.push(mfxGemUp(h, ng)); rwShowGem(h, ng); updateCounters();
     }""")
+for _t in ('3', '5'): R("tier:%s}; h.gems.push(g); bonus.push(gemTitle(g)); }" % _t, "tier:%s}; h.gems.push(mfxGemUp(h, g)); bonus.push(gemTitle(g)); }" % _t)   # 01.01.2027: Gem Sense / Prospector auch hier
 R("""h.gems.push(g); floatText(h, 'Gem!', 'gold-f');""", """h.gems.push(g); rwShowGem(h, g);""")
 R("""h.gems.push(rn); if(!PREVIEW) floatText(h, '+1 Rune', 'gold-f'); updateCounters(); }""", """h.gems.push(rn); rwShowGem(h, rn); updateCounters(); }""")
 

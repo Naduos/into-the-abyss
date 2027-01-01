@@ -748,7 +748,7 @@ function cbCoverReward(h, p, st){
     if(!w.classList.contains('cb-covered')) return;
     const idx = wraps.indexOf(w), card = w.querySelector('.card'), cov = card && card.querySelector('.cb-rcover'); if(!card) return;
     st.add(idx); w.classList.remove('cb-covered'); updBtn();
-    const key = p.cards[idx], rar = (CARDS[key] || {}).rarity || 'common', col = (RARITY[rar] || RARITY.common).color, leg = rar === 'legendary', epic = rar === 'epic';
+    const key = TIERUP.from(h, p, idx) || p.cards[idx], rar = (CARDS[key] || {}).rarity || 'common', col = (RARITY[rar] || RARITY.common).color, leg = rar === 'legendary', epic = rar === 'epic';
     const fast = gxOff();
     if(fast){ if(cov) cov.remove(); card.classList.remove('cbhid'); return; }
     try { AUDIO.sfx('reveal', {v:.8}); } catch(e){}
@@ -774,7 +774,7 @@ function cbCoverReward(h, p, st){
     card.querySelectorAll('.gx-wipe').forEach(x => x.remove()); card.getAnimations().forEach(a => a.cancel());
     const cov = cardBackEl(140); cov.classList.add('cb-hcover', 'cb-rcover'); card.appendChild(cov); card.classList.add('cbhid');
     w.classList.add('cb-covered');
-    { const rr = (CARDS[p.cards[idx]] || {}).rarity || 'common', c = (RARITY[rr] || RARITY.common).color;
+    { const rr = (CARDS[TIERUP.from(h, p, idx) || p.cards[idx]] || {}).rarity || 'common', c = (RARITY[rr] || RARITY.common).color;
       w.style.setProperty('--cbrc1', c + '99'); w.style.setProperty('--cbrc2', c + '88'); w.style.setProperty('--cbrc3', c + '44');
       if(p.foils && p.foils[idx]) w.classList.add('cb-foil'); }
     w.addEventListener('click', ev => { if(!w.classList.contains('cb-covered')) return; ev.stopPropagation(); ev.preventDefault(); flip(w); }, true);

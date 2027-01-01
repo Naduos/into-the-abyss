@@ -12,7 +12,7 @@
     let pre = null;
     try { if(a && a.h && mine(a.h) && S.phase === 'hero'){
       if(a.t === 'end' && ok(S.active) && !S.heroes[S.active].turnDone) lastOwn = S.active;   // wessen Hand zuletzt offen war
-      if(a.t === 'resume'){ const L = heroList().filter(x => ok(x.id) && !x.forcedEnd); pre = L.find(x => x.id === lastOwn) || L[0] || null; } } } catch(e){}
+      if(a.t === 'resume' && !a.auto){ const L = heroList().filter(x => ok(x.id) && !x.forcedEnd); pre = L.find(x => x.id === lastOwn) || L[0] || null; } } } catch(e){}
     const r = _dp.apply(this, arguments);
     if(pre){ try { S.peek = null; S.peekPin = null; S.viewOverride = null; want = pre.id; S.active = pre.id; S.selected = null; S.selKind = null; refreshUI(); } catch(e){} }
     return r; }; }

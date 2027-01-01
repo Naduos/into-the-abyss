@@ -342,6 +342,7 @@ Der Pool dieses Bioms hat genau 5 Events. Build your Buddy ist aus dem allgemein
 | 4 | 45 | 54 | 63 | 72 |
 
 - Rost pro Walze: 8 % beim 1. Zug, +7 % je weiterem Zug, höchstens 50 %. Die übrigen Symbole: Münze 34, Edelstein 26, Karte 26, Krone 14 (Anteile am Nicht-Rost-Rest).
+- Seit 01.01.2027: 25 % der Züge ohne Gewinn werden zu einem kleinen Gewinn. Züge ohne Gewinn beim 1. bis 6. Zug: 33, 38, 44, 48, 52, 54 % (vorher 43, 51, 57, 62, 66, 69 %). „Boom!“ bleibt unverändert.
 
 | Symbole | Name | Gewinn |
 |---|---|---|

@@ -38,7 +38,7 @@ Bild: `bilder/meta/talentbaum_v4.png`, interaktiv: Artefakt „Talentbaum Entwur
 | Might | Innen | Opening Blow (1) → Edge I (1) → **Honed Edge** (2), Battle Rush (1) → **Klassenknoten**; Mitte Bloodletting (1) |
 | Might | Speiche | +1 Max HP (1) → **Quickdraw** (2, Runde 1: +1 Karte) → +1 Max HP (1) → **Ambush** (3) |
 | Fortune | Innen | +10 Gold (1) → Bounty (1) → **Prospector** (2), +10 Gold (1) → **Klassenknoten**; Mitte +10 Gold (1) |
-| Fortune | Speiche | Haggler (1, Shop −5 %) → **Wayfarer** (2) → +10 Gold (1) → **Spoils of War** (3) |
+| Fortune | Speiche | Haggler (1, Shop −20 %, 01.01.2027) → **Wayfarer** (2) → +10 Gold (1) → **Spoils of War** (3) |
 | Craft | Innen | Reroll (1) → Reforge I (1) → **Reforge II** (2), Warm Hearth (1) → **Klassenknoten**; Mitte Cheap Remove (1, Remove −10 Gold) |
 | Craft | Speiche | +1 Max HP (1) → **Cleansing Fire** (2) → +1 Max HP (1) → **Purge** (3) |
 | Junction V–M | | +1 Max HP (1) → **Bloodlust** (2, +3 max HP, erste Heilung jedes Kampfes +2) → +1 Max HP (1) |
@@ -65,7 +65,7 @@ Wirkungen der Knoten wie in v1 (siehe unten), soweit oben nicht anders angegeben
 | Fortune | +10 Gold (×2) | 1 | +10 Startgold |
 | Fortune | Bounty | 1 | +5 Gold nach jedem Elite |
 | Fortune | **Prospector** (Notable) | 2 | Einmal pro Biom: der nächste gefundene Gem ist 1 Stufe höher |
-| Fortune | **Spoils of War** (Keystone) | 3 | Erstes Elite jedes Bioms: +1 Gem |
+| Fortune | **Spoils of War** (Keystone) | 3 | Erstes Elite jedes Bioms: +1 Gem, mindestens Rare |
 | Craft | Reroll | 1 | Einmal pro Run: eine Kartenbelohnung neu würfeln |
 | Craft | Reforge I | 1 | Run-Start: 1 Startkarte transformieren (1 aus 3, höchstens Uncommon) |
 | Craft | Warm Hearth | 1 | Rasten am Lagerfeuer heilt 5 % mehr |

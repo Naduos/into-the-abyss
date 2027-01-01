@@ -116,7 +116,7 @@ function djinnGift(m){
   if(m.w === 'brilliance'){ R.foil = []; L.forEach(h => (S.event.pend[h.id] = S.event.pend[h.id] || []).push({kind:'foil', rec:R.foil})); }
   if(m.w === 'life'){ L.forEach(h => { h.maxHp += 8; heal(h, h.maxHp); }); }
   if(m.w === 'knowledge'){ R.cards = []; L.forEach(h => (S.event.pend[h.id] = S.event.pend[h.id] || []).push({kind:'cards', keys:evSpecCards(h, 'epic'), rec:R.cards})); }
-  if(m.w === 'fortune'){ R.gems = []; L.forEach(h => { const g = evGem(3); h.gems.push(g); R.gems.push(g.id); }); }
+  if(m.w === 'fortune'){ R.gems = []; L.forEach(h => { const g = evGemH(h, 3); h.gems.push(g); R.gems.push(g.id); }); }
   if(m.w === 'swiftness'){ S.swift = S.biomeIdx; }
   if(m.w === 'protection'){ S.protect = 5; }
 }
@@ -177,7 +177,7 @@ function caravanShopOpen(){                                                // Ka
     if(!shop.cards.some(c => RARITY_ORDER.indexOf(CARDS[c.key].rarity) >= 2)){ const k = pick(cardPool(h.id, h.spec).filter(x => CARDS[x].rarity === 'rare')); shop.cards[0] = {key:k, price:PRICES.rare, sold:false, foil:false}; }
     shop.cards = shop.cards.slice(0, 3); while(shop.gems.length < 3){ const g = rollGem('gem'); shop.gems.push({gem:g, price:PRICES[gemRarity(g)], sold:false}); } shop.gems = shop.gems.slice(0, 3);
     for(const o of [...shop.cards, ...shop.gems]){ const full = o.full || o.price; o.full = full; o.disc = 40; o.price = Math.max(1, Math.round(full * .6)); }
-    h.gems.push(evGem(3));
+    h.gems.push(evGemH(h, 3));
     S.post[h.id] = {kind:'shop', shop, picked:true, gemsDone:true, ready:false, caravan:true};
     updateUnit(h);
   }
@@ -214,7 +214,7 @@ EV3_RESOLVE.manor = async (ev, v) => {
   ev.last = MANOR_OUT[out]; ev.floor++; ev.doors = shuffle(Object.keys(MANOR_HINTS)).slice(0, 2);
   const sn = GXS();
   if(out === 'treasure') rwSrc('manor treasure');
-  if(out === 'treasure') heroList().forEach(h => { h.gold += 40; h.gems.push(evGem(2)); floatText(h, '+40 Gold', 'gold-f'); });
+  if(out === 'treasure') heroList().forEach(h => { h.gold += 40; h.gems.push(evGemH(h, 2)); floatText(h, '+40 Gold', 'gold-f'); });
   const hexNotes = [];
   if(out === 'rest'){ rwSrc('manor rest'); const L = heroList(); L.forEach(h => { evHeal(h, .25); const n0 = h.deck.length; h.deck = h.deck.filter(c => c.key !== 'hex'); const n = n0 - h.deck.length; if(n) hexNotes.push(`${L.length > 1 ? h.name + ': ' : ''}${n} Hex removed`); }); }
   if(out === 'trap') heroList().forEach(h => evHurt(h, Math.round(h.maxHp * .15)));
@@ -222,13 +222,13 @@ EV3_RESOLVE.manor = async (ev, v) => {
   if(out !== 'haunt') GXE(sn, {title:{treasure:'Treasure!', rest:'A quiet room', trap:'A trap!'}[out] || ev.last && ev.last.name || 'The Manor', theme:{treasure:'gold', rest:'heal', trap:'blades'}[out] || 'smoke', col:{treasure:'#ffd35a', rest:'#9a8aff', trap:'#d8dde6'}[out], notes:hexNotes});
   if(out === 'haunt'){ await banner('Haunted!', 'The ghosts of the manor attack.', 1400); return ev2Fight({ev:'haunt', list:[{bt:'shade'}, {bt:'moaningwraith'}, {bt:'banshee'}, {bt:'gravehexer'}], special:null}); }
 };
-EV3_VMOD.haunt = (h, post) => { const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
+EV3_VMOD.haunt = (h, post) => { const g = evGemH(h, 3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
 EV3_AFTER.haunt = () => { S.evReturn = true; };
 // Neuer Lauf: Reste eines verlorenen Event-Kampfes nicht mitnehmen. Sonst hält der erste Sieg des neuen Laufs ihn für den
 // Event-Kampf (evVictoryMods/evAfterVictory), setzt evReturn und springt in ein Event ohne S.event (showEvent: null.type).
 const _rrsEv = resetRunState;
 resetRunState = function(keepQueue){ S.evFight = null; S.evReturn = false; S.caravanShop = false; S.escort = null; S.forcedFights = 0; return _rrsEv.apply(this, arguments); };
-EV3_VMOD.attic = (h, post) => { post.cardMin = 'epic'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
+EV3_VMOD.attic = (h, post) => { post.cardMin = 'epic'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); const g = evGemH(h, 3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
 EV3_ACT.ferry = async (ev, a, h) => {
   if(a.op !== 'coin') return 'next';
   const tgt = S.heroes[a.tgt], C = FERRY[a.coin]; if(!h || !tgt || tgt.dead || !C || ev.coins[tgt.id] || h.gold < C.price) return;

@@ -56,3 +56,4 @@ Alle Zeilen bis 17.12. haben einen Status: Pop Idol 14.12. (3 umgesetzt, Earworm
 ## Nachtrag 01.01.2027
 - Street Fighter at Night: Settle Out of Court (Uncommon, Zeile 19) und Breach of Contract (Rare, Zeile 25) eingetragen, alle 4 Varianten mit Bildern auf dem Zweig `kartenbilder`. Übersicht: 45 Karten, Summe 1259. `tools/cardxl_ref.json` entspricht dem Build mit beiden Karten.
 - Soulbinder-Gem-Umbau: Kartentexte ohne Gems unverändert, daher keine Änderung in der Tabelle.
+- Thornwarden: Divine Reckoning und Celestial Fortress kosten 3 statt 4, Last Bastion kostet 2 statt 3 und gibt 20/30/30/45 statt 30/40/45/60 Block (Zeilen 36, 41, 42). Bilder auf dem Zweig `kartenbilder` erneuert, `tools/cardxl_ref.json` angepasst.

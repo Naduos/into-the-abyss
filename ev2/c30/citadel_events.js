@@ -75,7 +75,7 @@ const backPick = (ev, h) => { delete ev.picks[h.id]; ev.pend[h.id] = []; };
 
 /* ====================================================================== Fortune Engine */
 const FS = {price:n => Math.round((15 + 10 * (n - 1)) * mult()),            // n = laufende Nummer des Zugs (1, 2, 3 ...)
-  rust:n => Math.min(.5, .08 + .07 * (n - 1)),
+  rust:n => Math.min(.5, .08 + .07 * (n - 1)), save:.25,
   sym(n, u){ const r = FS.rust(n), q = 1 - r; let a = 0;
     for(const [k, w] of [['coin', .34 * q], ['gem', .26 * q], ['card', .26 * q], ['crown', .14 * q]]){ a += w; if(u < a) return k; }
     return 'rust'; },
@@ -192,7 +192,7 @@ function fsApply(ev, h, f, kind){
   f.last = R.sub ? `${R.name} ${R.sub.replace(/^Take damage.*/, '')}`.trim() : R.name;
   if((R.gold || R.gem) && fx() && mine(h.id)) try { const tr = roomScreen.querySelector('.evx-bg[data-t="fortune"]').getBoundingClientRect(); EVOFX.setSpot(tr.left + tr.width * .851, tr.top + tr.height * .795, .4); } catch(x){}   // der Gewinn springt aus dem Ausgabefach
   if(R.gold){ const sn = GXS(); h.gold += R.gold; GXE(sn, {title:R.name, theme:'gold', col:'#f0c070'}); floatText(h, `+${R.gold} Gold`, 'gold-f'); try { histGold(h, R.gold); } catch(x){} updateCounters(); }
-  if(R.gem){ const sn = GXS(); h.gems.push(evGem(R.gem)); GXE(sn, {title:R.name, theme:'gold', col:'#f0c070'}); }
+  if(R.gem){ const sn = GXS(); h.gems.push(evGemH(h, R.gem)); GXE(sn, {title:R.name, theme:'gold', col:'#f0c070'}); }
   if(R.cards){ ev.pend[h.id] = (ev.pend[h.id] || []).concat([{kind:'cards', keys:evSpecCards(h, R.cards === 'epic' ? 'epic' : R.cards), foil:false}]); }
   if(kind === 'jackpot'){ ev.pend[h.id] = (ev.pend[h.id] || []).concat([{kind:'cards', keys:evSpecCards(h, 'legendary'), foil:false}]); }
   if(R.boom){ const sn = GXS(); evHurt(h, Math.round(h.maxHp * .15)); f.boom = true; f.done = true; GXE(sn, {title:'Boom!', theme:'boom', notes:[`${h.name}: the Fortune Engine explodes`]}); }
@@ -206,7 +206,9 @@ EV3_ACT.fortune = async (ev, a, h) => {
   f.busy = true;
   h.gold -= price; try { histGold(h, -price); } catch(x){} floatText(h, `-${price} Gold`, 'dmg'); updateCounters(); updateUnit(h);
   f.n++;
-  const syms = [0, 1, 2].map(() => FS.sym(f.n, rng())), kind = FS.eval(syms);
+  const syms = [0, 1, 2].map(() => FS.sym(f.n, rng()));
+  if(FS.eval(syms) === 'nothing'){ const k = syms[0] !== 'rust' ? syms[0] : syms[1]; if(k !== 'rust' && rng() < FS.save) syms[2] = k; }   // 01.01. Nutzer: zu oft leer; jede vierte Niete wird auf der letzten Walze noch ein Paar
+  const kind = FS.eval(syms);
   try { await fsAnim(ev, h, f, syms, kind, Math.min(6, f.n - 1)); } catch(x){ console.error('fsAnim', x); }
   f.reels = syms.map(k => FORTUNE.symAt(k)); f.busy = false;
   fsApply(ev, h, f, kind);

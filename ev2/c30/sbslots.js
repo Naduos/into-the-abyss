@@ -5,7 +5,16 @@
              Value ueber gmvValueFn. Text UND Wirkung lesen dieselbe Zahl (sbVals).
           2) Feste Zahlen im Text ("draw 1 card", "prepare 2 Energy") werden beim Laden zu Slots (SB_FIX).
           3) sbOwnText: Zeilen, die ein Edelstein im allgemeinen Kartentext ergaenzt ("Lose 5 HP."), stehen auch hier.
-   Keine Werte: Dauer, Anzahl, Aufladungen und Edge-Staerke von Imprints, Obergrenzen (Art null). Nutzer 01.01.2027: Prozent-Gems staerken Imprints bewusst nicht, 24 Runebinder-Karten bleiben dafuer gesperrt. */
+   Keine Werte: Dauer, Anzahl und Aufladungen von Imprints, Obergrenzen (Art null).
+   Staerke von Imprints (Nutzer 01.01.2027): eigene Art 'imp' (Edge, Fortify, Mending der Karte, SB_IMP). Nur Prozent-Gems (Blood Pact, Opener, Gamble, Prismatic-Deck) heben sie, Value und Resonance nicht.
+   r.imi = Slot der Staerke; rbImpPlus (Vergabe) und rbLines (Text) lesen dieselbe Zahl. Obergrenze der Imprints (RBI.max) gilt weiter. Karten ohne Staerke (Precision, Quicken, Radius, Flurry, Echo ...) bleiben gesperrt. */
+const SB_IMP = {   // Karte -> [Imprint, Staerke je Variante] oder Slot-Nummer, wenn die Zahl schon in der Tabelle steht
+  rb_whettingglyph:0, rb_surgeglyph:0, rb_masterpiece:0, rb_shieldsigil:['fortify', 3, 3, 3, 3], rb_mendingglyph:['mending', 2, 2, 2, 2], rb_coiledglyph:['edge', 3, 4, 3, 4], rb_deepetch:['edge', 3, 4, 3, 4], rb_rewrite:['edge', 3, 3, 3, 3],
+  rb_honingstrike:['edge', 3, 3, 3, 3], rb_etchedbarrier:['fortify', 3, 3, 3, 3], rb_rallyingglyph:['edge', 3, 3, 4, 4], rb_doubledglyph:['edge', 3, 5, 3, 5], rb_glyphwall:['fortify', 3, 3, 3, 3], rb_eternalinscription:['edge', 3, 3, 3, 3]};
+const SB_IMAX = {edge:9, fortify:9, mending:6};
+try { if(!GMV_NAMES.imp){ GMV_NAMES.imp = ['rbGv']; GMV_TOP.imp = []; GMV_ORDER.push('imp'); GMV_NAME.imp = 'Imprint strength'; GMV_C = null; } } catch(e){ console.error(e); }
+function sbImpPrep(r){ const q = SB_IMP[r.key]; if(q == null) return; if(r.fix0 == null) r.fix0 = r.slots.length;
+  if(Array.isArray(q)){ r.imi = r.slots.length; r.imt = q[0]; r.slots = [...r.slots, q.slice(1)]; } else r.imi = q; }
 const SB_FIX = {   // Karte -> Muster mit genau einer Zahl; jedes Muster wird ein neuer Slot (hinten angehaengt, Reihenfolge = Index)
   cw_resonantstrike:[/draw (\d+) card/], cw_threadsense:[/gain (\d+) Energy/], cw_resonantremedy:[/gain (\d+) Soul Essence/], cw_wellspringthread:[/Gain (\d+) Soul Essence/],
   cw_reckoningthread:[/Gain (\d+) Soul Essence/], cw_harmonicconvergence:[/Gain (\d+) Soul Essence/], cw_kindredbloom:[/draws (\d+) card/], cw_threadneedle:[/draws (\d+) card/],
@@ -45,7 +54,7 @@ function sbKinds(r, vi, skip){
 /* Tabelle vorbereiten: r.slk[Variante] = Arten; skip = Slots, die schon ein Feld in stats() sind (dmg, block, heal) */
 function sbPrep(r, im){
   let skip = {}; try { const o = im ? im(r.slots.map((x, i) => 1000 + i), 0) : {}; for(const k of ['dmg', 'block', 'blockAll', 'heal', 'healAll']) if(o[k] >= 1000 && o[k] < 1100) skip[o[k] - 1000] = k; } catch(e){ skip = {}; }
-  r.slm = skip; r.slk = [0, 1, 2, 3].map(vi => sbKinds(r, vi, skip));
+  r.slm = skip; r.slk = [0, 1, 2, 3].map(vi => { const K = sbKinds(r, vi, skip); if(r.imi != null) K[r.imi] = ['imp', false]; return K; });
 }
 const sbAx = (r, vi) => ({slv:r.slots.map(a => a[vi]), slk:r.slk[vi]});
 const sbVals = (s, r, vi) => (s && s.ax && s.ax.slv) || r.slots.map(a => a[vi]);

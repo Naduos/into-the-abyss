@@ -95,6 +95,7 @@ function mcPoisonTick(t, v){ try { if(t && t.hero && v > 0 && mfxOn() && mcAnyCl
 { const _rs = evRoundStart; evRoundStart = function(h){ const r = _rs.apply(this, arguments);
   try { if(S.round === 1 && !PREVIEW && mcOn(h) && !h.dead){
     if(h.spec === 'thief' && metaHas(h, 'VC')){ const b = Math.min(5, Math.floor((h.gold || 0) / 50)); if(b > 0) gainBlock(h, b); }
+    if(h.spec === 'soulforger' && metaHas(h, 'VC')){ gainBlock(h, 10); sfPrepare(h.id, {block:5}); }   // 01.01.2027 Nutzer: 10 Block in Runde 1, 5 vorbereiteter Block fuer Runde 2 (vorher: eigenes Passiv auf sich selbst +2)
     } } catch(e){ console.error(e); }
   return r; }; }
 /* Pop Idol SCR: erst nach krTurnStart, dort bekommt der vorderste Verbuendete das Spotlight (31.12.: in evRoundStart war es noch leer) */
@@ -218,8 +219,7 @@ window.rbRaw = i => i ? i.v - ((i.mcb && i.mcb[i.t]) || 0) : 0;
     if(id && by && by.spec === 'runebinder' && mcHas(by, id) && !(r.mcb && r.mcb[t])){ const v = Math.min(RBI[t].max || 99, r.v + 1); if(v > r.v) r.mcb = {[t]:v - r.v}; r.v = v; } } } catch(e){ console.error(e); }
   return r; }; }
 { const _pp = window.sfPassivePost; window.sfPassivePost = function(s, t, m){ if(typeof _pp === 'function') _pp.apply(this, arguments);
-  try { if(!PREVIEW && s && mcOn(s) && s.spec === 'soulforger'){ if(t === s && metaHas(s, 'VC')) gainBlock(s, 2);
-    if(m && m.inDanger && metaHas(s, 'SCR')){ const pa = S.actor; S.actor = s; try { gainBlock(t, 1); } finally { S.actor = pa; } } } } catch(e){ console.error(e); } }; }
+  try { if(!PREVIEW && s && mcOn(s) && s.spec === 'soulforger'){ if(m && m.inDanger && metaHas(s, 'SCR')){ const pa = S.actor; S.actor = s; try { gainBlock(t, 1); } finally { S.actor = pa; } } } } catch(e){ console.error(e); } }; }
 
 /* ---------- Eldritch ---------- */
 { const _cm = corruptMind; corruptMind = function(h){ const r = _cm.apply(this, arguments); try { if(!PREVIEW && h && h.spec === 'acolyte' && mcHas(h, 'VC')) gainBlock(h, 5); } catch(e){} return r; }; }

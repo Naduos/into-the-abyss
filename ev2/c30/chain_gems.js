@@ -51,6 +51,7 @@ const NO_VAL = new Set(['cw_pluckthread', 'cw_tightenbond', 'cw_threadtheneedle'
     const d = CARDS[c.key]; if(!d) return r;
     if(g.type === 'linkgem'){
       if(c.key === 'cw_barbedknot') return '';                    // Abschlussschaden zaehlt als Schadenswert
+      if(sbHasVal(c)) return '';   // 01.01.2027: Powers mit Block/Heilwert (Heart of the Network, Guardian Network, Steady/Living Weave) und Zweitwerte: wie Value
       if(d.type === 'buff' || NO_VAL.has(c.key)) return 'No damage, Block or healing on this card';
       let s = null; try { s = stats({...c, gems:[]}); } catch(e){}
       if(s && !(s.dmg > 0 || s.block > 0 || s.blockAll > 0 || s.heal > 0 || s.healAll > 0)) return 'No damage, Block or healing on this card';

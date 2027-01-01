@@ -26,7 +26,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwGhost .cwg-in{width:84px;height:128px;position:relative;opacity:.96}
 #cwGhost .cwg-in .card{transform:scale(.6);transform-origin:0 0;margin:0!important;position:absolute;left:0;top:0;pointer-events:none}
 #cwGhost .cwg-t{font:700 11px Inter,sans-serif;color:#d8fffa;background:#0c1c20ee;border:1px solid #5ff0e0;border-radius:8px;padding:2px 8px;white-space:nowrap}
-#cwMend{position:absolute;left:934px;bottom:-72px;width:152px;height:230px;z-index:12;display:none;pointer-events:none}
+#cwMend{position:absolute;left:204px;bottom:-72px;width:152px;height:230px;z-index:12;display:none;pointer-events:none}
 #cwMend.on{display:block}
 #cwMend .card.cwm{position:absolute;margin:0;--rc:#5ad07a;border-color:#5ad07a;background:linear-gradient(160deg,#2c3a36,#121a18);pointer-events:none}
 #cwMend .card.cwm.top{pointer-events:auto}
@@ -260,7 +260,7 @@ let mendSel = null;
 const myWeaver = () => { const L = heroList().filter(x => !x.dead && x.spec === 'chainweaver' && (typeof mine !== 'function' || mine(x.id))); const a = (typeof activeHero === 'function') ? activeHero() : null;
   return (a && L.includes(a) ? a : null) || L.find(x => cwEssence(x) > 0) || L[0] || null; };
 function mendCancel(){ if(mendSel){ try { dmgPreviewClear(); } catch(e){} } mendSel = null; const s = document.querySelector('#arena'); if(s) s.classList.remove('cwTargeting'); const m = document.getElementById('cwMend'); if(m) m.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); }
-/* Hover-Erklaerung wie die Begriffs-Kaesten der Handkarten (#kwPanel), links neben der angehobenen Karte */
+/* Hover-Erklaerung wie die Begriffs-Kaesten der Handkarten (#kwPanel), rechts neben der angehobenen Karte */
 function mendKw(d, blk, n){
   try { hideKeywords(); const st = stage(), sr = st.getBoundingClientRect(), k = stageScale(), r = d.getBoundingClientRect();
     const L = [[SVG.cwKw_SoulMend || '', 'Soul Mend', `A free action, not a card. Click it then choose a hero, or drag it onto a hero. Right-click or Esc cancels. ${n} left this round.`]];
@@ -268,7 +268,7 @@ function mendKw(d, blk, n){
     const box = document.createElement('div'); box.id = 'kwPanel';
     box.innerHTML = L.map(([i, a, b]) => `<div class="kw"><span class="kwi">${i}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
     st.appendChild(box); const mb = document.getElementById('cwMend'); if(mb) mb._kw = true; kwFor = d;   /* kwFor: sonst raeumt der Begriffs-Waechter (250-ms-Takt) den Kasten sofort weg */
-    box.style.left = Math.max(4, (r.left - sr.left) / k - 270) + 'px'; box.style.top = Math.max(50, Math.min(720 - box.offsetHeight - 4, (r.top - sr.top) / k - 110)) + 'px';
+    box.style.left = ((r.right - sr.left) / k + 22) + 'px'; box.style.top = Math.max(50, Math.min(720 - box.offsetHeight - 4, (r.top - sr.top) / k - 110)) + 'px';
   } catch(e){} }
 /* Heal-Vorschau wie bei normalen Heilkarten: gruener Chip +N in der HP-Leiste jedes Helden (auch des eigenen), solange Soul Mend angefasst ist */
 function mendPreview(w){
@@ -353,14 +353,15 @@ window.cwUiRefresh = function(){
   raf = requestAnimationFrame(() => { raf = 0; if((window.PF_RH_N | 0) !== n0) return; try { mendRender(); (window.handSpaet || renderHand)(); } catch(e){ console.error('cwui', e); } });
 };
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); handFit(); lkBuild(); lkStart(); } } catch(e){} return r; }; }
-/* Solange Soul Mends neben der Hand liegen, endet der Kartenfaecher links davon (bei x 926 inkl. gekippter Ecke der aeussersten Karte): Abstand wie renderHand, nur schmaler; Box mittig auf dem sichtbaren Bereich */
+/* Soul Mends liegen links neben der Hand (Nutzer 01.01.2027, vorher rechts), neben der Heldenliste (endet bei x 190). Der Kartenfaecher beginnt rechts davon (x 372) und darf dafuer bis x 1086 reichen (Stapel und End Turn stehen weiter rechts).
+   Wenige Karten bleiben in der gewohnten Mitte (585) und ruecken nur so weit nach rechts, wie sie muessen. Abstand wie renderHand, nur schmaler. */
 function handFit(){
   const hand = document.getElementById('hand'), m = document.getElementById('cwMend'); if(!hand) return;
-  const on = !!(m && m.classList.contains('on')); hand.classList.toggle('cwnarrow', on); if(!on){ hand.style.right = ''; return; }
+  const on = !!(m && m.classList.contains('on')); hand.classList.toggle('cwnarrow', on); if(!on){ hand.style.left = hand.style.right = ''; return; }
   const C = [...hand.children].filter(x => x.classList && x.classList.contains('card')), n = C.length; if(!n) return;
-  const th = (n - 1) / 2 * 4 * Math.PI / 180, slack = Math.max(0, 70 * Math.cos(th) + 107 * Math.sin(th) - 70), R = 926 - Math.ceil(slack);
-  const z = (typeof aspZoom === 'function') ? aspZoom() : 1, V = (R - (n >= 7 ? 250 : 190)) / z, mg = n > 1 ? Math.min(-7, ((V - 140) / (n - 1) - 140) / 2) : -7;   /* V = sichtbare Breite: negative Raender lassen die aeusseren Karten um |mg| ueber die Box ragen */
-  hand.style.right = (1280 - R) + 'px'; C.forEach(x => { x.style.margin = `0 ${mg}px`; }); }
+  const z = (typeof aspZoom === 'function') ? aspZoom() : 1, th = (n - 1) / 2 * 4 * Math.PI / 180, slack = Math.ceil(Math.max(0, 70 * Math.cos(th) + 107 * Math.sin(th) - 70) * z);
+  const L = 372 + Math.round(140 * (z - 1)) + slack, R = 1086 - slack, V = (R - L) / z, mg = n > 1 ? Math.min(-7, ((V - 140) / (n - 1) - 140) / 2) : -7, W = (140 + (n - 1) * (140 + 2 * mg)) * z, mid = Math.min(R - W / 2, Math.max(585, L + W / 2));
+  hand.style.left = (mid - 395) + 'px'; hand.style.right = (885 - mid) + 'px'; C.forEach(x => { x.style.margin = `0 ${mg}px`; }); }
 
 /* ---------- Animationen (nur transform/opacity, dezenter Klang) ---------- */
 const owner = id => { const f = findCard(id); return f ? f.h : null; };
