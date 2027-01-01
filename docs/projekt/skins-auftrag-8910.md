@@ -26,6 +26,17 @@ Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchsten
 
 **Prestige zusätzlich:** edel, wertvoll, geheimnisvoll. Wenige kostbare Materialien, tiefe Farben, ein großes ruhiges Schaustück, feine Goldlinien statt vieler Steine. Kein Kitsch, keine fliegende Kugel, kein Kleinkram am Saum, Gesicht klar sichtbar. Der Nutzer hat bisher abgelehnt: billig wirkendes Obsidian, zu viele Einzelteile, geänderte Hautfarbe, unpassende Schwebeteile. Der Tod ist würdevoll und schön statt komisch.
 
+## Was die unabhängige Prüfung in Runde 1 gefunden hat (vorab selbst suchen)
+- Stiel schaut oben nicht aus der Faust, sondern stößt an die Stulpe (bei der Vorlage oft auch so, bei 8 bis 10 trotzdem zeigen).
+- Klebeband, Schnüre und Anhänger enden in der Luft oder neben ihrem Halt; Leisten und Bänder stehen an den Enden über, statt herumzulaufen.
+- Zwei gleich starke Schaustücke. Eines davon ruhiger oder dunkler machen.
+- Motiv wird vom Rahmen abgeschnitten oder berührt ihn; Eingeschlossenes liegt vor dem Stein statt darin.
+- Schulterstück oder Schildspitze ragt ins Gesicht.
+- Waffe liest sich in 75 px als etwas anderes (Zange als Flasche).
+- Dunkle Beine, Stiefel und Umhangfutter verlaufen zu einer Masse.
+- Flaches Zeichen als Stickerei, nacktes Oval als Wange, aufgeklebter Riss ohne Bezug zum Material.
+- Verlauf mit sichtbaren Farbstufen; Zusatzteile hoher Stufen in schmutzigem Graubraun.
+
 **Tabu:** Bildwitze auf Kosten realer Gruppen, religiöse oder politische Zeichen, echte Marken, erkennbare echte Personen.
 
 ## Ehrliche Note
