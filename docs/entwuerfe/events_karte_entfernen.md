@@ -1,5 +1,7 @@
 # Fünf neue Events mit „Karte entfernen“ (Entwurf, 01.01.2027)
 
+**Stand:** Magpie, Portrait, Scales und Bureau sind freigegeben und eingebaut (`ev2/c30/ev_0101.js`). Abweichung: „Back“ in der Kartenauswahl führt kostenlos zu den Optionen zurück. The Scarab Derby wartet auf Freigabe.
+
 Nur Entwurf, nichts eingebaut. Werte `a/b/c/d` gelten für Biom-Stufe L1/L2/L3/L4.
 
 | Biom | Event | Idee | Karte entfernen, Haken |
@@ -7,7 +9,7 @@ Nur Entwurf, nichts eingebaut. Werte `a/b/c/d` gelten für Biom-Stufe L1/L2/L3/L
 | The Raging Woods | The Magpie Queen | diebische Elster, Begleiter für 5 Kämpfe, geteilte Nestbeute | nur 1 von 3 zufälligen Karten, dafür 10/15/20/25 Gold |
 | The Eternal Night | The Midnight Portrait | Bilder für die Galerie des Biom-Bosses, Tauziehen um seine HP | Biom-Boss +5 % HP |
 | The Shattered Peaks | The Giant's Scales | gemeinsames Rechenrätsel, Waage muss genau stimmen | 10 % Schaden, falls die Waage nicht aufgeht |
-| The Scorching Sands | The Sphinx's Wager | verdeckte Karte aus dem eigenen Deck erraten | Karte geht sicher weg, falsche Antwort kostet 20 % Schaden |
+| The Scorching Sands | The Scarab Derby | Karte an einen Renn-Skarabäus verfüttern | Karte geht sicher weg, 10 % Schaden, Käfer kann nicht gewinnen |
 | The Clockwork Citadel | The Bureau of Corrections | Amt mit Formularen, Mitspieler unterschreiben mit | Paperwork: 1 Energie weniger in Runde 1, mehrere Kämpfe |
 
 ## Gemeinsame Regeln
@@ -21,7 +23,7 @@ Nur Entwurf, nichts eingebaut. Werte `a/b/c/d` gelten für Biom-Stufe L1/L2/L3/L
 | Deck mit 10 Karten (auch jedes Startdeck) | Option grau: „Deck needs more than 10 cards“. Hex darf trotzdem weg (`c3Cut`). |
 | Punch-Karte, `noRemove`-Karten | nicht wählbar: „Cannot be removed“ |
 | Zu wenig Gold, kein Gem, zu wenig HP | grau mit „Not enough gold“, „No gem to give“, „Not enough HP“ |
-| Auswahl der Karte abgebrochen | Karte bleibt, **kein Preis, keine Belohnung, keine Folge**. Die Wahl des Helden gilt als verbraucht. Ausnahme: Sphinx, siehe dort. |
+| Auswahl der Karte abgebrochen | Karte bleibt, **kein Preis, keine Belohnung, keine Folge**. Die Wahl des Helden gilt als verbraucht. |
 | Toter Held | wählt nicht und bekommt nichts. N = lebende Helden beim Betreten. |
 | Gast | wählt nur für eigene Helden. Das Event wartet auf alle lebenden Helden, der Host kann niemanden überspringen. |
 | Neuer Run | alle Folgen werden gelöscht |
@@ -143,42 +145,22 @@ Der Boss der Nacht ist immer Malgrath, the Hollow King, die Story passt also fes
 
 ---
 
-## 4. The Sphinx's Wager (The Scorching Sands, pro Held, nacheinander)
+## 4. The Scarab Derby (The Scorching Sands, pro Held, gemeinsames Rennen) – ENTWURF, wartet auf Freigabe
 
-**Story**
+Ersetzt The Sphinx's Wager (vom Nutzer am 01.01.2027 abgelehnt). Vier Skarabäen laufen, sobald alle Helden gewählt haben: Ruby, Jade, Lapis, Amber. Allein laufen nur drei.
 
-> What looked like a dune opens one golden eye. Sand pours from the shoulders of a sphinx as she lifts her head and blocks the only way through the canyon.
->
-> "I am bored of riddles about men and mornings," she says. One claw slides a card out of your pack and pins it face down in the sand. "Let us see how well you know yourself. What am I holding?"
+| Option | Wirkung (L1/L2/L3/L4) |
+|---|---|
+| Bet Gold | 30/35/40/45 Gold zahlen, Käfer wählen. Gewinnt er: 150/175/200/225 Gold. |
+| Bet a Gem | Gem aus dem Beutel setzen (keine Runen, kein Prismatic), Käfer wählen. Gewinnt er: Gem zurück und 3 weitere derselben Stufe. |
+| Feed a Runner | Eine Karte entfernen und an einen Käfer verfüttern. Er kann nicht gewinnen, die Chancen der anderen steigen. Schaden 10 % der max HP. |
+| Polish the Shells | 20/25/30/35 Gold |
 
-**Rules line:** The sphinx shows you the cost of a random card from your deck. Guess its type: Attack, Skill, Block or Power.
-
-| Option | Effekttext | Werte |
-|---|---|---|
-| **Answer for a Card** (entfernen) | Guess the card. Then remove any card from your deck. If you guessed wrong, take damage equal to 20% of your max HP. | entfernt wird immer, frei gewählt |
-| **Wager a Gem** | Stake a gem from your bag and guess the card. Right: gain a second gem of the same type and tier. Wrong: the gem is lost. | Common bis Epic, keine Runen |
-| **Buy an Answer** | Pay 40/50/60/70 gold. Draw 2 extra cards in round 1 of your next 3 fights. | Status **Riddlewise** (Zahl = Kämpfe) |
-| **Bow and Move On** | Nothing happens. | immer wählbar |
-
-- **Koop:** Jede richtige Antwort hilft dem Nächsten: Bei ihm ist eine falsche Antwort schon durchgestrichen (höchstens eine). Wer sein Deck am besten kennt, sollte anfangen. Mitspieler sehen die verdeckte Karte mit Kosten und dürfen mitraten.
-- **Solo:** Eine falsche Antwort ist von Anfang an durchgestrichen.
-- **Ablauf:** Option, verdeckte Karte mit Kosten, Typ wählen, Karte dreht sich um, danach Entfernen-Auswahl. Angeboten werden nur Typen, die im Deck vorkommen.
-- **Randfälle:** Hex und Karten ohne einen der vier Typen werden nie gezogen. Gibt es nur einen Typ im Deck, ist das Raten geschenkt (praktisch nie). Die gezogene Karte bleibt im Deck. Für „Answer for a Card“ muss der Held mehr als 20 % HP haben. Bricht er die Entfernen-Auswahl nach einer falschen Antwort ab, bleibt der Schaden bestehen. Das ist die einzige Ausnahme von der Abbruchregel, sonst wäre das Raten ohne Risiko.
-
-**Balance:** Bei einem Deck mit 45/25/20/10 % je Typ trifft reines Raten in 45 % der Fälle, mit gestrichener Antwort in rund 53 %, mit den Kosten als Hinweis etwas öfter. Erwarteter Schaden damit 9 bis 11 %, also gleich wie bei der Waage. Gem-Wette: etwa neutral, nur mit Deckkenntnis ein Gewinn. Riddlewise: Vergleich Swiftness (+1 Energie bis Biomende gegen Vulnerable), hier kürzer und für Gold. Auffällig: Ein Deck mit sehr vielen Angriffen macht die Gem-Wette lohnend, Epic-Gems sind deshalb die Obergrenze.
-
-**Szene:** Schlucht im Abendrot, Sphinx halb aus der Düne, Tatze auf einer verdeckten Karte (Kartenrücken aus `CARD_BACKS`). Bewegung: Auge öffnet und schließt sich, Sand rieselt von den Schultern, Schwanzspitze schlägt, Hitzeflimmern, ein Skarabäus krabbelt vorbei.
-
-| Option | Bildmotiv | Animation (Klang) |
-|---|---|---|
-| Answer for a Card | Kralle auf verdeckter Karte mit Fragezeichen | Karte dreht sich. Richtig: Karte zerfällt zu Goldsand. Falsch: Prankenhieb mit drei Spuren (Sand, Schnurren oder Knurren) |
-| Wager a Gem | Gem zwischen zwei Krallen | richtig: Gem teilt sich in zwei. Falsch: Kralle schließt sich (Klirren oder Knirschen) |
-| Buy an Answer | Münzen vor offenem Auge | Münzen versinken, Auge leuchtet, zwei Karten steigen auf (Flüstern) |
-| Bow and Move On | verneigte Silhouette | Sphinx gähnt, Sandschleier (Wind) |
-
-**Achievement:** „Know Thyself“: Guess the sphinx's card correctly when its type makes up 20% of your deck or less.
-
----
+- Jeder laufende Käfer hat dieselbe Chance: 25 %, nach einmal Füttern 33 %, nach zweimal 50 %, nach dreimal 100 %.
+- Gefüttert werden kann nur ein Käfer, auf den noch niemand gesetzt hat; auf einen satten Käfer kann man nicht setzen. So kann niemand die Wette eines Mitspielers zerstören.
+- Sind alle Käfer satt, fällt das Rennen aus. Niemand gesetzt: das Rennen läuft trotzdem, ohne Folgen.
+- Erwartung Bet Gold L3: 25 % +10, 33 % +27, 50 % +60 Gold. Sieger wird über `rng()` vor dem Rennen bestimmt, das Rennen zeigt ihn nur.
+- Zeichnung: `tools/entwurf_events/derby_dc.js`. Beim Einbau: Rennverlauf für jeden Sieger und jede Zahl satter Käfer, Auswahl-Animationen, Klänge.
 
 ## 5. The Bureau of Corrections (The Clockwork Citadel, pro Held)
 
@@ -224,7 +206,6 @@ Der Boss der Nacht ist immer Malgrath, the Hollow King, die Story passt also fes
 - **Preis erst beim bestätigten Entfernen buchen.** Die Standard-Abwicklung von `ev.pend` mit `kind:'remove'` kennt keinen Preis und erlaubt Abbruch (`card:-1`). Also in `EV3_ACT[event]` das `claim` abfangen oder einen eigenen `kind` nehmen, Vorlage `fairySwap` oder `citRepR`.
 - **Magpie:** die 3 Karten einmalig mit `rng()`/`shuffle()` auf dem Host ziehen und als IDs im `pend` speichern, serverseitig prüfen. Gem-Auswahl nach Vorlage `citPawnGem`, aber nur Beutel.
 - **Waage, Nest, Paperwork:** erst in `EV3_DONE` abrechnen, wenn alle gewählt haben und kein `pend` offen ist. Kartengewicht beim Entfernen in `ev` merken. Das N beim Betreten in `EV3_INIT` festhalten.
-- **Sphinx:** Zug und gestrichene Antwort auf dem Host auswürfeln. Typ `buff` heißt im Spiel „Power“. Immer nur ein Helden-Ratespiel gleichzeitig offen, damit der Hinweis für den Nächsten eindeutig ist; die anderen Optionen bleiben jederzeit frei.
 - **Boss-HP:** am selben Haken wie der Wunsch Knowledge, Prozente addieren, nicht multiplizieren. Nur der Biom-Boss, nicht Ommathra.
 - **Portrait und The Embrace** ändern beide die max HP: den verlorenen Betrag als feste Zahl speichern und genau diesen zurückgeben.
 - **Zähler nach Kämpfen:** Vorlage `h.pawn` mit `pawnSync` und dem `victory`-Haken. Neue Felder beim Run-Start löschen und im Schnappschuss/Speicherstand mitführen.
@@ -235,6 +216,5 @@ Der Boss der Nacht ist immer Malgrath, the Hollow King, die Story passt also fes
 ## Offene Fragen
 
 1. **Giant's Scales:** Rare-Gem für alle bei perfektem Gleichgewicht ist das stärkste Ergebnis der fünf. So lassen oder bei L1/L2 nur Uncommon? Vorschlag: so lassen.
-2. **Sphinx:** Entfernen klappt immer, falsch geraten kostet nur HP. Oder soll eine falsche Antwort auch das Entfernen verhindern? Vorschlag: immer entfernen.
 3. **Midnight Portrait:** Darf die Entscheidung eines Helden den Boss für alle stärker machen (gedeckelt bei +10 %)? Vorschlag: ja, weil andere gegenhalten können.
 4. **Achievements:** Welche der fünf sollen mit rein?

@@ -226,6 +226,9 @@ _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Bel
 _js += '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement je Subklasse mit animiertem Profil-Icon
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
 _js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Optionsbilder, Armory-Schaetze und Lore neu gezeichnet; nach allen Event-Modulen
+for _f in ('ev_0101_art_fnm.js', 'ev_0101_art_bureau.js', 'ev_0101.js', 'ev_0101_fx_fnm.js', 'ev_0101_fx_dc.js'):   # 01.01.2027: Events Magpie Queen, Midnight Portrait, Giant's Scales, Bureau of Corrections (Szenen, Regeln, Animationen)
+    if _os.path.exists(_D + _f): _js += '\n' + open(_D + _f).read()
+_js += '\n;EV0101_FXKEYS();'
 _js += '\n' + open(_D + 'shopscene.js').read()   # 24.12.: Laden je Biom mit eigenem Haendler, Anordnung, Kauf-Animation; nach evart_1222.js, meta_fx.js
 _js += '\n' + open(_D + 'shopview.js').read()   # 25.12.: Laeden aller Helden ansehen; nach shopscene.js
 _js += '\n' + open(_D + 'hsbar.js').read()   # 25.12.: Scrollleiste in der Heldenwahl
@@ -1426,7 +1429,7 @@ for _m in ('siegnetz.js',): _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' +
 R("      hideEventScreens();\n      await banner('The blacksmith is back!'", "      if(!window.__SIM && !PREVIEW){ ev.smith = 1; return; }\n      hideEventScreens();\n      await banner('The blacksmith is back!'")
 # 26.12.: Funken der Elementar-Anzeige: Leuchten liegt auf Symbol und Funken einzeln, nicht auf beiden zusammen. Sonst rechnete der Browser den Filter in jedem Bild neu
 R(".m2el.on{filter:drop-shadow(0 0 4px currentColor)}", ".m2el.on>svg{filter:drop-shadow(0 0 4px currentColor)}.m2el.on .m2p{filter:drop-shadow(0 0 4px currentColor);will-change:transform,opacity}")
-for _m in ('figmal.js', 'smithgo.js'): _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + _m).read() + '\n</script>' + s[_i:]   # 26.12.: Heldenfiguren im Nebenprozess zeichnen
+for _m in ('figmal.js', 'smithgo.js', *(['forgereveal.js'] if _os.path.exists(_D + 'forgereveal.js') else [])): _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + _m).read() + '\n</script>' + s[_i:]   # 26.12.: Heldenfiguren im Nebenprozess zeichnen
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'figbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: ruhende Helden aus gespeicherten Bildern
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'wandbild.js').read() + '\n</script>' + s[_i:]   # 26.12.: Kampfhintergrund in eigenem Thread (WebGL-Worker)
 _i = s.rfind('</body>'); s = s[:_i] + '<script>\n' + open(_D + 'vorzeichnen.js').read() + '\n</script>' + s[_i:]   # 26.12.: Unschärfen und Verlaufslinien beim Start einmal zeichnen

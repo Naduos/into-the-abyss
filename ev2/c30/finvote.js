@@ -24,8 +24,8 @@ const BV_TXT = {
 };
 const bvKey = () => finRoom() ? 'fin' : (BV_TXT[S.biome] ? S.biome : 'forest');
 const bvOpts = fin => fin
-  ? [{id:'end', name:'Leave the Abyss', icon:'bvLeave', lines:['End the run as a victory.']},
-     {id:'go', name:'Descend Further', icon:'bvDesc', lines:['Rest at Sanctum of the Last Hope, then face what waits below. Falling there means losing the run.']}]
+  ? [{id:'go', name:'Descend Further', icon:'bvDesc', lines:['Rest at Sanctum of the Last Hope, then face what waits below. Falling there means losing the run.']},   // wie bei den Biom-Bossen: weiter links, Ende rechts
+     {id:'end', name:'Leave the Abyss', icon:'bvLeave', lines:['End the run as a victory.']}]
   : [{id:'go', name:'Go Deeper', icon:'bvGo', lines:['Descend into the next biome.']},
      {id:'end', name:'End the Run', icon:'bvEnd', lines:['Leave the abyss with your victory.']}];
 

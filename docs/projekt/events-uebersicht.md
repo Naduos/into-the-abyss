@@ -1,6 +1,6 @@
 # Into the Abyss – Events (Übersicht)
 
-*Kopie aus dem claude.ai-Projekt (19.12.2026). Wird bei jeder Änderung an Events sofort mit aktualisiert (CLAUDE.md Regel 15). Stand: 13.12.2026 (neue Oberfläche für Anomaly und Forge; The Arena erst ab Akt 2; Klicksperre 0,4 s beim Betreten; pro Klick genau eine Aktion; bei Pro-Held-Wahl nur die eigene Animation), 19.12.: The Bell doppelte HP, Bell Warden neues Design. Davor: 11.12.2026, Release 0.8 (Boss-Abstimmung im Event-Stil, Endraum „The Abyss Is Not Done“, Sanctum of the Last Hope – Details ganz unten unter „Stand 11.12.“). Vorher: 08.12.2026, Release 0.7.4 (The Fairy Ring, The Sleepless Bell mit Bell Warden, The Glass Storm; 18 neue Szenenbilder; Auswahl-Animation für jede Option; Zeilenfarben; Banner vor Event-Kämpfen entfernt – Details unter „Stand 08.12.“)*
+*Kopie aus dem claude.ai-Projekt (19.12.2026). Wird bei jeder Änderung an Events sofort mit aktualisiert (CLAUDE.md Regel 15). Stand: 01.01.2027 (vier neue Events, Forge mit Auflösungsszene; davor: neue Oberfläche für Anomaly und Forge; The Arena erst ab Akt 2; Klicksperre 0,4 s beim Betreten; pro Klick genau eine Aktion; bei Pro-Held-Wahl nur die eigene Animation), 19.12.: The Bell doppelte HP, Bell Warden neues Design. Davor: 11.12.2026, Release 0.8 (Boss-Abstimmung im Event-Stil, Endraum „The Abyss Is Not Done“, Sanctum of the Last Hope – Details ganz unten unter „Stand 11.12.“). Vorher: 08.12.2026, Release 0.7.4 (The Fairy Ring, The Sleepless Bell mit Bell Warden, The Glass Storm; 18 neue Szenenbilder; Auswahl-Animation für jede Option; Zeilenfarben; Banner vor Event-Kämpfen entfernt – Details unter „Stand 08.12.“)*
 
 ## Grundregeln
 
@@ -36,7 +36,7 @@
 
 | Event | Entscheidung | Ablauf und Werte |
 |---|---|---|
-| **The Forge** | Host | Karten beliebig oft upgraden (normales Upgrade; Text: „upgrade cards as often as you dare“). Option als Bildkarte „Swing the hammer“ (06.12.). **Neue Oberfläche (13.12.):** Helden als Reiter (eigene zuerst, „Upgrades here: n“), Schmied-Risiko als 5-stufige Hammer-Leiste mit Prozent, nur der Host wertet auf, dafür die Karten aller Helden; Gäste sehen zu („View only“, seit 26.12., `ev2/c30/anforge.js`). Nach dem 1. Upgrade kommt der Schmied mit 20 % zurück, nach jedem weiteren mit 20 % mehr (max. 100 %). Ob er kommt, sieht man erst, wenn die aufgewertete Karte fertig gezeigt ist: dann startet der Kampf bei allen zugleich (26.12., `ev2/c30/smithgo.js`). Kommt er, folgt ein Elite-Kampf gegen den **Furious Blacksmith** (85 HP, Thorns 2). **Thief:** Er markiert den Helden mit den meisten Forge-Upgrades; seine gezielten Angriffe gehen auf ihn (Taunt geht vor). Hammer Blow ist ein Splash-Angriff (Thief voll, Nachbarn halb). **Schmied (27.12.):** Der Kampf startet erst, wenn die Upgrade-Anzeige durch ist. Mitspieler sehen sie jetzt auch, ein Klick kürzt frühestens 1,5 s nach dem Hammerschlag ab. |
+| **The Forge** | Host | Karten beliebig oft upgraden (normales Upgrade; Text: „upgrade cards as often as you dare“). Option als Bildkarte „Swing the hammer“ (06.12.). **Neue Oberfläche (13.12.):** Helden als Reiter (eigene zuerst, „Upgrades here: n“), Schmied-Risiko als 5-stufige Hammer-Leiste mit Prozent, nur der Host wertet auf, dafür die Karten aller Helden; Gäste sehen zu („View only“, seit 26.12., `ev2/c30/anforge.js`). Nach dem 1. Upgrade kommt der Schmied mit 20 % zurück, nach jedem weiteren mit 20 % mehr (max. 100 %). Ob er kommt, sieht man erst, wenn die aufgewertete Karte fertig gezeigt ist: dann startet der Kampf bei allen zugleich (26.12., `ev2/c30/smithgo.js`). Kommt er, folgt ein Elite-Kampf gegen den **Furious Blacksmith** (85 HP, Thorns 2). **Thief:** Er markiert den Helden mit den meisten Forge-Upgrades; seine gezielten Angriffe gehen auf ihn (Taunt geht vor). Hammer Blow ist ein Splash-Angriff (Thief voll, Nachbarn halb). **Schmied (27.12.):** Der Kampf startet erst, wenn die Upgrade-Anzeige durch ist. Mitspieler sehen sie jetzt auch, ein Klick kürzt frühestens 1,5 s nach dem Hammerschlag ab. **Auflösung (01.01.2027):** Nach jedem Upgrade kommt dieselbe Szene vor der Werkstatttür (Schritte, Schatten, Gefahr in Prozent). Danach „All quiet“ mit der nächsten Chance oder die Tür fliegt auf: „The blacksmith is back!“ und der Kampf beginnt (`ev2/c30/forgereveal.js`, Banner entfällt). |
 | **The Arena** | Abstimmung (Gleichstand: vorsichtigere Wahl – Leave > Easy > Medium > Hard) | **Erst ab Akt 2** (nicht im 1. Biom des Runs, 13.12.). **Easy:** normaler Kampf, normale Belohnung. **Medium:** Elite-Kampf, gute Belohnung. **Hard:** zwei Eliten gleichzeitig, sehr gute Belohnung (Karten mindestens Rare). Ausgeschlossene Paare: Necromancer + Lich King, Mirage Djinn + Scarab Queen, Dwarf Thane + Granite Titan. Oder gehen. |
 | **The Anomaly** | pro Spieler | Eine Karte wird in eine zufällige andere verwandelt (Option als Bildkarte „Enter the rift“). Der 1. Versuch ist gratis, jeder weitere kostet 10 Gold mehr (pro Held getrennt gezählt). **Neue Oberfläche (13.12.):** Reiter nur der eigenen Helden (Portrait, Gold, „Tries: n, next: X Gold/Free“), darunter nur das Deck des gewählten Helden, Hover-Marke „Transform“ mit Preis; Mitspieler nur als kleine Portraits mit Versuchszahl (`ev2/c30/anforge.js`). Seit 19.12.: bleibt offen, solange ein anderer eigener Held noch bezahlen kann. |
 | **Campfire** | pro Held | Banner „A hidden campfire!“, danach keine Blende mehr: Zweige schieben sich von links und rechts übers Bild (in der Citadel Dampfschwaden), Glut steigt auf. Wie ein Lagerfeuer-Raum: Rasten (30 % Heilung; mit The Embrace nur 15 %), eine Karte upgraden oder einen Gem aus einer Karte lösen. |
@@ -101,6 +101,17 @@ Szene: Waldlichtung bei Nacht, Ring aus leuchtenden Pilzen, tanzende Lichtgestal
 | Leave an Offering | 40/55/70/85 Gold zahlen, dafür 1 zufälliger Gem. |
 | Trade with the Fae | Eine Karte wählen und abgeben, dafür eine zufällige Karte der nächsthöheren Seltenheit. Legendary- und Fluchkarten nicht tauschbar. Gems der Karte zurück in den Beutel (mit Fragile Gems: zerstört). Deck mindestens 10 Karten. |
 | Step around the ring | nichts |
+
+### The Magpie Queen – pro Held (neu 01.01.2027)
+
+Regeln für alle vier neuen Events vom 01.01.2027 (Code `ev2/c30/ev_0101.js`, Szenen `ev_0101_art_*.js`, Animationen `ev_0101_fx_*.js`): Gems der entfernten Karte gehen in den Beutel (Fragile Gems: zerstört), der Shop-Preis fürs Entfernen steigt nicht, das Deck behält mindestens 10 Karten, „Back“ führt ohne Kosten zu den Optionen zurück.
+
+| Option | Wirkung |
+|---|---|
+| Let Her Pick | 3 zufällige Karten aus dem Deck, eine davon auswählen und entfernen, dazu 10/15/20/25 Gold. Die drei Karten stehen fest, auch nach „Back“. |
+| Offer a Gem | Gem aus dem Beutel (keine Runen, kein Prismatic) abgeben. Nach jedem der nächsten 5 Kämpfe bringt die Elster Gold: Common 8, Uncommon 12, Rare 18, Epic 26, Legendary 36. Gilt über Biome hinweg und auch für gefallene Helden. Status „Magpie“. Nicht wählbar, solange schon eine Elster folgt. |
+| Rob the Nest | Schaden 10 % der max HP. Das Nest enthält 45/55/65/75 Gold je lebendem Helden, geteilt durch alle, die es plündern; höchstens 90/110/130/150 pro Held. |
+| Back Away | nichts |
 
 ---
 
@@ -171,6 +182,17 @@ Szene: Glockenturm über einem Friedhof, die Glocke schwingt von selbst. Bei Gle
 - **Hard:** gesperrte Passive **Funeral Toll**: beim Läuten zusätzlich 1 Weak auf alle Helden und 2 Restless Dead; Glocke +20 % HP; dazu die üblichen +5 % HP/Schaden.
 
 ---
+
+### The Midnight Portrait – pro Held (neu 01.01.2027)
+
+| Option | Wirkung |
+|---|---|
+| Have a Card Painted | Eine Karte entfernen. Der Biom-Boss hat +5 % HP. |
+| Sit for a Portrait | 10 % der max HP fehlen (mind. 3), bis der Biom-Boss besiegt ist. Dann kommen sie zurück, dazu +8/10/12/14 max HP. Status „Unfinished Portrait“. |
+| Slash the Canvases | Schaden 10 % der max HP. Der Biom-Boss hat 5 % weniger HP. |
+| Pocket a Silver Frame | 30/40/50/60 Gold |
+
+Die Boss-HP aller Helden werden zusammengezählt, höchstens ±10 % (addiert sich mit dem Dschinn-Wunsch). Der Boss zeigt dann den Status „Royal Gallery“.
 
 ## Gipfel (The Shattered Peaks)
 
@@ -244,6 +266,19 @@ Szene: Glockenturm über einem Friedhof, die Glocke schwingt von selbst. Bei Gle
 | Cartographer's Map (Team) | Die nächsten 3 Wegwahlen zeigen 3 Türen |
 
 ---
+
+### The Giant's Scales – pro Held, gemeinsames Ergebnis (neu 01.01.2027)
+
+Der Felsen wiegt 2 × lebende Helden + 1 (also 3/5/7/9), fest beim Betreten.
+
+| Option | Wirkung |
+|---|---|
+| Lay Down a Card | Eine Karte entfernen. Gewicht: Common 1, Uncommon 2, Rare 3, Epic 4, Legendary 5, Hex 0 (steht bei der Auswahl an jeder Karte). |
+| Lay Down Your Purse | 25/30/35/40 Gold zahlen, wiegt 2. Nur ab 2 Helden. |
+| Chip the Boulder | Schaden 15 % der max HP, ein Uncommon-Gem, der Felsen wiegt 1 weniger. |
+| Rest on the Steps | 10 % der max HP heilen |
+
+Wenn alle gewählt haben: Stimmt das Gewicht genau, bekommt jeder Held einen Rare-Gem. Sonst nimmt jeder, der etwas in die Schale gelegt hat, Schaden in Höhe von 10 % der max HP. Hat niemand etwas hineingelegt, passiert nichts.
 
 ## Wüste (The Scorching Sands)
 
@@ -396,6 +431,15 @@ Der Pool dieses Bioms hat genau 5 Events. Build your Buddy ist aus dem allgemein
 
 ---
 
+### The Bureau of Corrections – pro Held (neu 01.01.2027)
+
+| Option | Wirkung |
+|---|---|
+| File Form 12 | Eine Karte entfernen. Paperwork für die nächsten 3 Kämpfe (allein 2): in Runde 1 jedes Kampfes 1 Energie weniger. |
+| Co-sign a Form | 30/35/40/45 Gold. Paperwork aus diesem Event dauert für alle 1 Kampf kürzer, mindestens 1. Nur ab 2 Helden. |
+| Claim a Refund | 3 Gold je Karte im Deck, höchstens 60/70/80/90. Der aktuelle Betrag steht auf der Karte. |
+| Take a Number | 20 % der max HP heilen |
+
 ## Stand 08.12. (Release 0.7.4)
 
 ### Szenenbilder (Stand 22.12.)
@@ -407,6 +451,7 @@ Die Bilder von Bossen in den Szenen (z. B. Boss-Abstimmung) kommen zur Laufzeit 
 
 Motor `ev2/c30/evoptfx.js`, etwa 70 Rezepte, Liste `tools/evoptanim_2026-12-08.md`.
 
+- **Vier neue Events (01.01.2027):** Magpie Queen, Midnight Portrait, Giant's Scales (`ev2/c30/ev_0101_fx_fnm.js`) und Bureau of Corrections (`ev2/c30/ev_0101_fx_dc.js`): jede Option mit eigener Animation und leisem Klang. Bei Karten- und Gem-Optionen läuft sie erst, wenn die Karte oder der Gem wirklich abgegeben ist. Let Her Pick zeigt die drei Karten an einer Leine im Schnabel der Königin.
 - Neu (vorher ohne Animation): Heartwood Spring, Spirit Hunt, Snared Stag, Fairy Ring, Dark Bargain, Hollow Manor, Crimson Embrace, Sleepless Bell (Silence, Ring it Louder, Slip past), Collapsing Mine (Take the cart, Leave), Guildhall Donation, Crystal Golem, Avalanche, Oasis at Dusk, Djinn's Three Wishes, Stranded Caravan, Quicksand, Glass Storm (Break the Statue, Shelter), Fortune Engine (Walk away), Pawnbroker of Hours, Steam Tram (Ride inside, Let it go), The Forge, The Arena, The Anomaly, Build your Buddy (Held und Modifikation).
 - Bereits vorhanden und unverändert: Bloodroot Altar, Ferryman's Toll, Pray for the Dead, Collapsing Mine (Dig on), Abandoned Armory, Fortune Engine (Hebel), Replicator, Steam Tram (Tunnel!), Build your Buddy (Roll).
 - Optionsbilder: 59 Bilder der älteren Events neu (`ev2/c30/ev_optart_1208.js`, `tools/evoptart_2026-12-08.md`).
@@ -430,8 +475,8 @@ Nach dem letzten Wächter folgt im Raum 40 eine eigene Szene. Sie ist eine Absti
 
 | Option | Wirkung |
 |---|---|
-| Leave the Abyss | Beendet den Run als Sieg. |
 | Descend Further | Rast im Sanctum of the Last Hope, dann geht es in die Tiefe. Dort zu fallen bedeutet, den Run zu verlieren. |
+| Leave the Abyss | Beendet den Run als Sieg. |
 
 ### Sanctum of the Last Hope – pro Held, gemeinsam bereit
 

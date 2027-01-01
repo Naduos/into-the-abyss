@@ -18,6 +18,7 @@ function c30BlockReason(h, s){
   try { STATUS.enduring.tip = n => `Enduring Thorns (buff): at the start of your turn you keep ${n >= 2 ? 75 : 50}% of your Thorns.`; } catch(e){}
   /* ---- Thief / Soulforger: Epic-Block-Powers auf 6 (vorher 4, schwächer als Nice Suit) ---- */
   set('fatpurse', {buff:{key:'fortify', n:6}, buffText:'Gain 6 Block at the start of each of your turns.', up:{buffN:3}, upText:'9 Block'});
+  set('deadmanstreasure', {exhaust:true});   // 01.01.2027 (Nutzer): Vanish, damit sie pro Kampf nur einmal Gems holt
   set('smithoath', {buff:{key:'fortify', n:6}, buffText:'Gain 6 Block at the start of each of your turns.', up:{buffN:3}, upText:'9 Block'});
   /* ---- Mage ---- */
   set('constellation', {ax:{constel:3, constelV:12}});                                   // 09.12.: Heilwert als ax (Foil 18)

@@ -157,8 +157,12 @@ EVBG2.bureau = () => { const S = mk(2205), {R, add, V, H, rad, glow} = S;
   add(S.motes(20, '#ffe0a0', 0, 1280, 120, 640)); return S.end(.45); };
 window.BUART = {gear, skeleton, TXT};
 
-/* ---- Optionsbilder 64x64 (Helfer aus sphinx_dc.js) ---- */
-const {ico, halo, star, O} = SXART, p = (d, c, w = 2.2, e = '') => P(d, c, w, O, e), e = (x, y, a, b, c, w = 0) => EL(x, y, a, b, c, w, O), shd = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${f(w * .14)}" fill="#000" opacity=".42"/>`;
+/* ---- Optionsbilder 64x64 ---- */
+const O = '#140a1a', p = (d, c, w = 2.2, e = '') => P(d, c, w, O, e), e = (x, y, a, b, c, w = 0) => EL(x, y, a, b, c, w, O), shd = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${f(w * .14)}" fill="#000" opacity=".42"/>`;
+let n = 0;
+const ico = fn => { const id = 'bui' + (++n) + '_'; let d = '', m = 0; const g = (a, t = '') => { const i = id + m++, st = a.map((c, j) => Array.isArray(c) ? c : [j / (a.length - 1), c]).map(([q, c, k]) => `<stop offset="${q}" stop-color="${c}"${k == null ? '' : ` stop-opacity="${k}"`}/>`).join(''); d += t === 'r' ? `<radialGradient id="${i}">${st}</radialGradient>` : `<linearGradient id="${i}" x2="${t ? 1 : 0}" y2="${t ? 0 : 1}">${st}</linearGradient>`; return `url(#${i})`; }; const cl = q => { const i = id + m++; d += `<clipPath id="${i}"><path d="${q}"/></clipPath>`; return `clip-path="url(#${i})"`; }; const b = fn(g, cl); return `<svg viewBox="0 0 64 64" width="64" height="64"><defs>${d}</defs>${b}</svg>`; };
+const halo = (g, x, y, r, c, o = .5) => e(x, y, r, r, g([[0, c, o], [.5, c, o * .5], [1, c, 0]], 'r'));
+const star = (x, y, r, c = '#fff6b8') => P(`M${x} ${y - r}Q${x + r * .15} ${y - r * .15} ${x + r} ${y}Q${x + r * .15} ${y + r * .15} ${x} ${y + r}Q${x - r * .15} ${y + r * .15} ${x - r} ${y}Q${x - r * .15} ${y - r * .15} ${x} ${y - r}Z`, c, 0);
 const T = (x, y, s, t, c, x2 = '') => `<text x="${x}" y="${y}" font-family="'Lilita One',sans-serif" font-size="${s}" text-anchor="middle" fill="${c}" ${x2}>${t}</text>`;
 EVI.buFile = ico(g => halo(g, 30, 36, 30, '#ff6a5a', .42) + shd(30, 60.5, 22) + G(p('M-15 -22H15Q18 -22 18 -19V19Q18 22 15 22H-15Q-18 22 -18 19V-19Q-18 -22 -15 -22Z', g(['#f6ecd2', '#cdb98e']), 2.4) + p('M-13.5 -17.5H13.5V-1H-13.5Z', g(['#5a8ad0', '#2a4a8c']), 1.8) + p('M-12.6 -2L-5 -11L0 -6L5 -13L12.6 -2Z', '#7ad0a0', 1.5) + e(8, -13, 2.3, 2.3, '#ffe27a') + L('M-12 5H12M-12 10H12M-12 15H6', '#8a7a5a', 2, .75), 'translate(27 37) rotate(-7)') +
   G(`<rect x="-20" y="-8" width="40" height="16" rx="2.5" fill="none" stroke="${O}" stroke-width="5.4"/><rect x="-20" y="-8" width="40" height="16" rx="2.5" fill="#fff2e0" fill-opacity=".82" stroke="#e02c2c" stroke-width="2.6"/>` + T(0, 5.4, 15, 'VOID', '#e02c2c', 'letter-spacing="1"'), 'translate(27 45) rotate(-16)') +
