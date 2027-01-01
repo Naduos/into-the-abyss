@@ -53,6 +53,12 @@ Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchsten
 - **Wer verpackt, verschüttet oder verdeckt ist**, bleibt im Schlussbild an Mütze, Bart oder Gesicht erkennbar.
 - **Haare** nicht als glatte Kappe und nicht als steife Vorhangbahnen.
 - **Großbilder** `sN_gross.png` bei jeder Runde mit erneuern, sonst wird ein alter Stand bewertet.
+- **Arme beim Ausholen und Treffer (Barbarian, erst 4,66):** Der hintere Arm läuft hinter dem Kopf hoch, nie vor dem Gesicht. Beim Treffer und beim einhändigen Halten sind Unterarm und Ärmel durchgehend vor Pelz, Umhang oder Kragen zu sehen; eine Faust ohne Arm auf dem Pelz wirkt aufgesetzt.
+- **Was von außen hereinfliegt**, kommt von weit außerhalb, ist vom ersten Bild an in Bewegung und steht nie in der Luft. Flugbahn: schnell hoch, langsamer zum Scheitel, beschleunigt herunter, Drehung um die Körpermitte.
+- **Technik:** kein `paint-order` (das Messwerkzeug kann es nicht lesen), Umriss und Füllung als zwei Pfade. Lider deckend.
+
+## Schon vergebene Pointen im Tod (nicht wiederholen)
+Ballon und Kapuze; Teddy mit Hut; Skelettschreck und Eichhörnchen am Lichtschalter; Notenblatt auf dem Gesicht; Grube und Helm am Kran; Kulisse fällt, THE END; versinkt im Boden mit Spatz; Lawine und Ski-Hase; Fass und Fuchs mit Krone; Feuerschluckauf und Salamander; Billardloch mit Haiflosse; Sensenmann mit Liste; Kutter und Möwenkapitän; aufgeribbeltes Wollknäuel; radiert sich aus; Blütenknospe und Schmetterling; Kuckucksuhr; Schneekugel; Puppentheater; fressende Pflanze; Riesenkissen; schmelzende Qualle; Hut segelt mit Papagei weiter; Stecker gezogen; Spieluhr und Maus mit Krone; Verstärker explodiert; Eilmeldung mit Frosch; Jodelecho und Ziege; Akku 1 % und Saugroboter; Sparschwein-Katze; Kartonstapel und schlafende Katze; im Nussschild festgebissen; in Bernstein eingeschlossen; Bandsalat und Bleistift; Sessel wird Paket; kniend eingeschneit.
 
 ## Ehrliche Note
 Der Zeichner nennt seine eigene Note, die drei schwächsten Stellen und was er daran noch versucht hat. Danach bewertet jemand, der nicht gezeichnet hat und die Note nicht kennt, nur nach den Bildern. Es zählt die niedrigste der drei Noten (Zeichner, Prüfer, Auftraggeber). Unter 4,9 geht es zurück. Erreicht ein Skin 4,9 nach mehreren Runden nicht, wird das Motiv neu entworfen und nicht die Note angehoben.
