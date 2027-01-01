@@ -4,10 +4,17 @@
 1. Die Figur liegt fertig in `ev2/c30/hero_skins/<spec>.js` (Ablauf und Hinweise je Skin: `skins.md`).
 2. Eine Zeile in `ev2/c30/skins_list.js` (`SKIN_LIST`): `{key:'templar_s1', unlock:{ach:'…'}}` oder `unlock:{key:'pack1'}`. Ohne `unlock` gehört er jedem.
 3. Bauen. Die Skin-Datei kommt von selbst dazu (`ev2/hero_rev.py`), die Platzhalter dieser Subklasse verschwinden mit dem ersten Eintrag.
-4. Der Build muss „artguard ok“ melden. „Anker ohne Treffer“ heißt: Die Skin-Datei ersetzt Teile der Vorlage per Textsuche und findet sie nach dem Verdichten nicht mehr (bekannt: `deadeye.js` bei `r="14" fill="url(#ID_G)"`, dazu `hal2` und `translate(66 0)`); Suchtext anpassen, nicht den Wächter.
-5. Prüfen: Hinweis „Beim Einhängen“ der Subklasse in `skins.md`, Karten im Kampf ansehen, Leistung im 4er-Koop, `tests/skins_coop_t.py`, `tests/skins_ui_t.py`.
+4. Der Build muss „artguard ok“ melden. „Anker ohne Treffer“ heißt: Die Skin-Datei ersetzt Teile der Vorlage per Textsuche und findet sie nach dem Verdichten nicht mehr; Suchtext anpassen, nicht den Wächter. Der Wächter sieht nur, was beim Start geladen wird, nicht das Innere der Skin-Dateien.
+5. Prüfen, alles mit privater Kopie: `tests/skins_alle_t.py` (jeder eingetragene Skin: gesperrt, freigeschaltet, Kampf, Karten, Tod; `NUR=<spec>`), `tools/skin_schau/sichtbar.py x.html <spec>` (Teile, die nach dem Ausblenden nicht wiederkommen), `tests/skins_coop_t.py`, `tests/skins_ui_t.py`, Leistung im 4er-Koop.
 
-Ausprobieren ohne Eintrag: `SKINTEST=templar_s1,deadeye_s3 sh tools/leck/bau.sh /tmp/x/S.html`. Die Skin-Datei einer Subklasse kommt immer ganz in die Spieldatei: nicht eingetragene Skins vor dem Release aus der Datei nehmen.
+**Stand 02.01.2027:** Alle 120 Skins stehen gesperrt in der Liste, jeder mit eigenem Schalter gleichen Namens (`unlock:{key:'templar_s1'}`). Zwei je Klasse bekommen stattdessen einen Erfolg, der Rest kommt über DLC oder Code.
+
+**Laden:** Eine Skin-Datei läuft erst beim ersten Zugriff auf eine ihrer Figuren (`HR6.spaet` in `ev2/hero_rev.py`), sonst hätten alle Spieler 0,45 s längeren Start und 41 MB mehr Speicher. Namen und Texte stehen sofort bereit. Regeln dazu:
+- Ob es einen Skin gibt, mit `key in HR6.FIG` fragen. `HR6.FIG[key]` und `HR_ART[key]` laden die Datei. Schleifen über alle Figuren sehen ungeladene Skins nicht.
+- Nach dem Laden hängt an der Vorlage die Angriffshaltung (`B._hs` = ohne). In Skin-Dateien oben `BS = B._hs || B.solve` festhalten, nie erst beim Zeichnen `B.solve(c)` rufen, sonst wirkt sie doppelt. `tests/skins_alle_t.py` meldet das.
+- Wer ein Teil ausblendet, setzt `op` in jedem Bild (`T.eyes.op = T.lid.op ? 0 : 1`), nie nur im Ja-Fall.
+
+Ausprobieren ohne Eintrag: `SKINTEST=templar_s1,deadeye_s3 sh tools/leck/bau.sh /tmp/x/S.html`.
 
 ## Freischalten
 - **Erfolg:** `unlock:{ach:'id'}`.

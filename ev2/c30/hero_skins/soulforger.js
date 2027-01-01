@@ -201,7 +201,7 @@ const tief = (y1, y0) => c => { const a = (c.tw || 0) * HR.R, dx = J.haR[0] - J.
 function skin8(key, zeich, o){ skin(key, zeich, {...o, vor:c0 => { const c = o.hand ? o.hand(c0) : c0; return c.tx || c.ty || c.ta || c.stb ? {...c, ax:(c.ax || 0) + (c.tx || 0), ay:(c.ay || 0) + (c.ty || 0), aa:(c.aa || 0) + (c.ta || 0), hay:(c.hay || 0) + (c.stb || 0) * 1.6 * Math.sin(c.ph * W2 - .6)} : c; },
   extra(T, c, v, p){ if(c.tx || c.ty || c.ta){ const s = v('set'), P = [AV[0] + v('ax'), AV[1] + 1.6 * Math.sin(p - .6) * (1 - s) + v('ay')]; T.anv = {p:[0, 0], P, a:v('aa') + .8 * Math.sin(p) * (1 - s)}; T.wis = {...T.wis, P:[P[0], P[1] + 25]}; }
     if(o.seit && T.hamB.op && ((T.ham.a + 540) % 360) - 180 > -8) for(const [a, b] of [['ham', 'hamB'], ['palL', 'palB']]){ T[a].op = 1; T[b].op = 0; }      // aufrechter Hammer neben dem Kopf bleibt vor dem Haar, dahinter liegt er nur beim Ausholen ueber die Schulter
-    o.extra(T, c, v, p); if(T.lid.op) T.eyes.op = 0; }}); }      // geschlossen: nur das Lid, kein Auge, keine Schminke darunter
+    o.extra(T, c, v, p); T.eyes.op = T.lid.op ? 0 : 1; }}); }      // geschlossen: nur das Lid, kein Auge, keine Schminke darunter
 
 /* Reaktionen: Treffer und Kartenspiel mit Armen, D wie in hook.js */
 const POSE8 = {hurt:{hx:[[0, 0], [.06, -5, 'o'], [.17, -3.4], [.46, 0]], hy:[[0, 0], [.06, 1.4, 'o'], [.46, 0]], tw:[[0, 0], [.06, -6.5, 'o'], [.17, -4], [.46, 0]], hd:[[0, 0], [.05, -8, 'o'], [.16, 5], [.3, -1.5], [.46, 0]], ly:[[0, 0], [.08, -7, 'o'], [.46, 0]], lx:[[0, 0], [.08, -3, 'o'], [.46, 0]], la:[[0, 0], [.1, 10, 'o'], [.46, 0]], lid:[[0, 0], [.02, 1, 'h'], [.2, 0, 'h'], [.46, 0]], br:[[0, 0], [.06, 1.6], [.46, 0]]},

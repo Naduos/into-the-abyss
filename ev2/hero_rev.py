@@ -6,7 +6,20 @@ _hrf = ['druid', 'druid_b', 'deadeye', 'stormweaver', 'rift', 'dissrapper', 'mel
 _js = '\n'.join(open(_HR + k + '.js').read() for k in _hrf) + '\n'
 # Character Skins (c30/skins_list.js): Skin-Dateien der eingetragenen Subklassen, vor den Angriffen (hero_atk), damit skinWear die Angriffshaltung genau einmal dazusetzt
 _sk = sorted(set(_re.findall(r"^\s*\{key:'([a-z]+)_s\d+'", open('/home/claude/ev2/c30/skins_list.js').read() + '\n' + '\n'.join("{key:'%s'" % k for k in __import__('os').environ.get('SKINTEST', '').split(',')), _re.M)))
-_js += '\n'.join(open('/home/claude/ev2/c30/hero_skins/' + k + '.js').read() for k in _sk) + '\n'
+# 02.01.2027: Eine Skin-Datei laeuft erst beim ersten Zugriff auf eine ihrer Figuren (HR6.FIG, HR_ART); sonst 0,45 s laengerer Start und 41 MB mehr Speicher fuer alle. Namen und Texte (HERO_SKINS) stehen sofort bereit.
+# Die Zugriffe sind nicht aufzaehlbar: Schleifen ueber alle Figuren laden nichts. Ob es einen Skin gibt, mit `key in HR6.FIG` fragen, nicht mit HR6.FIG[key].
+if _sk:
+    _js += """HR6.spaet = (spec, H, bau) => { const F = HR6.FIG, A = window.HR_ART = window.HR_ART || {}, forms = Object.keys(F).filter(k => (k === spec || k.startsWith(spec + '_')) && !/_s\\d/.test(k)).map(k => k.slice(spec.length));
+  const K = [...new Set(H.flatMap(h => ['', ...forms].map(f => h.key + f)))]; (window.HERO_SKINS = window.HERO_SKINS || {})[spec] = H;
+  const los = () => { for(const k of K) for(const o of [F, A]) if((Object.getOwnPropertyDescriptor(o, k) || {}).get) delete o[k]; if(!bau) return;
+    const b = bau, V = forms.map(f => F[spec + f]).filter(g => g && g._hs).map(g => [g, g.solve, g._hs]); bau = null; for(const [g, , h] of V){ g.solve = h; delete g._hs; }   // Vorlage ohne Angriffshaltung, wie vor dem Laden von hero_atk; skinWear setzt sie genau einmal dazu
+    HR6.scope('h' + spec + '_lade_');   // eigene Kennungen fuer Teile, die beim Laden entstehen
+    try { b(); } catch(e){ console.warn('skin ' + spec, e); } for(const [g, s, h] of V){ g.solve = s; g._hs = h; } };
+  for(const k of K) for(const o of [F, A]) Object.defineProperty(o, k, {configurable:true, enumerable:false, get(){ los(); return o[k]; }, set(v){ Object.defineProperty(o, k, {value:v, configurable:true, enumerable:true, writable:true}); }}); };
+"""
+    for _k in _sk:
+        _t = open('/home/claude/ev2/c30/hero_skins/' + _k + '.js').read(); _m = _re.search(r"HERO_SKINS(?: \|\| \{\}\))?\." + _k + r" = (\[.*?\}\s*,?\s*\]);", _t, _re.S)
+        _js += "HR6.spaet('" + _k + "', " + _m.group(1) + ", () => {\n" + _t + "\n});\n"
 _js += '\n'.join(open(_HR + k + '.js').read() for k in ['snd', 'dreamweaver_snd', 'servants', 'spotlight', 'hook']) + '\nSERVANTS6.install();\n'
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === HERO_REV (23.12.): neue Heldenfiguren === */\n' + _js + '\n' + s[_scr.end(1):]

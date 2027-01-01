@@ -214,7 +214,7 @@ function skin2(key, id, opt, o){ const f = {...B, key, clips:{...B.clips, ...o.c
   for(const k of ['_hs', '_hd', '_fc', '_bk', '_hq', 'html']) delete f[k];
   f.svg = () => { const T0 = f.solve({t:0, ph:0}), bild = opt.bild();
     const noten = [0, 1, 2].map(i => part('nt' + i, (i % 2 ? n2 : note)(opt.nc[i]), hid)).join('') + [...Array(6)].map((_, i) => part('tn' + i, (i % 2 ? note : n2)(opt.nc[i % 3]), hid)).join('') + [...Array(8)].map((_, i) => part('mt' + i, opt.mote(i), hid)).join('');
-    const s = `<defs>${HAUT}${opt.defs}</defs><g class="a3-sh">${part('shw', EL(62, 157.4, 33, 4.8, '#000', 0, ' fill-opacity=".36"'))}</g>` + bild + ['bel2', 'hdO', 'hdP', ...[...'0123456'].flatMap(i => ['ob' + i, 'of' + i])].filter(k => !bild.includes(`data-hp="${k}"`)).map(k => part(k, '', hid)).join('') + noten;
+    const da = new Set([...bild.matchAll(/data-hp="(\w+)"/g)].map(m => m[1])), s = `<defs>${HAUT}${opt.defs}</defs><g class="a3-sh">${part('shw', EL(62, 157.4, 33, 4.8, '#000', 0, ' fill-opacity=".36"'))}</g>` + bild + ['bel2', 'hdO', 'hdP', ...[...'0123456'].flatMap(i => ['ob' + i, 'of' + i])].filter(k => !da.has(k)).map(k => part(k, '', hid)).join('') + noten;
     return ruhig(s.replace(/ID_/g, id + '_'), T0); };
   const art = reg(f); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {})[key] = art; }
 /* =====================================================================================================================

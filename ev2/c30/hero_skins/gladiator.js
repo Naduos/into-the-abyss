@@ -29,7 +29,8 @@ const staub = (a, b) => [part('dust', [[-15, 0, 5], [-7, -3, 4], [14, -1, 5], [7
 const arcs = (x0, x1, y0, rows, w, h, c, sw = .9, op = .6) => { let d = ''; for(let r = 0; r < rows; r++) for(let x = x0 - (r % 2 ? w / 2 : 0); x < x1; x += w) d += `M${n(x)} ${n(y0 + r * h)}q${n(w / 2)} ${n(h * 1.15)} ${n(w)} 0`; return L(d, c, sw, op); };
 /* Figur anmelden: Bewegung der Vorlage, dazu eigene Teile (extra), eigene Federn (lag) und Spuren (clips) */
 function skin(key, svg, o = {}){ const clips = {...B.clips}; for(const k in o.clips || {}) clips[k] = {...B.clips[k], ...o.clips[k], tr:{...B.clips[k].tr, ...(o.clips[k].tr || {})}};
-  const f = {...B, key, svg, clips, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? c => { const T = (o.solve || B.solve)(c); o.extra(T, c, k => c[k] || 0); return T; } : B.solve};
+  const f = {...B, key, svg, clips, lag:{...B.lag, ...(o.lag || {})}, solve:o.extra ? function(c){ const T = (o.solve || this && this._hs && B._hs || B.solve).call(this, c);   /* haengt die Angriffshaltung schon am Skin (_hs), die Vorlage ohne sie nehmen, sonst wirkt sie doppelt */
+    o.extra(T, c, k => c[k] || 0); return T; } : B.solve};
   for(const k of ['_hd', '_fc', '_bk', '_hq', 'html']) delete f[k]; const art = reg(f); if(typeof window !== 'undefined') (window.HR_ART = window.HR_ART || {})[key] = art; }
 
 /* =====================================================================================================================
@@ -203,7 +204,7 @@ const svg = () => {
 /* Der Koch haelt die Pfanne am Stiel: Faust fstL am Griffpunkt GP (vor dem Stiel), der Arm wird dorthin gerechnet, die Pfanne sitzt um HD neben der Schildmitte. Im Tod loest sich die Pfanne (sdr) und dreht den Stiel im Rollen nach vorn weg */
 const STW = 238, GP = [SX + Math.sin(STW * HR.R) * 39.4, SY - Math.cos(STW * HR.R) * 39.4], HD = [12.6, -13];
 const rot = (v, a) => { const c = Math.cos(a * HR.R), q = Math.sin(a * HR.R); return [v[0] * c - v[1] * q, v[0] * q + v[1] * c]; };
-function griff(c){ const g = k => c[k] || 0, S = B.solve(c).shield, w = c.sdr ? 1 - Math.max(0, Math.min(1, (g('shy') - 4) / 27)) : 1, a = c.sdr ? 0 : S.a, d = rot([GP[0] - J.haL[0], GP[1] - J.haL[1]], a), T = B.solve({...c, lx:g('lx') + (HD[0] + d[0]) * w, ly:g('ly') + (HD[1] + d[1]) * w}), H = on(T.foreL, J.haL);
+function griff(c){ const BS = this && this._hs && B._hs || B.solve, g = k => c[k] || 0, S = BS(c).shield, w = c.sdr ? 1 - Math.max(0, Math.min(1, (g('shy') - 4) / 27)) : 1, a = c.sdr ? 0 : S.a, d = rot([GP[0] - J.haL[0], GP[1] - J.haL[1]], a), T = BS({...c, lx:g('lx') + (HD[0] + d[0]) * w, ly:g('ly') + (HD[1] + d[1]) * w}), H = on(T.foreL, J.haL);
   if(c.sdr){ T.shield.P = [T.shield.P[0] + HD[0] * w, T.shield.P[1] + HD[1] * w]; T.shield.a += 177 * (1 - w); T.fstL = {p:GP, P:H, a:(1 - w) * HR.elle(T, 'L')}; } else { T.shield = {p:GP, P:H, a}; T.fstL = {p:GP, P:H, a}; } return T; }
 /* Flammen zuengeln (zwei gegenlaeufige Lagen), Dampf steigt von der Pfanne auf und bleibt senkrecht */
 skin('gladiator_s2', svg, {solve:griff, extra(T, c, v){ const p = c.ph * W, S = T.shield, sn = Math.sin; T.gurt = T.torso; T.gwe = {op:T.gwa.op}; T.fl0 = {p:[SX, SY], P:[SX, SY], a:1.8 * sn(p * 3), sx:1, sy:1 + .035 * sn(p * 5)}; T.fl1 = {p:[SX, SY], P:[SX, SY], a:-2.2 * sn(p * 3 + .7), sx:1, sy:1 + .05 * sn(p * 4 + 2)};
