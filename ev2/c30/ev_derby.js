@@ -43,6 +43,8 @@ EV3_DONE.derby = async ev => { if(ev.settled) return; ev.settled = true; const d
   d.win = roll(d);
   if(fx()) try { ev2Show(); if(window.EVDERBY_race) await window.EVDERBY_race(ev); } catch(x){ console.error('derby fx', x); }
   const W = d.bets.filter(b => b.k === d.win).map(b => [b, S.heroes[b.h]]).filter(([, h]) => h && !h.dead);
+  let still = false; try { still = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch(x){}
+  if(!W.length && still && d.bets.length) await gxWait(GXE(GXS(), {title:`${NAME[d.win]} wins!`, theme:'gold', col:'#ffb44a', notes:['Your scarab was too slow.']}));   // ohne Rennen den Sieger nennen
   if(W.length){ const sn = GXS(); rwSrc('scarab derby');
     for(const [b, h] of W){ if(b.gold) gold(h, V.win()); else { h.gems.push(b.gem); for(let i = 0; i < GEM_BONUS; i++) h.gems.push(evGemH(h, b.gem.tier)); } updateUnit(h); }
     updateCounters(); await gxWait(GXE(sn, {title:`${NAME[d.win]} wins!`, theme:'gold', col:'#ffb44a'})); }

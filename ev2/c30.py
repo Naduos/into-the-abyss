@@ -229,6 +229,8 @@ _js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Option
 for _f in ('ev_0101_art_fnm.js', 'ev_0101_art_bureau.js', 'ev_0101.js', 'ev_0101_fx_fnm.js', 'ev_0101_fx_dc.js'):   # 01.01.2027: Events Magpie Queen, Midnight Portrait, Giant's Scales, Bureau of Corrections (Szenen, Regeln, Animationen)
     if _os.path.exists(_D + _f): _js += '\n' + open(_D + _f).read()
 _js += '\n;EV0101_FXKEYS();'
+if all(_os.path.exists(_D + _f) for _f in ('ev_derby_art.js', 'ev_derby.js', 'ev_derby_fx.js')):   # 01.01.2027: Event The Scarab Derby
+    for _f in ('ev_derby_art.js', 'ev_derby.js', 'ev_derby_fx.js'): _js += '\n' + open(_D + _f).read()
 _js += '\n' + open(_D + 'shopscene.js').read()   # 24.12.: Laden je Biom mit eigenem Haendler, Anordnung, Kauf-Animation; nach evart_1222.js, meta_fx.js
 _js += '\n' + open(_D + 'shopview.js').read()   # 25.12.: Laeden aller Helden ansehen; nach shopscene.js
 _js += '\n' + open(_D + 'hsbar.js').read()   # 25.12.: Scrollleiste in der Heldenwahl
