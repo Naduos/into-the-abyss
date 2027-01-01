@@ -129,7 +129,7 @@ skin('s1', mk, {extra(T, c, v, st){ T.k1.k = Math.max(-30, Math.min(30, T.k1.k))
   for(let i = 0; i < 4; i++){ ruh(T['fl' + i], e); T['fl' + i].k *= .1; T['fl' + i].op = Math.min(1, e * 3); } for(let i = 0; i < 3; i++){ const q = T['hf' + i]; ruh(q, 1 - v('off') * .9); q.a = T.head.a + (q.a - T.head.a) * .12; } }}); }
 
 /* =====================================================================================================================
-   2 Thema: Headliner. Metal-Gitarrist der Achtziger: toupierte Kupfermaehne mit Zebra-Stirnband, Hufeisenbart, Nietenleder, Patronengurt, zerrissene Jeans, weisse Turnschuhe.
+   2 Thema: Rockstar. Metal-Gitarrist der Achtziger: toupierte Kupfermaehne mit Zebra-Stirnband, Hufeisenbart, Nietenleder, Patronengurt, zerrissene Jeans, weisse Turnschuhe.
    Die Axt ist eine E-Gitarre: Korpus mit zwei Klingen oben, Hals im Griff, Kopfplatte am Boden. Wut = Buehnenshow: 1 Schminke in Pink, Zaehne | 2 rot angelaufen, Saiten gluehen, pinkes Buehnenlicht | 3 Maehne steht in Flammen, Pyrofontaenen
    ===================================================================================================================== */
 { const LT = '#2b2732', LTd = '#121016', CH = '#aab4be', CHd = '#4c5561', DE = '#4d78ad', DEd = '#26405f', DEl = '#9dc0e4', RD = '#c8182c', SKC = ['#cf9870', '#ce8c6a', '#cb6c5c', '#ad4560'];
@@ -1351,7 +1351,7 @@ for(let st = 0; st < 4; st++) Object.assign(HR.FIG[fk('s10', st)], {fix:fix10, h
 
 if(typeof window !== 'undefined') (window.HERO_SKINS = window.HERO_SKINS || {}).barbarian = [
   {key:'barbarian_s1', name:'Fjord Reaver', kind:'variant', text:'The colder it gets, the louder he sings. At some point the singing stops.', note:4.7},
-  {key:'barbarian_s2', name:'Headliner', kind:'theme', text:'He never needed an amp. He needed an axe with strings.', note:4.8},
+  {key:'barbarian_s2', name:'Rockstar', kind:'theme', text:'He never needed an amp. He needed an axe with strings.', note:4.8},
   {key:'barbarian_s3', name:'Wolfcrowned', kind:'prestige', text:'The wolf on his shoulders is not dead. It is waiting.', note:4.8},
   {key:'barbarian_s4', name:'Captain Shortfuse', kind:'theme', text:'There are seven fuses on his head. The shortest one is his temper.', note:4.8},
   {key:'barbarian_s5', name:'Extinction Event', kind:'theme', text:'People say a meteor did it. He lets them.', note:4.8},
