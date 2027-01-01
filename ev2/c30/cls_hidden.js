@@ -99,3 +99,30 @@ add('dissrapper', 'Full Reaction', live('dissrapper'));                         
 add('popidol', 'Unshaken Smile', win('popidol', (h, t) => !t.late && !t.cheer));    // Ommathra besiegt, ohne durch einen Treffer Cheer zu verlieren
 window.__clsHidT = () => tr();   // fuer Tests
 }
+/* Aufgabe im Klartext: steht erst nach dem Freischalten im Menue und in der Meldung (cosm_cls.js). Neue Subklasse: hier ergaenzen */
+const CLS_HID_DONE = {
+  templar: 'deal 800 thorns damage in the fight against Ommathra.',
+  barbarian: 'lose 60 HP to your own cards and heal 100 HP with your own effects in a single fight.',
+  gladiator: 'end 2 rounds in a row with at least 150 Block.',
+  elemental: 'trigger Elemental Instability 5 turns in a row in one fight.',
+  druid: 'change your Spirit 5 times in one turn.',
+  celestial: 'win a run with at least 2 heroes and deal the most damage of the party.',
+  thief: 'own 2 Prismatic gems at the same time.',
+  assassin: 'play 15 cards in one turn.',
+  deathbringer: 'kill 5 enemies with Poison in one round.',
+  deadeye: 'deal more than 200 damage with a single Cover shot.',
+  stormweaver: 'fire 12 Spark Arrows in one turn.',
+  rift: 'defeat Ommathra with 8 different runes in your deck.',
+  knockout: 'defeat Ommathra without choosing a Fighting Style during the run.',
+  drunkmaster: 'land 40 hits in one turn.',
+  nightfighter: 'have an enemy bribed by Kingpin kill another enemy.',
+  chainweaver: 'complete 6 Soulbinds in one round.',
+  runebinder: 'have 12 cards in the party carry an Imprint at the same time in the fight against Ommathra.',
+  soulforger: 'defeat Ommathra without any hero dropping below 70% HP.',
+  acolyte: 'defeat Ommathra at 100 Corruption without triggering Corrupted Mind.',
+  dreamweaver: 'trigger 10 Nightmares in a single boss fight.',
+  tidecaller: 'reach 50 Depth in the fight against Ommathra.',
+  melody: 'give your allies 12 Energy in one round.',
+  dissrapper: 'trigger Ovation, Shutdown and Tumult in the same round.',
+  popidol: 'defeat Ommathra without losing Cheer to a hit.',
+};

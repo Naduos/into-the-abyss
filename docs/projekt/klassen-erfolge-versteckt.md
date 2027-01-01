@@ -59,3 +59,6 @@ Hard-Sieg = Profil-Icon, Nightmare-Sieg (`nmw_`) = einfacher Skin, versteckter E
 | melody | melody_s1 Cornflower Minstrel | melody_s3 Dragonfly of the Golden Aria |
 | dissrapper | dissrapper_s1 Twelve Below | dissrapper_s3 King of the Sleepless City |
 | popidol | popidol_s1 Midnight Encore | popidol_s3 Diva of the Final Curtain |
+
+## Text nach dem Freischalten (02.01. Nutzer)
+Gesperrt steht nur der Hinweis „Complete an unknown, difficult class feat …“. Sobald der Erfolg geschafft ist, stehen im Menü, in der Detailansicht und in der Meldung die echte Aufgabe und „Nightmare only.“. Texte: `CLS_HID_DONE` in `ev2/c30/cls_hidden.js`; ändert sich eine Bedingung, den Text dort mit ändern.
