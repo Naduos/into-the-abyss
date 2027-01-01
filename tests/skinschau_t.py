@@ -44,7 +44,7 @@ async def kacheln(b, specs):
     await pg.select_option('#wer', s); await pg.wait_for_timeout(300); N = await pg.evaluate(ANZ)
     if await pg.evaluate("(() => { const e = document.getElementById('stufen'); return e.hidden === e.getBoundingClientRect().height > 0; })()"): schlecht.append(f'{s}: Zeile fuer Formen und Stufen steht falsch da')
     if NUR and s not in NUR:
-      if await pg.evaluate("document.querySelectorAll('#hall .fig svg.hr-fig').length + document.querySelectorAll('#hall .leer').length") not in (4, 5, 6, 7, 8, 9): schlecht.append(f'{s}: falsche Zahl Felder')
+      if await pg.evaluate("document.querySelectorAll('#hall .fig svg.hr-fig').length + document.querySelectorAll('#hall .leer').length") not in range(4, 13): schlecht.append(f'{s}: falsche Zahl Felder')
       continue
     if B: await pg.locator('#hall').screenshot(path=f'{B}/{s}_hall.png')
     for n in await pg.evaluate("[...document.querySelectorAll('#clips button')].map(e => e.textContent)"):

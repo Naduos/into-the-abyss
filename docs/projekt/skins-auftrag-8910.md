@@ -1,0 +1,34 @@
+# Auftrag: Skins 8, 9 (Thema) und 10 (Prestige), Ziel 4,9 oder 5,0
+
+Wortlaut des Nutzers: „Für jeden nochmal 2 solche skins und einen weiteren Prestige skin. Dieses müssen aber mit 4,9 oder 5,0 werden, kein schummeln, nimm dir die Zeit die du brauchst und mach es bis du es hast.“
+
+Alles aus `docs/projekt/skins-auftrag-45.md` gilt weiter (Aufbau der Datei, Fallen, Grenzen, Browser, Bericht), hier steht nur, was strenger ist. Themen: `docs/projekt/skins.md`, Abschnitt „Skins 8, 9 (Thema) und 10 (Prestige)“. Alle vorhandenen Skins bleiben zeichengleich. Knockout: Nummern 9, 10 und 11.
+
+## Ablauf in zwei Schritten
+1. **Standbilder:** alle drei Figuren samt allen Formen und Stufen zeichnen, noch nicht animieren (Ruhebewegung der Vorlage genügt). Mehrere Überarbeitungen, jeweils vergrößert ansehen (Gesicht, Hände, Schaustück) und in 150 und 75 px neben Original und allen vorhandenen Skins. Bogen `bilder/skins/<spec>/ruhe.png` mit allen Skins erneuern, dazu je Skin ein Großbild `sN_gross.png` (900 px). Dann berichten und **anhalten**. Der Auftraggeber und eine unabhängige Prüfung sehen die Bilder an, Mängel kommen zurück.
+2. **Bewegung:** erst nach der Freigabe. Ruhe-Clips, Reaktionen, Angriffe, Karten-Posen, eigener Tod. Danach wieder Bögen, Prüfung, Mängel, bis alles steht.
+
+## Was 4,9 heißt
+Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchstens 4,8 und damit weiterarbeiten.
+- **Idee auf einen Blick:** In 75 px ohne Text erkennt jemand, der die Figur nicht kennt, das Thema richtig.
+- **Umriss:** Als schwarze Fläche unterscheidet sie sich von Original und allen anderen Skins der Klasse.
+- **Dieselbe Person:** Gesicht, Hautton, Statur und Blick der Vorlage.
+- **Zeichnung:** Licht von einer Seite, Materialien klar verschieden, 3 bis 4 Töne je Fläche, Falten folgen dem Körper, Kontur überall gleich dick und geschlossen. Nichts sieht nach aufgesetzter Grundform aus (kein nacktes Oval, Rechteck oder Stern als Schmuck).
+- **Ruhe:** ein Schaustück, zwei Nebenmotive, sonst ruhige Flächen. Höchstens drei Hauptfarben und ein Akzent.
+- **Hände:** greifen sichtbar am Griff, Griff schaut oben und unten aus der Faust.
+- **Nichts** schwebt, steckt, klafft oder überdeckt ohne Grund, auch nicht in Zwischenbildern.
+- **Bewegung:** Gelenke natürlich, Gewicht aus Beinen und Rumpf, Stoff, Haar und Beiwerk schwingen verzögert nach, kein Teil springt zwischen zwei Bildern (1/30 s).
+- **Ruhe-Clips:** mindestens einer erzählt etwas Eigenes zum Thema (kleine Handlung mit Anfang, Höhepunkt, Ende).
+- **Tod:** eine eigene Pointe, die es noch bei keinem Skin gibt, drei klare Schritte (Anlass, Umschwung, Schlussbild), Schlussbild in Spielgröße sofort lesbar. Die Figur ist nie länger als 0,5 s ganz weg, außer das ist die Pointe.
+- **Vergleich:** direkt neben `templar_s2` (Imker), `runebinder_s6`, `tidecaller_s6`, `nightfighter_s6` und `soulforger_s7` mindestens gleich gut, in keinem Punkt schlechter.
+
+**5,0:** alle Punkte ja und mindestens ein Einfall, über den man lacht oder staunt.
+
+**Prestige zusätzlich:** edel, wertvoll, geheimnisvoll. Wenige kostbare Materialien, tiefe Farben, ein großes ruhiges Schaustück, feine Goldlinien statt vieler Steine. Kein Kitsch, keine fliegende Kugel, kein Kleinkram am Saum, Gesicht klar sichtbar. Der Nutzer hat bisher abgelehnt: billig wirkendes Obsidian, zu viele Einzelteile, geänderte Hautfarbe, unpassende Schwebeteile. Der Tod ist würdevoll und schön statt komisch.
+
+**Tabu:** Bildwitze auf Kosten realer Gruppen, religiöse oder politische Zeichen, echte Marken, erkennbare echte Personen.
+
+## Ehrliche Note
+Der Zeichner nennt seine eigene Note, die drei schwächsten Stellen und was er daran noch versucht hat. Danach bewertet jemand, der nicht gezeichnet hat und die Note nicht kennt, nur nach den Bildern. Es zählt die niedrigste der drei Noten (Zeichner, Prüfer, Auftraggeber). Unter 4,9 geht es zurück. Erreicht ein Skin 4,9 nach mehreren Runden nicht, wird das Motiv neu entworfen und nicht die Note angehoben.
+
+Schon vergebene Pointen: siehe `bilder/skins/*/s*_tod.png`.

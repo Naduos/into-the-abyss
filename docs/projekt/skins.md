@@ -104,6 +104,36 @@ Je Subklasse zwei zusätzliche Skins „wie den Beekeeper-Thornwarden, also mit 
 
 Nicht gebrauchte Prestige-Entwürfe (Banker to the Dead, The House Always Wins, Voice of the Sunken Idol, Keeper of the Black Pearl) liegen als Zeichnung in `bilder/skins/entwurf_quellen/` (nicht in git).
 
+## Skins 8, 9 (Thema) und 10 (Prestige) (Auftrag Nutzer 01.01. nachts)
+„Für jeden nochmal 2 solche skins und einen weiteren Prestige skin. Dieses müssen aber mit 4,9 oder 5,0 werden, kein schummeln, nimm dir die Zeit die du brauchst und mach es bis du es hast.“ Maßstab und Ablauf: `docs/projekt/skins-auftrag-8910.md`. Knockout: weil s8 der Reifenmann ist, dort s9 und s10 Thema, s11 Prestige.
+
+| Subklasse | Thema A (s8) | Thema B (s9) | Prestige (s10) |
+|---|---|---|---|
+| Thornwarden | Pappkarton-Ritter: selbst gebastelte Rüstung, Kochtopf als Helm, Klebeband, „FRAGILE“ | Nussknacker: lackierte Holzfigur, Hebelkiefer als Visier, Walnüsse als Dornen | Bernstein-Ritter: dunkle Bronze, glühender Bernstein mit eingeschlossener Rose |
+| Barbarian | Aerobic-Trainer der 80er: Stirnband, Stulpen, Hanteläxte, Kassettenrekorder | Möbelpacker: Sofa auf dem Rücken, Stehlampen als Äxte, Gurte | Erster Schnee: Hirschkönig mit Elfenbeingeweih, Silber, Eisblau, weißer Pelz (Hautton normal) |
+| Gladiator | Blech-Aufziehroboter (Spielzeug der 50er) mit Schlüssel | Ein-Mann-Kapelle: Trommel auf dem Rücken, Becken als Schild, Tuba | Löwe aus Lapislazuli: tiefblaues Steinmosaik, Goldadern, Löwenhelm |
+| Elemental | Samowar und Teekanne: „Tempest in a Teapot“, Tee heiß, Eistee, Gewitterdampf | Verkehrspolizist mit Ampel: Rot, Gelb, Blau sind die drei Elemente | Porzellantaifun: weiß-blaues Porzellan mit Wolkendrachen und Gold |
+| Celestial | Bibliothekarin: Buchseiten-Flügel; Zorn: überfällige Mahnung, rote Stempel | Cheerleader: Pompom-Flügel, Megafon; Zorn: das gegnerische Team | Kathedrale aus Glas: Buntglasflügel, Blei, Gold; Zorn: Rubinglas bei Nacht |
+| Druid | Formschnitt-Gärtner: alle Gestalten als Heckenfiguren | Lebkuchen: alle Gestalten als verzierte Plätzchen | Emaille-Menagerie: Cloisonné in Petrol und Nachtblau mit Goldstegen |
+| Thief | Falsche Großmutter: Haube, Dutt, Handtasche, Gehstock | Eichhörnchen: riesiger Buschschwanz, Eichelsack | Samtcoup: mitternachtsblauer Samt, Fuchsmaske, Diamantkollier |
+| Nightblade | Pantomime: Ringelhemd, Baskenmütze, weißes Gesicht, unsichtbare Wand | Maßschneider: Riesenschere, Maßband, Nadelkissen | Goldener Koi: schwarzer Lack mit Goldkarpfen und Wellen |
+| Plaguedoctor | Pelikan-Fischhändler: Kehlsack, Ölschürze, Waage | Storch vom Lieferdienst: Bündel, Schirmmütze, Himmelblau | Pfauen-Apotheker: Smaragd, Saphir, Gold, geöffnete Schwanzfedern |
+| Deadeye | Paparazza: Riesenteleobjektiv als Waffe, Blitz, Trenchcoat | Tennisspielerin: Ballmaschine, Visor, Netz | Falknerin des weißen Hofes: Elfenbein, Silber, Schneefalke |
+| Stormweaver | Schäferin: Gewitterwolken als Schafe, „Fleece Lightning“ | Regenschirm-Kindermädchen: gelber Mantel, Schirme, Gummistiefel | Amethystdruse: Silberfiligran, aufgebrochener Geodenmantel |
+| Rift | Touristin: Hawaiihemd, Postkarten als Portale, Strohhut, Kamera | Waschsalon: Waschmaschine als Portal, Wäscheleine, Socken | Archontin der Spiegel: Silberspiegel, Violett, Gold |
+| Knockout (s9, s10, s11) | Kampfhahn als Wecker: Kamm, Schwanzfedern, Glocken | Bäcker: Ofenhandschuhe, Brote, Mehl | Koloss aus Marmor: weißer Marmor mit Goldadern als Rüstung, Lorbeer |
+| Drunken Master | Milchmädchen: Kuhflecken, Milchkannen, Glocke | Ramen-Köchin: Schüssel als Hut, Stäbchen, Nudeln | Zinnoberdrachin: rot-schwarzer Lack, Golddrache um die Kalebasse |
+| Nightfighter | Zeitungsjunge: Schiebermütze, Zeitungsstapel, „Extra!“ | Zahnarzt: Spiegel, Zahn-Handschuhe, Lampe | Art-déco-Baron: Schwarz, Gold, Smaragd, Strahlenmuster |
+| Chainweaver | Fahrradmechanikerin: Fahrradketten, Kettenblätter, Klingel | Hundeausführerin: Leinen statt Ketten, Hunde statt Kugeln | Hüterin der Schlösser: Nachtsamt, Goldschlüssel, Schlossmieder |
+| Runebinder | Graffiti-Sprayer: Kapuze, Sprühdosen, Gasmaske am Hals | Buchstabensuppen-Koch: Kelle, Topf, Nudelbuchstaben | Prachthandschrift: Ultramarin, Blattgold, Pergament |
+| Soulforger | Nagelstudio: Nagellack als Hammer, Lampe als Amboss | Eisbildhauerin: Pelz, Meißel, Eisblock, Pinguin | Sternenstahl: Meteoritenmuster, Platin, Glutkern |
+| Acolyte | Telefonzentrale: Spiralkabel werden zu Tentakeln, „Please Hold“ | Katzenopa: immer mehr Katzen, Schwänze als Tentakel, Stufe 4 Riesenkatze | Amethyst-Abtrünniger: Kristall wächst je Stufe, Silber, Schwarz |
+| Dreamweaver | Schmetterlingssammlerin: Nadel, Netz, Schaukasten | Verrückte Teegesellschaft: Hut, Tassen, Torte als Rock | Mondfalter: blassgrüner Samt, Mondspinner-Flügel, Gold |
+| Tidecaller | Fisch auf dem Trockenen: Wassertank-Anzug mit Kugelhelm | Rasensprenger-Nachbar: Schlauch, Flamingo, Socken in Sandalen | Kaiser der schwarzen Perle: schwarzes Perlmutt, Leuchtadern |
+| Melody | Grille: Insektenflügel, Geige, Laub | Country-Sängerin: Fransen, Hut, Steelgitarre | Nachtigall im goldenen Käfig: Käfigrock, Nachtblau, Elfenbein |
+| Dissrapper | Auktionator: Hammer als Mikrofon, Pult, Nummernschilder | Riesenbaby: Häubchen, Schnuller an der Goldkette, Rassel | Chromkaiser: Platin, schwarzer Pelz, Onyx |
+| Popidol | Erdbeer-Idol: Fruchtrock, Blätterkragen, Sahne | Putzfrau: Mopp als Mikrofon, Eimer, Kopftuch | Kaiserin der zehntausend Lichter: Lotuslaternen, Opal, Gold |
+
 ## Thema-Skins 6 und 7 (Auftrag Nutzer 31.12. abends)
 Nach s4 und s5 noch einmal je zwei Thema-Skins, also sieben pro Held. „Qualität gleich gut, lass dir Zeit, nicht schlechter werden.“ Gleicher Auftrag (`skins-auftrag-45.md`), Mindestnote 4,8.
 
