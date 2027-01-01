@@ -33,7 +33,7 @@ const CWK = {
   cw_steadyweave:{stk:{0:1}, now:x => buffApply(x.h, 'cwSteady', x.r(x.v[0]))},
   cw_sparethread:{im:(v, vi) => vi % 2 ? {draw:1} : {}, now:x => cwGainEssence(x.h, x.v[0])},
   cw_threadneedle:{pick:'needle', now:x => { const id = x.pick && x.pick[0]; const l = id != null ? cwSbLoc(id) : null;
-      if(l){ const y = l.h.hand.find(z => z.id === id) || l.h[l.p].find(z => z.id === id); if(y) y.cwCut = {f:S.fight, r:S.round, n:1}; if(x.v[0] > 0) drawCards(l.h, x.v[0]); if(!PREVIEW) cwFxPick(x.h, id); } }},
+      if(l){ const y = l.h.hand.find(z => z.id === id) || l.h[l.p].find(z => z.id === id); if(y) y.cwCut = {f:S.fight, r:S.round, n:Math.max(1, x.s.repeats || 1)}; if(x.v[0] > 0) drawCards(l.h, x.v[0]); if(!PREVIEW) cwFxPick(x.h, id); } }},
   cw_networkpulse:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, ext:{1:'dmg'}, mod:(s, X) => X.add('dmg', X.v[1] * X.done)},
   cw_tautweave:{now:x => buffApply(x.h, 'cwTaut', x.v[0])},
   cw_sharedbulwark:{im:v => ({block:v[0]}), main:{0:'block'}, ext:{1:'block'}, now:x => { if(x.res > 0) for(const u of living()) if(u !== x.rec) gainBlock(u, x.r(x.v[1]), true); }},
@@ -116,7 +116,7 @@ const CWC = {};
 for(const r of CWD){
   const K = CWK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(vOf(r, 0), 0) : {}; sbPrep(r, K.im);
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'chainweaver', ax:{c3:'cwp', cwV:0, ...sbAx(r, 0), ...(K.needT ? {needT:1} : {})}, up:{ax:{cwV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', cw:{r, K},
-    c3fix:(s, x, L, c) => sbOwnText(c, L, () => cwLines(c, s, x.cwV | 0)),
+    c3fix:(s, x, L, c) => sbOwnText(c, L, () => cwLines(c, s, x.cwV | 0), s),
     c3kw:[]};
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes') d.cwAllTag = true;
@@ -144,7 +144,8 @@ const mk = (h, c, s, d, t, rec, K0) => {
 };
 C3H.cwp = {
   pre0:(h, c, s, d, target, rec) => { const K = d.cw && d.cw.K; if(K && K.pre) K.pre(mk(h, c, s, d, target, rec)); },
-  post:async (h, c, s, d, K0) => { const K = d.cw && d.cw.K; if(K && K.now){ const x = mk(h, c, s, d, K0.c3t, K0.c3r, K0); K.now(x); }
+  post:async (h, c, s, d, K0) => { const K = d.cw && d.cw.K; if(K && K.now){ const x = mk(h, c, s, d, K0.c3t, K0.c3r, K0); for(let rp = K.ess ? 1 : Math.max(1, s.repeats || 1); rp > 0; rp--) K.now(x); }   // Thousand Cuts wiederholt die ganze Karte (Unspool gibt seine Essence nur einmal aus)
+   
     if(!PREVIEW) try { updateUnit(h); } catch(e){} }};
 /* Zielzeile "ALL heroes" */
 { const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { const d = c && CARDS[c.key]; if(d && d.cwAllTag) return o.replace('<span class="tgt">Self only</span>', '<span class="tgt">ALL heroes</span>'); } catch(e){} return o; }; }

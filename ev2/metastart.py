@@ -14,3 +14,7 @@ R("""NET.g && NET.g.emit('claim', {hero:hk, spec:'druid', spirits:C3DS.mine}).ca
 R("""meta:metaStartData(party, specs, () => 'host', metaHostMine),""", """meta:metaStartData(party, specs, () => 'host', metaHostMine), skins:skinStartData(party, specs, () => 'host'),""")
 R("""meta:metaStartData(party, specs, id => NET.assign[id], metaHostMine),""", """meta:metaStartData(party, specs, id => NET.assign[id], metaHostMine), skins:skinStartData(party, specs, id => NET.assign[id]),""")
 R("""<span class="hs-art">${specSvg(clsOf(id), s.spec)}</span>""", """<span class="hs-art">${skinSvg(s.spec, skinSlot(s.owner, s.spec))}</span>""")
+# 01.01.2027 (Nutzer: "diesen Screen gibt es gar nicht mehr"): fehlt die Reihenfolge in der Start-Aktion (nur Tests), gilt die Reihenfolge des Teams; der alte Formation-Bildschirm erscheint nie mehr.
+R("if(S.party.length > 1 && S.startOrder){ S.formation = S.startOrder.slice();", "if(S.party.length > 1){ S.formation = (S.startOrder || S.party).slice();")
+# 01.01.2027: Etching auf Runebinder-Karten zeigte noch eine Zeile des alten Imprint-Systems ("Imprint a card in a hero's hand: +1 damage") ohne jede Wirkung. Etching wirkt nur ueber rbGemB (rune_gems.js).
+R("case 'etchgem':    if(!s.imprint) s.imprint = {type:'smart', n:(t - 1) * f}; break;", "case 'etchgem': break;")

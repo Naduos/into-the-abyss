@@ -7,6 +7,7 @@
 {
 const RB_ETCH_OK = new Set(['rb_whettingglyph', 'rb_crackingblow', 'rb_shieldsigil', 'rb_mendingglyph', 'rb_coiledglyph', 'rb_keensight', 'rb_deepetch', 'rb_honingstrike', 'rb_etchedbarrier', 'rb_rallyingglyph', 'rb_perfectetching', 'rb_doubledglyph', 'rb_glyphwall', 'rb_masterpiece']);
 const RB_GLYPH_OK = new Set(['rb_quickeningglyph', 'rb_wideningsigil', 'rb_hurriedscript', 'rb_flurrysigil', 'rb_scatterglyph', 'rb_perfectetching', 'rb_lightenedload', 'rb_doubledglyph', 'rb_stormofglyphs', 'rb_masterpiece']);
+const RB_PREC_ONLY = new Set(['rb_keensight', 'rb_perfectetching']);   // vergeben nur Precision: Etching wirkt erst ab Legendary (01.01.2027)
 const RB_FLURRY_ONLY = new Set(['rb_flurrysigil', 'rb_stormofglyphs', 'rb_doubledglyph']);   // Wirkung des Glyphwork nur Flurry: erst ab Epic
 const eCh = t => t >= 5 ? 2 : 1, eV = t => t >= 6 ? 3 : t >= 5 ? 2 : t >= 4 ? 2 : t >= 3 ? 1 : 0;
 const gCh = (t, ty) => ty === 'flurry' ? (t >= 4 ? 1 : 0) : t >= 5 ? 2 : t >= 3 ? 1 : 0;
@@ -43,7 +44,7 @@ window.rbGemB = (c, t) => {
     const r = _c0.apply(this, arguments);
     if(r || !c || !g || g.rune || (g.type !== 'etchgem' && g.type !== 'glyphgem')) return r;
     const k = c.key;
-    if(g.type === 'etchgem'){ if(RB_ETCH_OK.has(k)) return ''; if(k === 'rb_echoinscription' || k === 'rb_eternalinscription') return 'Cannot be strengthened'; if(['rb_mirrorglyph', 'rb_shiftsigil', 'rb_rewrite', 'rb_retrace', 'rb_runicrenewal', 'rb_gatheredglyphs'].includes(k)) return 'Copies or moves Imprints'; return 'No Imprint on this card'; }
+    if(g.type === 'etchgem'){ if(RB_PREC_ONLY.has(k) && (g.tier || 0) < 5) return 'Precision needs Legendary Etching'; if(RB_ETCH_OK.has(k)) return ''; if(k === 'rb_echoinscription' || k === 'rb_eternalinscription') return 'Cannot be strengthened'; if(['rb_mirrorglyph', 'rb_shiftsigil', 'rb_rewrite', 'rb_retrace', 'rb_runicrenewal', 'rb_gatheredglyphs'].includes(k)) return 'Copies or moves Imprints'; return 'No Imprint on this card'; }
     if(RB_GLYPH_OK.has(k)){ if(RB_FLURRY_ONLY.has(k) && (g.tier || 0) < 4) return 'Flurry needs Epic Glyphwork'; return ''; }
     if(k === 'rb_echoinscription') return 'Cannot be strengthened';
     return 'No Modification on this card'; }; }
@@ -51,7 +52,7 @@ window.rbGemB = (c, t) => {
 window.rbGemLines = (L, r, x) => {
   const c = RB_CUR; if(!c || !c.gems || !c.gems.length) return;
   const at = () => { const i = L.findIndex(l => /^<span class="cnd/.test(l)); return i < 0 ? L.length : i; }, add = [];
-  if(RB_ETCH_OK.has(r.key)) for(const g of gemsOfRb(c, 'etchgem')){ add.push(`Amplification Imprints from this card gain <b class="up">${eCh(g.tier)}</b> charge${eCh(g.tier) > 1 ? 's' : ''}${eV(g.tier) ? ` and <b class="up">+${eV(g.tier)}</b> value` : ''}.`); if(g.tier >= 5) add.push('Precision from this card gains <b class="up">1</b> charge.'); }
+  if(RB_ETCH_OK.has(r.key)) for(const g of gemsOfRb(c, 'etchgem')){ const pr = RB_PREC_ONLY.has(r.key); if(!pr) add.push(`Amplification Imprints from this card gain <b class="up">${eCh(g.tier)}</b> charge${eCh(g.tier) > 1 ? 's' : ''}${eV(g.tier) ? ` and <b class="up">+${eV(g.tier)}</b> value` : ''}.`); if(pr && g.tier >= 5) add.push('Precision from this card gains <b class="up">1</b> charge.'); }
   if(RB_GLYPH_OK.has(r.key)) for(const g of gemsOfRb(c, 'glyphgem')){ const q = gCh(g.tier, 'quicken'); const fl = g.tier >= 4;
     if(!RB_FLURRY_ONLY.has(r.key) && q) add.push(`Quicken and Radius from this card gain <b class="up">${q}</b> charge${q > 1 ? 's' : ''}.`);
     if(fl && ['rb_flurrysigil', 'rb_stormofglyphs', 'rb_doubledglyph', 'rb_masterpiece', 'rb_perfectetching'].includes(r.key)) add.push('Flurry from this card gains <b class="up">1</b> charge.'); }

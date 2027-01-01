@@ -44,7 +44,7 @@ const singleHit = (s, d) => d.type === 'attack' && s.dmg > 0 && !s.aoe && !s.ran
     } catch(e){}
     return s; }; }
 /* ---- Sockelregeln ---- */
-const NO_VAL = new Set(['cw_pluckthread', 'cw_tightenbond', 'cw_threadtheneedle', 'cw_harmonicconvergence', 'cw_perfectunion', 'cw_gatherthreads', 'cw_sparethread', 'cw_threadsense', 'cw_tautline', 'cw_sharedpulse']);
+const NO_VAL = new Set(['cw_pluckthread', 'cw_tightenbond', 'cw_threadtheneedle', 'cw_harmonicconvergence', 'cw_perfectunion', 'cw_gatherthreads', 'cw_sparethread', 'cw_threadsense', 'cw_tautline', 'cw_sharedpulse', 'cw_unspool']);   // Unspool: Block je Essence, Resonance hebt ihn nicht
 { const _c0 = canSocket0; canSocket0 = function(c, g){
     const r = _c0.apply(this, arguments);
     if(r || !c || !g || g.rune || (g.type !== 'linkgem' && g.type !== 'anchorgem')) return r;

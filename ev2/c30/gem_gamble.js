@@ -37,7 +37,7 @@ function gamApply(s, f){
 gmvHull((c, s) => {
     { { if(c && c.gems && s){ const b = gamBand(c); if(b){
       let f = null;
-      if(GAM.disp && GAM.obj === c) f = (GAM.disp === 'lo' ? b[0] : b[1]) / 100;
+      if(GAM.disp && GAM.obj === c) f = (GAM.disp === 'lo' ? b[0] : b[1] - .01) / 100;
       else if(GAM.playId != null && c.id === GAM.playId) f = GAM.f;
       if(f != null && s._celRaw && typeof celTxtScale === 'function'){      // Celestial-Wrath-Text (celtxt.js): erst wuerfeln, dann +50 % (wie im echten Treffer)
         const raw = {...s._celRaw}; gamApply(raw, f); s = celTxtScale(raw); }
@@ -52,7 +52,7 @@ gmvHull((c, s) => {
     if(!b) return _pc.apply(this, arguments);
     const pid = GAM.playId, pf = GAM.f;
     let f;
-    if(PREVIEW && GAM.force) f = (GAM.force === 'lo' ? b[0] : b[1]) / 100;
+    if(PREVIEW && GAM.force) f = (GAM.force === 'lo' ? b[0] : b[1] - .01) / 100;
     else f = gamRoll(h, b);   // PREVIEW ohne Zwang: Mittelwert, kein rng()
     GAM.playId = c.id; GAM.f = f; if(!PREVIEW) c.gamLast = Math.round(f * 100);
     try { return await _pc.apply(this, arguments); } finally { GAM.playId = pid; GAM.f = pf; } }; }
@@ -60,7 +60,7 @@ gmvHull((c, s) => {
 /* Thousand Cuts + Gamble: gemcr.js spielt jede Wiederholung als eigene Kopie; vor jedem Durchlauf neuer Wurf (rng nur im echten Ablauf, Vorschau: Extremwert/Mittelwert) */
 function gamPass(h, cp){
   const b = gamBand(cp); if(!b) return;
-  const f = PREVIEW ? (GAM.force ? (GAM.force === 'lo' ? b[0] : b[1]) / 100 : gamMean(h, b)) : gamRoll(h, b);
+  const f = PREVIEW ? (GAM.force ? (GAM.force === 'lo' ? b[0] : b[1] - .01) / 100 : gamMean(h, b)) : gamRoll(h, b);
   GAM.playId = cp.id; GAM.f = f; if(!PREVIEW) cp.gamLast = Math.round(f * 100);
 }
 
@@ -83,7 +83,7 @@ const GAM_TOK = /<b(?: class="[^"]*")?>(\d[\d\s,\/–]*)<\/b>/g;   // eine Zahl,
           return `<b class="gamr">${Math.min(na[0], nz[0])}–${Math.max(na[na.length - 1], nz[nz.length - 1])}</b>`; }
         let j = 0;                                                                                // Liste: jede Zahl fuer sich "lo–hi"
         return `<b class="gamr">${o[k].replace(/\d+/g, () => { const lo = Math.min(na[j], nz[j]), hi = Math.max(na[j], nz[j]); j++; return lo === hi ? `${lo}` : `${lo}–${hi}`; })}</b>`;
-      });
+      }).replace(/(class="gamr">\d+–\d+<\/b>) card\b/g, '$1 cards');
     } catch(e){ console.error(e); return out; } }; }
 { const st = document.createElement('style'); st.textContent = '.cdesc .gamr,.gamr{color:#ff8ad2;text-shadow:0 0 4px #7a1050}'; document.head.appendChild(st); }
 
@@ -160,3 +160,9 @@ async function gamHealRange(h, c){
 { const st = document.createElement('style'); st.textContent = '.incoming.hotprev small,.incoming.burnprev small{font-size:9px;opacity:.8;margin-left:1px}.incoming.burnprev{background:rgba(44,26,8,.92);border-color:#d89a3a;color:#ffc46a}.incoming.burnprev b{color:#ffc46a}'; document.head.appendChild(st); }
 // simulatePlay ohne eigene Huelle (fuer die Heilvorschau): die Fassung nach unserer Huelle ist die aeusserste, daher direkt die aktuelle nehmen
 const _sp0 = (...a) => simulatePlay(...a);
+/* 01.01.2027: Die obere Grenze selbst faellt nie (Zufall < 1), deshalb - .01: aus 1 wird bei 50-150 % nie 2, der Text zeigt das auch nicht mehr.
+   Aendert auf einer Karte kein Wurf irgendeinen Wert (z. B. nur "Draw 1 card" mit 50-150 %), ist der Edelstein dort gesperrt. */
+{ const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'gamblegem') return r;
+    const D = GAM.disp, O = GAM.obj; try { const x = {...c, gems:[...(c.gems || []).filter(y => !y || y.rune || y.type !== 'gamblegem'), g]}, J = w => { GAM.disp = w; GAM.obj = x; return JSON.stringify(stats(x), (k, v) => typeof v === 'function' ? undefined : v); };
+      if(J('lo') === J('hi')) return 'The values are too small to roll'; } catch(e){} finally { GAM.disp = D; GAM.obj = O; }
+    return r; }; }

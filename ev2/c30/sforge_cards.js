@@ -90,7 +90,7 @@ const SFC = {};
 for(const r of SFD){
   const K = SFK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(vOf(r, 0), 0) : {}; sbPrep(r, K.im);
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, ax:{c3:'sfp', sfV:0, ...sbAx(r, 0)}, up:{ax:{sfV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', sf:{r, K},
-    c3fix:(s, x, L, c) => sbOwnText(c, L, () => { const O = sfLines(r.key, x.sfV | 0, s); if(typeof sfGemLines === 'function') sfGemLines(O, r, x); return O; })};
+    c3fix:(s, x, L, c) => sbOwnText(c, L, () => { const O = sfLines(r.key, x.sfV | 0, s); if(typeof sfGemLines === 'function') sfGemLines(O, r, x); return O; }, s)};
   if(!r.basic) d.spec = 'soulforger';
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes') d.sfAllTag = true;
@@ -116,13 +116,14 @@ C3H.sfp = {
   post:async (h, c, s, d, K0) => {
     const r = d.sf.r, K = d.sf.K, vi = s.ax.sfV | 0, t = K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
     const x = {h, t, K:K0, s, vi, v:sbVals(s, r, vi), gv:r.gv[vi], c};
+    for(let rp = Math.max(1, s.repeats || 1); rp > 0; rp--){        // 01.01.2027: Thousand Cuts wiederholt die ganze Karte, nicht nur Schaden, Heilung und Ziehen
     if(K.now) K.now(x);
     if(K.now && typeof sfGemNow === 'function') sfGemNow(x);        // Gilding auf Undying Forge (sforge_gems.js)
     const PK = K.pk ? K.pk(x) : s.ax.sfGb > 0 ? [P('self', {})] : null;      // 22.12.: Protection auf Karten ohne eigene Vorbereitung (Quenching Blow, Strike While Hot): Block fuer den Soulforger selbst
     if(PK) for(const op of (typeof sfGemOps === 'function' ? sfGemOps(PK, c, d) : PK)){
       const L = op.to === 'all' ? living() : op.to === 'rad' ? radiusHeroes(t, (x.s && x.s.extra) || 0) : [op.to === 'self' ? h : t];
       for(const u of L) for(const rd of (op.rounds || [1])) sfPrepare(u.id, op.p, {by:h.id, due:(S.round || 0) + rd});
-    }
+    } }
     if(!PREVIEW) try { updateUnit(h); } catch(e){}
   }};
 /* Zielzeile "ALL heroes" */

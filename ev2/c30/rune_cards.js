@@ -145,7 +145,7 @@ function rbCondOn(key){
 const RB_LIVE_STAT = ['dmg', 'block', 'heal', 'blockAll'];
 /* Imprint-Staerke durch Prozent-Gems im Text: "Apply Edge" -> "Apply Edge +4" (gelb), gekappt wie im Spiel */
 function rbImpText(r, vi, v, t, hold){
-  if(r.imi == null || r.key === 'rb_surgeglyph') return t; const d = v[r.imi] - r.slots[r.imi][vi]; if(!d) return t;
+  if(r.imi == null || r.key === 'rb_surgeglyph') return t; const d = v[r.imi] - r.slots[r.imi][vi]; if(!d && !(RB_CUR && (RB_CUR.gems || []).some(g => g && g.type === 'gamblegem'))) return t;   // Gamble: Staerke immer nennen, sonst passt Unter- und Obergrenze nicht zusammen
   const put = (k, b) => { const q = k.toLowerCase(); hold.push(`<b class="gmy">${Math.min(SB_IMAX[q], Math.max(1, b + d))}</b>`); return `${k} +\u0002${hold.length - 1}\u0003`; };
   if(r.key === 'rb_rewrite') return /^Replace/.test(t) ? t.replace(/fresh .*$/, m => m.replace(/Edge|Fortify|Mending/g, k => put(k, RBI[k.toLowerCase()].v))) : t;
   return /\b(?:Apply|Prime)\b/i.test(t) ? t.replace(/\b(Edge|Fortify|Mending)\b(?: \+(?:\d+|\{\d+\}))?/, (m, k) => put(k, r.slots[r.imi][vi])) : t; }
@@ -172,7 +172,7 @@ const RBC = {}, RB_AUTO_TGT = ['Random card', 'Auto card', 'Auto hero'];
 for(const r of RBD){
   const K = RBK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(r.slots.map(a => a[0]), 0) : {}; sbPrep(r, K.im);
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'runebinder', ax:{c3:'rbp', rbk:r.key, rbV:0, ...sbAx(r, 0)}, up:{ax:{rbV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', rb:{r, K},
-    c3fix:(s, x, L, c) => { sbOwnText(c, L, () => { const O = rbLines(r.key, (x && x.rbV) | 0, s); if(typeof rbGemLines === 'function') rbGemLines(O, r, x); return O; }); }};
+    c3fix:(s, x, L, c) => { sbOwnText(c, L, () => { const O = rbLines(r.key, (x && x.rbV) | 0, s); if(typeof rbGemLines === 'function') rbGemLines(O, r, x); return O; }, s); }};
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes' || tg === 'Chosen card' || RB_AUTO_TGT.includes(tg)) d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes' || tg === 'Chosen card' || RB_AUTO_TGT.includes(tg)) d.rbTgt = tg;
   if(r.lines.some(l => l === 'Vanish') || r.type === 'buff') d.exhaust = true;
@@ -208,7 +208,7 @@ C3H.rbp = {
       const picks = rbPicked(x, 0);
       for(const c2 of picks) for(const g of gives) rbGiveBy(x, c2, g.t, {...g, manual:true});
       if(picks.length && !PREVIEW) try { rbBeam(h, picks); } catch(e){} }
-    if(K.post) await K.post(x);
+    if(K.post) for(let rp = Math.max(1, s.repeats || 1); rp > 0; rp--) await K.post(x);   // Thousand Cuts: auch der eigene Effekt laeuft mehrfach
     if(!PREVIEW){ try { updateUnit(h); renderHand(); heroList().forEach(updateUnit); } catch(e){} } }};
 /* ---------- Hover-Begriffe fuer Runebinder-Karten und Karten mit Imprints ---------- */
 const RB_TERMS = [['Edge', /\bEdge\b/], ['Fortify', /\bFortify\b/], ['Mending', /\bMending\b/], ['Precision', /\bPrecision\b/], ['Shatter', /\bShatter\b/], ['Quicken', /\bQuicken\b/], ['Radius', /\bRadius\b/], ['Flurry', /\bFlurry\b/],

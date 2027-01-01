@@ -80,14 +80,19 @@ function sbGenBase(c){   // allgemeine Zeilen derselben Karte ohne Edelsteine (g
   try { sbDesc0({...c, gems:(c.gems || []).filter(g => g && g.rune)}); } catch(e){} finally { CND_CTX = ctx; SB_CAP = cap; }
   return q.L || []; }
 /* L = Zeilen des allgemeinen Kartentexts; own() = eigener Text. Danach steht in L der eigene Text plus alle Zeilen, die nur wegen eines Edelsteins da sind */
-function sbOwnText(c, L, own){
+/* "Draw 1 card." steht fest in der Tabelle: bei Karten, die selbst ziehen, gilt die aktuelle Zahl (Blood Pact, Opener, Gamble, Knowledge) */
+const sbDrawLine = (l, s) => { if(!s) return l; const t = sbBare0(l); let m = /^Draw (\d+) cards?\.$/.exec(t); if(m) return s.draw > 0 && +m[1] !== s.draw ? `Draw <b class="up">${s.draw}</b> card${s.draw > 1 ? 's' : ''}.` : l;
+  m = /^Gain (\d+) Block\.$/.exec(t); return m && s.block > 0 && +m[1] !== s.block ? l.replace(m[1], s.block).replace(/<b>(?=\d)/, '<b class="up">') : l; };   // Pluck the Thread (Foil)
+const sbBare0 = l => String(l).replace(/<[^>]+>/g, '').trim();
+function sbOwnText(c, L, own, s){
   if(SB_CAP && !SB_CAP.L){ SB_CAP.L = L.slice(); return; }
-  const gen = L.slice(), O = own(); L.length = 0; L.push(...O);
+  const gen = L.slice(), O = own().map(l => sbDrawLine(l, s)); L.length = 0; L.push(...O);
   if(!c || !(c.gems || []).some(g => g && !g.rune)) return;
   const base = new Set(sbGenBase(c).map(l => sbHead(sbBare(l)))), head = [], add = [], dot = []; let first = true;   // first: noch keine eigene Zeile der Karte gesehen -> steht auch hier ganz oben ("Lose 5 HP.", "3 times:")
   for(const l of gen){ const t = sbBare(l), h = sbHead(t); if(!t) continue;
     if(base.has(h)){ first = false; if(/ per hit/.test(t)){ const i = O.findIndex(x => sbBare(x) === h); if(i >= 0) L[i] = l; } continue; }   // Zeile gibt es schon im eigenen Text (Flurry: "per hit")
     if(h === 'Gain # Block.' && O.some(x => sbBare(x) === 'Grant # Block.')) continue;
+    if(/^Draw # card\.$/.test(h) && !(c.gems || []).some(g => g && g.type === 'knowledge') && gen.some(x => /^Opener: draw/.test(sbBare(x)))) continue;   // steht schon in der Opener-Zeile
     if(/more hero/.test(t) && O.some(x => /more hero/.test(x))) continue;
     ((first && base.size) || /^Lose # HP|^(?:# times|Twice):$/.test(t) ? head.push(l) : /^Adds |^Apply # (?:Poison|Burn|Ice)|^Heal # HP.*max/.test(t) ? dot.push(l) : add.push(l)); }
   const end = () => { const i = L.findIndex(l => /^<span class="c(?:3)?nd|vanishkw|Once per fight/.test(l)); return i < 0 ? L.length : i; };
@@ -96,3 +101,10 @@ function sbOwnText(c, L, own){
   if(dot.length){ const i = L.findIndex(l => /^Deal\b/.test(sbBare(l))); L.splice(i < 0 ? end() : i + 1, 0, ...dot); }
 }
 const sbPlural = t => t.replace(/(<b[^>]*>(\d+)<\/b>(?: more)? card)s?\b/g, (m, a, n) => a + (+n === 1 ? '' : 's'));
+/* ---------- Thousand Cuts: Karten, bei denen ein zweites Mal nichts mehr bewirkt (dieselbe gewaehlte Karte, schon verschoben, schon Primed) ----------
+   Gesperrt, solange die Variante sonst nichts Wiederholbares hat (Draw, Block, Essence). Die uebrigen Karten wiederholen alles (Schleifen in C3H.sfp, cwp, rbp). 01.01.2027 */
+const SB_NOCUTS = new Set(['rb_shiftsigil', 'rb_mirrorglyph', 'rb_lightenedload', 'rb_echoinscription', 'rb_wakingglyphs', 'rb_coiledglyph', 'rb_rewrite', 'rb_rallyingglyph', 'rb_doubledglyph', 'rb_gatheredglyphs', 'rb_spreadingscript', 'rb_masterpiece', 'rb_eternalinscription',
+  'cw_harmonicconvergence', 'cw_perfectunion', 'cw_pluckthread']), SB_CUTSLOT = new Set(['cw_harmonicconvergence', 'rb_wakingglyphs']);
+{ const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'cuts' || !SB_NOCUTS.has(c.key)) return r;
+    try { const s = stats({...c, gems:(c.gems || []).filter(x => !x || x.rune)}); if(s.draw > 0 || s.block > 0 || (SB_CUTSLOT.has(c.key) && s.ax && s.ax.slv && s.ax.slv[0] > 0)) return r; } catch(e){ return r; }
+    return 'Nothing to repeat on this card'; }; }

@@ -65,3 +65,9 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - Danach: Flutter der Blood Bat, Ausweichen/Verfehlen, Buffs, Heilung, Block, Schwebetexte; Runden-Banner, Boss-Intro, Phasenwechsel, Beschwoerung, Affix-Ausloesung, Vanish/Banish/erzeugte Karten; Statistik, Edelstein-Bildschirm, Aufwerten, Heldenwahl, Lobby, Tutorial-Dialog, Rangliste, Sieg/Niederlage; Edelsteine, Menue- und Talentsymbole, Achievement-Hinweis.
 - Noch nicht angesehen: Truhe, Ladebildschirm, Rangliste mit Eintraegen, Boss-Abstimmung ausser Wald, Todes- und Ruheanimationen der Helden, Treffzeit von Druid Raven/Spider.
 - Counter Punch (Knockout): Stufen unter 40, ab 40, 80 und 140 auf **4,9** mit spuerbar steigender Wucht; die Stufe ab 200 ist gut und bleibt.
+
+## Gesammelt für den nächsten Changelog (nach 0.9.41, noch nicht veröffentlicht)
+- **General:** Character-Skins-Menü; Gems passen immer zum Deck; Gem-Chancen und Shop-Garantie; Keen-Eye-Animation; Zug wieder öffnen; Wegwahl für alle gleichzeitig; Gamble zeigt nur Werte, die fallen können, und ist gesperrt, wo kein Wurf etwas ändert.
+- **Knockout Champion (01.01.2027, Nutzer):** Showboat Rare (vorher Uncommon), kostet 3 (2); Quick Jab kostet 3 (2); Roaring Crowd kostet 3 (2); Granite Chin kostet 4 (3), verbessert 3 (2); Battle Tactics Legendary (vorher Rare).
+- **Soulbinder (alle drei):** Thousand Cuts wiederholt die ganze Karte; Blood Pact, Opener, Gamble und Protection zeigen die echten Werte; Etching auf Keen Sight und Perfect Etching erst ab Legendary; Resonance nicht mehr auf Unspool.
+- Weitere Änderungen seit 0.9.41: `git log` ab „Release 0.9.41“.
