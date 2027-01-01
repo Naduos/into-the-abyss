@@ -1,7 +1,8 @@
 /* 01.01.2027 (Grafiker): Auswahl-Animationen mit Klang fuer die Events magpie, portrait, giantscales, dazu
      window.EV01FX_scales(ok, {diff})  Ergebnis der Waage (Promise, wie EVOFX.play): ok = rastet ein, Runen, Gems fallen; sonst schlaegt sie aus, Steine rollen.
                                        diff = Felsen minus Schale (> 0 zu leicht, < 0 zu schwer); bestimmt, wohin der Balken ausschlaegt
-     window.EV01FX_queenPeek({w, gap, n})  Deko fuer die Kartenreihe bei „Let Her Pick“ (siehe unten)
+     window.EV01FX_scalesMenu(fenster, {boulder, full, pan, put})  gezeichnete Waage ueber der Kartenwahl „Lay Down a Card“, .weight(n) = Eisengewicht an der Karte (siehe unten)
+    window.EV01FX_queenPeek({w, gap, n})  Deko fuer die Kartenreihe bei „Let Her Pick“ (siehe unten)
    Laden NACH evoptfx.js und campfauna.js. Rezepte haengen sich in EVOFX.R ein (Schluessel Event.Option), evoptfx.js bleibt unveraendert.
    Zeiten sind Uhrzeit des Motors (f.real), echte Dauer = Wert / 0,6. Bewegt werden nur transform/opacity und der vorhandene Canvas. */
 (() => {
@@ -299,6 +300,7 @@ window.EV01FX_queenPeek = ({w = 156, n = 3} = {}) => { const k = w + '/' + n; if
     DF += '<radialGradient id="e1qh"><stop offset="0" stop-color="#0a1216" stop-opacity=".96"/><stop offset=".6" stop-color="#0a1216" stop-opacity=".86"/><stop offset="1" stop-color="#0a1216" stop-opacity="0"/></radialGradient>'; return EL(R0 + 260, 130, 290, 400, 'url(#e1qh)') + twig + G(`<g class="ev01-qh">${G(qLow(), 'translate(76 -2) rotate(-7) translate(-76 2)')}</g>`, `translate(${R0} -36) scale(.92)`) + LL(cord, '#d8a860', 3.4) + LL(`M${R0 + 8} -36Q${R0 + 16} -6 ${R0 + 4} 20`, '#d8a860', 3.4) + P(`M${R0 - 4} 16H${R0 + 11}L${R0 + 13} 36H${R0 - 7}Z`, '#d8a860', 2.6) + L(`M${R0 + 1} 24V34M${R0 + 6} 24V34`, '#8a5c24', 2) + LL(`M${L0 + 2} -40Q${L0 - 4} -18 ${L0 + 5} -2`, '#d8a860', 3.4) + Array.from({length:n}, (_, i) => peg((i - (n - 1) / 2) * w)).join('') + G(`<g class="ev01-qh">${queenHead()}<path class="ev01-lid" d="M88 -24Q106 -46 123 -22Q106 -6 88 -24Z" fill="${PIE.k}" stroke="${O}" stroke-width="2.6"/></g>`, `translate(${R0} -36) scale(.92)`); });
   const h = `<svg class="ev01-qpeek" width="2" height="2" aria-hidden="true">${body}</svg>`; peekC = {k, h}; return h; };
 { document.getElementById('ev01qCss')?.remove(); const st = document.createElement('style'); st.id = 'ev01qCss'; st.textContent = `
+.ev01-peek .evm-head{position:relative;z-index:4}   /* sonst legt sich der dunkle Schein der Koenigin ueber „Back“ */
 .ev01-peek .ev01-queen{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:0;z-index:3;pointer-events:none}
 .ev01-peek .cit-cgrid.ev01-three{padding-top:128px}
 .ev01-qpeek{position:absolute;left:50%;top:132px;overflow:visible}
@@ -307,5 +309,69 @@ window.EV01FX_queenPeek = ({w = 156, n = 3} = {}) => { const k = w + '/' + n; if
 @keyframes ev01qh{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.6deg)}}
 @keyframes ev01lid{0%,61%,64%,100%{opacity:0}61.6%,63.4%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ev01-qh,.ev01-lid{animation:none}}`; document.head.appendChild(st); }
+
+/* ======================= „Lay Down a Card": Waage ueber der Kartenwahl =======================
+   Aufruf bei jedem ev2Bind: beim ersten Mal wird gezeichnet, danach werden nur Winkel, Zahlen und Inhalt der Schale nachgezogen (Mitspieler legt etwas hinein).
+   Ueberfahren einer Karte zeigt nur eine Vorschau, am Spielstand aendert sich nichts. Bewegt wird ausschliesslich mit transform und opacity. */
+const SNO = '#f4f9ff', GM = {PY:-78, HF:190, H:95, S:.56};
+const gmTilt = d => 13 * d / (abs(d) + 2.5);
+const gmPost = () => P('M-15 -106H15L19 60H-19Z', H('#6f80a6', '#cfdaec', '#6f80a6'), 4) + P('M-72 82L-54 54H54L72 82Z', V('#c4d0e4', '#6f7fa4'), 4) + P('M-112 106V80H112V106Z', V('#aebcd6', '#56668e'), 4) + [-84, -56, -28, 0, 28, 56, 84].map((x, i) => rn(i, x, 93, .74)).join('') + P('M-114 82Q-98 72 -80 78Q-66 72 -52 80L-50 84Q-80 88 -114 86ZM114 82Q100 73 84 79Q72 74 62 80V84Q90 88 114 86Z', SNO, 2.6);
+const gmBeam = () => beamS() + P('M-198 -8Q-190 -19 -170 -15Q-140 -24 -110 -17Q-84 -25 -56 -19Q-40 -24 -26 -18L-28 -12Q-60 -12 -84 -11Q-112 -6 -136 -9Q-170 -4 -198 -8ZM198 -8Q188 -18 168 -15Q140 -23 112 -17Q84 -25 58 -19Q42 -24 28 -18L30 -12Q62 -12 88 -11Q116 -6 140 -9Q172 -4 198 -8Z', SNO, 2.6);
+const gmBoulder = (b, full) => G(boulder() + (b < full ? G(hole(), 'translate(26 6) scale(.8)') : '') + P('M-78 -80L-44 -116L8 -128L50 -116L80 -78Q70 -66 60 -78Q50 -60 34 -74Q20 -86 6 -70Q-8 -54 -22 -72Q-34 -84 -46 -68Q-60 -58 -66 -72Q-74 -70 -78 -80Z', SNO, 3), `translate(0 2) scale(${f(min(1.02, .58 + .05 * b))})`);
+const gmPlate = () => P('M-110 -30Q-112 -36 -104 -36H104Q112 -36 110 -30L112 24Q112 32 104 32H-104Q-112 32 -112 24Z', V('#55658c', '#323e60'), 4) + P('M-101 -27H-9V23H-101ZM9 -27H101V23H9Z', '#1c2440', 2.6) + L('M-98 -31H98', '#a8b8d6', 2, .5) + [[-105, -31], [105, -31], [-105, 27], [105, 27]].map(([x, y]) => EL(x, y, 3, 3, '#d8a848', 1.8)).join('') + P('M-112 -33Q-100 -45 -82 -39Q-62 -46 -44 -38Q-34 -40 -28 -35Q-50 -31 -70 -33Q-92 -28 -112 -33ZM112 -33Q98 -44 80 -39Q66 -43 56 -36Q82 -31 112 -33Z', SNO, 2.6);
+const gmFrame = (c, a) => P('M-101 -27H-9V23H-101ZM9 -27H101V23H9Z', c, 0, `opacity="${a}"`) + L('M-101 -27H-9V23H-101ZM9 -27H101V23H9Z', c, 3.4);
+const gmItem = (k, i, n) => `<g class="gmi">${G(k === 'purse' ? G(purse(), 'translate(0 -14) scale(.78)') : G(card(CSTO, star(-19, 15, '#dfe8f8')), 'translate(0 -42) scale(.84)'), `translate(${f((i - (n - 1) / 2) * min(54, 112 / max(1, n)))} ${i % 2 ? -4 : 0}) rotate(${n > 1 ? (i - (n - 1) / 2) * 9 : -5})`)}</g>`;
+const gsv = (k, x) => `<svg class="gm-${k}" width="2" height="2">${x}</svg>`;
+const ghosts = {}, ghost = k => ghosts[k] || (ghosts[k] = art(() => { const d = CARDS[k] || {}; return G(cardI({key:k}, CCOL[d.type] || CSTO, star(-19, 15, '#dfe8f8')), 'translate(0 -52) rotate(4) scale(.98)'); }));
+let wgt = {}; const gmWeight = n => wgt[n] || (wgt[n] = (() => { const s = .74 + .085 * n, w = 21 * s, h = 29 * s, t = 11;   // haengt am Haken unter dem Bord, je schwerer desto groesser
+  return `<span class="gm-w"><svg width="64" height="54" viewBox="-32 -4 64 54">${L('M0 -3V6', O, 6.4)}${L('M0 -3V6', '#9aa8c4', 2.8)}${L(`M${f(-7 * s)} ${f(t + 2)}Q${f(-8 * s)} 4 0 4Q${f(8 * s)} 4 ${f(7 * s)} ${f(t + 2)}`, O, 7.4)}${L(`M${f(-7 * s)} ${f(t + 2)}Q${f(-8 * s)} 4 0 4Q${f(8 * s)} 4 ${f(7 * s)} ${f(t + 2)}`, 'var(--wl)', 3.4)}<g class="gm-wb">${P(`M${f(-w * .68)} ${t}H${f(w * .68)}L${f(w)} ${f(t + h - 3)}Q${f(w)} ${f(t + h)} ${f(w - 3)} ${f(t + h)}H${f(3 - w)}Q${f(-w)} ${f(t + h)} ${f(-w)} ${f(t + h - 3)}Z`, 'var(--wm)', 3.2)}${F(`M${f(w * .3)} ${t + 2}H${f(w * .6)}L${f(w - 2.5)} ${f(t + h - 2)}H${f(w * .5)}Z`, 'var(--wd)', .8)}${L(`M${f(-w * .58)} ${t + 3.5}H${f(w * .3)}`, 'var(--wl)', 1.8, .7)}</g><text x="0" y="${f(t + h * .5 + 7.2 * s + .5)}" text-anchor="middle" font-size="${f(21 * s)}" fill="#fff" stroke="${O}" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">${n}</text></svg></span>`; })());
+window.EV01FX_scalesMenu = (W, st) => { const box = W.querySelector('.ev01-sc'); if(!box) return; let m = box._gm;
+  if(!m){ const {PY, HF, H:h, S:s} = GM, pn = (k, inn) => `<div class="gm-p gm-${k}"><div class="gm-sw">${gsv('b', art(() => G(panB(), `translate(0 ${h}) scale(${s})`)))}${inn}${gsv('f', art(() => G(panF(), `translate(0 ${h}) scale(${s})`)))}</div></div>`;
+    box.innerHTML = `<i class="gm-sh"></i><div class="gm-o">${gsv('co', art(gmPost))}${pn('l', gsv('bo', ''))}${pn('r', gsv('it', '') + gsv('gh', ''))}<div class="gm-be">${gsv('bm', art(gmBeam))}</div>${gsv('pl', art(gmPlate))}${gsv('ge', gmFrame('#8af08a', .2))}${gsv('gr', gmFrame('#ff5a48', .2))}<div class="gm-n gm-n1"><small>Boulder</small><b></b></div><div class="gm-n gm-n2"><small>Pan</small><b></b></div></div>`;
+    const q = x => box.querySelector(x); m = box._gm = {be:q('.gm-be'), l:q('.gm-l'), r:q('.gm-r'), bo:q('.gm-bo'), it:q('.gm-it'), gh:q('.gm-gh'), n1:q('.gm-n1 b'), n2:q('.gm-n2 b'), st, hov:null};
+    m.show = () => { const {boulder:b, pan:p} = m.st, v = m.hov, w = v ? v.w : 0, d = b - p - w, a = gmTilt(d) * PI / 180, x = HF * cos(a), y = HF * sin(a);
+      m.be.style.transform = `translateY(${PY}px) rotate(${f(-a * 180 / PI)}deg)`; m.l.style.transform = `translate(${f(-x)}px,${f(PY + y)}px)`; m.r.style.transform = `translate(${f(x)}px,${f(PY - y)}px)`;
+      const t = p + (v ? `<i>+ ${w}</i>` : ''); if(m.t !== t){ m.t = t; m.n2.innerHTML = t; } if(m.b !== b){ m.b = b; m.n1.textContent = b; }
+      box.classList.toggle('eq', !d); box.classList.toggle('over', d < 0);
+      if(v && m.gk !== v.k){ m.gk = v.k; m.gh.innerHTML = G(ghost(v.k), `translate(${m.st.put.length ? 20 : 0} ${h - 1}) scale(${s})`); } m.gh.classList.toggle('on', !!v); m.it.classList.toggle('weg', !!v); };
+    const g = W.querySelector('.cit-cgrid,.ev2-gridkeep'), set = e => { const c = e && e.target.closest && e.target.closest('.ev-card[data-w]'); if((c || null) === (m.el || null)) return; m.el = c; m.hov = c ? {w:+c.dataset.w, k:c.dataset.k} : null; m.show(); };
+    if(g){ g.addEventListener('pointerover', set); g.addEventListener('pointerleave', () => set(null)); } }
+  m.st = st; const {H:h, S:s} = GM, kb = st.boulder + '/' + st.full, kp = st.put.join(), n = st.put.length;
+  if(m.kb !== kb){ m.kb = kb; m.bo.innerHTML = art(() => G(gmBoulder(st.boulder, st.full), `translate(0 ${h}) scale(${s})`)); }
+  if(m.kp !== kp){ const neu = m.kp != null && n > m.n; m.kp = kp; m.n = n; m.gk = null; m.it.innerHTML = art(() => G(st.put.map((k, i) => gmItem(k, i, n)).join(''), `translate(0 ${h}) scale(${s})`)); if(neu) m.it.querySelector('.gmi:last-child').classList.add('neu'); }
+  const need = st.boulder - st.pan; if(m.need !== need){ m.need = need; W.querySelectorAll('.ev-card[data-w]').forEach(e => e.classList.toggle('eq', need > 0 && +e.dataset.w === need)); }
+  m.show(); };
+EV01FX_scalesMenu.weight = gmWeight;
+/* Bord: eine Kachel je Kartenreihe (288 hoch), Bretter in Spielfarben, darunter haengen die Gewichte */
+const gmRow = () => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="330" height="288" viewBox="0 0 330 288"><path d="M0 229H330V244H0Z" fill="#05060e" opacity=".4"/><path d="M-4 212H334V229H-4Z" fill="#8a5c34" stroke="${O}" stroke-width="3.4"/><path d="M0 214H330V218.500H0Z" fill="#b98450"/><path d="M12 223.500H78M104 225H190M214 222.500H300" stroke="#5f3a1e" stroke-width="2" stroke-linecap="round"/><path d="M96 213V229M262 213V229" stroke="${O}" stroke-width="2.600"/><circle cx="88" cy="222" r="2" fill="#3a2414"/><circle cx="104" cy="220" r="2" fill="#3a2414"/><circle cx="254" cy="222" r="2" fill="#3a2414"/><circle cx="270" cy="221" r="2" fill="#3a2414"/><path d="M118 213Q128 206 142 210Q156 205 168 213Q160 219 150 215Q142 222 134 215Q124 218 118 213ZM288 213Q298 207 310 211Q320 208 326 213Q316 219 306 215Q296 219 288 213Z" fill="${SNO}" stroke="${O}" stroke-width="2.200" stroke-linejoin="round"/></svg>`)}")`;
+{ document.getElementById('ev01gmCss')?.remove(); const st = document.createElement('style'); st.id = 'ev01gmCss'; st.textContent = `
+html body #roomScreen .ev01-gsm.evm.evm{background:linear-gradient(rgba(8,10,24,.6) 0,rgba(8,10,24,.24) 236px,rgba(8,10,24,.16) 100%)!important;backdrop-filter:blur(2px) brightness(.82)!important}
+.ev01-gsm .evm-head{align-items:flex-start;position:relative;z-index:2}
+.ev01-gsm .evm-head>div{flex:0 1 372px}.ev01-gsm .evm-head .evx-btn{margin-left:auto}
+.ev01-gsm .evm-head h2{line-height:1.08;text-wrap:balance}
+.ev01-gsm>.evx-note{max-width:350px;line-height:1.35;position:relative;z-index:2}
+.ev01-gsm>.evm-scroll{position:absolute;left:36px;right:36px;top:236px;bottom:0;padding:0 4px}
+.ev01-gsm>.evm-scroll::before{content:'';display:block;position:sticky;top:0;z-index:4;height:13px;margin-bottom:-13px;box-sizing:border-box;border:3px solid ${O};border-radius:4px;background:linear-gradient(#b98450 0 34%,#8a5c34 34%);pointer-events:none}
+.ev01-gsm .cgrid.cgrid{position:relative;gap:0 14px!important;padding:36px 22px 0!important;align-content:flex-start;background:${gmRow()} 0 36px/330px 288px repeat,linear-gradient(rgba(14,18,40,.5),rgba(14,18,40,.5))}
+.ev01-gsm .cgrid::before,.ev01-gsm .cgrid::after{content:'';position:absolute;top:0;bottom:0;left:0;width:17px;box-sizing:border-box;border:3px solid ${O};border-width:0 3px;background:linear-gradient(90deg,#9a6a3c 0 34%,#75492a 34%)}.ev01-gsm .cgrid::after{left:auto;right:0}
+.ev01-gsm .ev-card{height:288px;gap:0}
+.ev01-gsm .ev-card>.evbtns{margin-top:22px}
+.gm-w{display:block;height:0;margin-top:13px;pointer-events:none;--wm:#5a6784;--wl:#b4c0d8;--wd:#39435e}.gm-w svg{display:block;overflow:visible;font-family:'KLilita','Lilita One',sans-serif}
+.ev-card.eq>.gm-w{--wm:#c48a22;--wl:#ffe49a;--wd:#8a5a12}
+.ev01-sc{position:absolute;left:50%;top:146px;width:0;height:0;z-index:1;pointer-events:none}
+.gm-o{position:absolute;transform:scale(.86)}.gm-o svg{position:absolute;left:0;top:0;overflow:visible}
+.gm-sh{position:absolute;left:-380px;top:-170px;width:760px;height:340px;background:radial-gradient(closest-side,rgba(8,10,24,.66),rgba(8,10,24,.5) 55%,rgba(8,10,24,0))}
+.gm-p,.gm-be{position:absolute;left:0;top:0;transition:transform .5s cubic-bezier(.3,1.45,.5,1);will-change:transform}
+.gm-sw{transform-origin:0 0;animation:gmSw 5s ease-in-out infinite}.gm-r .gm-sw{animation-delay:-2.1s;animation-duration:4.3s}
+.gm-gh{opacity:0;transform:translateY(-26px);transition:opacity .16s,transform .26s cubic-bezier(.3,1.3,.5,1)}.gm-gh.on{opacity:1;transform:none}.gm-it{transition:transform .26s}.gm-it.weg{transform:translateX(-13px)}
+.gm-ge,.gm-gr{opacity:0;transition:opacity .2s}.ev01-sc.eq .gm-ge,.ev01-sc.over .gm-gr{opacity:1}
+.gmi.neu{animation:gmIn .5s cubic-bezier(.4,0,.6,1)}
+.gm-n{position:absolute;top:-27px;width:92px;height:50px;text-align:center;color:#e6f6ff;font-family:'KLilita','Lilita One',sans-serif;text-shadow:0 2px 0 ${O},0 0 4px ${O}}.gm-n1{left:-101px}.gm-n2{left:9px}
+.gm-n small{display:block;font:800 11.5px/15px Nunito,Inter,sans-serif;color:#a9bce0;letter-spacing:.4px}
+.gm-n b{display:block;font-weight:400;font-size:32px;line-height:31px;white-space:nowrap}.gm-n i{font-style:normal;margin-left:6px;color:#8ae6ff}
+.ev01-sc.eq .gm-n b,.ev01-sc.eq .gm-n i{color:#a8f59a}.ev01-sc.over .gm-n2 b,.ev01-sc.over .gm-n2 i{color:#ff8a78}
+@keyframes gmSw{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+@keyframes gmIn{0%{opacity:0;transform:translateY(-90px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gm-sw,.gmi.neu{animation:none}.gm-p,.gm-be,.gm-gh,.gm-it{transition:none}}`; document.head.appendChild(st); }
 
 })();

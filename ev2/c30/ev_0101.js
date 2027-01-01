@@ -58,7 +58,7 @@ const refund = h => Math.min(V.refund(), 3 * h.deck.filter(c => !cardD(c).punchC
 const TAKE = {
   'magpie.pick':{title:h => `${h.name}: she wants one of these`, hint:() => `Click the card she may keep. It is removed from your deck, its gems return to your bag. She leaves you ${V.mqPick()} gold.`},
   'portrait.paint':{title:h => `${h.name}: have a card painted`, hint:() => 'Click a card to remove it from your deck. Its gems return to your bag. The biome boss has +5% HP.'},
-  'giantscales.card':{title:h => `${h.name}: lay down a card`, hint:ev => `Boulder ${ev.gs.boulder}, pan ${ev.gs.pan}. Click a card to remove it from your deck. Its gems return to your bag.`, tag:c => `Weighs ${weight(c)}`},
+  'giantscales.card':{title:h => `${h.name}: lay down a card`, hint:ev => `${window.EV01FX_scalesMenu ? '' : `Boulder ${ev.gs.boulder}, pan ${ev.gs.pan}. `}Click a card to remove it from your deck and lay it on the pan. Its gems return to your bag.`, tag:c => `Weighs ${weight(c)}`, scales:1},
   'bureau.file':{title:h => `${h.name}: file Form 12`, hint:() => 'Click a card to remove it from your deck. Its gems return to your bag.'},
 };
 const GEMK = 'magpie.gem';
@@ -129,10 +129,10 @@ EV3_DONE.bureau = once(async ev => { const k = buN(ev); alive().filter(h => ev.b
 { const _ch = ev2ClaimHTML;
   ev2ClaimHTML = function(ev){
     const h = ev2ClaimHero(ev), q = h && pend(ev, h); if(!q) return _ch.apply(this, arguments);
-    const T = TAKE[q.ev01], gem = q.ev01 === GEMK, three = q.ev01 === 'magpie.pick';
+    const T = TAKE[q.ev01], gem = q.ev01 === GEMK, three = q.ev01 === 'magpie.pick', gsm = !gem && T.scales && window.EV01FX_scalesMenu;   // gsm: gezeichnete Waage, Zahlen traegt ev2Bind nach (so baut ein Mitspieler-Zug das Fenster nicht neu auf)
     const body = gem ? `<div class="cit-gems"><div class="cit-grow">${sortGems(mqGems(h)).map(g => `<button class="cit-gbtn b-no" data-g="${g.id}">${gemTileHTML(g)}<small>${MQ_GEM[g.tier]} gold per fight, <b>${MQ_GEM[g.tier] * MQ_FIGHTS}</b> in total</small></button>`).join('')}</div></div>` : `<div class="cgrid cit-cgrid${three ? ' ev01-three' : ''}" data-h="${h.id}"></div>`;
-    return `<div class="evm ev2-claim cit-claim ev01-claim${three ? ' ev01-peek' : ''}"><div class="evm-head"><div><div class="evx-kicker">${EV2[ev.type].name}</div><h2>${gem ? `${h.name}: offer a gem` : T.title(h)}</h2></div><button class="evx-btn" id="citBack">Back</button></div>
-      <p class="evx-note">${gem ? `Click a gem to give it to her. She brings you gold after each of your next ${MQ_FIGHTS} fights.` : T.hint(ev)}</p>${three && window.EV01FX_queenPeek ? `<div class="ev01-queen">${window.EV01FX_queenPeek()}</div>` : ''}<div class="evm-scroll">${body}</div></div>`; };
+    return `<div class="evm ev2-claim cit-claim ev01-claim${three ? ' ev01-peek' : gsm ? ' ev01-gsm' : ''}"><div class="evm-head"><div><div class="evx-kicker">${EV2[ev.type].name}</div><h2>${gem ? `${h.name}: offer a gem` : T.title(h)}</h2></div><button class="evx-btn b-sec" id="citBack">Back</button></div>
+      <p class="evx-note">${gem ? `Click a gem to give it to her. She brings you gold after each of your next ${MQ_FIGHTS} fights.` : T.hint(ev)}</p>${three && window.EV01FX_queenPeek ? `<div class="ev01-queen">${window.EV01FX_queenPeek()}</div>` : gsm ? '<div class="ev01-sc"></div>' : ''}<div class="evm-scroll">${body}</div></div>`; };
   const _bd = ev2Bind;
   ev2Bind = function(ev){
     const r = _bd.apply(this, arguments);
@@ -141,13 +141,15 @@ EV3_DONE.bureau = once(async ev => { const k = buN(ev); alive().filter(h => ev.b
       const send = o => { if(!busy()) dispatch({t:'ev', h:h.id, ...o}); };
       const bk = roomScreen.querySelector('.ev01-claim #citBack'); if(bk) bk.onclick = () => send({op:'citBack'});
       roomScreen.querySelectorAll('.ev01-claim .cit-gbtn').forEach(b => b.onclick = () => send({op:'ev01', gem:+b.dataset.g}));
-      const grid = roomScreen.querySelector('.ev01-claim .cit-cgrid'); if(!grid) return r; grid.innerHTML = '';
+      const gsm = roomScreen.querySelector('.ev01-gsm'), gsUp = () => gsm && window.EV01FX_scalesMenu(gsm, {boulder:ev.gs.boulder, full:2 * ev.gs.n + 1, pan:ev.gs.pan, put:ev.gs.put.map(i => ev.picks[i] === 'purse' ? 'purse' : 'card')});
+      const grid = roomScreen.querySelector('.ev01-claim .cit-cgrid'); if(!grid){ gsUp(); return r; } grid.innerHTML = '';
       const T = TAKE[q.ev01], L = q.ids ? q.ids.map(i => h.deck.find(c => c.id === i)).filter(Boolean) : sortCards(h.deck);
       L.forEach(card => { const ok = cutOk(h, card), w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(card); w.appendChild(el);
         if(ok){ el.classList.add('pickable'); el.onclick = () => send({op:'ev01', card:card.id}); } else el.style.opacity = .45;
+        if(gsm && ok){ w.dataset.w = weight(card); w.dataset.k = card.key; w.insertAdjacentHTML('beforeend', window.EV01FX_scalesMenu.weight(weight(card))); grid.appendChild(w); return; }
         const t = ok ? (T.tag ? T.tag(card) : '') : 'Cannot be removed'; if(t) w.insertAdjacentHTML('beforeend', `<div class="evbtns"><span class="keys ev01-tag">${t}</span></div>`);
         grid.appendChild(w); });
-      grid.querySelectorAll('.card').forEach(x => { try { fitCardDesc(x); } catch(e){} });
+      grid.querySelectorAll('.card').forEach(x => { try { fitCardDesc(x); } catch(e){} }); gsUp();
     } catch(x){ console.error('ev0101 bind', x); }
     return r; }; }
 
@@ -196,5 +198,5 @@ Object.assign(EVL_TABLE, {'magpie/pick':['nnr'], 'magpie/gem':['brn'], 'magpie/r
 .ev01-peek .cit-cgrid.ev01-three{display:flex;justify-content:center;gap:34px;padding-top:34px}
 .ev01-claim .cit-gems{padding-top:14px}
 .ev01-peek .ev01-queen{position:absolute;right:0;bottom:0;pointer-events:none}`; document.head.appendChild(st); }
-window.EV0101 = {V, MQ_GEM, weight, galPct, buN, sync};
+window.EV0101 = {alive, N, pct, fx, cut, cutOk, gold, hp, mqGems, V, MQ_GEM, weight, galPct, buN, sync};
 })();
