@@ -235,6 +235,7 @@ Nach s4 und s5 noch einmal je zwei Thema-Skins, also sieben pro Held. „Qualit�
 | Thornwarden s6 | Hedge Knight (Igelritter) | Auf Wunsch des Nutzers (01.01.2027) statt „The Nine-Fifteen“ (s4, gelöscht). Stachelkranz und Stachelmantel, Kastanienhülle als Schulter, Eichel als Hammer, Baumscheibe mit Ahornblatt als Schild. Eigene Spuren: `br` Stacheln, `ap` Apfel, `bl` Blatt, `ku`/`kr`/`kh`/`gs` Einrollen im Tod (4,4 s), `sl` Schild lehnt sich an. Augenpunkte `[65.8, 31] [85.6, 30.6]`. Unabhängig geprüft: Standbild 4,85, Bewegung 4,81. Auf Wunsch nur eine Kastanie in der Schale |
 | Pop Idol s8 | Not Radio Friendly (Punkrock-Girl) | Unabhängig geprüft: Standbild 4,83, Bewegung 4,81. Mikrostativ, Publikum im Tod, Spraydose in der Ruhe. Linker Ellbogen schwingt beim Start einiger Angriffe in 1 bis 2 Bildern durch |
 | Plaguedoctor s2 | Tiki Toucan | Blumenkette auf Wunsch verlängert (reicht beidseitig bis unter den Kopf) |
+| Soulforger s8, s9, s10 | The Quiet Edge / Night Shift 2199 / Mother of Anvils | Wunsch des Nutzers (01.01.2027): zwei andere Themen und ein Fantasy-Thema. Schwertschmiedin mit Fuchsgeist, Neon-Mechanikerin, Drachenschmiedin mit kleinem Drachen auf dem Amboss (offenes rotes Haar, vom Nutzer gewählte Frisur A). Unabhängig geprüft (Standbild/Bewegung): s8 4,84/4,81, s9 4,82/4,83, s10 4,81/4,82. s10 hat einen eigenen Angriffssatz `FIG.atk` (Drache duckt sich bei hot und area). Gemeinsame Hilfen (`bau`, `skin`) erweitert, s2 und s3 pixelgleich geprüft |
 <!-- neue Standzeilen hier -->
 
 ## Auftrag an jeden Zeichner
