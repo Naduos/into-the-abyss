@@ -906,17 +906,14 @@ try { const sp = SPECS.eldritch.find(x => x.id === 'tidecaller'); if(sp && !/50%
 { const _sm = summonMinion; summonMinion = async function(leader, kind){
     if(PREVIEW || gxOff() || FASTFWD) return _sm.apply(this, arguments);
     const side = document.getElementById('enemySide'); if(!side) return _sm.apply(this, arguments);
-    const kids0 = [...side.children], off0 = new Map(kids0.map(x => [x, x.offsetLeft])), z0 = parseFloat(side.style.scale) || 1;
+    const alt = new Set(side.children);
     const p = _sm.apply(this, arguments);                                    // fügt synchron ein, wartet dann
-    const nu = [...side.children].find(x => !off0.has(x));
+    const nu = [...side.children].find(x => !alt.has(x));
     if(!nu) return p;
     nu.classList.remove('summoned');
-    try { fitEnemySide(); } catch(e){}
-    { const g = S.enemies.find(o => o.el === nu); if(g) try { RFX.summon(g, kind, leader); } catch(e){ console.warn('rfx', e); } }      // vor dem Zusammenrücken vermessen
-    const z1 = parseFloat(side.style.scale) || 1, D = 620, EZ = 'cubic-bezier(.33,.9,.32,1)';
-    if(Math.abs(z1 - z0) > .001) side.animate([{scale:String(z0)}, {scale:String(z1)}], {duration:D, easing:EZ});
-    for(const x of kids0){ if(!x.isConnected) continue; const dx = off0.get(x) - x.offsetLeft; if(Math.abs(dx) < 1) continue;
-      x.animate([{translate:`${dx}px 0`}, {translate:'0 0'}], {duration:D, easing:EZ}); }
+    let los = null; try { los = fgRowFit(true); } catch(e){}                  // Endlage rechnen, aber erst nach dem Vermessen des Portals losfahren (fieldgap.js)
+    { const g = S.enemies.find(o => o.el === nu); if(g) try { RFX.summon(g, kind, leader); } catch(e){ console.warn('rfx', e); } }
+    if(los) los();
     await p; await sleep(650);
   }; }
 /* 30.11. nachts */
@@ -1060,35 +1057,28 @@ try { STATUS_LABEL.regrowHeal = 'Regrowth'; RADIUS_NO_KEYS.add('regrowHeal'); } 
 /* Tote/geflohene Gegner belegen nach ihrer Todesanimation keinen Platz mehr (sonst wuchs die Reihe mit jedem
    Beschwören, die Seite schrumpfte und der Beschwörer rutschte nach hinten). Rein optisch, kein Spielzustand. */
 const c3IsGone = el => el.classList.contains('dead') || el.classList.contains('fled');
-function c3FitLoop(ms){ const t1 = performance.now() + ms; const tick = () => { try { fitEnemySide(); } catch(e){} if(performance.now() < t1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+/* 01.01.: dicht aufeinanderfolgende Tode klappen gemeinsam weg, die Reihe schliesst sich in einer einzigen Bewegung (fieldgap.js) */
+const C3_COL = new Map(); let c3ColT = 0;
+function c3ColArm(){ clearTimeout(c3ColT); c3ColT = 0; if(!C3_COL.size) return; const n = performance.now(), L = [...C3_COL.values()], first = Math.min(...L), last = Math.max(...L);
+  c3ColT = setTimeout(c3ColRun, Math.max(0, Math.min(last, first + 900) - n)); }
+function c3ColRun(){ c3ColT = 0; const n = performance.now() + 5; let any = 0;
+  for(const [el, t] of [...C3_COL]){ if(t > n) continue; C3_COL.delete(el); el._c3col = 0; const side = el.parentElement;
+    if(!el.isConnected || !side || side.id !== 'enemySide' || !c3IsGone(el) || el.classList.contains('c3gone')) continue;
+    if(side.classList.contains('joined') || !alive().length) continue;      // zusammengesetzte Bosse / Sieg: Szene ruhig lassen
+    el.classList.add('c3gone'); any = 1; }
+  if(any) try { fitEnemySide(); } catch(e){}
+  c3ColArm(); }
 function c3Collapse(el, delay){
   const side = el.parentElement; if(!side || side.id !== 'enemySide' || el._c3col || el.classList.contains('c3gone')) return;
-  el._c3col = setTimeout(() => {
-    el._c3col = 0;
-    if(!el.isConnected || el.parentElement !== side || !c3IsGone(el) || el.classList.contains('c3gone')) return;
-    if(side.classList.contains('joined') || !alive().length) return;      // zusammengesetzte Bosse / Sieg: Szene ruhig lassen
-    if(PREVIEW || FASTFWD || gxOff() || document.hidden){ el.classList.add('c3gone'); try { fitEnemySide(); } catch(e){} return; }
-    const gap = parseFloat(getComputedStyle(side).columnGap) || 0, w = el.offsetWidth, D = 480;
-    const a = el.animate([{width:w + 'px', minWidth:'0px', marginRight:'0px'}, {width:'0px', minWidth:'0px', marginRight:-gap + 'px'}], {duration:D, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
-    el._c3anim = a; c3FitLoop(D + 60);
-    a.finished.then(() => { if(el._c3anim !== a) return; el._c3anim = null; if(c3IsGone(el)) el.classList.add('c3gone'); a.cancel(); try { fitEnemySide(); } catch(e){} }, () => {});
-  }, delay == null ? 700 : delay);                                                                 // .dead/.fled blenden in 0,6 s aus
+  el._c3col = 1; C3_COL.set(el, performance.now() + (delay == null ? 700 : delay)); c3ColArm();   // .dead/.fled blenden in 0,6 s aus
 }
 function c3Restore(el){
-  if(el._c3col){ clearTimeout(el._c3col); el._c3col = 0; }
-  const a = el._c3anim; if(a){ el._c3anim = null; a.cancel(); }
+  if(el._c3col){ el._c3col = 0; C3_COL.delete(el); c3ColArm(); }
   if(!el.classList.contains('c3gone')) return;
-  el.classList.remove('c3gone');                                           // wiederbelebt: weich zurück in die Reihe
-  const side = el.parentElement, gap = side ? parseFloat(getComputedStyle(side).columnGap) || 0 : 0, w = el.offsetWidth;
-  if(!(PREVIEW || FASTFWD || gxOff())){ el.animate([{width:'0px', minWidth:'0px', marginRight:-gap + 'px'}, {width:w + 'px', minWidth:'0px', marginRight:'0px'}], {duration:420, easing:'cubic-bezier(.4,0,.2,1)'}); c3FitLoop(480); }
-  else try { fitEnemySide(); } catch(e){}
+  el.classList.remove('c3gone'); try { fitEnemySide(); } catch(e){}         // wiederbelebt: zurück in die Reihe
 }
-{ const _fes = fitEnemySide; fitEnemySide = function(){                 // nur sichtbare, nicht weggeklappte Einheiten zählen
-    const side = document.getElementById('enemySide'); if(!side || PREVIEW) return;
-    [...side.children].forEach(x => { if(x.classList.contains('c3gone') && !c3IsGone(x)) c3Restore(x); });
-    return _fes.apply(this, arguments); }; }
 setTimeout(() => { const side = document.getElementById('enemySide'); if(!side) return;
   new MutationObserver(ms => { for(const m of ms){ const t = m.target; if(t.parentElement !== side || !t.classList || !t.classList.contains('unit')) continue;
-      if(c3IsGone(t)) c3Collapse(t); else if(t._c3col || t._c3anim || t.classList.contains('c3gone')) c3Restore(t); } })
+      if(c3IsGone(t)) c3Collapse(t); else if(t._c3col || t.classList.contains('c3gone')) c3Restore(t); } })
     .observe(side, {attributes:true, attributeFilter:['class'], subtree:true});
-  new MutationObserver(() => requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} })).observe(side, {childList:true}); }, 0);
+  new MutationObserver(() => { try { fitEnemySide(); } catch(e){} }).observe(side, {childList:true}); }, 0);   // sofort, noch vor dem ersten Bild

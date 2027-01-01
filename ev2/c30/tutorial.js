@@ -37,7 +37,7 @@ const cardEl = k => cardEls().find(el => el._card.key === k) || null;
 const bannerUp = () => { const b = document.getElementById('banner'); return !!(b && b.classList.contains('show') && parseFloat(getComputedStyle(b).opacity) > .05); };
 const now = () => performance.now();
 /* Gegnerreihe rueckt nach einem Tod zusammen (c3Collapse: Wartezeit + Breiten-Animation): solange gilt die Lage nicht als ruhig, sonst wandern Absichten unter eine schon eingefrorene Blase */
-const rowSettling = () => [...document.querySelectorAll('#enemySide .unit')].some(e => e._c3col || e._c3anim);
+const rowSettling = () => fgMoving() || [...document.querySelectorAll('#enemySide .unit')].some(e => e._c3col);
 function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !((typeof DRAG !== 'undefined' && DRAG.active)) && !rowSettling(); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
 const hl = html => { try { return hsPassiveColor(html); } catch(e){ return html; } };
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));

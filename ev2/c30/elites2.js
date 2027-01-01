@@ -423,20 +423,22 @@ const elStrike = (e, h, v) => { const b0 = h.block; const tot = dealDamage(h, v)
   try { if(h.status.thorns && !e.dead){ plThornFx(h, e); c3ThornDmg(h, e, plThornDmg(h)); } } catch(x){}
   if(e.hp <= 0 && !e.dead) killEnemy(e); return tot; };
 /* Nutzer 05.12.: echter Djinn und Mirages erscheinen gleichzeitig, schweben synchron (nur Optik, kein Spielzustand) */
-{ const st = document.createElement('style'); st.textContent = '.unit.mdPuff{animation:mdPuff .7s ease-out both !important}@keyframes mdPuff{0%,35%{opacity:0;filter:blur(6px)}100%{opacity:1;filter:none}}'; document.head.appendChild(st); }
+{ const st = document.createElement('style'); st.textContent = '.unit.mdPuff{animation:mdPuff .7s ease-out backwards !important}@keyframes mdPuff{0%,35%{opacity:0;filter:blur(6px)}100%{opacity:1;filter:none}}.unit.mdAus{animation:mdAus .32s ease-in forwards !important}@keyframes mdAus{from{opacity:1}to{opacity:0;filter:blur(5px)}}'; document.head.appendChild(st);
+  document.addEventListener('animationend', ev => { if(ev.animationName === 'mdPuff') ev.target.classList.remove('mdPuff'); }, true); }   // 01.01.: sonst hielt die Animation die Deckkraft fest und getroffene Trugbilder blieben bis zum Zusammenruecken voll sichtbar
 function mdSync(){ if(PREVIEW) return; try {
-  const els = (S.enemies || []).filter(x => x.elk === 'miragedjinn' && !x.dead && x.el).map(x => x.el);
-  els.forEach(el => { el.style.opacity = ''; el.classList.remove('mdPuff'); void el.offsetWidth; el.classList.add('mdPuff'); });
+  const els = (S.enemies || []).filter(x => x.elk === 'miragedjinn' && !x.dead && x.el).map(x => x.el); if(!els.length) return;
+  els.forEach(el => { el.style.opacity = ''; el.classList.remove('mdPuff', 'mdAus', 'summoned'); }); void els[0].offsetWidth; els.forEach(el => el.classList.add('mdPuff'));
   requestAnimationFrame(() => els.forEach(el => { try { el.getAnimations({subtree:true}).forEach(a => { if(a.animationName !== 'mdPuff') a.currentTime = 0; }); } catch(x){} }));
 } catch(x){} }
-window.mdSync = mdSync;   // auch vom startFight-Aufsatz unten (ausserhalb dieser Huelle) genutzt
+window.mdSync = mdSync;   // auch beim Kampfbeginn (spawnEnemies, ausserhalb dieser Huelle) genutzt
 const doShimmer = async e => {
   const olds = S.enemies.filter(o => o.mirage && !o.dead); olds.forEach(m => { m.hp = 0; killEnemy(m); });
-  /* Nutzer 10.12.: erst alte Mirages ganz weg (Reihe schliesst sich), dann neue hin, damit die Reihe nicht kurz auf 7 Einheiten schrumpft (nur Darstellung) */
-  if(!PREVIEW && !FASTFWD && olds.length && !document.hidden){ try {
-    const els = olds.map(m => m.el).filter(Boolean); els.forEach(el => { el.classList.add('dead'); try { c3Collapse(el, 120); } catch(x){} });
-    const t0 = performance.now(); while(performance.now() - t0 < 1400 && els.some(el => el.isConnected && !el.classList.contains('c3gone'))) await sleep(40);
+  /* 01.01.: alle Djinns loesen sich gemeinsam auf, unsichtbar werden alte Mirages gegen neue getauscht, dann erscheinen alle gemeinsam. Die Reihe schliesst sich dazwischen nicht
+     (vorher wuchs sie auf volle Groesse, der echte Djinn stand allein da, verschwand schlagartig, dann schrumpfte alles wieder). Nur Darstellung. */
+  if(!PREVIEW && !FASTFWD && !document.hidden){ try {
+    [...olds, e].forEach(m => m.el && m.el.classList.add('mdAus')); const t0 = performance.now(); while(performance.now() - t0 < 330) await sleep(40);
   } catch(x){} }
+  if(!PREVIEW) olds.forEach(m => m.el && m.el.classList.add('dead', 'c3gone'));
   const n = Math.min(1 + Math.floor(NH() / 2) + (hardOn() ? 1 : 0), Math.max(0, MAX_ENEMIES - alive().length));
   for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; if(typeof nmShamCopy === 'function') nmShamCopy(m, e); addUnit(m, e); }
   const grp = S.enemies.filter(x => x.elk === 'miragedjinn' && !x.dead), slots = grp.map(x => S.enemies.indexOf(x)), sh = shuffle(grp.slice());
@@ -568,7 +570,9 @@ window.EL_NOTES = {
         if(!L.length && document.querySelector('.unit.enemy .dmgprev')){ const hs = u.el.querySelector('.hudstack'); if(hs){ const x = document.createElement('div'); x.className = 'incoming dmgprev'; hs.appendChild(x); L = [x]; } }
         L.forEach(x => { x.classList.remove('lethal', 'broken', 'healprev', 'selfhurt'); x.innerHTML = '<b>?</b>'; x.dataset.tip = 'Hidden among Mirages'; }); } } catch(x){}
     return r; }; }
-{ const _sfMd = startFight; startFight = async function(){ const r = await _sfMd.apply(this, arguments); try { if((S.enemies || []).some(x => x.elk === 'miragedjinn')) mdSync(); } catch(x){} return r; }; }
+/* 01.01.: der gemeinsame Auftritt beginnt, sobald die Reihe steht (Mikrotask nach dem Aufbau in startFight). Vorher kam er erst nach dem Rundenbeginn: die Djinns standen schon
+   ueber eine Sekunde da, verschwanden und erschienen neu. */
+{ const _seMd = spawnEnemies; spawnEnemies = function(){ const r = _seMd.apply(this, arguments); try { if(!PREVIEW && r && r.list && r.list.some(x => x.elk === 'miragedjinn')) queueMicrotask(mdSync); } catch(x){} return r; }; }
 /* 06.12.: Rally-Strength, die ein allein stehender Gegner VOR seinem eigenen Angriff auf sich legt (Scarab Queen „Royal Mandible“,
    Taktiker „Battle Cry“), zählt in Intent und Schadensvorschau schon mit (vorher 1 zu wenig angezeigt). Nur Anzeige, Zustand bleibt gleich. */
 const c3RallySelf = e => { const it = e && e.intent; if(!it || e.dead) return 0; const L = alive(); let r = 0;
