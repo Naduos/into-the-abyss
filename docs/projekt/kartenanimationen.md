@@ -778,7 +778,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Stare Down | ko_focus | Uncommon | 4,8 | vorn | Kopf vor, Blick starr: sein Schatten wird schmal, aus den Augen fällt das Zielkreuz auf den Gegner und rastet ein |  |
 | Your Mate Too! | ko_mate | Uncommon | 4,8 | vorn | ein Schlag, drei Fäuste: der Hieb platzt auf und schießt auf jeden Kumpel einzeln los |  |
 | Preparation | ko_prep | Uncommon | 4,7 | geteilt | setzt sich auf den Hocker in der Pause, Handtuch um den Hals, Wasser über den Kopf, Atem geht |  |
-| Showboat | ko_showboat | Uncommon | 4,8 | geteilt | Ali-Shuffle: die Füße fliegen, der rechte Arm dreht das Schaufelrad, Wellen schäumen um die Stiefel |  |
+| Showboat | ko_showboat | Rare | 4,8 | geteilt | Ali-Shuffle: die Füße fliegen, der rechte Arm dreht das Schaufelrad, Wellen schäumen um die Stiefel |  |
 | Thick Skin | ko_skin | Uncommon | 4,8 | vorn | verschränkt die Arme, ein Pfeil trifft die nackte Brust und zerbricht wie ein Zahnstocher |  |
 | Standing Strong | ko_standing | Uncommon | 4,8 | geteilt | stampft sich auf einen Felssockel und stemmt sich in einen Orkan: Böen, Bretter und Blätter jagen an ihm vorbei, er rückt keinen Fingerbreit |  |
 | I Am Strong | ko_strong | Uncommon | 4,8 | geteilt | reißt eine Langhantel vom Boden über den Kopf, die Knie zittern, dann steht er |  |
@@ -794,7 +794,7 @@ Bestehende eigene Angriffe bleiben: sf_anvilstrike, sf_strikewhilehot, sf_overfo
 | Hit Me Baby | ko_hitme | Rare | 4,8 | vorn | zeigt aufs Kinn, breitet die Arme aus, kassiert die Riesenfaust und lacht: die Faust ist platt |  |
 | Quick Jab | ko_jab | Rare | 4,7 | vorn | drei Geraden so schnell, daß die Fäuste wie ein Fächer in der Luft stehen |  |
 | Tough as Nails | ko_nails | Rare | 4,8 | vorn | Eisennägel schieben sich aus dem Handschuh, eine graue Faust prallt drauf, die Nägel verbiegen, sein Herz lacht |  |
-| Battle Tactics | ko_tactics | Rare | 4,8 | geteilt | die Kreidetafel klappt auf, er zeigt drauf: Kreuz, Pfeil, Treffer, alles nach Plan |  |
+| Battle Tactics | ko_tactics | Legendary | 4,8 | geteilt | die Kreidetafel klappt auf, er zeigt drauf: Kreuz, Pfeil, Treffer, alles nach Plan |  |
 | Transfer | ko_transfer | Rare | 4,8 | geteilt | der rechte Handschuh ist prall und glüht; er presst, und die ganze Kraft wandert über die Schultern in den linken, der zur stählernen Riesenfaust anschwillt |  |
 | Turtle Up | ko_turtle | Rare | 4,7 | geteilt | duckt sich tief zusammen, der Panzer klappt über ihn, zwei Schläge kullern ab, dann lugt er heraus |  |
 | Come At Me | comeatme | Epic | 4,8 | vorn | breitet die Arme aus, und rund um ihn fahren Igelstacheln auf: wer zuschlägt, tut sich selbst weh |  |
@@ -1933,13 +1933,13 @@ Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten
 | I Am Strong | ko_strong | Skill | Uncommon | nein |
 | Preparation | ko_prep | Skill | Uncommon | nein |
 | Ringside Roar | sf_gift_ko_off | Skill | Uncommon | nein |
-| Showboat | ko_showboat | Skill | Uncommon | nein |
+| Showboat | ko_showboat | Skill | Rare | nein |
 | Standing Strong | ko_standing | Skill | Uncommon | nein |
 | Stare Down | ko_focus | Skill | Uncommon | nein |
 | Taped Up | sf_gift_ko_def | Skill | Uncommon | nein |
 | Thick Skin | ko_skin | Power | Uncommon | nein |
 | Your Mate Too! | ko_mate | Power | Uncommon | nein |
-| Battle Tactics | ko_tactics | Skill | Rare | nein |
+| Battle Tactics | ko_tactics | Skill | Legendary | nein |
 | Feint | ko_feint | Skill | Rare | nein |
 | Hard Choice | ko_hard | Skill | Rare | nein |
 | Hit Me Baby | ko_hitme | Skill | Rare | nein |
