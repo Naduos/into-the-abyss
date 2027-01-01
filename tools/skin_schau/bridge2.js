@@ -2,7 +2,8 @@
    Formen: <spec>_s2 ersetzt <spec>, <spec>_s2_wrath ersetzt <spec>_wrath usw. */
 {
 const FIG = HR6.FIG, ALT = {}, SATZ = {}, tell = m => parent.postMessage({kv:1, ...m}, '*'), ruh = ms => new Promise(r => setTimeout(r, ms)); let an = {};
-const neu = (k, f) => { const g = {...f, key:k}; for(const q of ['_hd', '_fc', '_bk', '_hq', 'html']) delete g[q]; HR_ART[k] = HR6.reg(g);
+const neu = (k, f) => { const g = {...f, key:k}; if(g._hs){ g.solve = g._hs; delete g._hs; }   // die Angriffshaltung des Originals abnehmen: unten kommt die des getragenen Satzes dran, genau einmal
+  for(const q of ['_hd', '_fc', '_bk', '_hq', 'html']) delete g[q]; HR_ART[k] = HR6.reg(g);
   const S = typeof HATK === 'object' && HATK.SPEC[Object.keys(HATK.SPEC).find(s => k === s || k.startsWith(s + '_'))], n = HR6.FIG[k]; if(S && S.solve && !n._hs){ n._hs = n.solve; n.solve = c => { const T = n._hs(c); S.solve(T, c); return T; }; } };   // eigene Haltung der Angriffe (HATK.reg) gilt auch fuer den Skin
 function wear(spec, skin){ if((an[spec] || '') === skin) return false; an[spec] = skin; const base = Object.keys(FIG).filter(k => (k === spec || k.startsWith(spec + '_')) && !/_s\d/.test(k));
   if(typeof HATK === 'object' && HATK.SPEC[spec]){ const a = (FIG[skin] || {}).atk, o = SATZ[spec] ??= HATK.SPEC[spec]; HATK.SPEC[spec] = a ? a(o) : o; }   // Skin mit eigener Waffe (Gewehr statt Bogen) bringt seinen Angriffssatz mit
