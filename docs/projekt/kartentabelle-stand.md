@@ -2,6 +2,10 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 01.01.2027
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
+- Export aus 0.9.41 (1257 Karten, 48 Gifts, 31 Blätter) gleich der Referenz vom 31.12.; Tabelle seit dem Abgleich vom 31.12. nicht bearbeitet (Änderungsdatum in Drive). Nichts angeglichen.
+
 ## Abgleich 31.12.2026
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12. Tabelle seit 27.12. nicht bearbeitet (Änderungsdatum in Drive), übrige Seiten daher gleich.
 - 24 Zellen beim Knockout Champion an 0.9.40 angeglichen: Battle Tactics, Hit Me Baby, Turtle Up, I Knock You Out, Passiv.
