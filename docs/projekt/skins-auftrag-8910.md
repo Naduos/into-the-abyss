@@ -73,3 +73,6 @@ Ballon und Kapuze; Teddy mit Hut; Skelettschreck und Eichhörnchen am Lichtschal
 Der Zeichner nennt seine eigene Note, die drei schwächsten Stellen und was er daran noch versucht hat. Danach bewertet jemand, der nicht gezeichnet hat und die Note nicht kennt, nur nach den Bildern. Es zählt die niedrigste der drei Noten (Zeichner, Prüfer, Auftraggeber). Unter 4,9 geht es zurück. Erreicht ein Skin 4,9 nach mehreren Runden nicht, wird das Motiv neu entworfen und nicht die Note angehoben.
 
 Schon vergebene Pointen: siehe `bilder/skins/*/s*_tod.png`.
+
+### Klangnamen
+In `ev` nur Namen verwenden, die es in `ev2/c30/hero_rev/snd.js` gibt, unbekannte bleiben einfach stumm. Prüfung: `python3 tools/skin_schau/klang.py` (keine Ausgabe = alles da).
