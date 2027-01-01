@@ -1,14 +1,13 @@
 /* ===== Klassen-Erfolge 3 bis 5 je Subklasse (22.12., neu geordnet 01.01.2027) =====
    3. nmc_<spec>  Sieg auf Hard (Nightmare zaehlt mit)      -> animiertes Profil-Icon (COSM_CLS in cosm_cls_art.js). ID bleibt wegen der Spielstaende.
    4. nmw_<spec>  Sieg auf Nightmare                        -> Skin
-   5. nmh_<spec>  versteckt, nur auf Nightmare, breite Kachel -> Skin. Bedingung in CLS_HID; ohne Eintrag bleibt der Erfolg gesperrt.
+   5. nmh_<spec>  versteckt, nur auf Nightmare, breite Kachel -> Skin. Bedingung in CLS_HID (cls_hidden.js); ohne Eintrag bleibt der Erfolg gesperrt.
    Die Skins stehen nur in SKIN_LIST (skins_list.js): {key:'barbarian_s1', unlock:{ach:'nmw_barbarian'}}; der Belohnungstext liest sie von dort.
    Im Koop zaehlt jeder nur seine eigenen Helden. Fruehere Siege werden beim Start nachgetragen. Neue Subklasse: Eintrag in COSM_CLS, CLS_NMW und CLS_HID (tests/cosm_cls_t.py meldet fehlende). */
 const clsAchId = k => 'nmc_' + k;
 const CLS_NMW = {templar:'Thorns in the Dark', barbarian:'Rage Against the Night', gladiator:'Last One Standing', elemental:'Trial by Every Element', druid:'Where Wild Things Wake', celestial:'Halo in Hell', thief:'Stole the Night', assassin:'What the Dark Fears',
   deathbringer:'The Only Cure', deadeye:'Eyes Open in the Dark', stormweaver:'Thunder at Midnight', rift:'A Door Out of Nowhere', knockout:'Down Goes the Nightmare', drunkmaster:'Sleep It Off', nightfighter:'King of the Night Shift', chainweaver:'Ties That Hold',
   runebinder:'Written in Stone', soulforger:'Forged in the Dark', acolyte:'A Voice from the Deep', dreamweaver:'No Rest for the Dreamless', tidecaller:'High Tide at Midnight', melody:'Lullaby for a Nightmare', dissrapper:'Mic Drop at Midnight', popidol:'The Show Must Go On'};
-const CLS_HID = {};   // spec: {name:'…', on:['fightEnd'], check:(e, d, c) => …}   Nightmare und eigener Held werden unten fuer alle geprueft
 const clsSkinOf = id => typeof SKIN_LIST === 'undefined' ? null : SKIN_LIST.find(s => s.unlock && s.unlock.ach === id) || null;
 const clsSkinDef = e => { const sp = e.key.replace(/_s\d+$/, ''); return skinsOf(sp).find(s => s.key === e.key) || null; };
 for(const k in COSM_CLS){ const I = COSM_CLS[k], sp = achSpecName(k), H = CLS_HID[k];

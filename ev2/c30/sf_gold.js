@@ -193,7 +193,7 @@ const kingOn = e => !!(e && !e.hero && !e.dead && !e.boss && !e.elite && (e.stat
       const group = type === 'aoe' ? others : [pick(others)];
       let v = Math.max(1, Math.round(attackValue(e, it.dmg) * mul));
       retrigger(e.el, 'lunge'); await sleep(160);
-      for(const t of group){ if(t.dead) continue; const dealt = dealDamage(t, v); floatText(t, String(dealt), 'dmg'); updateUnit(t); if(t.hp <= 0) killEnemy(t); }
+      for(const t of group){ if(t.dead) continue; const dealt = dealDamage(t, v); floatText(t, String(dealt), 'dmg'); updateUnit(t); if(t.hp <= 0) killEnemy(t); if(t.dead && window.clsHidKing) clsHidKing(); }
       await sleep(260); }
   }; }
 { const _ih = intentHTML; intentHTML = function(e){ const r = _ih.apply(this, arguments);

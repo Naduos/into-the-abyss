@@ -6,7 +6,7 @@
    Abweichungen von den Spielbegriffen siehe Bericht (Gladiator ohne "Crowd" -> Counterstrike; Acolyte ohne "Void" -> Corruption; Storm: 5 verschiedene Gegner;
    Melody: alle 3 Melodien; Drunk: Poison + Burn). Kein `reward` (Belohnungen kommen spaeter). */
 { // eigener Block: keine globalen Namen
-const ACHB = {fid:0, round:-1, hb:{}, el:{}, sp:{}, sc:{}, cw:{}, wr:new Set(), sd:{}, bs:{}, trap:{}, lr:{}, dr:{}, nm:{}, mel:{}, diss:{}, spot:{}, spotSeen:new Set(),
+const ACHB = {fid:0, round:-1, hb:{}, sp:{}, sc:{}, cw:{}, wr:new Set(), sd:{}, bs:{}, trap:{}, lr:{}, dr:{}, nm:{}, mel:{}, diss:{}, spot:{}, spotSeen:new Set(),
   atk:false, playing:{}, corr:{}, dice:{}, dirty:false, nextT:0, seeded:false};
 const bOn = () => { try { return ACH_DEFS.length > 0 && !achOff(); } catch(e){ return false; } };
 const mineH = h => { try { return mine(h.id); } catch(e){ return true; } };
@@ -18,7 +18,7 @@ function bSnap(){ const by = {}, all = [];
   return {by, all, en:alive()}; }
 function bSweepNow(){ try { if(bOn() && S.runActive !== false) achEmit('bSweep', bSnap()); } catch(e){} }
 function bDirty(){ if(ACHB.dirty) return; ACHB.dirty = true; setTimeout(() => { ACHB.dirty = false; bSweepNow(); }, 0); }
-function bReset(){ ACHB.fid++; ACHB.hb = {}; ACHB.el = {}; ACHB.sp = {}; ACHB.sc = {}; ACHB.cw = {}; ACHB.wr = new Set(); ACHB.sd = {}; ACHB.bs = {}; ACHB.trap = {}; ACHB.lr = {}; ACHB.dr = {};
+function bReset(){ ACHB.fid++; ACHB.hb = {}; ACHB.sp = {}; ACHB.sc = {}; ACHB.cw = {}; ACHB.wr = new Set(); ACHB.sd = {}; ACHB.bs = {}; ACHB.trap = {}; ACHB.lr = {}; ACHB.dr = {};
   ACHB.nm = {}; ACHB.mel = {}; ACHB.diss = {}; ACHB.spot = {}; ACHB.spotSeen = new Set(); ACHB.atk = false; ACHB.playing = {}; }
 const bPlaying = h => { const L = h && ACHB.playing[h.id]; return L && L.length ? L[L.length - 1] : null; };
 const bIsDot = () => { try { return !!(S.dotTick || S._thornHit); } catch(e){ return false; } };
@@ -135,11 +135,7 @@ B('sp_barbarian_2', 'Skullsplitter', 'Barbarian: deal 150 damage in a single hit
 B('sp_gladiator_1', 'Crowd Pleaser', 'Gladiator: carry 30 or more Counterstrike damage into a turn.', {on:['bGlad'], check:() => true});
 B('sp_gladiator_2', 'Champion of the Arena', 'Gladiator: win the Hard fight in the Arena.', {on:['fightWon'], check:(e, d, ctx) => !!(S.event && S.event.type === 'arena' && S.arena === 'hard' && bMyHeroes(ctx, 'gladiator').length)});
 /* Elemental Mage */
-B('sp_elemental_1', 'In the Flow', 'Elemental Mage: trigger Elemental Instability 3 turns in a row.', {on:['bSweep'], check:(e, d) => {
-  for(const h of bHero(d, 'elemental')){ if(!(h.m2 && h.m2.dblUsed)) continue;
-    const o = ACHB.el[h.id] = ACHB.el[h.id] || {f:-1, r:-9, n:0}; if(o.f === ACHB.fid && o.r === S.round) continue;
-    o.n = (o.f === ACHB.fid && o.r === S.round - 1) ? o.n + 1 : 1; o.f = ACHB.fid; o.r = S.round; if(o.n >= 3) return true; }
-  return false; }});
+B('sp_elemental_1', 'In the Flow', 'Elemental Mage: trigger Elemental Instability 3 turns in a row.', {on:['bElem'], check:(e, d) => d.n >= 3});   // gezaehlt in cls_hidden.js (der laufende Abgleich zaehlte beim Rundenwechsel einen Zug zu viel)
 B('sp_elemental_2', 'Deep Freeze', 'Elemental Mage: freeze 3 enemies at the same time.', {on:['bSweep'], check:(e, d) => bHero(d, 'elemental').length > 0 && d.en.filter(x => x.frozen).length >= 3});
 /* Druid */
 B('sp_druid_1', 'Call of the Wild', 'Druid: have all 5 spirits in the same fight.', {on:['bSpirit'], check:() => true});

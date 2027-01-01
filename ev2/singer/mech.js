@@ -553,7 +553,7 @@ dealDamage = function(t, amount){
   const spot = sgInSpotMain(t);                                         // Cheer-Regeln nur fuers Haupt-/Timed-Spotlight (Idol-Dauerspot zaehlt hier nicht)
   if(t.spec === 'popidol'){
     if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);
-    else if(dmg > 0 && !spot) sgIdolCheer(t, -4);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)
+    else if(dmg > 0 && !spot && sgIdolCheer(t, -4) < 0 && window.clsHidCheer) clsHidCheer(t);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)
   }
   if(spot) for(const i of living()) if(i.spec === 'popidol') sgIdolCheer(i, 1);
   if(sgInSpot(t)){

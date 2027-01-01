@@ -145,9 +145,10 @@ async function deCoverShot(hero, e, first){                          // Cover bl
   const {v, crit} = deShotDmg(sh, n, e);                               // vor dem Auftragen der Crossfire-Marks (deShotDmg zaehlt sie schon mit)
   if(sh.status.deCrossfire) applyStatus(e, 'mark', sh.status.deCrossfire);
   const pa = S.actor;
+  const hit = t => { const q = S.actor; S.actor = sh; try { dealDamage(t, v); } finally { S.actor = q; } if(t.hp <= 0) killEnemy(t); };   // 02.01.: Schaden gehoert dem Deadeye (stand vorher beim angreifenden Gegner und fehlte in der Statistik)
   let killed = false;
   if(!PREVIEW && typeof COVERFX !== 'undefined' && COVERFX.fire){
-    try { const r = await COVERFX.fire(sh, hero, e, {dmg:v, crit, onHit:(t) => { dealDamage(t, v); if(t.hp <= 0) killEnemy(t); }}); killed = !!(r && r.killed); } catch(x){ if(!e.dead){ dealDamage(e, v); if(e.hp <= 0) killEnemy(e); } }
+    try { const r = await COVERFX.fire(sh, hero, e, {dmg:v, crit, onHit:hit}); killed = !!(r && r.killed); } catch(x){ if(!e.dead) hit(e); }
   } else {
     if(!PREVIEW){ retrigger(sh.el, 'lunge'); await sleep(220); }
     S.actor = sh; dealDamage(e, v); S.actor = pa;
