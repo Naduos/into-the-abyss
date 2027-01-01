@@ -75,5 +75,5 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - Weitere Änderungen seit 0.9.41: `git log` ab „Release 0.9.41“.
 
 ## Klassen-Erfolge: vor dem nächsten Release nötig (01.01.2027)
-- Der Nutzer nennt je Subklasse den Skin für den Nightmare-Erfolg (`nmw_<spec>`) und den Skin für den versteckten Erfolg (`nmh_<spec>`), Eintrag in `ev2/c30/skins_list.js`. Bis dahin steht dort nur „Hero skin“.
+- Skins je Subklasse für `nmw_` und `nmh_` hat der Nutzer am 02.01. gewählt (Tabelle in `docs/projekt/klassen-erfolge-versteckt.md`). Die Skins-Sitzung trägt sie in `ev2/c30/skins_list.js` ein; danach Belohnungstext und Belohnungskasten prüfen.
 - Die Bedingungen der 24 versteckten Erfolge sind seit 02.01. eingebaut: `docs/projekt/klassen-erfolge-versteckt.md`. Für den Changelog außerdem: Cover-Schüsse zählen in der Schadensstatistik jetzt für den Deadeye. „In the Flow“ (Elemental Mage) zählte beim Rundenwechsel einen Zug zu viel und braucht jetzt wirklich 3 Züge.

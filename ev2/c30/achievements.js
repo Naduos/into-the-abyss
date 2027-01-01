@@ -299,7 +299,7 @@ const ACH_CHECK = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="1
 const ACH_MISS = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5a4e70" stroke-width="1.4"/></svg>';
 function achProgHtml(d, sm){ const got = achGot(d.id), g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
   return g > 1 ? `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''; }
-const achSecTxt = (d, sec) => sec && !d.clsHid ? 'Secret achievement.' : achEsc(d.desc || '');   // versteckte Klassen-Erfolge nennen Art und Belohnung, nicht die Bedingung
+const achSecTxt = (d, sec) => sec && !d.clsHid ? 'Secret achievement.' : achEsc(d.desc || '');   // versteckte Klassen-Erfolge nennen Name, Art und Belohnung, nicht die Bedingung
 const achRwShown = (d, sec) => !!d.reward && (!sec || !!d.clsHid);
 function achRenderDetail(w){
   const d = achDef(ACHW.detail), body = w.querySelector('.ach-body'); if(!d){ ACHW.detail = null; return achRender(); }
@@ -313,8 +313,8 @@ function achRenderDetail(w){
       try { if(d.label) nm = d.label(k); } catch(e){} try { if(d.art) art = d.art(k); } catch(e){}
       return `<div class="ach-li ${ok ? 'done' : 'miss'}">${ok ? ACH_CHECK : ACH_MISS}${art ? `<span class="ach-art">${art}</span>` : ''}<b>${achEsc(nm)}</b></div>`; }).join('') + '</div>';
   }
-  body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}"><button class="ach-back b-no">&lsaquo; All achievements</button>
-    <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon(d) : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
+  body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}${d.clsHid ? ' feat' : ''}"><button class="ach-back b-no">&lsaquo; All achievements</button>
+    <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon(d) : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec && !d.clsHid ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
       <p>${achSecTxt(d, sec)}</p>
       ${!sec && g > 1 ? `<div class="ach-pr big"><div class="ach-bar"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''}
       <div class="ach-state">${got ? 'Unlocked ' + when : (sec ? 'Not unlocked yet' : 'Not unlocked yet')}</div></div>${typeof achRwBox === 'function' ? achRwBox(d, sec) : ''}</div>${list}</div>`;
@@ -341,7 +341,7 @@ function achRender(){
     let hd = ''; if(byCls && (!i || achClsOf(LS[i - 1]) !== achClsOf(d))){ const G = LS.filter(x => achClsOf(x) === achClsOf(d)); hd = `<div class="ach-ch"><b>${achEsc(cn(d))}</b><span>${G.filter(x => achGot(x.id)).length}/${G.length}</span></div>`; }
     const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon(d) : achIconOf(d);
     const when = got ? achDate(achLoad().got[d.id]) : '';
-    return hd + `<div class="ach-tile${byCls && d.wide ? ' wide' : ''}${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${achSecTxt(d, sec)}</span>
+    return hd + `<div class="ach-tile${byCls && d.wide ? ' wide' : ''}${got ? ' got' : ''}${sec ? ' sec' : ''}${d.clsHid ? ' feat' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec && !d.clsHid ? '???' : achEsc(d.name)}</b><span>${achSecTxt(d, sec)}</span>
       ${!sec && !got ? achProgHtml(d) : ''}
       ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${achRwShown(d, sec) ? `<div class="ach-rw">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>`; }).join('') + '</div>';
 }
