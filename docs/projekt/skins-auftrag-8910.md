@@ -26,7 +26,7 @@ Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchsten
 
 **Prestige zusätzlich:** edel, wertvoll, geheimnisvoll. Wenige kostbare Materialien, tiefe Farben, ein großes ruhiges Schaustück, feine Goldlinien statt vieler Steine. Kein Kitsch, keine fliegende Kugel, kein Kleinkram am Saum, Gesicht klar sichtbar. Der Nutzer hat bisher abgelehnt: billig wirkendes Obsidian, zu viele Einzelteile, geänderte Hautfarbe, unpassende Schwebeteile. Der Tod ist würdevoll und schön statt komisch.
 
-## Was die unabhängige Prüfung in Runde 1 gefunden hat (vorab selbst suchen)
+## Was die unabhängige Prüfung bisher gefunden hat (vorab selbst suchen)
 - Stiel schaut oben nicht aus der Faust, sondern stößt an die Stulpe (bei der Vorlage oft auch so, bei 8 bis 10 trotzdem zeigen).
 - Klebeband, Schnüre und Anhänger enden in der Luft oder neben ihrem Halt; Leisten und Bänder stehen an den Enden über, statt herumzulaufen.
 - Zwei gleich starke Schaustücke. Eines davon ruhiger oder dunkler machen.
@@ -36,6 +36,13 @@ Jeder Punkt wird einzeln mit ja oder nein beantwortet. Ein Nein heißt höchsten
 - Dunkle Beine, Stiefel und Umhangfutter verlaufen zu einer Masse.
 - Flaches Zeichen als Stickerei, nacktes Oval als Wange, aufgeklebter Riss ohne Bezug zum Material.
 - Verlauf mit sichtbaren Farbstufen; Zusatzteile hoher Stufen in schmutzigem Graubraun.
+- Ringe, Muster und Linien stehen über die Form hinaus (Dornen, Wellpappe, Lampenlicht neben dem Schirm); Farbkrümel und helle Splitter in Ecken.
+- Schuhe als flache Platten oder Kästen von vorn; Armschatten mit harter Viereck-Ecke; offener Konturstummel in der Ellenbeuge.
+- Flache Zeichen als Schmuck (Blitz, Ranke, Y-Muster, Sternchen, viereckiger Flicken).
+- Waffe oder Schulterstück klebt am Gesicht; Waffe stößt an den Bildrand.
+- Pelz wird zu Federn, Polster zu Holz, Bronze zu Leder: Material in 150 px prüfen.
+- Geliehene Gegenstände liegen nur halb auf oder sind nicht sichtbar befestigt.
+- Eichung der Prüfer: `templar_s2` 4,80, `templar_s6` 4,75, `barbarian_s6` 4,78, `barbarian_s7` 4,70. 4,9 heißt also sichtbar besser als unsere bisher besten.
 
 **Tabu:** Bildwitze auf Kosten realer Gruppen, religiöse oder politische Zeichen, echte Marken, erkennbare echte Personen.
 
