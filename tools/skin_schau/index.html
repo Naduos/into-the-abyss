@@ -26,7 +26,6 @@ label{display:flex;gap:10px;align-items:center}
 .fig{position:relative;width:100%;padding-top:16px;display:grid;justify-items:center;background:linear-gradient(var(--wall2),var(--wall) calc(100% - var(--fl)),var(--floor) calc(100% - var(--fl) + 1px),var(--floor2))}
 #hall button[aria-pressed=true] .fig{background:radial-gradient(50% 52% at 50% 46%,#ffffff42,#fff0),linear-gradient(var(--wall2),var(--wall) calc(100% - var(--fl)),var(--floor) calc(100% - var(--fl) + 1px),var(--floor2))}.fig svg{grid-area:1/1;position:relative;width:min(100%,300px);height:auto;aspect-ratio:190/200;overflow:visible}
 body[data-g=klein] .fig{padding-top:44px}body[data-g=klein] .fig svg{width:min(100%,190px)}
-#hall .leer{display:grid;place-content:center;text-align:center;color:var(--dim);border-left:1px solid var(--line)}.leer b{display:block;color:var(--ink);font:700 21px/1.4 "Alegreya SC",Georgia,serif}
 .cap{position:relative;z-index:2;width:100%;border-right:1px solid var(--line);padding:12px 10px 16px;background:var(--deep);flex:1}
 .cap b{display:block;font:700 21px/1.1 "Alegreya SC",Georgia,serif}
 .cap span{display:block;color:var(--dim);font-size:15px}
@@ -108,7 +107,7 @@ const setze = (f, k, i) => { f.innerHTML = bild(k); f.firstElementChild.dataset.
 function hall(){
   const L = [{key:spec, name:'Original', kind:'', text:'So sieht der Held heute im Spiel aus.'}, ...SK[spec]], S = STAGE[spec] || FORM[spec]; $('hall').className = L.length > 10 ? 'viel voll elf' : L.length > 8 ? 'viel voll neun' : L.length > 6 ? 'viel voll' : L.length > 4 ? 'viel' : ''; if(!S) form = ''; else if(!S.l.some(x => x[0] === form)) form = S.l[0][0];
   $('hall').replaceChildren(...L.map((s, i) => { const f = el('span', {className:'fig'}), b = el('button', {ariaPressed:'false', onclick:() => wear(i ? s.key : '')}, f, el('span', {className:'cap'}, el('b', {textContent:s.name}), el('span', {textContent:i ? KIND[s.kind] + (s.note ? ', Eigennote ' + String(s.note).replace('.', ',') : '') : NAMES[spec]}), el('i', {textContent:s.text || ''})));
-    setze(f, s.key, i); f.dataset.f = s.key; b.dataset.k = i ? s.key : ''; return b; }), ...Object.keys(KIND).filter(k => !SK[spec].some(s => s.kind === k)).map(k => el('div', {className:'leer'}, el('b', {textContent:KIND[k]}), 'Wird neu gezeichnet')));
+    setze(f, s.key, i); f.dataset.f = s.key; b.dataset.k = i ? s.key : ''; return b; }));
   knoepfe(); $('stufen').hidden = !S;
   if(S) $('stufen').replaceChildren(el('em', {textContent:S.n + ':'}), ...S.l.map(([v, n]) => { const b = el('button', {textContent:n, ariaPressed:String(v === form), onclick:() => stufe(v)}); b.dataset.v = v; return b; }));
   if(STAGE[spec]) figs().forEach(s => STAGE[spec].set(s, form));

@@ -3,7 +3,7 @@
 usage: GAME=/tmp/x/g.html python3 tools/skin_schau.py <zielordner>   (Ablauf: docs/projekt/skins.md)
 Kampfbuehne = Kartenschau (tools/anim_viewer.py), dazu kommen skins.js (ev2/c30/hero_skins/*.js) und tools/skin_schau/bridge2.js. Neue Skins erscheinen von selbst, sobald ihre Datei HERO_SKINS fuellt.
 NUR=templar,gladiator nimmt nur diese Dateien (halbfertige bleiben so draussen). SKINS=<ordner> liest die Skindateien von dort (Stand sichern, waehrend jemand zeichnet).
-AUS=elemental_s1,elemental_s2 laesst abgelehnte Skins weg; fuer jede fehlende Art zeigt die Schau ein Feld "wird neu gezeichnet"."""
+AUS=elemental_s1,elemental_s2 laesst abgelehnte Skins weg."""
 import glob, os, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin_schau')); import bogen
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); H = R + '/tools/skin_schau/'; Z = os.path.abspath(sys.argv[1]); os.makedirs(Z, exist_ok=True)
