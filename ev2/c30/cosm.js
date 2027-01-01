@@ -198,7 +198,7 @@ function cosmCampPrev(id, w){
 
 /* ---------- Cosmetics-Menue im Kartenruecken-Fenster (Reiter Card backs | Cosmetics) ---------- */
 const CZ = {sub:'icon', hov:null, lastTab:'back'};
-const CZ_SUBS = [['icon', 'Profile icon'], ['title', 'Title'], ['frame', 'Frame'], ['camp', 'Campfire']];
+const CZ_SUBS = [['icon', 'Profile icon'], ['title', 'Title'], ['frame', 'Frame'], ['camp', 'Campfire'], ['skin', 'Character Skins']];
 function czItems(kind){
   const lv = cosmLvl(), L = [];
   if(kind === 'icon'){ if(typeof COSM_ICONS !== 'undefined') for(const k in COSM_ICONS) L.push({id:k, name:COSM_ICONS[k].name, lvl:COSM_ICONS[k].lvl | 0, cls:COSM_ICONS[k].cls}); }
@@ -217,6 +217,7 @@ function czTabsEl(tab, nOwn, nAll){
   return bar;
 }
 const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k of ['icon', 'frame', 'title', 'camp']) czItems(k).forEach(x => { if(!x.id) return; all++; if(czOwn(x, lv)) own++; });
+  { const k = skinCounts(); own += k[0]; all += k[1]; }
   const ids = typeof cbuIds === 'function' ? cbuIds() : []; return {cz:[own, all], cb:[ids.filter(cbOwned).length, ids.length]}; };
 { const _r = cbuRenderBody; cbuRenderBody = function(){
     const w = document.getElementById('achWin'); if(!w || ACHW.cat !== 'backs' || ACHW.detail) return;
@@ -225,9 +226,12 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
     const st = body.scrollTop, look = cosmLook(), lv = look.lvl;
     w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${C.cz[0]} / ${C.cz[1]}</b> cosmetics unlocked</div><div class="ach-bar"><i style="width:${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%"></i></div><div class="ach-pct">${C.cz[1] ? Math.round(C.cz[0] / C.cz[1] * 100) : 0}%</div>`;
     body.innerHTML = ''; body.appendChild(czTabsEl('cosm', C.cb, C.cz));
+    const kopf = `<div class="cz-sub">${CZ_SUBS.map(([k, n]) => { const c = k === 'skin' ? skinCounts() : [czItems(k).filter(x => x.id && czOwn(x, lv)).length, czItems(k).filter(x => x.id).length]; return `<button type="button" class="b-no${k === CZ.sub ? ' on' : ''}" data-k="${k}">${n}<span>${c[0]}/${c[1]}</span></button>`; }).join('')}</div>`;
+    const subGo = p => p.querySelector('.cz-sub').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(!b || (b.dataset.k === CZ.sub && !(CZ.sub === 'skin' && CZ.skSpec))) return; CZ.sub = b.dataset.k; CZ.skSpec = ''; CZ.hov = null; cbuRenderBodyKeep(true); });
+    if(CZ.sub === 'skin'){ skinPane(body, kopf); subGo(body); return; }   // Character Skins: skins_ui.js
     const pane = document.createElement('div'); pane.className = 'cz-pane cz-wrap';
     const sub = CZ.sub, items = czItems(sub).sort((a, b) => czOwn(b, lv) - czOwn(a, lv)), kinds = {icon:'icon', title:'title', frame:'frame', camp:'camp'};
-    pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main"><div class="cz-sub">${CZ_SUBS.map(([k, n]) => `<button type="button" class="b-no${k === sub ? ' on' : ''}" data-k="${k}">${n}<span>${czItems(k).filter(x => x.id && czOwn(x, lv)).length}/${czItems(k).filter(x => x.id).length}</span></button>`).join('')}</div><div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
+    pane.innerHTML = `<div class="cz-prev"></div><div class="cz-main">${kopf}<div class="cz-grid${sub === 'title' ? ' rows' : ''}"></div>${sub === 'camp' ? '<p class="cz-note">Only you see your decoration, in your own campfire scene.</p>' : ''}</div>`;
     const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' : sub];
     items.forEach(x => {
       const own = czOwn(x, lv), eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
@@ -240,7 +244,7 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
       b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; }
         if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scrollTop; ACHW._czKeep = sc; CZ.hov = null; cbuRenderBodyKeep(); } });
       grid.appendChild(b); });
-    pane.querySelector('.cz-sub').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(!b || b.dataset.k === CZ.sub) return; CZ.sub = b.dataset.k; CZ.hov = null; cbuRenderBodyKeep(true); });
+    subGo(pane);
     body.appendChild(pane); czPrevPaint(pane, look); body.scrollTop = st; } }
 function cbuRenderBodyKeep(anim){ const w = document.getElementById('achWin'), b = w && w.querySelector('.ach-body'), gq = e => e && (e.querySelector('.cz-grid') || e), st = b ? gq(b).scrollTop : 0; cbuRenderBody(); const b2 = w && w.querySelector('.ach-body'); if(b2){ gq(b2).scrollTop = st; if(!anim){ const p = b2.querySelector('.cz-pane'); if(p) p.style.animation = 'none'; } } try { cbuBtn(); } catch(e){} }
 function czPrevPaint(pane, look){

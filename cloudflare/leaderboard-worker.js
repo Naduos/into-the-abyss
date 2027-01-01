@@ -227,6 +227,21 @@ async function runDetail(url, env){
   return json({ok: true, run: {rank: k ? k.rank : null, players: r.players, names: parse(r.names, []), classes: parse(r.classes, []), difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, fights: r.fights, elites: r.elites, bosses: r.bosses, events: r.events, turns: r.turns, deaths: r.deaths, version: r.version, date: String(r.created_at).slice(0, 10), stats: parse(r.stats, {})}});
 }
 
+/* ===== Geschenk-Codes fuer Character Skins (01.01.2027). Tabellen und neue Codes: tools/skin_codes.py. In der Datenbank stehen nur Hashwerte der Codes.
+   Ein Code gilt fuer einen Spieler (zufaellige Kennung des Spiels, kein Name); derselbe Spieler darf ihn erneut eingeben, z. B. nach geloeschtem Spielstand. max_uses > 1 = Code fuer viele. */
+const hex = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(x => x.toString(16).padStart(2, '0')).join('');
+async function redeem(req, env){
+  const txt = await req.text(); if(txt.length > 400) return json({ok: false, error: 'code'}, 413); let b; try { b = JSON.parse(txt); } catch(e){ return json({ok: false, error: 'code'}, 400); }
+  const code = String(b && b.code || ''), pid = String(b && b.pid || ''); if(!/^[a-z0-9]{20}$/.test(pid)) return json({ok: false, error: 'code'}, 400);
+  const ip = (await hex(SALT + 'gift' + new Date().toISOString().slice(0, 10) + (req.headers.get('CF-Connecting-IP') || 'x'))).slice(0, 20);
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM gift_tries WHERE ip_hash = ? AND at > datetime('now', '-1 hour')").bind(ip).first(); if(n && n.n >= 12) return json({ok: false, error: 'rate'}, 429);
+  const c = /^[A-Z0-9]{12}$/.test(code) ? await env.DB.prepare('SELECT hash, keys, max_uses FROM gift_codes WHERE hash = ?').bind(await hex('gift' + code)).first() : null;
+  if(!c){ await env.DB.prepare('INSERT INTO gift_tries (ip_hash) VALUES (?)').bind(ip).run(); await env.DB.prepare("DELETE FROM gift_tries WHERE at < datetime('now', '-2 days')").run(); return json({ok: false, error: 'code'}); }
+  const keys = c.keys.split(','); if(await env.DB.prepare('SELECT 1 AS x FROM gift_uses WHERE hash = ? AND pid = ?').bind(c.hash, pid).first()) return json({ok: true, keys});
+  const r = await env.DB.prepare('INSERT INTO gift_uses (hash, pid) SELECT ?, ? WHERE (SELECT COUNT(*) FROM gift_uses WHERE hash = ?) < ?').bind(c.hash, pid, c.hash, c.max_uses).run();   // eine Anweisung: zwei Spieler zugleich koennen ihn nicht beide einloesen
+  return r.meta && r.meta.changes ? json({ok: true, keys}) : json({ok: false, error: 'used'});
+}
+
 export default {
   async fetch(req, env){
     if(req.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
@@ -236,6 +251,7 @@ export default {
       if(req.method === 'GET' && url.pathname === '/run') return await runDetail(url, env);
       if(req.method === 'POST' && url.pathname === '/submit') return await submit(req, env);
       if(req.method === 'POST' && url.pathname === '/crash') return await crashSubmit(req, env);
+      if(req.method === 'POST' && url.pathname === '/redeem') return await redeem(req, env);
       if(url.pathname === '/' ) return json({ok: true, name: 'into-the-abyss-leaderboard'});
     } catch(e){ return json({ok: false, error: 'server'}, 500); }
     return json({ok: false, error: 'not found'}, 404);

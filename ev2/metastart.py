@@ -10,3 +10,7 @@ R("""NET.g && NET.g.emit('claim', {hero:cls, spec, spirits:C3DS.mine}).catch(() 
   """NET.g && NET.g.emit('claim', {hero:cls, spec, spirits:C3DS.mine, meta:metaClaimIds(spec)}).catch(() => {});""")
 R("""NET.g && NET.g.emit('claim', {hero:hk, spec:'druid', spirits:C3DS.mine}).catch(() => {});""",
   """NET.g && NET.g.emit('claim', {hero:hk, spec:'druid', spirits:C3DS.mine, meta:metaClaimIds('druid')}).catch(() => {});""")
+# Character Skins (c30/skins.js): je Held der Skin seines Spielers in der Start-Aktion, Team-Vorschau zeigt die Skins der Spieler
+R("""meta:metaStartData(party, specs, () => 'host', metaHostMine),""", """meta:metaStartData(party, specs, () => 'host', metaHostMine), skins:skinStartData(party, specs, () => 'host'),""")
+R("""meta:metaStartData(party, specs, id => NET.assign[id], metaHostMine),""", """meta:metaStartData(party, specs, id => NET.assign[id], metaHostMine), skins:skinStartData(party, specs, id => NET.assign[id]),""")
+R("""<span class="hs-art">${specSvg(clsOf(id), s.spec)}</span>""", """<span class="hs-art">${skinSvg(s.spec, skinSlot(s.owner, s.spec))}</span>""")

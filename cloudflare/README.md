@@ -18,6 +18,14 @@ Test im Browser: `<URL>/top?players=1` muss `{"ok":true,"players":1,"difficulty"
 - `POST /submit` (JSON): `players, names[], classes[], difficulty, fl[[raum,typ,zuege]], ol[raum], deaths, won, version, run_id`. Antwort `{ok, score, rank}`.
 - Prüfungen: Spielerzahl 1 bis 4, Namen gesäubert (max. 16 Zeichen, keine HTML-/Steuerzeichen), Boss nur in Raum 10/20/30/40, Räume einmalig, Sieg nur mit Boss, `run_id` einmalig (409), höchstens 10 Läufe pro Stunde je IP (Hash, 429), Schwierigkeit Easy/Hard noch gesperrt.
 
+- `POST /redeem` (JSON): `code, pid` (Spieler-Kennung, 20 Zeichen). Löst einen Geschenk-Code für Skins ein, Antwort mit den Schaltern (`SKIN_PACKS`), die der Code öffnet. Noch nicht auf dem Server; das Code-Feld im Spiel ist bis dahin aus (`SKIN_CODES = false` in `ev2/c30/skins_ui.js`).
+
+## Geschenk-Codes einrichten (einmalig, erst nach Freigabe)
+1. `python3 tools/skin_codes.py --tabellen` gibt das SQL für die Tabellen `gift_codes`, `gift_uses`, `gift_tries` aus, in der D1-Konsole ausführen.
+2. Worker neu hochladen (wie unten bei „Formel oder Worker ändern“).
+3. Codes erzeugen: `python3 tools/skin_codes.py <schalter> <anzahl>`. Klartext und SQL landen in `geheim/` (nie im Git); das SQL in der D1-Konsole ausführen.
+4. `SKIN_CODES = true` setzen und bauen. Prüfung: `node tests/skin_codes_t.mjs`.
+
 ## Punkteformel (Quelle: `ev2/c30/lbscore.js`, identisch im Spiel und im Worker)
 Kampf: `Basis(Akt 100/150/210/280, +4 % je Raum im Akt) x Typ (normal 1, Elite 1,6, Boss 2,5) x Zeitfaktor`. Zeitfaktor = `1 + 0,5 x (Schnittzüge - gebrauchte Züge) / Schnittzüge`, begrenzt auf 0,8 bis 1,3. Event, Lagerfeuer, Shop: 50 % eines normalen Kampfes. Tod: -120 (insgesamt höchstens 40 % der Punkte). Sieg +500, alle 4 Akte +1000 extra. Schwierigkeitsfaktor Easy 0,7 / Normal 1 / Hard 1,4 (Easy/Hard noch nicht freigeschaltet).
 Schnittzüge je Akt (normal / Elite / Boss): 3,5 4 4,5 5 / 4,5 5 5,5 6 / 7 8 9 10 (Akt 1 aus Sim, Rest geschätzt, nach echten Runden nachjustieren).

@@ -45,7 +45,7 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
   function art(u, el){ if(!u.hero) return false; const spr = el.querySelector('.sprite'); if(!spr) return false; const old = svgOf(u), prev = el._hrK || '';   // _hrK: buildUnit setzt vorab nur das Klassenbild
     const key = u.dead && prev && old ? prev : keyOf(u); if(!key || !FIG[key]) return false;
     if(prev === key && old){ state(u, old); return true; }
-    el._hrK = el.dataset.art = key; const t = document.createElement('div'); t.innerHTML = svgUid(HR_ART[key]); const nu = t.firstElementChild; nu.dataset.hoff = hoff(u);
+    el._hrK = key; el.dataset.art = key + skinTag(key); const t = document.createElement('div'); t.innerHTML = svgUid(HR_ART[key]); const nu = t.firstElementChild; nu.dataset.hoff = hoff(u);
     [...spr.children].forEach(c => { if(c !== old && c.tagName.toLowerCase() === 'svg') c.remove(); });
     if(!old || !prev || off() || !inCombat() || u.dead || !el.isConnected){ if(old) old.remove(); spr.prepend(nu); if(!prev && u.dead) el._hrEnd = true; state(u, nu, true); return true; }
     /* Formwechsel: das alte Bild liegt deckungsgleich ueber dem neuen */

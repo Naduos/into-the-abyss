@@ -183,7 +183,7 @@ const lkFaceVB = {};
 const lkPortrait = (hid, w) => { try { const h = S.heroes && S.heroes[hid]; if(!h) return ''; const k = h.spec === 'acolyte' ? 'acolyte_' + corruptStage(h) : h.spec;
   let svg = (k && ((typeof SPEC_ART_BASE !== 'undefined' && SPEC_ART_BASE[k]) || SPEC_ART[k])) || SVG[clsOf(hid)] || ''; if(typeof svg === 'function') svg = svg(); if(!svg) return '';
   const tmp = document.createElement('div'); tmp.innerHTML = svgUid(svg); const el = tmp.querySelector('svg'); if(!el) return '';
-  const ck = k || clsOf(hid); let vb = lkFaceVB[ck]; if(!vb && typeof mm2FaceBox === 'function'){ vb = mm2FaceBox(el, h.spec); if(vb) lkFaceVB[ck] = vb; }
+  const ck = (k || clsOf(hid)) + skinTag(k); let vb = lkFaceVB[ck]; if(!vb && typeof mm2FaceBox === 'function'){ vb = mm2FaceBox(el, h.spec); if(vb) lkFaceVB[ck] = vb; }
   if(vb) el.setAttribute('viewBox', vb.join(' ')); el.setAttribute('preserveAspectRatio', 'xMidYMid slice'); el.setAttribute('width', w); el.setAttribute('height', w); el.setAttribute('overflow', 'hidden'); return el.outerHTML; } catch(e){ return ''; } };
 const lkHandEdges = () => { const h = lkMe(); if(!h) return []; const ids = new Set(h.hand.map(c => c.id)); return Object.values(S.sb.edges).filter(e => e.state === 'open' && (ids.has(e.a) || ids.has(e.b))); };
 const lkHovered = () => { const c = document.querySelector('#hand .card[data-cwid]:hover, #hand .card.keephov[data-cwid]'); return c ? +c.dataset.cwid : null; };

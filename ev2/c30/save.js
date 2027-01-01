@@ -61,7 +61,7 @@ function c3SaveNow(){
     const party = (S.party || []).filter(id => S.heroes[id]);
     const sv = {v:1, build:(window.GAME_VER && window.GAME_VER.build) || 0, label:(window.GAME_VER && window.GAME_VER.label) || 'dev', at:Date.now(),
       room:S.room || 0, biome:S.biome || null, coop:acts[0].mode === 'coop' || Object.values(S.roles || {}).some(r => r !== 'host'),
-      heroes:party.map(id => ({id, spec:S.heroes[id].spec || null, name:(typeof heroLabel === 'function' ? heroLabel(id) : id)})), hash:stateHash(), n:acts.length, acts};
+      heroes:party.map(id => ({id, spec:S.heroes[id].spec || null, skin:(S.skins || {})[id] || undefined, name:(typeof heroLabel === 'function' ? heroLabel(id) : id)})), hash:stateHash(), n:acts.length, acts};
     const key = JSON.stringify(acts[0]);
     if(C3SV.curKey !== key){                                          // erster Speicherstand dieses Runs: einen fremden alten sichern
       const old = localStorage.getItem(c3SlotKey());
@@ -303,7 +303,7 @@ function c3TitleCont(){
 }
 function c3SlotList(){ const L = []; for(let n = 1; n <= C3_SLOTS; n++){ let sv = null; try { const raw = localStorage.getItem(c3SlotKey(n)); if(raw){ const o = JSON.parse(raw); if(o && (o.v === 1 || o.v === 2)) sv = o; } } catch(e){} L.push({n, sv}); } return L; }
 function c3SlotFace(h){
-  try { const svg = (h.spec && SPEC_ART[h.spec]) || SVG[clsOf(h.id)] || ''; const m = /width="(\d+)" height="(\d+)"/.exec(svg), ratio = m ? m[2] / m[1] : 1.3;
+  try { const svg = (h.spec && SPEC_ART[h.spec] && skinSvg(h.spec, h.skin)) || SVG[clsOf(h.id)] || ''; const m = /width="(\d+)" height="(\d+)"/.exec(svg), ratio = m ? m[2] / m[1] : 1.3;
     return svgUid(svg.replace(/width="\d+" height="\d+"/, `width="40" height="${Math.round(40 * ratio)}"`)); } catch(e){ return ''; }
 }
 /* Speicherplätze: Fortsetzen (mode 'continue') oder Platz für einen neuen Run wählen (mode 'new') */

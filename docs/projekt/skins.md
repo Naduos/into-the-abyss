@@ -249,3 +249,5 @@ Nach s4 und s5 noch einmal je zwei Thema-Skins, also sieben pro Held. „Qualit�
 **Benoten:** je Skin ehrlich gegen das Original daneben, Schwächen nennen, neu zeichnen bis mindestens 4,8 (Nutzer 31.12., vorher 4,7). Erst dann `note` eintragen.
 **Bericht (höchstens 15 Zeilen):** Namen mit Note und größter verbliebener Schwäche, neue Meldungen aus `pruef`, Teilezahl, Augenpunkte je Skin (für `HRH.EYES`), was beim Einhängen zu beachten ist. Bilder liegen in `bilder/skins/<spec>/`.
 - Teile der Vorlage aus `HR_ART.<spec>` **beim Laden** in einer Konstante festhalten, nie erst in `svg()` lesen: Beim Umziehen steht dort schon der getragene Skin, sonst mischen sich zwei Skins (Fehler beim Druid, `tests/skinschau_t.py` prüft das jetzt).
+
+Einbau ins Spiel (Menü, Freischaltung, neue Skins eintragen): `docs/projekt/skins-einbau.md`.

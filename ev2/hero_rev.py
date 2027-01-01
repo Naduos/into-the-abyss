@@ -4,6 +4,9 @@ _HR = '/home/claude/ev2/c30/hero_rev/'
 _hrf = ['druid', 'druid_b', 'deadeye', 'stormweaver', 'rift', 'dissrapper', 'melody', 'popidol', 'acolyte', 'assassin', 'barbarian', 'celestial', 'chainweaver', 'deathbringer', 'dreamweaver', 'drunkmaster',
         'elemental', 'gladiator', 'knockout', 'nightfighter', 'runebinder', 'soulforger', 'templar', 'thief', 'tidecaller']
 _js = '\n'.join(open(_HR + k + '.js').read() for k in _hrf) + '\n'
+# Character Skins (c30/skins_list.js): Skin-Dateien der eingetragenen Subklassen, vor den Angriffen (hero_atk), damit skinWear die Angriffshaltung genau einmal dazusetzt
+_sk = sorted(set(_re.findall(r"^\s*\{key:'([a-z]+)_s\d+'", open('/home/claude/ev2/c30/skins_list.js').read() + '\n' + '\n'.join("{key:'%s'" % k for k in __import__('os').environ.get('SKINTEST', '').split(',')), _re.M)))
+_js += '\n'.join(open('/home/claude/ev2/c30/hero_skins/' + k + '.js').read() for k in _sk) + '\n'
 _js += '\n'.join(open(_HR + k + '.js').read() for k in ['snd', 'dreamweaver_snd', 'servants', 'spotlight', 'hook']) + '\nSERVANTS6.install();\n'
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === HERO_REV (23.12.): neue Heldenfiguren === */\n' + _js + '\n' + s[_scr.end(1):]
