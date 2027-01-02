@@ -62,8 +62,8 @@ PLAY = r"""async ([k, vi, gems]) => { const h = S.heroes.soulbinder; h.spec = SB
  for(const e of S.enemies){ e.maxHp = 9999; e.hp = 9000; e.block = 0; e.status = {vulnerable:1}; }
  const c = SBQ.mk(k, vi); c.gems = gems; h.hand.push(c); const o = T.put('knight', 'sb_soullash'), o2 = T.put('mage', 'sb_soullash'), o3 = T.put('soulbinder', 'sb_soullash'), o4 = T.put('ranger', 'sb_soullash'); let cwp; window.__danger = /shieldwall/.test(k);
  if(/^cw/.test(k)){ T.edge(c, o); cwPrimeCard(c.id, true); T.edge(o2, o4); cwGainEssence(h, 1); const m = CARDS[k].cwPick; if(m) cwp = cwPickEligible(m, h, c).slice(0, m === 'union' ? 2 : 1).map(y => y.id || y.c.id); }   // Karte resoniert selbst, zwei andere sind verbunden
- if(/eternalinscription/.test(k)) for(const u of heroList()) for(const y of u.hand) if(!u.deck.includes(y)) u.deck.push(y);   // waehlt nur Karten aus dem echten Deck
  if(/^(rb|sf_gift_rb)/.test(k)) for(const id of ['knight', 'mage', 'ranger', 'soulbinder']) for(const q of ['sb_spiritveil', 'sb_spiritmend', 'sb_soulsiphon']) T.put(id, q);
+ if(/eternalinscription/.test(k)) for(const u of heroList()) for(const y of u.hand) if(!u.deck.includes(y)) u.deck.push(y);   // waehlt nur Karten aus dem echten Deck
  if(/restoringweave|spiritmend/.test(k)){ const u = S.heroes.knight; for(const q of ['weak', 'vulnerable', 'poison', 'burn']) u.status[q] = 3; }
  if(/pluckthread/.test(k)){ const a = T.put('knight', 'sb_soullash'), b2 = T.put('mage', 'sb_soullash'); T.edge(a, b2); }
  h.turnPlays = 0; h.cardsTurn = 0; h.sfGiftRound = /strikewhilehot/.test(k) ? S.round : -1; S.rbImp = {}; if(/^rb/.test(k)) for(const y of [c, o, h.draw[0], ...(/glyphburst/.test(k) ? [o3] : []), h.discard[0] || (h.discard.push(newCard('sb_soullash')), h.discard[0])]) try { rbGive(y, 'edge', {v:2, ch:2, by:h.id, manual:true}); } catch(e){}
