@@ -2,6 +2,11 @@
 
 Google Sheet „Into the Abyss – Karten (aktuell)“ (ID 1qUvxEeQlnTqru3-NaXoyK538kstutEHrUvjNSEvMZPs), Werkzeug `tools/cardxl.py`, Referenz `tools/cardxl_ref.json`.
 
+## Abgleich 02.01.2027
+- Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12. Tabelle seit dem Nachtrag vom 01.01. nicht bearbeitet.
+- 9 Karten angeglichen. Knockout Champion: Showboat Rare und 3 Energie, Battle Tactics Legendary, Quick Jab und Roaring Crowd 3 Energie, Granite Chin 4 (aufgewertet 3). Nightblade: Shadow Clone 2 Energie, Bleed Out mit 10/10/15/15 Bleed, Reaper's Chain ohne Maximum. Thief: Dead Man's Treasure mit Vanish. Showboat und Battle Tactics stehen jetzt bei ihrer neuen Seltenheit.
+- Bilder dieser 9 Karten auf dem Zweig `kartenbilder` erneuert. Übrige ältere Bilder zeigen teils noch alte Motive.
+
 ## Abgleich 01.01.2027
 - Kartenchanges: keine neuen oder geänderten Zeilen seit 17.12.
 - Export aus 0.9.41 (1257 Karten, 48 Gifts, 31 Blätter) gleich der Referenz vom 31.12.; Tabelle seit dem Abgleich vom 31.12. nicht bearbeitet (Änderungsdatum in Drive). Nichts angeglichen.

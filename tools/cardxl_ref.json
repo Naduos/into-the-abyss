@@ -5288,51 +5288,6 @@
     }
    }
   },
-  "ko_showboat": {
-   "sheet": "Knockout Champion",
-   "name": "Showboat",
-   "rarity": "Uncommon",
-   "type": "Skill",
-   "target": "Self only",
-   "v": {
-    "N": {
-     "cost": 2,
-     "text": "Gain 2 Guard.\nYour next Counter Punch hits 1 more time.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Guard 2"
-    },
-    "U": {
-     "cost": 2,
-     "text": "Gain 2 Guard. Gain 1 Might. Your next Counter Punch hits 1 more time.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Guard 2, Might 1"
-    },
-    "F": {
-     "cost": 2,
-     "text": "Gain 3 Guard.\nYour next Counter Punch hits 1 more time.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Guard 3"
-    },
-    "FU": {
-     "cost": 2,
-     "text": "Gain 3 Guard. Gain 2 Might. Your next Counter Punch hits 1 more time.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Guard 3, Might 2"
-    }
-   }
-  },
   "ko_standing": {
    "sheet": "Knockout Champion",
    "name": "Standing Strong",
@@ -5513,51 +5468,6 @@
     }
    }
   },
-  "ko_tactics": {
-   "sheet": "Knockout Champion",
-   "name": "Battle Tactics",
-   "rarity": "Rare",
-   "type": "Skill",
-   "target": "Self only",
-   "v": {
-    "N": {
-     "cost": 3,
-     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "U": {
-     "cost": 2,
-     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "F": {
-     "cost": 2,
-     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "FU": {
-     "cost": 1,
-     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    }
-   }
-  },
   "ko_feint": {
    "sheet": "Knockout Champion",
    "name": "Feint",
@@ -5701,7 +5611,7 @@
    "target": "Self only",
    "v": {
     "N": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 2 Guard. Next Counter Punch repeats 1 more time (original damage).",
      "dmg": "",
      "hits": "",
@@ -5710,7 +5620,7 @@
      "status": "Guard 2"
     },
     "U": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 2 Guard. Gain 1 Might. Next Counter Punch repeats 1 more time (original damage).",
      "dmg": "",
      "hits": "",
@@ -5719,7 +5629,7 @@
      "status": "Guard 2, Might 1"
     },
     "F": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 3 Guard. Next Counter Punch repeats 1 more time (original damage).",
      "dmg": "",
      "hits": "",
@@ -5728,7 +5638,7 @@
      "status": "Guard 3"
     },
     "FU": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 3 Guard. Gain 2 Might. Next Counter Punch repeats 1 more time (original damage).",
      "dmg": "",
      "hits": "",
@@ -5746,7 +5656,7 @@
    "target": "Self only",
    "v": {
     "N": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 2 Might.\nYour next Counter Punch hits 1 more enemy.",
      "dmg": "",
      "hits": "",
@@ -5755,7 +5665,7 @@
      "status": "Might 2"
     },
     "U": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 1 Guard. Gain 2 Might. Your next Counter Punch hits 1 more enemy.",
      "dmg": "",
      "hits": "",
@@ -5764,7 +5674,7 @@
      "status": "Guard 1, Might 2"
     },
     "F": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 3 Might.\nYour next Counter Punch hits 1 more enemy.",
      "dmg": "",
      "hits": "",
@@ -5773,13 +5683,58 @@
      "status": "Might 3"
     },
     "FU": {
-     "cost": 2,
+     "cost": 3,
      "text": "Gain 1 Guard. Gain 3 Might. Your next Counter Punch hits 1 more enemy.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
      "status": "Guard 1, Might 3"
+    }
+   }
+  },
+  "ko_showboat": {
+   "sheet": "Knockout Champion",
+   "name": "Showboat",
+   "rarity": "Rare",
+   "type": "Skill",
+   "target": "Self only",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "Gain 2 Guard.\nYour next Counter Punch hits 1 more time.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Guard 2"
+    },
+    "U": {
+     "cost": 3,
+     "text": "Gain 2 Guard. Gain 1 Might. Your next Counter Punch hits 1 more time.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Guard 2, Might 1"
+    },
+    "F": {
+     "cost": 3,
+     "text": "Gain 3 Guard.\nYour next Counter Punch hits 1 more time.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Guard 3"
+    },
+    "FU": {
+     "cost": 3,
+     "text": "Gain 3 Guard. Gain 2 Might. Your next Counter Punch hits 1 more time.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Guard 3, Might 2"
     }
    }
   },
@@ -6061,7 +6016,7 @@
    "target": "No target",
    "v": {
     "N": {
-     "cost": 3,
+     "cost": 4,
      "text": "Until the end of the fight: Whenever you gain Guard: gain 1 more.\nVanish",
      "dmg": "",
      "hits": "",
@@ -6070,7 +6025,7 @@
      "status": ""
     },
     "U": {
-     "cost": 2,
+     "cost": 3,
      "text": "Until the end of the fight: Whenever you gain Guard: gain 1 more.\nVanish",
      "dmg": "",
      "hits": "",
@@ -6079,7 +6034,7 @@
      "status": ""
     },
     "F": {
-     "cost": 3,
+     "cost": 4,
      "text": "Until the end of the fight: Whenever you gain Guard: gain 2 more.\nVanish",
      "dmg": "",
      "hits": "",
@@ -6088,7 +6043,7 @@
      "status": ""
     },
     "FU": {
-     "cost": 2,
+     "cost": 3,
      "text": "Until the end of the fight: Whenever you gain Guard: gain 2 more.\nVanish",
      "dmg": "",
      "hits": "",
@@ -6360,6 +6315,51 @@
     "FU": {
      "cost": 1,
      "text": "Gain 1 Fury for every Might you have. If you reach 20 Fury: your next Counter Punch deals double damage.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "ko_tactics": {
+   "sheet": "Knockout Champion",
+   "name": "Battle Tactics",
+   "rarity": "Legendary",
+   "type": "Skill",
+   "target": "Self only",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 2,
+     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "All other cards in your hand cost 1 less until the end of the fight.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -19652,7 +19652,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "This turn, every kill creates a random Gem.",
+     "text": "This turn, every kill creates a random Gem.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -19661,7 +19661,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "This turn, every kill creates a random Gem and draws 1 card.",
+     "text": "This turn, every kill creates a random Gem and draws 1 card.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -19670,7 +19670,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "This turn, every kill creates a random Gem.",
+     "text": "This turn, every kill creates a random Gem.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -19679,7 +19679,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "This turn, every kill creates a random Gem and draws 1 card.",
+     "text": "This turn, every kill creates a random Gem and draws 1 card.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -22532,7 +22532,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Back Attack. Deal 7 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 14).\nExecute or kill: chain to the rearmost enemy, max 2.",
+     "text": "Back Attack. Deal 7 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 14).\nEach Execute or kill: chain to the rearmost enemy.",
      "dmg": 7,
      "hits": 1,
      "block": "",
@@ -22541,7 +22541,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Back Attack. Deal 9 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 18).\nExecute or kill: chain to the rearmost enemy, max 2.",
+     "text": "Back Attack. Deal 9 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 18).\nEach Execute or kill: chain to the rearmost enemy.",
      "dmg": 9,
      "hits": 1,
      "block": "",
@@ -22550,7 +22550,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Back Attack. Deal 11 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 21).\nExecute or kill: chain to the rearmost enemy, max 2.",
+     "text": "Back Attack. Deal 11 damage. Assassinate.\nTarget below 25% HP: Execute (bosses take 21).\nEach Execute or kill: chain to the rearmost enemy.",
      "dmg": 11,
      "hits": 1,
      "block": "",
@@ -22559,7 +22559,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Back Attack. Deal 14 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 27).\nExecute or kill: chain to the rearmost enemy, max 2.",
+     "text": "Back Attack. Deal 14 damage. Assassinate.\nTarget below 30% HP: Execute (bosses take 27).\nEach Execute or kill: chain to the rearmost enemy.",
      "dmg": 14,
      "hits": 1,
      "block": "",
@@ -22667,7 +22667,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Back Attack. Deal 10 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
+     "text": "Back Attack. Apply 10 Bleed. Deal 10 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
      "dmg": 10,
      "hits": 1,
      "block": "",
@@ -22676,7 +22676,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Back Attack. Deal 13 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
+     "text": "Back Attack. Apply 10 Bleed. Deal 13 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
      "dmg": 13,
      "hits": 1,
      "block": "",
@@ -22685,7 +22685,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Back Attack. Deal 15 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
+     "text": "Back Attack. Apply 15 Bleed. Deal 15 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
      "dmg": 15,
      "hits": 1,
      "block": "",
@@ -22694,7 +22694,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Back Attack. Deal 20 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
+     "text": "Back Attack. Apply 15 Bleed. Deal 20 damage. Then the target takes damage equal to its Bleed. The Bleed stays.",
      "dmg": 20,
      "hits": 1,
      "block": "",
@@ -23071,7 +23071,7 @@
    "target": "Random enemy",
    "v": {
     "N": {
-     "cost": 3,
+     "cost": 2,
      "text": "Deal 5 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 5,
      "hits": 4,
@@ -23080,7 +23080,7 @@
      "status": ""
     },
     "U": {
-     "cost": 3,
+     "cost": 2,
      "text": "Deal 8 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 8,
      "hits": 4,
@@ -23089,7 +23089,7 @@
      "status": ""
     },
     "F": {
-     "cost": 3,
+     "cost": 2,
      "text": "Deal 8 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 8,
      "hits": 4,
@@ -23098,7 +23098,7 @@
      "status": ""
     },
     "FU": {
-     "cost": 3,
+     "cost": 2,
      "text": "Deal 12 damage to a random enemy 4 times. Assassinate. Become Invisible.",
      "dmg": 12,
      "hits": 4,
