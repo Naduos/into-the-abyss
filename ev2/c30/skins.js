@@ -9,7 +9,7 @@ const SKIN_PH = [{id:'ph1', name:'Placeholder', text:'The usual look for now. A 
 function skinsOf(spec){
   const sp = typeof muSpecOf === 'function' && muSpecOf(spec), L = [{id:'', name:(sp && sp.name) || spec, text:'The look this hero started with.', std:1}], R = skinReal(spec);
   if(!R.length) return L.concat(SKIN_PH);
-  for(const e of R){ const d = ((window.HERO_SKINS || {})[spec] || []).find(x => x.key === e.key); if(!d || !HR6.FIG[e.key + skinForm0(spec)]) continue; L.push({id:e.key.slice(spec.length + 1), key:e.key, name:e.name || d.name, text:e.text || d.text || '', kind:d.kind, unlock:e.unlock, eyes:e.eyes}); }
+  for(const e of R){ const d = ((window.HERO_SKINS || {})[spec] || []).find(x => x.key === e.key); if(!d || !((e.key + skinForm0(spec)) in HR6.FIG)) continue; L.push({id:e.key.slice(spec.length + 1), key:e.key, name:e.name || d.name, text:e.text || d.text || '', kind:d.kind, unlock:e.unlock, eyes:e.eyes}); }
   return L;
 }
 const skinForm0 = spec => spec === 'acolyte' ? '_0' : spec === 'druid' ? '_b' : '';

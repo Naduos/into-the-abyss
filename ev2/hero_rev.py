@@ -10,7 +10,7 @@ _sk = sorted(set(_re.findall(r"^\s*\{key:'([a-z]+)_s\d+'", open('/home/claude/ev
 # Die Zugriffe sind nicht aufzaehlbar: Schleifen ueber alle Figuren laden nichts. Ob es einen Skin gibt, mit `key in HR6.FIG` fragen, nicht mit HR6.FIG[key].
 if _sk:
     _js += """HR6.spaet = (spec, H, bau) => { const F = HR6.FIG, A = window.HR_ART = window.HR_ART || {}, forms = Object.keys(F).filter(k => (k === spec || k.startsWith(spec + '_')) && !/_s\\d/.test(k)).map(k => k.slice(spec.length));
-  const K = [...new Set(H.flatMap(h => ['', ...forms].map(f => h.key + f)))]; (window.HERO_SKINS = window.HERO_SKINS || {})[spec] = H;
+  const K = H.flatMap(h => forms.map(f => h.key + f)); (window.HERO_SKINS = window.HERO_SKINS || {})[spec] = H;
   const los = () => { for(const k of K) for(const o of [F, A]) if((Object.getOwnPropertyDescriptor(o, k) || {}).get) delete o[k]; if(!bau) return;
     const b = bau, V = forms.map(f => F[spec + f]).filter(g => g && g._hs).map(g => [g, g.solve, g._hs]); bau = null; for(const [g, , h] of V){ g.solve = h; delete g._hs; }   // Vorlage ohne Angriffshaltung, wie vor dem Laden von hero_atk; skinWear setzt sie genau einmal dazu
     HR6.scope('h' + spec + '_lade_');   // eigene Kennungen fuer Teile, die beim Laden entstehen
