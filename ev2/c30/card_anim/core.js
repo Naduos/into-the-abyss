@@ -7,7 +7,7 @@ function caHaken(z){ if(z._anW) return; z._anW = 1; const o = z.animate; z.anima
    Angriffe laufen weiter über HATK (Kontakt = Schadenszahl), hier kommt nur der eigene Clip der Karte dazu.
      CANIM.vary(({h, key, d, st, u}) => def | null)  andere Fassung einer Karte je nach Werten (Rune): läuft vor dem normalen Eintrag, auch wenn der ein Angriff ist oder fehlt
      CANIM.pose(spec, {name:clip})            Haltungen einer Subklasse (Clip wie in hero_atk: {w, D, tr}), fehlt eine, gilt die allgemeine aus POSE
-     CANIM.reg(spec | klasse, {key:def})      def = {p:Haltung oder Clip, tr:Zusatzspuren, fx(c), snd(c), atk:1 -> def ist ein HATK-Clip (Angriff), re(c, F):Bild bei Mehrfachauslösung}
+     CANIM.reg(spec | klasse, {key:def})      def = {p:Haltung oder Clip, tr:Zusatzspuren, fx(c), snd(c), atk:1 -> def ist ein HATK-Clip (Angriff), vor(held):Auftakt gleich beim Ausspielen, re(c, F):Bild bei Mehrfachauslösung}
    c = Kontext aus HATK (c.at, c.pt, c.t, c.s, c.z) und dazu: c.me Rahmen des Helden, c.to Rahmen des Ziels (Held), c.u Ziel, c.team alle lebenden Helden, c.foes alle Gegner, c.fr(u) Rahmen einer Figur, c.r Stufe 0..4
    Rahmen F: alles in Figureinheiten (Boden y = 157, Mitte x = 62, Kopf etwa y 45), Zeiten in ms zum Kontakt (t). Ebenen: vor der Figur, aber unter Zahlen und Leisten; mit b:1 hinter der Figur. */
 const CANIM = window.CANIM = (() => {
@@ -208,7 +208,7 @@ const CANIM = window.CANIM = (() => {
   const bald = (c, f) => { if(document.hidden || !HATK.rec1 || !c.R) return f(); BALD.push([c, f]); if(!baR) baR = requestAnimationFrame(baTakt); };
   /* Haltung (cast) nach dem naechsten Zeichnen, der Effekt ein Bild spaeter; die Reihenfolge schnell gespielter Karten bleibt */
   const DAN = []; let daR = 0; const danach = f => { if(document.hidden) return f(); DAN.push(f); if(!daR) daR = requestAnimationFrame(() => setTimeout(() => { daR = 0; for(const g of DAN.splice(0)) try { g(); } catch(x){ console.error('canim', x); } }, 0)); };
-  function start(h, key, target, st){ let d = find(h, key); const u = target && target.hero ? target : h; for(const f of VARY){ const v = f({h, key, d, st, u}); if(v){ d = v; break; } } if(!d || d.atk) return; let ran = 0; const fx = c => { ran = 1; c.cast = 1; ext(c, u, key); bald(c, () => { d.fx(c); if(st.repeats > 1) for(let i = 1; i < Math.min(st.repeats, 5); i++) (d.re || again)(c, i, 260 * i); }); }, clip = poseOf(h, typeof d.p === 'function' ? d.p(h, u) : d.p);
+  function start(h, key, target, st){ let d = find(h, key); const u = target && target.hero ? target : h; for(const f of VARY){ const v = f({h, key, d, st, u}); if(v){ d = v; break; } } if(d && d.vor) danach(() => { if(!h.dead) d.vor(h, u); }); if(!d || d.atk) return; let ran = 0; const fx = c => { ran = 1; c.cast = 1; ext(c, u, key); bald(c, () => { d.fx(c); if(st.repeats > 1) for(let i = 1; i < Math.min(st.repeats, 5); i++) (d.re || again)(c, i, 260 * i); }); }, clip = poseOf(h, typeof d.p === 'function' ? d.p(h, u) : d.p);
     mute(h, u, st); const t0 = performance.now(); danach(() => { if(h.dead || !h.el || !h.el.isConnected) return MUTE.clear(); const ok = cast(h, {...clip, tr:d.tr ? {...clip.tr, ...d.tr} : clip.tr, fx, snd:c => { if(!ran) return; if(d.snd) bald(c, () => d.snd(c)); }}, performance.now() - t0); if(!ok) MUTE.clear(); }); }
   /* Mehrfachauslösung: kurzer Nachhall am Ziel, das große Bild kommt nur einmal */
   const again = (c, i, t) => { (c.wide ? c.team : [c.u]).forEach(v => { const F = c.fr(v); F.ring(62, 100, 2.1, '#ffe7a4', {t}); F.debris(62, 104, {n:5, dir:270, spread:220, v:54, g:-10, sh:['spark'], col:['#ffe39a', '#fff6dc'], t}); }); };
@@ -247,4 +247,4 @@ const CANIM = window.CANIM = (() => {
 })();
 /* Verdeckte Flaechen je Held (innerG) kurz nach Rundenbeginn vorab rechnen, in Happen unter 4 ms; sonst haengt die erste Karte jedes Helden */
 if(typeof startRound === 'function'){ const _sr = startRound; startRound = function(){ const r = _sr.apply(this, arguments); try { if(!PREVIEW && !FASTFWD && !window.__SIM) setTimeout(() => heroList().forEach(h => { if(!h.dead && h.el) CANIM.warm(h); }), 900); } catch(e){} return r; }; }
-CANIM.old({ex_mercystroke:'execfx.js', ex_reaperchain:'execfx.js', ex_headsman:'execfx.js'});
+CANIM.old({ex_mercystroke:'execfx.js', ex_reaperchain:'execfx.js'});

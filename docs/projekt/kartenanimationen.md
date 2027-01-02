@@ -184,7 +184,8 @@ Maßstab des Nutzers (5 von 5 für die Klasse insgesamt). Hier stehen nur Karten
 | Assassinate | assassinate | Legendary | 4,9 | Neumond über dem Gegner färbt sich rot, er fällt aus ihm herab, beide Klingen voran. Die Welt steht einen Augenblick still |  |
 | Final Execution | finalexec | Legendary | 4,8 | aus seinem Schatten wächst der Henker: ein riesiges Beil fällt hinter dem Gegner herab, der Hieb teilt das Bild |  |
 | Killing Thrust | sq_t_thrust | Legendary | 4,8 | Lanzenstoß: die Klinge wird zur roten Lanze, der Stoß geht ganz durch den Gegner und tritt vorn wieder aus |  |
-| The Final Cut | sq_final | Legendary | 4,9 | The Final Cut: ein Schnitt, danach Stille. Er steckt die Klinge weg, erst dann rutscht das Bild des Gegners auseinander |  |
+| Headsman's Verdict | ex_headsman | Legendary | 4,8 | Headsman's Verdict: er fällt das Urteil mit einem Hieb nach unten, hinter der Reihe steht der Henker auf und zieht sein Beil im Bogen durch alle. Wer darunter liegt, wird einzeln gespalten (card_anim/headsman.js) |  |
+| The Final Cut | sq_final | Legendary | 4,8 | The Final Cut: die Welt wird dunkel, je Follow-up-Karte bleibt ein Nachbild stehen. Ein Schnitt durch das ganze Bild, Stille, erst beim Wegstecken der Klinge öffnet er sich und der Gegner rutscht auseinander |  |
 | Death Waltz | deathwaltz | Legendary | 4,8 | letzter Tanz: jeder Schlag eine Drehung um den Gegner, die Klinge zieht ein Rad aus Licht vorn und hinten herum |  |
 | Phantom Reaper | phantomreaper | Legendary | 4,9 | der Phantomschnitter: eine türkise Geistersense mäht dreimal, zuletzt steht der Tod selbst dahinter |  |
 | Combo: Two-Blade Verdict | sq_crosscut | Legendary | 4,8 | Urteil der zwei Klingen: die erste zieht einen großen roten Strich, die zweite kreuzt ihn, dann glüht das Kreuz auf und bricht |  |
@@ -1713,7 +1714,7 @@ Erzeugt mit `python3 tools/kartenanim.py`, nicht von Hand ändern. **1346 Karten
 | Headsman's Verdict | ex_headsman | Attack | Legendary | ja |
 | Killing Thrust | sq_t_thrust | Attack | Legendary | nein, teilt sich einen Schlag |
 | Phantom Reaper | phantomreaper | Attack | Legendary | nein, teilt sich einen Schlag |
-| The Final Cut | sq_final | Attack | Legendary | nein, teilt sich einen Schlag |
+| The Final Cut | sq_final | Attack | Legendary | ja |
 | Thousand Cuts | thousandcuts | Attack | Legendary | nein |
 
 ### Plaguedoctor (deathbringer)

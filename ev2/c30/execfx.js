@@ -1,10 +1,10 @@
-/* ===== Execute-Animation (02.12.) – ersetzt den Schwebetext "EXECUTED!" (Nightblade: Mercy Stroke, Reaper's Chain, Headsman's Verdict) =====
+/* ===== Execute-Animation (02.12.) – ersetzt den Schwebetext "EXECUTED!" (Nightblade: Mercy Stroke, Reaper's Chain; Headsman's Verdict hat einen eigenen Henker, card_anim/headsman.js) =====
    Reine Optik (Koop-sicher, keine Zustandsänderung). Eigene Bildschirm-Ebene über der Gegnerfigur, damit der Effekt die Todes-Ausblendung (.dead) überdauert.
    Ablauf (bei Tempo 1): 0 ms Verdunkeln + Henkerbeil-Hieb quer über die Figur, ~150 ms Blitz + rote Schnittlinie,
    ~190 ms Totenkopf-Stempel mit Druckring, ~520 ms Totenkopf zerbricht in zwei Hälften + Staub, Ende ~850 ms.
    Boss (kein Tod, nur Festschaden): nur Hieb + Schnittlinie, kleiner, ohne Totenkopf und Verdunkeln; leiserer Klang.
    await execFx(e, boss): wartet zuerst, bis der normale Treffer der Karte sichtbar eingeschlagen ist (ausstehende Anzeige e._dq, impactsync),
-   spielt dann den Effekt und kehrt kurz nach dem Hieb-Einschlag zurück (danach folgt der Tod). Mehrere Executes (Headsman's Verdict) wechseln die Schnittrichtung. */
+   spielt dann den Effekt und kehrt kurz nach dem Hieb-Einschlag zurück (danach folgt der Tod). Mehrere Executes hintereinander wechseln die Schnittrichtung. */
 const EXFX = {n:0};
 const exSp = () => Math.min(4, Math.max(.5, (typeof OPT !== 'undefined' && +OPT.speed) || 1)) / ((typeof GX_FX_SLOW !== 'undefined' && GX_FX_SLOW) || 1);
 (() => { const st = document.createElement('style'); st.textContent = `
@@ -105,11 +105,11 @@ function execFxPlay(e, boss){
     } catch(e){}
   }; }
 
-async function execFx(e, boss){
+async function execFx(e, boss, h){                                 // h: Held, dessen Henker die Hinrichtung übernimmt (nur Headsman's Verdict, card_anim/headsman.js)
   if((typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD)) return;
   try { const t0 = performance.now(); let w = false;                    // erst den sichtbaren Grundtreffer abwarten (höchstens 2,5 s)
     while(typeof gxDqPending === 'function' && gxDqPending(e) && performance.now() - t0 < 2500){ w = true; await new Promise(r => setTimeout(r, 30)); }
     if(w){ if(e.el && e.el.isConnected) updateUnit(e); await sleep(90); } } catch(x){}
-  execFxPlay(e, boss);
+  if(!(h && typeof HEADSMAN !== 'undefined' && HEADSMAN.exec(h, e, boss))) execFxPlay(e, boss);
   await sleep(boss ? 220 : 300);
 }
