@@ -153,6 +153,7 @@ const SKIN_LIST = [
   {key:'tidecaller_s3', unlock:{ach:'nmh_tidecaller'}},   // Doge of the Sunken Republic (Prestige)
   {key:'tidecaller_s6', unlock:{key:'tidecaller_s6'}},   // Skeleton Crew
   {key:'tidecaller_s7', unlock:{key:'tidecaller_s7'}},   // Scrub Commander
+  {key:'tidecaller_s8', unlock:{key:'tidecaller_s8'}},   // Red Tide
 ];
 /* Pakete: Name fuer den Hinweis am grauen Skin; steam = DLC-Nummer (meldet spaeter die Steam-Huelle) */
 const SKIN_PACKS = {

@@ -7,7 +7,7 @@
 4. Der Build muss „artguard ok“ melden. „Anker ohne Treffer“ heißt: Die Skin-Datei ersetzt Teile der Vorlage per Textsuche und findet sie nach dem Verdichten nicht mehr; Suchtext anpassen, nicht den Wächter. Der Wächter sieht nur, was beim Start geladen wird, nicht das Innere der Skin-Dateien.
 5. Prüfen, alles mit privater Kopie: `tests/skins_alle_t.py` (jeder eingetragene Skin: gesperrt, freigeschaltet, Kampf, Karten, Tod; `NUR=<spec>`), `tools/skin_schau/sichtbar.py x.html <spec>` (Teile, die nach dem Ausblenden nicht wiederkommen), `tests/skins_coop_t.py`, `tests/skins_ui_t.py`, Leistung im 4er-Koop.
 
-**Stand 02.01.2027:** Alle 120 Skins stehen gesperrt in der Liste, jeder mit eigenem Schalter gleichen Namens (`unlock:{key:'templar_s1'}`). Zwei je Klasse bekommen stattdessen einen Erfolg, der Rest kommt über DLC oder Code.
+**Stand 02.01.2027:** 121 Skins stehen in der Liste. Zwei je Klasse kommen aus Erfolgen (`unlock:{ach:'nmw_…'}` und `nmh_…`, Tabelle in `klassen-erfolge-versteckt.md`), die übrigen 73 sind gesperrt, jeder mit eigenem Schalter gleichen Namens (`unlock:{key:'templar_s2'}`), bis DLC oder Code sie öffnet.
 
 **Laden:** Eine Skin-Datei läuft erst beim ersten Zugriff auf eine ihrer Figuren (`HR6.spaet` in `ev2/hero_rev.py`), sonst hätten alle Spieler 0,45 s längeren Start und 41 MB mehr Speicher. Namen und Texte stehen sofort bereit. Regeln dazu:
 - Ob es einen Skin gibt, mit `key in HR6.FIG` fragen. `HR6.FIG[key]` und `HR_ART[key]` laden die Datei. Schleifen über alle Figuren sehen ungeladene Skins nicht.

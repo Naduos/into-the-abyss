@@ -7,8 +7,8 @@ import r40, bogen; sperre = bogen.allein()   # hoechstens 3 Browser zusammen
 from playwright.async_api import async_playwright
 GAME = os.environ['GAME']; B = sys.argv[1] if len(sys.argv) > 1 else ''; NUR = [x for x in os.environ.get('NUR', '').split(',') if x]; T, V = map(int, os.environ.get('TEIL', '0/1').split('/'))
 HELD = re.search(r'HELD = """([\s\S]*?)"""', open(HIER + '/skinschau_t.py', encoding='utf-8').read()).group(1).replace('\\\\b', '\\b').replace("split('~')[1]", "split('~').slice(1).map(x => s + '_' + x)[0]")   # im Spiel steht dort nur die Kennung (s1)
-ANLEGEN = """([sp, id]) => { const s = skinDef(sp, id), f = [], u = s && s.unlock; if(!s) return ['nicht in der Liste']; const d = metaLoad(); d.keys = []; d.skins = {}; metaFlush(); skinOwn(); const ag = window.__ag = window.__ag || achGot; achGot = ag;
- if(u){ if(skinOwned(s) || skinSet(sp, id)) f.push('ohne Freischaltung waehlbar'); if(!skinHint(s) || skinHint(s) === 'Locked') f.push('kein Hinweis am grauen Skin'); if(u.key){ if(!skinKeyAdd(u.key)) f.push('Schalter unbrauchbar ' + u.key); } else { if(!achDef(u.ach)) f.push('Erfolg fehlt ' + u.ach); achGot = id => id === u.ach || ag(id); } }
+ANLEGEN = """([sp, id]) => { const s = skinDef(sp, id), f = [], u = s && s.unlock; if(!s) return ['nicht in der Liste']; const d = metaLoad(); d.keys = []; d.skins = {}; metaFlush(); skinOwn(); const ag = achLoad().got; for(const k in ag) if(/^nm[wh]_/.test(k)) delete ag[k];
+ if(u){ if(skinOwned(s) || skinSet(sp, id)) f.push('ohne Freischaltung waehlbar'); if(!skinHint(s) || skinHint(s) === 'Locked') f.push('kein Hinweis am grauen Skin'); if(u.key){ if(!skinKeyAdd(u.key)) f.push('Schalter unbrauchbar ' + u.key); } else { if(!achDef(u.ach)) f.push('Erfolg fehlt ' + u.ach); ag[u.ach] = Date.now(); } }
  if(!skinSet(sp, id)) f.push('laesst sich nicht anlegen'); return f; }"""
 async def main():
   schlecht = []; n = 0
