@@ -66,13 +66,8 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - Noch nicht angesehen: Truhe, Ladebildschirm, Rangliste mit Eintraegen, Boss-Abstimmung ausser Wald, Todes- und Ruheanimationen der Helden, Treffzeit von Druid Raven/Spider.
 - Counter Punch (Knockout): Stufen unter 40, ab 40, 80 und 140 auf **4,9** mit spuerbar steigender Wucht; die Stufe ab 200 ist gut und bleibt.
 
-## Gesammelt für den nächsten Changelog (nach 0.9.41, noch nicht veröffentlicht)
-- **General:** Character-Skins-Menü; Gems passen immer zum Deck; Gem-Chancen und Shop-Garantie; Keen-Eye-Animation; Zug wieder öffnen; Wegwahl für alle gleichzeitig; Gamble zeigt nur Werte, die fallen können, und ist gesperrt, wo kein Wurf etwas ändert.
-- **General, Achievements:** Je Subklasse fünf Klassen-Erfolge: das Profil-Icon gibt es schon für einen Sieg auf Hard, neu sind ein Sieg auf Nightmare und ein versteckter Erfolg (nur Nightmare), beide mit Skin. Ein Klick auf einen Erfolg zeigt die Belohnung in Bewegung. Skins mit mehreren Formen wechseln in der Vorschau alle 10 Sekunden.
-- **General, Achievements:** Einheitliche Rahmen um die Symbole, die Seltenheit folgt den XP (`ev2/c30/ach_ring.js`).
-- **Knockout Champion (01.01.2027, Nutzer):** Showboat Rare (vorher Uncommon), kostet 3 (2); Quick Jab kostet 3 (2); Roaring Crowd kostet 3 (2); Granite Chin kostet 4 (3), verbessert 3 (2); Battle Tactics Legendary (vorher Rare).
-- **Soulbinder (alle drei):** Thousand Cuts wiederholt die ganze Karte; Blood Pact, Opener, Gamble und Protection zeigen die echten Werte; Etching auf Keen Sight und Perfect Etching erst ab Legendary; Resonance nicht mehr auf Unspool.
-- Weitere Änderungen seit 0.9.41: `git log` ab „Release 0.9.41“.
+## Gesammelt für den nächsten Changelog (nach 0.9.42)
+- Noch nichts. Weitere Änderungen: `git log` ab „Release 0.9.42“.
 
 ## Klassen-Erfolge: vor dem nächsten Release nötig (01.01.2027)
 - Alle 120 Skins sind eingetragen (02.01.): je Klasse zwei über `nmw_`/`nmh_`, 72 gesperrt bis zu einem Code oder DLC. Belohnungskasten, Menü und Koop geprüft. Offen: welche der 72 in welches Paket kommen.
