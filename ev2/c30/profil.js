@@ -61,9 +61,10 @@ const pfShare = (id, W) => { const n = Math.max(1, W.n[id] | 0), a = Math.max(n,
 /* Achievement-Zeile: Name und Beschreibung genau wie im eigenen Achievement-Fenster (versteckte nur, wenn man sie selbst hat) */
 function pfAch(id, right, self){ const d = achDef(id); if(!d) return ''; const sec = d.hidden && !achGot(id);
   return `<${self ? 'button type="button"' : 'div'} class="pf-ac b-no" data-ach="${id}"><span class="pf-ai">${sec ? achSecretIcon(d) : achIconOf(d)}</span><span class="pf-at"><b>${sec && !d.clsHid ? '???' : achEsc(d.name)}</b><small>${achSecTxt(d, sec)}</small></span><em>${right}</em></${self ? 'button' : 'div'}>`; }
+const PF_LATER = 'Achievements appear here once this player has started the latest version.';
 function pfRare(D, self){
   const W = D.world || (self ? pfWorld() : null), L = W ? D.got.filter(achDef).map(id => [id, pfShare(id, W)]).sort((a, b) => a[1].n - b[1].n).slice(0, 3) : [];
-  return `<h4>Rarest achievements</h4>` + (L.length ? L.map(([id, s]) => pfAch(id, s.txt, self)).join('') : pfEmpty(W || !D.got.length ? 'No achievements yet.' : 'Worldwide numbers appear once the server has answered.'));
+  return `<h4>Rarest achievements</h4>` + (L.length ? L.map(([id, s]) => pfAch(id, s.txt, self)).join('') : pfEmpty(D.p.lb ? PF_LATER : W || !D.got.length ? 'No achievements yet.' : 'Worldwide numbers appear once the server has answered.'));
 }
 function pfCard(key){ const pb = CD_BUILD; CD_BUILD = true; try { const c = newCard(key), e = makeCard(c); return e; } catch(e){ return null; } finally { CD_BUILD = pb; } }
 const pfMult = m => '×' + (m % 10 ? (m / 100).toFixed(2) : (m / 100).toFixed(1));
@@ -71,15 +72,16 @@ function pfOver(D, self){
   const p = D.p, L = ckClean(p.look) || CK_NONE, T = ckTitle(L), F = pfFav(p), sp = F && muSpecOf(F[0]), lv = p.lvl || L[4] || 0, pr = self ? muProg(metaXp(), muLvl()) : null, n = D.got.filter(achDef).length, all = ACH_DEFS.length, c = sp && sp.color || '#8a6ab8';
   const tiles = [['runs', 'Runs', rsNum(p.runs), ''], ['win', 'Victories', rsNum(p.wins), p.mult ? 'up to ' + pfMult(p.mult) : ''], ['best', 'Best score', rsNum(p.best), ''], ['time', 'Time in the abyss', pfDur(p.ms), ''], ['str', 'Best win streak', rsNum(p.bstreak), p.streak > 1 ? 'now at ' + p.streak : '']];
   return `<div class="pf-ban" style="--c:${c}"><svg class="pf-sig" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96"/><circle r="84" stroke-dasharray="3 7"/><circle r="62"/><path d="M0 -84L24 -24L84 0L24 24L0 84L-24 24L-84 0L-24 -24Z"/></svg>
-      <div class="pf-me"><span class="pf-av">${cosmAvatar({icon:L[0], frame:L[1], stars:L[2]}, 128)}</span><div><b class="pf-nm">${ckEsc(p.name || 'Unnamed hero')}</b>${T ? `<em>${ckEsc(T)}</em>` : ''}<div class="pf-lv"><span>Level ${lv}</span><i><u style="width:${pr ? Math.round(pr.f * 100) : 100}%"></u></i></div><div class="pf-lv ac"><span>${n} of ${all} achievements</span><i><u style="width:${Math.round(n / all * 100)}%"></u></i></div></div></div>
+      <div class="pf-me"><span class="pf-av">${cosmAvatar({icon:L[0], frame:L[1], stars:L[2]}, 128)}</span><div><b class="pf-nm">${ckEsc(p.name || 'Unnamed hero')}</b>${T ? `<em>${ckEsc(T)}</em>` : ''}<div class="pf-lv"><span>${lv ? 'Level ' + lv : 'Level unknown'}</span><i><u style="width:${pr ? Math.round(pr.f * 100) : 100}%"></u></i></div>${p.lb ? '' : `<div class="pf-lv ac"><span>${n} of ${all} achievements</span><i><u style="width:${Math.round(n / all * 100)}%"></u></i></div>`}</div></div>
       <div class="pf-fav">${F ? `<span class="pf-fig"></span><div><small>Most played hero</small><b>${muEsc(sp.name)}</b><p>${F[1][0]} run${F[1][0] === 1 ? '' : 's'}${F[1][1] ? `<br>${F[1][1]} ${F[1][1] === 1 ? 'victory' : 'victories'}` : ''}</p></div>` : `<div class="pf-nf"><small>Most played hero</small><p>${self ? 'Finish a run and your favourite hero moves in here.' : 'No run finished yet.'}</p></div>`}</div>
       ${p.card && CARDS[p.card[0]] ? `<div class="pf-sc"><span class="pf-cd" data-k="${p.card[0]}"></span><small>Signature card<b>played ${rsNum(p.card[1])} time${p.card[1] === 1 ? '' : 's'}</b></small></div>` : ''}</div>
     <div class="pf-ti">${tiles.map(([k, t, v, s]) => `<div>${pfIc(k)}<span><small>${t}</small><b>${v}</b>${s ? `<em>${s}</em>` : ''}</span></div>`).join('')}</div>
-    <div class="pf-two"><section class="pf-pn"><h4>Latest achievements</h4>${(p.ach || []).filter(a => achDef(a[0])).map(a => pfAch(a[0], achDate(a[1]), self)).join('') || pfEmpty('No achievements yet.')}</section><section class="pf-pn pf-rare">${pfRare(D, self)}</section></div>`;
+    <div class="pf-two"><section class="pf-pn"><h4>Latest achievements</h4>${(p.ach || []).filter(a => achDef(a[0])).map(a => pfAch(a[0], achDate(a[1]), self)).join('') || pfEmpty(p.lb ? PF_LATER : 'No achievements yet.')}</section><section class="pf-pn pf-rare">${pfRare(D, self)}</section></div>`;
 }
 function pfStat(D, self){
   const p = D.p, foe = p.foe && pfFoe(p.foe[0]), hc = p.hit && CARDS[p.hit[1]], k = (p.kN || 0) + (p.kE || 0) + (p.kB || 0), av = p.cnt ? p.ms / p.cnt : 0, N = rsNum;
   const rec = [['Nemesis', foe ? foe.name : 'None yet', foe ? `ended ${p.foe[1]} run${p.foe[1] === 1 ? '' : 's'}` : 'no run lost so far', foe ? foe.art : ''], ['Biggest hit', p.hit ? N(p.hit[0]) : '0', hc ? 'with ' + hc.name : 'no hit counted yet', hc && typeof hc.art === 'function' ? svgUid(hc.art()) : ''], ['Fastest victory', p.fast ? lbTime(p.fast / 1000) : 'None yet', p.fast ? 'from the first room to the last foe' : 'win a run to set it', pfIc('fast')], ['Highest multiplier beaten', p.mult ? pfMult(p.mult) : 'None yet', p.mult ? 'the hardest run ever won' : 'win a run to set it', pfIc('mult')]];
+  if(p.lb) rec.splice(0, 2, ['Most damage in a run', N(p.lb.dmg), 'from all runs on the leaderboard', pfIc('sword')], ['Most enemies slain', N(p.lb.kill), 'in a single run', pfIc('mult')]);
   const G = [['Journey', '#b48ae0', 'runs', [...(self && p.cnt ? [['Win rate', Math.round(p.wins / p.cnt * 100) + '%']] : []), ['Deepest room', p.room > LB_ROOMS_MAX ? 'Final descent' : `${p.room || 0} of ${LB_ROOMS_MAX}`], ['Average run', lbTime(av / 1000)], ['Fights won', N(p.fights)], ['Events visited', N(p.events)]]],
     ['Enemies slain', '#ff7a6e', 'mult', [['Total', N(k)], ['Normal', N(p.kN)], ['Elites', N(p.kE)], ['Bosses', N(p.kB)]]],
     ['Offense', '#ffb04a', 'sword', [['Damage dealt', N(p.dmg)], ['Cards played', N(p.cards)], ['Rounds fought', N(p.rounds)], ['Gold earned', N(p.gold)]]],
@@ -106,6 +108,15 @@ function pfPane(body){ const b = document.createElement('div'); b.className = 'p
 
 /* ---------- Fremdes Profil: eigenes Fenster ueber Bestenliste, Lobby oder Ergebnis, ohne Cosmetics ---------- */
 function pfClose(){ const w = document.getElementById('pfWin'); PROF.req++; if(w) w.remove(); return !!w; }
+const pfRef = x => { const m = /^run:([A-Za-z0-9_-]{8,48}):([0-3])$/.exec(x || ''); return m ? `run=${m[1]}&i=${m[2]}` : pfId(x) ? 'id=' + x : ''; };   // Runs ohne Profilnummer (vor 0.9.43): der Server sucht den Spieler zum Eintrag
+/* Spieler ohne eigenes Profil: dieselbe Ansicht aus seinen Runs der Bestenliste. Was dort nicht steht (Achievements, Karten, Gegner), zeigt pfOver/pfStat mit p.lb anders */
+function pfOfRuns(name, L){
+  const R = (Array.isArray(L) ? L : []).filter(r => r && typeof r === 'object').map(r => ({...r, won:!!r.won && r.room >= LB_ROOMS_MAX, sp:(Array.isArray(r.cl) ? r.cl : []).map(c => (lbSpec(c) || {}).id).filter(Boolean)})), sum = k => R.reduce((a, r) => a + (+r[k] || 0), 0), W = R.filter(r => r.won), max = (A, k) => Math.max(0, ...A.map(r => +r[k] || 0)), lk = ckClean((R.find(r => ckClean(r.look)) || {}).look);
+  const p = {name, look:lk, lvl:lk ? lk[4] : 0, runs:R.length, cnt:R.length, wins:W.length, best:max(R, 'score'), room:max(R, 'room'), mult:Math.round(max(W, 'dm') * 100), fast:Math.min(...W.filter(r => r.ms > 0).map(r => r.ms), 1e12) % 1e12, h:{}, last:R.slice(0, 10), ach:[], streak:0, bstreak:0};
+  for(const k of ['ms', 'fights', 'rounds', 'events', 'kN', 'kE', 'kB', 'dmg', 'heal', 'block', 'taken', 'cards', 'falls', 'gold']) p[k] = sum(k);
+  for(const r of R) for(const k of r.sp){ const o = p.h[k] = p.h[k] || [0, 0, 0]; o[0]++; if(r.won) o[1]++; o[2] = Math.max(o[2], r.score || 0); }
+  let c = 0; for(const r of [...R].reverse()){ c = r.won ? c + 1 : 0; p.bstreak = Math.max(p.bstreak, c); } p.streak = c; const o = pfIn(p); o.lb = {dmg:max(R, 'dmg'), kill:Math.max(0, ...R.map(r => (+r.kN || 0) + (+r.kE || 0) + (+r.kB || 0)))}; return o;
+}
 async function pfView(id, name){
   pfClose(); const my = PROF.req, w = document.createElement('div'); w.id = 'pfWin'; PROF.osub = 'over';
   w.innerHTML = `<div class="pf-box"><div class="pf-hd"><h1>${PF_ICO}<span>Player Profile</span></h1><button type="button" class="pf-x b-no" aria-label="Close">&times;</button></div><div class="pf"></div></div>`; (document.getElementById('stage') || document.body).appendChild(w); try { achSnd('open'); } catch(e){}
@@ -113,7 +124,7 @@ async function pfView(id, name){
   const box = w.querySelector('.pf'), msg = (a, b, r) => { box.innerHTML = `<div class="pf-msg">${a}<span>${b}</span>${r ? '<button type="button" class="mbtn">Retry</button>' : ''}</div>`; const q = box.querySelector('.mbtn'); if(q) q.onclick = () => pfView(id, name); };
   if(id === metaLoad().pub) return pfPaint(box, {p:pfMine(), got:pfGot(), world:pfWorld()}, false);
   msg('<div class="lb-spin"></div>', `Loading the profile of ${ckEsc(name || 'this player')}…`);
-  try { if(!LB_URL || lbTestLock()) throw new Error('lock'); const j = await pfFetch('/profile?id=' + id); if(my !== PROF.req) return; const p = pfIn(j.p); PROF.w = Object.assign(PROF.w || pfWorld() || {at:0, h:''}, {players:j.players | 0, n:j.n || {}}); pfPaint(box, {p, got:(Array.isArray(j.got) ? j.got : []).filter(x => typeof x === 'string'), world:PROF.w}, false); }
+  try { if(!LB_URL || lbTestLock()) throw new Error('lock'); const j = await pfFetch('/profile?' + pfRef(id)); if(my !== PROF.req) return; if(j.runs) return pfPaint(box, {p:pfOfRuns(String(j.name || name || ''), j.runs), got:[], world:null}, false); if(pfId(j.id) && j.id === metaLoad().pub) return pfPaint(box, {p:pfMine(), got:pfGot(), world:pfWorld()}, false); const p = pfIn(j.p); PROF.w = Object.assign(PROF.w || pfWorld() || {at:0, h:''}, {players:j.players | 0, n:j.n || {}}); pfPaint(box, {p, got:(Array.isArray(j.got) ? j.got : []).filter(x => typeof x === 'string'), world:PROF.w}, false); }
   catch(e){ if(my !== PROF.req) return; if(e && e.status === 404) msg('<b>No profile yet</b>', 'This player has not shared a profile.'); else msg('<b>Could not load this profile</b>', 'Check your connection and try again.', true); }
 }
 /* Daten anderer Spieler: nur Zahlen und bekannte Schluessel */
@@ -121,7 +132,7 @@ function pfIn(p){ p = p && typeof p === 'object' ? p : {}; const o = {look:p.loo
   for(const k of ['runs', 'lvl', 'since', 'cnt', 'wins', 'ms', 'room', 'fights', 'rounds', 'kN', 'kE', 'kB', 'events', 'dmg', 'heal', 'block', 'taken', 'cards', 'falls', 'gold', 'best', 'fast', 'streak', 'bstreak', 'mult']) o[k] = n(p[k]);
   o.fig = typeof p.fig === 'string' ? p.fig : ''; o.h = {}; for(const k in p.h || {}) if(muSpecOf(k) && Array.isArray(p.h[k])) o.h[k] = [0, 1, 2].map(i => n(p.h[k][i])); const own = (T, k) => k && Object.prototype.hasOwnProperty.call(T, k); o.card = pair(p.card); if(!o.card || !own(CARDS, o.card[0])) o.card = null; o.foe = pair(p.foe); o.hit = pair(p.hit, 1); if(o.hit && !own(CARDS, o.hit[1])) o.hit[1] = '';
   o.ach = (Array.isArray(p.ach) ? p.ach : []).map(a => pair(a)).filter(Boolean); o.last = (Array.isArray(p.last) ? p.last : []).slice(0, 10).filter(r => r && typeof r === 'object').map(r => ({t:n(r.t), won:!!r.won, diff:String(r.diff), room:n(r.room), score:n(r.score), n:n(r.n), ms:n(r.ms), sp:(Array.isArray(r.sp) ? r.sp : []).filter(k => typeof k === 'string')})); return o; }
-document.addEventListener('click', e => { const el = e.target && e.target.closest && e.target.closest('[data-prof]'); if(!el || e.target.closest('button') || !pfId(el.dataset.prof)) return; e.preventDefault(); e.stopPropagation(); let nm = ''; try { nm = JSON.parse(el.dataset.ck || '[]')[0]; } catch(x){} try { ckHide(); } catch(x){} pfView(el.dataset.prof, nm); }, true);
+document.addEventListener('click', e => { const el = e.target && e.target.closest && e.target.closest('[data-prof]'); if(!el || e.target.closest('button') || !pfRef(el.dataset.prof)) return; e.preventDefault(); e.stopPropagation(); let nm = ''; try { nm = JSON.parse(el.dataset.ck || '[]')[0]; } catch(x){} try { ckHide(); } catch(x){} pfView(el.dataset.prof, nm); }, true);
 addEventListener('keydown', e => { if(e.key === 'Escape' && pfClose()){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // steht vor den Fenstern darunter: Esc schliesst nur das Profil
 
 { const st = document.createElement('style'); st.id = 'pfCss'; st.textContent = `

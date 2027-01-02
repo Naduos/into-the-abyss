@@ -8,7 +8,7 @@ function ckClean(a){   // fremde Daten: nur bekannte Symbole/Rahmen/Titel, Zahle
   const fr = typeof a[1] === 'string' && Object.prototype.hasOwnProperty.call(COSM_FRAMES, a[1]) ? a[1] : 'none', n = (x, m) => Math.max(0, Math.min(m, Math.floor(+x) || 0));
   return [a[0], fr, fr === 'none' ? 0 : n(a[2], 5), cosmTitleDef(a[3]) ? a[3] : '', n(a[4], 9999), pfId(a[5])];
 }
-const pfId = x => typeof x === 'string' && /^[0-9a-f]{20}$/.test(x) ? x : '', pfAttr = x => pfId(x) ? ` data-prof="${x}"` : '';   // Klick oeffnet das Profil (profil.js)
+const pfId = x => typeof x === 'string' && /^[0-9a-f]{20}$/.test(x) ? x : '', pfAttr = (x, run, i) => pfId(x) ? ` data-prof="${x}"` : run && !LB.mock ? ` data-prof="run:${ckEsc(run)}:${i}"` : '';   // Klick oeffnet das Profil (profil.js)
 const ckMine = () => ckPack(cosmLook());
 NET.looksIn = NET.looksIn || {};
 const ckOfSlot = sl => sl === cbuMe() ? ckMine() : ckClean((NET.looks || {})[sl]);
@@ -60,14 +60,14 @@ function ckTeam(r){
   const names = r.names || [], cl = r.classes || [], own = Array.isArray(r.own) && r.own.length === cl.length && r.own.every(i => Number.isInteger(i) && i >= 0 && i < names.length) ? r.own : null, lk = Array.isArray(r.look) ? r.look : [];
   const big = names.length < 3, sz = (big ? 34 : 26) + (r.rank <= 3 ? (big ? 6 : 4) : 0);
   const cells = names.map((n, i) => { const L = ckClean(lk[i]), cs = own ? cl.filter((c, k) => own[k] === i) : [];
-    return `<span class="ck-pl" ${ckData(n, L)}${pfAttr((r.pub || [])[i])}>${ckAvatar(L, sz)}<span class="lb-nm">${ckEsc(n)}</span>${cs.length ? `<span class="lb-cis">${cs.map(lbClassIcon).join('')}</span>` : ''}</span>`; }).join('');
+    return `<span class="ck-pl" ${ckData(n, L)}${pfAttr((r.pub || [])[i], !r._pending && r.run_id, i)}>${ckAvatar(L, sz)}<span class="lb-nm">${ckEsc(n)}</span>${cs.length ? `<span class="lb-cis">${cs.map(lbClassIcon).join('')}</span>` : ''}</span>`; }).join('');
   return `<span class="ck-team n${names.length}">${cells}</span>${own ? '' : `<span class="lb-cis">${cl.map(lbClassIcon).join('')}</span>`}`;
 }
 /* Run-Details: groesser, Titel und Level direkt sichtbar (die Klassen stehen in der Tabelle darunter) */
 function ckTeamBig(d){
   const st = d.stats || {}, lk = Array.isArray(st.look) ? st.look : [], names = d.names || [], has = Array.isArray(st.h) && st.h.length, n = names.length;
   return `<span class="ck-big n${n}">${names.map((nm, i) => { const L = ckClean(lk[i]), t = ckTitle(L);
-    return `<span class="ck-bp"${pfAttr((st.pub || [])[i])}>${ckAvatar(L, n > 2 ? 44 : 54, true)}<span class="ck-bt"><b>${ckEsc(nm)}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}${L ? `<small>Level ${L[4]}</small>` : ''}</span></span>`; }).join('')}</span>${has ? '' : `<span class="lb-cis">${(d.classes || []).map(lbClassIcon).join('')}</span>`}`;
+    return `<span class="ck-bp"${pfAttr((st.pub || [])[i], LB.view && LB.view.id, i)}>${ckAvatar(L, n > 2 ? 44 : 54, true)}<span class="ck-bt"><b>${ckEsc(nm)}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}${L ? `<small>Level ${L[4]}</small>` : ''}</span></span>`; }).join('')}</span>${has ? '' : `<span class="lb-cis">${(d.classes || []).map(lbClassIcon).join('')}</span>`}`;
 }
 /* Testdaten (lbTestMock) */
 function ckMock(i){ const I = Object.keys(COSM_ICONS), F = Object.keys(COSM_FRAMES), T = cosmTitleTab(); if(i % 9 === 8) return null;

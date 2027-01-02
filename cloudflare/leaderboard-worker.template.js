@@ -235,10 +235,23 @@ async function profilePut(req, env){
   } else await env.DB.prepare("UPDATE profiles SET prof = ?, got = ?, at = datetime('now') WHERE id = ?").bind(JSON.stringify(p), JSON.stringify(got), id).run();
   return json({ok: true, id, ...await pfWorld(env)});
 }
+const pfOut = async (r, env) => json({ok: true, id: r.id, p: JSON.parse(r.prof), got: JSON.parse(r.got), at: String(r.at).slice(0, 10), ...await pfWorld(env)}), pfRow = (env, id) => env.DB.prepare('SELECT id, prof, got, at FROM profiles WHERE id = ?').bind(id).first();
 async function profileGet(url, env){
+  if(url.searchParams.has('run')) return profileOfRun(url, env);
   const id = String(url.searchParams.get('id') || ''); if(!PFID.test(id)) return json({ok: false, error: 'id'}, 400);
-  const r = await env.DB.prepare('SELECT prof, got, at FROM profiles WHERE id = ?').bind(id).first(); if(!r) return json({ok: false, error: 'not found'}, 404);
-  return json({ok: true, p: JSON.parse(r.prof), got: JSON.parse(r.got), at: String(r.at).slice(0, 10), ...await pfWorld(env)});
+  const r = await pfRow(env, id); return r ? pfOut(r, env) : json({ok: false, error: 'not found'}, 404);
+}
+/* GET /profile?run=<run_id>&i=<Spieler>: Profil zu einem Eintrag der Bestenliste ohne Profilnummer (aeltere Runs). Reihenfolge: Nummer aus einem anderen Run desselben Namens, sonst das einzige Profil mit diesem Namen,
+   sonst {runs:[..]} = Zahlen aus allen Runs dieses Namens; der Client baut daraus ein Profil. */
+async function profileOfRun(url, env){
+  const id = String(url.searchParams.get('run') || ''), i = parseInt(url.searchParams.get('i') || '0', 10), J = (t, d) => { try { const a = JSON.parse(t); return a && typeof a === 'object' ? a : d; } catch(e){ return d; } }; if(!/^[A-Za-z0-9_-]{8,48}$/.test(id) || !isInt(i, 0, 3)) return json({ok: false, error: 'id'}, 400);
+  const r0 = await env.DB.prepare('SELECT names FROM runs WHERE run_id = ?').bind(id).first(), name = r0 && J(r0.names, [])[i]; if(!name) return json({ok: false, error: 'not found'}, 404);
+  const q = await env.DB.prepare("SELECT names, classes, difficulty, score, won, act, fights, turns, created_at, json_remove(stats, '$.h[0].d', '$.h[1].d', '$.h[2].d', '$.h[3].d') AS stats FROM runs WHERE EXISTS (SELECT 1 FROM json_each(runs.names) AS j WHERE lower(j.value) = lower(?)) ORDER BY id DESC LIMIT 200").bind(name).all(), low = String(name).toLowerCase(), runs = []; let pub = '';
+  for(const r of q.results || []){ const names = J(r.names, []), cl = J(r.classes, []), st = J(r.stats, {}), k = names.findIndex(x => String(x).toLowerCase() === low); if(k < 0) continue; if(!pub && Array.isArray(st.pub) && PFID.test(st.pub[k] || '')) pub = st.pub[k];
+    const own = Array.isArray(st.own) && st.own.length === cl.length ? st.own : names.length === 1 ? cl.map(() => 0) : [], mine = cl.map((c, x) => x).filter(x => own[x] === k), H = mine.map(x => (st.h || [])[x]).filter(Boolean), sum = f => H.reduce((a, h) => a + statNum(h[f]), 0), R = [...(st.fl || []).map(f => f[0]), ...(st.ol || [])];
+    runs.push({t: Date.parse(String(r.created_at).replace(' ', 'T') + 'Z') || 0, won: r.won ? 1 : 0, diff: r.difficulty, score: r.score, n: cl.length, ms: statNum(st.rt) * 1000, room: R.length ? Math.min(LB_ROOMS_TOP, Math.max(...R) + (r.won ? 0 : 1)) : (r.act - 1) * LB_ROOMS_PER_ACT + 1, rounds: statNum(st.rounds) || r.turns, fights: r.fights, events: statNum(st.ev), kN: statNum(st.kN), kE: statNum(st.kE), kB: statNum(st.kB), dm: st.dm || (LB_DIFFS[r.difficulty] || LB_DIFFS.normal).f, look: (Array.isArray(st.look) && st.look[k]) || null, cl: mine.map(x => cl[x]), dmg: sum('dmg'), heal: sum('heal'), block: sum('block'), taken: sum('taken'), cards: sum('cards'), falls: sum('falls'), gold: sum('goldIn')}); }
+  let p = pub ? await pfRow(env, pub) : null; if(!p){ const L = (await env.DB.prepare("SELECT id, prof, got, at FROM profiles WHERE lower(json_extract(prof, '$.name')) = lower(?) LIMIT 2").bind(name).all()).results || []; if(L.length === 1) p = L[0]; }
+  return p ? pfOut(p, env) : json({ok: true, name, runs});
 }
 
 export default {
