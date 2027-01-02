@@ -289,12 +289,14 @@ function achOpen(id){
   w.querySelector('#achX').onclick = w.querySelector('#achClose').onclick = achClose;
   w.querySelector('.ach-body').addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('.ach-tile'); if(t && t.dataset.id){ ACHW.top = e.currentTarget.scrollTop; ACHW.detail = t.dataset.id; achRender(); return; }
-    if(e.target.closest && e.target.closest('.ach-back')){ ACHW.detail = null; achRender(); e.currentTarget.scrollTop = ACHW.top || 0; } });   // zurueck an dieselbe Stelle der Liste
+    if(e.target.closest && e.target.closest('.ach-back')) achBack(); });
   addEventListener('keydown', achKey, true);
   achRender();
 }
-function achClose(){ ACHW.top = 0; const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
-function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(ACHW.detail){ ACHW.detail = null; achRender(); const b = document.querySelector('#achWin .ach-body'); if(b) b.scrollTop = ACHW.top || 0; } else achClose(); } }
+/* Zurueck aus der Einzelansicht: an dieselbe Stelle der Liste, oder dorthin, woher man kam (ACHW.from = {name, go}, z. B. Skin-Menue) */
+function achBack(){ const f = ACHW.from; ACHW.from = null; ACHW.detail = null; if(f) return f.go(); achRender(); const b = document.querySelector('#achWin .ach-body'); if(b) b.scrollTop = ACHW.top || 0; }
+function achClose(){ ACHW.top = 0; ACHW.from = null; const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
+function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(ACHW.detail) achBack(); else achClose(); } }
 const ACH_CHECK = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#3a8a4a" stroke="#0e2a14" stroke-width="1.2"/><path d="M4.4 8.4 L7 11 L11.8 5.4" fill="none" stroke="#f2ffe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ACH_MISS = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5a4e70" stroke-width="1.4"/></svg>';
 function achProgHtml(d, sm){ const got = achGot(d.id), g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
@@ -313,7 +315,7 @@ function achRenderDetail(w){
       try { if(d.label) nm = d.label(k); } catch(e){} try { if(d.art) art = d.art(k); } catch(e){}
       return `<div class="ach-li ${ok ? 'done' : 'miss'}">${ok ? ACH_CHECK : ACH_MISS}${art ? `<span class="ach-art">${art}</span>` : ''}<b>${achEsc(nm)}</b></div>`; }).join('') + '</div>';
   }
-  body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}${d.clsHid ? ' feat' : ''}"><button class="ach-back b-no">&lsaquo; All achievements</button>
+  body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}${d.clsHid ? ' feat' : ''}"><button class="ach-back b-no">&lsaquo; ${ACHW.from ? ACHW.from.name : 'All achievements'}</button>
     <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon(d) : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec && !d.clsHid ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
       <p>${achSecTxt(d, sec)}</p>
       ${!sec && g > 1 ? `<div class="ach-pr big"><div class="ach-bar"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''}
@@ -332,6 +334,7 @@ function achRender(){
     return `<button class="ach-tab b-no${aby ? ' aby' : ''}${ACHW.cat === c.id ? ' on' : ''}" data-c="${c.id}"${c.tip ? ` title="${c.tip}"` : ''}>${aby ? ACH_PENT : ''}<u>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}</u><span>${t.got}/${t.all}</span></button>`; }).join('');
   w.querySelectorAll('.ach-tab').forEach(b => b.onclick = () => { ACHW.cat = b.dataset.c; ACHW.detail = null; achRender(); });
   if(ACHW.detail) return achRenderDetail(w);
+  ACHW.from = null;
   const L = ACH_DEFS.filter(d => ACHW.cat === 'all' || d.cat === ACHW.cat), body = w.querySelector('.ach-body');
   if(!L.length){ body.innerHTML = `<div class="ach-empty">${ACH_MEDAL(56)}<b>No achievements yet.</b></div>`; return; }
   const ord = d => achGot(d.id) ? 0 : (d.hidden ? 2 : 1);

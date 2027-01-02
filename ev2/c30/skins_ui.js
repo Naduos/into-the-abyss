@@ -24,10 +24,18 @@ const skinCnt = spec => { const L = skinsOf(spec); return [L.filter(skinOwned).l
 const skinCounts = () => skinOrder().reduce((a, sp) => { const c = skinCnt(sp); a[0] += c[0] - 1; a[1] += c[1] - 1; return a; }, [0, 0]);   // ohne den Standard, wie bei den anderen Reitern
 function skinOpen(spec){ CZ.sub = 'skin'; CZ.skSpec = spec || ''; CZ.skTo = null; cosmOpen(); const w = document.getElementById('achWin'), t = w && w.querySelector('.ach-top h1 span'); if(!w) return;   // aus der Heldenwahl: reines Skin-Fenster ohne Erfolge und andere Kosmetik
   w.classList.add('skx-solo'); if(t) t.textContent = 'Character Skins'; }
+/* Skin aus einem Erfolg (je Klasse zwei): Medaille an der Kachel fuehrt zum Erfolg, beim gesperrten Skin die ganze Kachel; zurueck geht es an dieselbe Stelle des Skin-Menues (02.01. Nutzer) */
+const skinAch = s => s && s.unlock && s.unlock.ach && achDef(s.unlock.ach) || null;
+function skinToAch(d){
+  const w = document.getElementById('achWin'), t = w && w.querySelector('.ach-top h1 span'), name = t && t.textContent, g = w && w.querySelector('.cz-grid'), top = g ? g.scrollTop : 0; if(!w) return; try { achSnd('open'); } catch(e){}
+  ACHW.cat = d.cat; ACHW.detail = d.id; if(t) t.textContent = 'Achievements';
+  ACHW.from = {name:'Back to skins', go(){ if(t) t.textContent = name; ACHW.cat = 'backs'; ACHW.cbTab = 'cosm'; try { achSnd('open'); } catch(e){} achRender(); const n = document.querySelector('#achWin .cz-grid'); if(n) n.scrollTop = top; }};
+  achRender(); w.querySelector('.ach-body').scrollTop = 0;
+}
 function skinPrev(box, spec, id){
   const s = skinDef(spec, id) || skinDef(spec, ''), sp = muSpecOf(spec), own = skinOwned(s), eq = skinSel(spec) === s.id, k = spec + '|' + s.id + '|' + own + eq; if(box._k === k) return; box._k = k;
   box.style.setProperty('--sc', sp.color || '#8a6ab8');
-  box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}"><span></span><i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${eq ? 'on' : own ? '' : 'no'}">${eq ? 'Equipped' : own ? 'Click to equip' : muEsc(skinHint(s))}</small>`;
+  box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}"><span></span><i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${eq ? 'on' : own ? '' : 'no'}">${eq ? 'Equipped' : own ? 'Click to equip' : muEsc(skinHint(s)) + (skinAch(s) ? '<br>Click to view' : '')}</small>`;
   skinShow(box.querySelector('.skx-stage>span'), spec, s.id);
 }
 /* Inhalt des Unterreiters; kopf = Leiste der Unterreiter aus cosm.js */
@@ -47,10 +55,11 @@ function skinPane(body, kopf){
     const O = skinOrder(), i = O.indexOf(spec), sp = muSpecOf(spec), at = k => O[(i + k + O.length) % O.length], sel = skinSel(spec), c = skinCnt(spec); skinPrev(prev, spec, sel);
     hd.innerHTML = `<button type="button" class="b-no skx-bk">‹ All heroes</button><h3 style="color:${sp.color}">${muEsc(sp.name)}</h3><span>${c[0]} of ${c[1]} skins</span><button type="button" class="b-no skx-nv" data-k="-1" aria-label="Previous hero">‹</button><button type="button" class="b-no skx-nv" data-k="1" aria-label="Next hero">›</button>`;
     hd.querySelector('.skx-bk').onclick = () => go(''); hd.querySelectorAll('.skx-nv').forEach(b => { b.onclick = () => { CZ.skLast = at(+b.dataset.k); go(at(+b.dataset.k)); }; });
-    for(const s of skinsOf(spec)){ const own = skinOwned(s), eq = s.id === sel, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no skx-s' + (own ? '' : ' lock') + (eq ? ' eq' : ''); b.dataset.id = s.id;
+    for(const s of skinsOf(spec)){ const own = skinOwned(s), eq = s.id === sel, ach = skinAch(s), b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no skx-s' + (own ? '' : ' lock') + (eq ? ' eq' : ''); b.dataset.id = s.id;
       b.innerHTML = `<div class="cz-iv">${skinStill(spec, s.id)}</div><b>${muEsc(s.name)}</b><small>${eq ? 'Equipped' : own ? (s.std ? 'Default' : 'Owned') : muEsc(skinHint(s))}</small>`;
+      if(ach){ const m = document.createElement('span'); m.className = 'skx-ach'; m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'Show achievement ' + ach.name); m.dataset.tip = 'Show achievement'; m.innerHTML = ACH_MEDAL(17); m.addEventListener('click', e => { e.stopPropagation(); skinToAch(ach); }); b.appendChild(m); }
       b.addEventListener('mouseenter', () => skinPrev(prev, spec, s.id)); b.addEventListener('mouseleave', () => skinPrev(prev, spec, skinSel(spec)));
-      b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; } if(s.id !== skinSel(spec) && skinSet(spec, s.id)){ snd(); cbuRenderBodyKeep(); } });
+      b.addEventListener('click', () => { if(!own && ach) return skinToAch(ach); if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; } if(s.id !== skinSel(spec) && skinSet(spec, s.id)){ snd(); cbuRenderBodyKeep(); } });
       grid.appendChild(b); }
   }
   if(SKIN_CODES) skinCodeBox(hd); body.appendChild(pane);
@@ -95,7 +104,7 @@ function skinHsBtn(){
 .skx:not(.det) .cz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .skx-cls h4{margin:0 0 5px 3px;font:700 12.5px Cinzel,serif;letter-spacing:.6px;color:#cdb98c}.skx-cls>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .skx-h .cz-iv{height:84px;align-items:flex-end}.skx-h .cz-iv{overflow:hidden;width:100%}.skx-h .cz-iv svg{width:64px;height:75px;margin-bottom:3px}.skx-h b{white-space:normal!important;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
-.skx-h:hover{border-color:var(--sc)}.skx-h.own small{color:#9fd8a0}.skx-h small{white-space:normal;text-align:center;line-height:1.25}
+.skx-h:hover{border-color:var(--sc)}.skx-ach{position:absolute;left:5px;top:5px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#1c1428;border:1.5px solid #6a5488;transition:border-color .15s,background .15s}.skx-ach:hover{border-color:#e2b23a;background:#33244a}.skx-s.lock .skx-ach svg{filter:saturate(.75) brightness(.85)}.skx-h.own small{color:#9fd8a0}.skx-h small{white-space:normal;text-align:center;line-height:1.25}
 #achWin.skx-solo .ach-sum,#achWin.skx-solo .ach-tabs,#achWin.skx-solo .cz-tabs,#achWin.skx-solo .cz-sub{display:none!important}
 .skx.det .cz-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
 .skx-s{padding:12px 8px 10px!important}.skx-s .cz-iv{height:142px;align-items:flex-end}.skx-s .cz-iv svg{width:110px;height:129px}.skx-s b{font-size:13px;margin-top:5px;white-space:normal;text-align:center;line-height:1.2}.skx-s small{white-space:normal;text-align:center;line-height:1.3}
