@@ -16,4 +16,4 @@
 
 **Neues Artefakt zum Spiel:** sofort ins Hub eintragen: `db_write` auf den Hub-slug, `set` auf `eintraege/<16 zufällige Hexzeichen>` mit `k` (kurzer Name für die Adresse), `name`, `text`, `url`, `gruppe` (`Aktuell` oder `Archiv`), `bild` (Name eines Bildes in `tools/hub_artefakt/bau.py`), `sort`. Liest es Spieldaten, kommt es auch in `tools/artefakte.sh` und in diese Tabelle. Der Nutzer kann Einträge im Hub auch selbst anlegen, ändern und entfernen; seine Änderungen nie überschreiben.
 
-Stand: 02.01.2027, Release 0.9.42.
+Stand: 02.01.2027, Commit 38d73188 (Gift Codes, Helden-Skins; Kartenanimationen 1928e438).
