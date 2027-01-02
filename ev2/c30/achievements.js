@@ -296,7 +296,7 @@ function achOpen(id){
 /* Zurueck aus der Einzelansicht: an dieselbe Stelle der Liste, oder dorthin, woher man kam (ACHW.from = {name, go}, z. B. Skin-Menue) */
 function achBack(){ const f = ACHW.from; ACHW.from = null; ACHW.detail = null; if(f) return f.go(); achRender(); const b = document.querySelector('#achWin .ach-body'); if(b) b.scrollTop = ACHW.top || 0; }
 function achClose(){ ACHW.top = 0; ACHW.from = null; const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
-function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(ACHW.detail) achBack(); else achClose(); } }
+function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(skinGiftClose()) return; if(ACHW.detail) achBack(); else achClose(); } }
 const ACH_CHECK = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#3a8a4a" stroke="#0e2a14" stroke-width="1.2"/><path d="M4.4 8.4 L7 11 L11.8 5.4" fill="none" stroke="#f2ffe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ACH_MISS = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5a4e70" stroke-width="1.4"/></svg>';
 function achProgHtml(d, sm){ const got = achGot(d.id), g = achGoal(d), n = Math.min(g, got ? g : achCount(d));

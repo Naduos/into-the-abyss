@@ -235,14 +235,16 @@ const czCounts = () => { const lv = cosmLvl(); let all = 0, own = 0; for(const k
     const grid = pane.querySelector('.cz-grid'), cur = look[sub === 'camp' ? 'camp' : sub];
     items.forEach(x => {
       const own = czOwn(x, lv), eq = (cur || '') === x.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no' + (own ? '' : ' lock') + (eq ? ' eq' : '') + (sub === 'title' ? ' row' : '') + (sub === 'camp' ? ' camp' : ''); b.dataset.id = x.id;
-      const sm = eq ? 'Equipped' : x.cls ? achSpecName(x.cls) : x.ach ? x.sub : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl;
+      const sm0 = x.cls ? achSpecName(x.cls) : x.ach ? x.sub : own ? (x.lvl ? 'Level ' + x.lvl : 'Default') : 'Level ' + x.lvl, sm = eq ? 'Equipped' : sm0; b.dataset.sm = sm0;
       if(sub === 'title') b.innerHTML = `<div><b>${muEsc(x.name)}</b>${x.desc ? `<span class="cz-d">${muEsc(x.desc)}</span>` : ''}</div><span class="cz-lv">${sm}</span>`;
       else { const pv = sub === 'icon' ? cosmPrev('icon', x.id, 58) : sub === 'frame' ? (x.id === 'none' ? cosmFrame('none', 0, 58) : cosmFrame(x.id, 0, 58)) : cosmCampPrev(x.id, 128);
         b.innerHTML = `<div class="cz-iv">${pv}</div><b>${muEsc(x.name)}</b><small>${sm}</small>`; }
       b.dataset.tip = own ? (x.desc || x.name) : x.cls ? `${x.name}: win a run on Nightmare as ${achSpecName(x.cls)}` : x.ach ? `${x.name}: ${achDef(x.ach).desc.replace(/^W/, 'w').replace(/\.$/, '')}` : `${x.name}: reach player level ${x.lvl}`;
       b.addEventListener('mouseenter', () => { CZ.hov = [sub, x.id]; czPrevPaint(pane, look); }); b.addEventListener('mouseleave', () => { CZ.hov = null; czPrevPaint(pane, look); });
       b.addEventListener('click', () => { if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; }
-        if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} const sc = body.scrollTop; ACHW._czKeep = sc; CZ.hov = null; cbuRenderBodyKeep(); } });
+        if(cosmSet(sub, x.id)){ try { achSnd('open'); } catch(er){} CZ.hov = null; Object.assign(look, cosmLook());   // nur die Markierung wechselt, kein Neuaufbau (02.01. Nutzer: Menue sprang)
+          for(const t of grid.children){ const on = t === b; if(t.classList.contains('eq') === on) continue; t.classList.toggle('eq', on); t.querySelector(':scope>small,:scope>.cz-lv').textContent = on ? 'Equipped' : t.dataset.sm; }
+          czPrevPaint(pane, look); try { cbuBtn(); } catch(er){} } });
       grid.appendChild(b); });
     subGo(pane);
     body.appendChild(pane); czPrevPaint(pane, look); body.scrollTop = st; } }

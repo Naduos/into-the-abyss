@@ -33,9 +33,10 @@ function skinToAch(d){
   achRender(); w.querySelector('.ach-body').scrollTop = 0;
 }
 function skinPrev(box, spec, id){
-  const s = skinDef(spec, id) || skinDef(spec, ''), sp = muSpecOf(spec), own = skinOwned(s), eq = skinSel(spec) === s.id, k = spec + '|' + s.id + '|' + own + eq; if(box._k === k) return; box._k = k;
+  const s = skinDef(spec, id) || skinDef(spec, ''), sp = muSpecOf(spec), own = skinOwned(s), eq = skinSel(spec) === s.id, k = spec + '|' + s.id + '|' + own, st = eq ? 'Equipped' : own ? 'Click to equip' : muEsc(skinHint(s)) + (skinAch(s) ? '<br>Click to view' : ''), cl = eq ? 'on' : own ? '' : 'no';
+  if(box._k === k){ const m = box.querySelector('small'); if(m.className !== cl){ m.className = cl; m.innerHTML = st; } return; } box._k = k;   // gleiche Figur: nur die Zeile darunter, sonst faengt sie beim Anlegen von vorn an
   box.style.setProperty('--sc', sp.color || '#8a6ab8');
-  box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}"><span></span><i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${eq ? 'on' : own ? '' : 'no'}">${eq ? 'Equipped' : own ? 'Click to equip' : muEsc(skinHint(s)) + (skinAch(s) ? '<br>Click to view' : '')}</small>`;
+  box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}"><span></span><i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${cl}">${st}</small>`;
   skinShow(box.querySelector('.skx-stage>span'), spec, s.id);
 }
 /* Inhalt des Unterreiters; kopf = Leiste der Unterreiter aus cosm.js */
@@ -55,11 +56,12 @@ function skinPane(body, kopf){
     const O = skinOrder(), i = O.indexOf(spec), sp = muSpecOf(spec), at = k => O[(i + k + O.length) % O.length], sel = skinSel(spec), c = skinCnt(spec); skinPrev(prev, spec, sel);
     hd.innerHTML = `<button type="button" class="b-no skx-bk">‹ All heroes</button><h3 style="color:${sp.color}">${muEsc(sp.name)}</h3><span>${c[0]} of ${c[1]} skins</span><button type="button" class="b-no skx-nv" data-k="-1" aria-label="Previous hero">‹</button><button type="button" class="b-no skx-nv" data-k="1" aria-label="Next hero">›</button>`;
     hd.querySelector('.skx-bk').onclick = () => go(''); hd.querySelectorAll('.skx-nv').forEach(b => { b.onclick = () => { CZ.skLast = at(+b.dataset.k); go(at(+b.dataset.k)); }; });
+    const mark = () => { const on = skinSel(spec); for(const t of grid.children){ const q = t.dataset.id === on, d = skinDef(spec, t.dataset.id); if(t.classList.contains('eq') === q) continue; t.classList.toggle('eq', q); t.querySelector(':scope>small').textContent = q ? 'Equipped' : d.std ? 'Default' : 'Owned'; } };   // Anlegen: nur die Markierung wechselt, kein Neuaufbau (02.01. Nutzer: Menue sprang)
     for(const s of skinsOf(spec)){ const own = skinOwned(s), eq = s.id === sel, ach = skinAch(s), b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no skx-s' + (own ? '' : ' lock') + (eq ? ' eq' : ''); b.dataset.id = s.id;
       b.innerHTML = `<div class="cz-iv">${skinStill(spec, s.id)}</div><b>${muEsc(s.name)}</b><small>${eq ? 'Equipped' : own ? (s.std ? 'Default' : 'Owned') : muEsc(skinHint(s))}</small>`;
       if(ach){ const m = document.createElement('span'); m.className = 'skx-ach'; m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'Show achievement ' + ach.name); m.dataset.tip = 'Show achievement'; m.innerHTML = ACH_MEDAL(17); m.addEventListener('click', e => { e.stopPropagation(); skinToAch(ach); }); b.appendChild(m); }
       b.addEventListener('mouseenter', () => skinPrev(prev, spec, s.id)); b.addEventListener('mouseleave', () => skinPrev(prev, spec, skinSel(spec)));
-      b.addEventListener('click', () => { if(!own && ach) return skinToAch(ach); if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; } if(s.id !== skinSel(spec) && skinSet(spec, s.id)){ snd(); cbuRenderBodyKeep(); } });
+      b.addEventListener('click', () => { if(!own && ach) return skinToAch(ach); if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; } if(s.id !== skinSel(spec) && skinSet(spec, s.id)){ snd(); mark(); skinPrev(prev, spec, s.id); try { cbuBtn(); } catch(e){} } });
       grid.appendChild(b); }
   }
   if(SKIN_CODES) skinCodeBox(hd); body.appendChild(pane);
@@ -69,12 +71,24 @@ function skinCodeBox(hd){
   const f = document.createElement('form'); f.className = 'skx-cd'; f.innerHTML = '<input type="text" maxlength="32" placeholder="Gift code" aria-label="Gift code" autocomplete="off" spellcheck="false"><button type="submit" class="b-no">Redeem</button>'; hd.appendChild(f);
   const inp = f.querySelector('input'), bt = f.querySelector('button'); inp.addEventListener('keydown', e => e.stopPropagation());
   f.addEventListener('submit', async e => { e.preventDefault(); const code = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if(bt.disabled) return; if(code.length < 4 || code.length > 20) return toast('This code is not complete.'); bt.disabled = true; const r = await skinRedeem(code); bt.disabled = false;
-    if(r.ok){ inp.value = ''; toast('Code redeemed: ' + (r.names.length > 4 ? r.names.slice(0, 3).join(', ') + ' and ' + (r.names.length - 3) + ' more' : r.names.join(', '))); cbuRenderBodyKeep(); } else toast({used:'This code was already used.', code:'This code is not valid.', rate:'Too many tries. Please wait a while.'}[r.error] || 'No connection to the server. Please try again later.'); });
+    if(r.ok){ inp.value = ''; cbuRenderBodyKeep(); skinGift(r); } else toast({used:'This code was already used.', code:'This code is not valid.', rate:'Too many tries. Please wait a while.'}[r.error] || 'No connection to the server. Please try again later.'); });
+}
+/* Fenster nach dem Einloesen: alle Skins, die der Code oeffnet, neue zuerst (02.01. Nutzer). Bis zu drei Figuren bewegen sich, sonst Standbilder, gezeichnet erst beim Hinscrollen. Liegt im Erfolgsfenster und endet mit ihm; Esc ueber achKey */
+function skinGiftClose(){ const g = document.getElementById('skGift'); if(!g) return false; g.remove(); return true; }
+function skinGift(r){
+  skinGiftClose(); const w = document.getElementById('achWin'), L = r.fresh.length ? r.fresh : r.all, n = L.length, few = n <= 3, pack = r.packs.join(', '), g = document.createElement('div'); if(!w || !n) return; g.id = 'skGift'; g.className = few ? 'few' : '';
+  const head = !r.fresh.length ? 'Already yours' : n === 1 ? 'New skin unlocked' : n + ' new skins unlocked', had = r.fresh.length && r.all.length - n;
+  g.innerHTML = `<div class="skg-box" role="dialog" aria-modal="true" aria-label="${head}"><h2>${head}</h2>${pack ? `<p>${muEsc(pack)}</p>` : ''}<div class="skg-l"></div>${had ? `<p>You already owned ${had} more ${had === 1 ? 'skin' : 'skins'} from this code.</p>` : ''}<button type="button" class="b-no">Continue</button></div>`;
+  const box = g.querySelector('.skg-l'), io = few ? null : new IntersectionObserver(E => { for(const e of E) if(e.isIntersecting){ io.unobserve(e.target); e.target.querySelector('.skg-f').innerHTML = skinStill(...e.target.skg); } }, {root:box, rootMargin:'160px'});
+  L.forEach(([spec, s], i) => { const sp = muSpecOf(spec), d = document.createElement('div'); d.className = 'skg-it'; d.style.setProperty('--sc', sp.color); d.style.setProperty('--i', Math.min(i, 12)); d.skg = [spec, s.id]; d.innerHTML = `<div class="skg-f"></div><b>${muEsc(s.name)}</b><small>${muEsc(sp.name)}</small>`; box.appendChild(d); });
+  w.appendChild(g); g.addEventListener('click', e => { if(e.target === g) skinGiftClose(); }); const bt = g.querySelector('button'); bt.onclick = skinGiftClose; bt.focus({preventScroll:true});
+  for(const d of box.children) few ? skinShow(d.firstChild, ...d.skg) : io.observe(d); try { achSnd(r.fresh.length ? 'unlock' : 'open'); } catch(e){}
 }
 async function skinRedeem(code){
   const d = metaLoad(); if(!/^[a-z0-9]{20}$/.test(d.pid || '')){ d.pid = [...crypto.getRandomValues(new Uint8Array(20))].map(x => 'abcdefghijklmnopqrstuvwxyz012345'[x & 31]).join(''); metaFlush(); }   // zufaellige Kennung: derselbe Spieler darf seinen Code noch einmal eingeben
   try { const r = await fetch(LB_URL + '/redeem', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({code, pid:d.pid})}), j = await r.json(); if(!j.ok) return {ok:false, error:j.error};
-    const K = (j.keys || []).filter(skinKeyAdd); return {ok:K.length > 0, names:K.map(k => (SKIN_PACKS[k] || skinOrder().flatMap(s => skinsOf(s)).find(s => s.unlock && s.unlock.key === k) || {}).name || 'skin pack'), error:'code'}; } catch(e){ return {ok:false, error:'net'}; }
+    const all = skinOrder().flatMap(sp => skinsOf(sp).filter(s => s.unlock && s.unlock.key).map(s => [sp, s])), had = new Set(all.filter(x => skinOwned(x[1]))), K = (j.keys || []).filter(skinKeyAdd), mine = all.filter(x => skinOwned(x[1]) && (K.includes(x[1].unlock.key) || K.includes(SKIN_KEY_ALL)));
+    return {ok:K.length > 0, all:mine, fresh:mine.filter(x => !had.has(x)), packs:K.filter(k => SKIN_PACKS[k]).map(k => SKIN_PACKS[k].name), error:'code'}; } catch(e){ return {ok:false, error:'net'}; }
 }
 /* ---------- Heldenwahl: Knopf "Skins" neben "Talents" ---------- */
 function skinHsBtn(){
@@ -101,6 +115,15 @@ function skinHsBtn(){
 .skx-hd .skx-nv{width:30px;padding:3px 0 5px;text-align:center;font-size:16px;line-height:1}
 .skx-hd .skx-bk:hover,.skx-hd .skx-nv:hover,.skx-cd button:hover{border-color:#a07ad0;color:#fff}.skx-hd :focus-visible{outline:2px solid #e2b23a;outline-offset:1px}
 .skx-cd{display:flex;gap:5px;margin-left:6px}.skx-cd input{box-sizing:border-box;width:150px;padding:4px 9px;border-radius:9px;border:1.5px solid #4a3a62;background:#100b18;color:#f0e4d0;font:600 12px Inter,sans-serif}
+#skGift{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(8,4,16,.78);animation:skgIn .18s ease-out}
+.skg-box{box-sizing:border-box;width:min(900px,92%);max-height:88%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 26px 20px;border-radius:18px;border:3px solid #c9962e;background:radial-gradient(ellipse at 50% 30%,#4a2f7c,#21143a 72%);box-shadow:0 0 0 3px #120a20,0 18px 40px #0009;animation:skgPop .28s cubic-bezier(.2,1.3,.5,1)}
+#skGift.few .skg-box{width:auto;min-width:420px}.skg-box h2{margin:0;font:700 27px Cinzel,serif;color:#ffd870;text-shadow:0 2px 0 #120a20}.skg-box p{margin:0;font:600 14px Inter,sans-serif;color:#d8cbe8}
+.skg-box>:not(.skg-l){flex:none}.skg-l{align-self:stretch;min-height:0;flex:0 1 auto;overflow:hidden auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:6px;scrollbar-width:thin;scrollbar-color:#7d5fd0 transparent}#skGift.few .skg-l{display:flex;justify-content:center;gap:18px;overflow:visible;flex:none}
+.skg-it{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:8px 6px 9px;border-radius:12px;border:1.5px solid #5c4492;background:#1a1030;text-align:center;animation:skgUp .3s calc(var(--i)*35ms) ease-out backwards}
+.skg-f{height:104px;display:flex;align-items:flex-end;justify-content:center}.skg-f svg{width:86px;height:101px}#skGift.few .skg-it{width:250px;padding:14px 10px}#skGift.few .skg-f{height:222px}#skGift.few .skg-f svg{width:184px;height:216px}
+.skg-it b{margin-top:6px;font:700 13px/1.2 Inter,sans-serif;color:#fff}.skg-it small{margin-top:2px;font:600 11.5px Inter,sans-serif;color:var(--sc)}#skGift.few .skg-it b{font-size:17px}#skGift.few .skg-it small{font-size:13px}
+.skg-box button{all:unset;box-sizing:border-box;cursor:pointer;margin-top:6px;padding:9px 34px;border-radius:10px;border:2px solid #120a20;background:linear-gradient(#ffd774,#e59c26);color:#2a1606;font:800 16px Inter,sans-serif}.skg-box button:hover{filter:brightness(1.08)}.skg-box button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes skgIn{from{opacity:0}}@keyframes skgPop{from{opacity:0;transform:scale(.9)}}@keyframes skgUp{from{opacity:0;transform:translateY(12px)}}
 .skx:not(.det) .cz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .skx-cls h4{margin:0 0 5px 3px;font:700 12.5px Cinzel,serif;letter-spacing:.6px;color:#cdb98c}.skx-cls>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .skx-h .cz-iv{height:84px;align-items:flex-end}.skx-h .cz-iv{overflow:hidden;width:100%}.skx-h .cz-iv svg{width:64px;height:75px;margin-bottom:3px}.skx-h b{white-space:normal!important;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
