@@ -15,10 +15,11 @@ function skinsOf(spec){
 const skinForm0 = spec => spec === 'acolyte' ? '_0' : spec === 'druid' ? '_b' : '';
 const skinDef = (spec, id) => skinsOf(spec).find(s => s.id === (id || '')) || null;
 /* ---------- Besitz ---------- */
+const SKIN_KEY_ALL = 'dlc_all';   // oeffnet jeden Skin mit Schalter, auch kuenftige (Code fuer alle DLC-Skins); Skins aus Erfolgen nicht
 function skinKeys(){ const o = new Set(); try { for(const k of metaLoad().keys || []) o.add(k); } catch(e){}
   try { for(const k in SKIN_PACKS) if(SKIN_PACKS[k].steam && (window.ABYSS_DLC || []).includes(SKIN_PACKS[k].steam)) o.add(k); } catch(e){} return o; }   // ABYSS_DLC: Liste der DLC-Nummern von der Huelle
 function skinOwned(s){ if(!s || s.never) return false; const u = s.unlock; if(!u) return true;
-  return !!((u.ach && achGot(u.ach)) || (u.key && skinKeys().has(u.key))); }
+  if(u.ach && achGot(u.ach)) return true; if(!u.key) return false; const K = skinKeys(); return K.has(u.key) || K.has(SKIN_KEY_ALL); }
 function skinHint(s){ if(s.never) return 'Not available yet'; const u = s.unlock || {}; if(u.hint) return u.hint; const L = [];
   if(u.ach){ const d = achDef(u.ach); if(d) L.push(d.clsHid ? 'Achievement: ' + d.name : d.desc.replace(/\.$/, '')); } if(u.key) L.push('Part of ' + ((SKIN_PACKS[u.key] || {}).name || 'a skin pack')); return L.join(', or: ') || 'Locked'; }
 function skinKeyAdd(k){ if(!/^[a-z0-9_]{2,24}$/.test(k || '')) return false; const d = metaLoad(); d.keys = Array.isArray(d.keys) ? d.keys : []; if(!d.keys.includes(k)){ d.keys.push(k); metaFlush(); } return true; }

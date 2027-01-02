@@ -235,7 +235,7 @@ async function redeem(req, env){
   const code = String(b && b.code || ''), pid = String(b && b.pid || ''); if(!/^[a-z0-9]{20}$/.test(pid)) return json({ok: false, error: 'code'}, 400);
   const ip = (await hex(SALT + 'gift' + new Date().toISOString().slice(0, 10) + (req.headers.get('CF-Connecting-IP') || 'x'))).slice(0, 20);
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM gift_tries WHERE ip_hash = ? AND at > datetime('now', '-1 hour')").bind(ip).first(); if(n && n.n >= 12) return json({ok: false, error: 'rate'}, 429);
-  const c = /^[A-Z0-9]{12}$/.test(code) ? await env.DB.prepare('SELECT hash, keys, max_uses FROM gift_codes WHERE hash = ?').bind(await hex('gift' + code)).first() : null;
+  const c = /^[A-Z0-9]{4,20}$/.test(code) ? await env.DB.prepare('SELECT hash, keys, max_uses FROM gift_codes WHERE hash = ?').bind(await hex('gift' + code)).first() : null;
   if(!c){ await env.DB.prepare('INSERT INTO gift_tries (ip_hash) VALUES (?)').bind(ip).run(); await env.DB.prepare("DELETE FROM gift_tries WHERE at < datetime('now', '-2 days')").run(); return json({ok: false, error: 'code'}); }
   const keys = c.keys.split(','); if(await env.DB.prepare('SELECT 1 AS x FROM gift_uses WHERE hash = ? AND pid = ?').bind(c.hash, pid).first()) return json({ok: true, keys});
   const r = await env.DB.prepare('INSERT INTO gift_uses (hash, pid) SELECT ?, ? WHERE (SELECT COUNT(*) FROM gift_uses WHERE hash = ?) < ?').bind(c.hash, pid, c.hash, c.max_uses).run();   // eine Anweisung: zwei Spieler zugleich koennen ihn nicht beide einloesen

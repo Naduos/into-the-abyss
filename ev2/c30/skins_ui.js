@@ -1,7 +1,7 @@
 /* ===== Character Skins: Menue im Cosmetics-Fenster (Unterreiter) und Knopf in der Heldenwahl (01.01.2027) =====
    Uebersicht: jede Subklasse einmal, nach Klasse geordnet; Klick oeffnet ihre Skins. Nur das Raster scrollt, Kopf und Vorschau stehen fest. Figuren im Raster stehen still, nur die grosse Vorschau bewegt sich.
    CZ.skSpec = geoeffnete Subklasse ('' = Uebersicht), CZ.skTo = Skin in der Vorschau */
-const SKIN_CODES = false;   // Feld "Redeem a code" erst zeigen, wenn der Server /redeem kennt (cloudflare/README.md)
+const SKIN_CODES = true;    // Feld fuer Geschenk-Codes; der Server kennt /redeem seit 02.01.2027 (cloudflare/README.md)
 const SKX_ICO = '<svg class="skx-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6.6 2.6 1.8 5.6 3.6 9.4 5.6 8.5V17.2H14.4V8.5L16.4 9.4 18.2 5.6 13.4 2.6Q10 6 6.6 2.6Z" fill="#b48af0" stroke="#1c1030" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 9.2 10.9 11.3 13 11.6 11.5 13 11.9 15.1 10 14.1 8.1 15.1 8.5 13 7 11.6 9.1 11.3Z" fill="#ffd870"/></svg>';
 const skinStill = (spec, id) => { try { return HR6.pose(skinSvg(spec, id)); } catch(e){ return ''; } };
 /* Vorschau in Bewegung (Skin-Menue, Belohnungskasten): Skins mit mehreren Formen oder Stufen wechseln alle 10 Sekunden eine weiter, mit der Verwandlung aus dem Spiel, nach der letzten wieder die erste.
@@ -66,15 +66,15 @@ function skinPane(body, kopf){
 }
 /* ---------- Code einloesen ---------- */
 function skinCodeBox(hd){
-  const f = document.createElement('form'); f.className = 'skx-cd'; f.innerHTML = '<input type="text" maxlength="24" placeholder="Gift code" aria-label="Gift code" autocomplete="off" spellcheck="false"><button type="submit" class="b-no">Redeem</button>'; hd.appendChild(f);
+  const f = document.createElement('form'); f.className = 'skx-cd'; f.innerHTML = '<input type="text" maxlength="32" placeholder="Gift code" aria-label="Gift code" autocomplete="off" spellcheck="false"><button type="submit" class="b-no">Redeem</button>'; hd.appendChild(f);
   const inp = f.querySelector('input'), bt = f.querySelector('button'); inp.addEventListener('keydown', e => e.stopPropagation());
-  f.addEventListener('submit', async e => { e.preventDefault(); const code = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if(code.length < 12 || bt.disabled) return toast('This code is not complete.'); bt.disabled = true; const r = await skinRedeem(code); bt.disabled = false;
-    if(r.ok){ inp.value = ''; toast('Code redeemed: ' + r.names.join(', ')); cbuRenderBodyKeep(); } else toast({used:'This code was already used.', code:'This code is not valid.', rate:'Too many tries. Please wait a while.'}[r.error] || 'No connection to the server. Please try again later.'); });
+  f.addEventListener('submit', async e => { e.preventDefault(); const code = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if(bt.disabled) return; if(code.length < 4 || code.length > 20) return toast('This code is not complete.'); bt.disabled = true; const r = await skinRedeem(code); bt.disabled = false;
+    if(r.ok){ inp.value = ''; toast('Code redeemed: ' + (r.names.length > 4 ? r.names.slice(0, 3).join(', ') + ' and ' + (r.names.length - 3) + ' more' : r.names.join(', '))); cbuRenderBodyKeep(); } else toast({used:'This code was already used.', code:'This code is not valid.', rate:'Too many tries. Please wait a while.'}[r.error] || 'No connection to the server. Please try again later.'); });
 }
 async function skinRedeem(code){
   const d = metaLoad(); if(!/^[a-z0-9]{20}$/.test(d.pid || '')){ d.pid = [...crypto.getRandomValues(new Uint8Array(20))].map(x => 'abcdefghijklmnopqrstuvwxyz012345'[x & 31]).join(''); metaFlush(); }   // zufaellige Kennung: derselbe Spieler darf seinen Code noch einmal eingeben
   try { const r = await fetch(LB_URL + '/redeem', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({code, pid:d.pid})}), j = await r.json(); if(!j.ok) return {ok:false, error:j.error};
-    const K = (j.keys || []).filter(skinKeyAdd); return {ok:K.length > 0, names:K.map(k => (SKIN_PACKS[k] || {}).name || 'skin pack'), error:'code'}; } catch(e){ return {ok:false, error:'net'}; }
+    const K = (j.keys || []).filter(skinKeyAdd); return {ok:K.length > 0, names:K.map(k => (SKIN_PACKS[k] || skinOrder().flatMap(s => skinsOf(s)).find(s => s.unlock && s.unlock.key === k) || {}).name || 'skin pack'), error:'code'}; } catch(e){ return {ok:false, error:'net'}; }
 }
 /* ---------- Heldenwahl: Knopf "Skins" neben "Talents" ---------- */
 function skinHsBtn(){

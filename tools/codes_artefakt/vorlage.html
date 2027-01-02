@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abyss Gift Codes</title>
+<meta name="claude:search" content="Werkzeug für Gift Codes eines Spiels: Code zusammenstellen, einzelne Skins oder alle DLC-Skins wählen, Nutzungen festlegen, Code direkt anlegen. Darunter die Liste der nutzbaren Codes mit Rest, Notiz, Kopieren, Sperren und Aktualisieren. Violettes Formular mit großem Gutschein oben, auch Code-Generator oder Gutschein-Verwaltung.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8ff,#150c22);--ink:light-dark(#22123a,#efe6fb);--mut:light-dark(#65557d,#b5a5cd);--line:light-dark(#d8cbea,#45315f);--card:light-dark(#fff,#21143393);--sel:light-dark(#efe4ff,#3a2359);--hero:#3a1a66;--acc:#ff6b7d;--btn:light-dark(#5a2a99,#b78bf0);--btni:light-dark(#fff,#1d0d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff;padding:26px max(16px,calc(50vw - 560px)) 34px}
+h1{font:700 clamp(28px,5vw,42px)/1.05 Cinzel,Georgia,serif;margin:0 0 20px}
+h2{font:700 24px/1.15 Cinzel,Georgia,serif;margin:0}
+main{max-width:1152px;margin:auto;padding:26px 16px 60px}
+#tk{display:grid;grid-template-columns:minmax(0,1fr) 190px;background:#fdf6ff;color:#2a1248;border-radius:16px;-webkit-mask:radial-gradient(circle 13px at calc(100% - 190px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - 190px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 13px at calc(100% - 190px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 13px at calc(100% - 190px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+#tk>div{padding:24px 26px}#tk>div+div{border-left:2px dashed #b99ad8;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#tkc{font-weight:800;font-size:clamp(25px,5.4vw,50px);line-height:1.1;letter-spacing:.04em;overflow-wrap:anywhere;margin:2px 0 10px}
+#tkn{font-weight:800;font-size:44px;line-height:1}
+#tk p{margin:0}#tks{font-weight:600;color:#6a3aa8}
+form{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 34px;margin-bottom:44px}
+fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:800;padding:0;margin-bottom:8px;font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,#sk label{cursor:pointer;display:flex;align-items:center}
+.seg label{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:600}
+.seg input{position:absolute;opacity:0}.seg label:has(:checked){background:var(--btn);border-color:var(--btn);color:var(--btni)}
+:focus-visible,.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=number],input[type=search]{width:100%;height:44px;font:inherit;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--btn)}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:hover:enabled{border-color:var(--btn)}
+#go{width:100%;min-height:54px;background:var(--acc);border-color:var(--acc);color:#2a0710;font-weight:800;font-size:18px}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}.row>label{flex:1}
+small,.mut{color:var(--mut);font-size:14px}
+#sk{max-height:430px;overflow:auto;border:1.5px solid var(--line);border-radius:12px;margin-top:10px;padding:4px 14px 12px}
+#sk div{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800}
+#sk div button{min-height:36px;padding:0 10px;font-size:14px;border:0;background:none;color:var(--mut)}
+#sk label{min-height:40px;gap:10px;padding:0 8px;border-radius:8px}#sk label:has(:checked){background:var(--sel)}
+#sk input{width:20px;height:20px;accent-color:var(--btn);flex:none}
+#msg{margin:12px 0 0;font-weight:600;min-height:1.5em;overflow-wrap:anywhere}#msg.bad,#st.bad{color:light-dark(#b3122b,#ff94a1)}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border-top:2px solid var(--line);padding-top:26px}.top h2{flex:1 1 200px}
+.ck{display:flex;gap:8px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--btn)}
+#li{list-style:none;margin:14px 0 0;padding:0}
+#li li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 130px auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+#li b{font-size:19px;font-weight:800;letter-spacing:.03em;overflow-wrap:anywhere}#li .n{font-weight:800;font-size:19px}
+#li li.off{opacity:.6}#li span,#li small{display:block}#li .act{display:flex;gap:8px;justify-content:flex-end}
+#em{padding:26px 0;color:var(--mut)}[hidden]{display:none!important}
+@media(max-width:760px){form{grid-template-columns:minmax(0,1fr)}#li li{grid-template-columns:minmax(0,1fr) auto}#li .act{justify-content:flex-start;grid-column:1/-1}#li .w{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){#tk{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}#tk>div{padding:18px}#tk>div+div{border:0;border-top:2px dashed #b99ad8;flex-direction:row;gap:10px;align-items:baseline;justify-content:flex-start}#tkn{font-size:30px}}
+</style></head><body>
+<header><h1>Abyss Gift Codes</h1>
+<div id="tk"><div><p id="tkt">Dein neuer Code</p><p id="tkc"></p><p id="tks"></p></div><div><p id="tkn"></p><p id="tku"></p></div></div></header>
+<main>
+<form id="f"><div>
+<fieldset><legend>Was schaltet er frei?</legend><div class="seg"><label><input type="radio" name="was" id="w1" value="all">Alle DLC-Skins</label><label><input type="radio" name="was" id="w2" value="one">Einzelne Skins</label></div>
+<p class="mut" id="wt">Alle Skins, die es nicht über Erfolge gibt, auch künftige.</p>
+<div id="sb"><input type="search" id="q" placeholder="Skin oder Held suchen" aria-label="Skin oder Held suchen"><div id="sk"></div></div></fieldset></div>
+<div><fieldset><legend>Wie lautet er?</legend><div class="seg"><label><input type="radio" name="art" id="a1" value="rnd">Zufällig</label><label><input type="radio" name="art" id="a2" value="own">Eigener Text</label></div>
+<div id="rb"><div class="row"><label for="len"><span id="lt"></span><input type="range" id="len" min="4" max="20"></label><button type="button" id="neu">Neu würfeln</button></div><label for="anz">Wie viele verschiedene Codes?<input type="number" id="anz" min="1" max="50" inputmode="numeric"></label></div>
+<div id="ob"><div class="row"><input type="text" id="own" maxlength="40" placeholder="z. B. ABYSS2027" aria-label="Eigener Code" autocomplete="off" spellcheck="false"></div><small>4 bis 20 Zeichen, A bis Z und 0 bis 9. Groß und klein ist egal.</small></div>
+<small id="ls"></small></fieldset>
+<fieldset><legend>Wie viele Spieler können ihn nutzen?</legend><div class="seg" id="us"></div><div class="row" id="ub"><input type="number" id="un" min="1" max="100000" inputmode="numeric" aria-label="Anzahl Spieler"></div><small>Wer ihn schon genutzt hat, darf ihn selbst erneut eingeben, zum Beispiel nach gelöschtem Spielstand.</small></fieldset>
+<fieldset><legend><label for="note">Notiz für dich</label></legend><input type="text" id="note" maxlength="80" placeholder="z. B. Gewinnspiel Januar"></fieldset>
+<button id="go">Code erstellen</button><p id="msg" role="status"></p></div></form>
+<div class="top"><h2>Nutzbare Codes</h2><label class="ck"><input type="checkbox" id="alt">Auch verbrauchte</label><button type="button" id="re">Aktualisieren</button></div>
+<small id="st" role="status"></small><ul id="li"></ul><p id="em" hidden></p>
+</main>
+<script id="dat" type="application/json">/*DATEN*/</script>
+<script>{
+const DB='4cf6854d-6d97-4605-8369-453353f7e985',SRV='Cloudflare Developer Platform',TOOL='d1_database_query',VIEL=1000000,ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const D=JSON.parse(document.getElementById('dat').textContent),$=i=>document.getElementById(i),NM={dlc_all:'Alle DLC-Skins'};D.forEach(h=>h.s.forEach(([k,n])=>NM[k]=n+' ('+h.n+')'));
+let S={was:'all',keys:[],art:'rnd',len:12,anz:1,own:'',use:'1',un:25,note:'',alt:false,rnd:'',done:null},rows=null,mcp,busy=false;
+const USE=[['1','Einer'],['5','5'],['10','10'],['50','50'],['n','Andere Zahl'],['inf','Unbegrenzt']];
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const wurf=n=>{let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(32)))if(x<248&&o.length<n)o+=ABC[x%31];return o};
+const norm=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const code=()=>S.art==='own'?norm(S.own):S.rnd,uses=()=>S.use==='inf'?VIEL:S.use==='n'?+S.un:+S.use,keys=()=>S.was==='all'?['dlc_all']:S.keys;
+const was=k=>k.length>3?k.slice(0,3).map(x=>NM[x]||x).join(', ')+' und '+(k.length-3)+' weitere':k.map(x=>NM[x]||x).join(', ');
+const hash=async c=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gift'+c)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+$('us').append(...USE.map(([v,t])=>el('label',{},el('input',{type:'radio',name:'use',id:'u_'+v,value:v}),t)));
+for(const h of D){const g=el('section');g.dataset.t=(h.n+' '+h.s.map(s=>s[1]).join(' ')).toLowerCase();const a=el('button',{type:'button',textContent:'alle '+h.s.length});a.onclick=()=>{const K=h.s.map(s=>s[0]),f=K.every(k=>S.keys.includes(k));S.keys=S.keys.filter(k=>!K.includes(k));if(!f)S.keys.push(...K);neuer()};
+g.append(el('div',{},h.n,a),...h.s.map(([k,n])=>{const i=el('input',{type:'checkbox',id:'k_'+k,value:k});i.onchange=()=>{S.keys=S.keys.filter(x=>x!==k);if(i.checked)S.keys.push(k);neuer()};return el('label',{},i,n)}));$('sk').append(g)}
+function neuer(){S.done=null;$('msg').textContent='';$('msg').className='';draw()}
+function draw(){
+ for(const [n,v] of [['was',S.was],['art',S.art],['use',S.use]])for(const r of document.getElementsByName(n))r.checked=r.value===v;
+ for(const i of ['len','anz','own','un','note'])if(document.activeElement!==$(i)&&$(i).value!==String(S[i]))$(i).value=S[i];$('alt').checked=S.alt;
+ for(const i of $('sk').querySelectorAll('input'))i.checked=S.keys.includes(i.value);
+ $('sb').hidden=S.was!=='one';$('wt').textContent=S.was==='all'?'Alle Skins, die es nicht über Erfolge gibt, auch künftige.':S.keys.length+' ausgewählt';$('rb').hidden=S.art!=='rnd';$('ob').hidden=S.art!=='own';$('ub').hidden=S.use!=='n';$('lt').textContent='Länge: '+S.len+' Zeichen';
+ const c=S.done?S.done[0]:code(),u=uses(),k=keys(),m=S.art==='rnd'?+S.anz:1,l=c.length;$('ls').textContent=!S.done&&l>=4&&l<8?'Kurze Codes lassen sich leichter erraten, besonders bei vielen Nutzungen.':'';
+ $('tkt').textContent=S.done?(S.done.length>1?S.done.length+' Codes erstellt, der erste':'Erstellt, ab jetzt gültig'):m>1?'Der erste von '+m+' Codes':'Dein neuer Code';$('tkc').textContent=c||'…';$('tks').textContent=k.length?was(k):'Noch kein Skin gewählt';
+ $('tkn').textContent=u>=VIEL?'∞':u||'…';$('tku').textContent=u>=VIEL?'unbegrenzt nutzbar':u===1?'Spieler':'Spieler je Code';
+ $('go').textContent=busy?'Wird erstellt …':m>1?m+' Codes erstellen':'Code erstellen';$('go').disabled=busy||!mcp;liste()}
+function liste(){const L=(rows||[]).filter(r=>S.alt||+r.used<+r.max_uses);$('li').replaceChildren(...L.map(r=>{const k=String(r.keys).split(','),u=+r.used,m=+r.max_uses,off=u>=m,c=r.code||'(Text nicht gespeichert)';
+ const cp=el('button',{type:'button',textContent:'Kopieren',disabled:!r.code}),sp=el('button',{type:'button',textContent:'Sperren',hidden:off});cp.onclick=()=>kopie(r.code,cp);let t;sp.onclick=()=>{if(!t){sp.textContent='Wirklich sperren?';t=setTimeout(()=>{t=0;sp.textContent='Sperren'},4000);return}clearTimeout(t);sperre(r,sp)};
+ const a=new Date(String(r.created_at).replace(' ','T')+'Z');return el('li',{className:off?'off':''},el('div',{},el('b',{textContent:c}),el('small',{textContent:(r.note?r.note+', ':'')+'erstellt am '+(isNaN(a)?r.created_at:a.toLocaleDateString('de-DE'))})),el('span',{className:'w',textContent:was(k),title:k.map(x=>NM[x]||x).join(', ')}),el('div',{},el('span',{className:'n',textContent:!m?'gesperrt':off?'verbraucht':m>=VIEL?'unbegrenzt':'noch '+(m-u)+'-mal'}),el('small',{textContent:m>=VIEL?u+' genutzt':u+' von '+m+' genutzt'})),el('div',{className:'act'},cp,sp))}));
+ $('em').hidden=!rows||L.length>0;$('em').textContent=rows&&rows.length?'Gerade ist kein Code nutzbar. Mit „Auch verbrauchte“ siehst du die alten.':'Noch keine Codes. Stell oben deinen ersten zusammen.'}
+async function kopie(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kopiert'}catch(e){b.textContent='Ging nicht'}setTimeout(()=>b.textContent=o,1500)}
+async function sql(q,params){const r=await mcp.callTool(SRV,TOOL,params?{database_id:DB,sql:q,params}:{database_id:DB,sql:q});let p=r&&r.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch(e){throw Error(p)}
+ if(!p&&r&&r.content){const t=r.content.map(c=>c.text||'').join('');try{p=JSON.parse(t)}catch(e){throw Error(t)}}if(p&&!Array.isArray(p)&&Array.isArray(p.result))p=p.result;const x=Array.isArray(p)?p[0]:p;if(!x||x.success===false||!Array.isArray(x.results))throw Error(JSON.stringify(p).slice(0,200));return x.results}
+const fehler=e=>{const m=String(e&&e.message||e),c=String(e&&e.code||'');return /UNIQUE|PRIMARY/i.test(m)?'Diesen Code gibt es schon. Nimm einen anderen Text.':/not_connected|needs_|auth/i.test(c)?'Der Cloudflare-Connector ist nicht verbunden. Verbinde ihn in claude.ai und lade die Seite neu.':/denied|consent|not_granted/i.test(c)?'Die Seite darf den Cloudflare-Connector noch nicht nutzen. Bitte den Zugriff erlauben.':'Das hat nicht geklappt: '+m.slice(0,160)};
+async function lade(){if(!mcp)return;$('re').disabled=true;$('st').className='';$('st').textContent='Wird geladen …';try{rows=await sql('SELECT c.hash, c.code, c.keys, c.max_uses, c.note, c.created_at, (SELECT COUNT(*) FROM gift_uses u WHERE u.hash = c.hash) AS used FROM gift_codes c ORDER BY c.created_at DESC, c.code LIMIT 500');$('st').textContent='Stand: '+new Date().toLocaleTimeString('de-DE')}catch(e){$('st').className='bad';$('st').textContent=fehler(e)}$('re').disabled=false;liste()}
+async function sperre(r,b){b.disabled=true;if(!/^[0-9a-f]{64}$/.test(r.hash))return;try{await sql('UPDATE gift_codes SET max_uses = (SELECT COUNT(*) FROM gift_uses WHERE gift_uses.hash = gift_codes.hash) WHERE hash = ?1',[r.hash]);await lade()}catch(e){$('st').className='bad';$('st').textContent=fehler(e);b.disabled=false}}
+$('f').onsubmit=async e=>{e.preventDefault();if(busy||!mcp)return;const k=keys(),u=uses(),n=S.art==='rnd'?+S.anz:1,c0=code(),bad=t=>{$('msg').className='bad';$('msg').textContent=t};
+ if(!k.length)return bad('Wähle mindestens einen Skin aus.');if(!/^[A-Z0-9]{4,20}$/.test(c0))return bad('Der Code braucht 4 bis 20 Zeichen aus A bis Z und 0 bis 9.');if(!Number.isInteger(u)||u<1||u>VIEL)return bad('Gib an, wie viele Spieler ihn nutzen können.');if(!Number.isInteger(n)||n<1||n>50)return bad('Es gehen 1 bis 50 Codes auf einmal.');if(!k.every(x=>/^[a-z0-9_]{2,24}$/.test(x)))return bad('Ein Skin ist unbekannt.');
+ const C=[c0];while(C.length<n){const x=wurf(+S.len);if(!C.includes(x))C.push(x)}busy=true;neuer();
+ try{const V=[];for(const c of C)V.push(`('${await hash(c)}', ?1, ${u}, 'web', '${c}', ?2)`);await sql('INSERT INTO gift_codes (hash, keys, max_uses, batch, code, note) VALUES '+V.join(', '),[k.join(','),S.note.trim()]);S.done=C;S.rnd=wurf(+S.len);$('msg').replaceChildren(C.length>1?C.length+' Codes sind gültig. ':C[0]+' ist gültig. ');const b=el('button',{type:'button',textContent:C.length>1?'Alle kopieren':'Kopieren'});b.onclick=()=>kopie(C.join('\n'),b);$('msg').append(b)}catch(x){bad(fehler(x))}busy=false;draw();await lade()};
+for(const [n] of [['was'],['art'],['use']])for(const r of document.getElementsByName(n))r.onchange=()=>{S[n]=r.value;neuer()};
+for(const i of ['len','anz','own','un','note'])$(i).oninput=()=>{S[i]=i==='len'?+$(i).value:$(i).value;if(i==='len')S.rnd=wurf(S.len);neuer()};
+$('neu').onclick=()=>{S.rnd=wurf(S.len);neuer()};$('alt').onchange=()=>{S.alt=$('alt').checked;liste()};$('re').onclick=lade;
+$('q').oninput=()=>{const t=$('q').value.trim().toLowerCase();for(const g of $('sk').children)g.hidden=!g.dataset.t.includes(t)};
+const start=d=>{if(d&&d.was)S={...S,...d};if(!S.rnd)S.rnd=wurf(S.len);draw();$('st').textContent='Verbinde mit Cloudflare …';
+ const ab=()=>{$('st').className='bad';$('st').textContent='Keine Verbindung zu Cloudflare. Öffne die Seite in claude.ai oder der App und prüfe, ob der Connector „'+SRV+'“ verbunden ist.'};
+ (window.claude?.use?window.claude.use('mcp'):Promise.resolve(null)).then(m=>{mcp=m;if(!m)return ab();draw();lade()},ab)};
+window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>

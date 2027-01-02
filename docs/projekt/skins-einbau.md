@@ -19,7 +19,7 @@ Ausprobieren ohne Eintrag: `SKINTEST=templar_s1,deadeye_s3 sh tools/leck/bau.sh 
 ## Freischalten
 - **Erfolg:** `unlock:{ach:'id'}`.
 - **Schalter:** `unlock:{key:'pack1'}`, Name des Pakets in `SKIN_PACKS`. Ein Schalter geht auf durch einen eingelösten Code (`metaLoad().keys`) oder ein DLC (`steam:<Nummer>` in `SKIN_PACKS`; die Steam-Hülle meldet später die Liste in `window.ABYSS_DLC`). Mehrere Skins je Schalter möglich, Erfolg und Schalter zusammen auch (eines genügt).
-- **Codes erzeugen:** `python3 tools/skin_codes.py pack1 20` schreibt 20 Codes nach `geheim/` (gitignored) und das SQL für die Datenbank. Server: `/redeem` im Leaderboard-Worker, **noch nicht online**. Danach `SKIN_CODES = true` in `ev2/c30/skins_ui.js`, dann erscheint das Eingabefeld. Test: `node tests/skin_codes_t.mjs`.
+- **Codes erzeugen:** `python3 tools/skin_codes.py dlc_all 1` (alle DLC-Skins) oder mit einem Schalter; Ablauf in `cloudflare/README.md`. Server und Eingabefeld sind seit 02.01.2027 an. Tests: `node tests/skin_codes_t.mjs`, `tests/skin_codes_ui_t.py`.
 - Der Besitz wird nur auf dem Rechner des Spielers geprüft: Wer die Spieldatei ändert, kann sich Skins selbst freischalten.
 
 ## Aufbau

@@ -18,13 +18,16 @@ Test im Browser: `<URL>/top?players=1` muss `{"ok":true,"players":1,"difficulty"
 - `POST /submit` (JSON): `players, names[], classes[], difficulty, fl[[raum,typ,zuege]], ol[raum], deaths, won, version, run_id`. Antwort `{ok, score, rank}`.
 - Prüfungen: Spielerzahl 1 bis 4, Namen gesäubert (max. 16 Zeichen, keine HTML-/Steuerzeichen), Boss nur in Raum 10/20/30/40, Räume einmalig, Sieg nur mit Boss, `run_id` einmalig (409), höchstens 10 Läufe pro Stunde je IP (Hash, 429), Schwierigkeit Easy/Hard noch gesperrt.
 
-- `POST /redeem` (JSON): `code, pid` (Spieler-Kennung, 20 Zeichen). Löst einen Geschenk-Code für Skins ein, Antwort mit den Schaltern (`SKIN_PACKS`), die der Code öffnet. Noch nicht auf dem Server; das Code-Feld im Spiel ist bis dahin aus (`SKIN_CODES = false` in `ev2/c30/skins_ui.js`).
+- `POST /redeem` (JSON): `code, pid` (Spieler-Kennung, 20 Zeichen). Löst einen Geschenk-Code für Skins ein, Antwort mit den Schaltern (`SKIN_PACKS`), die der Code öffnet. Seit 02.01.2027 auf dem Server, Code-Feld im Spiel an (`SKIN_CODES` in `ev2/c30/skins_ui.js`).
 
-## Geschenk-Codes einrichten (einmalig, erst nach Freigabe)
-1. `python3 tools/skin_codes.py --tabellen` gibt das SQL für die Tabellen `gift_codes`, `gift_uses`, `gift_tries` aus, in der D1-Konsole ausführen.
-2. Worker neu hochladen (wie unten bei „Formel oder Worker ändern“).
-3. Codes erzeugen: `python3 tools/skin_codes.py <schalter> <anzahl>`. Klartext und SQL landen in `geheim/` (nie im Git); das SQL in der D1-Konsole ausführen.
-4. `SKIN_CODES = true` setzen und bauen. Prüfung: `node tests/skin_codes_t.mjs`.
+## Geschenk-Codes
+Tabellen `gift_codes`, `gift_uses`, `gift_tries` und Worker sind seit 02.01.2027 eingerichtet (alles im kostenlosen Tarif; nie ohne Zustimmung des Nutzers etwas Kostenpflichtiges buchen).
+- Am einfachsten im Artefakt „Abyss Gift Codes“ (https://claude.ai/artifact/KEQcdgmuAuy5MxJnjD9cyw, slug `93a3b7be-9dd8-421c-a33d-f4bd1111edd2`): zusammenklicken, anlegen, Liste, sperren. Es schreibt über den Connector „Cloudflare Developer Platform“ (`d1_database_query`) direkt in die Datenbank. Quelle `tools/codes_artefakt/`; kommen DLC-Skins dazu oder heißen sie anders: `python3 tools/codes_artefakt/bau.py <spiel.html> <ziel>/index.html`, Test `tests/codes_artefakt_t.py <ziel>/index.html`, dann in dasselbe Artefakt laden.
+- Codes: 4 bis 20 Zeichen A bis Z und 0 bis 9 (Groß/klein und Striche egal).
+- Oder: `python3 tools/skin_codes.py <schalter> <anzahl> [spieler je code]`. Klartext und SQL landen in `geheim/` (nie im Git); das SQL in der D1-Konsole ausführen (oder Claude führt es aus).
+- Schalter `dlc_all` öffnet alle Skins mit Schalter, auch künftige, aber nicht die aus Erfolgen. Ein einzelner Skin: sein Name, z. B. `tidecaller_s8`.
+- Ohne dritte Angabe gilt ein Code für genau einen Spieler; derselbe Spieler darf ihn erneut eingeben.
+- Prüfung: `node tests/skin_codes_t.mjs` (Server), `tests/skin_codes_ui_t.py` (Spiel, ohne echten Server).
 
 ## Punkteformel (Quelle: `ev2/c30/lbscore.js`, identisch im Spiel und im Worker)
 Kampf: `Basis(Akt 100/150/210/280, +4 % je Raum im Akt) x Typ (normal 1, Elite 1,6, Boss 2,5) x Zeitfaktor`. Zeitfaktor = `1 + 0,5 x (Schnittzüge - gebrauchte Züge) / Schnittzüge`, begrenzt auf 0,8 bis 1,3. Event, Lagerfeuer, Shop: 50 % eines normalen Kampfes. Tod: -120 (insgesamt höchstens 40 % der Punkte). Sieg +500, alle 4 Akte +1000 extra. Schwierigkeitsfaktor Easy 0,7 / Normal 1 / Hard 1,4 (Easy/Hard noch nicht freigeschaltet).

@@ -157,5 +157,6 @@ const SKIN_LIST = [
 ];
 /* Pakete: Name fuer den Hinweis am grauen Skin; steam = DLC-Nummer (meldet spaeter die Steam-Huelle) */
 const SKIN_PACKS = {
+  dlc_all:{name:'All skin packs'},   // SKIN_KEY_ALL in skins.js
   // pack1:{name:'Founders Pack', steam:0},
 };
