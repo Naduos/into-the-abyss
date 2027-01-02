@@ -233,11 +233,14 @@ gxArmoryFx = function(h, it, el, r, gem){ if(gxOff() || !el || !r || !r.width ||
 /* Mine: Einsturz */
 gxRockFx = function(list){ if(gxOff() || !list.length) return; show({items:[], bars:list.map(q => ({h:q.h, a:q.from, b:q.to, ma:q.h.maxHp, mb:q.h.maxHp}))}, {rocks:true, theme:'sand', title:'Collapse!', col:'#ffb06a', notes:['The shaft caves in. The cart is gone.']}); };
 
+/* Mine (02.01., Nutzer): schnelles Klicken grub Stufe um Stufe weiter, und nach dem Einsturz liefen die Einblendungen der verlorenen Gems noch. Ein Klick gilt nur einmal: erst wenn die Beute zu sehen war und 350 ms nicht geklickt wurde */
+let grabFrei = 0, grabKlick = -1e9;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.digbtn'); if(!b || !S.event || S.event.type !== 'mine') return; const t = performance.now(), zu = t < grabFrei || t - grabKlick < 350 || busy(); grabKlick = t; if(zu){ e.stopPropagation(); e.preventDefault(); } }, true);
 /* Mine: jede neue Schicht springt aus dem Fels und fliegt in den Karren (blockiert nichts) */
-{ const _r = ev2Resolve; ev2Resolve = async function(ev, v){ const dig = ev && ev.type === 'mine' && v === 'dig' && ev.cart, g0 = dig ? ev.cart.gold : 0, n0 = dig ? ev.cart.gems.length : 0, r = await _r.apply(this, arguments);
+{ const _r = ev2Resolve; ev2Resolve = async function(ev, v){ const dig = ev && ev.type === 'mine' && v === 'dig' && ev.cart, g0 = dig ? ev.cart.gold : 0, n0 = dig ? ev.cart.gems.length : 0; if(dig) try { X().leer(); until = 0; } catch(x){} const r = await _r.apply(this, arguments); if(dig) grabFrei = performance.now() + (ev.collapsed ? 0 : 900 / X().speed());
     try { if(dig && !gxOff() && S.event === ev && !ev.collapsed && !X().calm()) requestAnimationFrame(() => { const a = mid(document.querySelector('.digbtn .ev2-ic')), b = mid(document.querySelector('.mine-cart')); if(!a || !b) return;
       const c = X().ctx({}), z = c.z, from = {x:a.x, y:a.y, s:.4 * z}, to = {x:b.x, y:b.y - 10 * z};   // gleiches Muster wie jeder andere Gewinn, Ziel ist der Karren
-      const L = ev.cart.gems.slice(n0).map(t => { const R = RARITY[RARITY_ORDER[t - 1]]; return {k:'relic', w:96, h:96, html:gemSVG({type:'damage', tier:t}, 96), name:`${R.name} gem`, line:'for every hero', col:R.color, from, to}; }); if(ev.cart.gold > g0) L.push({k:'gold', v:ev.cart.gold - g0, from, to});
+      const L = ev.cart.gems.slice(n0).map(t => { const R = RARITY[RARITY_ORDER[t - 1]]; return {k:'relic', w:96, h:96, html:gemSVG({type:'damage', tier:t}, 96), name:`${R.name} gem`, line:'loaded into the cart', col:R.color, from, to}; }); if(ev.cart.gold > g0) L.push({k:'gold', v:ev.cart.gold - g0, from, to});
       const last = document.querySelector('.ev2-depth > span:last-child'); if(last) last.animate([{transform:'scale(.6)', opacity:0}, {transform:'scale(.6)', opacity:0, offset:.7}, {transform:'scale(1.12)', opacity:1, offset:.85}, {transform:'scale(1)', opacity:1}], {duration:1000 / X().speed(), easing:'ease-out'});
       c.burst(a.x, a.y, {n:12, shape:'rock', cols:['#8a7a6a', '#6e6258'], spd:210 * z, size:5 * z, life:380, dir:-Math.PI / 2, spread:2.2, grav:800, front:true}); c.snd(0, 'slam'); if(L.length) show({bars:[], items:L}, {}); }); } catch(x){} return r; }; }
 /* Schmiede: ein Hammerschlag; andere Events zeigt der Vergleich; ausserhalb der Events unveraendert */

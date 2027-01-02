@@ -225,6 +225,7 @@ _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Tal
 _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Belohnungen 26+, Cosmetics-Menue, Rahmen, Koop-Anzeige); nach meta_ui.js und cardback_ui.js
 _js += '\n' + open(_D + 'cls_hidden.js').read() + '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement je Subklasse mit animiertem Profil-Icon
 _js += '\n' + open(_D + 'pf_icons.js').read()   # 02.01.2027: Symbole des Spielerprofils
+_js += '\n' + open(_D + 'camp_icons.js').read()   # 02.01.2027: Symbole der Lagerfeuer-Auswahl
 _js += '\n' + open(_D + 'skins_list.js').read() + ''.join("\nSKIN_LIST.push({key:'%s'});" % k for k in __import__('os').environ.get('SKINTEST', '').split(',') if k) + '\n' + open(_D + 'skins.js').read() + '\n' + open(_D + 'skins_ui.js').read() + '\n' + open(_D + 'ach_reward.js').read() + '\n' + open(_D + 'ach_ring.js').read() + ''.join('\n' + open(_D + f'ach_hid_art{x}.js').read() for x in ('', '_a', '_b', '_c'))   # 01.01.2027: Character Skins; SKINTEST=templar_s1,... nimmt Skins nur in einen Test-Build
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
 _js += '\n' + open(_D + 'profil.js').read()   # 02.01.2027: Spielerprofil (eigene Seite, fremde Profile, weltweite Achievement-Zaehlung); nach cosm.js, skins_ui.js, cosmnet.js
@@ -1480,6 +1481,24 @@ for _a, _b in (
   ("if(performance.now() - pvT > 5){ await", "const pvD = performance.now() - pvT; if(pvD > 5){ pvZ += pvD; await"),
   ("    if(sd == null && zz){ for(const o of [res", "    if(sd != null && si >= 2 && pvZ > 60) break;\n    if(sd == null && zz){ for(const o of [res"),
 ): assert s.count(_a) == 1, ('tumultvorschau', s.count(_a), _a); s = s.replace(_a, _b)
+# spannevorschau (02.01., Nutzer): die Vorschau wuerfelte 3 bis 12 Verlaeufe; fielen sie gleich aus (Lightning-Gem), stand ein fester Wert da. Zwei Verlaeufe rechnen jetzt den kleinsten und den groessten Wurf,
+# und wuerfelt eine Karte erst im Ablauf (weitergegebener Lightning-Gem), wird sie ebenfalls als Zufall behandelt
+for _a, _b in (
+  ("const rand = (a,b) => Math.floor(rng()*(b-a+1))+a;", "const PVR = {ext:{}, m:0, used:false};\nconst rand = (a,b) => { const v = Math.floor(rng()*(b-a+1))+a; if(!PREVIEW || !(b > a)) return v; PVR.used = true; return PVR.m ? (PVR.m < 0 ? a : b) : v; };"),
+  ("    if(seed != null) _seed = seed;\n    const h = S.heroes[heroId]; const i = h ?", "    if(seed != null) _seed = seed; PVR.m = seed != null && PVR.ext[seed] || 0; PVR.used = false;\n    const h = S.heroes[heroId]; const i = h ?"),
+  ("    PREVIEW = false;\n  }\n  return out;\n}\nlet pvToken", "    PREVIEW = false; PVR.m = 0;\n  }\n  Object.defineProperty(out, '_wurf', {value:PVR.used});\n  return out;\n}\nlet pvToken"),
+  ("const S12 = () => Array.from({length:12}, (_, k) => (_seed + 7919 * (k + 1)) | 0);", "const S12 = () => { const lo = (_seed + 104729) | 0, hi = (_seed + 224737) | 0; PVR.ext = {[lo]:-1, [hi]:1}; return [lo, hi, ...Array.from({length:12}, (_, k) => (_seed + 7919 * (k + 1)) | 0)]; };"),
+  ("x.n++; if(r.rt) x.rt = zz = true;", "x.n++; if(r.rt) x.rt = zz = true;"),
+  ("const r = await simulatePlay(h.id, c.id, e.id, sd); if(r[e.id])", "const r = await simulatePlay(h.id, c.id, e.id, sd); if(r._wurf) zz = true; if(r[e.id])"),
+  ("const r = await simulatePlay(h.id, c.id, null, sd); for(const id in r)", "const r = await simulatePlay(h.id, c.id, null, sd); if(r._wurf) zz = true; for(const id in r)"),
+  ("if(sd != null && si >= 2 && pvZ > 60) break;", "if(sd != null && si >= 4 && pvZ > 60) break;"),
+): assert s.count(_a) == 1, ('spannevorschau', s.count(_a), _a); s = s.replace(_a, _b)
+# lagersymbole (02.01., Nutzer): Rest, Unsocket und Upgrade mit neuen Symbolen
+for _a, _b in (
+  ('<div class="ci">${campFireSVG}</div><b>Rest</b>', "<div class=\"ci\">${campIc('rest')}</div><b>Rest</b>"),
+  ("<div class=\"ci\">${gemSVG({type:'damage', tier:3}, 56)}</div><b>Unsocket</b>", "<div class=\"ci\">${campIc('unsocket')}</div><b>Unsocket</b>"),
+  ("<div class=\"ci\">${SVG.anvil || SVG.hammer || gemSVG({type:'protection', tier:5}, 56)}</div><b>Upgrade</b>", "<div class=\"ci\">${campIc('upgrade')}</div><b>Upgrade</b>"),
+): assert s.count(_a) == 1, ('lagersymbole', s.count(_a), _a); s = s.replace(_a, _b)
 # lobbyname (26.12.): im Koop stand der eigene lange Name in der Statuszeile ueber den Rand hinaus; "You are Player 2" genuegt, der Name steht in der Spielerliste
 s, _n = __import__('re').subn(r"SLOT_NAME\[me\]\s*\+\s*\(myName\(\)\s*\?\s*` \(\$\{myName\(\)\}\)`\s*:\s*''\)", "SLOT_NAME[me]", s); assert _n == 1, ('lobbyname', _n)
 # rerollregel (26.12., Nutzer): wer in diesem Kampf gererollt hat, bekommt fuers Skippen keinen Token; nach dem Reroll erscheint keine in dieser Belohnung schon gezeigte Karte wieder (auch nicht gleichen Namens)

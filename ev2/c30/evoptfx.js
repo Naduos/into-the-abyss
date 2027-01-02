@@ -594,7 +594,7 @@ function keyFor(ev, v){ const t = ev.type;
 @keyframes evoHov{0%,100%{filter:drop-shadow(0 8px 8px rgba(0,0,0,.55)) drop-shadow(0 0 6px color-mix(in srgb,var(--ac,#ffd35a) 55%,transparent))}50%{filter:drop-shadow(0 10px 9px rgba(0,0,0,.5)) drop-shadow(0 0 14px color-mix(in srgb,var(--ac,#ffd35a) 85%,transparent))}}
 @media (prefers-reduced-motion:reduce){.ev2-obj:hover .ev2-ic,.evx-fight:hover .door-ic{animation:none}}`; document.head.appendChild(st); }
 
-return {play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 3000 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
+return {leer(){ if(!E.waits.length) teardown(); }, play, R, snd, keyFor, gone:null, takeSpot(){ const q = E.spot; E.spot = null; return q && performance.now() - q.t < 3000 ? q : null; }, setSpot(x, y, s){ E.spot = {x, y, s, t:performance.now()}; }, speed, calm, on, until, ctx:info => { layer(); const c = mkCtx('', '', info); kick(); return c; }, ease, cl, seg, SH, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
 })();
 
 /* 12.12. (Nutzer): Klicksperre 0,4 s nach Betreten eines Events – wer gerade auf "Event" klicken wollte, waehlt sonst sofort eine Option */

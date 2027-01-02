@@ -207,6 +207,7 @@ Die Boss-HP aller Helden werden zusammengezählt, höchstens ±10 % (addiert sic
 | 5 | + Legendary-Gem | 60 % |
 
 - **Einsturz:** Der Wagen ist verloren und alle nehmen Schaden in Höhe von 20 % ihrer max HP (ohne Banner).
+- Ein Klick gräbt genau eine Stufe: Weitere schnelle Klicks zählen nicht, bis die Beute der Stufe zu sehen war. Nach einem Einsturz verschwinden ihre Einblendungen (02.01.).
 - Der Wagen fährt sichtbar auf den Schienen voran. Künftige Stufen und Belohnungen werden nicht angezeigt; der „Dig“-Knopf wird mit jeder Stufe rissiger und röter.
 
 ### The Guildhall Donation Drive – gemeinsamer Topf
