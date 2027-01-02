@@ -70816,7 +70816,7 @@ g.innerHTML = `<div class="skg-box" role="dialog" aria-modal="true" aria-label="
 const box = g.querySelector('.skg-l'), io = few ? null : new IntersectionObserver(E => { for(const e of E) if(e.isIntersecting){ io.unobserve(e.target); e.target.querySelector('.skg-f').innerHTML = skinStill(...e.target.skg); } }, {root:box, rootMargin:'160px'});
 L.forEach(([spec, s], i) => { const sp = muSpecOf(spec), d = document.createElement('div'); d.className = 'skg-it'; d.style.setProperty('--sc', sp.color); d.style.setProperty('--i', Math.min(i, 12)); d.skg = [spec, s.id]; d.innerHTML = `<div class="skg-f"></div><b>${muEsc(s.name)}</b><small>${muEsc(sp.name)}</small>`; box.appendChild(d); });
 w.appendChild(g); g.addEventListener('click', e => { if(e.target === g) skinGiftClose(); }); const bt = g.querySelector('button'); bt.onclick = skinGiftClose; bt.focus({preventScroll:true});
-for(const d of box.children) few ? skinShow(d.firstChild, ...d.skg) : io.observe(d); try { achSnd(r.fresh.length ? 'unlock' : 'open'); } catch(e){}
+for(const d of box.children) few ? skinShow(d.firstChild, ...d.skg) : io.observe(d); try { sbSoon(); } catch(e){} try { achSnd(r.fresh.length ? 'unlock' : 'open'); } catch(e){}
 }
 async function skinRedeem(code){
 const d = metaLoad(); if(!/^[a-z0-9]{20}$/.test(d.pid || '')){ d.pid = [...crypto.getRandomValues(new Uint8Array(20))].map(x => 'abcdefghijklmnopqrstuvwxyz012345'[x & 31]).join(''); metaFlush(); }
@@ -70850,9 +70850,9 @@ const c = skinCnt(spec), s = skinDef(spec, skinSel(spec)); b.dataset.sp = spec; 
 .skx-hd .skx-bk:hover,.skx-hd .skx-nv:hover,.skx-cd button:hover{border-color:#a07ad0;color:#fff}.skx-hd :focus-visible{outline:2px solid #e2b23a;outline-offset:1px}
 .skx-cd{display:flex;gap:5px;margin-left:6px}.skx-cd input{box-sizing:border-box;width:150px;padding:4px 9px;border-radius:9px;border:1.5px solid #4a3a62;background:#100b18;color:#f0e4d0;font:600 12px Inter,sans-serif}
 #skGift{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(8,4,16,.78);animation:skgIn .18s ease-out}
-.skg-box{box-sizing:border-box;width:min(900px,92%);max-height:88%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 26px 20px;border-radius:18px;border:3px solid #c9962e;background:radial-gradient(ellipse at 50% 30%,#4a2f7c,#21143a 72%);box-shadow:0 0 0 3px #120a20,0 18px 40px #0009;animation:skgPop .28s cubic-bezier(.2,1.3,.5,1)}
+.skg-box{position:relative;box-sizing:border-box;width:min(900px,92%);max-height:88%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 26px 20px;border-radius:18px;border:3px solid #c9962e;background:radial-gradient(ellipse at 50% 30%,#4a2f7c,#21143a 72%);box-shadow:0 0 0 3px #120a20,0 18px 40px #0009;animation:skgPop .28s cubic-bezier(.2,1.3,.5,1)}
 #skGift.few .skg-box{width:auto;min-width:420px}.skg-box h2{margin:0;font:700 27px Cinzel,serif;color:#ffd870;text-shadow:0 2px 0 #120a20}.skg-box p{margin:0;font:600 14px Inter,sans-serif;color:#d8cbe8}
-.skg-box>:not(.skg-l){flex:none}.skg-l{align-self:stretch;min-height:0;flex:0 1 auto;overflow:hidden auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:6px;scrollbar-width:thin;scrollbar-color:#7d5fd0 transparent}#skGift.few .skg-l{display:flex;justify-content:center;gap:18px;overflow:visible;flex:none}
+.skg-box>:not(.skg-l){flex:none}.skg-l{align-self:stretch;min-height:0;flex:0 1 auto;overflow:hidden auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:6px 30px 6px 6px}#skGift.few .skg-l{padding:6px;display:flex;justify-content:center;gap:18px;overflow:visible;flex:none}
 .skg-it{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:8px 6px 9px;border-radius:12px;border:1.5px solid #5c4492;background:#1a1030;text-align:center;animation:skgUp .3s calc(var(--i)*35ms) ease-out backwards}
 .skg-f{height:104px;display:flex;align-items:flex-end;justify-content:center}.skg-f svg{width:86px;height:101px}#skGift.few .skg-it{width:250px;padding:14px 10px}#skGift.few .skg-f{height:222px}#skGift.few .skg-f svg{width:184px;height:216px}
 .skg-it b{margin-top:6px;font:700 13px/1.2 Inter,sans-serif;color:#fff}.skg-it small{margin-top:2px;font:600 11.5px Inter,sans-serif;color:var(--sc)}#skGift.few .skg-it b{font-size:17px}#skGift.few .skg-it small{font-size:13px}
@@ -74882,7 +74882,7 @@ document.head.appendChild(st);
 
 
 const SB_LISTS = ['#viewer .vgrid', '#viewer .tpl-deck', '#viewer .tpl-left', '.tpl-tut .tpl-tpage', '#gemScreen .gs-deck', '#gemScreen .gs-bag', '#gemScreen .gx-fuse', '#upGrid', '#achWin .ach-body', '#achWin .cz-grid',
-'#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg', '#clWin .cl-body'].join(',');
+'#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg', '#clWin .cl-body', '#skGift .skg-l'].join(',');
 if(typeof showHeroSelect === 'function'){
 const STEP = 69;
 const UP = '<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M2 7.5L7 2.5L12 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -74970,6 +74970,7 @@ document.addEventListener('animationend', ev => { all.forEach(g => { if(ev.targe
 
 const find = () => { document.querySelectorAll(SB_LISTS).forEach(g => { if(!g._hsbar) build(g, true); else if(g._hsBarEl.isConnected) return; g._hsbar(); }); };
 const soon = () => { requestAnimationFrame(find); setTimeout(find, 120); };
+window.sbSoon = soon;
 addEventListener('click', soon, true); addEventListener('keyup', soon, true); setInterval(() => { if(document.hidden) return; find();
 all.forEach(g => { if(!g.isConnected) all.delete(g); else if(!g._hsBarEl.hidden) g._hsbar(); }); }, 800);
 const _shs = showHeroSelect; showHeroSelect = function(){
