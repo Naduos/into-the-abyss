@@ -233,7 +233,7 @@ const TPL_TUT = [
   {t:'Gems', tiles:[
     ['socket', 'Sockets', 'Socket gems into cards. Common cards have <b>1 slot</b>, each higher rarity 1 more.'],
     ['specgem', 'Specialization gems', 'Specialization gems only fit your own spec.'],
-    ['fuse', 'Fuse gems', 'Pick <b>3 gems of the same rarity</b> to make <b>1 gem of the next rarity</b>. 3 identical gems keep their type.'],
+    ['fuse', 'Fuse gems', 'Pick <b>3 gems of the same rarity</b> to make <b>1 gem of the next rarity</b>. The new gem always fits a card in your deck. 3 identical gems keep their type.'],
     ['fire', 'Unsocket', 'At a campfire you can take gems out of your cards again.']]},
   {t:'Co-op', tiles:[
     ['portal', 'Host a game', 'Host a game and share the code. Everyone plays their own hero at the same time.'],
@@ -283,6 +283,9 @@ document.addEventListener('keydown', ev => { try {
 } catch(e){} }, true);
 
 /* ---------- 5. Kartenbelohnung nach dem Sieg ---------- */
+/* Extra-Beute steht nur als Name in p.bonus (geht so auch an Gaeste): daraus wieder der Edelstein fuer Symbol und Hover-Text (02.01. Nutzer) */
+function tplGemOf(t){ for(const fleeting of [false, true]) for(const type in GEM_TYPES) for(let tier = 1; tier <= 6; tier++){ const g = {id:'bonus', type, tier}; if(fleeting) g.fleeting = true; if(gemTitle(g) === t) return g; }
+  for(const type in RUNE_TYPES) if(RUNE_TYPES[type].name === t) return {id:'bonus', type, rune:true}; return null; }
 { const _sr = showReward; showReward = function(h, p){
     const r = _sr.apply(this, arguments);
     try {
@@ -293,9 +296,9 @@ document.addEventListener('keydown', ev => { try {
       /* Beute als Chips (gleiche Werte wie zuvor im Satz) */
       const loot = [...pan.querySelectorAll(':scope > p')].find(x => x.querySelector('.goldtxt'));
       if(loot){ const chips = [tplChip('gold', `+${p.gold} Gold`)];
-        (p.bonus || []).forEach(b => chips.push(tplChip('star', tplEsc(b))));
+        const gB = (p.bonus || []).map(tplGemOf); (p.bonus || []).forEach((b, i) => chips.push(gB[i] ? `<span class="tpl-chip tpl-cg" data-tip="${tplEsc(b)}" data-b="${i}" style="--gc:${gemColor(gB[i])}">${gemSVG(gB[i], 18)}${tplEsc(b)}</span>` : tplChip('star', tplEsc(b))));
         if(p.gem && !p.gemsDone) chips.push(tplChip('gem', 'Gem next'));
-        const d = document.createElement('div'); d.className = 'tpl-loot'; d.innerHTML = chips.join(''); loot.replaceWith(d); }
+        const d = document.createElement('div'); d.className = 'tpl-loot'; d.innerHTML = chips.join(''); d.querySelectorAll('.tpl-cg').forEach(e => { e._tipHtml = `<div class="shx-tipgem">${gemTileHTML(gB[+e.dataset.b])}</div>`; }); loot.replaceWith(d); }
       const ch = [...pan.querySelectorAll(':scope > p')].find(x => /Choose a card/.test(x.textContent));
       if(ch){ const d = document.createElement('div'); d.innerHTML = tplSep('Choose a card'); ch.replaceWith(d.firstChild); }
       /* Karten auf Sockeln, Seltenheit als Schein und Schriftzug */

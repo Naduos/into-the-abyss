@@ -126,6 +126,7 @@ function lbStats(b, v){
     o.h = st.h.map(h => { const q = {dead: h && h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) q[k] = statNum(h && h[k]); q.d = lbDeck(h && h.d); return q; });
     if(Array.isArray(st.own) && st.own.length === v.run.players && st.own.every(i => isInt(i, 0, v.run.names.length - 1))) o.own = st.own;
     const look = lbLook(b, v); if(look) o.look = look;
+    if(Array.isArray(st.pub) && st.pub.length === b.names.length){ const pu = st.pub.filter((x, i) => cleanName(b.names[i])).map(x => typeof x === 'string' && PFID.test(x) ? x : null); if(pu.length === v.run.names.length && pu.some(Boolean)) o.pub = pu; }   // oeffentliche Profilnummer je Spielername
     o.fl = v.run.fl; o.ol = v.run.ol;
     if(v.fin) o.fin = v.fin;
     if(v.run.mods.length) o.mods = v.run.mods;
@@ -168,9 +169,9 @@ async function top(url, env){
   const players = parseInt(url.searchParams.get('players') || '1', 10), difficulty = url.searchParams.get('difficulty') || 'normal';
   const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '50', 10) || 50));
   if(!isInt(players, 1, 4) || !LB_DIFFS[difficulty]) return json({ok: false, error: 'query'}, 400);
-  const q = await env.DB.prepare("SELECT names, classes, json_extract(stats, '$.own') AS own, json_extract(stats, '$.look') AS look, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?").bind(players, difficulty, limit).all();
+  const q = await env.DB.prepare("SELECT names, classes, json_extract(stats, '$.own') AS own, json_extract(stats, '$.look') AS look, json_extract(stats, '$.pub') AS pub, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?").bind(players, difficulty, limit).all();
   const parse = s => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
-  const rows = (q.results || []).map((r, i) => { const cl = parse(r.classes), own = parse(r.own), names = parse(r.names), look = parse(r.look); return {rank: i + 1, names, classes: cl, own: own.length === cl.length ? own : null, look: look.length === names.length ? look : null, difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}; });
+  const rows = (q.results || []).map((r, i) => { const cl = parse(r.classes), own = parse(r.own), names = parse(r.names), look = parse(r.look), pub = parse(r.pub); return {rank: i + 1, names, classes: cl, own: own.length === cl.length ? own : null, look: look.length === names.length ? look : null, pub: pub.length === names.length ? pub : null, difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}; });
   return json({ok: true, players, difficulty, rows});
 }
 
@@ -192,11 +193,52 @@ async function redeem(req, env){
   const code = String(b && b.code || ''), pid = String(b && b.pid || ''); if(!/^[a-z0-9]{20}$/.test(pid)) return json({ok: false, error: 'code'}, 400);
   const ip = (await hex(SALT + 'gift' + new Date().toISOString().slice(0, 10) + (req.headers.get('CF-Connecting-IP') || 'x'))).slice(0, 20);
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM gift_tries WHERE ip_hash = ? AND at > datetime('now', '-1 hour')").bind(ip).first(); if(n && n.n >= 12) return json({ok: false, error: 'rate'}, 429);
-  const c = /^[A-Z0-9]{12}$/.test(code) ? await env.DB.prepare('SELECT hash, keys, max_uses FROM gift_codes WHERE hash = ?').bind(await hex('gift' + code)).first() : null;
+  const c = /^[A-Z0-9]{4,20}$/.test(code) ? await env.DB.prepare('SELECT hash, keys, max_uses FROM gift_codes WHERE hash = ?').bind(await hex('gift' + code)).first() : null;
   if(!c){ await env.DB.prepare('INSERT INTO gift_tries (ip_hash) VALUES (?)').bind(ip).run(); await env.DB.prepare("DELETE FROM gift_tries WHERE at < datetime('now', '-2 days')").run(); return json({ok: false, error: 'code'}); }
   const keys = c.keys.split(','); if(await env.DB.prepare('SELECT 1 AS x FROM gift_uses WHERE hash = ? AND pid = ?').bind(c.hash, pid).first()) return json({ok: true, keys});
   const r = await env.DB.prepare('INSERT INTO gift_uses (hash, pid) SELECT ?, ? WHERE (SELECT COUNT(*) FROM gift_uses WHERE hash = ?) < ?').bind(c.hash, pid, c.hash, c.max_uses).run();   // eine Anweisung: zwei Spieler zugleich koennen ihn nicht beide einloesen
   return r.meta && r.meta.changes ? json({ok: true, keys}) : json({ok: false, error: 'used'});
+}
+
+/* ===== Spielerprofile + weltweite Achievement-Zaehlung (02.01.2027). Tabellen: cloudflare/profile.sql.
+   POST /profile {pid, p, got} -> {ok, id, players, n}: eigenes Profil speichern. pid = geheime Kennung des Spiels (wird nie gespeichert oder herausgegeben), id = daraus berechnete oeffentliche Nummer.
+   GET  /profile?id=<id>       -> {ok, p, got, at, players, n}: Profil eines anderen Spielers.
+   n = {Achievement: Anzahl Spieler}, players = Spieler mit mindestens einem Achievement. Die Zaehlung geht ueber alle Profile und wird deshalb zwischengespeichert (PF_HOURS). */
+const PFID = /^[0-9a-f]{20}$/, PF_NEW_PER_DAY = 20, PF_BODY = 16000, PF_NUM = ['runs', 'wins', 'ms', 'room', 'fights', 'rounds', 'kN', 'kE', 'kB', 'events', 'dmg', 'heal', 'block', 'taken', 'cards', 'falls', 'gold', 'since', 'best', 'lvl', 'achAll', 'cnt', 'fast', 'streak', 'bstreak', 'mult'];
+const PF_HOURS = n => Math.min(24, Math.max(1, Math.ceil(n / 150)));   // mehr Spieler = seltener neu zaehlen (bleibt im kostenlosen Tarif)
+const pfNum = x => { const n = Number(x); return Number.isFinite(n) ? Math.min(9e15, Math.max(0, Math.round(n))) : 0; };
+const pfDiff = x => LB_DIFFS[x] ? x : 'normal', pfKey = x => typeof x === 'string' && KEYRE.test(x) ? x : '';
+function pfClean(p){   // nur bekannte Felder, Zahlen geklemmt
+  if(!p || typeof p !== 'object' || Array.isArray(p)) return null; const o = {v: 1, name: cleanName(p.name)};
+  for(const k of PF_NUM) o[k] = pfNum(p[k]);
+  const look = lbLook({stats: {look: [p.look]}, names: ['x']}, {run: {names: ['x']}}); o.look = look ? look[0] : null;
+  for(const k of ['card', 'foe']) o[k] = Array.isArray(p[k]) && pfKey(p[k][0]) ? [p[k][0], pfNum(p[k][1])] : null; o.hit = Array.isArray(p.hit) ? [pfNum(p.hit[0]), pfKey(p.hit[1])] : null;
+  o.fig = pfKey(p.fig); o.h = {}; for(const k of Object.keys(p.h && typeof p.h === 'object' ? p.h : {}).slice(0, 60)) if(KEYRE.test(k) && Array.isArray(p.h[k])) o.h[k] = [0, 1, 2].map(i => pfNum(p.h[k][i]));
+  o.last = (Array.isArray(p.last) ? p.last : []).slice(0, 10).filter(x => x && typeof x === 'object').map(x => ({t: pfNum(x.t), won: x.won ? 1 : 0, diff: pfDiff(x.diff), room: pfNum(x.room), score: pfNum(x.score), n: Math.min(4, Math.max(1, pfNum(x.n))), ms: pfNum(x.ms), sp: (Array.isArray(x.sp) ? x.sp : []).slice(0, 4).map(pfKey).filter(Boolean)}));
+  o.ach = (Array.isArray(p.ach) ? p.ach : []).slice(0, 3).filter(x => Array.isArray(x) && pfKey(x[0])).map(x => [x[0], pfNum(x[1])]);
+  return o;
+}
+async function pfWorld(env){
+  const c = await env.DB.prepare("SELECT data, (julianday('now') - julianday(at)) * 24 AS h FROM ach_cache WHERE k = 1").first(); let d = null; try { d = c && JSON.parse(c.data); } catch(e){}
+  if(d && c.h < PF_HOURS(d.players)) return d;
+  const a = await env.DB.prepare("SELECT COUNT(*) AS n FROM profiles WHERE got <> '[]'").first(), q = await env.DB.prepare('SELECT j.value AS id, COUNT(*) AS n FROM profiles, json_each(profiles.got) AS j GROUP BY j.value').all();
+  d = {players: a ? a.n : 0, n: Object.fromEntries((q.results || []).map(r => [r.id, r.n]))};
+  await env.DB.prepare("INSERT INTO ach_cache (k, data, at) VALUES (1, ?, datetime('now')) ON CONFLICT(k) DO UPDATE SET data = excluded.data, at = excluded.at").bind(JSON.stringify(d)).run(); return d;
+}
+async function profilePut(req, env){
+  const txt = await req.text(); if(txt.length > PF_BODY) return json({ok: false, error: 'size'}, 413); let b; try { b = JSON.parse(txt); } catch(e){ return json({ok: false, error: 'json'}, 400); }
+  const pid = String(b && b.pid || ''), p = pfClean(b && b.p); if(!/^[a-z0-9]{20}$/.test(pid) || !p || !Array.isArray(b.got)) return json({ok: false, error: 'profile'}, 400);
+  const id = (await hex('profile' + pid)).slice(0, 20), got = [...new Set(b.got.slice(0, 600).filter(x => pfKey(x)))].sort();
+  if(!await env.DB.prepare('SELECT 1 AS x FROM profiles WHERE id = ?').bind(id).first()){   // neue Profile je Anschluss und Tag begrenzen
+    const ip = await ipHash(req), n = await env.DB.prepare("SELECT COUNT(*) AS n FROM profiles WHERE ip_hash = ? AND created_at > datetime('now', '-1 day')").bind(ip).first(); if(n && n.n >= PF_NEW_PER_DAY) return json({ok: false, error: 'rate'}, 429);
+    await env.DB.prepare('INSERT OR IGNORE INTO profiles (id, prof, got, ip_hash) VALUES (?, ?, ?, ?)').bind(id, JSON.stringify(p), JSON.stringify(got), ip).run();
+  } else await env.DB.prepare("UPDATE profiles SET prof = ?, got = ?, at = datetime('now') WHERE id = ?").bind(JSON.stringify(p), JSON.stringify(got), id).run();
+  return json({ok: true, id, ...await pfWorld(env)});
+}
+async function profileGet(url, env){
+  const id = String(url.searchParams.get('id') || ''); if(!PFID.test(id)) return json({ok: false, error: 'id'}, 400);
+  const r = await env.DB.prepare('SELECT prof, got, at FROM profiles WHERE id = ?').bind(id).first(); if(!r) return json({ok: false, error: 'not found'}, 404);
+  return json({ok: true, p: JSON.parse(r.prof), got: JSON.parse(r.got), at: String(r.at).slice(0, 10), ...await pfWorld(env)});
 }
 
 export default {
@@ -209,6 +251,8 @@ export default {
       if(req.method === 'POST' && url.pathname === '/submit') return await submit(req, env);
       if(req.method === 'POST' && url.pathname === '/crash') return await crashSubmit(req, env);
       if(req.method === 'POST' && url.pathname === '/redeem') return await redeem(req, env);
+      if(req.method === 'POST' && url.pathname === '/profile') return await profilePut(req, env);
+      if(req.method === 'GET' && url.pathname === '/profile') return await profileGet(url, env);
       if(url.pathname === '/' ) return json({ok: true, name: 'into-the-abyss-leaderboard'});
     } catch(e){ return json({ok: false, error: 'server'}, 500); }
     return json({ok: false, error: 'not found'}, 404);

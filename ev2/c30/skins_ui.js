@@ -2,7 +2,7 @@
    Uebersicht: jede Subklasse einmal, nach Klasse geordnet; Klick oeffnet ihre Skins. Nur das Raster scrollt, Kopf und Vorschau stehen fest. Figuren im Raster stehen still, nur die grosse Vorschau bewegt sich.
    CZ.skSpec = geoeffnete Subklasse ('' = Uebersicht), CZ.skTo = Skin in der Vorschau */
 const SKIN_CODES = true;    // Feld fuer Geschenk-Codes; der Server kennt /redeem seit 02.01.2027 (cloudflare/README.md)
-const SKX_ICO = '<svg class="skx-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M6.6 2.6 1.8 5.6 3.6 9.4 5.6 8.5V17.2H14.4V8.5L16.4 9.4 18.2 5.6 13.4 2.6Q10 6 6.6 2.6Z" fill="#b48af0" stroke="#1c1030" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 9.2 10.9 11.3 13 11.6 11.5 13 11.9 15.1 10 14.1 8.1 15.1 8.5 13 7 11.6 9.1 11.3Z" fill="#ffd870"/></svg>';
+const SKX_ICO = pfIc('cosm').replace('class="pf-ic"', 'class="skx-ico" width="18" height="18"');   // Maske, pf_icons.js
 const skinStill = (spec, id) => { try { return HR6.pose(skinSvg(spec, id)); } catch(e){ return ''; } };
 /* Vorschau in Bewegung (Skin-Menue, Belohnungskasten): Skins mit mehreren Formen oder Stufen wechseln alle 10 Sekunden eine weiter, mit der Verwandlung aus dem Spiel, nach der letzten wieder die erste.
    SKIN_FORMS = Endungen der Figurenschluessel, SKIN_STAGES = Stufen an derselben Figur (Werte wie im Kampf, hero_rev/hook.js). Die Uhr endet, sobald die Vorschau verschwindet. */
@@ -67,30 +67,32 @@ function skinPane(body, kopf){
       b.addEventListener('click', () => { if(!own && ach) return skinToAch(ach); if(!own){ b.animate([{transform:'translateX(0)'}, {transform:'translateX(-3px)'}, {transform:'translateX(3px)'}, {transform:'none'}], {duration:220}); return; } if(s.id !== skinSel(spec) && skinSet(spec, s.id)){ snd(); mark(); skinPrev(prev, spec, s.id); try { cbuBtn(); } catch(e){} } });
       grid.appendChild(b); }
   }
-  if(SKIN_CODES) skinCodeBox(hd); body.appendChild(pane);
+  body.appendChild(pane);
   if(spec){ const n = hd.querySelector('h3'); for(let f = 17; f > 11 && n.scrollWidth > n.clientWidth; f--) n.style.fontSize = f + 'px'; }   // lange Heldennamen ganz zeigen
 }
 /* ---------- Code einloesen ---------- */
-function skinCodeBox(hd){
-  const f = document.createElement('form'); f.className = 'skx-cd'; f.innerHTML = '<input type="text" maxlength="32" placeholder="Gift code" aria-label="Gift code" autocomplete="off" spellcheck="false"><button type="submit" class="b-no">Redeem</button>'; hd.appendChild(f);
-  const inp = f.querySelector('input'), bt = f.querySelector('button'); inp.addEventListener('keydown', e => e.stopPropagation());
+function skinCodeRow(){
+  const op = document.getElementById('mOpts'), at = op && (document.getElementById('optTips') || document.getElementById('optReopen')), rw = document.createElement('div'); if(!SKIN_CODES || !at || document.getElementById('optCode')) return; rw.className = 'orow'; rw.id = 'optCode'; rw.innerHTML = `<span><i class="tpl-oi">${pfIc('gift')}</i>Gift code</span>`; at.closest('.orow').after(rw);
+  const f = document.createElement('form'); f.className = 'skx-cd'; f.innerHTML = '<input type="text" maxlength="32" placeholder="Enter code" aria-label="Gift code" autocomplete="off" spellcheck="false"><button type="submit" class="b-no">Redeem</button>'; rw.appendChild(f);
+  const inp = f.querySelector('input'), bt = f.querySelector('button'); inp.addEventListener('keydown', e => { if(e.key !== 'Escape') e.stopPropagation(); });
   f.addEventListener('submit', async e => { e.preventDefault(); const code = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if(bt.disabled) return; if(code.length < 4 || code.length > 20) return toast('This code is not complete.'); bt.disabled = true; const r = await skinRedeem(code); bt.disabled = false;
-    if(r.ok){ inp.value = ''; cbuRenderBodyKeep(); skinGift(r); } else toast({used:'This code was already used.', code:'This code is not valid.', rate:'Too many tries. Please wait a while.'}[r.error] || 'No connection to the server. Please try again later.'); });
+    if(r.ok){ inp.value = ''; inp.blur(); skinGift(r); } else toast({used:'This code was already used.', code:'This code is not valid.', rate:'Too many tries. Please wait a while.'}[r.error] || 'No connection to the server. Please try again later.'); });
 }
-/* Fenster nach dem Einloesen: alle Skins, die der Code oeffnet, neue zuerst (02.01. Nutzer). Bis zu drei Figuren bewegen sich, sonst Standbilder, gezeichnet erst beim Hinscrollen. Liegt im Erfolgsfenster und endet mit ihm; Esc ueber achKey */
+{ const _mp = menuPage; menuPage = function(id){ if(id === '#mOpts') try { skinCodeRow(); } catch(e){ console.warn('gift row', e); } return _mp.apply(this, arguments); }; }   // 02.01. Nutzer: Gift Codes stehen in den Optionen
+addEventListener('keydown', e => { if(e.key === 'Escape' && skinGiftClose()){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);   // steht vor Menue- und Fenstertasten
+/* Fenster nach dem Einloesen: alle Skins, die der Code oeffnet, neue zuerst (02.01. Nutzer). Bis zu drei Figuren bewegen sich, sonst Standbilder, gezeichnet erst beim Hinscrollen. Liegt ueber dem Optionsmenue */
 function skinGiftClose(){ const g = document.getElementById('skGift'); if(!g) return false; g.remove(); return true; }
 function skinGift(r){
-  skinGiftClose(); const w = document.getElementById('achWin'), L = r.fresh.length ? r.fresh : r.all, n = L.length, few = n <= 3, pack = r.packs.join(', '), g = document.createElement('div'); if(!w || !n) return; g.id = 'skGift'; g.className = few ? 'few' : '';
+  skinGiftClose(); const w = document.getElementById('menu'), L = r.fresh.length ? r.fresh : r.all, n = L.length, few = n <= 3, pack = r.packs.join(', '), g = document.createElement('div'); if(!w || !n) return; g.id = 'skGift'; g.className = few ? 'few' : '';
   const head = !r.fresh.length ? 'Already yours' : n === 1 ? 'New skin unlocked' : n + ' new skins unlocked', had = r.fresh.length && r.all.length - n;
   g.innerHTML = `<div class="skg-box" role="dialog" aria-modal="true" aria-label="${head}"><h2>${head}</h2>${pack ? `<p>${muEsc(pack)}</p>` : ''}<div class="skg-l"></div>${had ? `<p>You already owned ${had} more ${had === 1 ? 'skin' : 'skins'} from this code.</p>` : ''}<button type="button" class="b-no">Continue</button></div>`;
   const box = g.querySelector('.skg-l'), io = few ? null : new IntersectionObserver(E => { for(const e of E) if(e.isIntersecting){ io.unobserve(e.target); e.target.querySelector('.skg-f').innerHTML = skinStill(...e.target.skg); } }, {root:box, rootMargin:'160px'});
   L.forEach(([spec, s], i) => { const sp = muSpecOf(spec), d = document.createElement('div'); d.className = 'skg-it'; d.style.setProperty('--sc', sp.color); d.style.setProperty('--i', Math.min(i, 12)); d.skg = [spec, s.id]; d.innerHTML = `<div class="skg-f"></div><b>${muEsc(s.name)}</b><small>${muEsc(sp.name)}</small>`; box.appendChild(d); });
-  w.appendChild(g); g.addEventListener('click', e => { if(e.target === g) skinGiftClose(); }); const bt = g.querySelector('button'); bt.onclick = skinGiftClose; bt.focus({preventScroll:true});
+  w.appendChild(g); g.addEventListener('click', e => { e.stopPropagation(); if(e.target === g) skinGiftClose(); }); const bt = g.querySelector('button'); bt.onclick = skinGiftClose; bt.focus({preventScroll:true});
   for(const d of box.children) few ? skinShow(d.firstChild, ...d.skg) : io.observe(d); try { sbSoon(); } catch(e){} try { achSnd(r.fresh.length ? 'unlock' : 'open'); } catch(e){}
 }
 async function skinRedeem(code){
-  const d = metaLoad(); if(!/^[a-z0-9]{20}$/.test(d.pid || '')){ d.pid = [...crypto.getRandomValues(new Uint8Array(20))].map(x => 'abcdefghijklmnopqrstuvwxyz012345'[x & 31]).join(''); metaFlush(); }   // zufaellige Kennung: derselbe Spieler darf seinen Code noch einmal eingeben
-  try { const r = await fetch(LB_URL + '/redeem', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({code, pid:d.pid})}), j = await r.json(); if(!j.ok) return {ok:false, error:j.error};
+  try { const r = await fetch(LB_URL + '/redeem', {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({code, pid:metaPid()})}), j = await r.json(); if(!j.ok) return {ok:false, error:j.error};
     const all = skinOrder().flatMap(sp => skinsOf(sp).filter(s => s.unlock && s.unlock.key).map(s => [sp, s])), had = new Set(all.filter(x => skinOwned(x[1]))), K = (j.keys || []).filter(skinKeyAdd), mine = all.filter(x => skinOwned(x[1]) && (K.includes(x[1].unlock.key) || K.includes(SKIN_KEY_ALL)));
     return {ok:K.length > 0, all:mine, fresh:mine.filter(x => !had.has(x)), packs:K.filter(k => SKIN_PACKS[k]).map(k => SKIN_PACKS[k].name), error:'code'}; } catch(e){ return {ok:false, error:'net'}; }
 }
@@ -115,10 +117,10 @@ function skinHsBtn(){
 .skx .cz-prev small{margin-top:auto;padding-top:6px;font:700 11.5px Inter,sans-serif}.skx .cz-prev small.on{color:#9fd8a0}.skx .cz-prev small.no{color:#d0a878}
 .skx-hd{display:flex;align-items:center;gap:9px;min-height:30px;margin:0 4px 8px 2px;flex:none}
 .skx-hd span{font:600 12px Inter,sans-serif;color:#a898c0;margin-right:auto}.skx-hd h3{margin:0;font:700 18px Cinzel,serif;letter-spacing:.4px}
-.skx-hd .skx-bk,.skx-hd .skx-nv,.skx-cd button{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #4a3a62;border-radius:9px;background:#1c1428;color:#d8cbe8;font:700 12px Inter,sans-serif;padding:5px 11px;transition:border-color .15s,color .15s}
+.skx-hd .skx-bk,.skx-hd .skx-nv{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #4a3a62;border-radius:9px;background:#1c1428;color:#d8cbe8;font:700 12px Inter,sans-serif;padding:5px 11px;transition:border-color .15s,color .15s}
 .skx-hd .skx-nv{width:30px;padding:3px 0 5px;text-align:center;font-size:16px;line-height:1}
-.skx-hd .skx-bk:hover,.skx-hd .skx-nv:hover,.skx-cd button:hover{border-color:#a07ad0;color:#fff}.skx-hd :focus-visible{outline:2px solid #e2b23a;outline-offset:1px}
-.skx-cd{display:flex;gap:5px;margin-left:6px}.skx-cd input{box-sizing:border-box;width:150px;padding:4px 9px;border-radius:9px;border:1.5px solid #4a3a62;background:#100b18;color:#f0e4d0;font:600 12px Inter,sans-serif}
+.skx-hd .skx-bk:hover,.skx-hd .skx-nv:hover{border-color:#a07ad0;color:#fff}.skx-hd :focus-visible{outline:2px solid #e2b23a;outline-offset:1px}
+#mOpts .skx-cd{display:flex;align-items:stretch;gap:6px;flex:none;margin:0}#mOpts .skx-cd input{box-sizing:border-box;width:168px;height:26px;padding:0 10px;border-radius:9px;border:2px solid #3a2c4e;background:#100b18;color:#f0e4d0;font:600 13px Nunito,Inter,sans-serif;text-transform:uppercase}#mOpts .skx-cd input::placeholder{text-transform:none;color:#8d80a2}#mOpts .skx-cd input:focus{outline:none;border-color:#c89a3a}html body #menu #mOpts .orow .mbtn.tipReset,#mOpts .skx-cd button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;padding:0 13px;border-radius:9px;border:2px solid #3a2c4e;background:linear-gradient(#ffd66a,#dc9a2a);color:#2a1808;font:800 13px/22px Nunito,Inter,sans-serif;transition:filter .15s}html body #menu #mOpts .orow .mbtn.tipReset:hover,#mOpts .skx-cd button:hover{filter:brightness(1.12)}#mOpts .skx-cd button:disabled{opacity:.5;cursor:default}#mOpts .skx-cd button:focus-visible{outline:2px solid #fff0b0;outline-offset:1px}
 #skGift{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(8,4,16,.78);animation:skgIn .18s ease-out}
 .skg-box{position:relative;box-sizing:border-box;width:min(900px,92%);max-height:88%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 26px 20px;border-radius:18px;border:3px solid #c9962e;background:radial-gradient(ellipse at 50% 30%,#4a2f7c,#21143a 72%);box-shadow:0 0 0 3px #120a20,0 18px 40px #0009;animation:skgPop .28s cubic-bezier(.2,1.3,.5,1)}
 #skGift.few .skg-box{width:auto;min-width:420px}.skg-box h2{margin:0;font:700 27px Cinzel,serif;color:#ffd870;text-shadow:0 2px 0 #120a20}.skg-box p{margin:0;font:600 14px Inter,sans-serif;color:#d8cbe8}
@@ -132,10 +134,10 @@ function skinHsBtn(){
 .skx-cls h4{margin:0 0 5px 3px;font:700 12.5px Cinzel,serif;letter-spacing:.6px;color:#cdb98c}.skx-cls>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .skx-h .cz-iv{height:84px;align-items:flex-end}.skx-h .cz-iv{overflow:hidden;width:100%}.skx-h .cz-iv svg{width:64px;height:75px;margin-bottom:3px}.skx-h b{white-space:normal!important;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
 .skx-h:hover{border-color:var(--sc)}.skx-ach{position:absolute;left:5px;top:5px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#1c1428;border:1.5px solid #6a5488;transition:border-color .15s,background .15s}.skx-ach:hover{border-color:#e2b23a;background:#33244a}.skx-s.lock .skx-ach svg{filter:saturate(.75) brightness(.85)}.skx-h.own small{color:#9fd8a0}.skx-h small{white-space:normal;text-align:center;line-height:1.25}
-#achWin.cz-solo .ach-tabs{display:none!important}#achWin .cz-hi{display:none}#achWin.cz-solo .ach-top h1>svg{display:none}#achWin.cz-solo .cz-hi{display:inline-grid;place-items:center}#achWin .cz-hi svg{width:31px;height:31px}
-#achWin.skx-solo .ach-sum,#achWin.skx-solo .ach-tabs,#achWin.skx-solo .cz-tabs,#achWin.skx-solo .cz-sub{display:none!important}
+#achWin.cz-solo .ach-tabs{display:none!important}#achWin .cz-hi{display:none}#achWin.cz-solo .ach-top h1>svg{display:none}#achWin.cz-solo .cz-hi{display:inline-grid;place-items:center}#achWin .cz-hi svg{width:42px;height:42px}
+#achWin.skx-solo .ach-sum,#achWin.skx-solo .ach-tabs,#achWin.skx-solo .cz-tabs,#achWin.skx-solo .cz-areas,#achWin.skx-solo .cz-sub{display:none!important}
 .skx.det .cz-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.skx.det .skx-hd>*{white-space:nowrap;flex:none}.skx.det .skx-hd h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.skx.det .skx-cd{flex:0 1 auto;min-width:0}.skx.det .skx-hd{gap:7px}.skx.det .skx-cd{flex:none}.skx.det .skx-cd input{width:92px}.skx.det .skx-hd span{margin-right:auto}.skx.det .skx-cd button{flex:none}
+.skx.det .skx-hd>*{white-space:nowrap;flex:none}.skx.det .skx-hd h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.skx.det .skx-hd{gap:7px}.skx.det .skx-hd span{margin-right:auto}
 .skx-s{padding:12px 8px 10px!important}.skx-s .cz-iv{height:142px;align-items:flex-end}.skx-s .cz-iv svg{width:110px;height:129px}.skx-s b{font-size:13px;margin-top:5px;white-space:normal;text-align:center;line-height:1.2}.skx-s small{white-space:normal;text-align:center;line-height:1.3}
 `; document.head.appendChild(st); }
 addEventListener('load', () => setTimeout(() => { try { if(skinOwn()){ skinMinis(); if(document.getElementById('titleScreen').classList.contains('show')) tiHeroes(); } } catch(e){ console.warn('skin load', e); } }, 60));

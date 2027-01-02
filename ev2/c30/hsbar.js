@@ -2,7 +2,7 @@
    nur da, wenn nicht alles passt. Ziehen, Klick in die Bahn, Pfeile, Mausrad, Touch, Tastatur.
    Heldenwahl: Leiste neben der Heldenliste. Alle anderen Listen (SB_LISTS): innen am rechten Rand, die Liste rueckt um --sbp ein.
    Neue Liste mit overflow-y:auto -> Selektor in SB_LISTS eintragen (Test: tests/scrollbar_t.py meldet Listen ohne Leiste). */
-const SB_LISTS = ['#viewer .vgrid', '#viewer .tpl-deck', '#viewer .tpl-left', '.tpl-tut .tpl-tpage', '#gemScreen .gs-deck', '#gemScreen .gs-bag', '#gemScreen .gx-fuse', '#upGrid', '#achWin .ach-body', '#achWin .cz-grid',
+const SB_LISTS = ['#viewer .vgrid', '#viewer .tpl-deck', '#viewer .tpl-left', '.tpl-tut .tpl-tpage', '#gemScreen .gs-deck', '#gemScreen .gs-bag', '#gemScreen .gx-fuse', '#upGrid', '#achWin .ach-body', '.pf-b', '#achWin .cz-grid',
   '#lbWin .lb-body', '#rsDeck .lb-body', '#shopSell', '.shx-ui', '.ev2-scroll', '.evm-scroll', '.dmod-grid', '.anf-scroll', '#heroSelect .hs-deck', '#rbPick .rp-grid', '#soulPick .sp-inner', '#muTree .mu-abl', '.mu-cg', '#muLvl .cz-rg', '#clWin .cl-body', '#skGift .skg-l'].join(',');
 if(typeof showHeroSelect === 'function'){
   const STEP = 69;   // eine Heldenzeile

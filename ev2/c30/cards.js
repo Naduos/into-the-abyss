@@ -147,13 +147,16 @@ c3Add({
   c3_exposedthroat:{name:'Exposed Throat', rarity:'rare', cost:2, type:'attack', atk:'back', dmg:13, ax:{c3:'exposed'}, up:{dmg:4}, upText:'17 damage', c3kw:['Vulnerable'],
     c3txt:() => [C3K(c3Live() && alive().length ? (backPrimary(alive()).status.vulnerable || 0) > 0 : null, 'If the target is Vulnerable: gain 1 Energy and draw 1 card.')]},
   c3_openseason:{name:'Open Season', rarity:'epic', cost:2, type:'buff', buff:{key:'c3open', n:4}, buffText:'Whenever one of your Back Attack cards hits a Vulnerable enemy, gain 4 Block (once per card).', up:{buffN:2}, upText:'6 Block', c3kw:['Back Attack', 'Vulnerable']},
-  c3_bleedout:{name:'Bleed Out', rarity:'epic', cost:2, type:'attack', atk:'back', dmg:10, ax:{c3:'bleedout'}, up:{dmg:3}, upText:'13 damage', c3kw:['Bleed'],
+  c3_bleedout:{name:'Bleed Out', rarity:'epic', cost:2, type:'attack', atk:'back', dmg:10, kx:{bleed:10}, ax:{c3:'bleedout'}, up:{dmg:3}, upText:'13 damage', c3kw:['Bleed'],   // 02.01. Nutzer: zuerst 10 Bleed, dann der Treffer
+    c3fix:(s, x, L) => { const i = L.findIndex(t => /^Apply .* Bleed\.$/.test(t)); if(i > 0) L.unshift(L.splice(i, 1)[0]); },
     c3txt:() => ['Then the target takes damage equal to its Bleed. The Bleed stays.']},
 }, 'assassin', 'assassin');
 C3H.twist = {hit:(h, s, t) => Math.min(s.ax.c3q, s.ax.c3n * (t.status.vulnerable || 0))};
 C3H.exposed = {hit:(h, s, t, K) => { if((t.status.vulnerable || 0) > 0) K.c3vul = true; return 0; },
   post:async (h, c, s, d, K) => { if(K.c3vul){ c3Energy(h, 1); drawCards(h, 1); } }};
-C3H.bleedout = {post:async (h, c, s, d, K) => { for(const t of K.c3hits) if(!t.dead && (t.status.bleed || 0) > 0){ const pa = S.actor; S.actor = h; loseHP(t, t.status.bleed, 'bleed-f'); S.actor = pa; if(t.hp <= 0) killEnemy(t); if(!PREVIEW) await sleep(200); } }};
+C3H.bleedout = {pre:(h, c, s, d, t, r, K) => { const n = s.kx && s.kx.bleed || 0; if(n){ K.boB = n; K.boT = new Set(); s.kx = {...s.kx, bleed:0}; } },   // Bleed steht schon, wenn der Schaden berechnet wird
+  hit:(h, s, t, K) => { if(K.boB && !K.boT.has(t) && t.hp > 0 && !t.dead){ K.boT.add(t); (K.bled || (K.bled = new Set())).add(t); applyStatus(t, 'bleed', K.boB); } return 0; },
+  post:async (h, c, s, d, K) => { for(const t of K.c3hits) if(!t.dead && (t.status.bleed || 0) > 0){ const pa = S.actor; S.actor = h; loseHP(t, t.status.bleed, 'bleed-f'); S.actor = pa; if(t.hp <= 0) killEnemy(t); if(!PREVIEW) await sleep(200); } }};
 c3Add({
   c3_sealedveins:{name:'Sealed Veins', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'sealed', c3n:2, selfPoison:2}, up:{ax:{c3n:1}}, upText:'3 rounds', c3kw:['Sealed Veins', 'Poison'],
     txtPre:(s, x, b) => [`For ${C3V(x, b, 'c3n')} rounds, Poison on enemies can't be removed or reduced by enemy effects.`]},

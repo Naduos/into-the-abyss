@@ -203,7 +203,7 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #muTree .mu-hint.warn{color:#ffb8a8;border-color:#8a3a3a}
 #muTree .mu-hint b{color:#ffd870}
 .mu-hd{position:relative;width:var(--z,40px);height:var(--z,40px);flex:none;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--c,#4a3a66),#140c1c 80%);border:2px solid #3a2c4a;overflow:hidden;box-sizing:border-box}
-.mu-hd svg{position:absolute;left:-36%;top:-6%;width:172%;height:196%}
+.mu-hd svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .mu-n{cursor:pointer}
 .mu-n .mu-core,.mu-n .mu-halo,.mu-n .mu-burst{transform-box:fill-box;transform-origin:center}
 .mu-n .mu-halo{opacity:0;transition:opacity .25s}
@@ -442,7 +442,7 @@ function muHint(w, txt, warn){
   const h = w.querySelector('.mu-hint'); clearTimeout(MU.hint); if(txt) h.innerHTML = txt; h.classList.toggle('warn', !!warn); h.classList.toggle('on', !!txt);
   if(txt) MU.hint = setTimeout(() => { if(h.isConnected) h.classList.remove('on', 'warn'); }, 2600);
 }
-const muHead = (sp, z) => { let svg = ''; try { svg = specSvg(sp.cls, sp.id, false); } catch(e){} return `<span class="mu-hd" style="--c:${sp.color || '#4a3a66'};--z:${z}px">${svg}</span>`; };
+const muHead = (sp, z) => { let svg = ''; try { svg = specSvg(sp.cls, sp.id, false); const v = HRH.head(sp.id); if(v) svg = svg.replace(/viewBox="[^"]*"/, `viewBox="${v}"`); } catch(e){} return `<span class="mu-hd" style="--c:${sp.color || '#4a3a66'};--z:${z}px">${svg}</span>`; };
 /* Knoten m haengt an id: ohne id ist m nicht mehr vom Start erreichbar */
 function muDepends(spec, id, m){ const rest = metaAlloc(spec).filter(x => x !== id), seen = new Set(['start']), q = ['start'];
   while(q.length){ const c = q.pop(); for(const a of META_TREE[c].adj) if(rest.includes(a) && !seen.has(a)){ seen.add(a); q.push(a); } } return !seen.has(m); }

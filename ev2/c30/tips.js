@@ -293,12 +293,10 @@ function ensureOpts(){
   const rowEnd = anchor.closest('.orow'); if(!rowEnd) return;
   const oi = rowEnd.querySelector('.tpl-oi');
   const r1 = document.createElement('div'); r1.className = 'orow';
-  r1.innerHTML = `<span>${oi ? oi.outerHTML : ''}Tips</span><div class="seg" id="optTips"><button data-v="1">On</button><button data-v="0">Off</button></div>`;
-  const r2 = document.createElement('div'); r2.className = 'orow';
-  r2.innerHTML = `<span>${oi ? oi.outerHTML : ''}Reset tips</span><button class="mbtn tipReset" id="optTipsReset">Reset</button>`;
-  rowEnd.after(r1); r1.after(r2);
-  r1.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { OPT.tips = +b.dataset.v; saveOpt(); optShow(); if(!optOn() && cur) close(false); }));
-  r2.querySelector('button').addEventListener('click', ev => { ev.stopPropagation(); confirmReset(); });
+  r1.innerHTML = `<span>${oi ? oi.outerHTML : ''}Tips</span><button class="mbtn tipReset" id="optTipsReset">Reset</button><div class="seg" id="optTips"><button data-v="1">On</button><button data-v="0">Off</button></div>`;
+  rowEnd.after(r1);
+  r1.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { OPT.tips = +b.dataset.v; saveOpt(); optShow(); if(!optOn() && cur) close(false); }));
+  r1.querySelector('.tipReset').addEventListener('click', ev => { ev.stopPropagation(); confirmReset(); });
   optShow();
 }
 if(avail()){

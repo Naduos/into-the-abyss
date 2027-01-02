@@ -48,16 +48,10 @@ const neverLearned = () => { const b = bossOm(); if(!b) return false; const m = 
 if(FIN_ON && typeof achAdd === 'function'){
   const secret = id => { const d = ACH_DEFS.find(x => x.id === id); if(d) Object.defineProperty(d, 'hidden', {get: () => !finMet(), configurable:true, enumerable:true}); };
   achAdd('bosses', 'fin_normal', 'Eye to Eye', 'Defeat Ommathra on Normal or higher.', {reward:'The scar', on:['runEnd'], check:(e, d) => !!d.fin && (S.difficulty === 'normal' || S.difficulty === 'hard' || S.difficulty === 'nightmare')});
-  achAdd('difficulty', 'fin_hard', 'Unblinking', 'Defeat Ommathra on Hard.', {on:['runEnd'], check:(e, d) => !!d.fin && achHard()});
+  achAdd('general', 'fin_hard', 'Unblinking', 'Defeat Ommathra on Hard.', {on:['runEnd'], check:(e, d) => !!d.fin && achHard()});
   achAdd('abyssal', 'fin_abyssal', 'The Abyss Remembers You', 'Defeat Ommathra at ×2.5 or higher.', {on:['runEnd'], check:(e, d, c) => !!d.fin && !!c.abyssal});
   achAdd('bosses', 'fin_never', 'Never Twice', 'Defeat Ommathra without it learning anything from Fixation.', {on:['runEnd'], check:(e, d) => !!d.fin && neverLearned()});
   ['fin_normal', 'fin_hard', 'fin_abyssal', 'fin_never'].forEach(secret);
-  /* Galerie-Fusszeile: der Name erst nach der ersten Begegnung */
-  { const _ar = achRender; achRender = function(){ const r = _ar.apply(this, arguments);
-      try { const w = document.getElementById('achWin'), body = w && w.querySelector('.ach-body'); if(body && body.querySelector('.ach-grid') && !body.querySelector('.ach-fin-note')){
-          const n = document.createElement('div'); n.className = 'ach-fin-note'; n.textContent = finMet() ? 'Winning a run means defeating Ommathra.' : 'Winning a run means defeating the final foe.'; body.appendChild(n); } } catch(e){}
-      return r; }; }
-  const st = document.createElement('style'); st.textContent = '.ach-fin-note{margin:14px 4px 4px;text-align:center;font:italic 12px Inter,sans-serif;color:#9a8cb4;letter-spacing:.3px}'; document.head.appendChild(st);
 }
 
 /* ---------------------------------------------------------------- 3) Menue-Auge mit Narbe */

@@ -208,7 +208,10 @@ let pickT = 0;
 const pickLater = () => pickOpen() && !roomScreen.querySelector('.ev2-claim');
 let pickTm = 0; const holdPick = ms => { const ev = S.event; pickT = performance.now() + ms; clearTimeout(pickTm); pickTm = setTimeout(() => { pickT = 0; try { if(S.phase === 'event' && S.event === ev) ev2Show(); } catch(x){ console.error('evgain', x); } }, ms); };
 { const _c = ev2ClaimHTML; ev2ClaimHTML = function(){ return pickT > performance.now() ? '' : _c.apply(this, arguments); }; }
-gxEvShow = function(snap, cfg = {}){ pre = null; if(gxOff() || !snap) return 0; const D = diff(snap, cfg.lost === 'give'); if(relic){ D.items.unshift(relic); relic = null; } return show(D, cfg); };
+/* 02.01. Nutzer: ein Fluch verschwindet nie unbemerkt. Nimmt ein Event einen aus dem Deck, steht das zusaetzlich 3 s als Hinweis da (auch ohne Animationen), ausser das Ergebnisfenster nennt es schon selbst. */
+const hexWeg = (snap, cfg) => { const L = []; try { if((cfg.notes || []).some(n => /Hex removed/.test(n))) return L; const many = (S.party || []).length > 1;
+  for(const s of snap){ const da = new Set(s.h.deck.map(c => c.id)); let n = 0; s.deck.forEach((o, id) => { if(!da.has(id) && o.c.key === 'hex') n++; }); if(n) L.push(`${many ? s.h.name + ': ' : ''}${n} Hex removed from the deck`); } } catch(e){} return L; };
+gxEvShow = function(snap, cfg = {}){ pre = null; const weg = snap ? hexWeg(snap, cfg) : [], sag = t => { if(weg.length && !PREVIEW) setTimeout(() => weg.forEach(x => toast(x)), t); }; if(gxOff() || !snap){ sag(0); return 0; } const D = diff(snap, cfg.lost === 'give'); if(relic){ D.items.unshift(relic); relic = null; } const T = show(D, cfg); sag(T || 0); return T; };
 
 /* Aktionen ohne eigene Anzeige (Heilquelle, Altar, Waffenkammer, Karten waehlen ...): Vergleich vor dem Abschluss */
 { const _ea = eventAction; eventAction = async function(a){ try { const ev = S.event; pre = ev && a && typeof EV2 !== 'undefined' && EV2[ev.type] && ev.type !== 'fortune' && !gxOff() ? GXS() : null; } catch(x){} return _ea.apply(this, arguments); }; }

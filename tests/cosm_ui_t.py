@@ -14,7 +14,7 @@ PROBE = r"""((sel) => { const out = []; const nm = e => '.' + String(e.className
     if(cs.textOverflow !== 'ellipsis' && !e.querySelector('svg') && e.scrollWidth > e.clientWidth + 1 && cs.overflow !== 'visible' && e.clientWidth > 0) out.push('abgeschnitten ' + nm(e)); });
   const box = document.querySelector('#achWin .ach-box, #muLvl .mu-box'); if(box){ const F = box.getBoundingClientRect(); document.querySelectorAll(sel).forEach(e => { const r = e.getBoundingClientRect(); if(r.width > 1 && (r.right > F.right + 1 || r.left < F.left - 1 || r.bottom > F.bottom + 1 && !e.closest('.ach-body,.cz-rg,.mu-grid'))) out.push('ausserhalb ' + nm(e)); }); }
   return out; })"""
-SEL = '#achWin .cz-tabs *, #achWin .cz-prev *, #achWin .cz-sub button, #achWin .cz-it, #achWin .cz-it *, #muLvl .cz-nx *, #muLvl .cz-pp, #muLvl .cz-rt *, #muLvl .cz-sw *'
+SEL = '#achWin .cz-tabs *, #achWin .cz-prev *, #achWin .cz-sub button, #achWin .cz-areas *, #achWin .cz-it, #achWin .cz-it *, #muLvl .cz-nx *, #muLvl .cz-pp, #muLvl .cz-rt *, #muLvl .cz-sw *'
 async def page(b, W, H, lvl, look='{}'):
     pg = await b.new_page(viewport={'width':W, 'height':H}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.add_init_script(INIT % (0, look)); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2300)
@@ -47,7 +47,8 @@ async def main():
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
             # Cosmetics ueber das Profilsymbol
             await pg.click('#mm2Badge .mm2-back'); await pg.wait_for_timeout(500)
-            if not await pg.evaluate("ACHW.cat === 'backs' && ACHW.cbTab === 'cosm' && !!document.querySelector('#achWin .cz-prev')"): fails.append(tag + ' Klick aufs Symbol oeffnet Cosmetics nicht')
+            if not await pg.evaluate("ACHW.cat === 'backs' && ACHW.cbTab === 'prof' && !!document.querySelector('#achWin .pf')"): fails.append(tag + ' Klick aufs Symbol oeffnet Cosmetics nicht')
+            await pg.click('#achWin .cz-tb[data-t=cosm]'); await pg.wait_for_timeout(300)
             for sub in ['icon', 'title', 'frame', 'camp']:
                 await pg.click(f'#achWin .cz-sub button[data-k={sub}]'); await pg.wait_for_timeout(450); await shot(pg, 'cosm_' + sub)
                 r = await pg.evaluate(PROBE, SEL); fails.extend(f'{tag} {sub}: {x}' for x in r[:5])
@@ -59,8 +60,8 @@ async def main():
             if await pg.evaluate("cosmLook().icon") != 'moonfang': fails.append(tag + ' gesperrtes Symbol gewaehlt')
             if await pg.evaluate("metaFlush(), JSON.parse(localStorage.getItem('abyssMeta')).look.icon") != 'moonfang': fails.append(tag + ' Speicherung look.icon')
             if await pg.evaluate("document.querySelector('#achWin .cz-it[data-id=voidstar]').classList.contains('lock')") is not True: fails.append(tag + ' Sperre fehlt')
-            await pg.click('#achWin .cz-tabs .cz-tb[data-t=back]'); await pg.wait_for_timeout(400); await shot(pg, 'reiter_cardbacks')
-            if not await pg.evaluate("!!document.querySelector('#achWin .cbu-grid')"): fails.append(tag + ' Reiter Card backs leer')
+            await pg.click('#achWin .cz-areas button[data-a=back]'); await pg.wait_for_timeout(400); await shot(pg, 'reiter_cardbacks')
+            if not await pg.evaluate("document.querySelectorAll('#achWin .g-back .cz-it').length>5"): fails.append(tag + ' Reiter Card backs leer')
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
             if await pg.evaluate("document.querySelector('#mm2Badge .mm2-back').dataset.cz.split('|')[0]") != 'moonfang': fails.append(tag + ' Hauptmenue zeigt neues Symbol nicht')
             # Spielerkarte schlank: Stift direkt hinter dem Namen, nichts ragt aus der Karte, keine Rahmen an Heldenbildern

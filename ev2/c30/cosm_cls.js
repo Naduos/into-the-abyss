@@ -15,7 +15,7 @@ for(const k in COSM_CLS){ const I = COSM_CLS[k], sp = achSpecName(k), H = CLS_HI
   achAdd('subclasses', 'nmw_' + k, CLS_NMW[k] || 'Nightmare: ' + sp, `${sp}: win a run on Nightmare.`, {on:['runEnd'], check:(e, d) => !!d.won && achNm() && ownSpecs().includes(k)});
   achAdd('subclasses', 'nmh_' + k, H ? H.name : 'Secret of the ' + sp.replace(/^Cthulhu's /, ''), 'Complete an unknown, difficult class feat on Nightmare to unlock this achievement.', {hidden:true, wide:1, clsHid:k, on:H ? H.on : [], check:(e, d, c) => !!H && achNm() && ownSpecs().includes(k) && !!H.check(e, d, c)});
   { const d = achDef('nmh_' + k), hint = d.desc; Object.defineProperty(d, 'desc', {enumerable:true, get(){ return CLS_HID_DONE[k] && achGot(d.id) ? `${sp}: ${CLS_HID_DONE[k]} Nightmare only.` : hint; }}); }   // 02.01. Nutzer: nach dem Freischalten steht da, was zu tun war
-  META_ACH_IXP[clsAchId(k)] = 25; META_ACH_IXP['nmw_' + k] = META_ACH_CXP.nightmare; META_ACH_IXP['nmh_' + k] = 100;
+  META_ACH_IXP[clsAchId(k)] = 50; META_ACH_IXP['nmw_' + k] = 100; META_ACH_IXP['nmh_' + k] = 200;   // 02.01. Nutzer: animiertes Klassen-Profilbild blau, Nightmare lila, versteckt orange (Farbe folgt den XP)
   for(const id of ['nmw_' + k, 'nmh_' + k]) Object.defineProperty(achDef(id), 'reward', {enumerable:true, get(){ const e = clsSkinOf(id), s = e && clsSkinDef(e); return s ? `${s.name}, hero skin` : 'Hero skin'; }});
   Object.defineProperty(ACH_ICONS, clsAchId(k), {enumerable:true, configurable:true, get:() => `<span class="nc-st">${cosmIconSvg('cls_' + k, 54)}</span>`});
   Object.defineProperty(ACH_ICONS, 'nmw_' + k, {enumerable:true, configurable:true, get:() => clsNmIcon(k)}); }

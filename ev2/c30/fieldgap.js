@@ -219,13 +219,15 @@ function fgSolve(mode, hold){                                          // mode: 
     if(fresh){ FGR.sz.clear(); FGR.mr.clear(); }
     if(fresh || heroNew){ FGR.floor = 0; ps.style.columnGap = ''; ps.style.scale = ''; } else FGR.floor = parseFloat(ps.style.columnGap) || 0;
     FGR.luft = mode === 'tight' ? 1 : 0;
-    for(const k of ['left', 'right', 'paddingLeft', 'scale', 'justifyContent']) es.style[k] = '';
+    for(const k of ['left', 'right', 'paddingLeft', 'paddingRight', 'scale', 'justifyContent']) es.style[k] = '';
     FGR.spr = mode === 'tight' ? 0 : 1;
     const key = () => es.style.cssText + '|' + ps.style.cssText;
     for(let i = 0, k = ''; i < 5; i++){ fgBase(); fieldGapFit(); if(!i && mode !== 'tight') fgSprEven(es); const n = key(); if(n === k) break; k = n; }
     const z1 = parseFloat(es.style.scale) || 1; FGR.grow = 0;
     if(!auf && z1 > z0){ const mehr = z1 - z0 >= .03, darf = mode === 'grow' || (mode === 'line' && S.phase === 'hero');
-      if(!mehr || !darf){ es.style.scale = z0.toFixed(3); es.style.justifyContent = 'flex-end'; es.style.transformOrigin = 'right bottom'; es.style.paddingLeft = ''; FGR.grow = mehr ? 1 : 0; } }
+      if(!mehr || !darf){   // 02.01. Nutzer: die Reihe behaelt ihre Groesse, steht aber dort, wo sie in voller Groesse staende (Mitte), statt am rechten Rand zu kleben
+        const K = [...es.children].filter(x => x.offsetParent !== null && !x.classList.contains('fly')), l = Math.min(...K.map(x => x.offsetLeft)), r = Math.max(...K.map(x => x.offsetLeft + x.offsetWidth)), D = (es.offsetWidth - (l + r) / 2) * z1;
+        es.style.scale = z0.toFixed(3); es.style.justifyContent = 'flex-end'; es.style.transformOrigin = 'right bottom'; es.style.paddingLeft = ''; es.style.paddingRight = K.length ? Math.max(0, D / z0 - (r - l) / 2).toFixed(1) + 'px' : ''; FGR.grow = mehr ? 1 : 0; } }
     for(const [a, t] of run) try { a.currentTime = t; } catch(e){}
     FGR.e = fgSig(es); FGR.p = sp; FGR.skip = ''; FGR.rest = {enemySide:fgRest(es), playerSide:fgRest(ps)};
     const still = auf || document.hidden || (typeof FASTFWD !== 'undefined' && FASTFWD) || (typeof gxOff === 'function' && gxOff());

@@ -38,7 +38,7 @@ function c30BlockReason(h, s){
   set('throatslit', {dmg:9, kx:{bleed:2}, up:{dmg:2, ax:{invisDmg:2}, kx:{bleed:1}}, upText:'11 damage, bonus 8, 3 Bleed'});
   set('corruptstrike', {dmg:7});   // 21.12.: 6 -> 7, Upgrade (+25%) 9
   set('fanblades', {hits:4});     // 21.12.: 3 -> 4 Treffer (Nutzer)
-  set('shadowclone', {hits:4});   // 21.12.: 3 -> 4 Treffer (Nutzer)
+  set('shadowclone', {hits:4, cost:2});   // 21.12.: 3 -> 4 Treffer, 02.01.: Kosten 3 -> 2 (Nutzer)
   set('isolation', {cost:2});      // 21.12.: Kosten 3 -> 2
   set('openwound', {kx:{bleed:2}, up:{kx:{bleed:1}}, upText:'3 Bleed, Expose upgraded'});
   if(C.serrated) C.serrated.kx = {...(C.serrated.kx || {}), bleed:1};

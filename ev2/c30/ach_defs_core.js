@@ -186,14 +186,14 @@ achAdd('general', 'gen_solo', 'Lone Wolf', 'Win a solo run.', {on:['runEnd'], ch
 achAdd('general', 'gen_nofall', 'Nobody Left Behind', 'Win a co-op run without any hero falling.', {on:['runEnd'], check:(e, d) => d.won && achParty().length >= 2 && achFalls() === 0});
 
 /* --- Difficulty (Normal/Hard heissen "oder hoeher") --- */
-achAdd('difficulty', 'diff_normal', 'Initiate', 'Win a run on Normal or higher.', {on:['runEnd'], check:(e, d) => d.won && (S.difficulty === 'normal' || S.difficulty === 'hard' || S.difficulty === 'nightmare')});
-achAdd('difficulty', 'diff_hard', 'No Mercy', 'Win a run on Hard.', {on:['runEnd'], check:(e, d) => d.won && achHard()});
-achAdd('difficulty', 'diff_hard3', 'Twisted Fate', 'Win a run on Hard with at least 3 modifiers.', {on:['runEnd'], check:(e, d) => d.won && achHard() && (S.diffMods || []).length >= 3});
-achAdd('difficulty', 'diff_everymod', 'Every Twist', 'Win a run with each Hard modifier active at least once.', {list:achListMods, label:achModName, on:['runEnd'], check:(e, d, c) => { if(d.won && achHard()) (S.diffMods || []).forEach(m => c.collect(m)); }});
-achAdd('difficulty', 'diff_5specs', 'Hardened Roster', 'Win a run on Hard with 5 different subclasses.', {goal:5, on:['runEnd'], check:(e, d, c) => {
+achAdd('general', 'diff_normal', 'Initiate', 'Win a run on Normal or higher.', {on:['runEnd'], check:(e, d) => d.won && (S.difficulty === 'normal' || S.difficulty === 'hard' || S.difficulty === 'nightmare')});
+achAdd('general', 'diff_hard', 'No Mercy', 'Win a run on Hard.', {on:['runEnd'], check:(e, d) => d.won && achHard()});
+achAdd('general', 'diff_hard3', 'Twisted Fate', 'Win a run on Hard with at least 3 modifiers.', {on:['runEnd'], check:(e, d) => d.won && achHard() && (S.diffMods || []).length >= 3});
+achAdd('general', 'diff_everymod', 'Every Twist', 'Win a run with each Hard modifier active at least once.', {list:achListMods, label:achModName, on:['runEnd'], check:(e, d, c) => { if(d.won && achHard()) (S.diffMods || []).forEach(m => c.collect(m)); }});
+achAdd('general', 'diff_5specs', 'Hardened Roster', 'Win a run on Hard with 5 different subclasses.', {goal:5, on:['runEnd'], check:(e, d, c) => {
   if(!(d.won && achHard())) return; const st = c.stash(); st.s = st.s || []; ownSpecs().forEach(s => { if(!st.s.includes(s)) st.s.push(s); }); return {set:st.s.length}; }});
-achAdd('difficulty', 'diff_allmods', 'All Twisted', 'Win a run with every Hard modifier active at once.', {on:['runEnd'], check:(e, d) => { const all = achListMods(); return d.won && achHard() && all.length > 0 && all.every(m => (S.diffMods || []).includes(m)); }});
-achAdd('difficulty', 'diff_bossnofall', 'Unshaken', 'Defeat a biome boss on Hard without any hero falling.', {on:['fwx'], check:(e, d) => d.boss && achHard() && d.F && d.falls === 0});
+achAdd('general', 'diff_allmods', 'All Twisted', 'Win a run with every Hard modifier active at once.', {on:['runEnd'], check:(e, d) => { const all = achListMods(); return d.won && achHard() && all.length > 0 && all.every(m => (S.diffMods || []).includes(m)); }});
+achAdd('general', 'diff_bossnofall', 'Unshaken', 'Defeat a biome boss on Hard without any hero falling.', {on:['fwx'], check:(e, d) => d.boss && achHard() && d.F && d.falls === 0});
 
 /* --- Abyssal (Score-Faktor 2.5 oder hoeher) --- */
 achAdd('abyssal', 'aby_win', 'Into the Deep', 'Win a run at ×2.5 or higher.', {on:['runEnd'], check:(e, d, c) => d.won && c.abyssal});

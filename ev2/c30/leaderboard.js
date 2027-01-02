@@ -63,7 +63,7 @@ function lbBuild(won){
   const rid = Array.from({length:16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
-  try { stats.look = who.map(sl => ckOfSlot(sl)); } catch(e){}   // Profilbild/Rahmen/Titel je Spielername (cosmnet.js)
+  try { const ck = who.map(sl => ckOfSlot(sl)); stats.look = ck.map(a => a && a.slice(0, 5)); if(ck.some(a => a && a[5])) stats.pub = ck.map(a => a && a[5] || null); } catch(e){}   // Profilbild/Rahmen/Titel je Spielername (cosmnet.js)
   const {fl, ol} = lbRooms(rs.fl, rs.ol);
   const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:(S.difficulty === 'hard' || S.difficulty === 'nightmare') && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0, finph:!won && rs.fin && rs.fin.res === 'lost' ? Math.min(4, Math.max(1, rs.fin.ph | 0)) : undefined,   // Endboss (Paket 11): Phase der Niederlage; der Sieg steht als Typ f in fl
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
@@ -226,7 +226,7 @@ async function lbLoad(wait){
     if(gw) LB.gmine = lbGuestMatch(rows);
     // Eigener Run fehlt noch: optimistisch einfuegen und als "pending" markieren
     if(ownHere && !rows.some(x => x.run_id === own.run.run_id) && !(rows.length >= 50 && own.run.score < rows[rows.length - 1].score)){
-      const R = own.run, row = {run_id:R.run_id, names:R.names, classes:R.classes, own:R.stats && R.stats.own, look:R.stats && R.stats.look, difficulty:R.difficulty || 'normal', score:R.score, won:R.won, act:R.finph ? 5 : Math.max(1, Math.ceil((R.room || 1) / 10)), _pending:true, _queued:own.queued};
+      const R = own.run, row = {run_id:R.run_id, names:R.names, classes:R.classes, own:R.stats && R.stats.own, look:R.stats && R.stats.look, pub:R.stats && R.stats.pub, difficulty:R.difficulty || 'normal', score:R.score, won:R.won, act:R.finph ? 5 : Math.max(1, Math.ceil((R.room || 1) / 10)), _pending:true, _queued:own.queued};
       let i = rows.findIndex(x => x.score < row.score); if(i < 0) i = rows.length; rows = rows.slice(0, i).concat([row], rows.slice(i)).map((x, n) => Object.assign({}, x, {rank:n + 1})).slice(0, 50);
     }
     LB.rows = rows; LB.state = 'ok';

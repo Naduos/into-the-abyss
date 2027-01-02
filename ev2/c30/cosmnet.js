@@ -2,12 +2,13 @@
    Bestenliste (Liste + Run-Details), Ergebnisbildschirm (nur Koop) und Koop-Lobby. Dezent: feststehendes Bild ohne Animation, Titel und Level erst in der kleinen Karte beim Draufzeigen (Run-Details zeigen sie direkt).
    Uebertragung wie beim Kartenruecken: Gast -> Host 'cosm', Host verteilt in den Lobby-Daten 'looks'. Reine Anzeige, nicht im Spielzustand.
    Format (Netz, Run-Statistik "look", Server): [Symbol, Rahmen, Sterne, Titel, Level]; je Spielername ein Eintrag oder null. */
-const ckPack = L => [L.icon, L.frame, L.stars | 0, L.title || '', L.lvl | 0];
+const ckPack = L => [L.icon, L.frame, L.stars | 0, L.title || '', L.lvl | 0, metaLoad().pub || ''];   // letzter Wert: oeffentliche Profilnummer (profil.js)
 function ckClean(a){   // fremde Daten: nur bekannte Symbole/Rahmen/Titel, Zahlen geklemmt; sonst null
   if(!Array.isArray(a) || typeof a[0] !== 'string' || !Object.prototype.hasOwnProperty.call(COSM_ICONS, a[0])) return null;
   const fr = typeof a[1] === 'string' && Object.prototype.hasOwnProperty.call(COSM_FRAMES, a[1]) ? a[1] : 'none', n = (x, m) => Math.max(0, Math.min(m, Math.floor(+x) || 0));
-  return [a[0], fr, fr === 'none' ? 0 : n(a[2], 5), cosmTitleDef(a[3]) ? a[3] : '', n(a[4], 9999)];
+  return [a[0], fr, fr === 'none' ? 0 : n(a[2], 5), cosmTitleDef(a[3]) ? a[3] : '', n(a[4], 9999), pfId(a[5])];
 }
+const pfId = x => typeof x === 'string' && /^[0-9a-f]{20}$/.test(x) ? x : '', pfAttr = x => pfId(x) ? ` data-prof="${x}"` : '';   // Klick oeffnet das Profil (profil.js)
 const ckMine = () => ckPack(cosmLook());
 NET.looksIn = NET.looksIn || {};
 const ckOfSlot = sl => sl === cbuMe() ? ckMine() : ckClean((NET.looks || {})[sl]);
@@ -43,7 +44,7 @@ function ckHide(){ if(ckCard) ckCard.remove(); ckCard = ckAt = null; }
 function ckShow(el){
   if(ckAt === el) return; ckHide(); let d; try { d = JSON.parse(el.dataset.ck); } catch(e){ return; } const L = ckClean(d[1]); if(!L) return;   // aeltere Eintraege: nichts zu zeigen
   ckAt = el; const c = ckCard = document.createElement('div'), t = ckTitle(L); c.id = 'ckCard';
-  c.innerHTML = `${ckAvatar(L, 60, true)}<div><b>${ckEsc(d[0])}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}<small>Level ${L[4]}</small></div>`;
+  c.innerHTML = `${ckAvatar(L, 60, true)}<div><b>${ckEsc(d[0])}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}<small>Level ${L[4]}</small>${el.dataset.prof ? '<small class="ck-cl">Click to view profile</small>' : ''}</div>`;
   if(typeof tipEl !== 'undefined' && tipEl){ hideTip(); tipEl.style.transition = 'none'; void getComputedStyle(tipEl).opacity; tipEl.style.transition = ''; }   // Hinweis des Nachbarn sofort weg statt ausblenden
   document.body.appendChild(c); const k = stageScale(), r = (el.querySelector('.ck-av') || el).getBoundingClientRect(); c.style.transform = `scale(${k})`;
   const w = c.offsetWidth * k, h = c.offsetHeight * k; let y = r.top - h - 8 * k; if(y < 6) y = r.bottom + 8 * k;
@@ -59,14 +60,14 @@ function ckTeam(r){
   const names = r.names || [], cl = r.classes || [], own = Array.isArray(r.own) && r.own.length === cl.length && r.own.every(i => Number.isInteger(i) && i >= 0 && i < names.length) ? r.own : null, lk = Array.isArray(r.look) ? r.look : [];
   const big = names.length < 3, sz = (big ? 34 : 26) + (r.rank <= 3 ? (big ? 6 : 4) : 0);
   const cells = names.map((n, i) => { const L = ckClean(lk[i]), cs = own ? cl.filter((c, k) => own[k] === i) : [];
-    return `<span class="ck-pl" ${ckData(n, L)}>${ckAvatar(L, sz)}<span class="lb-nm">${ckEsc(n)}</span>${cs.length ? `<span class="lb-cis">${cs.map(lbClassIcon).join('')}</span>` : ''}</span>`; }).join('');
+    return `<span class="ck-pl" ${ckData(n, L)}${pfAttr((r.pub || [])[i])}>${ckAvatar(L, sz)}<span class="lb-nm">${ckEsc(n)}</span>${cs.length ? `<span class="lb-cis">${cs.map(lbClassIcon).join('')}</span>` : ''}</span>`; }).join('');
   return `<span class="ck-team n${names.length}">${cells}</span>${own ? '' : `<span class="lb-cis">${cl.map(lbClassIcon).join('')}</span>`}`;
 }
 /* Run-Details: groesser, Titel und Level direkt sichtbar (die Klassen stehen in der Tabelle darunter) */
 function ckTeamBig(d){
   const st = d.stats || {}, lk = Array.isArray(st.look) ? st.look : [], names = d.names || [], has = Array.isArray(st.h) && st.h.length, n = names.length;
   return `<span class="ck-big n${n}">${names.map((nm, i) => { const L = ckClean(lk[i]), t = ckTitle(L);
-    return `<span class="ck-bp">${ckAvatar(L, n > 2 ? 44 : 54, true)}<span class="ck-bt"><b>${ckEsc(nm)}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}${L ? `<small>Level ${L[4]}</small>` : ''}</span></span>`; }).join('')}</span>${has ? '' : `<span class="lb-cis">${(d.classes || []).map(lbClassIcon).join('')}</span>`}`;
+    return `<span class="ck-bp"${pfAttr((st.pub || [])[i])}>${ckAvatar(L, n > 2 ? 44 : 54, true)}<span class="ck-bt"><b>${ckEsc(nm)}</b>${t ? `<em>${ckEsc(t)}</em>` : ''}${L ? `<small>Level ${L[4]}</small>` : ''}</span></span>`; }).join('')}</span>${has ? '' : `<span class="lb-cis">${(d.classes || []).map(lbClassIcon).join('')}</span>`}`;
 }
 /* Testdaten (lbTestMock) */
 function ckMock(i){ const I = Object.keys(COSM_ICONS), F = Object.keys(COSM_FRAMES), T = cosmTitleTab(); if(i % 9 === 8) return null;
@@ -76,7 +77,7 @@ function ckMock(i){ const I = Object.keys(COSM_ICONS), F = Object.keys(COSM_FRAM
 function ckRecap(h){
   try { if(S.mode === 'solo') return null; const R = S.roles || {}; if(new Set((S.party || []).map(id => R[id] || 'host')).size < 2) return null;
     const sl = R[h.id] || 'host', me = sl === cbuMe(), nm = me ? myName() || 'You' : pName(sl), L = ckOfSlot(sl);
-    return {av:`<div class="ck-rc" ${ckData(nm, L)}>${ckAvatar(L, 46)}</div>`, line:`<div class="rc-hs ck-rn"><b>${ckEsc(nm)}</b>${ckTitle(L) ? `<em>${ckEsc(ckTitle(L))}</em>` : ''}</div>`};
+    return {av:`<div class="ck-rc" ${ckData(nm, L)}${pfAttr(L && L[5])}>${ckAvatar(L, 46)}</div>`, line:`<div class="rc-hs ck-rn"><b>${ckEsc(nm)}</b>${ckTitle(L) ? `<em>${ckEsc(ckTitle(L))}</em>` : ''}</div>`};
   } catch(e){ console.warn('cosm recap', e); return null; }
 }
 
@@ -84,7 +85,7 @@ function ckRecap(h){
 function ckLobby(){
   const el = document.getElementById('heroSelect'), ctx = typeof HSEL !== 'undefined' && HSEL.ctx; if(!el || !ctx || ctx.mode === 'solo' || !ctx.players) return;
   el.querySelectorAll('.lobbyroster > span').forEach((sp, i) => { const sl = ctx.players[i]; if(!sl) return; const L = ckOfSlot(sl), nm = sl === cbuMe() ? myName() || 'You' : pName(sl), key = JSON.stringify([nm, L]);
-    sp.dataset.ck = key; let a = sp.querySelector(':scope > .ck-lo'); if(a && a.dataset.k === key) return; if(a) a.remove();
+    sp.dataset.ck = key; if(L && L[5]) sp.dataset.prof = L[5]; else delete sp.dataset.prof; let a = sp.querySelector(':scope > .ck-lo'); if(a && a.dataset.k === key) return; if(a) a.remove();
     a = document.createElement('i'); a.className = 'ck-lo'; a.dataset.k = key; a.innerHTML = ckAvatar(L, 26); sp.insertBefore(a, sp.firstChild); });
 }
 { const _hs = cbuHeroSel; cbuHeroSel = function(){ const r = _hs.apply(this, arguments); try { ckLobby(); } catch(e){ console.warn('cosm lobby', e); } return r; }; }

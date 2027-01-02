@@ -40,6 +40,9 @@ function metaLoad(){
   return META.d = d;
 }
 function metaFlush(){ clearTimeout(META.saveT); META.saveT = 0; try { if(META.d && window.localStorage) localStorage.setItem(META_KEY, JSON.stringify(META.d)); } catch(e){} }
+function metaPid(){   // geheime, zufaellige Kennung dieses Spielstands (Geschenk-Codes, Profil); wird nie anderen gezeigt
+  const d = metaLoad(); if(!/^[a-z0-9]{20}$/.test(d.pid || '')){ d.pid = [...crypto.getRandomValues(new Uint8Array(20))].map(x => 'abcdefghijklmnopqrstuvwxyz012345'[x & 31]).join(''); metaFlush(); } return d.pid;
+}
 function metaSave(){ clearTimeout(META.saveT); META.saveT = setTimeout(metaFlush, 250); }
 addEventListener('pagehide', () => { if(META.saveT) metaFlush(); }); addEventListener('visibilitychange', () => { if(document.hidden && META.saveT) metaFlush(); });
 
@@ -146,7 +149,7 @@ function metaRunEnd(won){
 /* ---------- Achievements geben XP ---------- */
 const META_ACH_CAT = {general:1, difficulty:2, bosses:2, elites:2, subclasses:2, secret:3, abyssal:3};
 function metaAchTier(d){
-  let t = META_ACH_CAT[d.cat] || 2;
+  let t = /^(diff|fin)_/.test(d.id || '') ? 2 : META_ACH_CAT[d.cat] || 2;   // ehem. Reiter Difficulty: XP unveraendert
   try { const g = achGoal(d); if(g >= 25) t = 3; else if(g >= 8) t = Math.max(t, 2); } catch(e){}
   if(d.hidden) t = 3;
   if(/hard|nm_|nightmare|abyss/i.test(d.id || '')) t = 3;

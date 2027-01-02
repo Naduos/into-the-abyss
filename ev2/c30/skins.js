@@ -2,7 +2,7 @@
    Jede Subklasse gibt es im Team hoechstens einmal, deshalb vertritt der Skin die Figur seiner Subklasse unter deren Namen (HR6.FIG, HR_ART, SPEC_ART, HATK). Karten, Treffer, Tode, Portraets und Ergebnisbildschirm
    brauchen so keinen Sonderfall. Gewechselt wird nur an zwei Stellen: Menues zeigen die eigene Auswahl (skinOwn), ein Run die Skins der Spieler (skinRun, aus der Start-Aktion, Spielstand und Nachzuegler damit von selbst).
    Reine Anzeige, keine Spielwirkung. Skins anderer Spieler in der Team-Vorschau: skinSvg. Auswahl: metaLoad().skins = {spec:id}, Schalter: metaLoad().keys = [name]. */
-const SKX = {cur:{}, alt:{}, satz:{}, eyes:{}};
+const SKX = {face0:{}, cur:{}, alt:{}, satz:{}, eyes:{}};
 const skinReal = spec => SKIN_LIST.filter(s => s.key.replace(/_s\d+$/, '') === spec);
 const SKIN_PH = [{id:'ph1', name:'Placeholder', text:'The usual look for now. A new skin takes this place.', ph:1}, {id:'ph2', name:'Coming later', text:'A new skin is on its way.', ph:1, never:1}];
 /* alle Skins einer Subklasse, der Standard zuerst */
@@ -45,7 +45,7 @@ function skinWear(spec, id){
     skinArt(k, HR6.reg(g)); }
   if(spec === 'acolyte' || spec === 'druid') skinArt(spec, HR_ART[spec + skinForm0(spec)]);
   for(const c in SPECS) if((SPECS[c] || [])[0] && SPECS[c][0].id === spec) SVG[c] = SPEC_ART[spec]; if(spec === 'acolyte') SVG.eldritch = SPEC_ART.acolyte;
-  if(window.HRH && HRH.EYES[spec]){ const e = SKX.eyes[spec] = SKX.eyes[spec] || HRH.EYES[spec]; HRH.EYES[spec] = s && s.eyes || e; }
+  if(window.HRH && HRH.EYES[spec]){ const e = SKX.eyes[spec] = SKX.eyes[spec] || HRH.EYES[spec]; HRH.EYES[spec] = s && s.eyes || e; if(!(spec in SKX.face0)) SKX.face0[spec] = HRH.FACE[spec] || null; HRH.FACE[spec] = s && s.face || SKX.face0[spec]; }
   if(key) SKX.cur[spec] = id; else delete SKX.cur[spec]; return true;
 }
 function skinApply(map){ let n = 0; for(const c in SPECS) for(const sp of SPECS[c] || []) try { if(skinWear(sp.id, map[sp.id] || '')) n++; } catch(e){ console.warn('skin', sp.id, e); } return n; }

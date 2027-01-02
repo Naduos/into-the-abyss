@@ -104,7 +104,7 @@ function ggBuild(){
   const how = `<details class="gg-how"><summary>How gems work</summary><ul>
     <li>Gems change what a card does. Common cards have 1 slot, each higher rarity 1 more.</li>
     <li>Better cards and gems are more likely after elite fights (Common 40, Uncommon 27, Rare 16, Epic 11, Legendary 6 %).</li>
-    <li>Fuse 3 gems of one rarity into 1 of the next. 3 identical gems keep their type (3 Legendary → ???).</li>
+    <li>Fuse 3 gems of one rarity into 1 of the next. 3 identical gems keep their type, otherwise the new gem always fits a card in your deck (3 Legendary → ???).</li>
     <li>Every gem also exists as a Fleeting gem: double effect, but the card gains Vanish.</li>
     <li>Gems that work per hit give their bonus on every hit. Attacks with only one hit (also Area and Splash) get double.</li>
     <li>Debuff gems (Poison, Burn, Ice, Bleed, Mark, Dream and more) also work on Skills with a single enemy target and give double there.</li>

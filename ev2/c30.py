@@ -224,8 +224,10 @@ _js += '\n' + open(_D + 'meta_cls.js').read()   # 20.12.: Metaprogression Phase 
 _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
 _js += '\n' + open(_D + 'cosm.js').read()   # 21.12.: Kosmetik-System (Level-Belohnungen 26+, Cosmetics-Menue, Rahmen, Koop-Anzeige); nach meta_ui.js und cardback_ui.js
 _js += '\n' + open(_D + 'cls_hidden.js').read() + '\n' + open(_D + 'cosm_cls.js').read()   # 22.12.: Nightmare-Achievement je Subklasse mit animiertem Profil-Icon
+_js += '\n' + open(_D + 'pf_icons.js').read()   # 02.01.2027: Symbole des Spielerprofils
 _js += '\n' + open(_D + 'skins_list.js').read() + ''.join("\nSKIN_LIST.push({key:'%s'});" % k for k in __import__('os').environ.get('SKINTEST', '').split(',') if k) + '\n' + open(_D + 'skins.js').read() + '\n' + open(_D + 'skins_ui.js').read() + '\n' + open(_D + 'ach_reward.js').read() + '\n' + open(_D + 'ach_ring.js').read() + ''.join('\n' + open(_D + f'ach_hid_art{x}.js').read() for x in ('', '_a', '_b', '_c'))   # 01.01.2027: Character Skins; SKINTEST=templar_s1,... nimmt Skins nur in einen Test-Build
 _js += '\n' + open(_D + 'cosmnet.js').read()   # 22.12.: Profilbild/Rahmen/Titel fuer andere (Bestenliste, Run-Details, Ergebnisbildschirm, Koop-Lobby)
+_js += '\n' + open(_D + 'profil.js').read()   # 02.01.2027: Spielerprofil (eigene Seite, fremde Profile, weltweite Achievement-Zaehlung); nach cosm.js, skins_ui.js, cosmnet.js
 _js += '\n' + open(_D + 'evart_1222.js').read()   # 22.12.: Event-Szenen, Optionsbilder, Armory-Schaetze und Lore neu gezeichnet; nach allen Event-Modulen
 for _f in ('ev_0101_art_fnm.js', 'ev_0101_art_bureau.js', 'ev_0101.js', 'ev_0101_fx_fnm.js', 'ev_0101_fx_dc.js'):   # 01.01.2027: Events Magpie Queen, Midnight Portrait, Giant's Scales, Bureau of Corrections (Szenen, Regeln, Animationen)
     if _os.path.exists(_D + _f): _js += '\n' + open(_D + _f).read()
@@ -1038,10 +1040,11 @@ R("""      if(gs.some(g => g.tier !== tier || g.rune)) return;   // Legendary �
       const nt = pick(types); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE};""", """      if(tier >= 6 || gs.some(g => g.tier !== tier || g.rune)) return;   // Prismatic lässt sich nicht weiter verschmelzen
       const nt2 = tier + 1;
       h.gems = h.gems.filter(g => !gs.includes(g));
-      const nt = prismFuseType(gs, nt2); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!!GEM_TYPES[nt].onlyFleet || (!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE)};""")
+      const nt = prismFuseType(gs, nt2); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!!GEM_TYPES[nt].onlyFleet || (!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE)};
+      if(!gs.every(g => g.type === nt)) gemForDeck(h, ng);   // 02.01. Nutzer: passt wie ein gefundener Gem immer in eine Karte; nur 3 gleiche behalten ihren Typ""")
 R("""case 'cuts':       s.repeats += (t-3); s.cost += 1; s.exhaust = true; break;""", """case 'cuts':       s.repeats += (Math.min(t, 5) - 3); s.cost += (t >= 6 ? 0 : 1); s.exhaust = true; break;""")
 R("""if(!x.rune) (g[x.tier] = g[x.tier] || []).push(x);""", """if(!x.rune && x.tier < 6) (g[x.tier] = g[x.tier] || []).push(x);""")
-R("""they become <b>1 random gem of the next rarity</b> (3 Legendary → 1 new Legendary).""", """they become <b>1 gem of the next rarity</b>: 3 identical gems keep their type, otherwise it is random (3 Legendary → ???).""")
+R("""they become <b>1 random gem of the next rarity</b> (3 Legendary → 1 new Legendary).""", """they become <b>1 gem of the next rarity</b>: 3 identical gems keep their type, otherwise it is a random one that fits your deck (3 Legendary → ???).""")
 R("""Fuse 3 gems of one rarity into 1 of the next (3 Legendary → 1 new Legendary).""", """Fuse 3 gems of one rarity into 1 of the next – 3 identical gems keep their type (3 Legendary → ???).""")
 R("""Fuse → 1 ${tr >= 5 ? 'new' : 'random'} <b style="color:${RARITY[RARITY_ORDER[Math.min(tr, 4)]].color}">${RARITY[RARITY_ORDER[Math.min(tr, 4)]].name}</b> gem</button>""", """Fuse → 1 ${tr >= 5 ? '<b class="pz-txt">???</b>' : `<b style="color:${RARITY[RARITY_ORDER[tr]].color}">${RARITY[RARITY_ORDER[tr]].name}</b>`} gem</button>""")
 R("""<div class="socket full" style="--sr:${gemColor(g)}" title=""", """<div class="socket full${g.tier >= 6 ? ' prism' : ''}" style="--sr:${gemColor(g)}"${g.tier >= 6 ? ` data-pz="${g.type}"${g.fleeting ? ' data-pzf="1"' : ''}` : ''} title=""")

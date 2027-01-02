@@ -3,7 +3,7 @@
    Boss bekommt stattdessen einen zweiten Treffer mit festem Wert (+ Edelstein-Schaden, Strength/Mark/Weak/Vulnerable wirken).
    Assassinate (Flag crit:true → s.assn): Basistreffer ×1,5 am hintersten Gegner (oder Crit-Buff), danach Execute-Schwelle; Boss-Festtreffer und Kettenglieder ebenfalls ×1,5 auf solche Ziele.
    Kill-Pfad wie ein normaler Tod (killEnemy, Shadow Kill → Invisible, glOnKill). Ein Boss-Treffer zählt nicht als Cull.
-   ax: c3:'cull', c3k = 1 Mercy (Einzelziel) | 2 Chain (Kette) | 3 Headsman (Fläche), c3n = Schwelle %, c3m = Boss-Schaden, c3q = Kettenglieder, c3e = Energie-Deckel. */
+   ax: c3:'cull', c3k = 1 Mercy (Einzelziel) | 2 Chain (Kette) | 3 Headsman (Fläche), c3n = Schwelle %, c3m = Boss-Schaden, c3e = Energie-Deckel. */
 const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
   1:{dmg:[6, 8, 9, 12],   n:[20, 25, 25, 30], m:[10, 13, 15, 20]},
   2:{dmg:[7, 9, 11, 14],  n:[25, 30, 25, 30], m:[14, 18, 21, 27]},
@@ -11,7 +11,7 @@ const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
 const cullIdx = c => (isFoil(c) ? 2 : 0) + (c.upgraded ? 1 : 0);
 const CULL = {run:'*', pv:{}};
 SVG.cullIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 5 C11 5 6 11 6 18 C6 23 9 26 11 27 V33 H29 V27 C31 26 34 23 34 18 C34 11 29 5 20 5Z" fill="#f2ece0" stroke="#2a0a0a" stroke-width="2"/><circle cx="14" cy="19" r="4" fill="#2a0a0a"/><circle cx="26" cy="19" r="4" fill="#2a0a0a"/><path d="M18 26 L20 23 L22 26Z" fill="#2a0a0a"/><path d="M15 33 V29 M20 33 V29 M25 33 V29" stroke="#2a0a0a" stroke-width="1.6"/><path d="M3 37 L37 3" stroke="#2a0a0a" stroke-width="6" stroke-linecap="round"/><path d="M3 37 L37 3" stroke="#ff2a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M5 35 L35 5" stroke="#fff" stroke-width="1" opacity=".7"/></svg>`;
-GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: after an Execute or kill, also hits the rearmost enemy (Back Attack), as often as listed. Energy: +1 per Execute or kill, at most 2 per card.']);
+GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: after an Execute or kill, also hits the rearmost enemy (Back Attack). Repeats with every further Execute or kill. Energy: +1 per Execute or kill, at most 2 per card.']);
 try { KW_TERMS['Execute'] = ['Execute', 'Executes']; } catch(e){}
 try { KW_SCAN = null; } catch(e){}
 
@@ -24,12 +24,12 @@ try { KW_SCAN = null; } catch(e){}
 const CULLTXT = (mode) => (s, x, b) => {
   const bs = `(bosses take ${C3V(x, b, 'c3m')})`;   // "damage" weglassen, damit der Text mit Assassinate passt
   const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> all below ${C3V(x, b, 'c3n')}% HP ${bs}.` : mode === 2 ? `Target below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
-  if(mode === 2) L.push(C3K(null, `<b>Execute</b> or kill: chain to the rearmost enemy, max ${x.c3q}.`));
+  if(mode === 2) L.push(C3K(null, 'Each <b>Execute</b> or kill: chain to the rearmost enemy.'));
   if(mode === 3) L.push(C3K(null, `<b>Execute</b> or kill: +1 Energy`));
   return L; };
 c3Add({
   ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, crit:true, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
-  ex_reaperchain:{name:"Reaper's Chain", rarity:'rare', cost:2, type:'attack', atk:'back', dmg:7, crit:true, ax:{c3:'cull', c3k:2, c3n:25, c3m:14, c3q:2}, up:{dmg:2, ax:{c3n:5, c3m:4}}, upText:'9 damage, below 30%, bosses 18', c3kw:['Execute'], c3txt:CULLTXT(2)},
+  ex_reaperchain:{name:"Reaper's Chain", rarity:'rare', cost:2, type:'attack', atk:'back', dmg:7, crit:true, ax:{c3:'cull', c3k:2, c3n:25, c3m:14}, up:{dmg:2, ax:{c3n:5, c3m:4}}, upText:'9 damage, below 30%, bosses 18', c3kw:['Execute'], c3txt:CULLTXT(2)},
   ex_headsman:{name:"Headsman's Verdict", rarity:'legendary', cost:3, type:'attack', aoe:true, exhaust:true, dmg:10, crit:true, ax:{c3:'cull', c3k:3, c3n:25, c3m:30, c3e:2}, up:{dmg:3, ax:{c3n:5, c3m:10}}, upText:'13 damage, below 30%, bosses 40', c3kw:['Execute'], c3txt:CULLTXT(3)},
 }, 'assassin', 'assassin');
 { const A = {
@@ -39,11 +39,11 @@ c3Add({
   for(const k in A){ CARD_ART[k] = A[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${A[k]}</svg>`; if(CARDS[k]) CARDS[k].art = () => SVG['card_' + k]; } }
 try { ['ex_mercystroke', 'ex_reaperchain', 'ex_headsman'].forEach(k => C3_RADIUS_NONE.add(k)); } catch(e){}
 
-/* Foil: Schwelle/Boss-Wert fest aus der Tabelle (Schaden macht der Standard-Foil ×1,5); Kettenglieder und Energie-Deckel bleiben */
+/* Foil: Schwelle/Boss-Wert fest aus der Tabelle (Schaden macht der Standard-Foil ×1,5); Energie-Deckel bleibt */
 { const _af = applyFoil; applyFoil = function(s, d){
     if(s.ax && s.ax.c3 === 'cull'){ const x0 = s.ax, k = x0.c3k, T = CULL_T[k], i = 2 + (s.upgraded ? 1 : 0), c0 = s.cost, r = _af.call(this, s, d);
       s.cost = c0; delete s.foilCost; if(s.foilDraw){ s.draw = 0; delete s.foilDraw; }
-      s.ax = {...s.ax, c3n:T.n[i], c3m:T.m[i]}; if(x0.c3q) s.ax.c3q = x0.c3q; if(x0.c3e) s.ax.c3e = x0.c3e; return r; }
+      s.ax = {...s.ax, c3n:T.n[i], c3m:T.m[i]}; if(x0.c3e) s.ax.c3e = x0.c3e; return r; }
     return _af.apply(this, arguments); }; }
 
 /* Effekt */
@@ -82,7 +82,6 @@ function cullStatus(s, e){ if(s.poison) applyStatus(e, 'poison', s.poison); if(s
   if(s.burn) applyStatus(e, 'burn', s.burn); if(s.ice) applyStatus(e, 'ice', s.ice); if(s.mark) applyStatus(e, 'mark', s.mark); }
 C3H.cull = {
   hit:(h, s, t, K) => { if(s.assn && (h.status.critBuff || t === rearmost())) (K.cullA = K.cullA || new Set()).add(t); return 0; },   // merkt Assassinate-Ziele (Basis-Treffer ×1,5 macht der Standardpfad)
-  pre:(h, c, s, d, t, r, K) => { K.cullInv = !!h.status.invis; },
   post:async (h, c, s, d, K) => {
     const x = s.ax, k = x.c3k, T = CULL_T[k], base = T.dmg[cullIdx(c)];
     const o = {n:x.c3n, m:x.c3m + Math.max(0, s.dmg - base)};            // Edelstein-/Bonusschaden zählt auch auf den Boss-Festtreffer
@@ -91,10 +90,12 @@ C3H.cull = {
     if(k === 2){
       const t0 = (K.c3hits || [])[0];                                     // 21.12.: auch ein normaler Kill durch den Treffer loest die Kette aus
       let r = t0 && t0.dead ? 'cull' : await cullTry(h, t0, o, K), n = 0;
-      while(r === 'cull' && n < x.c3q && !h.dead){
+      while(r === 'cull' && n < 30 && !h.dead){                           // 02.01. Nutzer: kein Limit, die Kette laeuft weiter, solange jedes Glied toetet (30 = nur Notbremse)
         const nx = rearmost(); if(!nx || nx.dead) break; n++;              // 21.12.: Kette trifft immer als Back Attack den hintersten Gegner
         if(!PREVIEW){ try { AX.flash(nx, '#ff2a2a', {b:1}); } catch(e){} await sleep(220); }
-        let amt = krHit(h, s, nx, K, Math.round(s.dmg * (K.cullInv ? INVIS_MULT : 1)));
+        const inv = !!h.status.invis;                                        // 02.01. Nutzer: jeder Treffer nutzt Invisible fuer sich; der Kill davor hat es gerade gegeben (Shadow Kill)
+        if(inv && !pdShadeKeep(h)){ delete h.status.invis; updateUnit(h); floatText(h, 'Ambush!', 'dmg'); }
+        let amt = krHit(h, s, nx, K, s.dmg); if(inv) amt = Math.round(amt * INVIS_MULT);
         if(s.assn || (K.cullA && K.cullA.has(nx))) amt = Math.round(amt * 1.5);   // Assassinate: Kettenglied trifft den hintersten Gegner
         if(s.assn) (K.cullA = K.cullA || new Set()).add(nx);              // Boss-Festtreffer am Kettenglied ebenfalls x1,5
         const dealt = c3OwnerHit(h, nx, amt); cullStatus(s, nx); krOnHit(h, s, nx, K, dealt); cullKilled(h, null, nx);

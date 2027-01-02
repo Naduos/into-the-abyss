@@ -79,6 +79,9 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
     melody:[[62, 49.4], [80.2, 48.8]], popidol:[[62, 49.4], [80.2, 48.8]], dissrapper:[[62.4, 45.6], [80, 45.6]],
     chainweaver:[[61.8, 50], [79.2, 48.6]], runebinder:[[63.4, 50], [81, 50]], soulforger:[[59.6, 50.8], [76.6, 50.2]]};
   function face(spec){ const e = EYES[spec]; if(!e) return null; const s = 60, x = (e[0][0] + e[1][0]) / 2, y = (e[0][1] + e[1][1]) / 2; return [x - s / 2, y - s * .52, s, s]; }
+  /* Runde Koepfe (Talent-Menue): Gesichtsmitte aus den Augen, FACE nur, wo die Mitte daneben liegt [x, y, Ausschnitt]; Uebersicht: tools/gesichter.py */
+  const FACE = {deathbringer:[91, 50, 82]};
+  function head(spec){ const f = FACE[spec], e = EYES[spec]; if(!f && !e) return ''; const z = f && f[2] || 76, x = f ? f[0] : (e[0][0] + e[1][0]) / 2, y = f ? f[1] : (e[0][1] + e[1][1]) / 2; return `${(x - z / 2).toFixed(1)} ${(y - z * .52).toFixed(1)} ${z} ${z}`; }
   function install(){ addPoses();
     for(const k in HR_ART){ if(/^spirit_/.test(k)) continue; SPEC_ART[k] = HR_ART[k]; try { SPEC_ART_BASE[k] = HR_ART[k]; } catch(e){} }
     for(const [a, b] of [['acolyte', 'acolyte_0'], ['druid', 'druid_b']]){ SPEC_ART[a] = HR_ART[b]; try { SPEC_ART_BASE[a] = HR_ART[b]; } catch(e){} }
@@ -86,5 +89,5 @@ const HRH = window.HRH = (() => { const FIG = HR6.FIG, own = new Set();
     try { SVG.eldritch = SPEC_ART.acolyte; } catch(e){}
     SP6.KEYS.forEach(k => { const c = 'sp_' + k; CARD_ART[c] = SP6.card(k); SVG['card_' + c] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[c]}</svg>`; }); }   // Karten der Tiergeister
   install();
-  return {EYES, face, own, install, art, death, play, state, coins, svg:svgOf, busy, rest, strike, hurt, say, POSE};
+  return {EYES, FACE, head, face, own, install, art, death, play, state, coins, svg:svgOf, busy, rest, strike, hurt, say, POSE};
 })();

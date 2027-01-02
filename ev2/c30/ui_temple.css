@@ -43,6 +43,7 @@ html body .tpl .tpl-top>h2{font-size:25px!important}
 .tpl-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .tpl-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;border:1.5px solid #3a2f4c;background:#140e1c;font:700 12px Georgia,serif;color:#e9dcc0;white-space:nowrap}
 .tpl-chip svg{width:15px;height:15px;flex:none}
+.tpl-chip.tpl-cg{cursor:help;border-color:color-mix(in srgb,var(--gc) 60%,#3a2f4c)}.tpl-chip.tpl-cg svg{width:18px;height:18px}
 .tpl-chip .goldtxt{font:inherit;color:inherit}
 .tpl-chip .goldtxt svg,.tpl-chip .goldtxt img{display:none}
 .tpl-key{display:inline-block;min-width:14px;text-align:center;font:700 10.5px Georgia,serif;color:#e9dcc0;border:1px solid #5a4c6a;border-bottom-width:3px;border-radius:5px;padding:0 5px;background:#1a1424;margin:0 1px;line-height:1.45;vertical-align:1px}

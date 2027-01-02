@@ -50,8 +50,24 @@ async def main():
         idx_hit = [i for i,x in enumerate(r1) if not x[2] and x[1] < 100]
         alive_idx = [i for i,x in enumerate(r1) if not x[2]]
         check(idx_hit and idx_hit[-1] == alive_idx[-1], 'Kette trifft den hintersten lebenden Gegner')
+        # 02.01. Nutzer: kein Limit mehr, die Kette laeuft, solange jedes Glied toetet
+        ph = await fight(CLS['a'], 'assassin', [])
+        await E("(async()=>{ const L=S.enemies[0], k=Object.keys(MINIONS)[0]; for(let i=0;i<8 && alive().length<5;i++) await summonMinion(L,k); })()"); await A.wait_for_timeout(2500)
+        n0 = await E("(()=>{ const h=S.heroes[S.party[0]]; h.energy=6; h.status={}; const A=alive(); A.forEach((e,i)=>{ e.maxHp=100; e.hp=i?3:100; e.block=0; e.status={}; }); window.__A=A; return A.length; })()")
+        await play("const h=S.heroes[S.party[0]]; const c=newCard('ex_reaperchain'); h.hand.push(c); dispatch({t:'play', h:h.id, card:c.id, target:rearmost().id});")
+        q = await E("__A.map(e=>[!!e.dead,e.hp])"); print('ohne Limit', q)
+        check(n0 >= 5 and all(x[0] for x in q[1:]) and not q[0][0] and q[0][1] < 100, 'Kette ohne Limit: alle schwachen Gegner sterben, das letzte Glied trifft den vordersten ' + json.dumps(q))
+        # 02.01. Nutzer: jeder Treffer nutzt Invisible fuer sich, auch das vom Kill davor
+        for inv in (0, 1):
+            ph = await fight(CLS['a'], 'assassin', [])
+            await E("(async()=>{ const L=S.enemies[0], k=Object.keys(MINIONS)[0]; for(let i=0;i<8 && alive().length<3;i++) await summonMinion(L,k); })()"); await A.wait_for_timeout(2500)
+            await E("iv=>{ const h=S.heroes[S.party[0]]; h.energy=6; h.status=iv?{invis:1}:{}; const A=alive(); A.forEach((e,i)=>{ e.maxHp=100; e.hp=i===2?3:100; e.block=0; e.status={}; }); window.__A=A; }", inv)
+            await play("const h=S.heroes[S.party[0]]; const c=newCard('ex_reaperchain'); h.hand.push(c); dispatch({t:'play', h:h.id, card:c.id, target:rearmost().id});")
+            q = await E("({hp:__A.map(e=>e.hp), inv:!!S.heroes[S.party[0]].status.invis})"); print('Invisible je Treffer', inv, q)
+            # 7 Schaden x1,5 Invisible = 11 (gerundet), x1,5 Assassinate = 17
+            check(q['hp'][2] <= 0 and q['hp'][1] == 83 and q['hp'][0] == 100 and not q['inv'], f'2. Treffer mit Invisible vom Kill davor, danach verbraucht (Start invisible={inv}) ' + json.dumps(q))
         txt = await E("cardDesc(newCard('ex_reaperchain')).replace(/<[^>]*>/g,'')")
-        check('rearmost' in txt and 'or kill' in txt, 'Text ' + txt)
+        check('rearmost' in txt and 'or kill' in txt and 'max' not in txt, 'Text ' + txt)
         # Barbarian: Thunderous Bellow mit Passiv
         ph = await fight(CLS['b'], 'barbarian', [])
         hid = await E("S.party[0]")

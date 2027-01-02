@@ -11,7 +11,7 @@ const GEM_SHORT = {
   bloodpactgem:[/^(Lose \d+ HP).*by (\d+%).*/, '$1, card values +$2'], openergem:[/.*by (\d+%).*/, 'First card each turn: values +$1'],
   finalegem:[/.*next turn draw (\d+) more cards?(?: and gain (.*?)(?: and (.*))?)?$/, (m, n, a, b) => a ? `Last card: next turn draw ${n}, ${a}${b ? ', ' + b : ''}` : `Last card: draw ${n} next turn`],
   gamblegem:[/.*roll (\S+%)$/, 'Values roll $1'], overturegem:[/.*costs (\d+) less.*/, 'Starts in hand, costs $1 less on turn 1'],
-  echogem:[/.*costs (\d+) less$/, 'Once per fight: copy that costs $1 less'], bulwarkgem:[/.*keep (\d+%) of.*/, 'Keep $1 of your Block next turn'],
+  echogem:[/.*costs (\d+) less$/, 'Once per fight: copy that costs $1 less'], bulwarkgem:[/.*keeps? (\d+%).*/, 'Keep $1 of the Block next turn'],
   secondwindgem:[/^If you are (below \d+% HP).*(heal \d+ HP).*/, (m, a, b) => `B${a.slice(1)}: ${b}`], stoneskingem:[/.*take (\d+%) less.*/i, 'Take $1 less damage for 1 turn'],
   bolstergem:[/.*(\+\d+%).*/, 'Buff stacks $1'], malicegem:[/.*(\+\d+%).*/, 'Debuff and DoT stacks $1'], resonancegem:[/.*(\+\d+%).*/, 'Buff, debuff and DoT stacks $1'],
   flurrygem:[/^(Attack hits \d+ more times?).*/, '$1'], quenchgem:[/.*/, 'Tempers the Preparations'], gildgem:[/.*/, 'Tailored Gifts arrive Tempered'],

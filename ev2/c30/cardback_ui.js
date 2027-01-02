@@ -106,34 +106,7 @@ function cbuJump(id){
 /* ---------- Reiter "Card Backs" ---------- */
 /* Eigenes Cosmetics-Fenster (cosmOpen, Profilbild im Hauptmenue); Ansicht ueber ACHW.cat === 'backs' */
 const cbuIds = () => Object.keys(CARD_BACKS).filter(k => CARD_BACKS[k] && !cbuGone(k));
-const cbuLock = '<svg class="cbu-lk" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#0b0612" stroke-width="5" stroke-linecap="round"/><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#c8bcd8" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.4" fill="#8a7aa4" stroke="#0b0612" stroke-width="1.8"/><rect x="5.6" y="11.6" width="12.8" height="3" rx="1.4" fill="#fff" opacity=".18"/><circle cx="12" cy="15.6" r="1.8" fill="#1a1024"/><rect x="11.2" y="15.8" width="1.6" height="3.4" rx=".8" fill="#1a1024"/></svg>';
-function cbuTile(id, big){
-  const B = CARD_BACKS[id], own = cbOwned(id), eq = cardBackId === id, t = document.createElement('div');
-  t.className = 'cbu-tile' + (own ? ' own' : ' lock') + (eq ? ' eq' : ''); t.dataset.b = id; t.style.setProperty('--cbglow', B.glow);
-  const cw = document.createElement('div'); cw.className = 'cbu-cw'; cw.appendChild(cardBackEl(big || 74, {id, still:!own}));
-  if(!own) cw.insertAdjacentHTML('beforeend', cbuLock);
-  const tx = document.createElement('div'); tx.className = 'cbu-tx';
-  const u = CARD_BACK_UNLOCK[id], req = cbuReq(id).map(achDef);
-  tx.innerHTML = `<b>${achEsc(cbuName(id))}</b>` + (own
-    ? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : CARD_BACKS[id].lvl ? 'Player level ' + CARD_BACKS[id].lvl + ' reward.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
-    : `<span class="cbu-sub">${achEsc(cbuHint(id))}</span><em class="cbu-go">${u && u.pct ? 'Show progress ›' : req.length === 1 && !(req[0].hidden && !achGot(req[0].id)) ? achEsc(req[0].name) + ' ›' : req.length ? 'Show achievement ›' : ''}</em>`);
-  if(own){ const bt = document.createElement('button'); bt.className = 'cbu-eqb b-no' + (eq ? ' on' : ''); bt.textContent = eq ? 'Equipped' : 'Equip'; bt.disabled = eq; bt.dataset.b = id;
-    bt.onclick = ev => { ev.stopPropagation(); if(cbEquip(id)){ cbuRenderBody(); const n = document.querySelector('#achWin .cbu-tile.eq'); if(n){ n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 700); } } };
-    tx.appendChild(bt); }
-  else if(req.length || (u && u.pct)) t.onclick = () => cbuJump(id);
-  t.append(cw, tx); return t;
-}
-function cbuRenderBody(){
-  const w = document.getElementById('achWin'); if(!w || ACHW.cat !== 'backs' || ACHW.detail) return;
-  const body = w.querySelector('.ach-body'); if(!body) return; const st = body.scrollTop;
-  const ids = cbuIds(), n = ids.filter(cbOwned).length, pct = ids.length ? Math.round(n / ids.length * 100) : 0;
-  w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${n} / ${ids.length}</b> card backs unlocked</div><div class="ach-bar"><i style="width:${pct}%"></i></div><div class="ach-pct">${pct}%</div>`;
-  body.innerHTML = ''; const g = document.createElement('div'); g.className = 'cbu-grid';
-  ids.slice().sort((a, b) => (cbOwned(b) - cbOwned(a)) || (ids.indexOf(a) - ids.indexOf(b))).forEach(id => g.appendChild(cbuTile(id)));
-  CARD_BACK_SOON.forEach(o => { const t = document.createElement('div'); t.className = 'cbu-tile lock soon'; const cw = document.createElement('div'); cw.className = 'cbu-cw soonc'; cw.innerHTML = '<div class="cbu-q"></div>' + cbuLock;
-    const tx = document.createElement('div'); tx.className = 'cbu-tx'; tx.innerHTML = `<b>???</b><span class="cbu-sub">Coming soon.<br>Unlock ${o.pct}% of all achievements.</span>`; t.append(cw, tx); g.appendChild(t); });
-  body.appendChild(g); body.scrollTop = st;
-}
+function cbuRenderBody(){}   // Inhalt des Fensters: cosm.js
 function cbuMarks(){
   const w = document.getElementById('achWin'); if(!w) return; const sum = w.querySelector('.ach-sum'); if(!sum) return;
   sum.querySelectorAll('.cbm-w').forEach(e => { const b = e.querySelector('.ach-bar'); if(b) e.parentNode.insertBefore(b, e); e.remove(); });
@@ -151,9 +124,9 @@ function cbuMarks(){
    Kopf: Titel und Symbol passend zum Fenster, Achievement-Reiter nur bei den Achievements */
 function cbuBtn(){
   const w = document.getElementById('achWin'); if(!w) return; const sum = w.querySelector('.ach-sum'), cos = ACHW.cat === 'backs' && !ACHW.detail, h = w.querySelector('.ach-top h1'), t = h && h.querySelector('span'); if(!sum) return;
-  w.classList.toggle('cz-solo', cos); if(cos) ACHW.czBack = false;
-  if(t) t.textContent = !cos ? 'Achievements' : w.classList.contains('skx-solo') ? 'Character Skins' : 'Cosmetics';
-  if(h && !h.querySelector('.cz-hi')) h.insertAdjacentHTML('afterbegin', `<i class="cz-hi">${SKX_ICO}</i>`);
+  w.classList.toggle('cz-solo', cos); if(!cos) w.classList.remove('pf-on'); if(cos) ACHW.czBack = false;
+  if(t) t.textContent = !cos ? 'Achievements' : w.classList.contains('skx-solo') ? 'Character Skins' : ACHW.cbTab === 'prof' ? 'Player Profile' : 'Cosmetics';
+  if(h && !h.querySelector('.cz-hi')) h.insertAdjacentHTML('afterbegin', '<i class="cz-hi"></i>'); { const i = h && h.querySelector('.cz-hi'), p = cos && ACHW.cbTab === 'prof' ? 1 : 0; if(i && i.dataset.p !== String(p)){ i.dataset.p = p; i.innerHTML = p ? PF_ICO : SKX_ICO; } }
   sum.querySelectorAll('.cbu-open').forEach(e => e.remove()); sum.classList.toggle('cbu-sum', !!ACHW.czBack); if(!ACHW.czBack) return;
   const b = document.createElement('button'); b.className = 'cbu-open b-no'; b.type = 'button'; b.innerHTML = '<u>\u2039 Back to cosmetics</u>';
   b.onclick = ev => { ev.stopPropagation(); ACHW.cat = 'backs'; ACHW.detail = null; try { achSnd('open'); } catch(e){} achRender(); }; sum.appendChild(b);
