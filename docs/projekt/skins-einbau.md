@@ -32,3 +32,8 @@ Ausprobieren ohne Eintrag: `SKINTEST=templar_s1,deadeye_s3 sh tools/leck/bau.sh 
 - Skin für den Nightmare-Sieg: `{key:'barbarian_s1', unlock:{ach:'nmw_barbarian'}}`, für den versteckten Erfolg `nmh_barbarian`. Belohnungstext und Belohnungskasten (`ev2/c30/ach_reward.js`) lesen das von selbst.
 - Skins mit Formen oder Stufen wechseln in der Vorschau alle 10 Sekunden (`skinShow`, `SKIN_FORMS`, `SKIN_STAGES` in `ev2/c30/skins_ui.js`). Neue Subklasse mit Formen dort eintragen.
 - Die Figuren im Kasten sind so groß, dass der größte gemessene Ausschlag aller Skins und Formen hineinpasst (halbe Breite höchstens 60 % der Figurenhöhe, 9 % über den Kopf hinaus). Ein Skin, der weiter ausschlägt, würde am Rahmen abgeschnitten.
+
+## Leistung mit Skins (02.01.2027, Windows, Host im 4er-Koop, alle vier mit Skin)
+- Bilder über 20 ms, Prozent = `ue20 / bilder`, Median der ungestörten Durchgänge: 2,7 % ohne (13 Läufe), 3,5 % mit Skins (14 Läufe). Der Unterschied ist nicht gesichert (p = 0,08), die Läufe streuen von 1,0 bis 13,5 %. Das Ziel von 0,8 % verfehlt dieser Aufbau auch ohne Skins; in Ruhe nachmessen.
+- Kein einzelner Skin fällt auf: Rechenzeit höchstens 0,063 ms je Bild, im Mittel 24 % mehr Formen und 17 % mehr Teile als das Original, keine Filter. Hauptfaden, Worker und Grafikprozess arbeiten je Bild nicht mehr als ohne Skins.
+- Falle: Ein abgebrochener `koop4.py`-Lauf kann seinen Edge mit `PROFIL=…` offen lassen; jeder weitere Lauf liefert dann `{}`. Diesen Prozess beenden.
