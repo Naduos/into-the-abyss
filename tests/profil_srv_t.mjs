@@ -23,4 +23,6 @@ for(const r of [alt('altaltalt1', ['JD'], [0], [{dmg:100, cards:3, d:[['strike',
 const o = await von('altaltalt2', 1); assert.deepEqual([o.ok, o.name, o.runs.length, o.runs[0].dmg, o.runs[1].dmg, o.runs[0].cl.length, o.runs[0].room, o.runs[0].ms, o.runs[1].kN], [true, 'jd', 2, 50, 100, 2, 4, 600000, 5]); assert.ok(!JSON.stringify(o).includes('strike'));
 assert.equal((await von('altaltalt1', 2)).error, 'not found'); assert.equal((await von('gibtesnicht')).error, 'not found'); assert.equal((await von("x' OR 1")).error, 'id');
 await put(P('d'), [], '2.2.2.2', {name:'JD'}); assert.equal((await von('altaltalt1')).p.name, 'JD'); await put(P('e'), [], '2.2.2.2', {name:'jd'}); assert.ok((await von('altaltalt1')).runs, 'zwei gleiche Namen: kein fremdes Profil');
+// Alte Runs einmalig mitliefern: nur auf Wunsch und nur die des eigenen Namens
+const ph = async o => (await W.fetch(new Request('https://x.test/profile', {method:'POST', headers:{'CF-Connecting-IP':'3.3.3.3'}, body:JSON.stringify({pid:P('h'), p:{name:'JD'}, got:[], ...o})}), env)).json(); assert.equal('hist' in await ph({}), false); { const x = await ph({hist:1}); assert.equal(x.hist.length, 2); assert.equal(x.hist[1].dmg, 100); assert.equal(typeof x.hist[0].v, 'string'); } assert.equal((await ph({hist:1, p:{name:''}})).hist, undefined);
 console.log('profil_srv OK');
