@@ -71456,6 +71456,7 @@ PROF.w = {at:Date.now(), h, players:j.players | 0, n:j.n || {}}; lbSet(PF_KEY, J
 function pfSoon(ms){ clearTimeout(PROF.t); PROF.t = setTimeout(pfSync, ms); }
 addEventListener('load', () => pfSoon(5000));
 { const _cc = cosmChanged; cosmChanged = function(){ const r = _cc.apply(this, arguments); pfSoon(8000); return r; }; }
+{ const _ss = skinSet; skinSet = function(){ const r = _ss.apply(this, arguments); if(r) pfSoon(4000); return r; }; }
 function pfRedraw(){ const w = document.getElementById('achWin'); if(w && ACHW.cat === 'backs' && ACHW.cbTab === 'prof' && !ACHW.detail){ const b = w.querySelector('.pf'); if(b && PROF.sub === 'over') b.querySelector('.pf-rare').innerHTML = pfRare({p:pfMine(), got:pfGot(), world:pfWorld()}, true); } }
 
 
