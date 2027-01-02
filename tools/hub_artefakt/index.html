@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abyss Hub</title>
+<meta name="claude:search" content="Startseite für alle Artefakte eines Spiels: Werkzeuge, Galerien, Entwürfe und Listen an einem Ort. Ein Klick öffnet ein Artefakt direkt in der Seite, oben wechselt man zwischen ihnen. Einträge lassen sich hinzufügen, ändern und entfernen. Gezeichnete Nachtszene mit Burg und Abgrund, darunter Kacheln in Violett und Gold, auch Portal, Linksammlung oder Dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#150d26;--ink:#f3eafd;--mut:#bcaad6;--line:#4b3574;--card:#21153a;--gold:#e9a93c;--gl:#ffd774;--dk:#0c0618;--pl:#4a3192}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;color-scheme:dark}
+h1,h2,.b,.t b,#home,dialog h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;letter-spacing:.3px}
+header{background:linear-gradient(#33205f,#22143f);border-bottom:3px solid var(--dk);box-shadow:inset 0 -3px 0 #c98a2a;display:flex;align-items:center;gap:6px 14px;padding:9px 16px 12px;flex:none}
+button,.lk{font:800 15px Nunito,system-ui,sans-serif;min-height:44px;padding:0 15px;border-radius:9px;border:2px solid var(--dk);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.b{font-size:17px;color:#fff;text-shadow:0 2px 0 var(--dk);background:linear-gradient(#6a4cb8,#4a3192 55%,#3b2578);box-shadow:inset 0 0 0 2px #7d5fd0,inset 9px 0 0 -2px var(--gold),inset -9px 0 0 -2px var(--gold),0 3px 0 var(--dk);padding:0 22px;border-radius:8px}
+.b:hover:enabled{filter:brightness(1.15)}.b[aria-current],.pri{background:linear-gradient(#ffd774,#f3a92b 52%,#d98a1c);box-shadow:inset 0 0 0 2px #ffe7a4,inset 9px 0 0 -2px #a4621c,inset -9px 0 0 -2px #a4621c,0 3px 0 var(--dk)}
+#home{font-size:22px;background:none;border:0;color:var(--gl);text-shadow:0 2px 0 var(--dk);padding:0 4px;flex:none}
+nav{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#7d5fd0 transparent;flex:1;padding:2px 2px 6px}nav button{flex:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+main{flex:1;overflow:auto;min-height:0;scrollbar-color:#7d5fd0 transparent}
+#hero{height:clamp(250px,51vw,620px);background:#150d26 url(held.jpg) 50% 0/cover;position:relative}#hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg))}
+#in{max-width:1152px;margin:-14px auto 0;padding:0 16px 60px;position:relative}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font-size:25px;line-height:1.2;margin:34px 0 14px;color:var(--gl);text-shadow:0 2px 0 var(--dk);display:flex;align-items:center;gap:14px}h2::after{content:"";flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,#c98a2a,transparent)}
+#in>div:first-of-type h2:first-child{margin-top:0}
+p{margin:0}.mut{color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:18px}
+.t{position:relative;background:var(--card);border:3px solid var(--dk);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #5c4492,0 5px 0 #0a0514;transition:transform .15s}
+.t:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--gold),0 8px 0 #0a0514}
+.t .o{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;flex:1;padding:0 18px 8px}.t .o:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:12px}.t .o::before{content:"";position:absolute;inset:0;z-index:1}
+.t i{display:block;flex:none;margin:2px -16px 13px;height:150px;background:#2c1b52 50%/cover;border-bottom:3px solid var(--dk)}
+.t b{display:block;font-size:21px;line-height:1.2;color:#fff;text-shadow:0 2px 0 var(--dk);margin-bottom:3px}
+.t .f{display:flex;gap:2px;padding:0 9px 8px;position:relative;z-index:2}.t .f button,.t .f a{border:0;background:none;color:var(--mut);font-size:14px;padding:0 9px;min-height:42px}.t .f :hover{color:var(--gl)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
+#st{margin-top:10px}#st:empty{display:none}#st.bad{color:#ff9fab}
+#view{height:100%}.em{height:100%;width:100%}.em>p{padding:30px 20px}a{color:var(--gl)}
+dialog{border:3px solid var(--dk);border-radius:16px;background:#21153a;color:var(--ink);width:min(520px,calc(100vw - 32px));padding:22px;box-shadow:inset 0 0 0 2px var(--gold)}dialog::backdrop{background:#08040fcc}
+dialog h2{margin:0 0 12px}dialog label{display:block;font-weight:800;margin-bottom:12px}
+input,select{display:block;width:100%;height:44px;font:inherit;font-weight:400;padding:0 12px;border:2px solid var(--line);border-radius:9px;background:#130a24;color:var(--ink)}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.t{transition:none}}
+@media(max-width:600px){header{flex-wrap:wrap;padding:7px 10px 9px}nav{flex-basis:100%}#home{min-height:34px}.b{padding:0 18px;font-size:16px}#hero{background-position:50% 0}}
+</style></head><body>
+<header><button id="home" type="button">Abyss Hub</button><nav id="nav" aria-label="Artefakte"></nav><a class="b lk" id="ext" target="_blank" rel="noopener" hidden>Einzeln öffnen</a></header>
+<main><div id="start"><div id="hero" role="img" aria-label="Into the Abyss"></div><div id="in"><h1>Into the Abyss</h1><div id="grp"></div><p id="st" role="status" class="mut">Wird geladen …</p><div class="bar"><button id="add" class="b" type="button" disabled>Artefakt hinzufügen</button></div></div></div><div id="view" hidden></div></main>
+<dialog id="dlg"><form id="f" method="dialog"><h2 id="dt"></h2><label>Link<input id="i_url" type="text" inputmode="url" placeholder="https://claude.ai/artifact/…" autocomplete="off"></label><label>Name<input id="i_name" type="text" maxlength="60"></label><label>Was ist das?<input id="i_text" type="text" maxlength="160"></label><label>Bereich<select id="i_gruppe"></select></label><p id="fe" role="status" class="mut"></p><div class="bar" style="margin-top:12px"><button class="b pri" id="ok" type="submit">Speichern</button><button id="no" type="button">Abbrechen</button><button id="del" type="button">Aus dem Hub entfernen</button></div></form></dialog>
+<script>{
+const $=i=>document.getElementById(i),GR=['Aktuell','Archiv'],ART=/*BILDER*/['codes','karten','skins','baum','gladiator','singer','text','spiel'];
+let L=null,db,embed,cur='',edit=null;const offen=new Map();
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const link=u=>{const m=String(u||'').trim().match(/^https:\/\/claude\.ai\/(?:public\/|code\/)?artifacts?\/([A-Za-z0-9-]{10,60})/);return m?'https://claude.ai/artifact/'+m[1]:''};
+const key=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'eintrag';
+const melde=(t,b)=>{$('st').textContent=t;$('st').className=b?'bad':'mut'};
+function zeichne(){const S=L||[];$('nav').replaceChildren(...S.map(x=>{const b=el('button',{type:'button',className:'b',textContent:x.name});if(x.k===cur)b.setAttribute('aria-current','page');b.onclick=()=>geh(x.k);return b}));
+ $('grp').replaceChildren(...GR.filter(g=>S.some(x=>x.gruppe===g)).flatMap(g=>[el('h2',{textContent:g}),el('div',{className:'g'},...S.filter(x=>x.gruppe===g).map(x=>{const t=el('div',{className:'t'}),o=el('button',{type:'button',className:'o'});const im=el('i');im.style.backgroundImage='url('+x.bild+'.jpg)';o.append(im);o.append(el('b',{textContent:x.name}),el('span',{className:'mut',textContent:x.text}));o.onclick=()=>geh(x.k);
+  const a=el('a',{className:'lk',textContent:'Einzeln öffnen',href:x.url,target:'_blank',rel:'noopener'}),e=el('button',{type:'button',textContent:'Ändern',disabled:!db});e.onclick=()=>form(x);t.append(o,el('div',{className:'f'},a,e));return t}))]))}
+function geh(k){if(location.hash.slice(1)!==k)location.hash=k;else zeige()}
+function zeige(){const k=decodeURIComponent(location.hash.slice(1)),x=(L||[]).find(y=>y.k===k);cur=x?k:'';$('start').hidden=!!x;$('view').hidden=!x;$('ext').hidden=!x;if(x)$('ext').href=x.url;zeichne();document.querySelector('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ for(const [n,o] of offen)o.el.hidden=n!==k;if(!x)return;if(offen.has(k)){const o=offen.get(k);offen.delete(k);if(o.url===x.url)return offen.set(k,o);zu(o)}
+ const e=el('div',{className:'em',title:x.name},el('p',{},'Es lässt sich hier nicht anzeigen. ',el('a',{href:x.url,target:'_blank',rel:'noopener',textContent:x.name+' einzeln öffnen'}))),o={el:e,url:x.url};$('view').append(e);offen.set(k,o);while(offen.size>3){const [n,a]=offen.entries().next().value;offen.delete(n);zu(a)}
+ embed.then(m=>m?.render?.(e,{server:'Artifacts',tool:'render_artifact',input:{slug:x.url}})).then(h=>{o.h=h;if(o.weg)h?.remove?.()}).catch(()=>{})}
+function zu(o){o.weg=true;try{o.h?.remove?.()}catch(e){}o.el.remove()}
+function form(x){edit=x;$('dt').textContent=x?'Eintrag ändern':'Artefakt hinzufügen';for(const i of ['url','name','text'])$('i_'+i).value=x?x[i]:'';$('i_gruppe').value=x?x.gruppe:'Aktuell';$('del').hidden=!x;$('del').textContent='Aus dem Hub entfernen';$('fe').textContent='';$('dlg').showModal()}
+$('i_gruppe').append(...GR.map(g=>el('option',{textContent:g})));$('add').onclick=()=>form(null);$('no').onclick=()=>$('dlg').close();$('home').onclick=()=>geh('');
+$('f').onsubmit=async e=>{e.preventDefault();const url=link($('i_url').value),name=$('i_name').value.trim();if(!url)return $('fe').textContent='Das ist kein Link zu einem Artefakt. Er beginnt mit https://claude.ai/artifact/';if(!name)return $('fe').textContent='Gib einen Namen an.';
+ const g=$('i_gruppe').value,d={url,name,text:$('i_text').value.trim(),gruppe:g};$('ok').disabled=true;try{if(edit)await db.doc('eintraege/'+edit.id).update(d);else{let k=key(name),n=2;const b=k;while(L.some(x=>x.k===k))k=b+'-'+n++;await db.collection('eintraege').add({...d,k,bild:g==='Archiv'?'spiel':'text',sort:Math.max(0,...L.map(x=>x.sort))+10})}$('dlg').close()}catch(x){$('fe').textContent='Speichern ging nicht: '+String(x.message||x).slice(0,120)}$('ok').disabled=false};
+$('del').onclick=async()=>{if($('del').textContent!=='Wirklich entfernen?')return $('del').textContent='Wirklich entfernen?';try{await db.doc('eintraege/'+edit.id).delete();$('dlg').close()}catch(x){$('fe').textContent='Entfernen ging nicht: '+String(x.message||x).slice(0,120)}};
+addEventListener('hashchange',zeige);embed=window.claude?.use?window.claude.use('embed').catch(()=>null):Promise.resolve(null);
+const spaet=setTimeout(()=>{if(!L)melde('Die Liste lädt ungewöhnlich lange. Öffne die Seite in claude.ai oder der App.',true)},10000);
+(window.claude?.use?window.claude.use('db'):Promise.resolve(null)).then(d=>{db=d;if(!d){clearTimeout(spaet);return melde('Die Liste ist hier nicht erreichbar. Öffne die Seite in claude.ai oder der App.',true)}
+ d.collection('eintraege').onSnapshot(s=>{clearTimeout(spaet);const neu=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,k:String(v.k||x.id),name:String(v.name||'Ohne Namen'),text:String(v.text||''),url:link(v.url),gruppe:GR.includes(v.gruppe)?v.gruppe:'Aktuell',bild:ART.includes(v.bild)?v.bild:'text',sort:+v.sort||0}}).filter(x=>x.url).sort((a,b)=>a.sort-b.sort||a.name.localeCompare(b.name,'de'));
+  if(!neu.length&&s.metadata?.fromCache)return;L=neu;$('add').disabled=false;melde(L.length?'':'Noch keine Artefakte eingetragen.');zeige()},e=>{clearTimeout(spaet);melde('Die Liste ließ sich nicht laden: '+String(e&&e.message||e).slice(0,120),true)})}).catch(e=>melde('Die Liste ließ sich nicht laden.',true));
+}</script></body></html>

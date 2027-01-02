@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talentbaum</title>
+<meta name="claude:search" content="Interaktiver Talentbaum für ein Koop-Deckbuilder-Spiel. Man fährt mit der Maus über Knoten, um ihre Wirkung zu lesen, und kann zur Probe bis zu 25 Punkte verteilen. Dunkle Spieloptik mit vier farbigen Bereichen, goldenen Klassenknoten und großen Keystones, ähnlich einem Passive Skill Tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140f22;--panel:#1e1733;--line:#3a3058;--ink:#f4efff;--mute:#b8acc8;--gold:#ffd860}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% 45%,#2a2048,#140f22 70%) fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1400px;margin:auto;padding:20px 20px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(28px,4vw,42px)/1.05 'Lilita One',Cinzel,serif;margin:0;letter-spacing:.5px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pts{font:700 18px Inter;padding:10px 16px;border-radius:12px;background:var(--panel);border:2px solid var(--line)}
+.pts b{color:var(--gold);font-size:24px}
+button,select{font:500 15px Inter;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover,select:hover{border-color:#6a5a98}
+button:focus-visible,select:focus-visible,.nd:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+main{max-width:1400px;margin:auto;padding:0 20px 28px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.nd{cursor:pointer;outline:none}
+.nd .hl{opacity:0;transition:opacity .2s}
+.nd:hover .hl,.nd.sel .hl{opacity:1}
+.nd.on .fill{fill:var(--c)}
+.nd.on .dot{fill:#fff}
+.nd.on .ring{filter:drop-shadow(0 0 6px var(--c))}
+.nd.dim{opacity:.72}
+.nd.pop .ring{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.nd .ring{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.nd.pop .ring{animation:none}.nd .hl{transition:none}}
+line.on{stroke:#d8c8ff}
+aside{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:16px}
+aside h2{font:400 22px/1.15 'Lilita One',Cinzel,serif;margin:0 0 4px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:10px}
+.cost{color:var(--gold);font-weight:700}
+.cls{margin:10px 0 0;padding:0;list-style:none;font-size:14.5px}
+.cls li{padding:6px 0;border-top:1px solid var(--line)}
+.cls li.me{color:var(--gold)}
+.cls b{display:block;font-size:13.5px}
+.cls li:not(.me) b{color:var(--ink)}
+.hint{color:var(--mute);font-size:14px;margin-top:12px}
+.msg{min-height:22px;color:#ff9a8a;font-size:14px;margin-top:8px}
+#tip{position:fixed;pointer-events:none;z-index:5;max-width:300px;background:#0d0a1c;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px #0008;opacity:0;transition:opacity .12s}
+#tip b{font-size:15px}
+#tip .k{color:var(--mute);font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:13.5px;margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}.legend svg{flex:none;width:18px}
+#act{width:100%;margin-top:12px}
+</style></head><body>
+<header>
+ <div><h1>Talentbaum</h1><p>Aus den Spieldaten, Stand /*STAND*/. Fünf Bereiche, für jede Subklasse derselbe Baum mit eigenen Klassenknoten, /*PUNKTE*/ Punkte im Baum, 25 vergebbar.</p></div>
+ <div class="ctl">
+  <label for="cls" style="color:var(--mute);font-size:14px">Subklasse</label>
+  <select id="cls"></select>
+  <div class="pts"><b id="used">0</b> / 25 Punkte</div>
+  <button id="reset" type="button">Zurücksetzen</button>
+ </div>
+</header>
+<main>
+ <div><svg id="tree" viewBox="40 30 1510 1430" role="group" aria-label="Talentbaum"></svg></div>
+ <aside aria-live="polite">
+  <div id="info"></div>
+  <button id="act" type="button" hidden></button>
+  <div class="msg" id="msg"></div>
+  <div class="legend">
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="#bbb" stroke-width="2.5"/></svg>Klein (1)</span>
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#bbb" stroke-width="2.5"/><circle cx="9" cy="9" r="3" fill="#bbb"/></svg>Notable (2)</span>
+   <span><svg width="18" height="18"><polygon points="9,1 16,5 16,13 9,17 2,13 2,5" fill="none" stroke="#ffd860" stroke-width="2.5"/></svg>Klasse (2)</span>
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#b08ae8" stroke-width="2.5"/><circle cx="9" cy="9" r="3" fill="#b08ae8"/></svg>Junction (2)</span>
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="none" stroke="#bbb" stroke-width="2.5"/><circle cx="9" cy="9" r="4" fill="none" stroke="#bbb" stroke-width="1.5"/></svg>Keystone (3)</span>
+  </div>
+ </aside>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const DATA=/*DATEN*/;
+const MAX=DATA.max, NS='http://www.w3.org/2000/svg';
+const byId={}; DATA.nodes.forEach(n=>byId[n.id]=n);
+const adj={}; DATA.nodes.forEach(n=>adj[n.id]=[]);
+DATA.edges.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
+const AREAS=DATA.areas;
+const $=i=>document.getElementById(i);
+const svg=$('tree'), tip=$('tip');
+let on=new Set(['start']), cls=0, sel=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('cls').innerHTML=[...new Set(DATA.classes.map(c=>c[1]))].map(k=>`<optgroup label="${esc(k)}">${DATA.classes.map((c,i)=>c[1]===k?`<option value="${i}">${esc(c[0])}</option>`:'').join('')}</optgroup>`).join('');
+// Zeichnen
+let h='';
+const ring={s:10,n:18,j:18,c:22,k:28,start:26};
+DATA.edges.forEach(([a,b])=>{const A=byId[a],B=byId[b];h+=`<line data-e="${a}|${b}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#4a4066" stroke-width="5" stroke-linecap="round"/>`});
+DATA.nodes.forEach(n=>{
+ const {x,y,k}=n, c=k==='c'?'#ffd860':n.col, r=ring[k];
+ let g=`<g class="nd" id="n-${n.id}" data-id="${n.id}" tabindex="${k==='start'?-1:0}" role="button" aria-label="${esc(n.n)}" style="--c:${c}">`;
+ g+=`<circle class="hl" cx="${x}" cy="${y}" r="${r+12}" fill="${c}" opacity=".18"/>`;
+ if(k==='c'){
+  const p=s=>[0,1,2,3,4,5].map(i=>`${(x+s*Math.cos((60*i-90)*Math.PI/180)).toFixed(1)},${(y+s*Math.sin((60*i-90)*Math.PI/180)).toFixed(1)}`).join(' ');
+  g+=`<circle cx="${x}" cy="${y}" r="31" fill="#ffd860" opacity=".14"/><g class="ring"><polygon points="${p(r)}" fill="#0d0a1c" stroke="#0d0a1c" stroke-width="8" stroke-linejoin="round"/><polygon class="fill" points="${p(r)}" fill="#3a2a10" stroke="#ffd860" stroke-width="4" stroke-linejoin="round"/><circle class="dot" cx="${x}" cy="${y}" r="7" fill="${n.col}"/></g>`;
+ } else if(k==='start'){
+  g+=`<g class="ring"><circle cx="${x}" cy="${y}" r="26" fill="#2a2350" stroke="#c8c0e0" stroke-width="4"/></g><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="#c8c0e0">START</text>`;
+ } else {
+  g+=`<g class="ring">`;
+  if(k==='k') g+=`<circle cx="${x}" cy="${y}" r="38" fill="${c}" opacity=".15"/>`;
+  if(k!=='s') g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#0d0a1c" stroke-width="${k==='k'?9:8}"/>`;
+  g+=`<circle class="fill" cx="${x}" cy="${y}" r="${r}" fill="#241d3c" stroke="${c}" stroke-width="${k==='s'?3.5:k==='k'?5:4}"/>`;
+  if(k==='k') g+=`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${k==='k'?'#0d0a1c':c}" stroke-width="2.5" opacity=".5"/>`;
+  if(k!=='s') g+=`<circle class="dot" cx="${x}" cy="${y}" r="8" fill="${c}"/>`;
+  g+=`</g>`;
+ }
+ if(k!=='start'){
+  const dy={k:46,c:40,n:33,j:33,s:24}[k];
+  const up=n.up;
+  const lab=k==='c'?'Class':n.n;
+  g+=`<text x="${x}" y="${up?y-16:y+dy}" text-anchor="middle" font-size="${k==='k'||k==='c'?17:k==='s'?13.5:15}" font-weight="${k==='s'?500:700}" fill="#f4efff" stroke="#140f22" stroke-width="4" paint-order="stroke" pointer-events="none">${esc(lab)} <tspan fill="#ffd860">${n.c}</tspan></text>`;
+ }
+ h+=g+'</g>';
+});
+// Bereichsnamen
+DATA.labels.forEach(([t,x,y,c])=>h+=`<text x="${x}" y="${y}" text-anchor="middle" font-family="'Lilita One',Cinzel,serif" font-size="22" font-weight="800" letter-spacing="3" fill="${c}">${t}</text>`);
+svg.innerHTML=h;
+// Logik
+const used=()=>[...on].reduce((s,i)=>s+byId[i].c,0);
+const reach=id=>adj[id].some(a=>on.has(a));
+const connected=set=>{const seen=new Set(['start']),q=['start'];while(q.length){const c=q.pop();for(const a of adj[c])if(set.has(a)&&!seen.has(a)){seen.add(a);q.push(a)}}return seen.size===set.size};
+function desc(n){
+ if(n.k==='start') return {t:'Start',m:'Hier beginnt jeder Baum.',b:''};
+ const kind={s:'Kleiner Knoten',n:'Notable',j:'Junction',k:'Keystone',c:'Klassenknoten'}[n.k];
+ const area=n.k==='j'||n.id.startsWith('J')?'Verbindung zwischen zwei Bereichen':(n.a||AREAS[n.area]);
+ let b;
+ if(n.k==='c'){const C=DATA.classes;b=n.area===2?`<p>${esc(C[cls][2][2])}</p><p class="hint">Gleich für alle Subklassen.</p>`:`<p>Jede Subklasse hat hier ihren eigenen Bonus. ${esc(C[cls][1])}:</p><ul class="cls">${C.map((c,i)=>c[1]!==C[cls][1]?'':`<li class="${i===cls?'me':''}"><b>${esc(c[0])}</b>${esc(c[2][n.area])}</li>`).join('')}</ul><p class="hint">Oben eine andere Subklasse wählen, um ihre Boni zu sehen.</p>`;}
+ else b=`<p>${esc(n.d)}</p>`;
+ return {t:n.k==='c'?'Klassenknoten: '+DATA.classes[cls][0]:n.n,m:`${kind}, ${area}, <span class="cost">${n.c} ${n.c===1?'Punkt':'Punkte'}</span>`,b};
+}
+function state(n){
+ if(n.k==='start') return null;
+ if(on.has(n.id)){const s=new Set(on);s.delete(n.id);return connected(s)?{a:'Punkt entfernen',ok:true}:{a:'Entfernen gesperrt',ok:false,why:'Ein anderer gesetzter Knoten hängt an diesem. Erst den äußeren entfernen.'}}
+ if(!reach(n.id)) return {a:'Nicht erreichbar',ok:false,why:'Nur Knoten neben einem gesetzten Knoten lassen sich skillen.'};
+ if(used()+n.c>MAX) return {a:'Zu wenig Punkte',ok:false,why:`Dieser Knoten kostet ${n.c}, frei sind noch ${MAX-used()}.`};
+ return {a:'Punkt setzen',ok:true};
+}
+function showInfo(n){
+ sel=n; const d=desc(n), s=state(n);
+ $('info').innerHTML=`<h2>${esc(d.t)}</h2><div class="meta">${d.m}</div>${d.b}`;
+ const a=$('act'); a.hidden=!s; if(s){a.textContent=s.a;a.disabled=!s.ok;}
+ $('msg').textContent='';
+ document.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'));
+ $('n-'+n.id).classList.add('sel');
+}
+function render(){
+ $('used').textContent=used();
+ DATA.nodes.forEach(n=>{const e=$('n-'+n.id);e.classList.toggle('on',on.has(n.id));e.classList.toggle('dim',!on.has(n.id)&&!reach(n.id));e.setAttribute('aria-pressed',on.has(n.id))});
+ svg.querySelectorAll('line').forEach(l=>{const [a,b]=l.dataset.e.split('|');l.classList.toggle('on',on.has(a)&&on.has(b))});
+ if(sel) showInfo(sel);
+}
+function toggle(n){
+ const s=state(n); if(!s) return;
+ if(!s.ok){showInfo(n);$('msg').textContent=s.why;return}
+ if(on.has(n.id)) on.delete(n.id); else {on.add(n.id);const e=$('n-'+n.id);e.classList.remove('pop');void e.getBBox();e.classList.add('pop')}
+ save(); render(); showInfo(n);
+}
+function tipAt(n,ev){
+ const d=desc(n);
+ tip.innerHTML=`<b>${esc(d.t)}</b><div class="k">${d.m}</div>${n.k==='c'?`<div><b style="font-size:13.5px;color:var(--gold)">${esc(DATA.classes[cls][0])}:</b> ${esc(DATA.classes[cls][2][n.area])}</div>`:n.k==='start'?'':esc(n.d)}`;
+ const r=$('n-'+n.id).getBoundingClientRect(), w=tip.offsetWidth, hh=tip.offsetHeight;
+ let x=r.left+r.width/2-w/2, y=r.top-hh-10; if(y<8) y=r.bottom+10;
+ x=Math.max(8,Math.min(innerWidth-w-8,x));
+ tip.style.left=x+'px'; tip.style.top=y+'px'; tip.style.opacity=1;
+}
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('.nd');if(g&&e.pointerType==='mouse'){tipAt(byId[g.dataset.id]);showInfo(byId[g.dataset.id])}});
+svg.addEventListener('pointerout',e=>{const g=e.target.closest('.nd');if(g&&!g.contains(e.relatedTarget))tip.style.opacity=0});
+let lastPt='mouse';
+svg.addEventListener('pointerdown',e=>lastPt=e.pointerType);
+svg.addEventListener('click',e=>{const g=e.target.closest('.nd');if(!g)return;const n=byId[g.dataset.id];
+ if(lastPt==='mouse') toggle(n); else {showInfo(n); $('info').scrollIntoView({block:'nearest',behavior:'smooth'})}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(byId[g.dataset.id])}});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.nd');if(g)showInfo(byId[g.dataset.id])});
+$('act').onclick=()=>sel&&toggle(sel);
+$('reset').onclick=()=>{on=new Set(['start']);save();render()};
+$('cls').onchange=e=>{cls=+e.target.value;save();render()};
+function save(){try{localStorage.setItem('tbDraft',JSON.stringify({on:[...on],cls}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('tbDraft')||'null');if(d){const s=new Set(d.on.filter(i=>byId[i]));if(s.has('start')&&connected(s))on=s;cls=d.cls|0;$('cls').value=cls}}catch(e){}
+render(); showInfo(byId['start']);
+$('info').innerHTML=`<h2>So geht's</h2><p>Mit der Maus über einen Knoten fahren zeigt, was er macht. Ein Klick setzt einen Punkt, ein zweiter Klick nimmt ihn wieder weg. Auf dem Handy: Knoten antippen und unten mit dem Knopf setzen.</p><p class="hint">Oben die Subklasse wählen, dann zeigen die goldenen Klassenknoten den Bonus dieser Subklasse. Der Klassenknoten zwischen Craft und Support ist für alle gleich.</p>`;
+$('act').hidden=true;
+}
+</script>
+</body></html>
