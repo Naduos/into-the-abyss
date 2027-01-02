@@ -20,7 +20,7 @@ function skinKeys(){ const o = new Set(); try { for(const k of metaLoad().keys |
 function skinOwned(s){ if(!s || s.never) return false; const u = s.unlock; if(!u) return true;
   return !!((u.ach && achGot(u.ach)) || (u.key && skinKeys().has(u.key))); }
 function skinHint(s){ if(s.never) return 'Not available yet'; const u = s.unlock || {}; if(u.hint) return u.hint; const L = [];
-  if(u.ach){ const d = achDef(u.ach); if(d) L.push(d.desc.replace(/\.$/, '')); } if(u.key) L.push('Part of ' + ((SKIN_PACKS[u.key] || {}).name || 'a skin pack')); return L.join(', or: ') || 'Locked'; }
+  if(u.ach){ const d = achDef(u.ach); if(d) L.push(d.clsHid ? 'Achievement: ' + d.name : d.desc.replace(/\.$/, '')); } if(u.key) L.push('Part of ' + ((SKIN_PACKS[u.key] || {}).name || 'a skin pack')); return L.join(', or: ') || 'Locked'; }
 function skinKeyAdd(k){ if(!/^[a-z0-9_]{2,24}$/.test(k || '')) return false; const d = metaLoad(); d.keys = Array.isArray(d.keys) ? d.keys : []; if(!d.keys.includes(k)){ d.keys.push(k); metaFlush(); } return true; }
 /* ---------- eigene Auswahl ---------- */
 function skinSel(spec){ try { const id = (metaLoad().skins || {})[spec] || '', s = id && skinDef(spec, id); return s && skinOwned(s) ? id : ''; } catch(e){ return ''; } }
