@@ -57,7 +57,7 @@ function pfRedraw(){ const w = document.getElementById('achWin'); if(w && ACHW.c
 
 /* ---------- Darstellung ---------- */
 const pfDur = ms => { const m = Math.round((ms || 0) / 60000), h = Math.floor(m / 60); return h ? `${h}<small>h</small> ${m % 60}<small>min</small>` : `${m}<small>min</small>`; }, pfBig = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : rsNum(n || 0), pfEmpty = t => `<div class="pf-no">${t}</div>`;
-const pfShare = (id, W) => { const n = Math.max(1, W.n[id] | 0), a = Math.max(n, W.players), q = n / a * 100; return {n, txt:a < 25 ? `${n} of ${a} player${a > 1 ? 's' : ''}` : (q < 1 ? 'Less than 1%' : Math.round(q) + '%') + ' of players'}; };
+const pfShare = (id, W) => { const n = Math.max(1, W.n[id] | 0), a = Math.max(n, W.players), q = n / a * 100; return {n, txt:(q < 1 ? 'Less than 1%' : Math.round(q) + '%') + ' of players'}; };   // 02.01. Nutzer: immer Prozent, auch bei wenigen Spielern
 /* Achievement-Zeile: Name und Beschreibung genau wie im eigenen Achievement-Fenster (versteckte nur, wenn man sie selbst hat) */
 function pfAch(id, right, self){ const d = achDef(id); if(!d) return ''; const sec = d.hidden && !achGot(id);
   return `<${self ? 'button type="button"' : 'div'} class="pf-ac b-no" data-ach="${id}"><span class="pf-ai">${sec ? achSecretIcon(d) : achIconOf(d)}</span><span class="pf-at"><b>${sec && !d.clsHid ? '???' : achEsc(d.name)}</b><small>${achSecTxt(d, sec)}</small></span><em>${right}</em></${self ? 'button' : 'div'}>`; }

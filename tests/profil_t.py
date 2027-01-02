@@ -34,6 +34,7 @@ async def main():
       return {n:o,eigen:hid[0].id,fremd:hid[1].id,cls:cls[0].id,clsName:cls[0].name,clsDesc:cls[0].desc,fremdName:hid[1].name,eigenName:hid[0].name,eigenDesc:hid[0].desc,offen:L[3].id}}""".replace('DAY',str(DAY)),T); cfg['n']=n['n']
     await pg.evaluate("()=>{PROF.next=0;PROF.w=null}"); await pg.click('#mm2Badge .mm2-back'); await pg.wait_for_timeout(900)
     t=await pg.evaluate("()=>({h:document.querySelector('#achWin .ach-top h1 span').textContent,tabs:[...document.querySelectorAll('#achWin .cz-tb')].map(e=>e.childNodes[0].textContent),on:document.querySelector('#achWin .cz-tb.on').dataset.t,rare:[...document.querySelectorAll('.pf-rare .pf-ac')].map(e=>e.innerText)})"); ok(t['h']=='Player Profile' and t['tabs']==['Profile','Cosmetics'] and t['on']=='prof','Profilbild oeffnet das Profil, oben Profile und Cosmetics',t)
+    ok(await pg.evaluate("[[1,1],[1,3],[1,500]].map(([n,a])=>pfShare('x',{n:{x:n},players:a}).txt).join()")=='100% of players,33% of players,Less than 1% of players','immer Prozent')
     ok(len(t['rare'])==3 and n['eigenName'] in t['rare'][0] and '2% of players' in t['rare'][0],'seltenstes zuerst',t['rare']); ok(post and post[-1]['p']['runs']==68 and len(post[-1]['got'])==61 and await pg.evaluate("metaLoad().pub")==ME,'Profil gemeldet',len(post))
     async def subs(sel,pre):
       for k in ['over','stat','hero','runs']:
