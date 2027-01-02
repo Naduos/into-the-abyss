@@ -176,13 +176,6 @@ function cosmCampPrev(id, w){
 #muLvl .cz-rt.nxt{border-color:#e0b04a;background:rgba(224,176,74,.1);animation:czPulse 2.4s ease-in-out infinite}
 #muLvl .cz-rt.nxt .cz-rl{color:#ffd870}
 @keyframes czPulse{0%,100%{box-shadow:0 0 0 rgba(255,200,100,0)}50%{box-shadow:0 0 12px rgba(255,200,100,.4)}}
-#muLvl .cz-lk{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid #3a2c4a}
-#muLvl .cz-lk .cz-lav{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
-#muLvl .cz-lk div{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
-#muLvl .cz-lk small{font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b48ae0}
-#muLvl .cz-lk strong{font:400 14px Cinzel,serif;color:#f0e4d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#muLvl .cz-lk button{all:unset;flex:none;padding:5px 11px;border-radius:8px;border:1.5px solid #4a3a62;background:linear-gradient(#2a1f3e,#150f20);color:#d8cfe6;font:700 11.5px Inter,sans-serif;cursor:pointer}
-#muLvl .cz-lk button:hover{border-color:#c8a860;color:#ffe7a8}
 /* Hauptmenue-Spielerkarte */
 #mm2Badge .mm2-back.cz-av{width:52px;height:52px;border-radius:50%}
 #mm2Badge .mm2-back.cz-av::after{display:none}
@@ -285,9 +278,7 @@ function czLevelExtras(){
     if(lv >= 25) { /* ab 25 ist die Belohnungsansicht der Normalfall */ } }
   const lp = w.querySelector('.mu-lp em'); if(lp && lv >= META_MAX_PTS) lp.innerHTML = 'All talent points earned. Levels now unlock cosmetic rewards.';
 
-  if(!w.querySelector('.cz-lk')){ const close = w.querySelector('#muLvlClose'), box = document.createElement('div'); box.className = 'cz-lk'; close.parentNode.insertBefore(box, close);
-    const paint = () => { const L = cosmLook(), t = cosmTitleDef(L.title); box.innerHTML = `<div class="cz-lav">${cosmAvatar(L, 52)}</div><div><small>Appearance</small><strong>${muEsc((document.getElementById('tiName') || {}).value || 'Player')}</strong>${t ? cosmTitleHtml(L.title) : '<em class="cz-ti" style="opacity:.5">No title</em>'}</div><button type="button" class="b-no">Change</button>`;
-      box.querySelector('button').onclick = () => { try { cosmOpen(); } catch(e){} }; }; paint(); close.style.marginTop = 'auto'; box.style.marginTop = '14px'; }
+  const close = w.querySelector('#muLvlClose'); if(close) close.style.marginTop = 'auto';
 }
 /* ---------- Cosmetics oeffnen ---------- */
 function cosmOpen(){ if(typeof muClose === 'function') try { muClose(); } catch(e){} achOpen(); ACHW.cat = 'backs'; ACHW.cbTab = 'cosm'; ACHW.detail = null; achRender(); }
@@ -321,11 +312,6 @@ function cosmFitName(){
     const body = w.querySelector('.ach-body'); if(!body) return r; body.classList.remove('cz-fx', 'cz-fxb');
     const t = body.querySelector(':scope > .cz-tabs'); if(!t) return r; body.parentNode.insertBefore(t, body);
     body.classList.add(body.querySelector('.cz-wrap') ? 'cz-fx' : 'cz-fxb'); } catch(e){ console.warn('cosm fix', e); } return r; }; }
-/* Knopf oben rechts im Achievements-Fenster: "Cosmetics" mit Summe aus Kartenruecken + Cosmetics */
-{ const _bt = cbuBtn; cbuBtn = function(){ const r = _bt.apply(this, arguments); try {
-    const b = document.querySelector('#achWin .cbu-open'); if(!b) return r; const C = czCounts(), n = C.cb[0] + C.cz[0], t = C.cb[1] + C.cz[1];
-    const u = b.querySelector('u'), sp = b.querySelector('span'); if(u) u.textContent = 'Cosmetics'; if(sp) sp.textContent = n + '/' + t;
-    const i = b.querySelector('i'); if(i){ i.innerHTML = cosmPrev('icon', cosmLook().icon, 18); i.style.borderRadius = '50%'; } } catch(e){ console.warn('cosm btn', e); } return r; }; }
 function cosmChanged(){ try { cosmBadge(); cosmCamp(); } catch(e){} }
 addEventListener('load', () => setTimeout(() => { try { cosmBadge(); } catch(e){} }, 400));
 /* ---------- Lagerfeuer-Deko: nur lokal, jeder Spieler sieht seine eigene ---------- */

@@ -120,7 +120,7 @@ function tplMenuInit(){
   const sep = document.createElement('div'); sep.className = 'tpl-sep'; sep.id = 'tplRunSep'; sep.innerHTML = '<i></i><b>Run</b><i></i>'; list.appendChild(sep);
   ['mRestart', 'mQuit'].forEach(id => { const b = document.getElementById(id); if(b) list.appendChild(b); });
   Object.keys(TPL_PAUSE).forEach(id => { const b = document.getElementById(id); if(!b) return; b.classList.add('tpl-btn'); if(id === 'mQuit') b.classList.add('red'); if(id === 'mRestart') b.classList.add('mute');
-    tplBtnHTML(b, TPL_PAUSE[id][0], b.textContent.trim(), TPL_PAUSE[id][1]); });
+    tplBtnHTML(b, TPL_PAUSE[id][0], id === 'mQuit' ? 'Quit Run' : b.textContent.trim(), TPL_PAUSE[id][1]); });
   /* Optionen: Gruppen, Symbole, Diagnose als kleiner Link */
   const op = document.getElementById('mOpts');
   if(op){
@@ -160,6 +160,10 @@ function tplMenuAnim(){ const mp = document.querySelector('#menu .mpanel'); if(!
 { const _mp = menuPage; menuPage = function(id){ const r = _mp.apply(this, arguments);
     try { tplMenuInit(); const mp = document.querySelector('#menu .mpanel'); if(mp) mp.classList.toggle('tpl-opts', id === '#mOpts'); if(id === '#mMain') tplPauseInfo(); } catch(e){} return r; }; }
 { const _rp = renderPlayersPage; renderPlayersPage = function(){ const r = _rp.apply(this, arguments); try { tplCodeRunes(document.getElementById('mPlayersBody')); } catch(e){} return r; }; }
+/* 02.01. Nutzer: Optionen aus dem Hauptmenue -> Back und Esc schliessen sie, statt das Pausenmenue zu zeigen. Im Run geht es wie gehabt eine Ebene zurueck */
+const tplOptsSolo = () => !S.runActive && menuOpen() && document.getElementById('mOpts').style.display !== 'none';
+{ const _mb = menuBack; menuBack = function(){ return tplOptsSolo() ? closeMenu() : _mb.apply(this, arguments); }; }
+document.getElementById('mBack').addEventListener('click', ev => { if(tplOptsSolo()){ ev.stopImmediatePropagation(); ev.preventDefault(); closeMenu(); } }, true);
 try { tplMenuInit(); } catch(e){ console.warn('tpl menu init', e); }
 
 /* ---------- 2. Overlay-Panel (#panel): jeder Inhalt bekommt den Tempel-Rahmen ---------- */

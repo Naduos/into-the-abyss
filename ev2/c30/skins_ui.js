@@ -22,8 +22,8 @@ const skinGroups = () => [...new Set(HS_ROWS.concat(CLASS_ORDER))].filter(c => H
 const skinOrder = () => skinGroups().flatMap(g => g.specs.map(s => s.id));
 const skinCnt = spec => { const L = skinsOf(spec); return [L.filter(skinOwned).length, L.length]; };
 const skinCounts = () => skinOrder().reduce((a, sp) => { const c = skinCnt(sp); a[0] += c[0] - 1; a[1] += c[1] - 1; return a; }, [0, 0]);   // ohne den Standard, wie bei den anderen Reitern
-function skinOpen(spec){ CZ.sub = 'skin'; CZ.skSpec = spec || ''; CZ.skTo = null; cosmOpen(); const w = document.getElementById('achWin'), t = w && w.querySelector('.ach-top h1 span'); if(!w) return;   // aus der Heldenwahl: reines Skin-Fenster ohne Erfolge und andere Kosmetik
-  w.classList.add('skx-solo'); if(t) t.textContent = 'Character Skins'; }
+function skinOpen(spec){ CZ.sub = 'skin'; CZ.skSpec = spec || ''; CZ.skTo = null; cosmOpen(); const w = document.getElementById('achWin'); if(!w) return;   // aus der Heldenwahl: reines Skin-Fenster ohne Erfolge und andere Kosmetik
+  w.classList.add('skx-solo'); cbuBtn(); }
 /* Skin aus einem Erfolg (je Klasse zwei): Medaille an der Kachel fuehrt zum Erfolg, beim gesperrten Skin die ganze Kachel; zurueck geht es an dieselbe Stelle des Skin-Menues (02.01. Nutzer) */
 const skinAch = s => s && s.unlock && s.unlock.ach && achDef(s.unlock.ach) || null;
 function skinToAch(d){
@@ -39,6 +39,9 @@ function skinPrev(box, spec, id){
   box.innerHTML = `<div class="skx-stage${own ? '' : ' lock'}"><span></span><i></i></div><b>${muEsc(s.name)}</b><span class="cz-pn">${muEsc(s.std ? 'Default look' : sp.name)}</span><p>${muEsc(s.text)}</p><small class="${cl}">${st}</small>`;
   skinShow(box.querySelector('.skx-stage>span'), spec, s.id);
 }
+/* Reihenfolge bei einem Helden (02.01. Nutzer): erste Reihe Standard, leichter Erfolgs-Skin, schwerer (versteckter Erfolg), ab der zweiten Reihe die DLC-Skins; drei je Reihe */
+const skinRank = s => { if(s.std) return 0; const a = skinAch(s); return !a ? 3 : a.clsHid ? 2 : 1; };
+const skinSorted = spec => skinsOf(spec).map((s, i) => [s, i]).sort((a, b) => skinRank(a[0]) - skinRank(b[0]) || a[1] - b[1]).map(x => x[0]);
 /* Inhalt des Unterreiters; kopf = Leiste der Unterreiter aus cosm.js */
 function skinPane(body, kopf){
   const pane = document.createElement('div'), spec = CZ.skSpec && skinOrder().includes(CZ.skSpec) ? CZ.skSpec : ''; pane.className = 'cz-pane cz-wrap skx' + (spec ? ' det' : '');
@@ -57,7 +60,7 @@ function skinPane(body, kopf){
     hd.innerHTML = `<button type="button" class="b-no skx-bk">‹ All heroes</button><h3 style="color:${sp.color}">${muEsc(sp.name)}</h3><span>${c[0]} of ${c[1]} skins</span><button type="button" class="b-no skx-nv" data-k="-1" aria-label="Previous hero">‹</button><button type="button" class="b-no skx-nv" data-k="1" aria-label="Next hero">›</button>`;
     hd.querySelector('.skx-bk').onclick = () => go(''); hd.querySelectorAll('.skx-nv').forEach(b => { b.onclick = () => { CZ.skLast = at(+b.dataset.k); go(at(+b.dataset.k)); }; });
     const mark = () => { const on = skinSel(spec); for(const t of grid.children){ const q = t.dataset.id === on, d = skinDef(spec, t.dataset.id); if(t.classList.contains('eq') === q) continue; t.classList.toggle('eq', q); t.querySelector(':scope>small').textContent = q ? 'Equipped' : d.std ? 'Default' : 'Owned'; } };   // Anlegen: nur die Markierung wechselt, kein Neuaufbau (02.01. Nutzer: Menue sprang)
-    for(const s of skinsOf(spec)){ const own = skinOwned(s), eq = s.id === sel, ach = skinAch(s), b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no skx-s' + (own ? '' : ' lock') + (eq ? ' eq' : ''); b.dataset.id = s.id;
+    for(const s of skinSorted(spec)){ const own = skinOwned(s), eq = s.id === sel, ach = skinAch(s), b = document.createElement('button'); b.type = 'button'; b.className = 'cz-it b-no skx-s' + (own ? '' : ' lock') + (eq ? ' eq' : ''); b.dataset.id = s.id;
       b.innerHTML = `<div class="cz-iv">${skinStill(spec, s.id)}</div><b>${muEsc(s.name)}</b><small>${eq ? 'Equipped' : own ? (s.std ? 'Default' : 'Owned') : muEsc(skinHint(s))}</small>`;
       if(ach){ const m = document.createElement('span'); m.className = 'skx-ach'; m.setAttribute('role', 'button'); m.setAttribute('aria-label', 'Show achievement ' + ach.name); m.dataset.tip = 'Show achievement'; m.innerHTML = ACH_MEDAL(17); m.addEventListener('click', e => { e.stopPropagation(); skinToAch(ach); }); b.appendChild(m); }
       b.addEventListener('mouseenter', () => skinPrev(prev, spec, s.id)); b.addEventListener('mouseleave', () => skinPrev(prev, spec, skinSel(spec)));
@@ -65,6 +68,7 @@ function skinPane(body, kopf){
       grid.appendChild(b); }
   }
   if(SKIN_CODES) skinCodeBox(hd); body.appendChild(pane);
+  if(spec){ const n = hd.querySelector('h3'); for(let f = 17; f > 11 && n.scrollWidth > n.clientWidth; f--) n.style.fontSize = f + 'px'; }   // lange Heldennamen ganz zeigen
 }
 /* ---------- Code einloesen ---------- */
 function skinCodeBox(hd){
@@ -128,8 +132,10 @@ function skinHsBtn(){
 .skx-cls h4{margin:0 0 5px 3px;font:700 12.5px Cinzel,serif;letter-spacing:.6px;color:#cdb98c}.skx-cls>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .skx-h .cz-iv{height:84px;align-items:flex-end}.skx-h .cz-iv{overflow:hidden;width:100%}.skx-h .cz-iv svg{width:64px;height:75px;margin-bottom:3px}.skx-h b{white-space:normal!important;text-align:center;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
 .skx-h:hover{border-color:var(--sc)}.skx-ach{position:absolute;left:5px;top:5px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#1c1428;border:1.5px solid #6a5488;transition:border-color .15s,background .15s}.skx-ach:hover{border-color:#e2b23a;background:#33244a}.skx-s.lock .skx-ach svg{filter:saturate(.75) brightness(.85)}.skx-h.own small{color:#9fd8a0}.skx-h small{white-space:normal;text-align:center;line-height:1.25}
+#achWin.cz-solo .ach-tabs{display:none!important}#achWin .cz-hi{display:none}#achWin.cz-solo .ach-top h1>svg{display:none}#achWin.cz-solo .cz-hi{display:inline-grid;place-items:center}#achWin .cz-hi svg{width:31px;height:31px}
 #achWin.skx-solo .ach-sum,#achWin.skx-solo .ach-tabs,#achWin.skx-solo .cz-tabs,#achWin.skx-solo .cz-sub{display:none!important}
-.skx.det .cz-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.skx.det .cz-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skx.det .skx-hd>*{white-space:nowrap;flex:none}.skx.det .skx-hd h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.skx.det .skx-cd{flex:0 1 auto;min-width:0}.skx.det .skx-hd{gap:7px}.skx.det .skx-cd{flex:none}.skx.det .skx-cd input{width:92px}.skx.det .skx-hd span{margin-right:auto}.skx.det .skx-cd button{flex:none}
 .skx-s{padding:12px 8px 10px!important}.skx-s .cz-iv{height:142px;align-items:flex-end}.skx-s .cz-iv svg{width:110px;height:129px}.skx-s b{font-size:13px;margin-top:5px;white-space:normal;text-align:center;line-height:1.2}.skx-s small{white-space:normal;text-align:center;line-height:1.3}
 `; document.head.appendChild(st); }
 addEventListener('load', () => setTimeout(() => { try { if(skinOwn()){ skinMinis(); if(document.getElementById('titleScreen').classList.contains('show')) tiHeroes(); } } catch(e){ console.warn('skin load', e); } }, 60));

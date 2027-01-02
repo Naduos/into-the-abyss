@@ -93,6 +93,7 @@ function cbuHint(id){
 }
 function cbuJump(id){
   const r = cbuReq(id), u = CARD_BACK_UNLOCK[id];
+  ACHW.czBack = !!(u.pct || r.length);
   if(u.pct){ ACHW.cat = 'all'; ACHW.detail = null; try { achSnd('open'); } catch(e){} return achRender(); }
   if(!r.length) return;
   const w = document.getElementById('achWin'); if(!w) return;
@@ -103,7 +104,7 @@ function cbuJump(id){
 }
 
 /* ---------- Reiter "Card Backs" ---------- */
-/* Kein eigener Reiter mehr: Knopf rechts neben der Fortschrittsleiste (cbuBtn), Ansicht ueber ACHW.cat === 'backs' */
+/* Eigenes Cosmetics-Fenster (cosmOpen, Profilbild im Hauptmenue); Ansicht ueber ACHW.cat === 'backs' */
 const cbuIds = () => Object.keys(CARD_BACKS).filter(k => CARD_BACKS[k] && !cbuGone(k));
 const cbuLock = '<svg class="cbu-lk" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#0b0612" stroke-width="5" stroke-linecap="round"/><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#c8bcd8" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.4" fill="#8a7aa4" stroke="#0b0612" stroke-width="1.8"/><rect x="5.6" y="11.6" width="12.8" height="3" rx="1.4" fill="#fff" opacity=".18"/><circle cx="12" cy="15.6" r="1.8" fill="#1a1024"/><rect x="11.2" y="15.8" width="1.6" height="3.4" rx=".8" fill="#1a1024"/></svg>';
 function cbuTile(id, big){
@@ -146,15 +147,16 @@ function cbuMarks(){
     if(b){ const cb = cardBackEl(13, {id:b, still:pc < pct}); cb.title = m.title; m.appendChild(cb); } else m.insertAdjacentHTML('beforeend', '<span class="cbm-q" title="' + m.title + '">?</span>');
     m.insertAdjacentHTML('beforeend', '<s></s>'); wr.appendChild(m); });
 }
+/* 02.01. Nutzer: Achievements und Cosmetics sind getrennte Fenster, kein Cosmetics-Knopf mehr bei den Achievements. Nur wer aus den Kartenruecken zu einem Achievement springt, bekommt einen Weg zurueck.
+   Kopf: Titel und Symbol passend zum Fenster, Achievement-Reiter nur bei den Achievements */
 function cbuBtn(){
-  const w = document.getElementById('achWin'); if(!w) return; const sum = w.querySelector('.ach-sum'); if(!sum) return;
-  sum.querySelectorAll('.cbu-open').forEach(e => e.remove());
-  const ids = cbuIds(), on = ACHW.cat === 'backs', b = document.createElement('button'); b.className = 'cbu-open b-no' + (on ? ' on' : ''); b.type = 'button';
-  b.removeAttribute('title');
-  const ic = document.createElement('i'); ic.appendChild(cardBackEl(16, {id:cardBackId, still:true})); b.appendChild(ic);
-  b.insertAdjacentHTML('beforeend', `<u>Card Backs</u><span>${ids.filter(cbOwned).length}/${ids.length}</span>`);
-  b.onclick = ev => { ev.stopPropagation(); ACHW.cat = on ? 'all' : 'backs'; ACHW.detail = null; try { achSnd('open'); } catch(e){} achRender(); };
-  sum.appendChild(b); sum.classList.add('cbu-sum');
+  const w = document.getElementById('achWin'); if(!w) return; const sum = w.querySelector('.ach-sum'), cos = ACHW.cat === 'backs' && !ACHW.detail, h = w.querySelector('.ach-top h1'), t = h && h.querySelector('span'); if(!sum) return;
+  w.classList.toggle('cz-solo', cos); if(cos) ACHW.czBack = false;
+  if(t) t.textContent = !cos ? 'Achievements' : w.classList.contains('skx-solo') ? 'Character Skins' : 'Cosmetics';
+  if(h && !h.querySelector('.cz-hi')) h.insertAdjacentHTML('afterbegin', `<i class="cz-hi">${SKX_ICO}</i>`);
+  sum.querySelectorAll('.cbu-open').forEach(e => e.remove()); sum.classList.toggle('cbu-sum', !!ACHW.czBack); if(!ACHW.czBack) return;
+  const b = document.createElement('button'); b.className = 'cbu-open b-no'; b.type = 'button'; b.innerHTML = '<u>\u2039 Back to cosmetics</u>';
+  b.onclick = ev => { ev.stopPropagation(); ACHW.cat = 'backs'; ACHW.detail = null; try { achSnd('open'); } catch(e){} achRender(); }; sum.appendChild(b);
 }
 const cbuTabFix = () => {};
 { const _r = achRender; achRender = function(){ const r = _r.apply(this, arguments);

@@ -105,8 +105,8 @@ html body #menu .mpanel.tpl h1{margin:0}
 #menu #mPlayers #mpOpen{flex:none;width:auto;min-width:200px;margin:0}
 #menu #mPlayers .mpcode{margin:10px 0}
 /* Optionen */
-html body #menu .mpanel.tpl.tpl-opts{width:600px}
-#menu #mOpts .orow{margin:0;padding:4px 4px;gap:12px;justify-content:flex-start;font:14.5px Georgia,serif;font-weight:400;color:#e9dcc0}
+html body #menu .mpanel.tpl.tpl-opts{width:600px;padding-top:18px;padding-bottom:20px}
+#menu #mOpts .orow{margin:0;padding:2px 4px;gap:12px;justify-content:flex-start;font:14.5px Georgia,serif;font-weight:400;color:#e9dcc0}
 #menu #mOpts .orow>span:first-child{flex:1;display:flex;align-items:center;gap:12px;text-align:left}
 #menu #mOpts .orow .tpl-oi{flex:none;width:24px;height:24px;display:grid;place-items:center}
 #menu #mOpts .orow .tpl-oi svg{width:22px;height:22px}

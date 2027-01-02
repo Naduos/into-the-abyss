@@ -143,7 +143,7 @@ const CSS = `
 #tipDlg .row{display:flex;gap:10px;justify-content:center}
 html body #menu #mOpts .orow .mbtn.tipReset{width:auto;min-width:0;margin:0;padding:3px 14px;flex:none;font:700 12.5px Georgia,serif}
 /* Optionen passten seit den Tipp-Zeilen nicht mehr in den Rahmen (Zurueck/Diagnose lagen ausserhalb): Zeilen kompakter */
-html body #menu #mOpts .orow{padding:2px 4px}html body #menu #mOpts .tpl-sep{margin-top:4px;margin-bottom:4px}
+html body #menu #mOpts .orow{padding:1.5px 4px}html body #menu #mOpts .tpl-sep{margin-top:4px;margin-bottom:4px}
 `;
 function ensureCss(){ if(document.getElementById('tipCss')) return; const s = document.createElement('style'); s.id = 'tipCss'; s.textContent = CSS; document.head.appendChild(s); }
 let L = null, cur = null; /* cur = {id, kind, el, anchor(), ok(), t0, form, place()} */

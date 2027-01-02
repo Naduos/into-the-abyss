@@ -937,7 +937,7 @@ R("""  <button class="ti-btn ti-sec ti-exit" id="tiExit">Exit</button>
 
 # Beenden: Run bleibt gespeichert
 R("""menuConfirm('Quit Game?', S.mode === 'solo' ? 'Your current run will be lost and you return to the title screen.' : 'You leave the co-op game and return to the title screen.', 'Quit', quit);""",
-"""menuConfirm('Quit Game?', S.mode === 'guest' ? 'You leave the co-op game and return to the title screen.' : (typeof c3SaveNow === 'function' && c3SaveNow(), 'Your run is saved. Continue it from the main menu.'), 'Quit', quit);""")
+"""menuConfirm('Quit Run?', S.mode === 'guest' ? 'You leave the co-op game and return to the title screen.' : (typeof c3SaveNow === 'function' && c3SaveNow(), 'Your run is saved. Continue it from the main menu.'), 'Quit', quit);""")
 # Arcane Focus & Co.: Fokus-Ladungen (Wert, Anzahl Karten, Edelstein-Ladung) – c30/focus.js
 R("""  if(M.focus){                                                          // Arcane Focus
     if(s.dmg){ MX.focusDmg = M.focus; M.focus = 0; }

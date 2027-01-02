@@ -276,7 +276,7 @@ const ACH_FLAME = '<b class="ach-fg"></b>'
 /* Pentagramm hinter dem Abyssal-Reiter: Doppelkreis, Stern, kleine Spitzen-Kerben */
 const ACH_PENT = `<svg class="ach-pent" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="45"/><circle r="39" class="th"/><path d="M0 39L-22.9 -31.6L37.1 12.1H-37.1L22.9 -31.6Z"/></svg>`;
 function achOpen(id){
-  achClose(); achSnd('open'); ACHW.detail = id && achDef(id) ? id : null;
+  achClose(); achSnd('open'); if(ACHW.cat === 'backs') ACHW.cat = 'all'; ACHW.detail = id && achDef(id) ? id : null;
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'achWin';
   /* 08.12. Nutzer: Optik wie der Hard-Modifiers-Tempel (Saeulen, Fackeln, Runenlinie) */
   w.innerHTML = `<div class="ach-box"><i class="ach-pil l"></i><i class="ach-pil r"></i><button class="ach-x b-no" id="achX" title="Close (Esc)">&times;</button>
@@ -295,7 +295,7 @@ function achOpen(id){
 }
 /* Zurueck aus der Einzelansicht: an dieselbe Stelle der Liste, oder dorthin, woher man kam (ACHW.from = {name, go}, z. B. Skin-Menue) */
 function achBack(){ const f = ACHW.from; ACHW.from = null; ACHW.detail = null; if(f) return f.go(); achRender(); const b = document.querySelector('#achWin .ach-body'); if(b) b.scrollTop = ACHW.top || 0; }
-function achClose(){ ACHW.top = 0; ACHW.from = null; const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
+function achClose(){ ACHW.top = 0; ACHW.from = null; ACHW.czBack = false; const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
 function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(skinGiftClose()) return; if(ACHW.detail) achBack(); else achClose(); } }
 const ACH_CHECK = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#3a8a4a" stroke="#0e2a14" stroke-width="1.2"/><path d="M4.4 8.4 L7 11 L11.8 5.4" fill="none" stroke="#f2ffe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ACH_MISS = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5a4e70" stroke-width="1.4"/></svg>';

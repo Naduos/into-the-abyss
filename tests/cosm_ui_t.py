@@ -14,7 +14,7 @@ PROBE = r"""((sel) => { const out = []; const nm = e => '.' + String(e.className
     if(cs.textOverflow !== 'ellipsis' && !e.querySelector('svg') && e.scrollWidth > e.clientWidth + 1 && cs.overflow !== 'visible' && e.clientWidth > 0) out.push('abgeschnitten ' + nm(e)); });
   const box = document.querySelector('#achWin .ach-box, #muLvl .mu-box'); if(box){ const F = box.getBoundingClientRect(); document.querySelectorAll(sel).forEach(e => { const r = e.getBoundingClientRect(); if(r.width > 1 && (r.right > F.right + 1 || r.left < F.left - 1 || r.bottom > F.bottom + 1 && !e.closest('.ach-body,.cz-rg,.mu-grid'))) out.push('ausserhalb ' + nm(e)); }); }
   return out; })"""
-SEL = '#achWin .cz-tabs *, #achWin .cz-prev *, #achWin .cz-sub button, #achWin .cz-it, #achWin .cz-it *, #muLvl .cz-nx *, #muLvl .cz-pp, #muLvl .cz-rt *, #muLvl .cz-lk *, #muLvl .cz-sw *'
+SEL = '#achWin .cz-tabs *, #achWin .cz-prev *, #achWin .cz-sub button, #achWin .cz-it, #achWin .cz-it *, #muLvl .cz-nx *, #muLvl .cz-pp, #muLvl .cz-rt *, #muLvl .cz-sw *'
 async def page(b, W, H, lvl, look='{}'):
     pg = await b.new_page(viewport={'width':W, 'height':H}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.add_init_script(INIT % (0, look)); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2300)
