@@ -52,7 +52,7 @@ Hard-Sieg = Profil-Icon, Nightmare-Sieg (`nmw_`) = einfacher Skin, versteckter E
 | nightfighter | nightfighter_s1 Smoke and Silk | nightfighter_s3 White Tiger |
 | chainweaver | chainweaver_s1 Verdigris Wayfarer | chainweaver_s3 Duchess of Drowned Vows |
 | runebinder | runebinder_s1 Snowbound Archivist | runebinder_s3 Keeper of the Malachite Codex |
-| soulforger | soulforger_s8 The Quiet Edge | soulforger_s3 Keeper of the Gilded Dead |
+| soulforger | soulforger_s12 Under the Mountain | soulforger_s10 Mother of Anvils |
 | acolyte | acolyte_s1 Ashen Penitent | acolyte_s3 Emerald Apostate |
 | dreamweaver | dreamweaver_s1 Belladonna at Moonrise | dreamweaver_s3 Lady Behind the Silver |
 | tidecaller | tidecaller_s1 Lionfish Despot | tidecaller_s3 Doge of the Sunken Republic |

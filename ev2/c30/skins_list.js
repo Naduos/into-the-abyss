@@ -125,11 +125,11 @@ const SKIN_LIST = [
   {key:'runebinder_s4', unlock:{key:'runebinder_s4'}},   // The Butler Did Nothing
   {key:'runebinder_s5', unlock:{key:'runebinder_s5'}},   // No Refunds
   // Soulforger
-  {key:'soulforger_s2', unlock:{key:'soulforger_s2'}},   // Dead Heat
-  {key:'soulforger_s3', unlock:{ach:'nmh_soulforger'}},   // Keeper of the Gilded Dead (Prestige)
-  {key:'soulforger_s8', unlock:{ach:'nmw_soulforger'}},   // The Quiet Edge
-  {key:'soulforger_s9', unlock:{key:'soulforger_s9'}},   // Night Shift 2199
-  {key:'soulforger_s10', unlock:{key:'soulforger_s10'}},   // Mother of Anvils
+  {key:'soulforger_s12', unlock:{ach:'nmw_soulforger'}},   // Under the Mountain
+  {key:'soulforger_s11', unlock:{key:'soulforger_s11'}},   // Hammer of the Hollow
+  {key:'soulforger_s10', unlock:{ach:'nmh_soulforger'}},   // Mother of Anvils
+  {key:'soulforger_s14', unlock:{key:'soulforger_s14'}},   // Controlled Burn
+  {key:'soulforger_s15', unlock:{key:'soulforger_s15'}},   // Secret Identity
   // Stormweaver
   {key:'stormweaver_s1', unlock:{ach:'nmw_stormweaver'}},   // Aurora Valkyrie
   {key:'stormweaver_s2', unlock:{key:'stormweaver_s2'}},   // Storm Chaser

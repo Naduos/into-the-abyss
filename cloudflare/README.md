@@ -20,7 +20,7 @@ Test im Browser: `<URL>/top?players=1` muss `{"ok":true,"players":1,"difficulty"
 
 - `POST /redeem` (JSON): `code, pid` (Spieler-Kennung, 20 Zeichen). Löst einen Geschenk-Code für Skins ein, Antwort mit den Schaltern (`SKIN_PACKS`), die der Code öffnet. Seit 02.01.2027 auf dem Server, Code-Feld im Spiel an (`SKIN_CODES` in `ev2/c30/skins_ui.js`).
 - `POST /profile` (JSON): `pid, p, got`. Speichert das Spielerprofil (`p`, nur bekannte Zahlenfelder, darunter `mult` = höchster geschaffter Multiplikator × 100) und die Liste der freigeschalteten Achievements. Antwort: öffentliche Kennung `id` (Hash der geheimen `pid`), `players` und `n` (je Achievement, wie viele Spieler es haben; Zwischenspeicher `ach_cache`, wird höchstens stündlich neu gezählt). Höchstens 20 neue Profile je Anschluss und Tag.
-- `GET /profile?id=…`: Profil eines Spielers samt weltweiter Zählung. Tabellen: `profile.sql`. Vor dem ersten Einsatz die Tabellen anlegen, dann den Worker hochladen. Test: `tests/profil_srv_t.mjs`.
+- `GET /profile?id=…`: Profil eines Spielers samt weltweiter Zählung. Tabellen: `profile.sql`. Tabellen und Worker sind seit 02.01.2027 auf dem Server. Test: `tests/profil_srv_t.mjs`.
 
 ## Geschenk-Codes
 Tabellen `gift_codes`, `gift_uses`, `gift_tries` und Worker sind seit 02.01.2027 eingerichtet (alles im kostenlosen Tarif; nie ohne Zustimmung des Nutzers etwas Kostenpflichtiges buchen).

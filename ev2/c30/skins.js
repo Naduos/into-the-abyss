@@ -23,6 +23,12 @@ function skinOwned(s){ if(!s || s.never) return false; const u = s.unlock; if(!u
 function skinHint(s){ if(s.never) return 'Not available yet'; const u = s.unlock || {}; if(u.hint) return u.hint; const L = [];
   if(u.ach){ const d = achDef(u.ach); if(d) L.push(d.clsHid ? 'Achievement: ' + d.name : d.desc.replace(/\.$/, '')); } if(u.key) L.push('Part of ' + ((SKIN_PACKS[u.key] || {}).name || 'a skin pack')); return L.join(', or: ') || 'Locked'; }
 function skinKeyAdd(k){ if(!/^[a-z0-9_]{2,24}$/.test(k || '')) return false; const d = metaLoad(); d.keys = Array.isArray(d.keys) ? d.keys : []; if(!d.keys.includes(k)){ d.keys.push(k); metaFlush(); } return true; }
+/* ---------- Austausch ---------- */
+/* 02.01.2027 (Nutzer): fuenf Soulforger-Skins 1 zu 1 getauscht. Wer einen alten traegt oder seinen Schalter hat, bekommt einmalig den neuen auf demselben Platz (s10 ist alt ein DLC-Skin, neu der Erfolgs-Skin). */
+const SKIN_SWAP1 = {soulforger_s8:'soulforger_s12', soulforger_s3:'soulforger_s10', soulforger_s2:'soulforger_s11', soulforger_s9:'soulforger_s14', soulforger_s10:'soulforger_s15'};
+(function skinTausch(){ try { const d = metaLoad(); if(d.skSwap >= 1) return; d.skSwap = 1;
+  if(Array.isArray(d.keys)) d.keys = [...new Set(d.keys.map(k => SKIN_SWAP1[k] || k))];
+  const n = d.skins && SKIN_SWAP1['soulforger_' + d.skins.soulforger]; if(n) d.skins.soulforger = n.slice(11); metaSave(); } catch(e){} })();
 /* ---------- eigene Auswahl ---------- */
 function skinSel(spec){ try { const id = (metaLoad().skins || {})[spec] || '', s = id && skinDef(spec, id); return s && skinOwned(s) ? id : ''; } catch(e){ return ''; } }
 function skinSet(spec, id){ const s = skinDef(spec, id); if(!s || !skinOwned(s)) return false; const d = metaLoad(); d.skins = d.skins && typeof d.skins === 'object' ? d.skins : {};
